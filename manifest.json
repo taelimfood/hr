@@ -1,0 +1,17 @@
+{
+  "name": "태림에프웰 HR 포털",
+  "short_name": "태림 HR",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#0168B7",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
