@@ -988,11 +988,27 @@
   body.sync-booting .gate-card > * {
     opacity: 0 !important;
   }
+  .splash-status-msg {
+    min-height: 22px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #E0F2FE;
+    letter-spacing: -0.02em;
+    text-align: center;
+    padding: 0 20px;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.42s ease, transform 0.42s var(--spring);
+  }
+  .splash-status-msg.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
   .splash-retry-box {
     display: none;
     align-items: center;
     gap: 8px;
-    margin-top: 6px;
+    margin-top: 4px;
   }
   .splash-retry-box.show {
     display: flex;
@@ -1972,8 +1988,9 @@
     </div>
     <div class="splash-loader-track"><div class="splash-loader-flow"></div></div>
     <div class="splash-dots" id="splash-dots"><span></span><span></span><span></span></div>
+    <div class="splash-status-msg" id="splash-status-msg"></div>
     <div class="splash-retry-box" id="splash-retry-box">
-      <button type="button" class="splash-retry-btn tap tap-light" onclick="retryAdminBootSync()">다시 연결</button>
+      <button type="button" class="splash-retry-btn tap tap-light" id="splash-retry-btn" onclick="retryAdminBootSync()">다시 연결</button>
       <button type="button" class="splash-retry-btn ghost tap tap-light" onclick="openApiFromBoot()">URL 설정</button>
     </div>
   </div>
@@ -3797,7 +3814,7 @@ async function syncFromServer(notify=false) {
     return;
   }
   try {
-    const res = await fetch(app.apiUrl);
+    const res = await fetch(app.apiUrl, { cache: 'no-store' });
     const j = await res.json();
     if (j && j.ok) {
       app.isOnline = true;
@@ -4107,18 +4124,54 @@ let _admSplashDone = false;
 let _admMinElapsed = false;
 let _admDataReady = false;
 let _admBootTimer = null;
+let _admMsgTimer1 = null;
+let _admMsgTimer2 = null;
+let _admRetryLock = false;
+
+function setAdminBootMsg(txt) {
+  if (_admSplashDone) return;
+  const el = document.getElementById('splash-status-msg');
+  if (!el) return;
+  el.textContent = txt;
+  el.classList.add('show');
+}
+
+function scheduleAdminBootTimers() {
+  clearTimeout(_admMsgTimer1);
+  clearTimeout(_admMsgTimer2);
+  clearTimeout(_admBootTimer);
+  _admMsgTimer1 = setTimeout(() => setAdminBootMsg('잠시만 기다려 주세요, 곧 실행됩니다'), 2000);
+  _admMsgTimer2 = setTimeout(() => setAdminBootMsg('구글 시트 데이터를 불러오고 있습니다 · 곧 열립니다'), 6000);
+  _admBootTimer = setTimeout(showAdminBootRetry, 15000);
+}
 
 function showAdminBootRetry() {
   if (_admSplashDone) return;
+  setAdminBootMsg('연결이 지연되고 있습니다. 아래 버튼을 눌러주세요');
+  const btn = document.getElementById('splash-retry-btn');
+  if (btn) {
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    btn.textContent = '다시 연결';
+  }
   const rb = document.getElementById('splash-retry-box');
   if (rb) rb.classList.add('show');
 }
 
 function retryAdminBootSync() {
+  if (_admRetryLock) return;
+  _admRetryLock = true;
+  setTimeout(() => { _admRetryLock = false; }, 6000);
+  const btn = document.getElementById('splash-retry-btn');
+  if (btn) {
+    btn.disabled = true;
+    btn.style.opacity = '0.65';
+    btn.textContent = '연결 중입니다...';
+  }
   const rb = document.getElementById('splash-retry-box');
-  if (rb) rb.classList.remove('show');
-  clearTimeout(_admBootTimer);
-  _admBootTimer = setTimeout(showAdminBootRetry, 10000);
+  setTimeout(() => { if (rb) rb.classList.remove('show'); }, 600);
+  setAdminBootMsg('잠시만 기다려 주세요, 곧 실행됩니다');
+  scheduleAdminBootTimers();
   syncFromServer(false);
 }
 
@@ -4130,6 +4183,8 @@ function openApiFromBoot() {
 function finishAdminSplashNow() {
   if (_admSplashDone) return;
   _admSplashDone = true;
+  clearTimeout(_admMsgTimer1);
+  clearTimeout(_admMsgTimer2);
   clearTimeout(_admBootTimer);
   document.body.classList.remove('adm-splash-active', 'sync-booting');
   const sp = document.getElementById('app-splash');
@@ -4152,8 +4207,7 @@ function dismissAdminSplash() {
     _admMinElapsed = true;
     if (_admDataReady) finishAdminSplashNow();
   }, 750);
-  clearTimeout(_admBootTimer);
-  _admBootTimer = setTimeout(showAdminBootRetry, 10000);
+  scheduleAdminBootTimers();
 }
 
 function loginAsLeader() {
@@ -8219,4 +8273,4 @@ window.addEventListener('DOMContentLoaded', () => {
 </body>
 </html>
 
-<!-- taerim-hr-export-v5.8-syncgate -->
+<!-- taerim-hr-export-v5.9-bootmsg -->

@@ -1367,12 +1367,28 @@
   body.sync-booting #home-alert-wrap {
     opacity: 0 !important;
   }
+  .splash-status-msg {
+    min-height: 22px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1E3A5F;
+    letter-spacing: -0.02em;
+    text-align: center;
+    padding: 0 20px;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.42s ease, transform 0.42s var(--spring);
+  }
+  .splash-status-msg.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
   .splash-retry-box {
     display: none;
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    margin-top: 6px;
+    margin-top: 4px;
   }
   .splash-retry-box.show {
     display: flex;
@@ -2297,8 +2313,9 @@
     </div>
     <div class="splash-loader-track"><div class="splash-loader-flow"></div></div>
     <div class="splash-dots" id="splash-dots"><span></span><span></span><span></span></div>
+    <div class="splash-status-msg" id="splash-status-msg"></div>
     <div class="splash-retry-box" id="splash-retry-box">
-      <button type="button" class="splash-retry-btn tap tap-light" onclick="retryBootSync()">다시 연결</button>
+      <button type="button" class="splash-retry-btn tap tap-light" id="splash-retry-btn" onclick="retryBootSync()">다시 연결</button>
     </div>
   </div>
 </div>
@@ -4041,7 +4058,7 @@ async function syncFromServer(notify=false) {
     return;
   }
   try {
-    const res = await fetch(app.apiUrl);
+    const res = await fetch(app.apiUrl, { cache: 'no-store' });
     const j = await res.json();
     if (j && j.ok) {
       app.isOnline = true;
@@ -4276,24 +4293,96 @@ let _idxSplashDone = false;
 let _idxMinElapsed = false;
 let _idxDataReady = false;
 let _idxBootTimer = null;
+let _idxMsgTimer1 = null;
+let _idxMsgTimer2 = null;
+let _idxRetryLock = false;
+
+function getIdxBootMsg(step) {
+  const map = {
+    ko: {
+      1: '잠시만 기다려 주세요, 곧 실행됩니다',
+      2: '구글 시트와 연결 중입니다 · 조금만 더 기다려 주세요',
+      3: '연결이 지연되고 있습니다. 아래 버튼을 눌러주세요',
+      retry: '다시 연결',
+      retrying: '연결 중입니다...'
+    },
+    en: {
+      1: 'Please wait a moment, starting soon...',
+      2: 'Connecting to Google Sheets · Almost ready...',
+      3: 'Connection is taking longer than usual.',
+      retry: 'Reconnect',
+      retrying: 'Reconnecting...'
+    },
+    ne: {
+      1: 'कृपया एकछिन पर्खनुहोस्, छिट्टै खुल्नेछ...',
+      2: 'गुगल सिटसँग जोडिँदैछ · अब छिट्टै खुल्छ...',
+      3: 'जडान हुन केही समय लाग्दैछ।',
+      retry: 'पुन: जडान',
+      retrying: 'जोडिँदैछ...'
+    },
+    vi: {
+      1: 'Vui lòng đợi một chút, sắp mở rồi...',
+      2: 'Đang kết nối Google Sheet · Sắp xong rồi...',
+      3: 'Kết nối hơi chậm, vui lòng thử lại bên dưới.',
+      retry: 'Kết nối lại',
+      retrying: 'Đang kết nối...'
+    }
+  };
+  return (map[app.lang] || map.ko)[step];
+}
+
+function setIdxBootMsg(step) {
+  if (_idxSplashDone) return;
+  const el = document.getElementById('splash-status-msg');
+  if (!el) return;
+  el.textContent = getIdxBootMsg(step);
+  el.classList.add('show');
+}
+
+function scheduleIdxBootTimers() {
+  clearTimeout(_idxMsgTimer1);
+  clearTimeout(_idxMsgTimer2);
+  clearTimeout(_idxBootTimer);
+  _idxMsgTimer1 = setTimeout(() => setIdxBootMsg(1), 2000);
+  _idxMsgTimer2 = setTimeout(() => setIdxBootMsg(2), 6000);
+  _idxBootTimer = setTimeout(showIdxBootRetry, 15000);
+}
 
 function showIdxBootRetry() {
   if (_idxSplashDone) return;
+  setIdxBootMsg(3);
+  const btn = document.getElementById('splash-retry-btn');
+  if (btn) {
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    btn.textContent = getIdxBootMsg('retry');
+  }
   const rb = document.getElementById('splash-retry-box');
   if (rb) rb.classList.add('show');
 }
 
 function retryBootSync() {
+  if (_idxRetryLock) return;
+  _idxRetryLock = true;
+  setTimeout(() => { _idxRetryLock = false; }, 6000);
+  const btn = document.getElementById('splash-retry-btn');
+  if (btn) {
+    btn.disabled = true;
+    btn.style.opacity = '0.65';
+    btn.textContent = getIdxBootMsg('retrying');
+  }
   const rb = document.getElementById('splash-retry-box');
-  if (rb) rb.classList.remove('show');
-  clearTimeout(_idxBootTimer);
-  _idxBootTimer = setTimeout(showIdxBootRetry, 10000);
+  setTimeout(() => { if (rb) rb.classList.remove('show'); }, 600);
+  setIdxBootMsg(1);
+  scheduleIdxBootTimers();
   syncFromServer(false);
 }
 
 function finishSplashNow() {
   if (_idxSplashDone) return;
   _idxSplashDone = true;
+  clearTimeout(_idxMsgTimer1);
+  clearTimeout(_idxMsgTimer2);
   clearTimeout(_idxBootTimer);
   document.body.classList.remove('sync-booting');
   const sp = document.getElementById('app-splash');
@@ -4316,8 +4405,7 @@ function dismissSplash() {
     _idxMinElapsed = true;
     if (_idxDataReady) finishSplashNow();
   }, 750);
-  clearTimeout(_idxBootTimer);
-  _idxBootTimer = setTimeout(showIdxBootRetry, 10000);
+  scheduleIdxBootTimers();
 }
 
 function buildTeamCardHTML(m, asInset = false) {
@@ -6388,4 +6476,4 @@ window.addEventListener('DOMContentLoaded', () => {
 </body>
 </html>
 
-<!-- taerim-hr-export-v5.8-syncgate -->
+<!-- taerim-hr-export-v5.9-bootmsg -->
