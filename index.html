@@ -1163,6 +1163,142 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* ==================== v6.5 STEP 2: HEADER LARGE-TEXT BTN, RELIABLE SAVE BAR, TRANSLATE BOX ==================== */
+  .hdr-large-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 0 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hdr-large-btn.on {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(1, 104, 183, 0.25);
+  }
+  .save-status-bar {
+    position: fixed;
+    bottom: calc(var(--nav-h) + 22px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 490;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #0F172A;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.26);
+    max-width: 92vw;
+    white-space: nowrap;
+  }
+  .save-status-bar.show { display: inline-flex; }
+  .save-status-bar.saving { background: #01508E; }
+  .save-status-bar.saved { background: #0A8754; }
+  .save-status-bar.error { background: #B91C1C; border-radius: 16px; white-space: normal; }
+  .save-spin {
+    width: 13px; height: 13px;
+    border: 2px solid rgba(255,255,255,0.35);
+    border-top-color: #FFFFFF;
+    border-radius: 50%;
+    animation: saveSpin 0.75s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes saveSpin { to { transform: rotate(360deg); } }
+  .save-retry-btn {
+    border: none;
+    background: #FFFFFF;
+    color: #991B1B;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .tr-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid #C6DFF6;
+  }
+  .tr-bar-lbl { font-size: 12px; font-weight: 700; color: var(--primary-dark); display: flex; align-items: center; gap: 6px; }
+  .tr-btn {
+    border: none;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .tr-btn:disabled { opacity: 0.65; cursor: wait; }
+  .tr-result-box {
+    margin-bottom: 12px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: #F0F9FF;
+    border: 1.5px solid #BAE6FD;
+    color: #0F172A;
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+  }
+  .tr-result-head {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dd-fix-bar {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .dd-fix-status {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  body.large-text .tr-result-box { font-size: 16px; }
+  body.large-text .hdr-large-btn { font-size: 13px; padding: 0 10px; }
+
   /* Enhanced Themed Segment Control for 근무 달력 (연한 하늘색) / 연차 현황 (연한 연두색) */
   .seg-wrap.seg-my-themed {
     background: #FFFFFF;
@@ -2390,6 +2526,7 @@
       </button>
     </div>
     <div class="header-right">
+      <button type="button" class="hdr-large-btn tap" id="hdr-large-btn" onclick="toggleLargeText()" title="큰 글씨 모드">가+</button>
       <div class="lang-select-wrap">
         <select class="lang-select" id="lang-select" onchange="setLang(this.value)" aria-label="Language">
           <option value="ko">🇰🇷 한</option>
@@ -2701,6 +2838,7 @@
         <button type="button" class="chip tap active" id="chip-st-all" data-sf="ALL" onclick="setStatusFilter('ALL',this)" data-i18n="fAll">전체</button>
         <button type="button" class="chip tap" onclick="setStatusFilter('LEAVE',this)" data-i18n="fLeave">연차</button>
         <button type="button" class="chip tap" onclick="setStatusFilter('UNIFORM',this)" data-i18n="fUniform">위생복</button>
+        <button type="button" class="chip tap" id="chip-st-attfix" data-sf="ATT_FIX" onclick="setStatusFilter('ATT_FIX',this)" data-i18n="fAttFix">출퇴근 정정</button>
         <button type="button" class="chip tap" onclick="setStatusFilter('PENDING',this)" data-i18n="fPending">진행중</button>
         <button type="button" class="chip tap" onclick="setStatusFilter('DONE',this)" data-i18n="fDone">완료</button>
       </div>
@@ -2769,7 +2907,11 @@
               <button type="button" class="cal-nav-btn tap" id="cal-next-btn" onclick="shiftWorkMonth(1)" aria-label="Next Month"><i data-lucide="chevron-right"></i></button>
               <span class="badge b-amber" id="my-past-month-badge" style="display:none;" data-i18n="pastMonthTag">지난달 기록</span>
             </div>
-            <span style="font-size:11.5px; color:var(--ink-3); font-weight:600;" data-i18n="tapDayHint">날짜를 눌러 상세 확인</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button type="button" class="btn btn-soft btn-sm tap" style="padding:5px 10px; font-size:11.5px; border-radius:9px;" onclick="openAttFixModal()">
+                <i data-lucide="clock-alert" style="width:13px;height:13px;"></i><span data-i18n="btnAttFixShort">미태그 정정</span>
+              </button>
+            </div>
           </div>
           <div class="cal-grid" id="my-wk-cal"></div>
           <div class="cal-legend">
@@ -2944,7 +3086,8 @@
       <div class="modal-title" id="mn-title">-</div>
       <button type="button" class="modal-x tap" onclick="closeModal('modal-notice')"><i data-lucide="x"></i></button>
     </div>
-    <div id="mn-meta" style="display:flex; gap:6px; align-items:center; margin-bottom:14px; font-size:12px; color:var(--ink-3);"></div>
+    <div id="mn-meta" style="display:flex; gap:6px; align-items:center; margin-bottom:12px; font-size:12px; color:var(--ink-3);"></div>
+    <div id="mn-tr-wrap"></div>
     <div id="mn-body" style="font-size:14.5px; color:var(--ink); white-space:pre-wrap; line-height:1.7;"></div>
   </div>
 </div>
@@ -3000,6 +3143,7 @@
     </div>
     <input type="hidden" id="mt-id">
     <div id="mt-media"></div>
+    <div id="mt-tr-wrap"></div>
     <div id="mt-desc" style="font-size:14px; color:var(--ink-2); white-space:pre-wrap; line-height:1.65; margin-bottom:16px;"></div>
     <div style="border-top:1px solid var(--line); padding-top:16px;" class="form-stack">
       <div class="form-row-2">
@@ -3128,6 +3272,55 @@
   </div>
 </div>
 
+<!-- ==================== v6.5 STEP 2: ATTENDANCE MISSING-TAG CORRECTION MODAL ==================== -->
+<div class="modal-mask" id="modal-att-fix" onclick="if(event.target===this) closeModal('modal-att-fix')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title" data-i18n="afTitle">출퇴근 미태그 정정 요청</div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-att-fix')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="form-stack">
+      <div id="af-user-pill" style="padding:10px 13px; border-radius:12px; background:var(--green-soft); color:var(--green); font-size:13px; font-weight:800;"></div>
+      <div class="form-row-2">
+        <div class="field"><label data-i18n="afDate">대상 일자</label><input type="date" id="af-date"></div>
+        <div class="field">
+          <label data-i18n="afType">정정 유형</label>
+          <select id="af-type">
+            <option value="출근누락">출근 미태그 (출근 누락)</option>
+            <option value="퇴근누락">퇴근 미태그 (퇴근 누락)</option>
+            <option value="출퇴근정정">출근 · 퇴근 모두 정정</option>
+            <option value="출근확인(미태그)">정상 출근 (카드 미지참)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="afQuickTime">근무 시간 빠른 선택</label>
+        <div class="chip-row">
+          <button type="button" class="chip tap" onclick="setIdxAfPreset('08:00','17:00')">08:00~17:00</button>
+          <button type="button" class="chip tap" onclick="setIdxAfPreset('07:30','16:30')">07:30~16:30</button>
+          <button type="button" class="chip tap" onclick="setIdxAfPreset('09:00','18:00')">09:00~18:00</button>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="field"><label data-i18n="afIn">실제 출근 시각</label><input type="text" id="af-in" placeholder="08:00" maxlength="5"></div>
+        <div class="field"><label data-i18n="afOut">실제 퇴근 시각</label><input type="text" id="af-out" placeholder="17:00" maxlength="5"></div>
+      </div>
+      <div class="field">
+        <label data-i18n="lblReason">사유</label>
+        <div class="chip-row" style="margin-bottom:4px;">
+          <button type="button" class="chip tap" onclick="setVal('af-reason','카드 미지참')" data-i18n="afRs1">카드 미지참</button>
+          <button type="button" class="chip tap" onclick="setVal('af-reason','단말기 인식 오류')" data-i18n="afRs2">단말기 오류</button>
+          <button type="button" class="chip tap" onclick="setVal('af-reason','외근·출장 근무')" data-i18n="afRs3">외근·출장</button>
+        </div>
+        <input type="text" id="af-reason" value="카드 미지참">
+      </div>
+      <button type="button" class="btn btn-green btn-full tap tap-light" id="btn-submit-attfix" onclick="submitIdxAttFix()" data-i18n="afSubmit">정정 요청 보내기 (반장 → 총무)</button>
+    </div>
+  </div>
+</div>
+
+<div class="save-status-bar" id="save-status-bar" role="status" aria-live="polite"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -3363,7 +3556,8 @@ function buildDemoData() {
         dueDate:'2026-12-31', status:'게시중'
       }
     ],
-    completions: []
+    completions: [],
+    attFixes: []
   };
 }
 
@@ -3381,7 +3575,7 @@ const I18N = {
     lblProxy:'반장 대리 신청', lblProxyBy:'대리 신청자 (반장)', lblItems:'품목 · 사이즈 · 수량', add:'추가',
     uWear:'노후·교체', uNew:'신규입사', uSize:'사이즈 변경', uAdd:'추가 지급',
     btnSubmitUni:'위생복 신청하기', statusTitle:'진행현황',
-    fMy:'내 신청만', fAll:'전체', fLeave:'연차', fUniform:'위생복', fPending:'진행중', fDone:'완료',
+    fMy:'내 신청만', fAll:'전체', fLeave:'연차', fUniform:'위생복', fAttFix:'출퇴근 정정', fPending:'진행중', btnAttFixShort:'미태그 정정', afTitle:'출퇴근 미태그 정정 요청', afDate:'대상 일자', afType:'정정 유형', afQuickTime:'근무 시간 빠른 선택', afIn:'실제 출근 시각', afOut:'실제 퇴근 시각', afRs1:'카드 미지참', afRs2:'단말기 오류', afRs3:'외근·출장', afSubmit:'정정 요청 보내기 (반장 → 총무)', fDone:'완료',
     myLoginTitle:'본인 확인', lblDob:'비밀번호 (초기: 생년월일 6자리)', rememberMe:'이 기기에서 내 정보 기억하기',
     changePwBtn:'비밀번호 변경', pwModalTitle:'개인 비밀번호 변경', lblCurrPw:'현재 비밀번호',
     lblNewPw:'새 비밀번호 (숫자 4~6자리)', lblNewPw2:'새 비밀번호 확인', btnSavePw:'비밀번호 저장',
@@ -3412,7 +3606,7 @@ const I18N = {
     lblProxy:'Team leader proxy', lblProxyBy:'Proxy Leader Name', lblItems:'Item · Size · Qty', add:'Add',
     uWear:'Replace', uNew:'New Hire', uSize:'Size Change', uAdd:'Additional',
     btnSubmitUni:'Submit Uniform', statusTitle:'Status',
-    fMy:'My Only', fAll:'All', fLeave:'Leave', fUniform:'Uniform', fPending:'Active', fDone:'Done',
+    fMy:'My Only', fAll:'All', fLeave:'Leave', fUniform:'Uniform', fAttFix:'Clock Fix', fPending:'Active', btnAttFixShort:'Clock Fix', afTitle:'Clock-in/out Correction', afDate:'Date', afType:'Type', afQuickTime:'Quick Shift Preset', afIn:'Actual Clock-In', afOut:'Actual Clock-Out', afRs1:'Forgot Card', afRs2:'Scanner Error', afRs3:'Outside Work', afSubmit:'Submit Correction Request', fDone:'Done',
     myLoginTitle:'Verify Identity', lblDob:'Password (Default: Birth YYMMDD)', rememberMe:'Remember me on this phone',
     changePwBtn:'Change PW', pwModalTitle:'Change Password', lblCurrPw:'Current Password',
     lblNewPw:'New Password (4-6 digits)', lblNewPw2:'Confirm New Password', btnSavePw:'Save Password',
@@ -3443,7 +3637,7 @@ const I18N = {
     lblProxy:'लिडर मार्फत निवेदन', lblProxyBy:'निवेदन गर्ने लिडर', lblItems:'सामान · साइज · संख्या', add:'थप्नुहोस्',
     uWear:'पुरानो/च्यातिएको', uNew:'नयाँ कर्मचारी', uSize:'साइज परिवर्तन', uAdd:'थप माग',
     btnSubmitUni:'युनिफर्म निवेदन पठाउनुहोस्', statusTitle:'प्रगति अवस्था',
-    fMy:'मेरो मात्र', fAll:'सबै', fLeave:'बिदा', fUniform:'युनिफर्म', fPending:'बाँकी', fDone:'पूरा भयो',
+    fMy:'मेरो मात्र', fAll:'सबै', fLeave:'बिदा', fUniform:'युनिफर्म', fAttFix:'समय सुधार', fPending:'बाँकी', btnAttFixShort:'समय सुधार', afTitle:'हाजिरी समय सुधार निवेदन', afDate:'मिति', afType:'प्रकार', afQuickTime:'कामको समय छान्नुहोस्', afIn:'आएको समय', afOut:'गएको समय', afRs1:'कार्ड बिर्सें', afRs2:'मेसिन समस्या', afRs3:'बाहिर काम', afSubmit:'सुधार निवेदन पठाउनुहोस्', fDone:'पूरा भयो',
     myLoginTitle:'परिचय प्रमाणीकरण', lblDob:'पासवर्ड (सुरुमा: जन्ममिति ६ अंक)', rememberMe:'यो फोनमा मलाई सम्झनुहोस्',
     changePwBtn:'पासवर्ड परिवर्तन', pwModalTitle:'पासवर्ड परिवर्तन', lblCurrPw:'हालको पासवर्ड',
     lblNewPw:'नयाँ पासवर्ड (४-६ अंक)', lblNewPw2:'नयाँ पासवर्ड पुन: लेख्नुहोस्', btnSavePw:'पासवर्ड सुरक्षित गर्नुहोस्',
@@ -3474,7 +3668,7 @@ const I18N = {
     lblProxy:'Tổ trưởng đăng ký hộ', lblProxyBy:'Tổ trưởng đăng ký hộ', lblItems:'Mục · Cỡ · SL', add:'Thêm',
     uWear:'Thay mới/Hỏng', uNew:'Nhân viên mới', uSize:'Đổi cỡ', uAdd:'Cấp thêm',
     btnSubmitUni:'Gửi đơn đồng phục', statusTitle:'Trạng thái đơn',
-    fMy:'Chỉ của tôi', fAll:'Tất cả', fLeave:'Nghỉ phép', fUniform:'Đồng phục', fPending:'Đang xử lý', fDone:'Hoàn tất',
+    fMy:'Chỉ của tôi', fAll:'Tất cả', fLeave:'Nghỉ phép', fUniform:'Đồng phục', fAttFix:'Sửa công', fPending:'Đang xử lý', btnAttFixShort:'Sửa thẻ', afTitle:'Yêu cầu sửa giờ chấm công', afDate:'Ngày', afType:'Loại sửa', afQuickTime:'Chọn nhanh ca làm', afIn:'Giờ vào thực tế', afOut:'Giờ ra thực tế', afRs1:'Quên thẻ', afRs2:'Lỗi máy quét', afRs3:'Công tác ngoài', afSubmit:'Gửi yêu cầu sửa công', fDone:'Hoàn tất',
     myLoginTitle:'Xác minh danh tính', lblDob:'Mật khẩu (Mặc định: Ngày sinh 6 số)', rememberMe:'Ghi nhớ trên máy này',
     changePwBtn:'Đổi mật khẩu', pwModalTitle:'Đổi mật khẩu cá nhân', lblCurrPw:'Mật khẩu hiện tại',
     lblNewPw:'Mật khẩu mới (4-6 số)', lblNewPw2:'Nhập lại mật khẩu mới', btnSavePw:'Lưu mật khẩu',
@@ -3515,7 +3709,8 @@ function buildEmptyData() {
     notices: [],
     suggestions: [],
     trainings: [],
-    completions: []
+    completions: [],
+    attFixes: []
   };
 }
 
@@ -3906,6 +4101,11 @@ function applyLargeTextUI() {
   document.body.classList.toggle('large-text', Boolean(app.largeText));
   const el = document.getElementById('dr-large-toggle');
   if (el) el.classList.toggle('on', Boolean(app.largeText));
+  const hdrBtn = document.getElementById('hdr-large-btn');
+  if (hdrBtn) {
+    hdrBtn.classList.toggle('on', Boolean(app.largeText));
+    hdrBtn.textContent = app.largeText ? (app.lang === 'ko' ? '가+ 켬' : 'A+ ON') : (app.lang === 'ko' ? '가+' : 'A+');
+  }
 }
 function toggleLargeText() {
   app.largeText = !app.largeText;
@@ -3946,6 +4146,7 @@ function setLang(lang) {
   document.querySelectorAll('#uni-rows-box .u-item').forEach(s => {
     Array.from(s.options).forEach(opt => { opt.textContent = trUniItem(opt.value); });
   });
+  applyLargeTextUI();
   updateTodayDate();
   renderAllSigTriggers();
   updateIdentityGuards();
@@ -4035,6 +4236,7 @@ function tryFastBootFromLiveCache() {
     app.data.suggestions = Array.isArray(d.suggestions) ? d.suggestions : [];
     app.data.trainings = Array.isArray(d.trainings) ? d.trainings : [];
     app.data.completions = Array.isArray(d.completions) ? d.completions : [];
+    app.data.attFixes = Array.isArray(d.attFixes) ? d.attFixes : [];
     populateDepts();
     restoreRememberedUser();
     if (!app.user) {
@@ -4142,17 +4344,71 @@ function dedupRecordsByMonth_(byMonth) {
   return out;
 }
 
-async function syncFromServer(notify=false) {
+let _writeQueueCount = 0;
+let _writeEpoch = 0;
+let _syncAfterWriteTimer = null;
+let _saveStatusHideTimer = null;
+let _failedWrites = [];
+
+function getSaveMsg_(kind) {
+  const m = {
+    ko: { saving:'구글 시트에 저장 중...', saved:'저장 완료', error:'저장 실패', retry:'다시 전송', leave:'저장이 진행 중입니다. 잠시 후 닫아주세요.' },
+    en: { saving:'Saving to server...', saved:'Saved', error:'Save failed', retry:'Retry', leave:'Saving in progress. Please wait.' },
+    ne: { saving:'सुरक्षित गर्दैछ...', saved:'सुरक्षित भयो', error:'असफल भयो', retry:'पुन: पठाउनुहोस्', leave:'डाटा सुरक्षित हुँदैछ।' },
+    vi: { saving:'Đang lưu dữ liệu...', saved:'Đã lưu thành công', error:'Lưu thất bại', retry:'Gửi lại', leave:'Đang lưu dữ liệu, vui lòng đợi.' }
+  };
+  return (m[app.lang] || m.ko)[kind];
+}
+
+function renderSaveStatus_(state) {
+  const el = document.getElementById('save-status-bar');
+  if (!el) return;
+  clearTimeout(_saveStatusHideTimer);
+  if (state === 'hide') { el.className = 'save-status-bar'; el.innerHTML = ''; return; }
+  if (state === 'saving') {
+    el.className = 'save-status-bar show saving';
+    el.innerHTML = `<span class="save-spin"></span><span>${esc(getSaveMsg_('saving'))}</span>`;
+  } else if (state === 'saved') {
+    el.className = 'save-status-bar show saved';
+    el.innerHTML = `<span>✓ ${esc(getSaveMsg_('saved'))}</span>`;
+    _saveStatusHideTimer = setTimeout(() => {
+      if (_writeQueueCount === 0 && _failedWrites.length === 0) renderSaveStatus_('hide');
+    }, 2000);
+  } else if (state === 'error') {
+    el.className = 'save-status-bar show error';
+    el.innerHTML = `<span>⚠ ${esc(getSaveMsg_('error'))}</span><button type="button" class="save-retry-btn" onclick="retryFailedWrites_()">${esc(getSaveMsg_('retry'))}</button>`;
+  }
+}
+
+function retryFailedWrites_() {
+  if (!_failedWrites.length) { renderSaveStatus_('hide'); return; }
+  const batch = _failedWrites.slice();
+  _failedWrites = [];
+  batch.forEach(p => postToServer(p));
+}
+
+window.addEventListener('beforeunload', e => {
+  if (_writeQueueCount > 0 || _failedWrites.length > 0) {
+    e.preventDefault();
+    e.returnValue = getSaveMsg_('leave');
+  }
+});
+
+async function syncFromServer(notify=false, forceNoCache=false) {
   if (!app.apiUrl) {
     app.isOnline = false; updateSyncUi();
     if (notify) showToast(L('sampleSync'));
     return;
   }
+  if (!notify && !forceNoCache && _writeQueueCount > 0) return;
+  const reqEpoch = _writeEpoch;
   try {
-    const syncUrl = app.apiUrl + (app.apiUrl.includes('?') ? '&' : '?') + 'lite=1' + (notify ? '&nocache=1' : '');
+    const useNoCache = Boolean(notify || forceNoCache);
+    const syncUrl = app.apiUrl + (app.apiUrl.includes('?') ? '&' : '?') + 'lite=1' + (useNoCache ? '&nocache=1' : '');
     const res = await fetch(syncUrl, { cache: 'no-store' });
     const j = await res.json();
     if (j && j.ok) {
+      if (!notify && (reqEpoch !== _writeEpoch || _writeQueueCount > 0)) return;
       app.isOnline = true;
       app.data.config = parseCfg(j.config);
       if (Array.isArray(j.employees) && j.employees.length) app.data.employees = j.employees.map(normalizeEmpTuple_);
@@ -4172,6 +4428,7 @@ async function syncFromServer(notify=false) {
       app.data.suggestions = Array.isArray(j.suggestions) ? j.suggestions : [];
       app.data.trainings = Array.isArray(j.trainings) ? j.trainings : [];
       app.data.completions = Array.isArray(j.completions) ? j.completions : [];
+      app.data.attFixes = Array.isArray(j.attFixes) ? j.attFixes : [];
       populateDepts();
       restoreRememberedUser();
       renderAll();
@@ -4192,10 +4449,42 @@ async function syncFromServer(notify=false) {
   }
 }
 
-function postToServer(payload) {
-  if (!app.apiUrl) { saveDemoCache(); return; }
-  fetch(app.apiUrl, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) })
-    .then(() => setTimeout(() => syncFromServer(false), 1800)).catch(()=>{});
+async function postToServer(payload) {
+  if (!app.apiUrl) { saveDemoCache(); return { ok: true, demo: true }; }
+  _writeEpoch++;
+  _writeQueueCount++;
+  clearTimeout(_syncAfterWriteTimer);
+  renderSaveStatus_('saving');
+  try {
+    const res = await fetch(app.apiUrl, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const rawTxt = await res.text();
+    let j = null;
+    try { j = JSON.parse(rawTxt); } catch (parseErr) {}
+    if (j && j.ok) {
+      _writeQueueCount = Math.max(0, _writeQueueCount - 1);
+      app.isOnline = true;
+      updateSyncUi();
+      if (_writeQueueCount === 0) {
+        renderSaveStatus_(_failedWrites.length ? 'error' : 'saved');
+        const doneEpoch = _writeEpoch;
+        _syncAfterWriteTimer = setTimeout(() => {
+          if (_writeQueueCount === 0 && doneEpoch === _writeEpoch) syncFromServer(false, true);
+        }, 450);
+      }
+      return j;
+    }
+    throw new Error((j && j.error) ? j.error : `HTTP ${res.status}`);
+  } catch (err) {
+    _writeQueueCount = Math.max(0, _writeQueueCount - 1);
+    _failedWrites.push(payload);
+    renderSaveStatus_('error');
+    return { ok: false, error: String(err) };
+  }
 }
 
 function saveApiUrl() {
@@ -5276,11 +5565,229 @@ function submitSuggestion() {
   document.getElementById('sug-title').value=''; document.getElementById('sug-content').value='';
   renderSuggestions(); showToast(L('sugSent'));
 }
+
+// ==================== v6.5 STEP 2: INLINE MULTILINGUAL TRANSLATION FOR NOTICES / TRAINING / REPLIES ====================
+const _trCache = {};
+const _trTexts = {};
+let _trSeq = 0;
+
+function getTranslateTargetLang_() {
+  return app.lang === 'ko' ? 'en' : app.lang;
+}
+
+function getTranslateLabel_() {
+  return {
+    ko: { bar:'외국어 번역 (English)', btn:'영어로 번역', loading:'번역 중...', done:'번역 완료', orig:'번역 닫기', web:'구글 번역 열기' },
+    en: { bar:'Read in English', btn:'Translate to EN', loading:'Translating...', done:'English Translation', orig:'Hide', web:'Open Google Translate' },
+    ne: { bar:'नेपालीमा पढ्नुहोस्', btn:'नेपाली अनुवाद', loading:'अनुवाद हुँदैछ...', done:'नेपाली अनुवाद', orig:'लुकाउनुहोस्', web:'Google Translate' },
+    vi: { bar:'Đọc bằng Tiếng Việt', btn:'Dịch sang Tiếng Việt', loading:'Đang dịch...', done:'Bản dịch Tiếng Việt', orig:'Ẩn', web:'Mở Google Dịch' }
+  }[app.lang] || { bar:'Translate', btn:'Translate', loading:'...', done:'Translated', orig:'Hide', web:'Google Translate' };
+}
+
+function buildTranslateBarHTML_(boxId, rawText, compact = false) {
+  if (!rawText || !String(rawText).trim()) return '';
+  if (app.lang === 'ko') return '';
+  const tid = 'tr_src_' + (++_trSeq);
+  _trTexts[tid] = String(rawText).trim();
+  const tl = getTranslateLabel_();
+  if (compact) {
+    return `<div style="margin-top:7px;"><button type="button" class="tr-btn tap tap-light" style="padding:4px 9px; font-size:11px;" onclick="runInlineTranslate_('${boxId}','${tid}',this)">🌐 ${esc(tl.btn)}</button><div id="${boxId}" style="margin-top:6px;"></div></div>`;
+  }
+  return `
+    <div class="tr-bar">
+      <span class="tr-bar-lbl">🌐 ${esc(tl.bar)}</span>
+      <button type="button" class="tr-btn tap tap-light" onclick="runInlineTranslate_('${boxId}','${tid}',this)">${esc(tl.btn)}</button>
+    </div>
+    <div id="${boxId}"></div>
+  `;
+}
+
+async function fetchGoogleTranslateText_(text, targetLang) {
+  const clean = String(text || '').trim();
+  if (!clean) return '';
+  const cacheKey = targetLang + '|' + clean;
+  if (_trCache[cacheKey]) return _trCache[cacheKey];
+  const chunks = [];
+  let rem = clean;
+  while (rem.length > 900) {
+    let cut = rem.lastIndexOf('\n', 900);
+    if (cut < 300) cut = 900;
+    chunks.push(rem.slice(0, cut));
+    rem = rem.slice(cut);
+  }
+  if (rem) chunks.push(rem);
+  const parts = [];
+  for (let i = 0; i < chunks.length; i++) {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ko&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(chunks[i])}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const out = Array.isArray(data && data[0]) ? data[0].map(seg => seg && seg[0] ? seg[0] : '').join('') : '';
+    parts.push(out);
+  }
+  const joined = parts.join('');
+  if (joined) _trCache[cacheKey] = joined;
+  return joined;
+}
+
+async function runInlineTranslate_(boxId, srcId, btnEl) {
+  const box = document.getElementById(boxId);
+  const text = _trTexts[srcId] || '';
+  if (!box || !text) return;
+  const tl = getTranslateLabel_();
+  const targetLang = getTranslateTargetLang_();
+  if (box.dataset.shown === '1') {
+    box.innerHTML = '';
+    box.dataset.shown = '0';
+    if (btnEl) btnEl.textContent = (btnEl.textContent.includes('🌐') ? '🌐 ' : '') + tl.btn;
+    return;
+  }
+  if (btnEl) { btnEl.disabled = true; btnEl.textContent = tl.loading; }
+  try {
+    const translated = await fetchGoogleTranslateText_(text, targetLang);
+    if (!translated) throw new Error('empty');
+    box.innerHTML = `<div class="tr-result-box"><div class="tr-result-head"><span>🌐 ${esc(tl.done)}</span></div><div>${esc(translated)}</div></div>`;
+    box.dataset.shown = '1';
+    if (btnEl) { btnEl.disabled = false; btnEl.textContent = tl.orig; }
+  } catch (e) {
+    const fallbackUrl = `https://translate.google.com/?sl=ko&tl=${encodeURIComponent(targetLang)}&text=${encodeURIComponent(text.slice(0, 1800))}&op=translate`;
+    box.innerHTML = `<div class="tr-result-box"><a href="${fallbackUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm tap tap-light" style="text-decoration:none;">🌐 ${esc(tl.web)}</a></div>`;
+    box.dataset.shown = '1';
+    if (btnEl) { btnEl.disabled = false; btnEl.textContent = tl.orig; }
+  }
+}
+
+// ==================== v6.5 STEP 2: ATTENDANCE MISSING-TAG CORRECTION (EMPLOYEE PORTAL) ====================
+function getMyMissingTagDates_(empName) {
+  if (!empName) return [];
+  const ym = getLatestDataYm();
+  const [yr, mo] = ym.split('-').map(Number);
+  const recs = getRecordsMapForYm(ym)[empName] || [];
+  const fixedSet = new Set((app.data.attFixes || []).filter(f => f.name === empName).map(f => String(f.date || '').slice(0, 10)));
+  const out = [];
+  recs.forEach(r => {
+    const d = Number(r[0] || 0);
+    if (d <= 0) return;
+    const inS = String(r[1] || '').trim(), outS = String(r[2] || '').trim();
+    const tot = Number(r[3] || 0), lv = Number(r[6] || 0), st = String(r[7] || '').trim();
+    if (lv >= 8) return;
+    const isMissing = st.includes('미태그') || (tot > 0 && (!inS || !outS)) || ((inS && !outS) || (!inS && outS));
+    if (!isMissing) return;
+    const iso = `${yr}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    if (!fixedSet.has(iso)) {
+      out.push({ iso, day: d, inS, outS, missingType: (!inS && outS) ? '출근누락' : ((inS && !outS) ? '퇴근누락' : '출퇴근정정') });
+    }
+  });
+  return out.sort((a, b) => b.iso.localeCompare(a.iso));
+}
+
+function openAttFixModal(prefillDate = '', prefillType = '', prefillIn = '', prefillOut = '') {
+  if (!app.user) {
+    showToast(L('loginFirstMy'));
+    switchNav('view-my');
+    return;
+  }
+  const emp = app.data.employees.find(e => e[1] === app.user);
+  if (!emp) return;
+  document.getElementById('af-user-pill').textContent = `${emp[2]} · ${emp[1]}`;
+  const d = new Date();
+  const todayIso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const targetDate = prefillDate || todayIso;
+  document.getElementById('af-date').value = targetDate;
+
+  // Auto-detect missing side if prefillDate matches a record
+  let autoType = prefillType || '출근누락';
+  let autoIn = prefillIn || '08:00';
+  let autoOut = prefillOut || '17:00';
+  if (prefillDate && !prefillType) {
+    const ym = prefillDate.slice(0, 7);
+    const dn = Number(prefillDate.slice(8, 10));
+    const rec = (getRecordsMapForYm(ym)[app.user] || []).find(r => Number(r[0]) === dn);
+    if (rec) {
+      const rIn = String(rec[1] || '').trim(), rOut = String(rec[2] || '').trim();
+      if (rIn && !rOut) { autoType = '퇴근누락'; autoIn = rIn; autoOut = '17:00'; }
+      else if (!rIn && rOut) { autoType = '출근누락'; autoIn = '08:00'; autoOut = rOut; }
+      else if (rIn && rOut) { autoType = '출퇴근정정'; autoIn = rIn; autoOut = rOut; }
+      else { autoType = '출근확인(미태그)'; autoIn = '08:00'; autoOut = '17:00'; }
+    }
+  }
+  document.getElementById('af-type').value = autoType;
+  document.getElementById('af-in').value = autoIn;
+  document.getElementById('af-out').value = autoOut;
+  document.getElementById('af-reason').value = '카드 미지참';
+  openModal('modal-att-fix');
+}
+
+function setIdxAfPreset(inT, outT) {
+  document.getElementById('af-in').value = inT;
+  document.getElementById('af-out').value = outT;
+}
+
+function submitIdxAttFix() {
+  if (!app.user) return;
+  const emp = app.data.employees.find(e => e[1] === app.user);
+  if (!emp) return;
+  const date = document.getElementById('af-date').value;
+  const fixType = document.getElementById('af-type').value;
+  const reqIn = document.getElementById('af-in').value.trim();
+  const reqOut = document.getElementById('af-out').value.trim();
+  const reason = document.getElementById('af-reason').value.trim() || '카드 미지참';
+  if (!date) { showToast(L('fillReq')); return; }
+  if (!lockSubmit('attFix', 'btn-submit-attfix')) return;
+
+  if (!app.data.attFixes) app.data.attFixes = [];
+  const item = {
+    id: nextDocNo('AF', app.data.attFixes),
+    createdAt: nowStr(),
+    dept: emp[2] || '',
+    code: emp[0] || '',
+    name: emp[1],
+    date,
+    fixType,
+    reqIn,
+    reqOut,
+    reason,
+    channel: '직원앱',
+    leaderOk: false,
+    leaderAt: '',
+    leaderBy: '',
+    adminOk: false,
+    adminAt: '',
+    note: ''
+  };
+  app.data.attFixes.unshift(item);
+  postToServer({ action: 'SUBMIT_ATT_FIX', attFix: item, applyToWork: false });
+  closeModal('modal-att-fix');
+  renderAll();
+  if (app.user) renderMyDash();
+  const msg = {
+    ko: `${date} 출퇴근 정정 요청이 접수되었습니다.`,
+    en: `Clock correction submitted for ${date}.`,
+    ne: `${date} हाजिरी समय सुधार निवेदन पठाइयो।`,
+    vi: `Đã gửi yêu cầu sửa công ngày ${date}.`
+  }[app.lang] || `${date} 출퇴근 정정 요청이 접수되었습니다.`;
+  showToast(msg);
+}
+
+function cancelMyAttFix(id) {
+  const f = (app.data.attFixes || []).find(x => x.id === id);
+  if (!f) return;
+  if (f.leaderOk || f.adminOk) { showToast(L('cannotCancel')); return; }
+  if (!confirm(L('confirmCancel', { nm: f.name }))) return;
+  app.data.attFixes = (app.data.attFixes || []).filter(x => x.id !== id);
+  postToServer({ action: 'DELETE_ATT_FIX', id });
+  renderAll();
+  if (app.user) renderMyDash();
+  showToast(L('cancelled'));
+}
+
 function openTrainingModal(id) {
   const tr = app.data.trainings.find(x=>x.id===id); if (!tr) return;
   document.getElementById('mt-id').value = tr.id;
   document.getElementById('mt-title').textContent = tr.title;
   document.getElementById('mt-desc').textContent = tr.description || '';
+  const mtTrWrap = document.getElementById('mt-tr-wrap');
+  if (mtTrWrap) mtTrWrap.innerHTML = buildTranslateBarHTML_('mt-tr-res', (tr.title || '') + '\n\n' + (tr.description || ''), false);
   const m = document.getElementById('mt-media'); m.innerHTML = '';
   if (tr.mediaUrl) {
     const yt = tr.mediaUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
@@ -5314,7 +5821,9 @@ function renderAll() {
 
 function updateBadges() {
   const myOrAll = app.user ? app.data.requests.filter(r => r.name === app.user) : app.data.requests;
-  const pend = myOrAll.filter(r => r.kind==='UNIFORM' ? !(r.leaderOk&&r.adminOk&&r.receiptOk) : !(r.leaderOk&&r.adminOk&&hasReqSig_(r))).length;
+  const myFixes = app.user ? (app.data.attFixes || []).filter(f => f.name === app.user) : (app.data.attFixes || []);
+  const pend = myOrAll.filter(r => r.kind==='UNIFORM' ? !(r.leaderOk&&r.adminOk&&r.receiptOk) : !(r.leaderOk&&r.adminOk&&hasReqSig_(r))).length
+    + myFixes.filter(f => !f.adminOk).length;
   const b = document.getElementById('nav-badge');
   b.style.display = pend > 0 ? 'flex' : 'none'; b.textContent = pend > 99 ? '99+' : pend;
   const drSt = document.getElementById('dr-status-cnt');
@@ -5444,32 +5953,69 @@ function renderHome() {
   const scopedReqs = app.user ? app.data.requests.filter(r => r.name === app.user) : app.data.requests;
   const waitRec = scopedReqs.filter(r => r.kind==='UNIFORM' && r.adminOk && !r.receiptOk);
   const waitPostSig = scopedReqs.filter(r => r.kind==='LEAVE' && !hasReqSig_(r));
+  const missingTags = app.user ? getMyMissingTagDates_(app.user) : [];
+  const unreadReqTr = app.user
+    ? app.data.trainings.filter(t => t.status !== '종료' && t.required && !app.data.completions.some(c => c.trainingId === t.id && c.name === app.user))
+    : [];
   const aw = document.getElementById('home-alert-wrap');
   const alertHtml = [];
+  const whoPrefix = app.user ? (app.lang === 'ko' ? `${esc(app.user)}님, ` : `${esc(app.user)}: `) : '';
+
+  if (waitRec.length) {
+    const rcTxt = {
+      ko: `${whoPrefix}신청하신 위생복이 준비되었습니다 (수령 서명 ${waitRec.length}건)`,
+      en: `${whoPrefix}Uniform ready for pickup (Sign ${waitRec.length})`,
+      ne: `${whoPrefix}युनिफर्म तयार छ (हस्ताक्षर ${waitRec.length})`,
+      vi: `${whoPrefix}Đồng phục đã sẵn sàng (Ký nhận ${waitRec.length})`
+    }[app.lang] || `${whoPrefix}신청하신 위생복이 준비되었습니다`;
+    const rcClick = (app.user && waitRec.length === 1) ? `openReceiptModal('${esc(waitRec[0].id)}')` : `switchNav('view-status')`;
+    alertHtml.push(`
+      <button type="button" class="alert-row tap tap-light" style="margin-bottom:8px;" onclick="${rcClick}">
+        <span class="alert-row-left"><span class="alert-dot"></span><span>${rcTxt}</span></span>
+        <i data-lucide="chevron-right" style="width:16px;height:16px;opacity:0.85;"></i>
+      </button>
+    `);
+  }
   if (waitPostSig.length) {
     const psTxt = {
-      ko: `대리등록 연차 본인 확인 서명 ${waitPostSig.length}건`,
-      en: `Proxy leave signature needed (${waitPostSig.length})`,
-      ne: `बिदा पुष्टि हस्ताक्षर बाँकी (${waitPostSig.length})`,
-      vi: `Cần ký xác nhận nghỉ phép (${waitPostSig.length})`
-    }[app.lang] || `대리등록 연차 본인 확인 서명 ${waitPostSig.length}건`;
+      ko: `${whoPrefix}대리등록 연차 본인 확인 서명 ${waitPostSig.length}건`,
+      en: `${whoPrefix}Proxy leave signature needed (${waitPostSig.length})`,
+      ne: `${whoPrefix}बिदा पुष्टि हस्ताक्षर बाँकी (${waitPostSig.length})`,
+      vi: `${whoPrefix}Cần ký xác nhận nghỉ phép (${waitPostSig.length})`
+    }[app.lang] || `${whoPrefix}대리등록 연차 본인 확인 서명 ${waitPostSig.length}건`;
+    const psClick = (app.user && waitPostSig.length === 1) ? `openLeavePostSigModal('${esc(waitPostSig[0].id)}')` : `switchNav('view-status')`;
     alertHtml.push(`
-      <button type="button" class="alert-row tap tap-light" style="background:linear-gradient(135deg,#D97706,#B45309); box-shadow:0 6px 18px rgba(180,83,9,0.22); margin-bottom:${waitRec.length?'8px':'14px'};" onclick="switchNav('view-status')">
+      <button type="button" class="alert-row tap tap-light" style="background:linear-gradient(135deg,#D97706,#B45309); box-shadow:0 6px 18px rgba(180,83,9,0.22); margin-bottom:8px;" onclick="${psClick}">
         <span class="alert-row-left"><span class="alert-dot" style="background:#FDE68A;"></span><span>${psTxt}</span></span>
         <i data-lucide="chevron-right" style="width:16px;height:16px;opacity:0.85;"></i>
       </button>
     `);
   }
-  if (waitRec.length) {
-    const rcTxt = {
-      ko: `위생복 수령 서명 ${waitRec.length}건`,
-      en: `Uniform receipt sign (${waitRec.length})`,
-      ne: `युनिफर्म बुझेको हस्ताक्षर (${waitRec.length})`,
-      vi: `Ký nhận đồng phục (${waitRec.length})`
-    }[app.lang] || `위생복 수령 서명 ${waitRec.length}건`;
+  if (missingTags.length) {
+    const mtTxt = {
+      ko: `${whoPrefix}출퇴근 미태그 기록 ${missingTags.length}건 (${missingTags[0].iso.slice(5).replace('-','/')}) — 정정 요청하기`,
+      en: `${whoPrefix}${missingTags.length} missing clock record(s) — Request fix`,
+      ne: `${whoPrefix}हाजिरी छुटेको ${missingTags.length} दिन — समय सुधार पठाउनुहोस्`,
+      vi: `${whoPrefix}Thiếu chấm công ${missingTags.length} ngày — Gửi yêu cầu sửa`
+    }[app.lang] || `${whoPrefix}출퇴근 미태그 기록 ${missingTags.length}건 — 정정 요청하기`;
     alertHtml.push(`
-      <button type="button" class="alert-row tap tap-light" onclick="switchNav('view-status')">
-        <span class="alert-row-left"><span class="alert-dot"></span><span>${rcTxt}</span></span>
+      <button type="button" class="alert-row tap tap-light" style="background:linear-gradient(135deg,#DC2626,#B91C1C); box-shadow:0 6px 18px rgba(185,28,28,0.2); margin-bottom:8px;" onclick="openAttFixModal('${esc(missingTags[0].iso)}')">
+        <span class="alert-row-left"><span class="alert-dot" style="background:#FECACA;"></span><span>${mtTxt}</span></span>
+        <i data-lucide="chevron-right" style="width:16px;height:16px;opacity:0.85;"></i>
+      </button>
+    `);
+  }
+  if (unreadReqTr.length) {
+    const trTxt = {
+      ko: `${whoPrefix}필수 안전·위생 교육 미이수 ${unreadReqTr.length}건 — 지금 이수하기`,
+      en: `${whoPrefix}${unreadReqTr.length} required safety training(s) pending`,
+      ne: `${whoPrefix}अनिवार्य सुरक्षा तालिम ${unreadReqTr.length} बाँकी`,
+      vi: `${whoPrefix}Còn ${unreadReqTr.length} bài đào tạo an toàn bắt buộc`
+    }[app.lang] || `${whoPrefix}필수 안전·위생 교육 미이수 ${unreadReqTr.length}건`;
+    const trClick = unreadReqTr.length === 1 ? `openTrainingModal('${esc(unreadReqTr[0].id)}')` : `openSubView('view-training')`;
+    alertHtml.push(`
+      <button type="button" class="alert-row tap tap-light" style="background:linear-gradient(135deg,#0B7A8C,#01508E); box-shadow:0 6px 18px rgba(1,80,142,0.2); margin-bottom:8px;" onclick="${trClick}">
+        <span class="alert-row-left"><span class="alert-dot" style="background:#BAE6FD;"></span><span>${trTxt}</span></span>
         <i data-lucide="chevron-right" style="width:16px;height:16px;opacity:0.85;"></i>
       </button>
     `);
@@ -5533,6 +6079,8 @@ function openNotice(id) {
       imgs.map((u, i) => `<img src="${esc(u)}" alt="공지 사진 ${i+1}" loading="lazy" style="width:100%; max-height:360px; object-fit:contain; border-radius:14px; background:var(--bg); border:1px solid var(--line);" onerror="this.style.display='none'">`).join('') +
       `</div>`
     : '';
+  const mnTrWrap = document.getElementById('mn-tr-wrap');
+  if (mnTrWrap) mnTrWrap.innerHTML = buildTranslateBarHTML_('mn-tr-res', (n.title || '') + '\n\n' + (bodyText || ''), false);
   document.getElementById('mn-body').innerHTML = imgsHtml + (bodyText ? `<div>${esc(bodyText)}</div>` : '');
   openModal('modal-notice');
 }
@@ -5555,10 +6103,38 @@ function setStatusFilter(f, btn) {
   renderStatusList();
 }
 
+function buildIdxAttFixCardHTML_(f) {
+  const isMine = (app.user && app.user === f.name);
+  const timeTxt = [f.reqIn ? `${L('thIn')} ${f.reqIn}` : '', f.reqOut ? `${L('thOut')} ${f.reqOut}` : ''].filter(Boolean).join(' · ');
+  const s2Cls = f.leaderOk ? 'done' : 'now';
+  const s2Txt = f.leaderOk ? (f.leaderBy ? `${f.leaderBy}✓` : L('stLeaderOk')) : L('stPending');
+  const s3Cls = f.adminOk ? 'done' : (f.leaderOk ? 'now' : '');
+  const s3Txt = f.adminOk ? L('stDone') : L('stFinalWait');
+  return `
+    <div class="req-card" style="border-left:4px solid var(--green);">
+      <div class="req-head">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="badge b-green">${esc(f.fixType || '출퇴근정정')}</span>
+          <span class="req-who">${esc(f.name)}</span>
+          <span style="font-size:12px;color:var(--ink-3);">${esc(f.dept)}</span>
+        </div>
+        <span style="font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;">${esc(f.id)} · ${esc((f.createdAt||'').slice(5,16))}</span>
+      </div>
+      <div class="req-sub"><b>${esc(f.date)}</b>${timeTxt ? ' · ' + esc(timeTxt) : ''} — ${esc(f.reason || '')}</div>
+      <div class="step-track">
+        <div class="st-pill done">${L('stApplied')}</div>
+        <div class="st-pill ${s2Cls}">${esc(s2Txt)}</div>
+        <div class="st-pill ${s3Cls}">${esc(s3Txt)}</div>
+      </div>
+      ${(isMine && !f.leaderOk && !f.adminOk) ? `<div class="req-foot"><button type="button" class="btn btn-sm tap" style="background:var(--red-soft);color:var(--red);" onclick="cancelMyAttFix('${esc(f.id)}')">${esc(I18N[app.lang].cancelBtn)}</button></div>` : ''}
+    </div>
+  `;
+}
+
 function renderStatusList() {
   syncStatusChipActive();
   const q = (document.getElementById('status-search')?.value||'').trim().toLowerCase();
-  const list = app.data.requests.filter(r => {
+  const list = app.statusFilter === 'ATT_FIX' ? [] : app.data.requests.filter(r => {
     const done = r.kind==='CERT' ? Boolean(r.adminOk) : (r.kind==='UNIFORM' ? (r.leaderOk&&r.adminOk&&r.receiptOk) : (r.leaderOk&&r.adminOk&&hasReqSig_(r)));
     if (app.statusFilter==='MY' && (!app.user || r.name !== app.user)) return false;
     if (app.statusFilter==='LEAVE' && r.kind!=='LEAVE') return false;
@@ -5568,10 +6144,19 @@ function renderStatusList() {
     if (q && !(String(r.name||'').toLowerCase().includes(q) || String(r.dept||'').toLowerCase().includes(q) || String(r.id||'').toLowerCase().includes(q))) return false;
     return true;
   });
+  const fixList = ['MY', 'ALL', 'ATT_FIX', 'PENDING', 'DONE'].includes(app.statusFilter)
+    ? (app.data.attFixes || []).filter(f => {
+        if (app.statusFilter==='MY' && (!app.user || f.name !== app.user)) return false;
+        if (app.statusFilter==='PENDING' && f.adminOk) return false;
+        if (app.statusFilter==='DONE' && !f.adminOk) return false;
+        if (q && !(String(f.name||'').toLowerCase().includes(q) || String(f.dept||'').toLowerCase().includes(q) || String(f.id||'').toLowerCase().includes(q))) return false;
+        return true;
+      })
+    : [];
   const el = document.getElementById('status-list');
-  if (!list.length) { el.innerHTML = `<div class="card" style="text-align:center;padding:30px;color:var(--ink-3);font-size:13.5px;">${L('noItems')}</div>`; return; }
+  if (!list.length && !fixList.length) { el.innerHTML = `<div class="card" style="text-align:center;padding:30px;color:var(--ink-3);font-size:13.5px;">${L('noItems')}</div>`; return; }
   const u = L('unitD');
-  el.innerHTML = list.map(r => {
+  el.innerHTML = fixList.map(buildIdxAttFixCardHTML_).join('') + list.map(r => {
     const isLv = r.kind==='LEAVE', isCert = r.kind==='CERT';
     const bdg = isCert
       ? `<span class="badge b-teal">${esc(r.leaveType||'재직증명서')}</span>`
@@ -5712,7 +6297,7 @@ function renderSuggestions() {
       </div>
       <div style="font-size:14.5px;font-weight:700;margin-bottom:4px;">${esc(s.title)}</div>
       <div style="font-size:13px;color:var(--ink-2);white-space:pre-wrap;">${esc(s.content)}</div>
-      ${s.reply ? `<div style="margin-top:10px;padding:12px;border-radius:12px;background:var(--primary-soft);font-size:13px;"><b style="color:var(--primary);">${L('hrReply')}</b><div style="margin-top:3px;white-space:pre-wrap;">${esc(s.reply)}</div></div>` : ''}
+      ${s.reply ? `<div style="margin-top:10px;padding:12px;border-radius:12px;background:var(--primary-soft);font-size:13px;"><b style="color:var(--primary);">${L('hrReply')}</b><div style="margin-top:3px;white-space:pre-wrap;">${esc(s.reply)}</div>${buildTranslateBarHTML_('sug-tr-' + esc(s.id), s.reply, true)}</div>` : ''}
     </div>
   `).join('');
 }
@@ -6034,13 +6619,31 @@ function renderMyDash() {
   const sd = app.selectedDay, sDow = new Date(yr,mo-1,sd).getDay(), sDs = `${yr}-${String(mo).padStart(2,'0')}-${String(sd).padStart(2,'0')}`;
   const sRec = recMap[sd], holName = c.holidays && c.holidays[sDs], ddEl = document.getElementById('my-day-detail');
   const dayDateTitle = app.lang==='ko' ? `${mo}월 ${sd}일 (${dows[sDow]})` : `${yr}.${String(mo).padStart(2,'0')}.${String(sd).padStart(2,'0')} (${dows[sDow]})`;
+  const existingFix = (app.data.attFixes || []).find(f => f.name === nm && String(f.date || '').slice(0, 10) === sDs);
+  const buildDayFixBar = (isUrgent) => {
+    if (existingFix) {
+      const stTxt = existingFix.adminOk
+        ? (app.lang === 'ko' ? '✓ 출퇴근 정정 반영 완료' : '✓ Correction Applied')
+        : (existingFix.leaderOk
+            ? (app.lang === 'ko' ? '반장 확인 완료 · 총무 반영 대기' : 'Leader OK · HR Pending')
+            : (app.lang === 'ko' ? '정정 요청 접수됨 (반장 확인 대기)' : 'Correction Pending'));
+      return `<div class="dd-fix-bar"><span class="dd-fix-status">${esc(stTxt)} (${esc(existingFix.reqIn||'-')}~${esc(existingFix.reqOut||'-')})</span></div>`;
+    }
+    const lbl = isUrgent
+      ? ({ ko:'출퇴근 미태그 정정 요청', en:'Request Clock Fix', ne:'हाजिरी समय सुधार निवेदन', vi:'Yêu cầu sửa chấm công' }[app.lang] || '출퇴근 미태그 정정 요청')
+      : ({ ko:'시간 정정 요청', en:'Request Fix', ne:'समय सुधार', vi:'Sửa giờ' }[app.lang] || '시간 정정 요청');
+    const cls = isUrgent ? 'btn-green tap-light' : 'btn-soft';
+    return `<div class="dd-fix-bar"><span style="font-size:11.5px; color:${isUrgent?'var(--amber)':'var(--ink-3)'}; font-weight:700;">${isUrgent ? (app.lang==='ko'?'출퇴근 기록이 누락되었나요?':'Missing clock record?') : ''}</span><button type="button" class="btn ${cls} btn-sm tap" style="padding:7px 12px; font-size:12px;" onclick="openAttFixModal('${sDs}')"><i data-lucide="clock-alert" style="width:13px;height:13px;"></i><span>${esc(lbl)}</span></button></div>`;
+  };
   if (sRec) {
     const [, sIn, sOut, sTot, , sOt, sLv, sSt, sL, sDn, sNote] = sRec;
     const statusLabel = sNote || (sLv>=8?L('lvFull'):(sLv>=4?L('lvHalf'):(sLv>=2?L('lvQtr'):(sSt||L('normal')))));
     const meals = (Number(sL||0)?L('lunch'):'') + (Number(sDn||0)?(Number(sL||0)?'·'+L('dinner'):L('dinner')):'');
-    ddEl.innerHTML = `<div class="day-detail-card"><div class="dd-top"><span class="dd-date">${dayDateTitle}${holName?' · '+esc(holName):''}</span><span class="badge ${sLv>0?'b-purple':(sOt>0?'b-amber':'b-blue')}">${esc(statusLabel)}</span></div><div class="dd-grid"><div class="dd-item"><div class="dd-l">${L('clockLbl')}</div><div class="dd-v">${sIn||sOut?esc(sIn||'-')+'~'+esc(sOut||'-'):'-'}</div></div><div class="dd-item"><div class="dd-l">${L('workOtLbl')}</div><div class="dd-v" style="color:var(--primary);">${Number(sTot||0).toFixed(1)}h${Number(sOt||0)>0?` <span style="color:var(--amber);font-size:12px;">+${Number(sOt).toFixed(1)}</span>`:''}</div></div><div class="dd-item"><div class="dd-l">${L('mealLbl')}</div><div class="dd-v">${meals||'-'}</div></div></div></div>`;
+    const isMissingClock = (Number(sLv||0) < 8) && (String(sSt||'').includes('미태그') || !String(sIn||'').trim() || !String(sOut||'').trim());
+    ddEl.innerHTML = `<div class="day-detail-card"><div class="dd-top"><span class="dd-date">${dayDateTitle}${holName?' · '+esc(holName):''}</span><span class="badge ${sLv>0?'b-purple':(sOt>0?'b-amber':'b-blue')}">${esc(statusLabel)}</span></div><div class="dd-grid"><div class="dd-item"><div class="dd-l">${L('clockLbl')}</div><div class="dd-v">${sIn||sOut?esc(sIn||'-')+'~'+esc(sOut||'-'):'-'}</div></div><div class="dd-item"><div class="dd-l">${L('workOtLbl')}</div><div class="dd-v" style="color:var(--primary);">${Number(sTot||0).toFixed(1)}h${Number(sOt||0)>0?` <span style="color:var(--amber);font-size:12px;">+${Number(sOt).toFixed(1)}</span>`:''}</div></div><div class="dd-item"><div class="dd-l">${L('mealLbl')}</div><div class="dd-v">${meals||'-'}</div></div></div>${buildDayFixBar(isMissingClock)}</div>`;
   } else {
-    ddEl.innerHTML = `<div class="day-detail-card"><div class="dd-top" style="margin-bottom:0;"><span class="dd-date">${dayDateTitle}${holName?' · '+esc(holName):''}</span><span class="badge b-gray">${holName?esc(holName):((sDow===0||sDow===6)?L('offLbl'):L('noRec'))}</span></div></div>`;
+    const isPastOrTodayWorkday = !(holName || sDow === 0 || sDow === 6) && (sDs <= nowStr().slice(0, 10));
+    ddEl.innerHTML = `<div class="day-detail-card"><div class="dd-top" style="margin-bottom:${isPastOrTodayWorkday?'6px':'0'};"><span class="dd-date">${dayDateTitle}${holName?' · '+esc(holName):''}</span><span class="badge b-gray">${holName?esc(holName):((sDow===0||sDow===6)?L('offLbl'):L('noRec'))}</span></div>${isPastOrTodayWorkday ? buildDayFixBar(true) : ''}</div>`;
   }
 
   document.getElementById('my-wk-bars').innerHTML = Object.keys(weeks).map(wk => {
@@ -6612,4 +7215,4 @@ window.addEventListener('DOMContentLoaded', () => {
 </body>
 </html>
 
-<!-- taerim-hr-export-v6.0-fastlite -->
+<!-- taerim-hr-export-v6.5-step2 -->
