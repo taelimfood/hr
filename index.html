@@ -3137,6 +3137,7 @@ const KEY_DEMO = 'taerim_hr_v4_demo_state_h';
 const DEFAULT_KR_HOLIDAYS = {"2026-01-01": "신정", "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴", "2026-03-01": "삼일절", "2026-03-02": "삼일절 대체공휴일", "2026-05-01": "근로자의 날", "2026-05-05": "어린이날", "2026-05-24": "부처님오신날", "2026-05-25": "부처님오신날 대체공휴일", "2026-06-03": "지방선거일", "2026-06-06": "현충일", "2026-08-15": "광복절", "2026-08-17": "광복절 대체공휴일", "2026-09-24": "추석 연휴", "2026-09-25": "추석", "2026-09-26": "추석 연휴", "2026-10-03": "개천절", "2026-10-05": "개천절 대체공휴일", "2026-10-09": "한글날", "2026-12-25": "성탄절", "2027-01-01": "신정", "2027-02-06": "설날 연휴", "2027-02-07": "설날", "2027-02-08": "설날 연휴", "2027-02-09": "설날 대체공휴일", "2027-03-01": "삼일절", "2027-05-01": "근로자의 날", "2027-05-05": "어린이날", "2027-05-13": "부처님오신날", "2027-06-06": "현충일", "2027-08-15": "광복절", "2027-08-16": "광복절 대체공휴일", "2027-09-14": "추석 연휴", "2027-09-15": "추석", "2027-09-16": "추석 연휴", "2027-10-03": "개천절", "2027-10-04": "개천절 대체공휴일", "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일", "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"};
 const KEY_LANG = 'taerim_hr_v4_lang';
 const KEY_REMEMBER = 'taerim_hr_v4_remembered_user';
+const KEY_LIVE_CACHE = 'taerim_hr_v6_live_cache';
 
 const UNIFORM_ITEMS = ['위생복 상의','위생복 하의','관리직 상의','관리직 하의','조끼','장화','위생모자'];
 const KEY_LARGE_TEXT = 'taerim_hr_v4_large_text';
@@ -3982,6 +3983,96 @@ function saveDemoCache() {
   if (!app.apiUrl) try { localStorage.setItem(KEY_DEMO, JSON.stringify(app.data)); } catch(e){}
 }
 
+function hasReqSig_(r) { return Boolean(r && (r.sig || r.hasSig)); }
+function hasRecSig_(r) { return Boolean(r && (r.receiptSig || r.hasReceiptSig)); }
+function hasCompSig_(c) { return Boolean(c && (c.sig || c.hasSig)); }
+
+function stripSigsForCache_(dataObj) {
+  const clone = Object.assign({}, dataObj);
+  clone.requests = (dataObj.requests || []).map(r => Object.assign({}, r, {
+    hasSig: hasReqSig_(r),
+    hasReceiptSig: hasRecSig_(r),
+    sig: '',
+    receiptSig: ''
+  }));
+  clone.completions = (dataObj.completions || []).map(c => Object.assign({}, c, {
+    hasSig: hasCompSig_(c),
+    sig: ''
+  }));
+  return clone;
+}
+
+function saveLiveCache() {
+  if (!app.apiUrl) return;
+  try {
+    localStorage.setItem(KEY_LIVE_CACHE, JSON.stringify({
+      savedAt: Date.now(),
+      apiUrl: app.apiUrl,
+      data: stripSigsForCache_(app.data)
+    }));
+  } catch (e) {}
+}
+
+function tryFastBootFromLiveCache() {
+  if (!app.apiUrl) return false;
+  try {
+    if (!localStorage.getItem(KEY_REMEMBER)) return false;
+    const raw = localStorage.getItem(KEY_LIVE_CACHE);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    if (!parsed || parsed.apiUrl !== app.apiUrl || !parsed.data) return false;
+    if (Date.now() - Number(parsed.savedAt || 0) > 14 * 86400000) return false;
+    const d = parsed.data;
+    if (!Array.isArray(d.employees) || !d.employees.length) return false;
+    app.data.config = parseCfg(d.config);
+    app.data.employees = d.employees.map(normalizeEmpTuple_);
+    app.data.requests = Array.isArray(d.requests) ? d.requests : [];
+    app.data.records = dedupRecordsMap_(d.records || {});
+    app.data.recordsByMonth = dedupRecordsByMonth_(d.recordsByMonth || {});
+    app.data.availableMonths = Array.isArray(d.availableMonths) ? d.availableMonths : [];
+    if (!app.viewYm && app.data.availableMonths.length) app.viewYm = app.data.availableMonths[0];
+    app.data.notices = Array.isArray(d.notices) ? d.notices : [];
+    app.data.suggestions = Array.isArray(d.suggestions) ? d.suggestions : [];
+    app.data.trainings = Array.isArray(d.trainings) ? d.trainings : [];
+    app.data.completions = Array.isArray(d.completions) ? d.completions : [];
+    populateDepts();
+    restoreRememberedUser();
+    if (!app.user) {
+      app.data = buildEmptyData();
+      return false;
+    }
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function ensureRequestSigs_(r) {
+  if (!r || !app.apiUrl) return;
+  const needSig = r.hasSig && !r.sig;
+  const needRec = r.hasReceiptSig && !r.receiptSig;
+  if (!needSig && !needRec) return;
+  try {
+    const sep = app.apiUrl.includes('?') ? '&' : '?';
+    const res = await fetch(`${app.apiUrl}${sep}action=GET_SIG&id=${encodeURIComponent(r.id)}`, { cache: 'no-store' });
+    const j = await res.json();
+    if (j && j.ok) {
+      if (j.sig) { r.sig = j.sig; r.hasSig = true; }
+      if (j.receiptSig) { r.receiptSig = j.receiptSig; r.hasReceiptSig = true; }
+    }
+  } catch (e) {}
+}
+
+async function ensureCompSig_(c) {
+  if (!c || !app.apiUrl || c.sig || !c.hasSig) return;
+  try {
+    const sep = app.apiUrl.includes('?') ? '&' : '?';
+    const res = await fetch(`${app.apiUrl}${sep}action=GET_COMP_SIG&id=${encodeURIComponent(c.id)}`, { cache: 'no-store' });
+    const j = await res.json();
+    if (j && j.ok && j.sig) { c.sig = j.sig; c.hasSig = true; }
+  } catch (e) {}
+}
+
 function parseCfg(raw) {
   const c = Object.assign({}, app.data.config);
   if (!raw) return c;
@@ -4058,7 +4149,8 @@ async function syncFromServer(notify=false) {
     return;
   }
   try {
-    const res = await fetch(app.apiUrl, { cache: 'no-store' });
+    const syncUrl = app.apiUrl + (app.apiUrl.includes('?') ? '&' : '?') + 'lite=1' + (notify ? '&nocache=1' : '');
+    const res = await fetch(syncUrl, { cache: 'no-store' });
     const j = await res.json();
     if (j && j.ok) {
       app.isOnline = true;
@@ -4084,6 +4176,7 @@ async function syncFromServer(notify=false) {
       restoreRememberedUser();
       renderAll();
       if (app.user) renderMyDash();
+      saveLiveCache();
       updateSyncUi();
       _idxDataReady = true;
       if (_idxMinElapsed) finishSplashNow();
@@ -5089,7 +5182,7 @@ function submitLeave() {
   if (!lockSubmit('leave', 'btn-submit-leave')) return;
 
   const emp = app.data.employees.find(e=>e[1]===name) || ['',name,dept];
-  const req = { id:nextDocNo('LV', app.data.requests), kind:'LEAVE', createdAt:nowStr(), dept, code:emp[0]||'', name, date, leaveType, timeSlot, days, reason, sig:app.sigs.leave, leaderOk:false, leaderAt:'', adminOk:false, adminAt:'' };
+  const req = { id:nextDocNo('LV', app.data.requests), kind:'LEAVE', createdAt:nowStr(), dept, code:emp[0]||'', name, date, leaveType, timeSlot, days, reason, sig:app.sigs.leave, hasSig:true, leaderOk:false, leaderAt:'', adminOk:false, adminAt:'' };
   app.data.requests.unshift(req); postToServer({ action:'SUBMIT_REQUEST', request:req });
   app.sigs.leave = ''; renderSigTrigger('leave');
   document.getElementById('lv-date-end').value = document.getElementById('lv-date').value;
@@ -5118,7 +5211,7 @@ function submitUniform() {
     }
   }
   const emp = app.data.employees.find(e=>e[1]===name) || ['',name,dept];
-  const req = { id:nextDocNo('UN', app.data.requests), kind:'UNIFORM', createdAt:nowStr(), dept, code:emp[0]||'', name, items, reason, proxy, proxyBy, sig:app.sigs.uniform, leaderOk:false, leaderAt:'', leaderBy:'', adminOk:false, adminAt:'', receiptOk:false, receiptAt:'', receiptSig:'' };
+  const req = { id:nextDocNo('UN', app.data.requests), kind:'UNIFORM', createdAt:nowStr(), dept, code:emp[0]||'', name, items, reason, proxy, proxyBy, sig:app.sigs.uniform, hasSig:true, leaderOk:false, leaderAt:'', leaderBy:'', adminOk:false, adminAt:'', receiptOk:false, receiptAt:'', receiptSig:'' };
   app.data.requests.unshift(req); postToServer({ action:'SUBMIT_REQUEST', request:req });
   try { const m = JSON.parse(localStorage.getItem(KEY_LAST_UNI) || '{}'); m[name] = items; localStorage.setItem(KEY_LAST_UNI, JSON.stringify(m)); } catch(e) {}
   app.sigs.uniform = ''; renderSigTrigger('uniform'); updateLastUniformHint(); renderAll();
@@ -5140,7 +5233,7 @@ function submitReceiptSig() {
   if (!app.sigs.receipt) { showToast(L('drawSigFirst')); return; }
   if (!lockSubmit('receipt', 'btn-submit-rec')) return;
   const at = nowStr(), sig = app.sigs.receipt;
-  r.receiptOk = true; r.receiptAt = at; r.receiptSig = sig;
+  r.receiptOk = true; r.receiptAt = at; r.receiptSig = sig; r.hasReceiptSig = true;
   postToServer({ action:'SIGN_UNIFORM_RECEIPT', id:r.id, name:r.name, at, receiptSig:sig });
   app.sigs.receipt = ''; closeModal('modal-receipt'); renderAll();
   showToast(L('recDone'));
@@ -5165,7 +5258,7 @@ function submitLeavePostSig() {
   if (!app.sigs.leavePost) { showToast(L('drawSigFirst')); return; }
   if (!lockSubmit('leavePost', 'btn-submit-post-sig')) return;
   const at = nowStr(), sig = app.sigs.leavePost;
-  r.sig = sig; r.postSignAt = at;
+  r.sig = sig; r.hasSig = true; r.postSignAt = at;
   postToServer({ action: 'SIGN_LEAVE_POST', id: r.id, name: r.name, at, sig });
   app.sigs.leavePost = '';
   closeModal('modal-leave-post-sig');
@@ -5207,7 +5300,7 @@ function submitTrainingSign() {
   }
   if (!lockSubmit('training', 'btn-submit-tr')) return;
   const emp = app.data.employees.find(e=>e[1]===name) || ['',name,dept];
-  const comp = { id:nextDocNo('CMP', app.data.completions), completedAt:nowStr(), trainingId:tr.id, trainingTitle:tr.title, dept, code:emp[0]||'', name, sig:app.sigs.training };
+  const comp = { id:nextDocNo('CMP', app.data.completions), completedAt:nowStr(), trainingId:tr.id, trainingTitle:tr.title, dept, code:emp[0]||'', name, sig:app.sigs.training, hasSig:true };
   app.data.completions.unshift(comp); postToServer({ action:'SIGN_TRAINING', completion:comp });
   app.sigs.training = ''; closeModal('modal-training'); renderTrainings(); renderHome();
   showToast(L('trDone'));
@@ -5221,7 +5314,7 @@ function renderAll() {
 
 function updateBadges() {
   const myOrAll = app.user ? app.data.requests.filter(r => r.name === app.user) : app.data.requests;
-  const pend = myOrAll.filter(r => r.kind==='UNIFORM' ? !(r.leaderOk&&r.adminOk&&r.receiptOk) : !(r.leaderOk&&r.adminOk&&Boolean(r.sig))).length;
+  const pend = myOrAll.filter(r => r.kind==='UNIFORM' ? !(r.leaderOk&&r.adminOk&&r.receiptOk) : !(r.leaderOk&&r.adminOk&&hasReqSig_(r))).length;
   const b = document.getElementById('nav-badge');
   b.style.display = pend > 0 ? 'flex' : 'none'; b.textContent = pend > 99 ? '99+' : pend;
   const drSt = document.getElementById('dr-status-cnt');
@@ -5350,7 +5443,7 @@ function renderHome() {
 
   const scopedReqs = app.user ? app.data.requests.filter(r => r.name === app.user) : app.data.requests;
   const waitRec = scopedReqs.filter(r => r.kind==='UNIFORM' && r.adminOk && !r.receiptOk);
-  const waitPostSig = scopedReqs.filter(r => r.kind==='LEAVE' && !r.sig);
+  const waitPostSig = scopedReqs.filter(r => r.kind==='LEAVE' && !hasReqSig_(r));
   const aw = document.getElementById('home-alert-wrap');
   const alertHtml = [];
   if (waitPostSig.length) {
@@ -5466,7 +5559,7 @@ function renderStatusList() {
   syncStatusChipActive();
   const q = (document.getElementById('status-search')?.value||'').trim().toLowerCase();
   const list = app.data.requests.filter(r => {
-    const done = r.kind==='CERT' ? Boolean(r.adminOk) : (r.kind==='UNIFORM' ? (r.leaderOk&&r.adminOk&&r.receiptOk) : (r.leaderOk&&r.adminOk&&Boolean(r.sig)));
+    const done = r.kind==='CERT' ? Boolean(r.adminOk) : (r.kind==='UNIFORM' ? (r.leaderOk&&r.adminOk&&r.receiptOk) : (r.leaderOk&&r.adminOk&&hasReqSig_(r)));
     if (app.statusFilter==='MY' && (!app.user || r.name !== app.user)) return false;
     if (app.statusFilter==='LEAVE' && r.kind!=='LEAVE') return false;
     if (app.statusFilter==='UNIFORM' && r.kind!=='UNIFORM') return false;
@@ -5492,7 +5585,7 @@ function renderStatusList() {
     const s2Cls = midDone ? 'done' : ((r.leaderOk||r.adminOk)?'now':'');
     const ldShort = (r.leaderOk && r.leaderBy) ? r.leaderBy : L('stLeaderOk');
     const s2Txt = midDone ? (r.leaderBy ? `${r.leaderBy}✓` : L('stApproved')) : (r.adminOk ? L('stHrDone') : (r.leaderOk ? ldShort : L('stPending')));
-    const needPostSig = isLv && !r.sig;
+    const needPostSig = isLv && !hasReqSig_(r);
     const s3Cls = isLv
       ? (needPostSig ? 'warn' : (midDone ? 'done' : ''))
       : (r.receiptOk ? 'done' : (r.adminOk ? 'warn' : ''));
@@ -5551,7 +5644,7 @@ function cancelMyRequest(id) {
   showToast(L('cancelled'));
 }
 
-function viewSig(id) {
+async function viewSig(id) {
   const r = app.data.requests.find(x=>x.id===id); if (!r) return;
   // v4.8 Privacy Guard: Only owner (logged-in user or password-verified owner) can inspect handwritten signature image
   if (app.user !== r.name) {
@@ -5564,6 +5657,12 @@ function viewSig(id) {
   }
   document.getElementById('ms-info').textContent = `${r.id} · ${r.dept} · ${r.name} · ${r.createdAt}`;
   const b = document.getElementById('ms-body');
+  const needFetch = app.apiUrl && ((r.hasSig && !r.sig) || (r.hasReceiptSig && !r.receiptSig));
+  if (needFetch) {
+    b.innerHTML = '<div style="padding:36px 12px; text-align:center; color:var(--ink-3); font-size:13px; font-weight:700;">서명 이미지를 불러오는 중...</div>';
+    openModal('modal-sig');
+    await ensureRequestSigs_(r);
+  }
   if (r.kind === 'UNIFORM') {
     const rec = r.receiptOk && r.receiptSig
       ? `<img src="${esc(r.receiptSig)}" style="max-width:100%;max-height:130px;"><div style="font-size:11px;color:var(--green);margin-top:6px;font-weight:700;">${esc(r.receiptAt)}</div>`
@@ -5576,7 +5675,7 @@ function viewSig(id) {
     const signedAtTxt = r.proxy ? (r.postSignAt || r.createdAt) : r.createdAt;
     b.innerHTML = `<div style="background:var(--bg);border-radius:14px;padding:14px;text-align:center;">${r.sig?`<img src="${esc(r.sig)}" style="max-width:100%;max-height:170px;">${signedAtTxt?`<div style="font-size:11.5px;color:var(--green);margin-top:6px;font-weight:700;">${esc(signedAtTxt)}</div>`:''}`:`<div style="padding:14px 4px;font-size:12.5px;color:var(--ink-3);">${L('postSigWaitTxt')}<br><button type="button" class="btn btn-primary btn-sm tap tap-light" style="margin-top:10px;" onclick="closeModal('modal-sig');openLeavePostSigModal('${esc(r.id)}')">${esc(I18N[app.lang].postSigBtn)}</button></div>`}</div>`;
   }
-  openModal('modal-sig');
+  if (!needFetch) openModal('modal-sig');
 }
 
 function renderTrainings() {
@@ -5643,6 +5742,7 @@ function verifyMyLogin() {
 function logoutMy() {
   app.user = null; app.selectedDay = null; app.statusFilter = 'ALL';
   localStorage.removeItem(KEY_REMEMBER);
+  localStorage.removeItem(KEY_LIVE_CACHE);
   document.getElementById('my-dash-content').style.display='none';
   document.getElementById('my-login-card').style.display='block';
   applyMyPageTheme('view-my');
@@ -6284,7 +6384,7 @@ function submitCertRequest() {
   showToast('재직증명서 발급 신청 완료 · 총괄관리자 승인 후 PDF 저장 가능합니다.');
 }
 
-function openPrintablePdfWindow_(title, bodyHtml) {
+function openPrintablePdfWindow_(title, bodyHtml, targetWin) {
   const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(title)}</title>
   <style>
     @page { size: A4 portrait; margin: 16mm 15mm; }
@@ -6315,7 +6415,7 @@ function openPrintablePdfWindow_(title, bodyHtml) {
     </div>
     <div class="sheet">${bodyHtml}</div>
   </body></html>`;
-  const w = window.open('', '_blank', 'width=840,height=960');
+  const w = targetWin || window.open('', '_blank', 'width=840,height=960');
   if (!w) { showToast('팝업이 차단되어 있습니다. 팝업 허용 후 다시 눌러주세요.'); return; }
   w.document.open(); w.document.write(html); w.document.close();
 }
@@ -6412,11 +6512,22 @@ function printMyLeavePdf() {
   openPrintablePdfWindow_(`연차사용확인서_${yr}_${st.emp[1]}`, body);
 }
 
-function printMyTrainingPdf() {
+async function printMyTrainingPdf() {
   if (!app.user) return;
   const emp = app.data.employees.find(e => e[1] === app.user);
   if (!emp) return;
   const comps = (app.data.completions || []).filter(c => c.name === app.user);
+  let preWin = null;
+  const needComps = app.apiUrl ? comps.filter(c => c.hasSig && !c.sig) : [];
+  if (needComps.length) {
+    preWin = window.open('', '_blank', 'width=840,height=960');
+    if (preWin) {
+      preWin.document.open();
+      preWin.document.write('<!DOCTYPE html><html lang="ko"><body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;color:#334155;">이수 서명을 불러오는 중입니다...</body></html>');
+      preWin.document.close();
+    }
+    await Promise.all(needComps.map(ensureCompSig_));
+  }
   const rowsHtml = comps.map(c => `<tr><td>${esc((c.completedAt||'').slice(0,10))}</td><td style="text-align:left;"><b>${esc(c.trainingTitle)}</b></td><td>${c.sig?`<img src="${esc(c.sig)}" style="height:30px;">`:'서명완료'}</td></tr>`).join('')
     || '<tr><td colspan="3" style="padding:24px; color:#64748B;">이수 완료된 교육 내역이 없습니다.</td></tr>';
   const body = `
@@ -6429,12 +6540,22 @@ function printMyTrainingPdf() {
     <div class="stmt">위 사람은 당사 안전·위생 교육을 정상적으로 이수하였음을 확인합니다.</div>
     <div class="foot"><div class="co-row"><span class="co-name">주식회사 태림에프웰</span></div></div>
   `;
-  openPrintablePdfWindow_(`안전위생교육이수증_${emp[1]}`, body);
+  openPrintablePdfWindow_(`안전위생교육이수증_${emp[1]}`, body, preWin);
 }
 
-function printMyReqCopyPdf(reqId) {
+async function printMyReqCopyPdf(reqId) {
   const r = (app.data.requests || []).find(x => x.id === reqId);
   if (!r) return;
+  let preWin = null;
+  if (app.apiUrl && ((r.hasSig && !r.sig) || (r.hasReceiptSig && !r.receiptSig))) {
+    preWin = window.open('', '_blank', 'width=840,height=960');
+    if (preWin) {
+      preWin.document.open();
+      preWin.document.write('<!DOCTYPE html><html lang="ko"><body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;color:#334155;">서명 이미지를 불러오는 중입니다...</body></html>');
+      preWin.document.close();
+    }
+    await ensureRequestSigs_(r);
+  }
   const isLv = r.kind === 'LEAVE';
   const title = isLv ? '연차(휴가) 신청서 사본' : '개인위생복 신청·수령증 사본';
   const detail = isLv
@@ -6451,7 +6572,7 @@ function printMyReqCopyPdf(reqId) {
     <div style="text-align:center; margin-top:16px;">${r.sig?`<div style="font-size:12px;color:#64748B;margin-bottom:6px;">신청인 서명</div><img src="${esc(r.sig)}" style="max-height:90px;border:1px solid #E2E8F0;border-radius:8px;padding:6px;">`:''}</div>
     <div class="foot"><div style="font-size:13px; color:#64748B;">주식회사 태림에프웰 HR 포털 본인 보관용 사본</div></div>
   `;
-  openPrintablePdfWindow_(`${title}_${r.name}`, body);
+  openPrintablePdfWindow_(`${title}_${r.name}`, body, preWin);
 }
 
 // ==================== INIT ====================
@@ -6464,16 +6585,31 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('lv-date-end').min = todayIso;
   applyLargeTextUI();
   initFsSigCanvas();
-  populateDepts();
   addUniRow('위생복 상의');
-  restoreRememberedUser();
+  const fastBooted = tryFastBootFromLiveCache();
+  if (!fastBooted) {
+    populateDepts();
+    restoreRememberedUser();
+  }
   setLang(app.lang);
-  if (app.apiUrl) syncFromServer(false);
-  else { updateSyncUi(); renderAll(); }
-  dismissSplash();
+  if (app.apiUrl) {
+    if (fastBooted) {
+      _idxDataReady = true;
+      _idxMinElapsed = true;
+      setTimeout(finishSplashNow, 180);
+      syncFromServer(false);
+    } else {
+      syncFromServer(false);
+      dismissSplash();
+    }
+  } else {
+    updateSyncUi();
+    renderAll();
+    dismissSplash();
+  }
 });
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v5.9-bootmsg -->
+<!-- taerim-hr-export-v6.0-fastlite -->

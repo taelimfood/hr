@@ -3734,6 +3734,51 @@ function saveDemoCache() {
   }
 }
 
+function hasReqSig_(r) { return Boolean(r && (r.sig || r.hasSig)); }
+function hasRecSig_(r) { return Boolean(r && (r.receiptSig || r.hasReceiptSig)); }
+function hasCompSig_(c) { return Boolean(c && (c.sig || c.hasSig)); }
+
+async function ensureRequestSigs_(r) {
+  if (!r || !app.apiUrl) return;
+  const needSig = r.hasSig && !r.sig;
+  const needRec = r.hasReceiptSig && !r.receiptSig;
+  if (!needSig && !needRec) return;
+  try {
+    const sep = app.apiUrl.includes('?') ? '&' : '?';
+    const res = await fetch(`${app.apiUrl}${sep}action=GET_SIG&id=${encodeURIComponent(r.id)}`, { cache: 'no-store' });
+    const j = await res.json();
+    if (j && j.ok) {
+      if (j.sig) { r.sig = j.sig; r.hasSig = true; }
+      if (j.receiptSig) { r.receiptSig = j.receiptSig; r.hasReceiptSig = true; }
+    }
+  } catch (e) {}
+}
+
+async function ensureCompSig_(c) {
+  if (!c || !app.apiUrl || c.sig || !c.hasSig) return;
+  try {
+    const sep = app.apiUrl.includes('?') ? '&' : '?';
+    const res = await fetch(`${app.apiUrl}${sep}action=GET_COMP_SIG&id=${encodeURIComponent(c.id)}`, { cache: 'no-store' });
+    const j = await res.json();
+    if (j && j.ok && j.sig) { c.sig = j.sig; c.hasSig = true; }
+  } catch (e) {}
+}
+
+async function viewCompSig(compId) {
+  const c = (app.data.completions || []).find(x => x.id === compId);
+  if (!c) return;
+  document.getElementById('ms-info').textContent = `교육 이수 서명 · ${c.dept} · ${c.name} · ${c.completedAt}`;
+  const b = document.getElementById('ms-body');
+  if (app.apiUrl && c.hasSig && !c.sig) {
+    b.innerHTML = '<div style="padding:36px 12px; text-align:center; color:var(--ink-3); font-size:13px; font-weight:700;">서명 이미지를 불러오는 중...</div>';
+    openModal('modal-sig');
+    await ensureCompSig_(c);
+  } else {
+    openModal('modal-sig');
+  }
+  b.innerHTML = `<div style="background:var(--bg);border-radius:14px;padding:16px;text-align:center;">${c.sig ? `<img src="${esc(c.sig)}" style="max-width:100%;max-height:190px;"><div style="font-size:12px;color:var(--primary-dark);margin-top:8px;font-weight:700;">이수서명일시: ${esc(c.completedAt || '-')}</div>` : '<div style="padding:18px 0; color:var(--ink-3);">서명 이미지가 없습니다.</div>'}</div>`;
+}
+
 function parseCfg(raw) {
   const c = Object.assign({}, app.data.config);
   if (!raw) return c;
@@ -3814,7 +3859,8 @@ async function syncFromServer(notify=false) {
     return;
   }
   try {
-    const res = await fetch(app.apiUrl, { cache: 'no-store' });
+    const syncUrl = app.apiUrl + (app.apiUrl.includes('?') ? '&' : '?') + 'lite=1' + (notify ? '&nocache=1' : '');
+    const res = await fetch(syncUrl, { cache: 'no-store' });
     const j = await res.json();
     if (j && j.ok) {
       app.isOnline = true;
@@ -4430,7 +4476,7 @@ function renderLeaderConsole() {
     if (app.leaderReqFilter === 'WAIT' && r.leaderOk) return false;
     if (app.leaderReqFilter === 'LEAVE' && r.kind !== 'LEAVE') return false;
     if (app.leaderReqFilter === 'UNIFORM' && r.kind !== 'UNIFORM') return false;
-    if (app.leaderReqFilter === 'POST_SIG' && !(r.kind === 'LEAVE' && !r.sig)) return false;
+    if (app.leaderReqFilter === 'POST_SIG' && !(r.kind === 'LEAVE' && !hasReqSig_(r))) return false;
     if (lq && !(String(r.name || '').toLowerCase().includes(lq) || String(r.id || '').toLowerCase().includes(lq))) return false;
     return true;
   });
@@ -4614,7 +4660,7 @@ function buildRequestRowHTML(r, mode) {
 
   let btns = `<button type="button" class="btn btn-outline btn-xs tap" onclick="viewSig('${esc(r.id)}')"><i data-lucide="pen-tool"></i>서명</button><button type="button" class="btn btn-outline btn-xs tap" onclick="printRequestDoc('${esc(r.id)}')" title="A4 출력 / PDF 저장"><i data-lucide="printer"></i>A4 출력</button>`;
 
-  if (isLv && !r.sig) {
+  if (isLv && !hasReqSig_(r)) {
     btns += `<button type="button" class="btn btn-green btn-xs tap tap-light" onclick="openAdminPostSigModal('${esc(r.id)}')"><i data-lucide="pen-tool"></i>본인 서명 받기</button>`;
     btns += `<button type="button" class="btn btn-soft btn-xs tap" onclick="copyPostSigGuide('${esc(r.id)}')"><i data-lucide="message-square-share"></i>서명안내 복사</button>`;
   }
@@ -4648,8 +4694,8 @@ function buildRequestRowHTML(r, mode) {
     : (noDeptLeader
         ? `<span class="badge b-purple">반장 없음 · 총무대행</span>`
         : `<span class="badge b-gray">반장: 대기</span>`);
-  const postSigBadge = (isLv && (r.proxy || !r.sig))
-    ? `<span class="badge ${r.sig?'b-green':'b-red'}">본인서명: ${r.sig?'완료':'대기'}</span>`
+  const postSigBadge = (isLv && (r.proxy || !hasReqSig_(r)))
+    ? `<span class="badge ${hasReqSig_(r)?'b-green':'b-red'}">본인서명: ${hasReqSig_(r)?'완료':'대기'}</span>`
     : '';
 
   return `
@@ -5588,7 +5634,7 @@ function computeComplianceReport() {
     if (r.proxy) {
       proxyLeaveCnt++;
       dObj.proxyLeave++;
-      if (r.sig) proxySignedCnt++;
+      if (hasReqSig_(r)) proxySignedCnt++;
     } else {
       selfLeaveCnt++;
       dObj.selfLeave++;
@@ -5797,7 +5843,7 @@ function computeLeaveReconciliation(targetYm = null) {
         type: normalizeExcelLeaveType_(r.leaveType),
         rawType: r.leaveType || '연차',
         days: dates.length > 1 ? 1.0 : Number(r.days || 1.0),
-        hasSig: Boolean(r.sig),
+        hasSig: hasReqSig_(r),
         reqId: r.id,
         proxy: Boolean(r.proxy)
       };
@@ -6089,12 +6135,12 @@ function setReqFilter(f, btn) {
 function renderRequestsPanel() {
   const q = (document.getElementById('adm-req-search')?.value || '').trim().toLowerCase();
   const list = app.data.requests.filter(r => {
-    const done = r.kind === 'CERT' ? Boolean(r.adminOk) : (r.kind === 'UNIFORM' ? (r.leaderOk && r.adminOk && r.receiptOk) : (r.leaderOk && r.adminOk && Boolean(r.sig)));
+    const done = r.kind === 'CERT' ? Boolean(r.adminOk) : (r.kind === 'UNIFORM' ? (r.leaderOk && r.adminOk && r.receiptOk) : (r.leaderOk && r.adminOk && hasReqSig_(r)));
     if (app.reqFilter === 'WAIT' && r.adminOk) return false;
     if (app.reqFilter === 'LEAVE' && r.kind !== 'LEAVE') return false;
     if (app.reqFilter === 'UNIFORM' && r.kind !== 'UNIFORM') return false;
     if (app.reqFilter === 'CERT' && r.kind !== 'CERT') return false;
-    if (app.reqFilter === 'POST_SIG_WAIT' && !(r.kind === 'LEAVE' && !r.sig)) return false;
+    if (app.reqFilter === 'POST_SIG_WAIT' && !(r.kind === 'LEAVE' && !hasReqSig_(r))) return false;
     if (app.reqFilter === 'REC_WAIT' && !(r.kind === 'UNIFORM' && r.adminOk && !r.receiptOk)) return false;
     if (app.reqFilter === 'DONE' && !done) return false;
     if (q && !(String(r.name||'').toLowerCase().includes(q) || String(r.dept||'').toLowerCase().includes(q) || String(r.id||'').toLowerCase().includes(q))) return false;
@@ -6308,10 +6354,16 @@ function deleteRequest(id) {
   showToast('신청 건이 삭제되었습니다.');
 }
 
-function viewSig(id) {
+async function viewSig(id) {
   const r = app.data.requests.find(x => x.id === id); if (!r) return;
   document.getElementById('ms-info').textContent = `문서번호 ${r.id} · ${r.dept} · ${r.name} · 접수 ${r.createdAt}`;
   const b = document.getElementById('ms-body');
+  const needFetch = app.apiUrl && ((r.hasSig && !r.sig) || (r.hasReceiptSig && !r.receiptSig));
+  if (needFetch) {
+    b.innerHTML = '<div style="padding:36px 12px; text-align:center; color:var(--ink-3); font-size:13px; font-weight:700;">서명 이미지를 불러오는 중...</div>';
+    openModal('modal-sig');
+    await ensureRequestSigs_(r);
+  }
   if (r.kind === 'UNIFORM') {
     const reqAtTxt = r.createdAt ? `서명일시: ${esc(r.createdAt)}` : '';
     const rec = r.receiptOk && r.receiptSig
@@ -6330,7 +6382,8 @@ function viewSig(id) {
     b.innerHTML = proxyInfo + `<div style="background:var(--bg);border-radius:14px;padding:16px;text-align:center;">${r.sig?`<img src="${esc(r.sig)}" style="max-width:100%;max-height:190px;"><div style="font-size:12px;color:var(--primary-dark);margin-top:8px;font-weight:700;">${signedLbl}: ${esc(signedAtStr || '-')}</div>`:`<div style="padding:18px 0; color:var(--ink-3); font-size:13px;">아직 본인 확인 서명이 등록되지 않았습니다.<br><button type="button" class="btn btn-green btn-sm tap tap-light" style="margin-top:12px;" onclick="closeModal('modal-sig'); openAdminPostSigModal('${esc(r.id)}')">지금 본인 서명 받기</button></div>`}</div>`;
   }
   b.innerHTML += `<div style="margin-top:14px; display:flex; justify-content:flex-end;"><button type="button" class="btn btn-navy btn-sm tap tap-light" onclick="printRequestDoc('${esc(r.id)}')"><i data-lucide="printer"></i><span>서명 포함 A4 출력 / PDF 저장</span></button></div>`;
-  openModal('modal-sig');
+  if (!needFetch) openModal('modal-sig');
+  else if (window.lucide) lucide.createIcons();
 }
 
 
@@ -6655,6 +6708,7 @@ function submitAdminPostSig() {
   const at = nowStr();
   const sig = exportAdminSigPng();
   r.sig = sig;
+  r.hasSig = true;
   r.postSignAt = at;
   postToServer({ action: 'SIGN_LEAVE_POST', id: r.id, name: r.name, at, sig });
   closeModal('modal-post-sig');
@@ -6870,9 +6924,19 @@ function printAdminCertDoc(id) {
   w.document.open(); w.document.write(html); w.document.close();
 }
 
-function printRequestDoc(id) {
+async function printRequestDoc(id) {
   const r = app.data.requests.find(x => x.id === id);
   if (!r) return;
+  let preWin = null;
+  if (app.apiUrl && ((r.hasSig && !r.sig) || (r.hasReceiptSig && !r.receiptSig))) {
+    preWin = window.open('', '_blank', 'width=860,height=980');
+    if (preWin) {
+      preWin.document.open();
+      preWin.document.write('<!DOCTYPE html><html lang="ko"><body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;color:#334155;">서명 이미지를 불러오는 중입니다...</body></html>');
+      preWin.document.close();
+    }
+    await ensureRequestSigs_(r);
+  }
   const isLv = r.kind === 'LEAVE';
   const emp = (app.data.allEmployees || app.data.employees || []).find(e => e[1] === r.name);
   const posStr = emp ? (emp[3] || '-') : '-';
@@ -7074,7 +7138,7 @@ function printRequestDoc(id) {
 </body>
 </html>`;
 
-  const w = window.open('', '_blank', 'width=860,height=980');
+  const w = preWin || window.open('', '_blank', 'width=860,height=980');
   if (!w) { showToast('팝업이 차단되어 있습니다. 브라우저 팝업 허용 후 다시 눌러주세요.'); return; }
   w.document.open();
   w.document.write(html);
@@ -7792,7 +7856,7 @@ function openTrainingDetail(trId) {
       <table>
         <thead><tr><th>이수일시</th><th>부서/반</th><th>이름</th><th>서명</th></tr></thead>
         <tbody>
-          ${comps.length ? comps.map(c => `<tr><td>${esc(c.completedAt)}</td><td>${esc(c.dept)}</td><td><b>${esc(c.name)}</b></td><td>${c.sig ? `<a href="${esc(c.sig)}" target="_blank" class="badge b-blue" style="text-decoration:none;">보기</a>` : '-'}</td></tr>`).join('') : '<tr><td colspan="4" style="padding:18px; color:var(--ink-3);">아직 이수자가 없습니다.</td></tr>'}
+          ${comps.length ? comps.map(c => `<tr><td>${esc(c.completedAt)}</td><td>${esc(c.dept)}</td><td><b>${esc(c.name)}</b></td><td>${hasCompSig_(c) ? `<button type="button" class="badge b-blue tap" style="border:none; cursor:pointer;" onclick="viewCompSig('${esc(c.id)}')">보기</button>` : '-'}</td></tr>`).join('') : '<tr><td colspan="4" style="padding:18px; color:var(--ink-3);">아직 이수자가 없습니다.</td></tr>'}
         </tbody>
       </table>
     </div>
@@ -8000,7 +8064,7 @@ function exportRequestsCSV() {
   app.data.requests.forEach(r => {
     const isLv = r.kind === 'LEAVE';
     const detail = isLv ? `${r.date} ${r.leaveType} ${r.timeSlot||''} (${r.days}일)` : (r.items||[]).map(i=>`${i.item}[${i.size}]x${i.qty}`).join(' / ');
-    const sigSt = isLv ? (r.sig ? (r.postSignAt ? '사후서명완료('+r.postSignAt+')' : '서명완료') : '본인서명대기') : (r.receiptOk?'수령완료':'수령대기');
+    const sigSt = isLv ? (hasReqSig_(r) ? (r.postSignAt ? '사후서명완료('+r.postSignAt+')' : '서명완료') : '본인서명대기') : (r.receiptOk?'수령완료':'수령대기');
     rows.push([r.id, r.createdAt, isLv?'연차':'위생복', r.dept, r.code, r.name, detail, r.reason, r.proxy?'Y':'N', r.proxyChannel||(r.proxy?'전화':'본인앱'), r.proxyBy||(r.proxy?'대리':'본인'), r.leaderOk?'확인완료':'대기', r.leaderBy||'', r.adminOk?'처리완료':'대기', sigSt]);
   });
   downloadCSV(`태림에프웰_결재내역_${nowStr().slice(0,10)}.csv`, rows);
@@ -8273,4 +8337,4 @@ window.addEventListener('DOMContentLoaded', () => {
 </body>
 </html>
 
-<!-- taerim-hr-export-v5.9-bootmsg -->
+<!-- taerim-hr-export-v6.0-fastlite -->
