@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F172A">
+<title>태림에프웰 — 현장 운영 · 소통 허브 (OPS)</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --primary: #0168B7; --primary-dark: #01508E; --primary-soft: #E9F3FC;
+    --bg: #EEF2F7; --surface: #FFFFFF; --surface-sub: #F8FAFC;
+    --ink: #161C24; --ink-2: #4B5563; --ink-3: #8892A0;
+    --line: #E5E9F0; --line-strong: #CBD5E1;
+    --green: #0A8754; --green-soft: #E6F6EE;
+    --amber: #C05600; --amber-soft: #FFF4E5;
+    --red: #DC2626; --red-soft: #FEECEC;
+    --teal: #0B7A8C; --teal-soft: #E5F5F8;
+    --purple: #6344C6; --purple-soft: #F2EEFE;
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  body.dark-mode {
+    --bg: #090E1A; --surface: #111A2E; --surface-sub: #17233B;
+    --ink: #F1F5F9; --ink-2: #CBD5E1; --ink-3: #94A3B8;
+    --line: #23314A; --line-strong: #334666;
+    --primary: #38BDF8; --primary-soft: rgba(56,189,248,0.16);
+    --green: #34D399; --green-soft: rgba(52,211,153,0.16);
+    --amber: #FBBF24; --amber-soft: rgba(251,191,36,0.16);
+    --red: #F87171; --red-soft: rgba(248,113,113,0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.5; letter-spacing: -0.02em;
+    min-height: 100vh; padding-bottom: 64px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 90; height: 60px;
+    background: #0F172A; color: #FFFFFF;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.22);
+  }
+  .topbar-inner {
+    max-width: 1120px; height: 100%; margin: 0 auto; padding: 0 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-pill { background: #fff; padding: 4px 8px; border-radius: 8px; display: inline-flex; }
+  .brand-pill img { height: 22px; display: block; }
+  .brand-t { font-size: 15px; font-weight: 800; }
+  .brand-s { font-size: 11px; color: #94A3B8; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px; }
+
+  .hero {
+    border-radius: 22px; padding: 20px 22px; color: #fff; margin-bottom: 18px;
+    background: linear-gradient(130deg, #0F172A 0%, #01508E 52%, #0B7A8C 100%);
+    box-shadow: 0 14px 30px -10px rgba(1, 80, 142, 0.35);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .hero h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
+  .hero p { font-size: 13px; color: #BAE6FD; margin-top: 3px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  @media (max-width: 760px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 15px 16px; box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+  }
+  .kpi-l { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+  .kpi-v { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 16px;
+  }
+  .tab {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+    padding: 10px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+    font-family: inherit; transition: all 0.2s var(--spring);
+  }
+  .tab svg { width: 16px; height: 16px; }
+  .tab.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 6px 16px -4px rgba(1,104,183,0.38); }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeUp 0.3s var(--spring); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15,23,42,0.04);
+  }
+  .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .card-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+  .btn {
+    border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700;
+    font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .btn svg { width: 15px; height: 15px; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-outline { background: var(--surface); color: var(--ink-2); border: 1px solid var(--line-strong); }
+  .btn-soft { background: var(--primary-soft); color: var(--primary); }
+  .btn-xs { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px;
+    border-radius: 6px; font-size: 11px; font-weight: 800; white-space: nowrap;
+  }
+  .b-red { background: var(--red-soft); color: var(--red); }
+  .b-amber { background: var(--amber-soft); color: var(--amber); }
+  .b-green { background: var(--green-soft); color: var(--green); }
+  .b-blue { background: var(--primary-soft); color: var(--primary); }
+  .b-purple { background: var(--purple-soft); color: var(--purple); }
+  .b-gray { background: var(--surface-sub); color: var(--ink-2); border: 1px solid var(--line); }
+
+  .ticket-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+  .ticket {
+    border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px;
+    background: var(--surface-sub); display: flex; flex-direction: column; gap: 8px;
+  }
+  .ticket.urgent { border-left: 4px solid var(--red); }
+  .ticket-img { width: 100%; height: 140px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+
+  .chk-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 14px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface-sub); margin-bottom: 8px;
+  }
+  .chk-toggle { display: inline-flex; gap: 5px; flex-shrink: 0; }
+  .chk-btn {
+    border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2);
+    padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .chk-btn.ok-on { background: var(--green); border-color: var(--green); color: #fff; }
+  .chk-btn.ng-on { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .sig-box {
+    position: relative; width: 100%; height: 140px; border-radius: 14px;
+    background: #fff; border: 2px dashed var(--line-strong); overflow: hidden; margin-top: 8px;
+  }
+  canvas#haccp-sig { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: 10px;
+    font-size: 13.5px; font-family: inherit; background: var(--surface); color: var(--ink);
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+  .modal-mask {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(15,23,42,0.52); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-mask.open { display: flex; }
+  .modal-box {
+    background: var(--surface); width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+    border-radius: 20px; padding: 20px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+  }
+  .toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(12px);
+    background: #0F172A; color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 300;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-pill"><img src="data:image/png;base64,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" alt="TAELIM"></span>
+      <div>
+        <div class="brand-t">태림 현장 운영 · 소통 허브 (OPS)</div>
+        <div class="brand-s">반장 · 생산 · 품질(HACCP) · 시설팀 전용 협업 보드</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <span class="badge b-amber" style="background:rgba(251,191,36,0.2); color:#FDE68A;">독립 시안</span>
+      <button type="button" class="btn btn-xs" style="background:rgba(255,255,255,0.12); color:#fff;" onclick="toggleDark()"><i data-lucide="moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>현장 이슈를 카톡방 누락 없이 한눈에 처리하세요</h1>
+      <p>설비 수리 요청 · 교대 인수인계 · 일일 HACCP 점검 · 부서 간 업무 협조를 한 화면에 모았습니다.</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary" style="background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.35);" onclick="openModal('modal-ticket')"><i data-lucide="wrench"></i>설비 수리 요청</button>
+      <button type="button" class="btn btn-green" onclick="openModal('modal-handover')"><i data-lucide="clipboard-pen"></i>인수인계 작성</button>
+    </div>
+  </div>
+
+  <div class="kpi-row" id="ops-kpis"></div>
+
+  <div class="tabs">
+    <button type="button" class="tab active" data-t="tab-repair" onclick="switchTab('tab-repair', this)"><i data-lucide="wrench"></i>설비 · 시설 수리 요청</button>
+    <button type="button" class="tab" data-t="tab-handover" onclick="switchTab('tab-handover', this)"><i data-lucide="repeat"></i>교대 · 반별 인수인계</button>
+    <button type="button" class="tab" data-t="tab-haccp" onclick="switchTab('tab-haccp', this)"><i data-lucide="shield-check"></i>일일 위생 · HACCP 점검</button>
+    <button type="button" class="tab" data-t="tab-collab" onclick="switchTab('tab-collab', this)"><i data-lucide="send"></i>부서 간 업무 요청</button>
+  </div>
+
+  <!-- 1. 설비·시설 수리 요청 -->
+  <section id="tab-repair" class="panel active">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><i data-lucide="wrench" style="color:var(--primary);"></i><span>설비 · 시설 수리 티켓</span></div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-xs" onclick="setTicketFilter('ALL')">전체</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="setTicketFilter('접수')">접수</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="setTicketFilter('수리중')">수리중</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="setTicketFilter('완료')">완료</button>
+          <button type="button" class="btn btn-primary btn-xs" onclick="openModal('modal-ticket')"><i data-lucide="plus"></i>새 수리 요청</button>
+        </div>
+      </div>
+      <div class="ticket-grid" id="ticket-list"></div>
+    </div>
+  </section>
+
+  <!-- 2. 교대·반별 인수인계 보드 -->
+  <section id="tab-handover" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><i data-lucide="repeat" style="color:var(--green);"></i><span>오늘의 교대 · 반별 일일 인수인계</span></div>
+        <button type="button" class="btn btn-green btn-xs" onclick="openModal('modal-handover')"><i data-lucide="plus"></i>전달사항 등록</button>
+      </div>
+      <div id="handover-list"></div>
+    </div>
+  </section>
+
+  <!-- 3. 일일 위생·HACCP 점검 -->
+  <section id="tab-haccp" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><i data-lucide="shield-check" style="color:var(--teal);"></i><span>일일 작업장 위생 · HACCP 자체 점검표</span></div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <select id="haccp-zone" style="width:140px; padding:6px 10px; font-size:12.5px;">
+            <option>냉동반 (1공장)</option><option>성형반 (1공장)</option><option>포장반</option><option>배합실</option>
+          </select>
+          <span class="badge b-blue" id="haccp-score">점검률 0%</span>
+        </div>
+      </div>
+      <div id="haccp-list"></div>
+      <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--line);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <label style="font-size:13px; font-weight:800;">점검자 확인 서명</label>
+          <button type="button" class="btn btn-outline btn-xs" onclick="clearSig()">서명 지우기</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <input type="text" id="haccp-checker" placeholder="점검자 성명 (예: 김민수 반장)" value="김민수 반장">
+          <input type="text" id="haccp-note" placeholder="특이사항 / 개선조치 메모 (선택)">
+        </div>
+        <div class="sig-box"><canvas id="haccp-sig"></canvas></div>
+        <button type="button" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:12px; padding:12px;" onclick="submitHaccp()">일일 HACCP 점검표 제출 · 기록 저장</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title"><i data-lucide="history"></i><span>최근 제출된 점검 이력</span></div></div>
+      <div id="haccp-history"></div>
+    </div>
+  </section>
+
+  <!-- 4. 부서 간 업무 요청 -->
+  <section id="tab-collab" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><i data-lucide="send" style="color:var(--purple);"></i><span>부서 간 업무 협조 게시판 (생산 ↔ 품질 ↔ 시설 ↔ 자재 ↔ 총무)</span></div>
+        <button type="button" class="btn btn-primary btn-xs" onclick="openModal('modal-collab')"><i data-lucide="plus"></i>업무 요청 쓰기</button>
+      </div>
+      <div id="collab-list"></div>
+    </div>
+  </section>
+</div>
+
+<!-- Modal: New Repair Ticket -->
+<div class="modal-mask" id="modal-ticket" onclick="if(event.target===this) closeModal('modal-ticket')">
+  <div class="modal-box">
+    <div class="card-head"><div class="card-title">설비 · 시설 고장 수리 요청</div><button type="button" class="btn btn-outline btn-xs" onclick="closeModal('modal-ticket')">닫기</button></div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div class="grid-2">
+        <select id="tk-zone"><option>냉동반</option><option>성형반</option><option>포장반</option><option>배합실</option><option>탈의실·구내식당</option></select>
+        <select id="tk-prio"><option value="긴급">🚨 긴급 (가동중단)</option><option value="보통" selected>🟠 보통 (당일점검)</option><option value="예방">🔵 예방 정비</option></select>
+      </div>
+      <input type="text" id="tk-equip" placeholder="설비/위치명 (예: 2호 라인 금속검출기, 탈의실 장화건조대)">
+      <input type="text" id="tk-who" placeholder="요청자 (예: 김민수 반장)">
+      <textarea id="tk-desc" placeholder="증상 및 요청 내용을 적어주세요"></textarea>
+      <label class="btn btn-soft" style="justify-content:center; cursor:pointer;">
+        <i data-lucide="camera"></i><span>현장 사진 첨부 (선택)</span>
+        <input type="file" accept="image/*" style="display:none;" onchange="handleTicketPhoto(event)">
+      </label>
+      <img id="tk-preview" style="display:none; width:100%; max-height:160px; object-fit:cover; border-radius:10px;">
+      <button type="button" class="btn btn-primary" style="justify-content:center; padding:12px;" onclick="addTicket()">수리 요청 접수</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Handover -->
+<div class="modal-mask" id="modal-handover" onclick="if(event.target===this) closeModal('modal-handover')">
+  <div class="modal-box">
+    <div class="card-head"><div class="card-title">교대 · 반별 인수인계 등록</div><button type="button" class="btn btn-outline btn-xs" onclick="closeModal('modal-handover')">닫기</button></div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div class="grid-2">
+        <select id="ho-dept"><option>냉동반</option><option>성형반</option><option>포장반</option><option>품질관리팀</option></select>
+        <select id="ho-shift"><option>주간 → 야간</option><option>야간 → 주간</option><option>전일 → 금일</option></select>
+      </div>
+      <input type="text" id="ho-who" placeholder="작성자 (예: 정우진 반장)">
+      <textarea id="ho-msg" placeholder="다음 교대조/반에 꼭 전달할 생산·설비·인원 특이사항"></textarea>
+      <button type="button" class="btn btn-green" style="justify-content:center; padding:12px;" onclick="addHandover()">인수인계 등록</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Collab -->
+<div class="modal-mask" id="modal-collab" onclick="if(event.target===this) closeModal('modal-collab')">
+  <div class="modal-box">
+    <div class="card-head"><div class="card-title">부서 간 업무 요청</div><button type="button" class="btn btn-outline btn-xs" onclick="closeModal('modal-collab')">닫기</button></div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div class="grid-2">
+        <select id="cb-from"><option>생산팀</option><option>냉동반</option><option>성형반</option><option>품질팀</option><option>총무팀</option></select>
+        <select id="cb-to"><option>시설환경팀</option><option>자재·구매팀</option><option>품질관리팀</option><option>인사총무팀</option><option>생산관리팀</option></select>
+      </div>
+      <input type="text" id="cb-title" placeholder="요청 제목 (예: 포장필름 2차분 긴급 불출 요청)">
+      <textarea id="cb-desc" placeholder="세부 내용 및 희망 완료 시점"></textarea>
+      <button type="button" class="btn btn-primary" style="justify-content:center; padding:12px;" onclick="addCollab()">업무 요청 등록</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY_OPS = 'taerim_ops_v1_state';
+const HACCP_ITEMS = [
+  '작업장 입장 전 개인위생복·위생모자·마스크·장화 착용 상태',
+  '손 세척기 · 알코올 소독기 작동 및 소독액 잔량 확인',
+  '금속검출기 / X-Ray 테스트피스(Fe·SUS) 정상 작동 점검',
+  '작업실 및 냉동·냉장 창고 기준 온도 적정 여부',
+  '방충망·에어커튼·포충등 정상 가동 및 이물 혼입 위험 점검',
+  '작업대·칼·도마 및 교차오염 구역 구분 관리 상태'
+];
+
+function defaultOpsState() {
+  return {
+    tickets: [
+      { id:'RP-101', zone:'성형반', equip:'3호 라인 컨베이어 벨트', prio:'긴급', who:'정우진 반장', desc:'우측 롤러 마찰 소음 및 간헐적 슬립 현상 발생. 오후 가동 전 점검 요청.', status:'수리중', at:'오늘 08:40', photo:'' },
+      { id:'RP-102', zone:'탈의실·구내식당', equip:'남자 탈의실 2번 장화 건조대', prio:'보통', who:'김민수 반장', desc:'온풍 팬이 약하게 돌아가 건조 시간이 오래 걸립니다.', status:'접수', at:'오늘 09:15', photo:'' },
+      { id:'RP-103', zone:'냉동반', equip:'급속동결실 도어 패킹', prio:'예방', who:'최성호', desc:'하단 고무 패킹 일부 경화, 냉기 손실 예방 차원 교체 완료.', status:'완료', at:'어제 16:20', photo:'' }
+    ],
+    handovers: [
+      { id:'HO-1', dept:'성형반', shift:'전일 → 금일', who:'정우진 반장', msg:'금일 A품목 2,400박스 생산 예정. 박서연 사원 연차로 2호 라인 보조 인원 1명 지원 필요.', at:'오늘 07:35', ackBy:['김민수 반장'] },
+      { id:'HO-2', dept:'냉동반', shift:'주간 → 야간', who:'김민수 반장', msg:'2번 냉동창고 제상 사이클 18:30 예약 완료. 온도 -20℃ 유지 여부 20시 재확인 부탁드립니다.', at:'어제 17:45', ackBy:['이정훈'] }
+    ],
+    haccpLogs: [
+      { id:'HC-1', zone:'냉동반 (1공장)', checker:'김민수 반장', passCnt:6, total:6, note:'전 항목 적합', at:'어제 08:10' }
+    ],
+    collabs: [
+      { id:'CB-1', from:'포장반', to:'자재·구매팀', title:'내일 오전용 내포장 필름(규격 B) 20롤 선불출 요청', desc:'오전 8시 첫 배치부터 투입 예정이라 금일 오후 4시까지 라인 옆 입고 부탁드립니다.', status:'진행중', at:'오늘 10:05' },
+      { id:'CB-2', from:'품질관리팀', to:'성형반', title:'신규 원료 로트 시험생산 샘플 5팩 채취 협조', desc:'14:00 가동 시 초품 5팩 별도 보관 요청드립니다.', status:'완료', at:'어제 13:20' }
+    ]
+  };
+}
+
+let ops = defaultOpsState();
+try { const s = JSON.parse(localStorage.getItem(KEY_OPS) || 'null'); if (s && s.tickets) ops = s; } catch(e) {}
+let tkFilter = 'ALL', tkPhotoData = '', haccpChecks = HACCP_ITEMS.map(() => 'OK');
+
+function saveOps() { try { localStorage.setItem(KEY_OPS, JSON.stringify(ops)); } catch(e) {} }
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._ot); window._ot = setTimeout(()=>t.classList.remove('show'), 2200); }
+function esc(s) { return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function toggleDark() { document.body.classList.toggle('dark-mode'); }
+function openModal(id) { document.getElementById(id).classList.add('open'); lucide.createIcons(); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (id === 'tab-haccp') setTimeout(resizeSig, 50);
+  lucide.createIcons();
+}
+function setTicketFilter(f) { tkFilter = f; renderAll(); }
+function cycleTicketStatus(id) {
+  const t = ops.tickets.find(x => x.id === id); if (!t) return;
+  const order = ['접수', '수리중', '완료'];
+  t.status = order[(order.indexOf(t.status) + 1) % order.length];
+  saveOps(); renderAll(); toast(`[${t.equip}] 상태가 '${t.status}'(으)로 변경되었습니다.`);
+}
+function handleTicketPhoto(e) {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => { tkPhotoData = ev.target.result; const p = document.getElementById('tk-preview'); p.src = tkPhotoData; p.style.display = 'block'; };
+  r.readAsDataURL(f);
+}
+function addTicket() {
+  const equip = document.getElementById('tk-equip').value.trim();
+  const desc = document.getElementById('tk-desc').value.trim();
+  if (!equip || !desc) { toast('설비명과 증상을 입력해 주세요.'); return; }
+  ops.tickets.unshift({
+    id: 'RP-' + (100 + ops.tickets.length + 1),
+    zone: document.getElementById('tk-zone').value,
+    prio: document.getElementById('tk-prio').value,
+    equip, who: document.getElementById('tk-who').value.trim() || '현장 담당자',
+    desc, status: '접수', at: '방금 전', photo: tkPhotoData
+  });
+  tkPhotoData = ''; document.getElementById('tk-equip').value = ''; document.getElementById('tk-desc').value = ''; document.getElementById('tk-preview').style.display = 'none';
+  saveOps(); closeModal('modal-ticket'); renderAll(); toast('설비 수리 요청이 접수되었습니다.');
+}
+function addHandover() {
+  const msg = document.getElementById('ho-msg').value.trim();
+  if (!msg) { toast('전달사항을 입력해 주세요.'); return; }
+  ops.handovers.unshift({
+    id: 'HO-' + Date.now(),
+    dept: document.getElementById('ho-dept').value,
+    shift: document.getElementById('ho-shift').value,
+    who: document.getElementById('ho-who').value.trim() || '반장',
+    msg, at: '방금 전', ackBy: []
+  });
+  document.getElementById('ho-msg').value = '';
+  saveOps(); closeModal('modal-handover'); renderAll(); toast('인수인계가 등록되었습니다.');
+}
+function ackHandover(id) {
+  const h = ops.handovers.find(x => x.id === id); if (!h) return;
+  if (!h.ackBy.includes('확인완료')) h.ackBy.push('확인완료');
+  saveOps(); renderAll(); toast('인수인계 확인 처리되었습니다.');
+}
+function addCollab() {
+  const title = document.getElementById('cb-title').value.trim();
+  if (!title) { toast('요청 제목을 입력해 주세요.'); return; }
+  ops.collabs.unshift({
+    id: 'CB-' + Date.now(),
+    from: document.getElementById('cb-from').value,
+    to: document.getElementById('cb-to').value,
+    title, desc: document.getElementById('cb-desc').value.trim(),
+    status: '요청', at: '방금 전'
+  });
+  document.getElementById('cb-title').value = ''; document.getElementById('cb-desc').value = '';
+  saveOps(); closeModal('modal-collab'); renderAll(); toast('부서 간 업무 요청이 등록되었습니다.');
+}
+function cycleCollab(id) {
+  const c = ops.collabs.find(x => x.id === id); if (!c) return;
+  const arr = ['요청', '진행중', '완료'];
+  c.status = arr[(arr.indexOf(c.status) + 1) % arr.length];
+  saveOps(); renderAll();
+}
+function setHaccp(i, val) { haccpChecks[i] = val; renderHaccp(); }
+
+// Signature pad for HACCP
+let sigCtx, sigDrawing = false, sigInk = false;
+function resizeSig() {
+  const c = document.getElementById('haccp-sig'); if (!c) return;
+  const r = c.getBoundingClientRect(); if (!r.width) return;
+  const dpr = window.devicePixelRatio || 1;
+  c.width = r.width * dpr; c.height = r.height * dpr;
+  sigCtx = c.getContext('2d'); sigCtx.setTransform(dpr,0,0,dpr,0,0);
+  sigCtx.lineWidth = 2.6; sigCtx.lineCap = 'round'; sigCtx.strokeStyle = '#161C24';
+}
+function initSig() {
+  const c = document.getElementById('haccp-sig');
+  const pos = e => { const r = c.getBoundingClientRect(); return { x:(e.touches?e.touches[0].clientX:e.clientX)-r.left, y:(e.touches?e.touches[0].clientY:e.clientY)-r.top }; };
+  const dn = e => { e.preventDefault(); sigDrawing = true; sigInk = true; const p = pos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); };
+  const mv = e => { if (!sigDrawing) return; e.preventDefault(); const p = pos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); };
+  const up = () => { sigDrawing = false; };
+  c.addEventListener('mousedown', dn); c.addEventListener('mousemove', mv); window.addEventListener('mouseup', up);
+  c.addEventListener('touchstart', dn, {passive:false}); c.addEventListener('touchmove', mv, {passive:false}); c.addEventListener('touchend', up);
+}
+function clearSig() { const c = document.getElementById('haccp-sig'); if (sigCtx) sigCtx.clearRect(0,0,c.width,c.height); sigInk = false; }
+function submitHaccp() {
+  if (!sigInk) { toast('점검자 서명을 입력해 주세요.'); return; }
+  const passCnt = haccpChecks.filter(x => x === 'OK').length;
+  ops.haccpLogs.unshift({
+    id: 'HC-' + Date.now(),
+    zone: document.getElementById('haccp-zone').value,
+    checker: document.getElementById('haccp-checker').value.trim() || '점검자',
+    passCnt, total: HACCP_ITEMS.length,
+    note: document.getElementById('haccp-note').value.trim() || (passCnt === HACCP_ITEMS.length ? '전 항목 적합' : '일부 개선 필요'),
+    at: '방금 전'
+  });
+  clearSig(); saveOps(); renderAll(); toast('일일 HACCP 점검표가 저장되었습니다!');
+}
+
+function renderHaccp() {
+  const passCnt = haccpChecks.filter(x => x === 'OK').length;
+  document.getElementById('haccp-score').textContent = `적합 ${passCnt} / ${HACCP_ITEMS.length}`;
+  document.getElementById('haccp-list').innerHTML = HACCP_ITEMS.map((txt, i) => `
+    <div class="chk-row">
+      <div style="font-size:13.5px; font-weight:700;">${i+1}. ${esc(txt)}</div>
+      <div class="chk-toggle">
+        <button type="button" class="chk-btn ${haccpChecks[i]==='OK'?'ok-on':''}" onclick="setHaccp(${i},'OK')">적합</button>
+        <button type="button" class="chk-btn ${haccpChecks[i]==='NG'?'ng-on':''}" onclick="setHaccp(${i},'NG')">부적합</button>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('haccp-history').innerHTML = ops.haccpLogs.map(h => `
+    <div class="chk-row">
+      <div><b>${esc(h.zone)}</b> · ${esc(h.checker)} <span style="font-size:12px; color:var(--ink-3);">(${esc(h.at)})</span><div style="font-size:12px; color:var(--ink-2); margin-top:2px;">${esc(h.note)}</div></div>
+      <span class="badge ${h.passCnt===h.total?'b-green':'b-amber'}">${h.passCnt}/${h.total} 적합</span>
+    </div>
+  `).join('');
+}
+
+function renderAll() {
+  const openTk = ops.tickets.filter(t => t.status !== '완료').length;
+  const urgTk = ops.tickets.filter(t => t.prio === '긴급' && t.status !== '완료').length;
+  const openCb = ops.collabs.filter(c => c.status !== '완료').length;
+  document.getElementById('ops-kpis').innerHTML = `
+    <div class="kpi"><div class="kpi-l">진행 중 설비 수리</div><div class="kpi-v" style="color:var(--primary);">${openTk}건</div></div>
+    <div class="kpi"><div class="kpi-l">긴급 설비 이슈</div><div class="kpi-v" style="color:${urgTk?'var(--red)':'var(--green)'};">${urgTk}건</div></div>
+    <div class="kpi"><div class="kpi-l">오늘 교대 인수인계</div><div class="kpi-v" style="color:var(--green);">${ops.handovers.length}건</div></div>
+    <div class="kpi"><div class="kpi-l">부서 간 진행 업무</div><div class="kpi-v" style="color:var(--purple);">${openCb}건</div></div>
+  `;
+
+  const tList = ops.tickets.filter(t => tkFilter === 'ALL' || t.status === tkFilter);
+  document.getElementById('ticket-list').innerHTML = tList.map(t => `
+    <div class="ticket ${t.prio==='긴급'?'urgent':''}">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+        <div style="display:flex; gap:5px; align-items:center;">
+          <span class="badge ${t.prio==='긴급'?'b-red':(t.prio==='보통'?'b-amber':'b-blue')}">${esc(t.prio)}</span>
+          <span class="badge b-gray">${esc(t.zone)}</span>
+        </div>
+        <span class="badge ${t.status==='완료'?'b-green':(t.status==='수리중'?'b-blue':'b-amber')}">${esc(t.status)}</span>
+      </div>
+      <div style="font-size:15px; font-weight:800;">${esc(t.equip)}</div>
+      ${t.photo ? `<img src="${t.photo}" class="ticket-img" alt="현장사진">` : ''}
+      <div style="font-size:13px; color:var(--ink-2);">${esc(t.desc)}</div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:8px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-3);">
+        <span>${esc(t.who)} · ${esc(t.at)}</span>
+        <button type="button" class="btn btn-soft btn-xs" onclick="cycleTicketStatus('${t.id}')">상태 변경 →</button>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('handover-list').innerHTML = ops.handovers.map(h => `
+    <div class="chk-row" style="align-items:flex-start; flex-direction:column;">
+      <div style="width:100%; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:6px; align-items:center;">
+          <span class="badge b-blue">${esc(h.dept)}</span>
+          <span class="badge b-gray">${esc(h.shift)}</span>
+          <b style="font-size:13.5px;">${esc(h.who)}</b>
+          <span style="font-size:12px; color:var(--ink-3);">${esc(h.at)}</span>
+        </div>
+        <button type="button" class="btn ${h.ackBy.length?'btn-green':'btn-outline'} btn-xs" onclick="ackHandover('${h.id}')">
+          ${h.ackBy.length ? '✓ 확인됨 ('+h.ackBy.length+')' : '확인 체크'}
+        </button>
+      </div>
+      <div style="font-size:13.5px; color:var(--ink); margin-top:6px;">${esc(h.msg)}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('collab-list').innerHTML = ops.collabs.map(c => `
+    <div class="chk-row" style="align-items:flex-start; flex-direction:column;">
+      <div style="width:100%; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <span class="badge b-purple">${esc(c.from)} → ${esc(c.to)}</span>
+          <b style="font-size:14px;">${esc(c.title)}</b>
+        </div>
+        <button type="button" class="btn btn-soft btn-xs" onclick="cycleCollab('${c.id}')">${esc(c.status)} (변경)</button>
+      </div>
+      <div style="font-size:13px; color:var(--ink-2); margin-top:4px;">${esc(c.desc)} · <span style="color:var(--ink-3);">${esc(c.at)}</span></div>
+    </div>
+  `).join('');
+
+  renderHaccp();
+  lucide.createIcons();
+}
+
+window.addEventListener('DOMContentLoaded', () => { initSig(); renderAll(); });
+</script>
+</body>
+</html>

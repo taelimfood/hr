@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>태림에프웰 — 현장 TV · 키오스크 현황판</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif;
+    background: radial-gradient(circle at 14% 12%, #0C254A 0%, #070E1F 58%, #040814 100%);
+    color: #F8FAFC; height: 100vh; overflow: hidden; display: flex; flex-direction: column;
+    letter-spacing: -0.02em;
+  }
+  .tv-top {
+    height: 76px; padding: 0 32px;
+    background: rgba(15, 23, 42, 0.85); border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0;
+  }
+  .tv-brand { display: flex; align-items: center; gap: 14px; }
+  .tv-logo { background: #fff; padding: 6px 12px; border-radius: 11px; display: inline-flex; }
+  .tv-logo img { height: 28px; display: block; }
+  .tv-title { font-size: 20px; font-weight: 800; }
+  .tv-sub { font-size: 12.5px; color: #94A3B8; }
+  .tv-clock { text-align: right; }
+  .tv-time { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; color: #38BDF8; line-height: 1.1; }
+  .tv-date { font-size: 13px; color: #CBD5E1; font-weight: 600; }
+
+  .prog-bar { height: 4px; background: rgba(255,255,255,0.08); flex-shrink: 0; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38BDF8, #34D399); transition: width 0.2s linear; }
+
+  .stage { flex: 1; position: relative; padding: 28px 36px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .slide {
+    display: none; width: 100%; max-width: 1280px; height: 100%;
+    flex-direction: column; justify-content: center; gap: 22px;
+    animation: slideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .slide.active { display: flex; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+
+  .slide-kicker {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #7DD3FC; font-size: 15px; font-weight: 800; width: fit-content;
+  }
+  .slide-h1 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; letter-spacing: -0.6px; }
+
+  .meal-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 820px) { .meal-2col { grid-template-columns: 1fr; } }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 26px; padding: 28px 30px;
+  }
+  .meal-slot-title { font-size: 22px; font-weight: 800; color: #FDE047; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .meal-slot-title.din { color: #93C5FD; }
+  .meal-items-big { font-size: clamp(20px, 2.3vw, 28px); font-weight: 700; line-height: 1.7; color: #FFFFFF; word-break: keep-all; }
+
+  .noti-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; }
+  @media (max-width: 820px) { .noti-grid { grid-template-columns: 1fr; } }
+  .noti-item {
+    padding: 16px 20px; border-radius: 18px; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12); margin-bottom: 12px;
+  }
+
+  .bday-banner {
+    background: linear-gradient(135deg, rgba(255,94,142,0.28) 0%, rgba(245,158,11,0.26) 100%);
+    border: 1.5px solid rgba(251,113,133,0.45); border-radius: 28px; padding: 36px; text-align: center;
+  }
+  .bday-names { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 24px; }
+  .bday-chip {
+    padding: 16px 28px; border-radius: 20px; background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.3); font-size: 26px; font-weight: 800;
+  }
+
+  .safe-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; align-items: stretch; }
+  @media (max-width: 820px) { .safe-grid { grid-template-columns: 1fr; } }
+  .safe-num {
+    font-size: clamp(64px, 8vw, 108px); font-weight: 900; line-height: 1;
+    background: linear-gradient(135deg, #34D399, #38BDF8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .qr-grid { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: center; }
+  @media (max-width: 820px) { .qr-grid { grid-template-columns: 1fr; text-align: center; } }
+  .qr-frame { background: #fff; padding: 18px; border-radius: 24px; text-align: center; color: #0F172A; }
+  .qr-frame img { width: 240px; height: 240px; display: block; margin: 0 auto; }
+  .lang-box { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .lang-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 18px 20px; }
+
+  .tv-foot {
+    height: 58px; padding: 0 28px; background: rgba(15,23,42,0.9);
+    border-top: 1px solid rgba(148,163,184,0.15);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+  }
+  .dots { display: flex; gap: 8px; align-items: center; }
+  .dot {
+    padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16);
+    background: transparent; color: #94A3B8; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .dot.active { background: #0168B7; border-color: #38BDF8; color: #fff; }
+  .ctrl-btn {
+    border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff;
+    padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; font-family: inherit;
+  }
+  .ctrl-btn svg { width: 15px; height: 15px; }
+</style>
+</head>
+<body>
+<header class="tv-top">
+  <div class="tv-brand">
+    <span class="tv-logo"><img src="data:image/png;base64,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" alt="TAELIM"></span>
+    <div>
+      <div class="tv-title">태림에프웰 스마트 현장 현황판</div>
+      <div class="tv-sub">구내식당 · 탈의실 · 사무실 공용 TV 자동 순환 보드</div>
+    </div>
+  </div>
+  <div class="tv-clock">
+    <div class="tv-time" id="tv-time">00:00:00</div>
+    <div class="tv-date" id="tv-date">-</div>
+  </div>
+</header>
+<div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+
+<main class="stage">
+  <!-- Slide 0: Today's Meal -->
+  <section class="slide active" id="slide-0">
+    <div class="slide-kicker">🍱 TODAY'S MENU · 오늘의 구내식당 식단표</div>
+    <div class="slide-h1" id="tv-meal-date">오늘의 식단</div>
+    <div class="meal-2col">
+      <div class="glass-card">
+        <div class="meal-slot-title"><span>☀️ 중식 (12:00 ~ 13:00)</span><span id="tv-lunch-tags" style="font-size:15px;"></span></div>
+        <div class="meal-items-big" id="tv-lunch">-</div>
+      </div>
+      <div class="glass-card">
+        <div class="meal-slot-title din"><span>🌙 석식 (17:30 ~ 18:30)</span><span id="tv-dinner-tags" style="font-size:15px;"></span></div>
+        <div class="meal-items-big" id="tv-dinner">-</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 1: Notices -->
+  <section class="slide" id="slide-1">
+    <div class="slide-kicker">📢 NOTICE · 사내 주요 공지사항</div>
+    <div class="slide-h1">임직원 필독 안내</div>
+    <div class="noti-grid" id="tv-noti-grid"></div>
+  </section>
+
+  <!-- Slide 2: Birthdays -->
+  <section class="slide" id="slide-2">
+    <div class="slide-kicker" style="background:rgba(244,63,94,0.2); border-color:rgba(251,113,133,0.45); color:#FDA4AF;">🎂 HAPPY BIRTHDAY</div>
+    <div class="bday-banner">
+      <div style="font-size:56px; margin-bottom:10px;">🎉🎂🎉</div>
+      <div class="slide-h1" id="tv-bday-title">생일을 진심으로 축하합니다!</div>
+      <div style="font-size:18px; color:#FDE68A; margin-top:8px;">오늘 따뜻한 축하 인사 한마디 건네주세요</div>
+      <div class="bday-names" id="tv-bday-list"></div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Zero Accident & Safety -->
+  <section class="slide" id="slide-3">
+    <div class="slide-kicker" style="background:rgba(16,185,129,0.2); border-color:rgba(52,211,153,0.45); color:#6EE7B7;">🛡️ SAFETY FIRST · 안전 제일 · HACCP</div>
+    <div class="safe-grid">
+      <div class="glass-card" style="text-align:center; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-size:20px; font-weight:800; color:#94A3B8; margin-bottom:10px;">태림에프웰 무재해 연속 달성</div>
+        <div class="safe-num" id="tv-safe-days">365일</div>
+        <div style="font-size:15px; color:#6EE7B7; margin-top:12px; font-weight:700;">목표 1,000일 무재해 · 오늘도 안전하게 퇴근합시다!</div>
+      </div>
+      <div class="glass-card" style="display:flex; flex-direction:column; justify-content:center; gap:18px;">
+        <div style="font-size:24px; font-weight:800; color:#38BDF8;">오늘의 현장 안전 · 위생 3대 수칙</div>
+        <div style="font-size:20px; font-weight:700;">1. 작업장 입장 전 위생복·위생모자 착용 및 30초 손 소독</div>
+        <div style="font-size:20px; font-weight:700;">2. 설비 청소·점검 시 반드시 전원 차단 및 2인 확인</div>
+        <div style="font-size:20px; font-weight:700;">3. 출근·퇴근 시 개인 사원카드 단말기 태그 잊지 않기</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: 4-Language Mobile HR QR -->
+  <section class="slide" id="slide-4">
+    <div class="slide-kicker">📱 TAELIM MOBILE HR · 4개국어 접속 안내</div>
+    <div class="slide-h1">휴대폰 카메라로 QR코드를 비춰주세요</div>
+    <div class="qr-grid">
+      <div class="qr-frame">
+        <img id="tv-qr-img" src="" alt="HR QR">
+        <div style="font-size:14px; font-weight:800; margin-top:10px; color:#0168B7;">태림에프웰 직원 HR 포털</div>
+      </div>
+      <div class="lang-box">
+        <div class="lang-card"><div style="font-size:18px; font-weight:800; color:#38BDF8; margin-bottom:6px;">🇰🇷 한국어</div><div style="font-size:15px; color:#E2E8F0;">연차·위생복 신청, 내 근태 달력, 주간 식단표 확인<br><b>초기 비밀번호:</b> 생년월일 6자리</div></div>
+        <div class="lang-card"><div style="font-size:18px; font-weight:800; color:#38BDF8; margin-bottom:6px;">🇺🇸 English</div><div style="font-size:15px; color:#E2E8F0;">Leave, Uniform, Attendance Calendar & Weekly Menu<br><b>Default PW:</b> 6-digit Birth Date (YYMMDD)</div></div>
+        <div class="lang-card"><div style="font-size:18px; font-weight:800; color:#38BDF8; margin-bottom:6px;">🇳🇵 नेपाली</div><div style="font-size:15px; color:#E2E8F0;">बिदा, युनिफर्म, हाजिरी पात्रो र साप्ताहिक खाना तालिका<br><b>सुरुको पासवर्ड:</b> जन्ममिति ६ अंक (YYMMDD)</div></div>
+        <div class="lang-card"><div style="font-size:18px; font-weight:800; color:#38BDF8; margin-bottom:6px;">🇻🇳 Tiếng Việt</div><div style="font-size:15px; color:#E2E8F0;">Đăng ký phép, đồng phục, chấm công & thực đơn tuần<br><b>Mật khẩu mặc định:</b> 6 số ngày sinh</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="tv-foot">
+  <div class="dots" id="tv-dots">
+    <button type="button" class="dot active" onclick="goSlide(0)">1. 식단표</button>
+    <button type="button" class="dot" onclick="goSlide(1)">2. 공지사항</button>
+    <button type="button" class="dot" onclick="goSlide(2)">3. 생일자</button>
+    <button type="button" class="dot" onclick="goSlide(3)">4. 무재해·안전</button>
+    <button type="button" class="dot" onclick="goSlide(4)">5. QR 안내</button>
+  </div>
+  <div style="display:flex; gap:8px;">
+    <button type="button" class="ctrl-btn" onclick="stepSlide(-1)"><i data-lucide="chevron-left"></i>이전</button>
+    <button type="button" class="ctrl-btn" id="btn-pause" onclick="togglePause()"><i data-lucide="pause"></i><span>일시정지</span></button>
+    <button type="button" class="ctrl-btn" onclick="stepSlide(1)">다음<i data-lucide="chevron-right"></i></button>
+    <button type="button" class="ctrl-btn" onclick="toggleFull()"><i data-lucide="maximize"></i>전체화면</button>
+  </div>
+</footer>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbxF_kh9xibPuwE0HIv6PVg6L1R2tWmQhCvPwbNz-ojutUm0us2mAC-_kIf6fEubyo-uRg/exec';
+const KEY_MEALS = 'taerim_hr_v69_meals_state';
+const SLIDE_MS = 15000;
+let curSlide = 0, paused = false, elapsed = 0;
+
+function tickClock() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const dows = ['일','월','화','수','목','금','토'];
+  document.getElementById('tv-time').textContent = `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  document.getElementById('tv-date').textContent = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${dows[d.getDay()]})`;
+}
+
+function goSlide(n) {
+  curSlide = (n + 5) % 5;
+  elapsed = 0;
+  document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === curSlide));
+  document.querySelectorAll('.dot').forEach((b, i) => b.classList.toggle('active', i === curSlide));
+}
+function stepSlide(d) { goSlide(curSlide + d); }
+function togglePause() {
+  paused = !paused;
+  const b = document.getElementById('btn-pause');
+  b.innerHTML = paused ? '<i data-lucide="play"></i><span>재생</span>' : '<i data-lucide="pause"></i><span>일시정지</span>';
+  lucide.createIcons();
+}
+function toggleFull() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+
+function loadMeals() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const todayIso = `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+  let meals = [];
+  try { const s = JSON.parse(localStorage.getItem(KEY_MEALS) || 'null'); if (s && Array.isArray(s.meals)) meals = s.meals; } catch(e) {}
+  let rec = meals.find(m => m.date === todayIso) || meals.find(m => m.date >= todayIso) || {
+    date: todayIso,
+    lunch: '잡곡밥 · 소고기미역국 · 제육볶음 · 계란말이 · 숙주나물 · 배추김치',
+    dinner: '백미밥 · 순두부찌개 · 고등어무조림 · 어묵볶음 · 콩나물무침 · 깍두기'
+  };
+  document.getElementById('tv-meal-date').textContent = `${rec.date} 구내식당 식단`;
+  document.getElementById('tv-lunch').textContent = rec.lunch || '등록된 중식 식단이 없습니다.';
+  document.getElementById('tv-dinner').textContent = rec.dinner || '석식 운영 없음';
+  const tagOf = s => [/(돼지|제육|돈까스|삼겹|부대|수육)/.test(s)?'🐷 돼지':'', /(소고기|쇠고기|불고기|갈비|육개장)/.test(s)?'🐮 소고기':'', /(닭|치킨|찜닭)/.test(s)?'🐔 닭':''].filter(Boolean).join(' ');
+  document.getElementById('tv-lunch-tags').textContent = tagOf(rec.lunch || '');
+  document.getElementById('tv-dinner-tags').textContent = tagOf(rec.dinner || '');
+}
+
+function renderNoticesAndBday(notices, emps) {
+  const activeNotis = (notices || []).filter(n => n.status !== '숨김');
+  const main = activeNotis[0] || { title:'모바일 HR 포털 이용 안내', content:'연차·위생복 신청, 내 근태 달력, 주간 식단표를 스마트폰에서 간편하게 이용하실 수 있습니다.', category:'필독', createdAt:'오늘' };
+  const rest = activeNotis.slice(1, 5);
+  document.getElementById('tv-noti-grid').innerHTML = `
+    <div class="glass-card" style="border-color:rgba(56,189,248,0.4);">
+      <div style="font-size:14px; font-weight:800; color:#38BDF8; margin-bottom:10px;">📌 주요 공지 · ${main.category||'안내'}</div>
+      <div style="font-size:28px; font-weight:800; margin-bottom:16px; line-height:1.3;">${main.title}</div>
+      <div style="font-size:18px; color:#E2E8F0; white-space:pre-wrap; line-height:1.7;">${(main.content||'').slice(0, 260)}</div>
+    </div>
+    <div>
+      ${(rest.length ? rest : [
+        { category:'위생안전', title:'동절기 작업장 위생복 착용 및 손 소독 철저', createdAt:'공지' },
+        { category:'인사·급여', title:'출근·퇴근 시 개인 사원카드 단말기 태그 안내', createdAt:'공지' }
+      ]).map(n => `<div class="noti-item"><div style="font-size:13px; color:#7DD3FC; font-weight:800;">${n.category||'안내'} · ${(n.createdAt||'').slice(0,10)}</div><div style="font-size:19px; font-weight:700; margin-top:4px;">${n.title}</div></div>`).join('')}
+    </div>
+  `;
+
+  const now = new Date(), mmdd = String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
+  const bdays = (emps || []).filter(e => String(e[6]||'').replace(/\D/g,'').slice(2,6) === mmdd);
+  document.getElementById('tv-bday-list').innerHTML = bdays.length
+    ? bdays.map(e => `<div class="bday-chip">🎈 ${e[2]} · ${e[1]} 님</div>`).join('')
+    : '<div class="bday-chip" style="font-size:20px; color:#E2E8F0;">이번 달 생일을 맞이하신 모든 임직원분들 축하드립니다!</div>';
+}
+
+async function syncBoard() {
+  loadMeals();
+  const base = location.href.replace(/[^/]*$/, 'index.html');
+  document.getElementById('tv-qr-img').src = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=' + encodeURIComponent(base);
+  const start = new Date('2025-12-13T00:00:00');
+  const diff = Math.max(1, Math.floor((Date.now() - start.getTime()) / 86400000));
+  document.getElementById('tv-safe-days').textContent = diff + '일';
+  renderNoticesAndBday([], []);
+  try {
+    const res = await fetch(API_URL + '?lite=1', { cache: 'no-store' });
+    const j = await res.json();
+    if (j && j.ok) renderNoticesAndBday(j.notices || [], j.employees || []);
+  } catch(e) {}
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  tickClock(); setInterval(tickClock, 1000);
+  syncBoard(); setInterval(syncBoard, 300000);
+  setInterval(() => {
+    if (paused) return;
+    elapsed += 200;
+    document.getElementById('prog-fill').style.width = Math.min(100, (elapsed / SLIDE_MS) * 100) + '%';
+    if (elapsed >= SLIDE_MS) stepSlide(1);
+  }, 200);
+  lucide.createIcons();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F172A">
+<title>태림에프웰 — 공장장 · 임원 경영 대시보드 (EXEC)</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --primary: #0168B7; --primary-soft: #E9F3FC;
+    --bg: #EEF2F7; --surface: #FFFFFF; --surface-sub: #F8FAFC;
+    --ink: #0F172A; --ink-2: #475569; --ink-3: #64748B;
+    --line: #E2E8F0; --green: #0A8754; --green-soft: #E6F6EE;
+    --amber: #D97706; --amber-soft: #FEF3C7; --red: #DC2626; --red-soft: #FEE2E2;
+  }
+  body.dark-mode {
+    --bg: #070C17; --surface: #111A2E; --surface-sub: #17233B;
+    --ink: #F8FAFC; --ink-2: #CBD5E1; --ink-3: #94A3B8; --line: #23314A;
+    --primary: #38BDF8; --primary-soft: rgba(56,189,248,0.16);
+    --green: #34D399; --amber: #FBBF24; --red: #F87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.5; letter-spacing: -0.02em;
+    padding-bottom: 56px;
+  }
+  .top {
+    background: #0F172A; color: #fff; height: 64px; position: sticky; top: 0; z-index: 80;
+    box-shadow: 0 4px 16px rgba(15,23,42,0.25);
+  }
+  .top-in {
+    max-width: 1280px; height: 100%; margin: 0 auto; padding: 0 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo-box { background: #fff; padding: 5px 9px; border-radius: 9px; display: inline-flex; }
+  .logo-box img { height: 22px; display: block; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 22px 20px; }
+
+  .brief-banner {
+    border-radius: 22px; padding: 22px 26px; color: #fff; margin-bottom: 18px;
+    background: linear-gradient(125deg, #0B1528 0%, #014D8C 54%, #0B7A8C 100%);
+    box-shadow: 0 14px 32px -10px rgba(1, 77, 140, 0.34);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brief-banner h1 { font-size: 22px; font-weight: 800; }
+  .brief-banner p { font-size: 13.5px; color: #BAE6FD; margin-top: 4px; }
+
+  .kpi-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  @media (max-width: 860px) { .kpi-4 { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 18px 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.04);
+  }
+  .kpi-l { font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
+  .kpi-v { font-size: 30px; font-weight: 900; margin-top: 6px; letter-spacing: -0.8px; }
+  .kpi-s { font-size: 12px; color: var(--ink-2); margin-top: 4px; font-weight: 600; }
+
+  .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-bottom: 18px; }
+  @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 20px 22px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); margin-bottom: 16px;
+  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .card-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+
+  .bar-row { margin-bottom: 13px; }
+  .bar-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+  .bar-track { height: 12px; border-radius: 999px; background: var(--surface-sub); border: 1px solid var(--line); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s cubic-bezier(0.22,1,0.36,1); }
+
+  .insight-item {
+    padding: 12px 14px; border-radius: 13px; background: var(--surface-sub); border: 1px solid var(--line);
+    margin-bottom: 9px; font-size: 13.5px; font-weight: 600; display: flex; align-items: flex-start; gap: 9px;
+  }
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--surface-sub); padding: 11px 10px; text-align: center; font-weight: 800; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+  td { padding: 11px 10px; text-align: center; border-bottom: 1px solid var(--line); }
+  .badge { display: inline-flex; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 800; }
+  .b-blue { background: var(--primary-soft); color: var(--primary); }
+  .b-green { background: var(--green-soft); color: var(--green); }
+  .b-amber { background: var(--amber-soft); color: var(--amber); }
+  .b-red { background: var(--red-soft); color: var(--red); }
+
+  .btn {
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.12); color: #fff;
+    padding: 7px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; font-family: inherit;
+  }
+  .btn svg { width: 15px; height: 15px; }
+  @media print {
+    .top .btn { display: none !important; }
+    body { background: #fff !important; }
+    .card, .kpi { box-shadow: none !important; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="logo-box"><img src="data:image/png;base64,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" alt="TAELIM"></span>
+      <div>
+        <div style="font-size:15px; font-weight:800;">태림에프웰 경영 · 공장 현황판 (EXEC)</div>
+        <div style="font-size:11px; color:#94A3B8;">공장장 · 임원 · 팀장급 전용 읽기전용 브리핑 대시보드</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <span class="badge b-blue" id="ex-sync-badge" style="background:rgba(56,189,248,0.2); color:#7DD3FC;">데이터 불러오는 중...</span>
+      <button type="button" class="btn" onclick="loadExecData()"><i data-lucide="refresh-cw"></i>새로고침</button>
+      <button type="button" class="btn" onclick="window.print()"><i data-lucide="printer"></i>브리핑 인쇄</button>
+      <button type="button" class="btn" onclick="document.body.classList.toggle('dark-mode')"><i data-lucide="moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="brief-banner">
+    <div>
+      <h1 id="ex-title">전사 인력 · 근태 · 주 52시간 핵심 브리핑</h1>
+      <p id="ex-sub">결재·편집 버튼 없이 핵심 경영 지표만 실시간으로 요약합니다.</p>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:12px; color:#93C5FD; font-weight:700;">기준 시점</div>
+      <div style="font-size:17px; font-weight:800;" id="ex-date-lbl">-</div>
+    </div>
+  </div>
+
+  <div class="kpi-4" id="ex-kpis"></div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><i data-lucide="bar-chart-3" style="color:var(--primary);"></i><span>공정(부서)별 출근율 · 연차 소진율 비교</span></div>
+        <span class="badge b-blue" id="ex-dept-cnt">-</span>
+      </div>
+      <div id="ex-dept-bars"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><i data-lucide="sparkles" style="color:var(--amber);"></i><span>자동 생성 경영 브리핑 포인트</span></div>
+      </div>
+      <div id="ex-insights"></div>
+      <div style="margin-top:14px; padding:14px; border-radius:14px; background:var(--surface-sub); border:1px solid var(--line);">
+        <div style="font-size:12.5px; font-weight:800; color:var(--ink-2); margin-bottom:8px;">주 52시간 근무 구간 분포</div>
+        <div style="display:flex; height:18px; border-radius:999px; overflow:hidden; background:#E2E8F0;" id="ex-52-stack"></div>
+        <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; color:var(--ink-3); margin-top:7px;" id="ex-52-legend"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><i data-lucide="table" style="color:var(--green);"></i><span>부서별 인력 · 출근 · 연장 · 연차 통합 매트릭스</span></div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>부서 / 공정</th>
+            <th>재직 인원</th>
+            <th>최근 출근</th>
+            <th>출근율</th>
+            <th>금주 연장 합계</th>
+            <th>1인 평균 연장</th>
+            <th>52h 주의/초과</th>
+            <th>평균 연차 소진율</th>
+          </tr>
+        </thead>
+        <tbody id="ex-matrix-body"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbxF_kh9xibPuwE0HIv6PVg6L1R2tWmQhCvPwbNz-ojutUm0us2mAC-_kIf6fEubyo-uRg/exec';
+function esc(s) { return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function r1(n) { return Math.round((Number(n)||0)*10)/10; }
+
+function buildSampleSummary() {
+  return {
+    source: '샘플 브리핑 모드',
+    dateLabel: '2026년 11월 4주차 (11/27 기준)',
+    totalEmps: 48, present: 45, attRate: 93.8, totalWeekOt: 168.5,
+    overCnt: 1, dangerCnt: 3, warnCnt: 6, avgLeaveRate: 64.2, targetRate: 80,
+    depts: [
+      { dept:'냉동반', total:14, present:13, rate:92.9, weekOt:56.0, avgOt:4.0, risk:4, lvRate:68.5 },
+      { dept:'성형반', total:16, present:15, rate:93.8, weekOt:64.5, avgOt:4.0, risk:4, lvRate:58.2 },
+      { dept:'포장반', total:11, present:10, rate:90.9, weekOt:39.0, avgOt:3.5, risk:2, lvRate:61.0 },
+      { dept:'인사총무·관리', total:7, present:7, rate:100.0, weekOt:9.0, avgOt:1.3, risk:0, lvRate:74.0 }
+    ]
+  };
+}
+
+function computeFromLive(j) {
+  const emps = (j.employees || []).map(e => {
+    const o = e.slice();
+    if (/[가-힣]/.test(String(o[0]||'')) && !/[가-힣]/.test(String(o[2]||''))) { const t = o[0]; o[0] = o[2]; o[2] = t; }
+    return o;
+  });
+  if (!emps.length) return buildSampleSummary();
+  const cfg = j.config || {};
+  const byMo = j.recordsByMonth || {};
+  const yms = Object.keys(byMo).sort().reverse();
+  const ym = yms[0] || `${cfg.workYear||2026}-${String(cfg.workMonth||11).padStart(2,'0')}`;
+  const recs = byMo[ym] || j.records || {};
+  const [yr, mo] = ym.split('-').map(Number);
+
+  let latestDay = 0;
+  Object.values(recs).forEach(arr => (arr||[]).forEach(r => {
+    const d = Number(r[0]||0);
+    if (d > latestDay && (String(r[1]||'').trim() || String(r[2]||'').trim() || Number(r[3]||0) > 0)) latestDay = d;
+  }));
+  const firstDowMon = (new Date(yr, mo - 1, 1).getDay() + 6) % 7;
+  const weekOf = d => Math.floor((d - 1 + firstDowMon) / 7) + 1;
+  const latestWeek = latestDay > 0 ? weekOf(latestDay) : 0;
+
+  const reqs = j.requests || [];
+  const deptMap = {};
+  let present = 0, totalWeekOt = 0, overCnt = 0, dangerCnt = 0, warnCnt = 0, lvRateSum = 0;
+
+  emps.forEach(e => {
+    const nm = e[1], dept = e[2] || '미지정';
+    if (!deptMap[dept]) deptMap[dept] = { dept, total:0, present:0, weekOt:0, risk:0, lvSum:0 };
+    const dm = deptMap[dept];
+    dm.total++;
+    const arr = recs[nm] || [];
+    let wkTot = 0, wkOt = 0, dayH = 0;
+    arr.forEach(r => {
+      const d = Number(r[0]||0);
+      if (d === latestDay) dayH = Number(r[3]||0);
+      if (latestWeek > 0 && weekOf(d) === latestWeek) { wkTot += Number(r[3]||0); wkOt += Math.max(0, Number(r[5]||0)); }
+    });
+    if (dayH > 0) { dm.present++; present++; }
+    dm.weekOt = r1(dm.weekOt + wkOt);
+    totalWeekOt = r1(totalWeekOt + wkOt);
+    if (wkTot > 52 || wkOt > 12) { overCnt++; dm.risk++; }
+    else if (wkTot >= 50 || wkOt >= 10) { dangerCnt++; dm.risk++; }
+    else if (wkTot >= 46 || wkOt >= 6) { warnCnt++; dm.risk++; }
+
+    const used = Number(e[7]||0) + reqs.filter(r => r.kind==='LEAVE' && r.name===nm).reduce((s,r)=>s+Number(r.days||0), 0);
+    const lRate = Math.min(100, Math.round((used / 15) * 1000) / 10);
+    dm.lvSum += lRate;
+    lvRateSum += lRate;
+  });
+
+  const depts = Object.values(deptMap).map(d => ({
+    dept: d.dept, total: d.total, present: d.present,
+    rate: d.total ? r1((d.present/d.total)*100) : 0,
+    weekOt: d.weekOt, avgOt: d.total ? r1(d.weekOt/d.total) : 0,
+    risk: d.risk, lvRate: d.total ? r1(d.lvSum/d.total) : 0
+  })).sort((a,b) => b.total - a.total);
+
+  return {
+    source: '구글 시트 실시간 연동',
+    dateLabel: latestDay ? `${yr}년 ${mo}월 ${latestWeek}주차 (${mo}/${latestDay} 마감)` : `${yr}년 ${mo}월`,
+    totalEmps: emps.length, present,
+    attRate: emps.length ? r1((present/emps.length)*100) : 0,
+    totalWeekOt, overCnt, dangerCnt, warnCnt,
+    avgLeaveRate: emps.length ? r1(lvRateSum/emps.length) : 0,
+    targetRate: Number(cfg.targetRate || 80),
+    depts
+  };
+}
+
+function renderExec(s) {
+  document.getElementById('ex-sync-badge').textContent = s.source;
+  document.getElementById('ex-date-lbl').textContent = s.dateLabel;
+  const riskTot = s.overCnt + s.dangerCnt + s.warnCnt;
+  document.getElementById('ex-kpis').innerHTML = `
+    <div class="kpi"><div class="kpi-l">전사 재직 인원</div><div class="kpi-v">${s.totalEmps}명</div><div class="kpi-s">${s.depts.length}개 부서/공정 운영</div></div>
+    <div class="kpi"><div class="kpi-l">전사 최근 출근율</div><div class="kpi-v" style="color:var(--primary);">${s.attRate}%</div><div class="kpi-s">출근 ${s.present} / ${s.totalEmps}명</div></div>
+    <div class="kpi"><div class="kpi-l">주 52시간 관리 대상</div><div class="kpi-v" style="color:${s.overCnt?'var(--red)':(riskTot?'var(--amber)':'var(--green)')};">${riskTot}명</div><div class="kpi-s">초과 ${s.overCnt} · 위험 ${s.dangerCnt} · 주의 ${s.warnCnt}</div></div>
+    <div class="kpi"><div class="kpi-l">전사 연차 소진율</div><div class="kpi-v" style="color:var(--green);">${s.avgLeaveRate}%</div><div class="kpi-s">회사 목표 ${s.targetRate}% 대비 ${r1(s.avgLeaveRate - s.targetRate)}%p</div></div>
+  `;
+
+  document.getElementById('ex-dept-cnt').textContent = s.depts.length + '개 공정';
+  document.getElementById('ex-dept-bars').innerHTML = s.depts.map(d => `
+    <div class="bar-row">
+      <div class="bar-top">
+        <span>${esc(d.dept)} (${d.total}명)</span>
+        <span>출근 <b style="color:var(--primary);">${d.rate}%</b> · 연차소진 <b style="color:var(--green);">${d.lvRate}%</b></span>
+      </div>
+      <div class="bar-track" style="margin-bottom:4px;"><div class="bar-fill" style="width:${d.rate}%; background:linear-gradient(90deg,#0168B7,#38BDF8);"></div></div>
+      <div class="bar-track" style="height:7px;"><div class="bar-fill" style="width:${Math.min(100,d.lvRate)}%; background:linear-gradient(90deg,#0A8754,#34D399);"></div></div>
+    </div>
+  `).join('');
+
+  const topOt = s.depts.slice().sort((a,b) => b.weekOt - a.weekOt)[0];
+  const lowLv = s.depts.slice().sort((a,b) => a.lvRate - b.lvRate)[0];
+  document.getElementById('ex-insights').innerHTML = `
+    <div class="insight-item"><span>📊</span><div>금주 전사 누적 연장근무는 <b>${s.totalWeekOt}시간</b>이며, 최다 연장 공정은 <b>${topOt ? esc(topOt.dept)+' ('+topOt.weekOt+'h)' : '-'}</b>입니다.</div></div>
+    <div class="insight-item"><span>⚠️</span><div>주 52시간 초과자는 <b>${s.overCnt}명</b>, 50시간 임박 위험자는 <b>${s.dangerCnt}명</b>으로 집중 관리가 필요합니다.</div></div>
+    <div class="insight-item"><span>🌿</span><div>연차 소진율이 가장 낮은 부서는 <b>${lowLv ? esc(lowLv.dept)+' ('+lowLv.lvRate+'%)' : '-'}</b>입니다. 계획적 연차 사용 독려를 권장합니다.</div></div>
+  `;
+
+  const safeCnt = Math.max(0, s.totalEmps - riskTot);
+  const pct = n => s.totalEmps ? Math.round((n / s.totalEmps) * 100) : 0;
+  document.getElementById('ex-52-stack').innerHTML = `
+    <div style="width:${pct(safeCnt)}%; background:#10B981;"></div>
+    <div style="width:${pct(s.warnCnt)}%; background:#F59E0B;"></div>
+    <div style="width:${pct(s.dangerCnt)}%; background:#EA580C;"></div>
+    <div style="width:${pct(s.overCnt)}%; background:#DC2626;"></div>
+  `;
+  document.getElementById('ex-52-legend').innerHTML = `
+    <span style="color:#0A8754;">정상 ${safeCnt}명</span>
+    <span style="color:#D97706;">주의 ${s.warnCnt}명</span>
+    <span style="color:#EA580C;">위험 ${s.dangerCnt}명</span>
+    <span style="color:#DC2626;">초과 ${s.overCnt}명</span>
+  `;
+
+  document.getElementById('ex-matrix-body').innerHTML = s.depts.map(d => `
+    <tr>
+      <td><b>${esc(d.dept)}</b></td>
+      <td>${d.total}명</td>
+      <td>${d.present}명</td>
+      <td><span class="badge ${d.rate>=90?'b-green':(d.rate>=80?'b-blue':'b-amber')}">${d.rate}%</span></td>
+      <td><b>${d.weekOt}h</b></td>
+      <td>${d.avgOt}h</td>
+      <td><span class="badge ${d.risk>0?'b-red':'b-green'}">${d.risk}명</span></td>
+      <td><span class="badge ${d.lvRate>=s.targetRate?'b-green':'b-amber'}">${d.lvRate}%</span></td>
+    </tr>
+  `).join('');
+  lucide.createIcons();
+}
+
+async function loadExecData() {
+  try {
+    const res = await fetch(API_URL + '?lite=1&role=admin', { cache: 'no-store' });
+    const j = await res.json();
+    if (j && j.ok) { renderExec(computeFromLive(j)); return; }
+  } catch(e) {}
+  renderExec(buildSampleSummary());
+}
+window.addEventListener('DOMContentLoaded', loadExecData);
+</script>
+</body>
+</html>

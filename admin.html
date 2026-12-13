@@ -2795,7 +2795,7 @@
               <button type="button" class="chip tap" onclick="setReqFilter('DONE',this)">완료</button>
             </div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <input type="text" id="adm-req-search" placeholder="이름 · 부서 · 문서번호" oninput="renderRequestsPanel()" style="width:165px; padding:7px 12px; font-size:13px;">
+              <input type="text" id="adm-req-search" placeholder="이름 · 부서 · 문서번호 · 비고" oninput="renderRequestsPanel()" style="width:165px; padding:7px 12px; font-size:13px;">
               <button type="button" class="btn btn-green btn-sm tap tap-light" id="adm-bulk-approve-btn" onclick="approveAllLeaderDoneAdmin()" style="display:none;">
                 <i data-lucide="check-check"></i><span id="adm-bulk-approve-txt">반장확인 일괄 승인</span>
               </button>
@@ -2817,6 +2817,7 @@
             </div>
           </div>
           <div id="uni-ready-copy-bar" style="display:none; margin-bottom:12px; padding:12px 15px; border-radius:13px; background:var(--green-soft); border:1px solid #A7F3D0; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;"></div>
+          <div id="uni-note-summary-bar" style="display:none; margin-bottom:12px; padding:10px 14px; border-radius:12px; background:var(--surface-sub); border:1px solid var(--line); align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12.5px;"></div>
           <div id="adm-req-list"></div>
         </div>
       </section>
@@ -3282,16 +3283,16 @@
           <div id="set-hol-list" style="display:flex; flex-wrap:wrap; gap:7px; max-height:240px; overflow-y:auto; padding:4px 2px;"></div>
         </div>
 
-        <!-- Workplace 4-Language QR Poster Print (Moved to Settings) -->
+        <!-- Workplace 7-Language QR Poster Print (Moved to Settings) -->
         <div class="card">
           <div class="card-head" style="margin-bottom:8px;">
-            <div class="card-title"><i data-lucide="qr-code"></i><span>현장 부착용 4개국어 QR 포스터</span></div>
+            <div class="card-title"><i data-lucide="qr-code"></i><span>현장 부착용 7개국어 QR 포스터</span></div>
             <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openQrPosterModal()">
-              <i data-lucide="printer"></i><span>4개국어 QR 포스터 출력</span>
+              <i data-lucide="printer"></i><span>7개국어 QR 포스터 출력</span>
             </button>
           </div>
           <p style="font-size:12.5px; color:var(--ink-3); margin:0;">
-            탈의실 · 구내식당 · 게시판에 부착할 <b>직원 포털 접속 QR코드 + 4개국어(한국어·EN·नेपाली·Tiếng Việt)</b> 로그인 안내 A4 포스터를 인쇄하거나 PDF로 저장합니다.
+            탈의실 · 구내식당 · 게시판에 부착할 <b>직원 포털 접속 QR코드 + 7개국어(한국어·베트남어·태국어·러시아어·카자흐어·네팔어·English)</b> 로그인 안내 A4 포스터를 인쇄하거나 PDF로 저장합니다.
           </p>
         </div>
       </section>
@@ -3767,7 +3768,7 @@
             <li><b>① 신청 확인 & 엑셀 복사:</b> <b>[결재 · 지급 관리]</b>에서 <b>[엑셀 붙여넣기용 복사]</b>를 누르면 <code>날짜 · 이름 · 구분</code> 3열만 자동 변환(반차 통일·연속휴가 분할)되어 복사됩니다. 엑셀 <code>연차</code> 시트 빈 행 <b>A열에 Ctrl+V</b> 하면 수식이 깨지지 않고 바로 반영됩니다.</li>
             <li><b>② 근태 엑셀 업로드:</b> 작업용 <code>.xlsm</code> 또는 월말 <code>.xlsx</code> 파일을 <b>[근태 엑셀 업로드]</b>에 올리면 대시보드와 직원 포털이 동시에 최신화됩니다.</li>
             <li><b>③ 업로드 직후 3가지 점검:</b> 대시보드 상단 <b>최근 3근무일 미출근 알람</b> → <b>연차 3단계 자동 대조</b> → <b>주 52시간 위험·초과자 안내</b> 순서로 확인하세요.</li>
-            <li><b>④ 위생복 발주 · 지급:</b> <b>[미지급 위생복 발주 집계]</b>로 사이즈별 수량을 모아 주문하고, 지급완료 처리 후 <b>[수령안내 복사]</b>로 카톡 안내를 보냅니다.</li>
+            <li><b>④ 위생복 발주 · 지급 · 비고 기록:</b> <b>[미지급 위생복 발주 집계]</b>로 사이즈별 수량을 모아 주문하고, <b>[지급완료 처리]</b> 시 <code>(구)상의 지급</code> · <code>NEW상의 대체지급</code> 등 관리자 비고를 남길 수 있습니다. (직원 화면 비공개 · CSV/A4 자동 반영)</li>
           </ul>
         </div>
       </details>
@@ -3892,14 +3893,14 @@
     <div class="modal-head">
       <div class="modal-title" style="display:flex; align-items:center; gap:8px;">
         <i data-lucide="qr-code" style="width:19px;height:19px;color:var(--primary);"></i>
-        <span>4개국어 현장 부착용 QR 포스터</span>
+        <span>7개국어 현장 부착용 QR 포스터</span>
       </div>
       <button type="button" class="modal-x tap" onclick="closeModal('modal-qr-poster')"><i data-lucide="x"></i></button>
     </div>
     <div style="display:flex; flex-direction:column; gap:14px;">
       <div style="font-size:13px; color:var(--ink-2); background:var(--primary-soft); padding:11px 14px; border-radius:12px; line-height:1.55;">
         탈의실 · 구내식당 · 현장 게시판에 붙일 <b>A4 1장 안내 포스터</b>를 바로 인쇄/PDF 저장합니다.<br>
-        <b>한국어 · English · नेपाली · Tiếng Việt</b> 4개국어 로그인 안내가 함께 들어갑니다.
+        <b>한국어 · Tiếng Việt · ภาษาไทย · Русский · Қазақша · नेपाली · English</b> 7개국어 안내가 깔끔하게 1장에 담깁니다.
       </div>
       <div class="field">
         <label>직원 포털 접속 주소 (QR코드에 들어갈 URL)</label>
@@ -3934,6 +3935,43 @@
       <div class="field"><label>☀️ 중식 메뉴</label><textarea id="mme-lunch" style="min-height:74px;" placeholder="잡곡밥 · 소고기미역국 · 제육볶음 · 계란말이 · 김치"></textarea></div>
       <div class="field"><label>🌙 석식 메뉴</label><textarea id="mme-dinner" style="min-height:74px;" placeholder="백미밥 · 순두부찌개 · 고등어무조림 · 어묵볶음 · 깍두기"></textarea></div>
       <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="saveSingleMealRow()">식단 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v7.0: UNIFORM PAYMENT & ADMIN NOTE MODAL ==================== -->
+<div class="modal-mask" id="modal-uni-pay" onclick="if(event.target===this) closeModal('modal-uni-pay')">
+  <div class="modal-box" style="max-width:490px;">
+    <div class="modal-head">
+      <div class="modal-title" id="mup-title">위생복 지급완료 · 관리자 비고</div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-uni-pay')"><i data-lucide="x"></i></button>
+    </div>
+    <input type="hidden" id="mup-id">
+    <input type="hidden" id="mup-mode" value="pay">
+    <div id="mup-info" style="padding:12px 14px; border-radius:12px; background:var(--primary-soft); color:var(--primary-dark); font-size:13.5px; font-weight:700; margin-bottom:14px; line-height:1.5;"></div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="field">
+        <label>빠른 비고 선택 (관리자 기록용 · 직원 화면 미노출)</label>
+        <div class="chip-row" id="mup-chips">
+          <button type="button" class="chip tap" onclick="pickUniNoteChip('(구)상의 지급')">(구)상의 지급</button>
+          <button type="button" class="chip tap" onclick="pickUniNoteChip('NEW상의 대체지급')">NEW상의 대체지급</button>
+          <button type="button" class="chip tap" onclick="pickUniNoteChip('(구)상의 품절 → NEW상의 지급')">(구)품절 → NEW지급</button>
+          <button type="button" class="chip tap" onclick="pickUniNoteChip('(구)+NEW 혼합지급')">(구)+NEW 혼합</button>
+          <button type="button" class="chip tap" onclick="pickUniNoteChip('사이즈 변경지급')">사이즈 변경지급</button>
+          <button type="button" class="chip tap" onclick="pickUniNoteChip('')" style="color:var(--ink-3);">비우기</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>관리자 지급 비고 (선택 사항 · 자유 입력 가능)</label>
+        <input type="text" id="mup-note" placeholder="예: (구)상의 XL 품절로 NEW상의 L 대체 지급" onkeydown="if(event.key==='Enter') confirmUniPay()">
+      </div>
+      <div style="font-size:11.5px; color:var(--ink-3); line-height:1.5;">
+        ※ 특이사항이 없으면 비워둔 채로 바로 완료할 수 있습니다. 기록된 비고는 <b>관리자 목록 · 검색 · 집계 · CSV · A4 확인서</b>에 자동 반영됩니다.
+      </div>
+      <div style="display:flex; gap:8px; margin-top:4px;">
+        <button type="button" class="btn btn-outline tap" style="flex:1;" onclick="closeModal('modal-uni-pay')">취소</button>
+        <button type="button" class="btn btn-primary tap tap-light" style="flex:1.8;" id="mup-confirm-btn" onclick="confirmUniPay()">지급완료 처리</button>
+      </div>
     </div>
   </div>
 </div>
@@ -3976,6 +4014,7 @@ const KEY_URL = 'taerim_hr_v4_api_url';
 const KEY_DEMO = 'taerim_hr_v4_demo_state_j';
 const KEY_ADMIN_SESS = 'taerim_hr_v64_admin_sess';
 const KEY_MEALS = 'taerim_hr_v69_meals_state';
+const KEY_UNI_NOTES = 'taerim_hr_v70_uni_notes';
 const DEFAULT_KR_HOLIDAYS = {"2026-01-01": "신정", "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴", "2026-03-01": "삼일절", "2026-03-02": "삼일절 대체공휴일", "2026-05-01": "근로자의 날", "2026-05-05": "어린이날", "2026-05-24": "부처님오신날", "2026-05-25": "부처님오신날 대체공휴일", "2026-06-03": "지방선거일", "2026-06-06": "현충일", "2026-08-15": "광복절", "2026-08-17": "광복절 대체공휴일", "2026-09-24": "추석 연휴", "2026-09-25": "추석", "2026-09-26": "추석 연휴", "2026-10-03": "개천절", "2026-10-05": "개천절 대체공휴일", "2026-10-09": "한글날", "2026-12-25": "성탄절", "2027-01-01": "신정", "2027-02-06": "설날 연휴", "2027-02-07": "설날", "2027-02-08": "설날 연휴", "2027-02-09": "설날 대체공휴일", "2027-03-01": "삼일절", "2027-05-01": "근로자의 날", "2027-05-05": "어린이날", "2027-05-13": "부처님오신날", "2027-06-06": "현충일", "2027-08-15": "광복절", "2027-08-16": "광복절 대체공휴일", "2027-09-14": "추석 연휴", "2027-09-15": "추석", "2027-09-16": "추석 연휴", "2027-10-03": "개천절", "2027-10-04": "개천절 대체공휴일", "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일", "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"};
 
 function makeDemoSig(txt) {
@@ -4605,6 +4644,7 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       if (j.mealLikes && typeof j.mealLikes === 'object') app.data.mealLikes = j.mealLikes;
       if (j.mealDinners && typeof j.mealDinners === 'object') app.data.mealDinners = j.mealDinners;
       hydrateAdmMealsFromLocal_();
+      hydrateUniformNotes_();
       populateGateDepts();
       restoreAdminSession_();
       renderCurrentShell();
@@ -4695,6 +4735,7 @@ function resetDemoMode() {
   localStorage.removeItem(KEY_URL);
   app.data = buildDemoData();
   loadDemoCache();
+  hydrateUniformNotes_();
   populateGateDepts();
   renderCurrentShell();
   updateSyncUi();
@@ -6100,8 +6141,17 @@ function buildRequestRowHTML(r, mode) {
       btns += `<button type="button" class="btn btn-soft btn-xs tap" onclick="approveLeader('${esc(r.id)}')"><i data-lucide="user-check"></i>총무(반장대행) 확인</button>`;
     }
     if (!r.adminOk) {
-      btns += `<button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="approveAdmin('${esc(r.id)}')"><i data-lucide="zap"></i>${isLv?'연차 등록완료':'지급완료 처리'}</button>`;
+      if (isLv) {
+        btns += `<button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="approveAdmin('${esc(r.id)}')"><i data-lucide="zap"></i>연차 등록완료</button>`;
+      } else {
+        btns += `<button type="button" class="btn btn-outline btn-xs tap" onclick="openUniPayModal('${esc(r.id)}', true)" title="관리자 비고 메모"><i data-lucide="sticky-note"></i>비고</button>`;
+        btns += `<button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openUniPayModal('${esc(r.id)}', false)"><i data-lucide="zap"></i>지급완료 처리</button>`;
+      }
     } else {
+      if (!isLv) {
+        const hasUN = Boolean(getUniformAdminNote_(r));
+        btns += `<button type="button" class="btn ${hasUN?'btn-soft':'btn-outline'} btn-xs tap" onclick="openUniPayModal('${esc(r.id)}', true)"><i data-lucide="sticky-note"></i>${hasUN?'비고 수정':'비고 기록'}</button>`;
+      }
       btns += `<button type="button" class="btn btn-amber-soft btn-xs tap" onclick="revertRequest('${esc(r.id)}')"><i data-lucide="rotate-ccw"></i>승인 취소</button>`;
     }
     btns += `<button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteRequest('${esc(r.id)}')" title="삭제"><i data-lucide="trash-2"></i></button>`;
@@ -6134,6 +6184,7 @@ function buildRequestRowHTML(r, mode) {
           ${!isLv ? `<span class="badge ${r.receiptOk?'b-green':'b-gray'}">수령: ${r.receiptOk?'서명완료':'대기'}</span>` : ''}
         </div>
         <div class="req-desc">${detail}</div>
+        ${(!isLv && mode === 'admin' && getUniformAdminNote_(r)) ? `<div style="margin-top:6px;"><span class="badge" style="background:#EEF2FF; color:#3730A3; border:1px solid #C7D2FE; font-size:12px;">📝 지급비고: ${esc(getUniformAdminNote_(r))}</span></div>` : ''}
         ${isLv ? buildOverlapAlertHTML_(r.dept, r.date, r.id, r.name) : ''}
         <div class="req-sub"><span style="font-weight:700; color:var(--ink-2); font-variant-numeric:tabular-nums;">${esc(r.id)}</span> · 접수 ${esc(r.createdAt)}${r.proxyBy ? ' · 대리신청자: '+esc(r.proxyBy) : ''}${r.leaderOk && r.leaderBy ? ' · 확인자: '+esc(r.leaderBy) : ''}${r.adminAt ? ' · 총무처리 '+esc(r.adminAt) : ''}${r.postSignAt ? ' · 사후서명 '+esc(r.postSignAt) : ''}</div>
       </div>
@@ -7626,7 +7677,7 @@ function renderRequestsPanel() {
     if (app.reqFilter === 'POST_SIG_WAIT' && !(r.kind === 'LEAVE' && !hasReqSig_(r))) return false;
     if (app.reqFilter === 'REC_WAIT' && !(r.kind === 'UNIFORM' && r.adminOk && !r.receiptOk)) return false;
     if (app.reqFilter === 'DONE' && !done) return false;
-    if (q && !(String(r.name||'').toLowerCase().includes(q) || String(r.dept||'').toLowerCase().includes(q) || String(r.id||'').toLowerCase().includes(q))) return false;
+    if (q && !(String(r.name||'').toLowerCase().includes(q) || String(r.dept||'').toLowerCase().includes(q) || String(r.id||'').toLowerCase().includes(q) || getUniformAdminNote_(r).toLowerCase().includes(q))) return false;
     return true;
   });
   const fixList = ['ALL', 'WAIT', 'ATT_FIX', 'DONE'].includes(app.reqFilter)
@@ -7668,9 +7719,45 @@ function renderRequestsPanel() {
       bulkBtn.style.display = 'none';
     }
   }
+  const noteSumBar = document.getElementById('uni-note-summary-bar');
+  if (noteSumBar) {
+    const allUnis = app.data.requests.filter(r => r.kind === 'UNIFORM');
+    let cntOld = 0, cntNew = 0, cntMix = 0, cntOther = 0;
+    allUnis.forEach(u => {
+      const nt = getUniformAdminNote_(u);
+      if (!nt) return;
+      const hasOld = nt.includes('(구)') || nt.includes('구상의');
+      const hasNew = /new/i.test(nt);
+      if (hasOld && hasNew) cntMix++;
+      else if (hasNew) cntNew++;
+      else if (hasOld) cntOld++;
+      else cntOther++;
+    });
+    const hasAnyNote = (cntOld + cntNew + cntMix + cntOther) > 0;
+    if (app.reqFilter === 'UNIFORM' || (app.reqFilter === 'ALL' && hasAnyNote)) {
+      noteSumBar.style.display = 'flex';
+      noteSumBar.innerHTML = `
+        <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-weight:700; color:var(--ink-2);">
+          <span>👕 위생복 상의 지급비고 집계:</span>
+          <span class="badge b-gray">(구)상의 ${cntOld}건</span>
+          <span class="badge b-blue">NEW상의 ${cntNew}건</span>
+          ${cntMix ? `<span class="badge b-purple">혼합/대체 ${cntMix}건</span>` : ''}
+          ${cntOther ? `<span class="badge b-teal">기타 ${cntOther}건</span>` : ''}
+        </div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-xs tap" onclick="filterReqByNoteKeyword('(구)')">(구)상의만</button>
+          <button type="button" class="btn btn-soft btn-xs tap" onclick="filterReqByNoteKeyword('NEW')">NEW상의만</button>
+          ${q ? `<button type="button" class="btn btn-ghost btn-xs tap" onclick="filterReqByNoteKeyword('')">검색 해제</button>` : ''}
+        </div>
+      `;
+    } else {
+      noteSumBar.style.display = 'none';
+    }
+  }
   document.getElementById('adm-req-list').innerHTML = (fixList.length || list.length)
     ? fixList.map(f => buildAttFixRowHTML(f, 'admin')).join('') + list.map(r => buildRequestRowHTML(r, 'admin')).join('')
     : '<div style="text-align:center; padding:36px; color:var(--ink-3); font-size:13.5px;">해당 조건의 내역이 없습니다.</div>';
+  if (window.lucide) lucide.createIcons();
 }
 
 async function approveAllLeaderDoneAdmin() {
@@ -7694,7 +7781,7 @@ async function approveAllLeaderDoneAdmin() {
   showSuccessBurst_(`총 ${ids.length}건 일괄 최종 승인 완료!`, `연차 ${lvCnt}건 · 위생복 ${uniCnt}건`);
 }
 
-function approveAdmin(id) {
+function approveAdmin(id, adminNoteOverride = null) {
   const r = app.data.requests.find(x => x.id === id); if (!r) return;
   const at = nowStr();
   const needAutoLeader = !r.leaderOk && !hasDeptLeader(r.dept);
@@ -7702,10 +7789,19 @@ function approveAdmin(id) {
   if (needAutoLeader) {
     r.leaderOk = true; r.leaderAt = at; r.leaderBy = '인사총무팀(반장대행)';
   }
-  if (r.kind === 'UNIFORM') app.lastPaidUniId = r.id;
+  let finalNote = getUniformAdminNote_(r);
+  if (r.kind === 'UNIFORM') {
+    app.lastPaidUniId = r.id;
+    if (adminNoteOverride !== null) {
+      finalNote = String(adminNoteOverride || '').trim();
+      r.adminNote = finalNote;
+      setLocalUniformNote_(r.id, finalNote);
+    }
+  }
   postToServer({
     action: 'APPROVE_ADMIN',
     id,
+    adminNote: r.kind === 'UNIFORM' ? finalNote : undefined,
     autoLeaderIds: needAutoLeader ? [id] : [],
     autoLeaderBy: '인사총무팀(반장대행)',
     at
@@ -8523,6 +8619,7 @@ async function printRequestDoc(id) {
         <th>신청 품목 상세</th>
         <td colspan="3" style="padding:10px;">${itemsList}</td>
       </tr>
+      ${getUniformAdminNote_(r) ? `<tr><th>관리자 지급 비고</th><td colspan="3"><b style="color:#0168B7;">${esc(getUniformAdminNote_(r))}</b></td></tr>` : ''}
     `;
   }
 
@@ -9638,12 +9735,12 @@ function downloadCSV(filename, rows) {
 }
 
 function exportRequestsCSV() {
-  const rows = [['신청번호','접수일시','유형','부서/반','사번','이름','상세내용','사유','대리등록','접수경로','대리신청자','반장확인','반장확인자','총무처리','본인서명/수령']];
+  const rows = [['신청번호','접수일시','유형','부서/반','사번','이름','상세내용','사유','대리등록','접수경로','대리신청자','반장확인','반장확인자','총무처리','본인서명/수령','관리자비고']];
   app.data.requests.forEach(r => {
     const isLv = r.kind === 'LEAVE';
     const detail = isLv ? `${r.date} ${r.leaveType} ${r.timeSlot||''} (${r.days}일)` : (r.items||[]).map(i=>`${i.item}[${i.size}]x${i.qty}`).join(' / ');
     const sigSt = isLv ? (hasReqSig_(r) ? (r.postSignAt ? '사후서명완료('+r.postSignAt+')' : '서명완료') : '본인서명대기') : (r.receiptOk?'수령완료':'수령대기');
-    rows.push([r.id, r.createdAt, isLv?'연차':'위생복', r.dept, r.code, r.name, detail, r.reason, r.proxy?'Y':'N', r.proxyChannel||(r.proxy?'전화':'본인앱'), r.proxyBy||(r.proxy?'대리':'본인'), r.leaderOk?'확인완료':'대기', r.leaderBy||'', r.adminOk?'처리완료':'대기', sigSt]);
+    rows.push([r.id, r.createdAt, isLv?'연차':'위생복', r.dept, r.code, r.name, detail, r.reason, r.proxy?'Y':'N', r.proxyChannel||(r.proxy?'전화':'본인앱'), r.proxyBy||(r.proxy?'대리':'본인'), r.leaderOk?'확인완료':'대기', r.leaderBy||'', r.adminOk?'처리완료':'대기', sigSt, isLv?'':getUniformAdminNote_(r)]);
   });
   downloadCSV(`태림에프웰_결재내역_${nowStr().slice(0,10)}.csv`, rows);
 }
@@ -10055,79 +10152,89 @@ function printQrPoster4Lang() {
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>태림에프웰 모바일 HR 포털 안내 포스터 (4개국어)</title>
+<title>태림에프웰 모바일 HR 포털 안내 포스터 (7개국어)</title>
 <style>
-  @page { size: A4 portrait; margin: 10mm; }
+  @page { size: A4 portrait; margin: 8mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif;
-    background: #FFFFFF; color: #0F172A; padding: 14px;
+    font-family: 'Pretendard', 'Malgun Gothic', -apple-system, 'Segoe UI', sans-serif;
+    background: #FFFFFF; color: #0F172A; padding: 10px;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   .poster {
-    max-width: 740px; margin: 0 auto;
-    border: 2.5px solid #0168B7; border-radius: 22px; overflow: hidden;
+    max-width: 750px; margin: 0 auto;
+    border: 2.5px solid #0168B7; border-radius: 20px; overflow: hidden;
   }
   .p-head {
     background: linear-gradient(135deg, #0168B7 0%, #014D8A 100%);
-    color: #FFFFFF; padding: 22px 26px 20px; text-align: center;
+    color: #FFFFFF; padding: 16px 22px 15px; text-align: center;
   }
   .p-logo {
     display: inline-flex; align-items: center; gap: 8px;
-    background: #FFFFFF; padding: 5px 14px; border-radius: 999px; margin-bottom: 10px;
+    background: #FFFFFF; padding: 4px 13px; border-radius: 999px; margin-bottom: 7px;
   }
-  .p-logo img { height: 22px; width: auto; display: block; }
-  .p-logo span { font-size: 13px; font-weight: 900; color: #0168B7; }
-  .p-title { font-size: 26px; font-weight: 900; letter-spacing: -0.6px; }
-  .p-sub { font-size: 13.5px; color: #BAE6FD; margin-top: 5px; font-weight: 700; }
+  .p-logo img { height: 20px; width: auto; display: block; }
+  .p-logo span { font-size: 12px; font-weight: 900; color: #0168B7; }
+  .p-title { font-size: 23px; font-weight: 900; letter-spacing: -0.5px; }
+  .p-sub { font-size: 11.5px; color: #BAE6FD; margin-top: 4px; font-weight: 700; }
 
   .p-qr-sec {
-    display: flex; align-items: center; justify-content: center; gap: 24px;
-    padding: 20px 26px; background: #F0F8FF; border-bottom: 1.5px solid #CFE5FA;
+    display: flex; align-items: center; justify-content: center; gap: 20px;
+    padding: 15px 22px; background: #F0F8FF; border-bottom: 1.5px solid #CFE5FA;
   }
   .p-qr-box {
-    background: #FFFFFF; padding: 10px; border-radius: 16px;
-    border: 2px solid #0168B7; box-shadow: 0 6px 18px rgba(1,104,183,0.12);
+    background: #FFFFFF; padding: 8px; border-radius: 14px;
+    border: 2px solid #0168B7; box-shadow: 0 5px 15px rgba(1,104,183,0.12);
     flex-shrink: 0;
   }
-  .p-qr-box img { width: 178px; height: 178px; display: block; }
-  .p-qr-info { text-align: left; }
+  .p-qr-box img { width: 150px; height: 150px; display: block; }
+  .p-qr-info { text-align: left; flex: 1; }
   .p-scan-badge {
     display: inline-block; background: #0168B7; color: #FFFFFF;
-    font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; margin-bottom: 8px;
+    font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
   }
-  .p-qr-h { font-size: 18px; font-weight: 900; color: #0F172A; line-height: 1.35; }
-  .p-qr-p { font-size: 12.5px; color: #334155; margin-top: 6px; line-height: 1.55; font-weight: 600; }
+  .p-qr-h { font-size: 16.5px; font-weight: 900; color: #0F172A; line-height: 1.32; }
+  .p-qr-steps { font-size: 11.5px; color: #1E293B; margin-top: 6px; line-height: 1.55; padding-left: 16px; font-weight: 600; }
+  .p-qr-steps li { margin-bottom: 2px; }
+  .p-ko-feat {
+    margin-top: 6px; display: inline-block; font-size: 10.5px; font-weight: 800;
+    color: #0A8754; background: #E6F6EE; padding: 3px 8px; border-radius: 6px;
+  }
   .p-url {
-    margin-top: 9px; font-size: 11px; font-weight: 800; color: #0168B7;
-    background: #FFFFFF; border: 1px solid #BFDBFE; padding: 5px 9px; border-radius: 8px;
+    margin-top: 6px; font-size: 10px; font-weight: 800; color: #0168B7;
+    background: #FFFFFF; border: 1px solid #BFDBFE; padding: 4px 8px; border-radius: 7px;
     word-break: break-all; display: inline-block;
   }
 
   .p-langs {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-    padding: 18px 20px; background: #FFFFFF;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 9px;
+    padding: 13px 16px; background: #FFFFFF;
   }
   .lang-card {
-    border: 1.5px solid #E2E8F0; border-radius: 14px; padding: 13px 14px;
+    border: 1.4px solid #E2E8F0; border-radius: 12px; padding: 10px 12px;
     background: #F8FAFC;
   }
   .lc-head {
-    display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 900;
-    color: #0168B7; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #E2E8F0;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 13px; font-weight: 900; color: #0168B7;
+    margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #E2E8F0;
   }
-  .lc-steps { font-size: 12px; line-height: 1.6; color: #1E293B; padding-left: 16px; }
-  .lc-steps li { margin-bottom: 3px; }
+  .lc-code {
+    font-size: 10px; font-weight: 800; background: #E9F3FC; color: #01508E;
+    padding: 2px 7px; border-radius: 999px;
+  }
+  .lc-steps { font-size: 11px; line-height: 1.48; color: #1E293B; padding-left: 15px; }
+  .lc-steps li { margin-bottom: 2px; }
   .lc-feat {
-    margin-top: 7px; font-size: 11px; font-weight: 800; color: #0A8754;
-    background: #E6F6EE; padding: 4px 8px; border-radius: 7px;
+    margin-top: 5px; font-size: 10px; font-weight: 800; color: #0A8754;
+    background: #E6F6EE; padding: 3px 7px; border-radius: 6px;
   }
 
   .p-foot {
-    background: #0F172A; color: #CBD5E1; padding: 11px 20px;
-    display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 700;
+    background: #0F172A; color: #CBD5E1; padding: 9px 18px;
+    display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700;
   }
-  .no-print { text-align: center; margin-bottom: 12px; }
+  .no-print { text-align: center; margin-bottom: 10px; }
   .no-print button {
     border: none; background: #0168B7; color: #fff; font-weight: 800;
     font-size: 14px; padding: 10px 22px; border-radius: 10px; cursor: pointer;
@@ -10136,12 +10243,12 @@ function printQrPoster4Lang() {
 </style>
 </head>
 <body>
-  <div class="no-print"><button onclick="window.print()">🖨️ A4 인쇄 / PDF 저장</button></div>
+  <div class="no-print"><button onclick="window.print()">🖨️ A4 인쇄 / PDF 저장 (7개국어 1장 맞춤)</button></div>
   <div class="poster">
     <div class="p-head">
       <div class="p-logo">${logoSrc ? `<img src="${logoSrc}" alt="TAELIM">` : ''}<span>TAELIM F-WELL HR PORTAL</span></div>
       <div class="p-title">스마트폰으로 간편하게! 모바일 HR 포털</div>
-      <div class="p-sub">Mobile HR Portal · मोबाइल HR पोर्टल · Cổng HR Di Động</div>
+      <div class="p-sub">한국어 · Tiếng Việt · ภาษาไทย · Русский · Қазақша · नेपाली · English</div>
     </div>
 
     <div class="p-qr-sec">
@@ -10149,62 +10256,83 @@ function printQrPoster4Lang() {
         <img src="${qrSrc}" alt="HR Portal QR Code" onerror="this.onerror=null;this.src='${qrFallback}';">
       </div>
       <div class="p-qr-info">
-        <span class="p-scan-badge">📷 카메라로 QR 스캔 / Scan QR</span>
-        <div class="p-qr-h">연차 신청 · 위생복 신청 · 내 근태 · 안전교육을<br>내 휴대폰에서 10초 만에!</div>
-        <div class="p-qr-p">
-          • 초기 비밀번호: <b>생년월일 6자리 (예: 900515)</b><br>
-          • 상단 언어 버튼에서 <b>한국어 · EN · नेपाली · Tiếng Việt</b> 선택 가능<br>
-          • <b>홈 화면에 추가</b>해 두면 전용 앱처럼 바로 열립니다.
-        </div>
+        <span class="p-scan-badge">🇰🇷 한국어 안내 · 📷 카메라로 QR 스캔</span>
+        <div class="p-qr-h">연차 · 위생복 · 근태달력 · 주간 식단표를 휴대폰에서 10초 만에!</div>
+        <ol class="p-qr-steps">
+          <li>휴대폰 <b>카메라</b>로 왼쪽 QR코드를 비춰 접속합니다. (상단에서 <b>7개국어</b> 선택 가능)</li>
+          <li><b>[내 정보]</b>에서 부서·이름 선택 후 초기 비밀번호 <b>생년월일 6자리(예: 900515)</b> 입력!</li>
+          <li><b>'이 기기에서 기억하기'</b> 체크 + <b>홈 화면에 추가</b>해 두면 전용 앱처럼 바로 열립니다.</li>
+        </ol>
+        <div class="p-ko-feat">✓ 연차·반반차 · 위생복 신청/수령 · 내 근태 · 주간 식단표 · 안전교육 · 증명서</div><br>
         <div class="p-url">${esc(url)}</div>
       </div>
     </div>
 
     <div class="p-langs">
       <div class="lang-card">
-        <div class="lc-head">🇰🇷 한국어 (Korean)</div>
+        <div class="lc-head"><span>🇻🇳 Tiếng Việt (베트남어)</span><span class="lc-code">VI</span></div>
         <ol class="lc-steps">
-          <li>휴대폰 <b>카메라</b>로 위 QR코드를 비춰 접속합니다.</li>
-          <li><b>[내 정보]</b>에서 부서·이름 선택 후 <b>생년월일 6자리</b> 입력!</li>
-          <li><b>'이 기기에서 기억하기'</b> 체크하면 다음부터 자동 로그인됩니다.</li>
-        </ol>
-        <div class="lc-feat">✓ 연차·반반차 · 위생복 · 근태달력 · 안전교육 · 증명서</div>
-      </div>
-
-      <div class="lang-card">
-        <div class="lc-head">🇺🇸 English</div>
-        <ol class="lc-steps">
-          <li>Scan the <b>QR code</b> above with your phone camera.</li>
-          <li>Select <b>EN</b> at top-right, tap <b>[My HR]</b>, choose your name.</li>
-          <li>Enter default password: <b>6-digit Birth Date (YYMMDD)</b>.</li>
-        </ol>
-        <div class="lc-feat">✓ Leave · Uniform · Attendance Calendar · Safety Training</div>
-      </div>
-
-      <div class="lang-card">
-        <div class="lc-head">🇳🇵 नेपाली (Nepali)</div>
-        <ol class="lc-steps">
-          <li>मोबाइल <b>क्यामेरा</b>ले माथिको QR कोड स्क्यान गर्नुहोस्।</li>
-          <li>माथि दायाँ <b>ने (Nepali)</b> भाषा छानी <b>[मेरो जानकारी]</b> मा जानुहोस्।</li>
-          <li>आफ्नो नाम छानी सुरुको पासवर्ड <b>जन्ममिति ६ अंक (YYMMDD)</b> हाल्नुहोस्।</li>
-        </ol>
-        <div class="lc-feat">✓ बिदा निवेदन · युनिफर्म · हाजिरी पात्रो · सुरक्षा तालिम</div>
-      </div>
-
-      <div class="lang-card">
-        <div class="lc-head">🇻🇳 Tiếng Việt (Vietnamese)</div>
-        <ol class="lc-steps">
-          <li>Mở <b>Camera</b> điện thoại quét mã QR ở trên để truy cập.</li>
-          <li>Chọn ngôn ngữ <b>VI</b> ở góc trên phải, vào mục <b>[Cá nhân]</b>.</li>
+          <li>Mở <b>Camera</b> quét mã QR ở trên để vào trang HR.</li>
+          <li>Chọn ngôn ngữ <b>🇻🇳 VI</b> ở góc trên phải, vào mục <b>[Cá nhân]</b>.</li>
           <li>Chọn tên và nhập mật khẩu mặc định: <b>6 số ngày sinh (YYMMDD)</b>.</li>
         </ol>
-        <div class="lc-feat">✓ Nghỉ phép · Đồng phục · Lịch chấm công · Đào tạo AT</div>
+        <div class="lc-feat">✓ Nghỉ phép · Đồng phục · Lịch công · Thực đơn tuần · Đào tạo</div>
+      </div>
+
+      <div class="lang-card">
+        <div class="lc-head"><span>🇹🇭 ภาษาไทย (태국어)</span><span class="lc-code">ไทย</span></div>
+        <ol class="lc-steps">
+          <li>ใช้ <b>กล้องมือถือ</b> สแกน QR โค้ดด้านบนเพื่อเข้าสู่ระบบ</li>
+          <li>เลือกภาษา <b>🇹🇭 ไทย</b> มุมขวาบน แล้วแตะ <b>[ข้อมูลฉัน]</b></li>
+          <li>เลือกชื่อและใส่รหัสผ่านเริ่มต้น: <b>วันเกิด 6 หลัก (YYMMDD)</b></li>
+        </ol>
+        <div class="lc-feat">✓ ขอลา · ชุดทำงาน · ปฏิทินงาน · เมนูอาหาร · อบรมความปลอดภัย</div>
+      </div>
+
+      <div class="lang-card">
+        <div class="lc-head"><span>🇷🇺 Русский (러시아어)</span><span class="lc-code">RU</span></div>
+        <ol class="lc-steps">
+          <li>Наведите <b>камеру</b> телефона на QR-код выше для входа.</li>
+          <li>Выберите язык <b>🇷🇺 RU</b> справа вверху и откройте <b>[Профиль]</b>.</li>
+          <li>Выберите имя и введите пароль: <b>6 цифр даты рождения (ГГММДД)</b>.</li>
+        </ol>
+        <div class="lc-feat">✓ Отпуск · Спецодежда · Табель · Меню столовой · Обучение ТБ</div>
+      </div>
+
+      <div class="lang-card">
+        <div class="lc-head"><span>🇰🇿 Қазақша (카자흐어)</span><span class="lc-code">ҚАЗ</span></div>
+        <ol class="lc-steps">
+          <li>Жоғарыдағы QR-кодты телефон <b>камерасымен</b> сканерлеңіз.</li>
+          <li>Жоғарғы оң жақтан <b>🇰🇿 ҚАЗ</b> тілін таңдап, <b>[Менікі]</b> бөліміне кіріңіз.</li>
+          <li>Атыңызды таңдап, бастапқы құпиясөз <b>туған күн 6 санын (ЖЖААКК)</b> енгізіңіз.</li>
+        </ol>
+        <div class="lc-feat">✓ Демалыс · Арнайы киім · Кесте · Асхана мәзірі (Шошқа еті белгісі)</div>
+      </div>
+
+      <div class="lang-card">
+        <div class="lc-head"><span>🇳🇵 नेपाली (네팔어)</span><span class="lc-code">ने</span></div>
+        <ol class="lc-steps">
+          <li>मोबाइल <b>क्यामेरा</b>ले माथिको QR कोड स्क्यान गर्नुहोस्।</li>
+          <li>माथि दायाँ <b>🇳🇵 ने</b> भाषा छानी <b>[मेरो जानकारी]</b> मा जानुहोस्।</li>
+          <li>नाम छानी सुरुको पासवर्ड <b>जन्ममिति ६ अंक (YYMMDD)</b> हाल्नुहोस्।</li>
+        </ol>
+        <div class="lc-feat">✓ बिदा · युनिफर्म · हाजिरी पात्रो · साप्ताहिक खाना (मासु संकेत)</div>
+      </div>
+
+      <div class="lang-card">
+        <div class="lc-head"><span>🇺🇸 English (영어)</span><span class="lc-code">EN</span></div>
+        <ol class="lc-steps">
+          <li>Scan the <b>QR code</b> above with your phone camera.</li>
+          <li>Select <b>🇺🇸 EN</b> at top-right, tap <b>[My HR]</b>, choose your name.</li>
+          <li>Enter default password: <b>6-digit Birth Date (YYMMDD)</b>.</li>
+        </ol>
+        <div class="lc-feat">✓ Leave · Uniform · Attendance Calendar · Weekly Menu · Training</div>
       </div>
     </div>
 
     <div class="p-foot">
-      <span>태림에프웰 인사총무팀 (HR Team)</span>
-      <span>문의: 현장 반장님 또는 인사총무팀</span>
+      <span>태림에프웰 인사총무팀 (TAELIM F-WELL HR Team)</span>
+      <span>문의: 현장 반장님 또는 인사총무팀 · 공지/식단표 자동 번역 지원</span>
     </div>
   </div>
   <script>setTimeout(() => { try { window.print(); } catch(e) {} }, 550);<\/script>
@@ -10622,8 +10750,134 @@ function copyTodayDinnerList() {
 }
 
 
+
+// ==================== v7.0: UNIFORM ADMIN NOTE ENGINE ((구)상의 / NEW상의) ====================
+function loadLocalUniformNotes_() {
+  try {
+    const raw = localStorage.getItem(KEY_UNI_NOTES);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return (parsed && typeof parsed === 'object') ? parsed : {};
+  } catch (e) { return {}; }
+}
+
+function setLocalUniformNote_(id, note) {
+  if (!id) return;
+  try {
+    const map = loadLocalUniformNotes_();
+    const clean = String(note || '').trim();
+    if (clean) map[id] = clean;
+    else delete map[id];
+    localStorage.setItem(KEY_UNI_NOTES, JSON.stringify(map));
+  } catch (e) {}
+}
+
+function hydrateUniformNotes_() {
+  const localMap = loadLocalUniformNotes_();
+  (app.data.requests || []).forEach(r => {
+    if (r.kind !== 'UNIFORM') return;
+    const srv = String(r.adminNote || '').trim();
+    if (srv) {
+      localMap[r.id] = srv;
+    } else if (localMap[r.id]) {
+      r.adminNote = localMap[r.id];
+    }
+  });
+  try { localStorage.setItem(KEY_UNI_NOTES, JSON.stringify(localMap)); } catch (e) {}
+}
+
+function getUniformAdminNote_(r) {
+  if (!r || r.kind !== 'UNIFORM') return '';
+  const direct = String(r.adminNote || '').trim();
+  if (direct) return direct;
+  const localMap = loadLocalUniformNotes_();
+  return String(localMap[r.id] || '').trim();
+}
+
+function filterReqByNoteKeyword(kw) {
+  const inp = document.getElementById('adm-req-search');
+  if (inp) inp.value = kw || '';
+  if (kw && app.reqFilter !== 'UNIFORM') {
+    app.reqFilter = 'UNIFORM';
+    document.querySelectorAll('#adm-req-filters .chip').forEach(c => {
+      c.classList.toggle('active', Boolean(c.getAttribute('onclick') && c.getAttribute('onclick').includes("'UNIFORM'")));
+    });
+  }
+  renderRequestsPanel();
+}
+
+function openUniPayModal(id, noteOnly = false) {
+  const r = (app.data.requests || []).find(x => x.id === id && x.kind === 'UNIFORM');
+  if (!r) return;
+  const itemsTxt = (r.items && r.items.length)
+    ? r.items.map(i => `${i.item}[${i.size}]×${i.qty}`).join(', ')
+    : (r.itemSummary || '');
+  document.getElementById('mup-id').value = r.id;
+  document.getElementById('mup-mode').value = noteOnly ? 'note' : 'pay';
+  document.getElementById('mup-title').textContent = noteOnly ? '위생복 관리자 비고 기록 · 수정' : '위생복 지급완료 · 관리자 비고';
+  document.getElementById('mup-info').innerHTML = `${esc(r.dept)} · <b>${esc(r.name)}</b><div style="font-size:12.5px; font-weight:600; margin-top:3px; opacity:0.9;">${esc(itemsTxt)} (${esc(r.reason || '-')})</div>`;
+  document.getElementById('mup-note').value = getUniformAdminNote_(r);
+  const btn = document.getElementById('mup-confirm-btn');
+  btn.textContent = noteOnly ? '비고 저장' : '지급완료 처리';
+  openModal('modal-uni-pay');
+  setTimeout(() => { const el = document.getElementById('mup-note'); if (el) el.focus(); }, 120);
+}
+
+function pickUniNoteChip(txt) {
+  const inp = document.getElementById('mup-note');
+  if (!inp) return;
+  inp.value = txt;
+  inp.focus();
+}
+
+async function saveUniformNoteGraceful_(id, note) {
+  if (!app.apiUrl) { saveDemoCache(); return 'demo'; }
+  try {
+    const res = await fetch(app.apiUrl, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'SAVE_UNIFORM_NOTE', id, adminNote: note })
+    });
+    const raw = await res.text();
+    let j = null;
+    try { j = JSON.parse(raw); } catch (e) {}
+    if (j && j.ok) return 'server';
+    return 'local_only';
+  } catch (e) {
+    return 'local_only';
+  }
+}
+
+async function confirmUniPay() {
+  const id = document.getElementById('mup-id').value;
+  const mode = document.getElementById('mup-mode').value;
+  const note = (document.getElementById('mup-note').value || '').trim();
+  const r = (app.data.requests || []).find(x => x.id === id && x.kind === 'UNIFORM');
+  if (!r) return;
+  closeModal('modal-uni-pay');
+
+  if (mode === 'pay') {
+    approveAdmin(id, note);
+    if (note) {
+      showSuccessBurst_('위생복 지급완료', `${r.name} · ${note}`);
+    } else {
+      showSuccessBurst_('위생복 지급완료', `${r.dept} ${r.name}`);
+    }
+  } else {
+    r.adminNote = note;
+    setLocalUniformNote_(id, note);
+    renderAdminConsole();
+    const st = await saveUniformNoteGraceful_(id, note);
+    if (st === 'server' || st === 'demo') {
+      showToast(note ? `${r.name} 위생복 비고 저장 완료: ${note}` : `${r.name} 위생복 비고가 삭제되었습니다.`);
+    } else {
+      showToast(note ? `비고 저장됨 (${note}) · 여러 PC 동기화는 시트 T열 반영 시 자동 연동` : '비고가 삭제되었습니다.');
+    }
+  }
+}
+
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v6.9.1-meals-fix -->
+<!-- taerim-hr-export-v7.0-7lang-uniform-note -->

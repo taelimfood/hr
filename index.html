@@ -2450,21 +2450,24 @@
     cursor: pointer;
   }
   .dr-lang-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     gap: 5px;
     margin: 6px 14px 4px;
   }
   .dr-lang-btn {
+    flex: 1 1 calc(33.33% - 5px);
+    min-width: 68px;
     border: 1px solid rgba(255,255,255,0.12);
     background: rgba(255,255,255,0.05);
     color: #CBD5E1;
     border-radius: 9px;
-    padding: 7px 2px;
+    padding: 7px 4px;
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
     text-align: center;
+    white-space: nowrap;
   }
   .dr-lang-btn.active {
     background: var(--primary);
@@ -3017,10 +3020,13 @@
   </nav>
 
   <div class="dr-lang-grid" id="dr-lang-grid">
-    <button type="button" class="dr-lang-btn active" data-lang="ko" onclick="setLang('ko')">한국어</button>
-    <button type="button" class="dr-lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-    <button type="button" class="dr-lang-btn" data-lang="ne" onclick="setLang('ne')">नेपाली</button>
-    <button type="button" class="dr-lang-btn" data-lang="vi" onclick="setLang('vi')">Tiếng Việt</button>
+    <button type="button" class="dr-lang-btn active" data-lang="ko" onclick="setLang('ko')">🇰🇷 한국어</button>
+    <button type="button" class="dr-lang-btn" data-lang="vi" onclick="setLang('vi')">🇻🇳 Tiếng Việt</button>
+    <button type="button" class="dr-lang-btn" data-lang="th" onclick="setLang('th')">🇹🇭 ภาษาไทย</button>
+    <button type="button" class="dr-lang-btn" data-lang="ru" onclick="setLang('ru')">🇷🇺 Русский</button>
+    <button type="button" class="dr-lang-btn" data-lang="kk" onclick="setLang('kk')">🇰🇿 Қазақша</button>
+    <button type="button" class="dr-lang-btn" data-lang="ne" onclick="setLang('ne')">🇳🇵 नेपाली</button>
+    <button type="button" class="dr-lang-btn" data-lang="en" onclick="setLang('en')">🇺🇸 English</button>
   </div>
 
   <div class="dr-toggle-row tap tap-light" id="dr-large-toggle" onclick="toggleLargeText()">
@@ -3068,9 +3074,12 @@
       <div class="lang-select-wrap">
         <select class="lang-select" id="lang-select" onchange="setLang(this.value)" aria-label="Language">
           <option value="ko">🇰🇷 한</option>
-          <option value="en">🇺🇸 EN</option>
-          <option value="ne">🇳🇵 ने</option>
           <option value="vi">🇻🇳 VI</option>
+          <option value="th">🇹🇭 ไทย</option>
+          <option value="ru">🇷🇺 RU</option>
+          <option value="kk">🇰🇿 ҚАЗ</option>
+          <option value="ne">🇳🇵 ने</option>
+          <option value="en">🇺🇸 EN</option>
         </select>
       </div>
       <a href="admin.html" class="admin-chip tap">
@@ -3217,10 +3226,10 @@
       </div>
       <div class="notice-filter-bar" id="home-noti-filters">
         <button type="button" class="nf-chip tap active" data-cat="ALL" onclick="setNotiFilter('ALL',this)" data-i18n="fAll">전체</button>
-        <button type="button" class="nf-chip tap" data-cat="필독" onclick="setNotiFilter('필독',this)">필독</button>
-        <button type="button" class="nf-chip tap" data-cat="안내" onclick="setNotiFilter('안내',this)">안내</button>
-        <button type="button" class="nf-chip tap" data-cat="위생안전" onclick="setNotiFilter('위생안전',this)">안전</button>
-        <button type="button" class="nf-chip tap" data-cat="인사·급여" onclick="setNotiFilter('인사·급여',this)">인사</button>
+        <button type="button" class="nf-chip tap" data-cat="필독" onclick="setNotiFilter('필독',this)" data-i18n="nfMust">필독</button>
+        <button type="button" class="nf-chip tap" data-cat="안내" onclick="setNotiFilter('안내',this)" data-i18n="nfInfo">안내</button>
+        <button type="button" class="nf-chip tap" data-cat="위생안전" onclick="setNotiFilter('위생안전',this)" data-i18n="nfSafe">안전</button>
+        <button type="button" class="nf-chip tap" data-cat="인사·급여" onclick="setNotiFilter('인사·급여',this)" data-i18n="nfHr">인사</button>
       </div>
       <div id="home-notice-list"></div>
       <div id="home-notice-more"></div>
@@ -4016,7 +4025,10 @@ const UNIFORM_TR = {
   ko: {'위생복 상의':'위생복 상의','위생복 하의':'위생복 하의','관리직 상의':'관리직 상의','관리직 하의':'관리직 하의','조끼':'조끼','장화':'장화','위생모자':'위생모자'},
   en: {'위생복 상의':'Hygiene Top','위생복 하의':'Hygiene Pants','관리직 상의':'Office Top','관리직 하의':'Office Pants','조끼':'Vest','장화':'Safety Boots','위생모자':'Hygiene Cap'},
   ne: {'위생복 상의':'माथिल्लो लुगा (위생복 상의)','위생복 하의':'पाइन्ट (위생복 하의)','관리직 상의':'अफिस सर्ट','관리직 하의':'अफिस पाइन्ट','조끼':'भेस्ट (조끼)','장화':'बुट जुत्ता (장화)','위생모자':'टोपी (위생모자)'},
-  vi: {'위생복 상의':'Áo bảo hộ','위생복 하의':'Quần bảo hộ','관리직 상의':'Áo văn phòng','관리직 하의':'Quần văn phòng','조끼':'Áo gile','장화':'Ủng bảo hộ','위생모자':'Mũ bảo hộ'}
+  vi: {'위생복 상의':'Áo bảo hộ','위생복 하의':'Quần bảo hộ','관리직 상의':'Áo văn phòng','관리직 하의':'Quần văn phòng','조끼':'Áo gile','장화':'Ủng bảo hộ','위생모자':'Mũ bảo hộ'},
+  th: {'위생복 상의':'เสื้อชุดทำงาน (위생복 상의)','위생복 하의':'กางเกงชุดทำงาน (위생복 하의)','관리직 상의':'เสื้อสำนักงาน','관리직 하의':'กางเกงสำนักงาน','조끼':'เสื้อกั๊ก (조끼)','장화':'รองเท้าบูท (장화)','위생모자':'หมวกคลุมผม (위생모자)'},
+  ru: {'위생복 상의':'Куртка санитарная (위생복 상의)','위생복 하의':'Брюки санитарные (위생복 하의)','관리직 상의':'Рубашка офисная','관리직 하의':'Брюки офисные','조끼':'Жилет (조끼)','장화':'Сапоги рабочие (장화)','위생모자':'Шапочка (위생모자)'},
+  kk: {'위생복 상의':'Жұмыс күртешесі (위생복 상의)','위생복 하의':'Жұмыс шалбары (위생복 하의)','관리직 상의':'Кеңсе жейдесі','관리직 하의':'Кеңсе шалбары','조끼':'Жилет (조끼)','장화':'Резеңке етік (장화)','위생모자':'Бас киім (위생모자)'}
 };
 function trUniItem(it) { return (UNIFORM_TR[app.lang] && UNIFORM_TR[app.lang][it]) || it; }
 
@@ -4268,7 +4280,7 @@ const I18N = {
     fsSignTitle:'자필 서명', fsSignHint:'화면에 크게 서명해 주세요', btnSignDone:'서명 완료',
     sigModal:'전자서명', recTitle:'실물 수령 서명', btnRec:'수령 완료', btnTrSign:'이수 서명 완료',
     apiTitle:'구글 시트 연동', btnDemo:'샘플 모드', btnConnect:'연결',
-    cancelBtn:'신청 취소', loadLastSize:'최근 사이즈 불러오기', postSigTitle:'대리 연차 본인 확인 서명', postSigNote:'위 대리 등록된 연차 사용 내역을 확인하였으며 본인 서명으로 동의합니다.', btnPostSig:'본인 확인 서명 완료', postSigBtn:'본인 확인 서명'
+    cancelBtn:'신청 취소', loadLastSize:'최근 사이즈 불러오기', postSigTitle:'대리 연차 본인 확인 서명', postSigNote:'위 대리 등록된 연차 사용 내역을 확인하였으며 본인 서명으로 동의합니다.', btnPostSig:'본인 확인 서명 완료', postSigBtn:'본인 확인 서명', certBtn:'증명서 · PDF', nfMust:'필독', nfInfo:'안내', nfSafe:'안전', nfHr:'인사'
   },
   en: {
     admin:'Admin', qLeave:'Leave', qLeaveSub:'Full · Half · 2h', qUniform:'Uniform', qUniformSub:'Issue · Replace', qAttendance:'Attendance', qAttendanceSub:'Calendar · OT', qTraining:'Training', qTrainingSub:'Safety · HACCP',
@@ -4299,7 +4311,7 @@ const I18N = {
     fsSignTitle:'Signature', fsSignHint:'Sign generously on screen', btnSignDone:'Done',
     sigModal:'Signature', recTitle:'Receipt Signature', btnRec:'Confirm Receipt', btnTrSign:'Complete & Sign',
     apiTitle:'Google Sheets Sync', btnDemo:'Sample Mode', btnConnect:'Connect',
-    cancelBtn:'Cancel', loadLastSize:'Use Last Sizes', postSigTitle:'Confirm Proxy Leave', postSigNote:'I confirm the proxy-registered leave details above and sign below.', btnPostSig:'Complete Signature', postSigBtn:'Confirm & Sign'
+    cancelBtn:'Cancel', loadLastSize:'Use Last Sizes', postSigTitle:'Confirm Proxy Leave', postSigNote:'I confirm the proxy-registered leave details above and sign below.', btnPostSig:'Complete Signature', postSigBtn:'Confirm & Sign', certBtn:'Certificates · PDF', nfMust:'Must Read', nfInfo:'Info', nfSafe:'Safety', nfHr:'HR'
   },
   ne: {
     admin:'प्रशासक', qLeave:'बिदा निवेदन', qLeaveSub:'पूरा · आधा · २घ', qUniform:'युनिफर्म', qUniformSub:'माग · साइज परिवर्तन', qAttendance:'मेरो हाजिरी', qAttendanceSub:'पात्रो · ओटी · बिदा', qTraining:'सुरक्षा तालिम', qTrainingSub:'सरसफाइ · HACCP',
@@ -4330,7 +4342,7 @@ const I18N = {
     fsSignTitle:'हस्ताक्षर गर्नुहोस्', fsSignHint:'स्क्रिनमा ठूलो हस्ताक्षर गर्नुहोस्', btnSignDone:'पूरा भयो',
     sigModal:'डिजिटल हस्ताक्षर', recTitle:'सामान बुझेको हस्ताक्षर', btnRec:'बुझेको पुष्टि', btnTrSign:'तालिम पूरा हस्ताक्षर',
     apiTitle:'गुगल सिट जडान', btnDemo:'नमुना मोड', btnConnect:'जडान गर्नुहोस्',
-    cancelBtn:'रद्द गर्नुहोस्', loadLastSize:'पछिल्लो साइज भर्नुहोस्', postSigTitle:'बिदा पुष्टि हस्ताक्षर', postSigNote:'माथिको बिदा विवरण सही छ भनी म हस्ताक्षर गर्दछु।', btnPostSig:'हस्ताक्षर पूरा गर्नुहोस्', postSigBtn:'पुष्टि हस्ताक्षर'
+    cancelBtn:'रद्द गर्नुहोस्', loadLastSize:'पछिल्लो साइज भर्नुहोस्', postSigTitle:'बिदा पुष्टि हस्ताक्षर', postSigNote:'माथिको बिदा विवरण सही छ भनी म हस्ताक्षर गर्दछु।', btnPostSig:'हस्ताक्षर पूरा गर्नुहोस्', postSigBtn:'पुष्टि हस्ताक्षर', certBtn:'प्रमाणपत्र · PDF', nfMust:'जरूरी', nfInfo:'जानकारी', nfSafe:'सुरक्षा', nfHr:'HR'
   },
   vi: {
     admin:'Quản trị', qLeave:'Nghỉ phép', qLeaveSub:'Cả ngày · Nửa · 2h', qUniform:'Đồng phục', qUniformSub:'Cấp mới · Đổi cỡ', qAttendance:'Chấm công', qAttendanceSub:'Lịch · Tăng ca', qTraining:'Đào tạo AT', qTrainingSub:'Vệ sinh · HACCP',
@@ -4361,7 +4373,100 @@ const I18N = {
     fsSignTitle:'Ký tên', fsSignHint:'Vui lòng ký rõ trên màn hình', btnSignDone:'Hoàn tất ký',
     sigModal:'Chữ ký điện tử', recTitle:'Ký xác nhận đã nhận đồ', btnRec:'Xác nhận đã nhận', btnTrSign:'Ký hoàn thành đào tạo',
     apiTitle:'Kết nối Google Sheet', btnDemo:'Chế độ mẫu', btnConnect:'Kết nối',
-    cancelBtn:'Hủy đơn', loadLastSize:'Dùng cỡ lần trước', postSigTitle:'Ký xác nhận nghỉ phép đăng ký hộ', postSigNote:'Tôi xác nhận thông tin nghỉ phép trên là đúng và ký tên bên dưới.', btnPostSig:'Hoàn tất ký xác nhận', postSigBtn:'Ký xác nhận'
+    cancelBtn:'Hủy đơn', loadLastSize:'Dùng cỡ lần trước', postSigTitle:'Ký xác nhận nghỉ phép đăng ký hộ', postSigNote:'Tôi xác nhận thông tin nghỉ phép trên là đúng và ký tên bên dưới.', btnPostSig:'Hoàn tất ký xác nhận', postSigBtn:'Ký xác nhận', certBtn:'Giấy tờ · PDF', nfMust:'Quan trọng', nfInfo:'Thông báo', nfSafe:'An toàn', nfHr:'Nhân sự'
+  },
+  th: {
+    admin:'ผู้ดูแล', qLeave:'ขอลาพักร้อน', qLeaveSub:'เต็มวัน · ครึ่งวัน · 2ชม.', qUniform:'ขอชุดทำงาน', qUniformSub:'เบิกใหม่ · เปลี่ยนไซส์', qAttendance:'เวลาทำงาน', qAttendanceSub:'ปฏิทิน · โอที · วันลา', qTraining:'อบรมความปลอดภัย', qTrainingSub:'สุขอนามัย · HACCP',
+    qMeals:'เมนูอาหารรายสัปดาห์', mealsModalTitle:'เมนูอาหารโรงอาหารประจำสัปดาห์', qSuggestion:'ข้อเสนอแนะนิรนาม', noticeTitle:'ประกาศบริษัท', tabLeave:'ลาพักร้อน', tabUniform:'ชุดทำงาน',
+    drGrpWork:'เมนูงาน', drGrpComm:'ประกาศ · อบรม', drMyHr:'เวลาทำงานและวันลาของฉัน', drAdminGo:'หน้าผู้ดูแลระบบ',
+    largeTextLbl:'โหมดตัวอักษรใหญ่', darkModeLbl:'โหมดกลางคืน', sizeGuideBtn:'ตารางไซส์', sizeGuideTitle:'ตารางเทียบไซส์ชุดทำงานและรองเท้าบูท', sizeGuideTip:'💡 ช่วงหน้าหนาวใส่เสื้อกันหนาวข้างใน แนะนำเลือกใหญ่ขึ้น 1 ไซส์', sgTopTitle:'เสื้อชุดทำงาน · เสื้อสำนักงาน · เสื้อกั๊ก', sgBotTitle:'กางเกง (รอบเอวเป็นนิ้ว)', sgBootsTitle:'รองเท้าบูท (มม.) · หมวก', pwaGuideTitle:'เพิ่มแอป Taelim HR ลงหน้าจอหลัก', confirmOk:'ตกลง',
+    lblDept:'แผนก / ทีม', lblName:'ชื่อ', lblRemain:'วันลาคงเหลือ', lblDate:'วันที่ลา',
+    lblStartDate:'วันเริ่มต้น', lblEndDate:'วันสิ้นสุด (ลาต่อเนื่อง)', lblType:'ประเภทการลา',
+    optFull:'ลาเต็มวัน', optAm:'ลาครึ่งเช้า', optPm:'ลาครึ่งบ่าย', optQtr:'ลา 2 ชั่วโมง',
+    lblSlot:'ช่วงเวลา (2 ชม.)', lblReason:'เหตุผล', rsP:'ธุระส่วนตัว', rsH:'หาหมอ', rsF:'เรื่องครอบครัว', rsE:'งานสำคัญ',
+    lblSign:'ลายเซ็น', clear:'ล้าง', btnSubmitLeave:'ส่งคำขอลา',
+    lblProxy:'หัวหน้างานยื่นแทน', lblProxyBy:'ชื่อหัวหน้างานที่ยื่นแทน', lblItems:'รายการ · ไซส์ · จำนวน', add:'เพิ่ม',
+    uWear:'เก่า/ชำรุด', uNew:'พนักงานใหม่', uSize:'เปลี่ยนไซส์', uAdd:'ขอเพิ่ม',
+    btnSubmitUni:'ส่งคำขอชุดทำงาน', statusTitle:'สถานะคำขอ',
+    fMy:'เฉพาะของฉัน', fAll:'ทั้งหมด', fLeave:'วันลา', fUniform:'ชุดทำงาน', fAttFix:'แก้ไขเวลา', fPending:'รอดำเนินการ', btnAttFixShort:'แก้เวลาเข้าออก', afTitle:'คำขอแก้ไขเวลาเข้า-ออกงาน', afDate:'วันที่', afType:'ประเภทแก้ไข', afQuickTime:'เลือกกะงานด่วน', afIn:'เวลาเข้างานจริง', afOut:'เวลาเลิกงานจริง', afRs1:'ลืมบัตร', afRs2:'เครื่องสแกนขัดข้อง', afRs3:'ทำงานนอกสถานที่', afSubmit:'ส่งคำขอแก้ไขเวลา', fDone:'เสร็จสิ้น',
+    myLoginTitle:'ยืนยันตัวตน', lblDob:'รหัสผ่าน (เริ่มต้น: วันเกิด 6 หลัก)', rememberMe:'จำข้อมูลฉันไว้ในเครื่องนี้',
+    changePwBtn:'เปลี่ยนรหัสผ่าน', pwModalTitle:'เปลี่ยนรหัสผ่านส่วนตัว', lblCurrPw:'รหัสผ่านปัจจุบัน',
+    lblNewPw:'รหัสผ่านใหม่ (ตัวเลข 4-6 หลัก)', lblNewPw2:'ยืนยันรหัสผ่านใหม่', btnSavePw:'บันทึกรหัสผ่าน',
+    btnVerify:'ดูข้อมูลของฉัน', switchUser:'เปลี่ยนผู้ใช้',
+    myWork:'ปฏิทินงาน', myLeave:'วันลาคงเหลือ', tapDayHint:'แตะที่วันที่เพื่อดูรายละเอียด', pastMonthTag:'เดือนก่อน',
+    legNorm:'ปกติ', legOt:'โอที', legHol:'วันหยุด', legLv:'วันลา', legQtr:'2ชม.',
+    wk52:'ชั่วโมงทำงานรายสัปดาห์ (52ชม.)', showFullLog:'ดูบันทึกเวลาทุกวัน', hideFullLog:'ซ่อนบันทึกเวลา',
+    lvRate:'อัตราการใช้วันลา', lvHistory:'ประวัติการลา', showLvDates:'ดูรายละเอียดวันที่ลา', hideLvDates:'ซ่อนวันที่ลา',
+    thDate:'วันที่', thType:'ประเภท', thDays:'จำนวนวัน', thState:'สถานะ', thIn:'เข้า', thOut:'ออก', thTot:'รวม', thOt:'โอที',
+    trTitle:'อบรมความปลอดภัย · สุขอนามัย', sugTitle:'กล่องข้อเสนอแนะนิรนาม',
+    scSite:'หน้างาน', scSafe:'ความปลอดภัย', scWel:'สวัสดิการ', scEtc:'อื่นๆ', btnSug:'ส่งแบบไม่ระบุชื่อ',
+    navHome:'หน้าหลัก', navApply:'ยื่นคำขอ', navStatus:'สถานะ', navMy:'ข้อมูลฉัน',
+    fsSignTitle:'ลงลายมือชื่อ', fsSignHint:'กรุณาเซ็นชื่อให้ชัดเจนบนหน้าจอ', btnSignDone:'เสร็จสิ้น',
+    sigModal:'ลายเซ็นอิเล็กทรอนิกส์', recTitle:'เซ็นรับชุดทำงาน', btnRec:'ยืนยันการรับของ', btnTrSign:'เซ็นยืนยันการอบรม',
+    apiTitle:'เชื่อมต่อ Google Sheet', btnDemo:'โหมดตัวอย่าง', btnConnect:'เชื่อมต่อ',
+    cancelBtn:'ยกเลิกคำขอ', loadLastSize:'ใช้ไซส์ครั้งก่อน', postSigTitle:'เซ็นยืนยันวันลาที่ยื่นแทน', postSigNote:'ข้าพเจ้ายืนยันว่าข้อมูลการลาด้านบนถูกต้องและลงลายมือชื่อไว้เป็นหลักฐาน', btnPostSig:'เซ็นยืนยันเสร็จสิ้น', postSigBtn:'เซ็นยืนยัน', certBtn:'หนังสือรับรอง · PDF', nfMust:'สำคัญ', nfInfo:'ประกาศ', nfSafe:'ความปลอดภัย', nfHr:'ฝ่ายบุคคล'
+  },
+  ru: {
+    admin:'Админ', qLeave:'Отпуск', qLeaveSub:'День · Полдня · 2ч', qUniform:'Спецодежда', qUniformSub:'Выдача · Замена', qAttendance:'Мой табель', qAttendanceSub:'Календарь · Сверхур.', qTraining:'Обучение ТБ', qTrainingSub:'Гигиена · HACCP',
+    qMeals:'Меню столовой', mealsModalTitle:'Меню столовой на неделю', qSuggestion:'Анонимно', noticeTitle:'Объявления', tabLeave:'Отпуск', tabUniform:'Спецодежда',
+    drGrpWork:'РАБОЧИЕ РАЗДЕЛЫ', drGrpComm:'СВЯЗЬ · ОБУЧЕНИЕ', drMyHr:'Табель и отпуск', drAdminGo:'Панель администратора',
+    largeTextLbl:'Крупный шрифт', darkModeLbl:'Тёмная тема', sizeGuideBtn:'Размеры', sizeGuideTitle:'Таблица размеров спецодежды и сапог', sizeGuideTip:'💡 Зимой под термобельё лучше выбирать на 1 размер больше.', sgTopTitle:'Куртка · Рубашка · Жилет', sgBotTitle:'Брюки (талия в дюймах)', sgBootsTitle:'Сапоги (мм) · Шапочка', pwaGuideTitle:'Добавить Taelim HR на главный экран', confirmOk:'ОК',
+    lblDept:'Отдел / Цех', lblName:'Имя', lblRemain:'Остаток', lblDate:'Дата',
+    lblStartDate:'Дата начала', lblEndDate:'Дата окончания (неск. дней)', lblType:'Тип отпуска',
+    optFull:'Полный день', optAm:'Утро (полдня)', optPm:'Вечер (полдня)', optQtr:'2 часа',
+    lblSlot:'Время (2 ч.)', lblReason:'Причина', rsP:'Личные дела', rsH:'Больница', rsF:'Семья', rsE:'Событие',
+    lblSign:'Подпись', clear:'Очистить', btnSubmitLeave:'Подать заявку',
+    lblProxy:'Подача бригадиром', lblProxyBy:'Бригадир (кто подаёт)', lblItems:'Вещь · Размер · Кол-во', add:'Добавить',
+    uWear:'Замена/Износ', uNew:'Новый сотр.', uSize:'Смена размера', uAdd:'Дополнительно',
+    btnSubmitUni:'Запросить спецодежду', statusTitle:'Статус заявок',
+    fMy:'Только мои', fAll:'Все', fLeave:'Отпуск', fUniform:'Спецодежда', fAttFix:'Коррекция', fPending:'В работе', btnAttFixShort:'Правка табеля', afTitle:'Запрос на правку отметки времени', afDate:'Дата', afType:'Тип правки', afQuickTime:'Быстрый выбор смены', afIn:'Факт. приход', afOut:'Факт. уход', afRs1:'Забыл карту', afRs2:'Сбой терминала', afRs3:'Выездная работа', afSubmit:'Отправить запрос на правку', fDone:'Готово',
+    myLoginTitle:'Вход в профиль', lblDob:'Пароль (по умолч.: дата рожд. 6 цифр)', rememberMe:'Запомнить меня на этом телефоне',
+    changePwBtn:'Сменить пароль', pwModalTitle:'Смена личного пароля', lblCurrPw:'Текущий пароль',
+    lblNewPw:'Новый пароль (4-6 цифр)', lblNewPw2:'Повторите новый пароль', btnSavePw:'Сохранить пароль',
+    btnVerify:'Войти', switchUser:'Сменить',
+    myWork:'Календарь', myLeave:'Отпуск', tapDayHint:'Нажмите на дату для деталей', pastMonthTag:'Прошлый месяц',
+    legNorm:'Норма', legOt:'Сверхур.', legHol:'Праздник', legLv:'Отпуск', legQtr:'2ч',
+    wk52:'Часы за неделю (52ч)', showFullLog:'Показать все записи по дням', hideFullLog:'Скрыть таблицу',
+    lvRate:'Использовано', lvHistory:'История отпусков', showLvDates:'Показать даты отпусков', hideLvDates:'Скрыть даты',
+    thDate:'Дата', thType:'Тип', thDays:'Дни', thState:'Статус', thIn:'Вход', thOut:'Выход', thTot:'Всего', thOt:'Сверх.',
+    trTitle:'Обучение ТБ и гигиене', sugTitle:'Анонимные предложения',
+    scSite:'Цех', scSafe:'Безопасность', scWel:'Условия', scEtc:'Другое', btnSug:'Отправить анонимно',
+    navHome:'Главная', navApply:'Заявка', navStatus:'Статус', navMy:'Профиль',
+    fsSignTitle:'Подпись', fsSignHint:'Распишитесь крупно на экране', btnSignDone:'Готово',
+    sigModal:'Электронная подпись', recTitle:'Подпись о получении', btnRec:'Подтвердить получение', btnTrSign:'Подписать обучение',
+    apiTitle:'Связь с Google Sheet', btnDemo:'Демо-режим', btnConnect:'Подключить',
+    cancelBtn:'Отменить', loadLastSize:'Взять прошлые размеры', postSigTitle:'Подтверждение отпуска', postSigNote:'Подтверждаю данные об отпуске, оформленном через руководителя, и ставлю свою подпись.', btnPostSig:'Подтвердить подписью', postSigBtn:'Подписать', certBtn:'Справки · PDF', nfMust:'Важно', nfInfo:'Инфо', nfSafe:'ТБ', nfHr:'Кадры'
+  },
+  kk: {
+    admin:'Әкімші', qLeave:'Демалыс', qLeaveSub:'Толық · Жарты · 2сағ', qUniform:'Арнайы киім', qUniformSub:'Беру · Ауыстыру', qAttendance:'Жұмыс кестем', qAttendanceSub:'Күнтізбе · Үстеме', qTraining:'Қауіпсіздік', qTrainingSub:'Гигиена · HACCP',
+    qMeals:'Асхана мәзірі', mealsModalTitle:'Апталық асхана мәзірі', qSuggestion:'Жасырын ұсыныс', noticeTitle:'Хабарландырулар', tabLeave:'Демалыс', tabUniform:'Арнайы киім',
+    drGrpWork:'ЖҰМЫС МӘЗІРІ', drGrpComm:'ХАБАР · ОҚЫТУ', drMyHr:'Жұмыс уақыты және демалыс', drAdminGo:'Әкімші панелі',
+    largeTextLbl:'Ірі қаріп режимі', darkModeLbl:'Қараңғы режим', sizeGuideBtn:'Өлшем кестесі', sizeGuideTitle:'Киім және етік өлшем кестесі', sizeGuideTip:'💡 Қыста ішінен жылы киім кисеңіз, 1 өлшем үлкен таңдаған дұрыс.', sgTopTitle:'Күртеше · Жейде · Жилет', sgBotTitle:'Шалбар (бел дюйммен)', sgBootsTitle:'Етік (мм) · Бас киім', pwaGuideTitle:'Taelim HR қолданбасын экранға қосу', confirmOk:'Жарайды',
+    lblDept:'Бөлім / Бригада', lblName:'Аты-жөні', lblRemain:'Қалған күн', lblDate:'Күні',
+    lblStartDate:'Басталу күні', lblEndDate:'Аяқталу күні (бірнеше күн)', lblType:'Демалыс түрі',
+    optFull:'Толық күн', optAm:'Таңертең (жарты)', optPm:'Түстен кейін (жарты)', optQtr:'2 сағат',
+    lblSlot:'Уақыт аралығы (2 сағ)', lblReason:'Себебі', rsP:'Жеке шаруа', rsH:'Аурухана', rsF:'Отбасы', rsE:'Маңызды іс',
+    lblSign:'Қолтаңба', clear:'Тазалау', btnSubmitLeave:'Өтінім жіберу',
+    lblProxy:'Бригадир атынан беру', lblProxyBy:'Өтінім беруші бригадир', lblItems:'Зат · Өлшем · Саны', add:'Қосу',
+    uWear:'Ескірген/Жыртылған', uNew:'Жаңа қызметкер', uSize:'Өлшем ауыстыру', uAdd:'Қосымша алу',
+    btnSubmitUni:'Киімге өтінім жіберу', statusTitle:'Өтінім күйі',
+    fMy:'Тек менікі', fAll:'Барлығы', fLeave:'Демалыс', fUniform:'Арнайы киім', fAttFix:'Уақыт түзету', fPending:'Қаралуда', btnAttFixShort:'Уақыт түзету', afTitle:'Келу/кету уақытын түзету өтінімі', afDate:'Күні', afType:'Түзету түрі', afQuickTime:'Ауысымды жылдам таңдау', afIn:'Нақты келген уақыт', afOut:'Нақты кеткен уақыт', afRs1:'Картаны ұмыттым', afRs2:'Терминал ақауы', afRs3:'Сыртқы жұмыс', afSubmit:'Түзету өтінімін жіберу', fDone:'Аяқталды',
+    myLoginTitle:'Жеке басын растау', lblDob:'Құпиясөз (бастапқы: туған күн 6 сан)', rememberMe:'Мені осы телефонда есте сақтау',
+    changePwBtn:'Құпиясөзді ауыстыру', pwModalTitle:'Жеке құпиясөзді өзгерту', lblCurrPw:'Қазіргі құпиясөз',
+    lblNewPw:'Жаңа құпиясөз (4-6 сан)', lblNewPw2:'Жаңа құпиясөзді қайталаңыз', btnSavePw:'Құпиясөзді сақтау',
+    btnVerify:'Көру', switchUser:'Ауыстыру',
+    myWork:'Күнтізбе', myLeave:'Демалыс', tapDayHint:'Толығырақ көру үшін күнді басыңыз', pastMonthTag:'Өткен ай',
+    legNorm:'Қалыпты', legOt:'Үстеме', legHol:'Мереке', legLv:'Демалыс', legQtr:'2сағ',
+    wk52:'Апталық сағат (52сағ)', showFullLog:'Барлық күндік жазбалар', hideFullLog:'Кестені жасыру',
+    lvRate:'Пайдалану', lvHistory:'Демалыс тарихы', showLvDates:'Демалыс күндерін көру', hideLvDates:'Күндерді жасыру',
+    thDate:'Күні', thType:'Түрі', thDays:'Күн', thState:'Күйі', thIn:'Келу', thOut:'Кету', thTot:'Жалпы', thOt:'Үстеме',
+    trTitle:'Қауіпсіздік · Гигиена оқытуы', sugTitle:'Жасырын ұсыныс жәшігі',
+    scSite:'Цех', scSafe:'Қауіпсіздік', scWel:'Жағдай', scEtc:'Басқа', btnSug:'Жасырын жіберу',
+    navHome:'Басты', navApply:'Өтінім', navStatus:'Күйі', navMy:'Менікі',
+    fsSignTitle:'Қолтаңба', fsSignHint:'Экранға анық қол қойыңыз', btnSignDone:'Дайын',
+    sigModal:'Электронды қолтаңба', recTitle:'Алғаны туралы қолтаңба', btnRec:'Алғанымды растау', btnTrSign:'Оқытуды растап қол қою',
+    apiTitle:'Google Sheet байланысы', btnDemo:'Үлгі режим', btnConnect:'Қосу',
+    cancelBtn:'Бас тарту', loadLastSize:'Алдыңғы өлшемді қою', postSigTitle:'Демалысты растау қолтаңбасы', postSigNote:'Жоғарыдағы демалыс деректерін растаймын және жеке қолымды қоямын.', btnPostSig:'Қолтаңбаны аяқтау', postSigBtn:'Растап қол қою', certBtn:'Анықтама · PDF', nfMust:'Маңызды', nfInfo:'Ақпарат', nfSafe:'Қауіпсіздік', nfHr:'Кадр'
   }
 };
 
@@ -4393,7 +4498,7 @@ function buildEmptyData() {
 
 const _initIdxApiUrl = DEFAULT_API_URL;
 const app = {
-  lang: ['ko','en','ne','vi'].includes(localStorage.getItem(KEY_LANG)) ? localStorage.getItem(KEY_LANG) : 'ko',
+  lang: ['ko','en','ne','vi','th','ru','kk'].includes(localStorage.getItem(KEY_LANG)) ? localStorage.getItem(KEY_LANG) : 'ko',
   largeText: localStorage.getItem(KEY_LARGE_TEXT) === '1',
   darkMode: localStorage.getItem(KEY_DARK_MODE) === '1',
   apiUrl: _initIdxApiUrl,
@@ -4511,7 +4616,7 @@ const T4 = {
     lunch:'중식', dinner:'석식', offLbl:'휴무', noRec:'기록 없음', normal:'정상',
     weekUnit:'주차', loginFirstMy:'로그인 후 내 신청 내역만 모아볼 수 있습니다.',
     nextYrTag:'{y}년 예정', sending:'처리 중...',
-    lvFull:'연차', lvHalf:'반차', lvQtr:'반반차',
+    thIn:'출근', thOut:'퇴근', lvFull:'연차', lvHalf:'반차', lvQtr:'반반차',
     dows:['일','월','화','수','목','금','토']
   },
   en: {
@@ -4570,7 +4675,7 @@ const T4 = {
     lunch:'Lunch', dinner:'Dinner', offLbl:'Off', noRec:'No record', normal:'Normal',
     weekUnit:'W', loginFirstMy:'Sign in to view your own requests.',
     nextYrTag:'{y} Scheduled', sending:'Saving...',
-    lvFull:'LV', lvHalf:'HF', lvQtr:'2h',
+    thIn:'In', thOut:'Out', lvFull:'LV', lvHalf:'HF', lvQtr:'2h',
     dows:['S','M','T','W','T','F','S']
   },
   ne: {
@@ -4629,7 +4734,7 @@ const T4 = {
     lunch:'दिउँसो', dinner:'बेलुका', offLbl:'बिदा', noRec:'रेकर्ड छैन', normal:'सामान्य',
     weekUnit:' हप्ता', loginFirstMy:'आफ्नो निवेदन मात्र हेर्न पहिले लगइन गर्नुहोस्।',
     nextYrTag:'{y} अग्रिम', sending:'पठाउँदै...',
-    lvFull:'बिदा', lvHalf:'आधा', lvQtr:'२घ',
+    thIn:'आगमन', thOut:'प्रस्थान', lvFull:'बिदा', lvHalf:'आधा', lvQtr:'२घ',
     dows:['आ','सो','मं','बु','बि','शु','श']
   },
   vi: {
@@ -4688,8 +4793,185 @@ const T4 = {
     lunch:'Trưa', dinner:'Tối', offLbl:'Nghỉ', noRec:'Chưa có', normal:'Bình thường',
     weekUnit:'T', loginFirstMy:'Vui lòng đăng nhập để chỉ xem đơn của bạn.',
     nextYrTag:'Dự kiến {y}', sending:'Đang gửi...',
-    lvFull:'Phép', lvHalf:'Nửa', lvQtr:'2h',
+    thIn:'Vào', thOut:'Ra', lvFull:'Phép', lvHalf:'Nửa', lvQtr:'2h',
     dows:['CN','T2','T3','T4','T5','T6','T7']
+  },
+  th: {
+    unitD:' วัน', unitCnt:' รายการ', unitPpl:' คน',
+    sampleSync:'โหมดตัวอย่าง · เชื่อมต่อ Google Sheet ในเมนูซ้าย', synced:'อัปเดตข้อมูลล่าสุดแล้ว', syncFail:'เชื่อมต่อไม่สำเร็จ',
+    invalidUrl:'กรุณากรอก URL Apps Script ให้ถูกต้อง', switchedDemo:'เปลี่ยนเป็นโหมดตัวอย่างแล้ว',
+    waitData:'รอข้อมูลเวลาทำงาน', teamStatus:'สถานะทีม', attRecent:'เข้างานล่าสุด',
+    teamOt:'โอทีทีมสัปดาห์นี้', teamAvg:'เฉลี่ย/คน', myWkOt:'โอทีของฉัน',
+    teamWaitInfo:'สมาชิก {m} คน · คำขอลาวันนี้ {l} รายการ',
+    sigLeave:'ลายเซ็นคำขอลา', sigUni:'ลายเซ็นคำขอชุดทำงาน', sigRec:'ลายเซ็นรับชุดทำงาน', sigTr:'ลายเซ็นยืนยันการอบรม',
+    drawSigFirst:'กรุณาเซ็นชื่อก่อน', reSign:'เซ็นใหม่', tapToSign:'แตะที่นี่เพื่อเซ็นชื่อเต็มจอ',
+    weekendLbl:'เสาร์-อาทิตย์ {n} วัน', excludedLbl:'ไม่นับรวม', endBeforeStart:'วันสิ้นสุดต้องไม่ก่อนวันเริ่มต้น',
+    selectedOff:'วันที่เลือกเป็นวันหยุด{r} · หัก 0 วัน', noteOff:'หมายเหตุ: วันที่เลือกเป็นวันหยุด ({r})',
+    rangeDeduct:'หักวันลาทั้งหมด {d} วัน{over}', overBal:' · เกินวันลาคงเหลือ',
+    dupWarn:'ซ้ำซ้อน: มีคำขอวันที่ {dt} ({tp}) อยู่แล้ว',
+    dupToast:'มีคำขอลาในวันนี้อยู่แล้ว',
+    peerOff:'เพื่อนร่วมทีมลาช่วงนี้: {n} คน ({names})', noPeerOff:'ไม่มีเพื่อนร่วมทีมลาตรงกัน',
+    recentSize:'ไซส์ล่าสุด: ', loadedLastSize:'ดึงไซส์ชุดทำงานครั้งล่าสุดมาใส่แล้ว',
+    samplePw:'รหัสตัวอย่าง: ', fillReq:'กรุณากรอกข้อมูลที่จำเป็นให้ครบ',
+    invalidRange:'กรุณาเลือกช่วงวันที่ที่มีวันทำงาน',
+    lvSubmitted:'ส่งคำขอลาแล้ว ({d} วัน)', addItem:'กรุณาเพิ่มรายการชุดทำงาน',
+    uniSubmitted:'ส่งคำขอชุดทำงานแล้ว', recDone:'ยืนยันรับของเรียบร้อย',
+    postSigDone:'เซ็นยืนยันวันลาเสร็จสิ้น', enterTitleMsg:'กรุณากรอกหัวข้อและเนื้อหา',
+    sugSent:'ส่งข้อเสนอแนะนิรนามแล้ว', trAlready:'อบรมเสร็จสิ้นไปแล้ว', trDone:'ยืนยันการอบรมเรียบร้อย',
+    remLeaveSub:'วันลาคงเหลือ {d} วัน · ดูข้อมูลฉัน', signInLbl:'เข้าสู่ระบบยืนยันตัวตน',
+    signInSub:'เข้าสู่ระบบเพื่อดูข้อมูลทีมและวันลา', noNotices:'ไม่มีประกาศ',
+    pinned:'สำคัญ', showAllNoti:'ดูประกาศทั้งหมด ({n})', collapse:'ย่อลง',
+    leaveShort:'คงเหลือ', linkSheet:'เชื่อมต่อ',
+    nudgeTitle:'ดูการเข้างานและโอทีของทีมเรา', nudgeSub:'ใส่ชื่อและวันเกิด 6 หลักเพียงครั้งเดียว',
+    noItems:'ไม่มีรายการ', uniform:'ชุดทำงาน',
+    stApplied:'รับเรื่อง', stProxy:'ยื่นแทน', stApproved:'อนุมัติแล้ว', stHrDone:'HR เสร็จ',
+    stLeaderOk:'หัวหน้าอนุมัติ', stPending:'รอดำเนินการ', stPostSigWait:'รอเซ็นยืนยัน',
+    stDone:'เสร็จสมบูรณ์', stFinalWait:'รอปิดงาน', stRecDone:'รับของแล้ว', stRecSign:'รอเซ็นรับของ',
+    proxyTag:'ยื่นแทน({ch})', lockedSig:'ลายเซ็นฉัน',
+    cannotCancel:'คำขอที่อนุมัติแล้วไม่สามารถยกเลิกได้',
+    pwPromptCancel:'กรอกรหัสผ่านของ [{nm}] เพื่อยกเลิก:',
+    pwPromptSig:'กรอกรหัสผ่านของ [{nm}] เพื่อดูลายเซ็น:',
+    pwMismatchCancel:'รหัสผ่านไม่ถูกต้อง',
+    confirmCancel:'ต้องการยกเลิกคำขอของ [{nm}] หรือไม่?', cancelled:'ยกเลิกคำขอเรียบร้อยแล้ว',
+    confirmOtherSign:'นี่คือคำขอของ [{nm}] ไม่ใช่ {me}\nยืนยันว่า [{nm}] เป็นผู้เซ็นเองหรือไม่?',
+    sigPending:'ยังไม่เซ็น', sigSignBtn:'เซ็นรับ', sigReqLbl:'ลายเซ็นคำขอ', sigRecLbl:'ลายเซ็นรับของ',
+    postSigWaitTxt:'รอเจ้าตัวเซ็นยืนยัน', required:'บังคับ', done:'เสร็จแล้ว', signedCnt:'อบรมแล้ว {n} คน',
+    hrReply:'คำตอบจาก HR', pwErrCustom:'รหัสผ่านส่วนตัวไม่ถูกต้อง', pwErrDef:'รหัสผ่าน (วันเกิด 6 หลัก) ไม่ถูกต้อง',
+    pwNoteCustom:'กำลังใช้รหัสผ่านส่วนตัว หากลืมติดต่อฝ่ายบุคคลเพื่อรีเซ็ต',
+    pwNoteDef:'รหัสผ่านเริ่มต้นคือวันเกิด 6 หลัก (YYMMDD)',
+    pwCurrErr:'รหัสผ่านปัจจุบันไม่ถูกต้อง', pwLenErr:'รหัสผ่านใหม่ต้องเป็นตัวเลข 4-6 หลัก',
+    pwMatchErr:'ยืนยันรหัสผ่านใหม่ไม่ตรงกัน', pwSaved:'เปลี่ยนรหัสผ่านเรียบร้อยแล้ว',
+    hired:'วันเริ่มงาน', grant:'สิทธิ์วันลา', remain:'คงเหลือ', goal:'เป้าหมาย',
+    tenureNote:'อายุงาน {y} ปี · เพิ่ม +1 วันถัดไป: <b>{ny}.01.01</b>',
+    needGoal:' · เหลืออีก <b>{d} วัน</b> ถึงเป้า',
+    stConfirmed:'ลงตารางแล้ว', stApprovedShort:'เสร็จ',
+    priorFoot:'รวมวันลาที่ใช้ก่อนหน้านี้ {d} วัน (รวมใช้ {u} วัน)',
+    noLvDates:'ยังไม่มีประวัติวันลา', noRecTag:' (ไม่มีข้อมูล)',
+    daysLbl:'วันทำงาน', totLbl:'ชั่วโมงรวม', otLbl:'โอที',
+    clockLbl:'เข้า / ออก', workOtLbl:'รวม / โอที', mealLbl:'อาหาร',
+    lunch:'กลางวัน', dinner:'เย็น', offLbl:'วันหยุด', noRec:'ไม่มีข้อมูล', normal:'ปกติ',
+    weekUnit:'สัปดาห์', loginFirstMy:'กรุณาเข้าสู่ระบบเพื่อดูเฉพาะรายการของคุณ',
+    nextYrTag:'แผนปี {y}', sending:'กำลังส่ง...',
+    thIn:'เข้า', thOut:'ออก', lvFull:'ลา', lvHalf:'ครึ่ง', lvQtr:'2ชม',
+    dows:['อา','จ','อ','พ','พฤ','ศ','ส']
+  },
+  ru: {
+    unitD:' дн.', unitCnt:' шт.', unitPpl:' чел.',
+    sampleSync:'Демо-режим · Подключите Google Sheet в меню', synced:'Данные обновлены', syncFail:'Ошибка подключения',
+    invalidUrl:'Введите корректный URL Apps Script', switchedDemo:'Переключено в демо-режим',
+    waitData:'Ожидание данных', teamStatus:'Статус цеха', attRecent:'Последняя явка',
+    teamOt:'Сверхур. цеха', teamAvg:'Средн./чел.', myWkOt:'Мои сверхур.',
+    teamWaitInfo:'В отделе {m} чел. · Заявок на отпуск сегодня: {l}',
+    sigLeave:'Подпись заявки на отпуск', sigUni:'Подпись заявки на спецодежду', sigRec:'Подпись получения спецодежды', sigTr:'Подпись о прохождении обучения',
+    drawSigFirst:'Сначала поставьте подпись', reSign:'Переподписать', tapToSign:'Нажмите, чтобы расписаться на весь экран',
+    weekendLbl:'Выходные {n} дн.', excludedLbl:'Исключено', endBeforeStart:'Дата окончания раньше даты начала.',
+    selectedOff:'Выбран выходной день{r} · 0 дн.', noteOff:'Внимание: выбран выходной день ({r}).',
+    rangeDeduct:'Спишется всего {d} дн.{over}', overBal:' · Превышает остаток',
+    dupWarn:'Дубликат: уже есть заявка на {dt} ({tp}).',
+    dupToast:'На эту дату уже подана заявка на отпуск.',
+    peerOff:'Коллеги в отпуске в эти дни: {n} ({names})', noPeerOff:'Пересечений с коллегами нет',
+    recentSize:'Прошлые размеры: ', loadedLastSize:'Заполнены ваши прошлые размеры.',
+    samplePw:'Демо-пароль: ', fillReq:'Заполните обязательные поля',
+    invalidRange:'Выберите период, включающий рабочие дни',
+    lvSubmitted:'Заявка на отпуск отправлена ({d} дн.)', addItem:'Добавьте хотя бы одну позицию',
+    uniSubmitted:'Заявка на спецодежду отправлена', recDone:'Получение подтверждено',
+    postSigDone:'Подтверждение отпуска подписано', enterTitleMsg:'Введите заголовок и текст',
+    sugSent:'Отправлено анонимно', trAlready:'Уже пройдено ранее', trDone:'Обучение завершено',
+    remLeaveSub:'Остаток отпуска: {d} дн. · Профиль', signInLbl:'Войти в профиль',
+    signInSub:'Войдите для просмотра табеля и отпуска', noNotices:'Объявлений нет',
+    pinned:'Важно', showAllNoti:'Показать все ({n})', collapse:'Свернуть',
+    leaveShort:'Ост.', linkSheet:'Связь',
+    nudgeTitle:'Смотреть табель и сверхурочные цеха', nudgeSub:'Введите имя и 6 цифр даты рождения один раз',
+    noItems:'Нет записей', uniform:'Спецодежда',
+    stApplied:'Подано', stProxy:'Через рук.', stApproved:'Одобрено', stHrDone:'HR готово',
+    stLeaderOk:'Бригадир ОК', stPending:'Ожидание', stPostSigWait:'Нужна подпись',
+    stDone:'Завершено', stFinalWait:'Ожидание', stRecDone:'Получено', stRecSign:'Подпись получ.',
+    proxyTag:'Предст.({ch})', lockedSig:'Моя подпись',
+    cannotCancel:'Одобренную заявку нельзя отменить.',
+    pwPromptCancel:'Введите пароль для [{nm}], чтобы отменить:',
+    pwPromptSig:'Введите пароль для [{nm}], чтобы открыть подпись:',
+    pwMismatchCancel:'Неверный пароль.',
+    confirmCancel:'Отменить ожидающую заявку [{nm}]?', cancelled:'Заявка отменена.',
+    confirmOtherSign:'Это заявка [{nm}], а не {me}.\n[{nm}] подписывает лично сейчас?',
+    sigPending:'Нет подписи', sigSignBtn:'Подписать', sigReqLbl:'Подпись заявки', sigRecLbl:'Подпись получения',
+    postSigWaitTxt:'Ожидается личная подпись подтверждения', required:'Обязательно', done:'Пройдено', signedCnt:'Прошли: {n} чел.',
+    hrReply:'Ответ HR', pwErrCustom:'Неверный личный пароль', pwErrDef:'Неверный пароль (по умолч.: ГГММДД)',
+    pwNoteCustom:'Используется личный пароль. Если забыли, обратитесь в отдел кадров.',
+    pwNoteDef:'Начальный пароль — 6 цифр даты рождения (ГГММДД).',
+    pwCurrErr:'Текущий пароль неверен', pwLenErr:'Новый пароль должен содержать 4-6 цифр',
+    pwMatchErr:'Пароли не совпадают', pwSaved:'Пароль успешно изменён',
+    hired:'Принят', grant:'Начислено', remain:'Остаток', goal:'Цель',
+    tenureNote:'Стаж {y} г. · Следующий +1 дн.: <b>{ny}.01.01</b>',
+    needGoal:' · До цели <b>{d} дн.</b>',
+    stConfirmed:'В табеле', stApprovedShort:'Готово',
+    priorFoot:'Включая ранее учтённые {d} дн. (всего {u} дн.)',
+    noLvDates:'Записей об отпусках пока нет', noRecTag:' (нет данных)',
+    daysLbl:'Смены', totLbl:'Всего ч.', otLbl:'Сверхур.',
+    clockLbl:'Вход / Выход', workOtLbl:'Всего / Сверх.', mealLbl:'Питание',
+    lunch:'Обед', dinner:'Ужин', offLbl:'Выходной', noRec:'Нет данных', normal:'Норма',
+    weekUnit:' нед.', loginFirstMy:'Войдите в профиль, чтобы видеть только свои заявки.',
+    nextYrTag:'План {y}', sending:'Отправка...',
+    thIn:'Вход', thOut:'Выход', lvFull:'Отп', lvHalf:'Пол', lvQtr:'2ч',
+    dows:['Вс','Пн','Вт','Ср','Чт','Пт','Сб']
+  },
+  kk: {
+    unitD:' күн', unitCnt:' дана', unitPpl:' адам',
+    sampleSync:'Үлгі режим · Сол мәзірден Google Sheet қосыңыз', synced:'Соңғы деректер жаңартылды', syncFail:'Қосылу сәтсіз',
+    invalidUrl:'Дұрыс Apps Script URL енгізіңіз', switchedDemo:'Үлгі режимге ауысты',
+    waitData:'Деректер күтілуде', teamStatus:'Бөлім күйі', attRecent:'Соңғы келу',
+    teamOt:'Бөлім үстемесі', teamAvg:'Орт./адам', myWkOt:'Менің үстемем',
+    teamWaitInfo:'Құрамда {m} адам · Бүгінгі демалыс өтінімі: {l}',
+    sigLeave:'Демалыс өтініміне қол қою', sigUni:'Арнайы киім өтініміне қол қою', sigRec:'Киім алғаны туралы қолтаңба', sigTr:'Оқытуды аяқтау қолтаңбасы',
+    drawSigFirst:'Алдымен қол қойыңыз', reSign:'Қайта қою', tapToSign:'Толық экранда қол қою үшін басыңыз',
+    weekendLbl:'Демалыс {n} күн', excludedLbl:'Есептелмейді', endBeforeStart:'Аяқталу күні басталу күнінен бұрын болмауы тиіс.',
+    selectedOff:'Таңдалған күн — демалыс{r} · 0 күн', noteOff:'Ескерту: таңдалған күн демалыс ({r}).',
+    rangeDeduct:'Барлығы {d} күн алынады{over}', overBal:' · Қалдықтан асып кетті',
+    dupWarn:'Қайталанды: {dt} ({tp}) күніне өтінім бар.',
+    dupToast:'Бұл күнге демалыс өтінімі бұрын берілген.',
+    peerOff:'Бөлімде демалыстағылар: {n} ({names})', noPeerOff:'Бөлімде сәйкес демалыс жоқ',
+    recentSize:'Соңғы өлшемдер: ', loadedLastSize:'Соңғы таңдаған өлшемдер автоматты толтырылды.',
+    samplePw:'Үлгі құпиясөз: ', fillReq:'Міндетті өрістерді толтырыңыз',
+    invalidRange:'Жұмыс күндері бар дұрыс аралықты таңдаңыз',
+    lvSubmitted:'Демалыс өтінімі жіберілді ({d} күн)', addItem:'Кемінде бір зат қосыңыз',
+    uniSubmitted:'Киім өтінімі жіберілді', recDone:'Алғаны расталды',
+    postSigDone:'Демалыс растау қолтаңбасы сақталды', enterTitleMsg:'Тақырып пен мәтінді жазыңыз',
+    sugSent:'Жасырын түрде жіберілді', trAlready:'Бұрын аяқталған', trDone:'Оқыту аяқталды',
+    remLeaveSub:'Қалған демалыс: {d} күн · Профиль', signInLbl:'Жеке растау (Кіру)',
+    signInSub:'Кіріп бөлім келуі мен үстемені көріңіз', noNotices:'Хабарландыру жоқ',
+    pinned:'Маңызды', showAllNoti:'Барлығын көру ({n})', collapse:'Жабу',
+    leaveShort:'Қалды', linkSheet:'Қосу',
+    nudgeTitle:'Бөліміміздің келуі мен үстемесін көру', nudgeSub:'Атыңыз бен 6 санды туған күніңізді 1 рет енгізіңіз',
+    noItems:'Жазба жоқ', uniform:'Арнайы киім',
+    stApplied:'Қабылданды', stProxy:'Өкіл арқылы', stApproved:'Расталды', stHrDone:'HR дайын',
+    stLeaderOk:'Бригадир ОК', stPending:'Күтуде', stPostSigWait:'Қол қою қажет',
+    stDone:'Аяқталды', stFinalWait:'Күтуде', stRecDone:'Алынды', stRecSign:'Алу қолтаңбасы',
+    proxyTag:'Өкіл({ch})', lockedSig:'Менің қолым',
+    cannotCancel:'Бекітілген өтінімді болдырмау мүмкін емес.',
+    pwPromptCancel:'[{nm}] өтінімін болдырмау үшін құпиясөз енгізіңіз:',
+    pwPromptSig:'[{nm}] қолтаңбасын көру үшін құпиясөз енгізіңіз:',
+    pwMismatchCancel:'Құпиясөз сәйкес емес.',
+    confirmCancel:'[{nm}] күтудегі өтінімін болдырмау керек пе?', cancelled:'Өтінім болдырылмады.',
+    confirmOtherSign:'Бұл {me} емес, [{nm}] өтінімі.\nҚазір [{nm}] өзі қол қойып тұр ма?',
+    sigPending:'Қол қойылмаған', sigSignBtn:'Қол қою', sigReqLbl:'Өтінім қолтаңбасы', sigRecLbl:'Алу қолтаңбасы',
+    postSigWaitTxt:'Жеке растау қолтаңбасы күтілуде', required:'Міндетті', done:'Өтілді', signedCnt:'Өткендер: {n} адам',
+    hrReply:'HR жауабы', pwErrCustom:'Жеке құпиясөз дұрыс емес', pwErrDef:'Құпиясөз (туған күн 6 сан) дұрыс емес',
+    pwNoteCustom:'Жеке құпиясөз қолданылуда. Ұмытсаңыз HR бөліміне хабарласыңыз.',
+    pwNoteDef:'Бастапқы құпиясөз — туған күннің 6 саны (ЖЖААКК).',
+    pwCurrErr:'Қазіргі құпиясөз дұрыс емес', pwLenErr:'Жаңа құпиясөз 4-6 сан болуы тиіс',
+    pwMatchErr:'Жаңа құпиясөз сәйкес келмейді', pwSaved:'Құпиясөз сәтті сақталды',
+    hired:'Кірген күні', grant:'Берілген', remain:'Қалған', goal:'Мақсат',
+    tenureNote:'Өтілі {y} ж. · Келесі +1 күн: <b>{ny}.01.01</b>',
+    needGoal:' · Мақсатқа <b>{d} күн</b>',
+    stConfirmed:'Кестеде', stApprovedShort:'Дайын',
+    priorFoot:'Бұрын есептелген {d} күн кіреді (Барлығы {u} күн)',
+    noLvDates:'Демалыс күндері әлі жоқ', noRecTag:' (дерек жоқ)',
+    daysLbl:'Жұмыс күні', totLbl:'Жалпы сағ.', otLbl:'Үстеме',
+    clockLbl:'Келу / Кету', workOtLbl:'Жалпы / Үстеме', mealLbl:'Тамақ',
+    lunch:'Түскі', dinner:'Кешкі', offLbl:'Демалыс', noRec:'Дерек жоқ', normal:'Қалыпты',
+    weekUnit:' апта', loginFirstMy:'Тек өз өтінімдеріңізді көру үшін алдымен кіріңіз.',
+    nextYrTag:'{y} жоспар', sending:'Жіберілуде...',
+    thIn:'Келу', thOut:'Кету', lvFull:'Дем', lvHalf:'Жарт', lvQtr:'2сағ',
+    dows:['Жс','Дс','Сс','Ср','Бс','Жм','Сб']
   }
 };
 
@@ -4789,7 +5071,7 @@ function toggleLargeText() {
   app.largeText = !app.largeText;
   localStorage.setItem(KEY_LARGE_TEXT, app.largeText ? '1' : '0');
   applyLargeTextUI();
-  const msgs = { ko: app.largeText?'큰 글씨 모드가 켜졌습니다':'기본 글씨 크기로 돌아갔습니다', en: app.largeText?'Large Text ON':'Large Text OFF', ne: app.largeText?'ठूलो अक्षर चालु भयो':'सामान्य अक्षर', vi: app.largeText?'Đã bật chữ lớn':'Đã tắt chữ lớn' };
+  const msgs = { ko: app.largeText?'큰 글씨 모드가 켜졌습니다':'기본 글씨 크기로 돌아갔습니다', en: app.largeText?'Large Text ON':'Large Text OFF', ne: app.largeText?'ठूलो अक्षर चालु भयो':'सामान्य अक्षर', vi: app.largeText?'Đã bật chữ lớn':'Đã tắt chữ lớn', th: app.largeText?'เปิดโหมดตัวอักษรใหญ่แล้ว':'ปิดโหมดตัวอักษรใหญ่แล้ว', ru: app.largeText?'Крупный шрифт ВКЛ':'Обычный шрифт', kk: app.largeText?'Ірі қаріп ҚОСЫЛДЫ':'Қалыпты қаріп' };
   showToast(msgs[app.lang] || msgs.ko);
 }
 
@@ -4816,7 +5098,10 @@ function toggleDarkMode() {
     ko: app.darkMode ? '다크 모드가 켜졌습니다 (눈부심 방지)' : '라이트 모드로 전환되었습니다',
     en: app.darkMode ? 'Dark Mode ON' : 'Light Mode ON',
     ne: app.darkMode ? 'डार्क मोड चालु भयो' : 'लाइट मोड चालु भयो',
-    vi: app.darkMode ? 'Đã bật chế độ tối' : 'Đã bật chế độ sáng'
+    vi: app.darkMode ? 'Đã bật chế độ tối' : 'Đã bật chế độ sáng',
+    th: app.darkMode ? 'เปิดโหมดกลางคืนแล้ว' : 'เปลี่ยนเป็นโหมดสว่างแล้ว',
+    ru: app.darkMode ? 'Тёмная тема включена' : 'Светлая тема включена',
+    kk: app.darkMode ? 'Қараңғы режим қосылды' : 'Жарық режим қосылды'
   };
   showToast(msgs[app.lang] || msgs.ko);
 }
@@ -4886,7 +5171,10 @@ function appConfirm_(message, opts = {}) {
       ko: { title:'확인', ok:'확인', cancel:'취소' },
       en: { title:'Confirm', ok:'Confirm', cancel:'Cancel' },
       ne: { title:'पुष्टि', ok:'ठीक छ', cancel:'रद्द' },
-      vi: { title:'Xác nhận', ok:'Đồng ý', cancel:'Hủy' }
+      vi: { title:'Xác nhận', ok:'Đồng ý', cancel:'Hủy' },
+      th: { title:'ยืนยัน', ok:'ตกลง', cancel:'ยกเลิก' },
+      ru: { title:'Подтверждение', ok:'ОК', cancel:'Отмена' },
+      kk: { title:'Растау', ok:'Иә', cancel:'Жоқ' }
     }[app.lang] || { title:'확인', ok:'확인', cancel:'취소' };
     document.getElementById('mc-title').textContent = opts.title || trBtns.title;
     document.getElementById('mc-msg').textContent = message;
@@ -4961,7 +5249,10 @@ function renderPwaInstallBanner_() {
     ko: { title:'바탕화면에 태림 HR 앱 추가', sub:'아이콘 한 번 터치로 바로 실행', btn:'설치', close:'닫기' },
     en: { title:'Add Taelim HR to Home Screen', sub:'Launch in 1 tap like a native app', btn:'Install', close:'Hide' },
     ne: { title:'होम स्क्रिनमा एप थप्नुहोस्', sub:'१ थिचाइमै सिधै खोल्नुहोस्', btn:'थप्नुहोस्', close:'बन्द' },
-    vi: { title:'Thêm Taelim HR vào màn hình chính', sub:'Mở nhanh chỉ với 1 chạm', btn:'Cài đặt', close:'Ẩn' }
+    vi: { title:'Thêm Taelim HR vào màn hình chính', sub:'Mở nhanh chỉ với 1 chạm', btn:'Cài đặt', close:'Ẩn' },
+    th: { title:'เพิ่มแอป Taelim HR ลงหน้าจอหลัก', sub:'เปิดใช้งานได้ทันทีในแตะเดียว', btn:'ติดตั้ง', close:'ซ่อน' },
+    ru: { title:'Добавить Taelim HR на экран', sub:'Запуск в 1 касание как приложение', btn:'Установить', close:'Скрыть' },
+    kk: { title:'Taelim HR экранға қосу', sub:'1 рет басып жылдам ашу', btn:'Орнату', close:'Жабу' }
   }[app.lang] || { title:'바탕화면에 태림 HR 앱 추가', sub:'아이콘 한 번 터치로 바로 실행', btn:'설치', close:'닫기' };
   wrap.style.display = 'block';
   wrap.innerHTML = `
@@ -5016,7 +5307,10 @@ function initPullToRefresh_() {
     ko: { pull:'당겨서 새로고침', rel:'놓으면 새로고침', load:'최신 데이터 불러오는 중...' },
     en: { pull:'Pull to refresh', rel:'Release to refresh', load:'Refreshing...' },
     ne: { pull:'तान्नुहोस् रिफ्रेस गर्न', rel:'छोड्नुहोस् रिफ्रेस गर्न', load:'अपडेट हुँदैछ...' },
-    vi: { pull:'Kéo để làm mới', rel:'Thả ra để làm mới', load:'Đang cập nhật...' }
+    vi: { pull:'Kéo để làm mới', rel:'Thả ra để làm mới', load:'Đang cập nhật...' },
+    th: { pull:'ดึงลงเพื่อรีเฟรช', rel:'ปล่อยเพื่อรีเฟรช', load:'กำลังอัปเดต...' },
+    ru: { pull:'Потяните для обновления', rel:'Отпустите для обновления', load:'Обновление...' },
+    kk: { pull:'Жаңарту үшін тартыңыз', rel:'Жаңарту үшін жіберіңіз', load:'Жаңартылуда...' }
   }[app.lang] || { pull:'당겨서 새로고침', rel:'놓으면 새로고침', load:'불러오는 중...' });
 
   window.addEventListener('touchstart', e => {
@@ -5077,7 +5371,10 @@ function setLang(lang) {
     ko: { st:'이름 · 부서 검색', pw:'4~6자리 숫자', pc:'초기값: 생년월일 6자리', pn:'숫자 4~6자리 입력', pn2:'한 번 더 입력', nt:'공지 제목 · 내용 검색', sgT:'제목', sgC:'익명으로 자유롭게 남겨주세요 (작성자 정보 미수집)', qs:'이름 빠른 검색' },
     en: { st:'Search name or team', pw:'4-6 digits', pc:'Current password', pn:'4-6 digits (e.g. 1234)', pn2:'Re-enter new password', nt:'Search notices...', sgT:'Title', sgC:'Write anonymously...', qs:'Quick search name...' },
     ne: { st:'नाम वा विभाग खोज्नुहोस्', pw:'४-६ अंकको पासवर्ड', pc:'हालको पासवर्ड', pn:'४-६ अंक लेख्नुहोस्', pn2:'पुन: लेख्नुहोस्', nt:'सूचना खोज्नुहोस्...', sgT:'शीर्षक', sgC:'गोप्य रूपमा लेख्नुहोस्...', qs:'नाम छिटो खोज्नुहोस्...' },
-    vi: { st:'Tìm tên hoặc bộ phận', pw:'Mật khẩu 4-6 số', pc:'Mật khẩu hiện tại', pn:'Nhập 4-6 chữ số', pn2:'Nhập lại mật khẩu', nt:'Tìm kiếm thông báo...', sgT:'Tiêu đề', sgC:'Viết góp ý ẩn danh...', qs:'Tìm nhanh tên nhân viên...' }
+    vi: { st:'Tìm tên hoặc bộ phận', pw:'Mật khẩu 4-6 số', pc:'Mật khẩu hiện tại', pn:'Nhập 4-6 chữ số', pn2:'Nhập lại mật khẩu', nt:'Tìm kiếm thông báo...', sgT:'Tiêu đề', sgC:'Viết góp ý ẩn danh...', qs:'Tìm nhanh tên nhân viên...' },
+    th: { st:'ค้นหาชื่อหรือแผนก', pw:'รหัสผ่าน 4-6 หลัก', pc:'รหัสผ่านปัจจุบัน', pn:'ตัวเลข 4-6 หลัก', pn2:'กรอกรหัสผ่านใหม่อีกครั้ง', nt:'ค้นหาประกาศ...', sgT:'หัวข้อ', sgC:'เขียนข้อเสนอแนะแบบไม่ระบุชื่อ...', qs:'ค้นหาชื่อด่วน...' },
+    ru: { st:'Поиск по имени или отделу', pw:'Пароль 4-6 цифр', pc:'Текущий пароль', pn:'4-6 цифр (напр. 1234)', pn2:'Повторите новый пароль', nt:'Поиск объявлений...', sgT:'Заголовок', sgC:'Напишите анонимно...', qs:'Быстрый поиск по имени...' },
+    kk: { st:'Аты немесе бөлім бойынша іздеу', pw:'4-6 санды құпиясөз', pc:'Қазіргі құпиясөз', pn:'4-6 сан енгізіңіз', pn2:'Қайта енгізіңіз', nt:'Хабарландыру іздеу...', sgT:'Тақырып', sgC:'Жасырын түрде жазыңыз...', qs:'Атын жылдам іздеу...' }
   }[lang];
   document.getElementById('status-search').placeholder = ph.st;
   document.getElementById('my-pw').placeholder = ph.pw;
@@ -5094,7 +5391,7 @@ function setLang(lang) {
     Array.from(s.options).forEach(opt => { opt.textContent = trUniItem(opt.value); });
   });
   const bvEl = document.getElementById('lv-bal-view-lbl');
-  if (bvEl) bvEl.textContent = ({ ko:'내역 보기', en:'History', ne:'विवरण', vi:'Chi tiết' }[lang] || '내역 보기');
+  if (bvEl) bvEl.textContent = ({ ko:'내역 보기', en:'History', ne:'विवरण', vi:'Chi tiết', th:'ประวัติ', ru:'История', kk:'Тарихы' }[lang] || '내역 보기');
   applyLargeTextUI();
   updateTodayDate();
   renderAllSigTriggers();
@@ -5304,7 +5601,10 @@ function getSaveMsg_(kind) {
     ko: { saving:'구글 시트에 저장 중...', saved:'저장 완료', error:'저장 실패', retry:'다시 전송', leave:'저장이 진행 중입니다. 잠시 후 닫아주세요.' },
     en: { saving:'Saving to server...', saved:'Saved', error:'Save failed', retry:'Retry', leave:'Saving in progress. Please wait.' },
     ne: { saving:'सुरक्षित गर्दैछ...', saved:'सुरक्षित भयो', error:'असफल भयो', retry:'पुन: पठाउनुहोस्', leave:'डाटा सुरक्षित हुँदैछ।' },
-    vi: { saving:'Đang lưu dữ liệu...', saved:'Đã lưu thành công', error:'Lưu thất bại', retry:'Gửi lại', leave:'Đang lưu dữ liệu, vui lòng đợi.' }
+    vi: { saving:'Đang lưu dữ liệu...', saved:'Đã lưu thành công', error:'Lưu thất bại', retry:'Gửi lại', leave:'Đang lưu dữ liệu, vui lòng đợi.' },
+    th: { saving:'กำลังบันทึกข้อมูล...', saved:'บันทึกสำเร็จ', error:'บันทึกไม่สำเร็จ', retry:'ลองส่งใหม่', leave:'กำลังบันทึกข้อมูล กรุณารอสักครู่' },
+    ru: { saving:'Сохранение данных...', saved:'Сохранено', error:'Ошибка сохранения', retry:'Повторить', leave:'Идёт сохранение, подождите.' },
+    kk: { saving:'Деректер сақталуда...', saved:'Сәтті сақталды', error:'Сақтау сәтсіз', retry:'Қайта жіберу', leave:'Деректер сақталуда, күте тұрыңыз.' }
   };
   return (m[app.lang] || m.ko)[kind];
 }
@@ -5606,12 +5906,12 @@ function computeTeamMetrics(dept, myName, targetYm = null) {
 function getTimeMood() {
   const h = new Date().getHours();
   if (h >= 5 && h < 12) {
-    return { cls: 'mood-morning', icon: 'sunrise', ko: '좋은 아침입니다', en: 'Good morning', ne: 'शुभ प्रभात', vi: 'Chào buổi sáng' };
+    return { cls: 'mood-morning', icon: 'sunrise', ko: '좋은 아침입니다', en: 'Good morning', ne: 'शुभ प्रभात', vi: 'Chào buổi sáng', th: 'สวัสดีตอนเช้า', ru: 'Доброе утро', kk: 'Қайырлы таң' };
   }
   if (h >= 12 && h < 18) {
-    return { cls: 'mood-afternoon', icon: 'sun', ko: '안전한 오후 되세요', en: 'Have a safe afternoon', ne: 'सुरक्षित दिन रहोस्', vi: 'Chúc buổi chiều an toàn' };
+    return { cls: 'mood-afternoon', icon: 'sun', ko: '안전한 오후 되세요', en: 'Have a safe afternoon', ne: 'सुरक्षित दिन रहोस्', vi: 'Chúc buổi chiều an toàn', th: 'ขอให้บ่ายนี้ทำงานปลอดภัย', ru: 'Безопасного дня', kk: 'Күніңіз сәтті әрі қауіпсіз өтсін' };
   }
-  return { cls: 'mood-evening', icon: 'moon', ko: '오늘도 수고하셨습니다', en: 'Great work today', ne: 'आजको मिहिनेतको लागि धन्यवाद', vi: 'Cảm ơn bạn đã vất vả hôm nay' };
+  return { cls: 'mood-evening', icon: 'moon', ko: '오늘도 수고하셨습니다', en: 'Great work today', ne: 'आजको मिहिनेतको लागि धन्यवाद', vi: 'Cảm ơn bạn đã vất vả hôm nay', th: 'วันนี้เหนื่อยหน่อยนะ ขอบคุณครับ/ค่ะ', ru: 'Спасибо за отличную работу сегодня', kk: 'Бүгінгі еңбегіңізге рахмет' };
 }
 
 function triggerHomeStagger() {
@@ -5885,6 +6185,120 @@ const SPLASH_QUOTES = {
     christmas: ['Giáng Sinh An Lành! Chúc bạn thật nhiều niềm vui và ấm áp.'],
     newyear: ['Chúc Mừng Năm Mới! Chúc một năm thật nhiều sức khỏe và may mắn.'],
     labor: ['Chúc mừng Ngày Quốc tế Lao động! Cảm ơn sự cống hiến của bạn.']
+  },
+  th: {
+    loading: 'กรุณารอสักครู่ · กำลังโหลด...',
+    delay: 'การเชื่อมต่อช้ากว่าปกติ กรุณากดปุ่มด้านล่าง',
+    retry: 'เชื่อมต่อใหม่',
+    retrying: 'กำลังเชื่อมต่อ...',
+    tags: {
+      morning: '🌅 สวัสดีตอนเช้า', afternoon: '☀️ สวัสดีตอนบ่าย', evening: '🌙 สวัสดีตอนเย็น',
+      monday: '🌱 เริ่มสัปดาห์ใหม่', friday: '✨ สุขสันต์วันศุกร์', weekend: '☕ สุขสันต์วันหยุด',
+      holiday: '🎉 วันหยุดนักขัตฤกษ์', seollal: '🧧 สวัสดีปีใหม่เกาหลี', chuseok: '🌕 สุขสันต์วันชูซอก',
+      christmas: '🎄 เมอร์รี่คริสต์มาส', newyear: '✨ สวัสดีปีใหม่', labor: '👏 วันแรงงาน'
+    },
+    morning: [
+      'ขอให้วันนี้ทำงานอย่างปลอดภัยและมีรอยยิ้มตลอดวันครับ/ค่ะ',
+      'เริ่มต้นวันใหม่ด้วยการดื่มน้ำและยืดเส้นยืดสายเบาๆ นะครับ',
+      'ไม่ต้องรีบร้อน ความปลอดภัยของคุณสำคัญที่สุดเสมอ',
+      'คำทักทายอบอุ่นช่วยให้ทั้งวันสดใสขึ้น ขอให้เป็นวันที่ดี!'
+    ],
+    afternoon: [
+      'หายใจเข้าลึกๆ ผ่อนคลายไหล่สักครู่นะครับ',
+      'วันนี้คุณทำได้ดีมาก รักษาจังหวะการทำงานให้ปลอดภัยนะครับ',
+      'อย่าลืมดื่มน้ำและพักสายตาสั้นๆ เมื่อรู้สึกเหนื่อย',
+      'อีกนิดเดียวก็จะเลิกงานแล้ว สู้ๆ และทำงานอย่างปลอดภัยนะครับ'
+    ],
+    evening: [
+      'วันนี้เหนื่อยมากเลย ขอบคุณที่ทุ่มเท เดินทางกลับบ้านปลอดภัยนะครับ',
+      'ให้รางวัลตัวเองด้วยมื้อเย็นอร่อยๆ และการพักผ่อนเต็มอิ่มนะ',
+      'ขอบคุณที่ช่วยดูแลความปลอดภัยในที่ทำงานตลอดวันนี้'
+    ],
+    monday: ['สวัสดีวันจันทร์! ขอให้สัปดาห์นี้ราบรื่น สุขภาพแข็งแรงและปลอดภัย'],
+    friday: ['วันศุกร์แล้ว! ขอบคุณที่ตั้งใจทำงานมาตลอดสัปดาห์'],
+    weekend: ['ขอให้มีวันหยุดสุดสัปดาห์ที่ผ่อนคลายและเต็มไปด้วยรอยยิ้ม'],
+    holiday: ['ขอให้มีความสุขและพักผ่อนอย่างเต็มที่ในวันหยุดนะครับ'],
+    seollal: ['สวัสดีปีใหม่เกาหลี (ซอลลัล)! ขอให้สุขภาพแข็งแรงและโชคดี'],
+    chuseok: ['สุขสันต์เทศกาลชูซอก! ขอให้มีความสุขและอบอุ่น'],
+    christmas: ['เมอร์รี่คริสต์มาส! ขอให้มีแต่ความสุขและความอบอุ่น'],
+    newyear: ['สวัสดีปีใหม่! ขอให้ปีนี้สุขภาพแข็งแรงและสมหวังทุกประการ'],
+    labor: ['สุขสันต์วันแรงงาน! ขอบคุณสำหรับความทุ่มเทในทุกๆ วัน']
+  },
+  ru: {
+    loading: 'Пожалуйста, подождите · Загрузка...',
+    delay: 'Подключение занимает больше времени. Нажмите кнопку ниже.',
+    retry: 'Повторить',
+    retrying: 'Подключение...',
+    tags: {
+      morning: '🌅 Доброе утро', afternoon: '☀️ Добрый день', evening: '🌙 Добрый вечер',
+      monday: '🌱 Новая неделя', friday: '✨ С пятницей!', weekend: '☕ Хороших выходных',
+      holiday: '🎉 С праздником!', seollal: '🧧 С Новым годом по лун. календарю', chuseok: '🌕 С праздником Чусок',
+      christmas: '🎄 С Рождеством!', newyear: '✨ С Новым годом!', labor: '👏 День труда'
+    },
+    morning: [
+      'Желаем безопасного, спокойного и удачного рабочего дня!',
+      'Начните утро со стакана воды и лёгкой разминки.',
+      'Не спешите — ваша безопасность всегда на первом месте.',
+      'Тёплое приветствие делает день лучше. Хорошей смены!'
+    ],
+    afternoon: [
+      'Сделайте глубокий вдох и на мгновение расслабьте плечи.',
+      'Вы отлично справляетесь! Продолжайте в спокойном и безопасном темпе.',
+      'Не забывайте пить воду и делать короткие паузы.',
+      'Совсем немного до конца смены — берегите себя!'
+    ],
+    evening: [
+      'Спасибо за ваш труд сегодня! Безопасной дороги домой.',
+      'Пора отдохнуть — вкусного ужина и крепкого сна!',
+      'Спасибо, что сегодня соблюдали безопасность на рабочем месте.'
+    ],
+    monday: ['С началом новой недели! Пусть она будет лёгкой и безопасной.'],
+    friday: ['С пятницей! Спасибо за отличную работу на этой неделе.'],
+    weekend: ['Хороших, тёплых и спокойных выходных!'],
+    holiday: ['С праздником! Желаем радости, мира и хорошего отдыха.'],
+    seollal: ['С праздником Соллаль! Здоровья, счастья и удачи!'],
+    chuseok: ['С праздником Чусок! Тепла, уюта и благополучия!'],
+    christmas: ['С Рождеством! Пусть этот день принесёт тепло и радость!'],
+    newyear: ['С Новым годом! Желаем крепкого здоровья и успехов!'],
+    labor: ['С Днём труда! Спасибо за ваш ежедневный вклад!']
+  },
+  kk: {
+    loading: 'Күте тұрыңыз · Жүктелуде...',
+    delay: 'Байланыс баяулап тұр. Төмендегі батырманы басыңыз.',
+    retry: 'Қайта қосылу',
+    retrying: 'Қосылуда...',
+    tags: {
+      morning: '🌅 Қайырлы таң', afternoon: '☀️ Қайырлы күн', evening: '🌙 Қайырлы кеш',
+      monday: '🌱 Жаңа апта', friday: '✨ Жұма мүбәрак', weekend: '☕ Жайлы демалыс',
+      holiday: '🎉 Мереке құтты болсын', seollal: '🧧 Соллаль құтты болсын', chuseok: '🌕 Чусок құтты болсын',
+      christmas: '🎄 Рождество құтты болсын', newyear: '✨ Жаңа жыл құтты болсын', labor: '👏 Еңбек күні'
+    },
+    morning: [
+      'Бүгінгі жұмыс күніңіз қауіпсіз әрі сәтті өтсін!',
+      'Күнді бір стақан су және жеңіл жаттығумен бастаңыз.',
+      'Асықпаңыз — сіздің қауіпсіздігіңіз әрқашан бірінші орында.',
+      'Жылы амандасу күннің көңіл-күйін көтереді. Іске сәт!'
+    ],
+    afternoon: [
+      'Терең тыныс алып, иығыңызды бір сәт босатыңыз.',
+      'Бүгін өте жақсы жұмыс істеп жатырсыз, қауіпсіздікті сақтаңыз!',
+      'Жұмыс арасында су ішуді ұмытпаңыз.',
+      'Ауысым аяқталуға аз қалды — соңына дейін абай болыңыз!'
+    ],
+    evening: [
+      'Бүгінгі еңбегіңізге үлкен рахмет! Үйге аман-есен жетіңіз.',
+      'Жақсы демалып, күш жинаңыз!',
+      'Бүгін жұмыс орнында қауіпсіздікті сақтағаныңыз үшін рахмет.'
+    ],
+    monday: ['Жаңа апта сәтті әрі берекелі басталсын!'],
+    friday: ['Жұма құтты болсын! Осы аптадағы еңбегіңізге рахмет.'],
+    weekend: ['Демалыс күндеріңіз жайлы да қуанышты өтсін!'],
+    holiday: ['Мереке құтты болсын! Жақсы демалыс тілейміз.'],
+    seollal: ['Соллаль мерекесі құтты болсын! Денсаулық пен бақыт тілейміз!'],
+    chuseok: ['Чусок мерекесі құтты болсын! Береке мен тыныштық тілейміз!'],
+    christmas: ['Рождество құтты болсын! Жылулық пен қуаныш тілейміз!'],
+    newyear: ['Жаңа жыл құтты болсын! Зор денсаулық пен табыс тілейміз!'],
+    labor: ['Еңбек күні құтты болсын! Күнделікті еңбегіңізге алғыс айтамыз!']
   }
 };
 
@@ -6405,6 +6819,36 @@ function openQuickLeaveHistModal() {
       otherWarn: `Đang đăng nhập [${app.user || ''}]. Bạn chỉ có thể xem phép của chính mình.`,
       switchMe: 'Chọn tên của tôi & Xem',
       empty: `Chưa có ngày nghỉ nào trong năm ${curYr}.`
+    },
+    th: {
+      title: `สรุปการใช้วันลาปี ${curYr}`,
+      grant: 'สิทธิ์ลา', base: 'ใช้ก่อนหน้า', portal: 'ผ่านแอป', rem: 'คงเหลือ',
+      rate: 'อัตราใช้', goMy: 'เปิดหน้าวันลาทั้งหมด', close: 'ปิด',
+      needLogin: 'เพื่อความเป็นส่วนตัว กรุณาเข้าสู่ระบบเพื่อดูประวัติการลาของคุณ',
+      loginBtn: 'เข้าสู่ระบบยืนยันตัวตน',
+      otherWarn: `กำลังเข้าสู่ระบบในชื่อ [${app.user || ''}] ดูได้เฉพาะประวัติของตนเองเท่านั้น`,
+      switchMe: 'เปลี่ยนเป็นชื่อของฉันและดูข้อมูล',
+      empty: `ยังไม่มีประวัติการลาในปี ${curYr}`
+    },
+    ru: {
+      title: `Использование отпуска за ${curYr}`,
+      grant: 'Начисл.', base: 'Ранее', portal: 'В прил.', rem: 'Остаток',
+      rate: 'Использовано', goMy: 'Открыть полный раздел отпуска', close: 'Закрыть',
+      needLogin: 'Для защиты данных войдите в профиль, чтобы просмотреть историю отпусков.',
+      loginBtn: 'Войти в профиль',
+      otherWarn: `Вы вошли как [${app.user || ''}]. Можно просматривать только свой отпуск.`,
+      switchMe: 'Выбрать своё имя и посмотреть',
+      empty: `Нет записей об отпуске за ${curYr} год.`
+    },
+    kk: {
+      title: `${curYr} ж. демалыс пайдалану есебі`,
+      grant: 'Берілген', base: 'Бұрынғы', portal: 'Қосымша', rem: 'Қалғаны',
+      rate: 'Пайдалану', goMy: 'Толық демалыс бетін ашу', close: 'Жабу',
+      needLogin: 'Құпиялылық үшін өз демалыс тарихыңызды көру үшін жүйеге кіріңіз.',
+      loginBtn: 'Жеке растау (Кіру)',
+      otherWarn: `Қазір [${app.user || ''}] ретінде кірдіңіз. Тек өз дерегіңізді көре аласыз.`,
+      switchMe: 'Өз атымды таңдап көру',
+      empty: `${curYr} жылы тіркелген демалыс күні жоқ.`
     }
   }[app.lang] || {
     title: `${curYr}년 연차 사용 내역`, grant: '발생', base: '기존사용', portal: '포털사용', rem: '잔여',
@@ -6828,16 +7272,16 @@ function updateIdentityGuards() {
     const picked = document.getElementById(nId)?.value || '';
     if (app.user) {
       if (picked === app.user) {
-        const msg = { ko:`본인 인증됨: ${esc(app.user)}`, en:`Verified: ${esc(app.user)}`, ne:`प्रमाणित: ${esc(app.user)}`, vi:`Đã xác minh: ${esc(app.user)}` }[app.lang];
+        const msg = { ko:`본인 인증됨: ${esc(app.user)}`, en:`Verified: ${esc(app.user)}`, ne:`प्रमाणित: ${esc(app.user)}`, vi:`Đã xác minh: ${esc(app.user)}`, th:`ยืนยันตัวตนแล้ว: ${esc(app.user)}`, ru:`Подтверждено: ${esc(app.user)}`, kk:`Расталды: ${esc(app.user)}` }[app.lang] || `Verified: ${esc(app.user)}`;
         el.innerHTML = `<div class="id-guard ok"><span class="id-guard-left"><i data-lucide="shield-check"></i><span>${msg}</span></span></div>`;
       } else {
-        const msg = { ko:`본인(${esc(app.user)})이 아닌 [${esc(picked)}] 선택됨`, en:`Selected [${esc(picked)}] (not ${esc(app.user)})`, ne:`आफू होइन [${esc(picked)}] छानियो`, vi:`Đang chọn [${esc(picked)}] (không phải bạn)` }[app.lang];
-        const btnTxt = { ko:'내 이름 선택', en:'Select Me', ne:'मेरो नाम', vi:'Chọn tôi' }[app.lang];
+        const msg = { ko:`본인(${esc(app.user)})이 아닌 [${esc(picked)}] 선택됨`, en:`Selected [${esc(picked)}] (not ${esc(app.user)})`, ne:`आफू होइन [${esc(picked)}] छानियो`, vi:`Đang chọn [${esc(picked)}] (không phải bạn)`, th:`เลือก [${esc(picked)}] (ไม่ใช่ชื่อของคุณ)`, ru:`Выбрано [${esc(picked)}] (не ${esc(app.user)})`, kk:`[${esc(picked)}] таңдалды (сіз емес)` }[app.lang] || `Selected [${esc(picked)}]`;
+        const btnTxt = { ko:'내 이름 선택', en:'Select Me', ne:'मेरो नाम', vi:'Chọn tôi', th:'เลือกชื่อฉัน', ru:'Выбрать меня', kk:'Мені таңдау' }[app.lang] || 'Select Me';
         el.innerHTML = `<div class="id-guard warn"><span class="id-guard-left"><i data-lucide="alert-circle"></i><span>${msg}</span></span><button type="button" class="id-guard-btn tap" onclick="selectMyOwnName('${pfx}')">${btnTxt}</button></div>`;
       }
     } else {
-      const msg = { ko:'본인 이름을 꼭 확인하세요 (로그인 시 자동 선택)', en:'Please verify your name before submitting', ne:'पठाउनु अघि आफ्नो नाम पक्का गर्नुहोस्', vi:'Vui lòng kiểm tra kỹ họ tên của bạn' }[app.lang];
-      const btnTxt = { ko:'로그인', en:'Sign In', ne:'लगइन', vi:'Đăng nhập' }[app.lang];
+      const msg = { ko:'본인 이름을 꼭 확인하세요 (로그인 시 자동 선택)', en:'Please verify your name before submitting', ne:'पठाउनु अघि आफ्नो नाम पक्का गर्नुहोस्', vi:'Vui lòng kiểm tra kỹ họ tên của bạn', th:'กรุณาตรวจสอบชื่อของคุณให้ถูกต้องก่อนส่ง', ru:'Проверьте ваше имя перед отправкой', kk:'Жібермес бұрын атыңызды тексеріңіз' }[app.lang] || 'Please verify your name';
+      const btnTxt = { ko:'로그인', en:'Sign In', ne:'लगइन', vi:'Đăng nhập', th:'เข้าสู่ระบบ', ru:'Войти', kk:'Кіру' }[app.lang] || 'Sign In';
       el.innerHTML = `<div class="id-guard warn"><span class="id-guard-left"><i data-lucide="user-check"></i><span>${msg}</span></span><button type="button" class="id-guard-btn tap" onclick="switchNav('view-my')">${btnTxt}</button></div>`;
     }
   });
@@ -7126,7 +7570,10 @@ function getTranslateLabel_() {
     ko: { bar:'외국어 번역 (English)', btn:'영어로 번역', loading:'번역 중...', done:'번역 완료', orig:'번역 닫기', web:'구글 번역 열기' },
     en: { bar:'Read in English', btn:'Translate to EN', loading:'Translating...', done:'English Translation', orig:'Hide', web:'Open Google Translate' },
     ne: { bar:'नेपालीमा पढ्नुहोस्', btn:'नेपाली अनुवाद', loading:'अनुवाद हुँदैछ...', done:'नेपाली अनुवाद', orig:'लुकाउनुहोस्', web:'Google Translate' },
-    vi: { bar:'Đọc bằng Tiếng Việt', btn:'Dịch sang Tiếng Việt', loading:'Đang dịch...', done:'Bản dịch Tiếng Việt', orig:'Ẩn', web:'Mở Google Dịch' }
+    vi: { bar:'Đọc bằng Tiếng Việt', btn:'Dịch sang Tiếng Việt', loading:'Đang dịch...', done:'Bản dịch Tiếng Việt', orig:'Ẩn', web:'Mở Google Dịch' },
+    th: { bar:'อ่านเป็นภาษาไทย', btn:'แปลเป็นภาษาไทย', loading:'กำลังแปล...', done:'คำแปลภาษาไทย', orig:'ซ่อนคำแปล', web:'เปิด Google แปลภาษา' },
+    ru: { bar:'Читать на русском', btn:'Перевести на русский', loading:'Перевод...', done:'Перевод на русский', orig:'Скрыть', web:'Открыть Google Переводчик' },
+    kk: { bar:'Қазақша оқу', btn:'Қазақшаға аудару', loading:'Аударылуда...', done:'Қазақша аударма', orig:'Жасыру', web:'Google Аудармашыны ашу' }
   }[app.lang] || { bar:'Translate', btn:'Translate', loading:'...', done:'Translated', orig:'Hide', web:'Google Translate' };
 }
 
@@ -7310,7 +7757,10 @@ function submitIdxAttFix() {
     ko: `${date} 출퇴근 정정 요청이 접수되었습니다.`,
     en: `Clock correction submitted for ${date}.`,
     ne: `${date} हाजिरी समय सुधार निवेदन पठाइयो।`,
-    vi: `Đã gửi yêu cầu sửa công ngày ${date}.`
+    vi: `Đã gửi yêu cầu sửa công ngày ${date}.`,
+    th: `ส่งคำขอแก้ไขเวลาวันที่ ${date} เรียบร้อยแล้ว`,
+    ru: `Запрос на правку времени за ${date} отправлен.`,
+    kk: `${date} күніне уақыт түзету өтінімі жіберілді.`
   }[app.lang] || `${date} 출퇴근 정정 요청이 접수되었습니다.`;
   showSuccessBurst_(msg, `${date} · ${fixType}`);
 }
@@ -7512,7 +7962,10 @@ function renderHome() {
       ko: `${whoPrefix}신청하신 위생복이 준비되었습니다 (수령 서명 ${waitRec.length}건)`,
       en: `${whoPrefix}Uniform ready for pickup (Sign ${waitRec.length})`,
       ne: `${whoPrefix}युनिफर्म तयार छ (हस्ताक्षर ${waitRec.length})`,
-      vi: `${whoPrefix}Đồng phục đã sẵn sàng (Ký nhận ${waitRec.length})`
+      vi: `${whoPrefix}Đồng phục đã sẵn sàng (Ký nhận ${waitRec.length})`,
+      th: `${whoPrefix}ชุดทำงานพร้อมรับแล้ว (รอเซ็นรับ ${waitRec.length})`,
+      ru: `${whoPrefix}Спецодежда готова к выдаче (подпись: ${waitRec.length})`,
+      kk: `${whoPrefix}Арнайы киім дайын (алу қолтаңбасы: ${waitRec.length})`
     }[app.lang] || `${whoPrefix}신청하신 위생복이 준비되었습니다`;
     const rcClick = (app.user && waitRec.length === 1) ? `openReceiptModal('${esc(waitRec[0].id)}')` : `switchNav('view-status')`;
     alertHtml.push(`
@@ -7527,7 +7980,10 @@ function renderHome() {
       ko: `${whoPrefix}대리등록 연차 본인 확인 서명 ${waitPostSig.length}건`,
       en: `${whoPrefix}Proxy leave signature needed (${waitPostSig.length})`,
       ne: `${whoPrefix}बिदा पुष्टि हस्ताक्षर बाँकी (${waitPostSig.length})`,
-      vi: `${whoPrefix}Cần ký xác nhận nghỉ phép (${waitPostSig.length})`
+      vi: `${whoPrefix}Cần ký xác nhận nghỉ phép (${waitPostSig.length})`,
+      th: `${whoPrefix}รอเซ็นยืนยันวันลา (${waitPostSig.length})`,
+      ru: `${whoPrefix}Нужна подпись за отпуск (${waitPostSig.length})`,
+      kk: `${whoPrefix}Демалысты растау қолтаңбасы қажет (${waitPostSig.length})`
     }[app.lang] || `${whoPrefix}대리등록 연차 본인 확인 서명 ${waitPostSig.length}건`;
     const psClick = (app.user && waitPostSig.length === 1) ? `openLeavePostSigModal('${esc(waitPostSig[0].id)}')` : `switchNav('view-status')`;
     alertHtml.push(`
@@ -7542,7 +7998,10 @@ function renderHome() {
       ko: `${whoPrefix}출퇴근 미태그 기록 ${missingTags.length}건 (${missingTags[0].iso.slice(5).replace('-','/')}) — 정정 요청하기`,
       en: `${whoPrefix}${missingTags.length} missing clock record(s) — Request fix`,
       ne: `${whoPrefix}हाजिरी छुटेको ${missingTags.length} दिन — समय सुधार पठाउनुहोस्`,
-      vi: `${whoPrefix}Thiếu chấm công ${missingTags.length} ngày — Gửi yêu cầu sửa`
+      vi: `${whoPrefix}Thiếu chấm công ${missingTags.length} ngày — Gửi yêu cầu sửa`,
+      th: `${whoPrefix}ลืมสแกนบัตร ${missingTags.length} วัน — ส่งคำขอแก้ไข`,
+      ru: `${whoPrefix}Нет отметки за ${missingTags.length} дн. — Подать правку`,
+      kk: `${whoPrefix}${missingTags.length} күн карта басылмаған — Түзету сұрау`
     }[app.lang] || `${whoPrefix}출퇴근 미태그 기록 ${missingTags.length}건 — 정정 요청하기`;
     alertHtml.push(`
       <button type="button" class="alert-row tap tap-light" style="background:linear-gradient(135deg,#DC2626,#B91C1C); box-shadow:0 6px 18px rgba(185,28,28,0.2); margin-bottom:8px;" onclick="openAttFixModal('${esc(missingTags[0].iso)}')">
@@ -7556,7 +8015,10 @@ function renderHome() {
       ko: `${whoPrefix}필수 안전·위생 교육 미이수 ${unreadReqTr.length}건 — 지금 이수하기`,
       en: `${whoPrefix}${unreadReqTr.length} required safety training(s) pending`,
       ne: `${whoPrefix}अनिवार्य सुरक्षा तालिम ${unreadReqTr.length} बाँकी`,
-      vi: `${whoPrefix}Còn ${unreadReqTr.length} bài đào tạo an toàn bắt buộc`
+      vi: `${whoPrefix}Còn ${unreadReqTr.length} bài đào tạo an toàn bắt buộc`,
+      th: `${whoPrefix}ยังไม่อบรมความปลอดภัยภาคบังคับ ${unreadReqTr.length} รายการ`,
+      ru: `${whoPrefix}Не пройдено обязательное обучение (${unreadReqTr.length})`,
+      kk: `${whoPrefix}Міндетті қауіпсіздік оқытуы қалды (${unreadReqTr.length})`
     }[app.lang] || `${whoPrefix}필수 안전·위생 교육 미이수 ${unreadReqTr.length}건`;
     const trClick = unreadReqTr.length === 1 ? `openTrainingModal('${esc(unreadReqTr[0].id)}')` : `openSubView('view-training')`;
     alertHtml.push(`
@@ -8172,7 +8634,7 @@ function renderMyDash() {
   const mealWrap = document.getElementById('my-meal-strip-wrap');
   if (mealWrap) {
     const totalMeals = lunchCnt + dinnerCnt;
-    const mTitle = { ko:`${mo}월 구내식당 식수`, en:`${mo} Cafeteria Meals`, ne:`${mo} महिनाको खाना`, vi:`Bữa ăn tháng ${mo}` }[app.lang] || `${mo}월 구내식당 식수`;
+    const mTitle = { ko:`${mo}월 구내식당 식수`, en:`${mo} Cafeteria Meals`, ne:`${mo} महिनाको खाना`, vi:`Bữa ăn tháng ${mo}`, th:`มื้ออาหารเดือน ${mo}`, ru:`Питание за ${mo} мес.`, kk:`${mo}-айдағы тамақтану` }[app.lang] || `${mo}월 구내식당 식수`;
     const mUnit = app.lang === 'ko' ? '회' : '';
     const mTotLbl = app.lang === 'ko' ? `총 ${totalMeals}식` : `Total ${totalMeals}`;
     mealWrap.innerHTML = totalMeals > 0
@@ -8196,8 +8658,8 @@ function renderMyDash() {
       return `<div class="dd-fix-bar"><span class="dd-fix-status">${esc(stTxt)} (${esc(existingFix.reqIn||'-')}~${esc(existingFix.reqOut||'-')})</span></div>`;
     }
     const lbl = isUrgent
-      ? ({ ko:'출퇴근 미태그 정정 요청', en:'Request Clock Fix', ne:'हाजिरी समय सुधार निवेदन', vi:'Yêu cầu sửa chấm công' }[app.lang] || '출퇴근 미태그 정정 요청')
-      : ({ ko:'시간 정정 요청', en:'Request Fix', ne:'समय सुधार', vi:'Sửa giờ' }[app.lang] || '시간 정정 요청');
+      ? ({ ko:'출퇴근 미태그 정정 요청', en:'Request Clock Fix', ne:'हाजिरी समय सुधार निवेदन', vi:'Yêu cầu sửa chấm công', th:'ขอแก้ไขเวลาเข้า-ออก', ru:'Запросить правку времени', kk:'Уақыт түзету сұрау' }[app.lang] || '출퇴근 미태그 정정 요청')
+      : ({ ko:'시간 정정 요청', en:'Request Fix', ne:'समय सुधार', vi:'Sửa giờ', th:'แก้ไขเวลา', ru:'Правка времени', kk:'Уақыт түзету' }[app.lang] || '시간 정정 요청');
     const cls = isUrgent ? 'btn-green tap-light' : 'btn-soft';
     return `<div class="dd-fix-bar"><span style="font-size:11.5px; color:${isUrgent?'var(--amber)':'var(--ink-3)'}; font-weight:700;">${isUrgent ? (app.lang==='ko'?'출퇴근 기록이 누락되었나요?':'Missing clock record?') : ''}</span><button type="button" class="btn ${cls} btn-sm tap" style="padding:7px 12px; font-size:12px;" onclick="openAttFixModal('${sDs}')"><i data-lucide="clock-alert" style="width:13px;height:13px;"></i><span>${esc(lbl)}</span></button></div>`;
   };
@@ -8373,7 +8835,10 @@ function updateBirthdayPill_() {
     ko: `🎂 생일 ${matches.length}명`,
     en: `🎂 ${matches.length}`,
     ne: `🎂 जन्मदिन ${matches.length}`,
-    vi: `🎂 Sinh nhật ${matches.length}`
+    vi: `🎂 Sinh nhật ${matches.length}`,
+    th: `🎂 วันเกิด ${matches.length}`,
+    ru: `🎂 ДР: ${matches.length}`,
+    kk: `🎂 Туған күн ${matches.length}`
   }[app.lang] || `🎂 생일 ${matches.length}명`;
   pill.textContent = lbl;
   pill.style.display = 'inline-flex';
@@ -8425,6 +8890,33 @@ function openBirthdayPopup(manual = false) {
       honorific: '',
       mute: 'Không hiện lại hôm nay',
       ok: 'Chúc mừng! 🎉'
+    },
+    th: {
+      headline: 'สุขสันต์วันเกิด!',
+      msg: 'ครอบครัวแทริมเอฟเวลล์ขออวยพรให้คุณมีความสุข สุขภาพแข็งแรงตลอดไป ✨',
+      todayTag: 'วันเกิดวันนี้',
+      carryTag: (m, d) => `วันหยุด ${m}/${d}`,
+      honorific: '',
+      mute: 'ไม่ต้องแสดงอีกวันนี้',
+      ok: 'ร่วมยินดี! 🎉'
+    },
+    ru: {
+      headline: 'С Днём Рождения!',
+      msg: 'Коллектив Taelim F-Well от всей души желает вам здоровья, счастья и удачи ✨',
+      todayTag: 'Сегодня',
+      carryTag: (m, d) => `Выходной ${m}/${d}`,
+      honorific: '',
+      mute: 'Не показывать сегодня',
+      ok: 'Поздравить! 🎉'
+    },
+    kk: {
+      headline: 'Туған күніңіз құтты болсын!',
+      msg: 'Taelim F-Well ұжымы сізге зор денсаулық, бақыт пен табыс тілейді ✨',
+      todayTag: 'Бүгін',
+      carryTag: (m, d) => `Демалыс ${m}/${d}`,
+      honorific: '',
+      mute: 'Бүгін қайта көрсетпеу',
+      ok: 'Құттықтау! 🎉'
     }
   }[app.lang] || {};
 
@@ -8461,7 +8953,10 @@ function closeBirthdayPopup(muteToday = false) {
       ko: '오늘은 생일 축하 팝업을 다시 띄우지 않습니다.',
       en: "Won't show birthday popup again today.",
       ne: 'आज जन्मदिन सूचना फेरि देखाइने छैन।',
-      vi: 'Sẽ không hiện lại thông báo sinh nhật hôm nay.'
+      vi: 'Sẽ không hiện lại thông báo sinh nhật hôm nay.',
+      th: 'จะไม่แสดงป๊อปอัปวันเกิดอีกในวันนี้',
+      ru: 'Уведомление о дне рождения сегодня больше не появится.',
+      kk: 'Туған күн хабарламасы бүгін қайта көрсетілмейді.'
     }[app.lang] || '오늘은 생일 축하 팝업을 다시 띄우지 않습니다.';
     showToast(msg);
   }
@@ -8867,7 +9362,10 @@ function detectMealDietBadges_(menuStr) {
     ko: { pork:'돼지', beef:'소고기', chicken:'닭', fish:'생선' },
     en: { pork:'Pork', beef:'Beef', chicken:'Chicken', fish:'Fish' },
     ne: { pork:'सुँगुर (Pork)', beef:'गाई/भैंसी (Beef)', chicken:'कुखुरा', fish:'माछा' },
-    vi: { pork:'Thịt heo', beef:'Thịt bò', chicken:'Thịt gà', fish:'Cá/Hải sản' }
+    vi: { pork:'Thịt heo', beef:'Thịt bò', chicken:'Thịt gà', fish:'Cá/Hải sản' },
+    th: { pork:'หมู (Pork)', beef:'เนื้อวัว', chicken:'ไก่', fish:'ปลา/ทะเล' },
+    ru: { pork:'Свинина (Pork)', beef:'Говядина', chicken:'Курица', fish:'Рыба' },
+    kk: { pork:'Шошқа еті (Pork)', beef:'Сиыр еті', chicken:'Тауық еті', fish:'Балық' }
   }[app.lang] || { pork:'돼지', beef:'소고기', chicken:'닭', fish:'생선' };
 
   if (/(돼지|제육|삼겹|돈까스|돈가스|수육|보쌈|목살|항정|순대|스팸|소시지|베이컨|부대찌개|감자탕|뼈해장국|탕수육|짜글이|두루치기|돈육|등뼈|함박)/.test(s)) {
@@ -8936,6 +9434,36 @@ function getMealUiText_() {
       dinnerCnt:'Ăn tối {n}', photoBtn:'Ảnh gốc', photoHide:'Đóng ảnh',
       dows:['CN','T2','T3','T4','T5','T6','T7'],
       dinnerSaved:'Đã đăng ký suất ăn tối', dinnerCancelled:'Đã hủy đăng ký ăn tối'
+    },
+    th: {
+      lunch:'อาหารกลางวันวันนี้', dinner:'อาหารเย็นวันนี้', lunchS:'กลางวัน', dinnerS:'เย็น',
+      weeklyBtn:'รายสัปดาห์', thisWk:'สัปดาห์นี้', nextWk:'สัปดาห์หน้า', today:'วันนี้',
+      noMealToday:'ยังไม่มีเมนูวันนี้ · แตะเพื่อดูเมนูรายสัปดาห์',
+      noMealWeek:'ยังไม่มีรายการอาหารสำหรับสัปดาห์นี้',
+      like:'ถูกใจ', dinnerChk:'ทานมื้อเย็น', dinnerChkOn:'ลงชื่อทานเย็นแล้ว',
+      dinnerCnt:'มื้อเย็น {n} คน', photoBtn:'รูปต้นฉบับ', photoHide:'ปิดรูป',
+      dows:['อา','จ','อ','พ','พฤ','ศ','ส'],
+      dinnerSaved:'ลงชื่อทานมื้อเย็นเรียบร้อย', dinnerCancelled:'ยกเลิกการลงชื่อมื้อเย็นแล้ว'
+    },
+    ru: {
+      lunch:'Обед сегодня', dinner:'Ужин сегодня', lunchS:'Обед', dinnerS:'Ужин',
+      weeklyBtn:'На неделю', thisWk:'Эта неделя', nextWk:'След. неделя', today:'СЕГОДНЯ',
+      noMealToday:'На сегодня меню нет · Нажмите для меню недели',
+      noMealWeek:'Меню на эту неделю не загружено.',
+      like:'Нравится', dinnerChk:'Буду ужинать', dinnerChkOn:'Ужин отмечен',
+      dinnerCnt:'Ужин: {n} чел.', photoBtn:'Фото меню', photoHide:'Скрыть фото',
+      dows:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],
+      dinnerSaved:'Вы записаны на ужин', dinnerCancelled:'Запись на ужин отменена'
+    },
+    kk: {
+      lunch:'Бүгінгі түскі ас', dinner:'Бүгінгі кешкі ас', lunchS:'Түскі ас', dinnerS:'Кешкі ас',
+      weeklyBtn:'Апталық', thisWk:'Осы апта', nextWk:'Келесі апта', today:'БҮГІН',
+      noMealToday:'Бүгінге мәзір жоқ · Апталық мәзірді көру',
+      noMealWeek:'Осы аптаға мәзір енгізілмеген.',
+      like:'Ұнады', dinnerChk:'Кешкі ас ішемін', dinnerChkOn:'Тіркелді',
+      dinnerCnt:'Кешкі ас: {n}', photoBtn:'Түпнұсқа фото', photoHide:'Фотоны жабу',
+      dows:['Жс','Дс','Сс','Ср','Бс','Жм','Сб'],
+      dinnerSaved:'Кешкі асқа тіркелдіңіз', dinnerCancelled:'Кешкі ас тіркеуі болдырылмады'
     }
   }[app.lang] || {
     lunch:'오늘 중식', dinner:'오늘 석식', lunchS:'중식', dinnerS:'석식',
@@ -9135,7 +9663,7 @@ function renderMealsModalBody_() {
       <div class="meal-day-card ${isToday ? 'is-today' : ''}">
         <div class="meal-day-head">
           <div class="meal-day-date" style="color:${dowCol};">
-            <span>${dt.getMonth()+1}월 ${dt.getDate()}일 (${esc(mt.dows[dow])})</span>
+            <span>${app.lang==='ko' ? `${dt.getMonth()+1}월 ${dt.getDate()}일` : `${dt.getMonth()+1}/${dt.getDate()}`} (${esc(mt.dows[dow])})</span>
             ${isToday ? `<span class="badge b-blue">${esc(mt.today)}</span>` : ''}
             ${m.note ? `<span class="badge b-amber">${esc(m.note)}</span>` : ''}
           </div>
@@ -9178,4 +9706,4 @@ function renderMealsModalBody_() {
 </body>
 </html>
 
-<!-- taerim-hr-export-v6.9.1-meals-fix -->
+<!-- taerim-hr-export-v7.0-7lang-uniform-note -->
