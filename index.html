@@ -2960,6 +2960,169 @@
   }
   .bday-mini-pill:hover { border-color: #F472B6; }
 
+
+  /* ==================== v7.1: SAFETY TRAINING 3-MODES, CARD NEWS, PERMISSION SIGNER ==================== */
+  .tr-meta-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    background: var(--bg);
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .tr-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+  .tr-card-viewer {
+    margin-bottom: 13px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid var(--line-strong);
+    background: #0F172A;
+  }
+  .tr-card-stage {
+    position: relative;
+    width: 100%;
+    min-height: 220px;
+    max-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0B1220;
+    overflow: hidden;
+  }
+  .tr-card-stage img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    display: block;
+  }
+  .tr-card-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+  .tr-card-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .tr-card-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--line-strong);
+    transition: all 0.2s ease;
+  }
+  .tr-card-dot.seen { background: #93C5FD; }
+  .tr-card-dot.active { width: 18px; border-radius: 999px; background: var(--primary); }
+
+  .tr-gate-box {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--amber-soft);
+    border: 1.5px solid #FDE68A;
+    color: var(--amber);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .tr-gate-box.ok {
+    background: var(--green-soft);
+    border-color: #A7F3D0;
+    color: var(--green);
+  }
+  .tr-prog-track {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .tr-prog-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #F59E0B, #0A8754);
+    transition: width 0.35s linear;
+  }
+  .tr-ack-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    cursor: pointer;
+    line-height: 1.48;
+  }
+  .tr-ack-label input {
+    width: 19px; height: 19px;
+    margin-top: 1px;
+    accent-color: var(--green);
+    flex-shrink: 0;
+  }
+  .tr-signer-card {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .tr-miss-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 150px;
+    overflow-y: auto;
+    margin-top: 8px;
+    padding: 2px;
+  }
+  .tr-miss-chip {
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .tr-miss-chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(1, 104, 183, 0.28);
+  }
+  .tr-target-banner {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.5;
+  }
+  .tr-locked-btn {
+    opacity: 0.52 !important;
+    cursor: not-allowed !important;
+  }
+  body.dark-mode .tr-gate-box { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.35); color: #FCD34D; }
+  body.dark-mode .tr-gate-box.ok { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.35); color: #6EE7B7; }
+
 </style>
 </head>
 <body class="sync-booting">
@@ -3703,23 +3866,25 @@
 </div>
 
 <div class="modal-mask" id="modal-training" onclick="if(event.target===this) closeModal('modal-training')">
-  <div class="modal-sheet">
+  <div class="modal-sheet" style="max-width:540px;">
     <div class="sheet-handle"></div>
     <div class="modal-head">
       <div class="modal-title" id="mt-title">-</div>
       <button type="button" class="modal-x tap" onclick="closeModal('modal-training')"><i data-lucide="x"></i></button>
     </div>
     <input type="hidden" id="mt-id">
+    <div id="mt-meta-box"></div>
+    <div id="mt-card-news"></div>
     <div id="mt-media"></div>
     <div id="mt-tr-wrap"></div>
-    <div id="mt-desc" style="font-size:14px; color:var(--ink-2); white-space:pre-wrap; line-height:1.65; margin-bottom:16px;"></div>
-    <div style="border-top:1px solid var(--line); padding-top:16px;" class="form-stack">
-      <div class="form-row-2">
-        <div class="field"><label data-i18n="lblDept">부서</label><select id="tr-dept" onchange="onTrDeptChange()"></select></div>
-        <div class="field"><label data-i18n="lblName">이름</label><select id="tr-name"></select></div>
+    <div id="mt-desc" style="font-size:14px; color:var(--ink-2); white-space:pre-wrap; line-height:1.65; margin-bottom:14px;"></div>
+    <div id="mt-gate-area"></div>
+    <div style="border-top:1px solid var(--line); padding-top:14px;" class="form-stack">
+      <div id="mt-signer-area"></div>
+      <div id="mt-sign-action-wrap" class="form-stack" style="gap:10px;">
+        <button type="button" class="sig-trigger tap" id="sig-trig-training" onclick="openTrSigSafe_()"></button>
+        <button type="button" class="btn btn-primary btn-full tap tap-light" id="btn-submit-tr" onclick="submitTrainingSign()" data-i18n="btnTrSign">이수 서명 완료</button>
       </div>
-      <button type="button" class="sig-trigger tap" id="sig-trig-training" onclick="openFsSig('training')"></button>
-      <button type="button" class="btn btn-primary btn-full tap tap-light" id="btn-submit-tr" onclick="submitTrainingSign()" data-i18n="btnTrSign">이수 서명 완료</button>
     </div>
   </div>
 </div>
@@ -4532,6 +4697,7 @@ function fmtDays(n){ return String(Math.round((Number(n)||0)*100)/100); }
 function round1(n){ return Math.round((Number(n)||0)*10)/10; }
 function leaveDaysFor(tp){ const s=String(tp||''); return s.includes('반반차')?0.25:(s.includes('반차')?0.5:1.0); }
 function nowStr(){ const d=new Date(), p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function nowStrSec(){ const d=new Date(), p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; }
 
 function nextDocNo(prefix, list) {
   const d = new Date(), p = n => String(n).padStart(2, '0');
@@ -6543,7 +6709,7 @@ function restoreRememberedUser() {
 function applyUserAutoFill(emp) {
   if (!emp) return;
   const [, nm, dept] = emp;
-  [['lv-dept','lv-name',onLeaveDeptChange], ['uni-dept','uni-name',onUniDeptChange], ['tr-dept','tr-name',onTrDeptChange]].forEach(([dId, nId, fn]) => {
+  [['lv-dept','lv-name',onLeaveDeptChange], ['uni-dept','uni-name',onUniDeptChange]].forEach(([dId, nId, fn]) => {
     const dSel = document.getElementById(dId);
     if (dSel && Array.from(dSel.options).some(o => o.value === dept)) {
       dSel.value = dept; fn();
@@ -7049,7 +7215,7 @@ function pickLeaveType(el) {
 function pickChip(el, r) { document.querySelectorAll(`#${r} .chip`).forEach(c=>c.classList.remove('active')); el.classList.add('active'); }
 function setVal(id, v) { document.getElementById(id).value = v; }
 function openModal(id) { if(id==='modal-api') document.getElementById('api-url-input').value=app.apiUrl||''; document.getElementById(id).classList.add('open'); try { history.pushState({ taelimModal: id }, ''); } catch (e) {} if(window.lucide) lucide.createIcons(); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); if(id==='modal-training') document.getElementById('mt-media').innerHTML=''; }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); if(id==='modal-training') { stopTrWatchTimer_(); document.getElementById('mt-media').innerHTML=''; } }
 
 // ==================== LEAVE ENGINE + TEAM OVERLAP ====================
 function calcEntitlement(hireStr, yr) {
@@ -7349,13 +7515,13 @@ function applyLastUniformSizes() {
 function populateDepts() {
   const depts = [];
   app.data.employees.forEach(e => { if (e[2] && !depts.includes(e[2])) depts.push(e[2]); });
-  ['lv-dept','uni-dept','my-dept','tr-dept'].forEach(id => {
+  ['lv-dept','uni-dept','my-dept'].forEach(id => {
     const sel = document.getElementById(id); if (!sel) return;
     const prev = sel.value;
     sel.innerHTML = depts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
     if (depts.includes(prev)) sel.value = prev;
   });
-  onLeaveDeptChange(); onUniDeptChange(); onMyDeptChange(); onTrDeptChange();
+  onLeaveDeptChange(); onUniDeptChange(); onMyDeptChange();
 }
 function fillEmps(dId, nId) {
   const dept = document.getElementById(dId).value, sel = document.getElementById(nId), prev = sel.value;
@@ -7413,7 +7579,7 @@ function onUniNameChange() {
   updateLastUniformHint();
 }
 function onMyDeptChange() { fillEmps('my-dept','my-name'); updateDemoHint(); }
-function onTrDeptChange() { fillEmps('tr-dept','tr-name'); }
+function onTrDeptChange() {}
 function updateDemoHint() {
   const el = document.getElementById('my-demo-hint');
   if (app.apiUrl) { el.style.display='none'; return; }
@@ -7777,36 +7943,595 @@ async function cancelMyAttFix(id) {
   showToast(L('cancelled'));
 }
 
+// ==================== v7.1: SAFETY TRAINING 3-MODES, CARD NEWS, PERMISSION-LOCKED SIGNING ====================
+let _trState = {
+  trId: '',
+  mode: 'NOTICE',
+  leaderDepts: [],
+  signerMode: 'SELF',
+  activeDept: '',
+  targetEmp: null,
+  noticeChecked: false,
+  cardIdx: 0,
+  maxCardIdx: 0,
+  watchElapsed: 0,
+  timerId: null,
+  onSiteBypass: false
+};
+
+function normalizeImgUrl_(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (s.startsWith('data:image/')) return s;
+  const gd1 = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (gd1) return `https://drive.google.com/thumbnail?id=${gd1[1]}&sz=w1200`;
+  const gd2 = s.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
+  if (gd2) return `https://drive.google.com/thumbnail?id=${gd2[1]}&sz=w1200`;
+  const gd3 = s.match(/drive\.google\.com\/uc\?[^#]*id=([a-zA-Z0-9_-]+)/);
+  if (gd3) return `https://drive.google.com/thumbnail?id=${gd3[1]}&sz=w1200`;
+  return s;
+}
+
+function getIdxLeaderDepts_(empName) {
+  if (!empName) return [];
+  const map = (app.data.config && app.data.config.deptLeaders) || {};
+  const res = [];
+  Object.keys(map).forEach(dept => {
+    const list = getIdxDeptLeaders(dept);
+    if (list.includes(empName)) res.push(dept);
+  });
+  return res;
+}
+
+function getTrUi_() {
+  return {
+    ko: {
+      simpleMode:'⚡ 단순 서명', noticeMode:'📋 공지 확인', mediaMode:'🎬 영상·카드뉴스',
+      loginNeed:'본인 확인 로그인 후 안전교육 서명을 진행할 수 있습니다.', loginBtn:'본인 확인 로그인하기',
+      selfVerified:'본인 확인됨', alreadySigned:'이미 이수 서명을 완료했습니다',
+      mySignTab:'내 본인 서명', teamSignTab:'우리 반 대면 서명',
+      selectMissing:'미이수 직원 선택 (터치 후 해당 직원이 직접 서명)',
+      allTeamDone:'우리 반 전원 이수 완료!',
+      currentSigner:'현재 서명 대상', handDevice:'해당 직원 본인에게 화면을 건네 직접 서명받아 주세요. (이수 기록은 해당 직원 명의로 저장됩니다)',
+      noticeAck:'위 필수 안내 및 안전·위생 교육 내용을 모두 읽고 숙지하였습니다.',
+      watchWait:'필수 시청·열람 확인 중 ({s}초 남음)', watchDone:'시청·열람 조건 완료! 아래에서 서명해 주세요.',
+      cardMustEnd:'카드뉴스를 마지막 장({cur}/{tot})까지 모두 넘겨 확인해 주세요.',
+      prevSlide:'이전', nextSlide:'다음',
+      onSiteBypass:'현장 집체·TBM 교육 완료 확인 (대면 서명 즉시 진행)',
+      gateBlocked:'교육 내용 확인(시청/체크)을 먼저 완료해 주세요.',
+      pickMemberFirst:'서명할 미이수 직원을 먼저 선택해 주세요.',
+      purposeLbl:'목적', timeLbl:'시간', instructorLbl:'강사', placeLbl:'장소',
+      leaderTeamBadge:'우리 반 미이수 {n}명 · 대면 서명',
+      nextMissingToast:'{nm}님 이수 서명 완료! (남은 미이수 {n}명)',
+      allTeamDoneToast:'우리 반 전원 이수 서명이 완료되었습니다!'
+    },
+    en: {
+      simpleMode:'⚡ Quick Sign', noticeMode:'📋 Notice Ack', mediaMode:'🎬 Media/Cards',
+      loginNeed:'Please sign in first to complete training signature.', loginBtn:'Sign In Now',
+      selfVerified:'Verified', alreadySigned:'You already completed this training',
+      mySignTab:'My Signature', teamSignTab:'Team On-Site Sign',
+      selectMissing:'Select uncompleted member (hand phone to them to sign)',
+      allTeamDone:'All team members completed!',
+      currentSigner:'Signing for', handDevice:'Hand the screen to this employee to sign personally. Recorded under their name.',
+      noticeAck:'I have read and understood all required safety/notice details above.',
+      watchWait:'Required viewing time remaining: {s}s', watchDone:'Viewing requirement met! You may sign below.',
+      cardMustEnd:'Please swipe to the last card ({cur}/{tot}).',
+      prevSlide:'Prev', nextSlide:'Next',
+      onSiteBypass:'On-site group/TBM training completed (allow immediate signature)',
+      gateBlocked:'Please finish reading/watching before signing.',
+      pickMemberFirst:'Please select an uncompleted team member first.',
+      purposeLbl:'Purpose', timeLbl:'Duration', instructorLbl:'Instructor', placeLbl:'Location',
+      leaderTeamBadge:'Team pending: {n} · On-site sign',
+      nextMissingToast:'{nm} signed! ({n} remaining)',
+      allTeamDoneToast:'All team members completed!'
+    },
+    vi: {
+      simpleMode:'⚡ Ký nhanh', noticeMode:'📋 Xác nhận thông báo', mediaMode:'🎬 Video / Thẻ tin',
+      loginNeed:'Vui lòng đăng nhập xác minh trước khi ký đào tạo an toàn.', loginBtn:'Đăng nhập ngay',
+      selfVerified:'Đã xác minh', alreadySigned:'Bạn đã hoàn thành ký đào tạo này',
+      mySignTab:'Tôi tự ký', teamSignTab:'Ký trực tiếp cho tổ',
+      selectMissing:'Chọn nhân viên chưa ký (đưa máy cho chính họ ký)',
+      allTeamDone:'Cả tổ đã hoàn thành 100%!',
+      currentSigner:'Người ký hiện tại', handDevice:'Vui lòng đưa màn hình cho nhân viên này trực tiếp ký tên. Hồ sơ lưu dưới tên của họ.',
+      noticeAck:'Tôi đã đọc kỹ và hiểu rõ toàn bộ nội dung thông báo / đào tạo ở trên.',
+      watchWait:'Đang kiểm tra thời gian xem bắt buộc (còn {s} giây)', watchDone:'Đã đủ điều kiện xem! Vui lòng ký bên dưới.',
+      cardMustEnd:'Vui lòng xem hết đến trang cuối ({cur}/{tot}).',
+      prevSlide:'Trước', nextSlide:'Tiếp',
+      onSiteBypass:'Đã đào tạo tập trung tại hiện trường (cho phép ký ngay)',
+      gateBlocked:'Vui lòng xem hết nội dung hoặc đánh dấu xác nhận trước khi ký.',
+      pickMemberFirst:'Vui lòng chọn nhân viên chưa hoàn thành trước.',
+      purposeLbl:'Mục đích', timeLbl:'Thời lượng', instructorLbl:'Giảng viên', placeLbl:'Địa điểm',
+      leaderTeamBadge:'Tổ còn thiếu {n} người · Ký trực tiếp',
+      nextMissingToast:'Đã lưu chữ ký của {nm}! (Còn lại {n})',
+      allTeamDoneToast:'Tất cả thành viên trong tổ đã hoàn thành!'
+    },
+    th: {
+      simpleMode:'⚡ เซ็นทันที', noticeMode:'📋 ยืนยันประกาศ', mediaMode:'🎬 วิดีโอ / การ์ดข่าว',
+      loginNeed:'กรุณาเข้าสู่ระบบยืนยันตัวตนก่อนเซ็นชื่ออบรมความปลอดภัย', loginBtn:'เข้าสู่ระบบตอนนี้',
+      selfVerified:'ยืนยันตัวตนแล้ว', alreadySigned:'คุณได้เซ็นยืนยันการอบรมนี้แล้ว',
+      mySignTab:'ลายเซ็นของฉัน', teamSignTab:'รับลายเซ็นทีมหน้างาน',
+      selectMissing:'เลือกพนักงานที่ยังไม่เซ็น (ให้เจ้าตัวเซ็นเองบนหน้าจอ)',
+      allTeamDone:'สมาชิกในทีมครบ 100% แล้ว!',
+      currentSigner:'ผู้เซ็นปัจจุบัน', handDevice:'ส่งหน้าจอให้พนักงานท่านนี้เซ็นด้วยตนเอง บันทึกในชื่อของเจ้าตัว',
+      noticeAck:'ข้าพเจ้าได้อ่านและเข้าใจเนื้อหาประกาศ/การอบรมด้านบนทั้งหมดแล้ว',
+      watchWait:'กำลังตรวจสอบเวลาการรับชมบังคับ (เหลือ {s} วินาที)', watchDone:'ครบเวลาที่กำหนดแล้ว! กรุณาเซ็นชื่อด้านล่าง',
+      cardMustEnd:'กรุณาเลื่อนอ่านการ์ดข่าวให้ครบถึงหน้าสุดท้าย ({cur}/{tot})',
+      prevSlide:'ก่อนหน้า', nextSlide:'ถัดไป',
+      onSiteBypass:'อบรมหน้างาน/TBM เสร็จสิ้นแล้ว (เปิดให้เซ็นได้ทันที)',
+      gateBlocked:'กรุณาอ่าน/รับชมเนื้อหาให้ครบก่อนลงลายมือชื่อ',
+      pickMemberFirst:'กรุณาเลือกพนักงานที่ยังไม่เสร็จสิ้นก่อน',
+      purposeLbl:'วัตถุประสงค์', timeLbl:'ระยะเวลา', instructorLbl:'วิทยากร', placeLbl:'สถานที่',
+      leaderTeamBadge:'ทีมยังไม่ครบ {n} คน · เซ็นหน้างาน',
+      nextMissingToast:'บันทึกการเซ็นของ {nm} แล้ว! (เหลือ {n} คน)',
+      allTeamDoneToast:'สมาชิกในทีมอบรมครบทุกคนแล้ว!'
+    },
+    ru: {
+      simpleMode:'⚡ Быстрая подпись', noticeMode:'📋 Подтверждение', mediaMode:'🎬 Видео / Карточки',
+      loginNeed:'Войдите в профиль для подписания обучения ТБ.', loginBtn:'Войти в профиль',
+      selfVerified:'Подтверждено', alreadySigned:'Вы уже подписали это обучение',
+      mySignTab:'Моя подпись', teamSignTab:'Подпись цеха',
+      selectMissing:'Выберите непрошедшего сотрудника (передайте экран для личной подписи)',
+      allTeamDone:'Весь отдел прошёл обучение!',
+      currentSigner:'Подписывает', handDevice:'Передайте экран этому сотруднику для личной подписи. Запись сохранится на его имя.',
+      noticeAck:'Я прочитал(а) и понял(а) все обязательные требования выше.',
+      watchWait:'Обязательное время просмотра: осталось {s} сек.', watchDone:'Условие выполнено! Поставьте подпись ниже.',
+      cardMustEnd:'Пролистайте карточки до последней страницы ({cur}/{tot}).',
+      prevSlide:'Назад', nextSlide:'Далее',
+      onSiteBypass:'Очный инструктаж/TBM проведён (разрешить подпись сразу)',
+      gateBlocked:'Сначала ознакомьтесь с материалом или отметьте галочку.',
+      pickMemberFirst:'Сначала выберите сотрудника из списка.',
+      purposeLbl:'Цель', timeLbl:'Время', instructorLbl:'Инструктор', placeLbl:'Место',
+      leaderTeamBadge:'Не прошли в цехе: {n}',
+      nextMissingToast:'Подпись {nm} сохранена! (Осталось: {n})',
+      allTeamDoneToast:'Все сотрудники отдела прошли обучение!'
+    },
+    kk: {
+      simpleMode:'⚡ Жылдам қол қою', noticeMode:'📋 Растап қол қою', mediaMode:'🎬 Бейне / Карточка',
+      loginNeed:'Қауіпсіздік оқытуына қол қою үшін алдымен жүйеге кіріңіз.', loginBtn:'Жүйеге кіру',
+      selfVerified:'Расталды', alreadySigned:'Сіз бұл оқытуды аяқтап қол қойдыңыз',
+      mySignTab:'Өз қолтаңбам', teamSignTab:'Бөлім қол қоюы',
+      selectMissing:'Өтпеген қызметкерді таңдаңыз (жеке қол қою үшін экранды беріңіз)',
+      allTeamDone:'Бөлім толық аяқтады!',
+      currentSigner:'Қол қоюшы', handDevice:'Экранды осы қызметкерге беріп, жеке қолын қойдырыңыз. Оның атына сақталады.',
+      noticeAck:'Жоғарыдағы міндетті нұсқаулық пен оқыту мазмұнын толық оқып, түсіндім.',
+      watchWait:'Міндетті қарау уақыты: {s} сек қалды', watchDone:'Шарт орындалды! Төменде қол қойыңыз.',
+      cardMustEnd:'Карточкаларды соңғы бетке дейін ({cur}/{tot}) парақтаңыз.',
+      prevSlide:'Артқа', nextSlide:'Келесі',
+      onSiteBypass:'Цехта оқыту/TBM өтті (бірден қол қоюға рұқсат)',
+      gateBlocked:'Қол қоймас бұрын материалды толық қарап немесе белгі қойыңыз.',
+      pickMemberFirst:'Алдымен тізімнен қызметкерді таңдаңыз.',
+      purposeLbl:'Мақсаты', timeLbl:'Уақыты', instructorLbl:'Нұсқаушы', placeLbl:'Орны',
+      leaderTeamBadge:'Бөлімде қалғаны: {n} адам',
+      nextMissingToast:'{nm} қолтаңбасы сақталды! (Қалғаны: {n})',
+      allTeamDoneToast:'Бөлім қызметкерлері толық аяқтады!'
+    },
+    ne: {
+      simpleMode:'⚡ छिटो हस्ताक्षर', noticeMode:'📋 सूचना पुष्टि', mediaMode:'🎬 भिडियो / कार्ड',
+      loginNeed:'सुरक्षा तालिम हस्ताक्षर गर्न पहिले लगइन गर्नुहोस्।', loginBtn:'लगइन गर्नुहोस्',
+      selfVerified:'प्रमाणित', alreadySigned:'तपाईंले यो तालिम पूरा गरिसक्नुभयो',
+      mySignTab:'मेरो हस्ताक्षर', teamSignTab:'टिमको प्रत्यक्ष हस्ताक्षर',
+      selectMissing:'बाँकी कर्मचारी छान्नुहोस् (उहाँलाई नै स्क्रिनमा हस्ताक्षर गर्न दिनुहोस्)',
+      allTeamDone:'हाम्रो विभागका सबैले पूरा गरे!',
+      currentSigner:'हस्ताक्षरकर्ता', handDevice:'यो कर्मचारीलाई स्क्रिन दिएर आफ्नै हस्ताक्षर गर्न लगाउनुहोस्। उहाँकै नाममा रेकर्ड हुन्छ।',
+      noticeAck:'मैले माथिको अनिवार्य सूचना तथा सुरक्षा तालिम पूर्ण रूपमा पढेर बुझें।',
+      watchWait:'अनिवार्य हेर्ने समय बाँकी: {s} सेकेन्ड', watchDone:'समय पूरा भयो! तल हस्ताक्षर गर्नुहोस्।',
+      cardMustEnd:'कृपया कार्डको अन्तिम पानासम्म ({cur}/{tot}) हेर्नुहोस्।',
+      prevSlide:'अघिल्लो', nextSlide:'अर्को',
+      onSiteBypass:'फिल्डमै प्रत्यक्ष तालिम/TBM पूरा भयो (तुरुन्त हस्ताक्षर खुला गर्नुहोस्)',
+      gateBlocked:'हस्ताक्षर गर्नु अघि सामग्री पूरा हेर्नुहोस् वा चेक लगाउनुहोस्।',
+      pickMemberFirst:'कृपया पहिले बाँकी कर्मचारी छान्नुहोस्।',
+      purposeLbl:'उद्देश्य', timeLbl:'समय', instructorLbl:'प्रशिक्षक', placeLbl:'स्थान',
+      leaderTeamBadge:'विभाग बाँकी {n} जना · प्रत्यक्ष हस्ताक्षर',
+      nextMissingToast:'{nm} को हस्ताक्षर पूरा भयो! (बाँकी {n} जना)',
+      allTeamDoneToast:'विभागका सबै कर्मचारीको हस्ताक्षर पूरा भयो!'
+    }
+  }[app.lang] || {};
+}
+
+function stopTrWatchTimer_() {
+  if (_trState.timerId) {
+    clearInterval(_trState.timerId);
+    _trState.timerId = null;
+  }
+}
+
+function getEffectiveTrMode_(tr) {
+  if (!tr) return 'NOTICE';
+  if (tr.signMode === 'SIMPLE' || tr.signMode === 'NOTICE' || tr.signMode === 'MEDIA') return tr.signMode;
+  return (tr.mediaUrl || (Array.isArray(tr.cardImages) && tr.cardImages.length)) ? 'MEDIA' : 'NOTICE';
+}
+
+function getLeaderMissingEmps_(trId, dept) {
+  const doneSet = new Set((app.data.completions || []).filter(c => c.trainingId === trId).map(c => c.name));
+  return (app.data.employees || []).filter(e => e[2] === dept && !doneSet.has(e[1]));
+}
+
+function isTrGateSatisfied_() {
+  const tr = (app.data.trainings || []).find(x => x.id === _trState.trId);
+  if (!tr) return false;
+  if (_trState.signerMode === 'TEAM' && _trState.onSiteBypass) return true;
+  if (_trState.mode === 'SIMPLE') return true;
+  if (_trState.mode === 'NOTICE') return Boolean(_trState.noticeChecked);
+  // MEDIA mode
+  const cards = Array.isArray(tr.cardImages) ? tr.cardImages.filter(Boolean) : [];
+  const needLastCard = cards.length > 1 && _trState.maxCardIdx < (cards.length - 1);
+  const minSec = Math.max(0, Number(tr.minWatchSec || 0));
+  const needTime = minSec > 0 && _trState.watchElapsed < minSec;
+  return !needLastCard && !needTime;
+}
+
+function renderTrCardViewer_() {
+  const wrap = document.getElementById('mt-card-news');
+  const tr = (app.data.trainings || []).find(x => x.id === _trState.trId);
+  if (!wrap) return;
+  const cards = (tr && Array.isArray(tr.cardImages)) ? tr.cardImages.filter(Boolean) : [];
+  if (!cards.length) { wrap.innerHTML = ''; return; }
+  const ui = getTrUi_();
+  const cur = Math.max(0, Math.min(_trState.cardIdx, cards.length - 1));
+  _trState.cardIdx = cur;
+  if (cur > _trState.maxCardIdx) _trState.maxCardIdx = cur;
+  const imgSrc = normalizeImgUrl_(cards[cur]);
+  const dots = cards.map((_, i) => `<span class="tr-card-dot ${i===cur?'active':(i<=_trState.maxCardIdx?'seen':'')}" onclick="jumpTrCard_(${i})"></span>`).join('');
+  wrap.innerHTML = `
+    <div class="tr-card-viewer">
+      <div class="tr-card-stage">
+        <img src="${esc(imgSrc)}" alt="Card ${cur+1}" onclick="window.open('${esc(imgSrc)}','_blank')">
+      </div>
+      <div class="tr-card-bar">
+        <button type="button" class="btn btn-ghost btn-sm tap" style="padding:6px 10px;" onclick="stepTrCard_(-1)" ${cur===0?'disabled':''}>◀ ${esc(ui.prevSlide)}</button>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+          <span style="font-size:12px; font-weight:800; color:var(--ink);">${cur+1} / ${cards.length}</span>
+          <div class="tr-card-dots">${dots}</div>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm tap" style="padding:6px 10px;" onclick="stepTrCard_(1)" ${cur===cards.length-1?'disabled':''}>${esc(ui.nextSlide)} ▶</button>
+      </div>
+    </div>
+  `;
+}
+
+function stepTrCard_(delta) {
+  const tr = (app.data.trainings || []).find(x => x.id === _trState.trId);
+  const cards = (tr && Array.isArray(tr.cardImages)) ? tr.cardImages.filter(Boolean) : [];
+  if (!cards.length) return;
+  _trState.cardIdx = Math.max(0, Math.min(cards.length - 1, _trState.cardIdx + delta));
+  if (_trState.cardIdx > _trState.maxCardIdx) _trState.maxCardIdx = _trState.cardIdx;
+  renderTrCardViewer_();
+  refreshTrGateUI_();
+}
+
+function jumpTrCard_(idx) {
+  _trState.cardIdx = idx;
+  if (idx > _trState.maxCardIdx) _trState.maxCardIdx = idx;
+  renderTrCardViewer_();
+  refreshTrGateUI_();
+}
+
+function refreshTrGateUI_() {
+  const gateEl = document.getElementById('mt-gate-area');
+  const tr = (app.data.trainings || []).find(x => x.id === _trState.trId);
+  const ui = getTrUi_();
+  if (!gateEl || !tr) return;
+
+  const satisfied = isTrGateSatisfied_();
+  if (_trState.mode === 'SIMPLE') {
+    gateEl.innerHTML = '';
+  } else if (_trState.mode === 'NOTICE') {
+    gateEl.innerHTML = `
+      <div class="tr-gate-box ${satisfied?'ok':''}">
+        <label class="tr-ack-label">
+          <input type="checkbox" ${_trState.noticeChecked?'checked':''} onchange="_trState.noticeChecked=this.checked; refreshTrGateUI_();">
+          <span>${esc(ui.noticeAck)}</span>
+        </label>
+      </div>
+    `;
+  } else {
+    const cards = Array.isArray(tr.cardImages) ? tr.cardImages.filter(Boolean) : [];
+    const minSec = Math.max(0, Number(tr.minWatchSec || 0));
+    const remSec = Math.max(0, minSec - _trState.watchElapsed);
+    const pct = minSec > 0 ? Math.min(100, Math.round((_trState.watchElapsed / minSec) * 100)) : 100;
+    const needCard = cards.length > 1 && _trState.maxCardIdx < (cards.length - 1);
+    const msgs = [];
+    if (needCard) msgs.push('📑 ' + ui.cardMustEnd.replace('{cur}', _trState.maxCardIdx + 1).replace('{tot}', cards.length));
+    if (remSec > 0) msgs.push('⏱ ' + ui.watchWait.replace('{s}', remSec));
+    if (satisfied) msgs.push('✓ ' + ui.watchDone);
+    gateEl.innerHTML = `
+      <div class="tr-gate-box ${satisfied?'ok':''}">
+        <div>${msgs.join('<br>')}</div>
+        ${minSec > 0 ? `<div class="tr-prog-track"><div class="tr-prog-fill" style="width:${pct}%;"></div></div>` : ''}
+      </div>
+    `;
+  }
+
+  const sigBtn = document.getElementById('sig-trig-training');
+  const subBtn = document.getElementById('btn-submit-tr');
+  const hasSigner = Boolean(_trState.targetEmp);
+  const alreadyDone = hasSigner && (app.data.completions || []).some(c => c.trainingId === tr.id && c.name === _trState.targetEmp[1]);
+  const locked = !app.user || !hasSigner || alreadyDone || !satisfied;
+  if (sigBtn) sigBtn.classList.toggle('tr-locked-btn', locked);
+  if (subBtn) {
+    subBtn.classList.toggle('tr-locked-btn', locked);
+    subBtn.disabled = locked;
+  }
+}
+
+function renderTrSignerArea_() {
+  const area = document.getElementById('mt-signer-area');
+  const actWrap = document.getElementById('mt-sign-action-wrap');
+  const tr = (app.data.trainings || []).find(x => x.id === _trState.trId);
+  const ui = getTrUi_();
+  if (!area || !actWrap || !tr) return;
+
+  // 1) Not logged in -> block all-employee dropdown, redirect to login
+  if (!app.user) {
+    _trState.targetEmp = null;
+    actWrap.style.display = 'none';
+    area.innerHTML = `
+      <div class="tr-signer-card" style="text-align:center; padding:18px 14px;">
+        <div style="width:44px; height:44px; margin:0 auto 10px; border-radius:13px; background:var(--amber-soft); color:var(--amber); display:flex; align-items:center; justify-content:center;">
+          <i data-lucide="lock" style="width:20px;height:20px;"></i>
+        </div>
+        <div style="font-size:13.5px; font-weight:700; color:var(--ink-2); margin-bottom:12px;">${esc(ui.loginNeed)}</div>
+        <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="goLoginForTraining_('${esc(tr.id)}')">${esc(ui.loginBtn)}</button>
+      </div>
+    `;
+    if (window.lucide) lucide.createIcons();
+    return;
+  }
+
+  const myEmp = (app.data.employees || []).find(e => e[1] === app.user);
+  const myComp = (app.data.completions || []).find(c => c.trainingId === tr.id && c.name === app.user);
+  const isLeader = _trState.leaderDepts.length > 0;
+
+  let html = '';
+  if (isLeader) {
+    const activeDept = _trState.activeDept || _trState.leaderDepts[0];
+    _trState.activeDept = activeDept;
+    const totalTeamMiss = _trState.leaderDepts.reduce((s, d) => s + getLeaderMissingEmps_(tr.id, d).length, 0);
+    html += `
+      <div class="seg-wrap ${_trState.signerMode==='TEAM'?'right':''}" style="margin-bottom:10px;">
+        <div class="seg-thumb"></div>
+        <button type="button" class="seg-btn ${_trState.signerMode==='SELF'?'active':''}" onclick="switchTrSignerMode_('SELF')">${esc(ui.mySignTab)}</button>
+        <button type="button" class="seg-btn ${_trState.signerMode==='TEAM'?'active':''}" onclick="switchTrSignerMode_('TEAM')">${esc(ui.teamSignTab)} (${totalTeamMiss})</button>
+      </div>
+    `;
+  }
+
+  if (!isLeader || _trState.signerMode === 'SELF') {
+    _trState.targetEmp = myEmp || null;
+    if (myComp) {
+      actWrap.style.display = 'none';
+      html += `
+        <div class="tr-signer-card" style="background:var(--green-soft); border-color:#A7F3D0; color:var(--green); font-weight:800; font-size:13.5px; text-align:center;">
+          ✓ ${esc(ui.alreadySigned)}<br>
+          <span style="font-size:12px; font-weight:600; opacity:0.9;">${esc(myComp.dept)} · ${esc(myComp.name)} (${esc(myComp.completedAt)})</span>
+        </div>
+      `;
+    } else {
+      actWrap.style.display = 'flex';
+      html += `
+        <div class="id-guard ok">
+          <span class="id-guard-left">
+            <i data-lucide="shield-check"></i>
+            <span>${esc(ui.selfVerified)}: <b>${esc(myEmp ? myEmp[2] : '')} · ${esc(app.user)}</b>${myEmp && myEmp[0] ? ' ('+esc(myEmp[0])+')' : ''}</span>
+          </span>
+        </div>
+      `;
+    }
+  } else {
+    // Leader Team Continuous Missing-Member Picker
+    const dept = _trState.activeDept || _trState.leaderDepts[0];
+    const missList = getLeaderMissingEmps_(tr.id, dept);
+    if (_trState.targetEmp && !missList.some(e => e[1] === _trState.targetEmp[1])) {
+      _trState.targetEmp = null;
+    }
+    if (!_trState.targetEmp && missList.length) {
+      _trState.targetEmp = missList[0];
+    }
+
+    let deptChips = '';
+    if (_trState.leaderDepts.length > 1) {
+      deptChips = `<div class="chip-row" style="margin-bottom:8px;">` + _trState.leaderDepts.map(d => {
+        const cnt = getLeaderMissingEmps_(tr.id, d).length;
+        return `<button type="button" class="chip tap ${d===dept?'active':''}" onclick="_trState.activeDept='${esc(d)}'; _trState.targetEmp=null; app.sigs.training=''; renderSigTrigger('training'); renderTrSignerArea_(); refreshTrGateUI_();">${esc(d)} (${cnt})</button>`;
+      }).join('') + `</div>`;
+    }
+
+    if (!missList.length) {
+      _trState.targetEmp = null;
+      actWrap.style.display = 'none';
+      html += `
+        <div class="tr-signer-card" style="background:var(--green-soft); border-color:#A7F3D0; color:var(--green); font-weight:800; font-size:14px; text-align:center; padding:16px;">
+          ${deptChips}
+          ✓ ${esc(dept)} — ${esc(ui.allTeamDone)}
+        </div>
+      `;
+    } else {
+      actWrap.style.display = 'flex';
+      const curName = _trState.targetEmp ? _trState.targetEmp[1] : '';
+      const chips = missList.map(e => `
+        <button type="button" class="tr-miss-chip tap ${e[1]===curName?'active':''}" onclick="pickTrTeamTarget_('${esc(e[1])}')">
+          ${esc(e[1])}${e[0] ? `<span style="font-size:10.5px; opacity:0.75; margin-left:3px;">(${esc(e[0])})</span>` : ''}
+        </button>
+      `).join('');
+      const bypassHtml = (_trState.mode !== 'SIMPLE')
+        ? `<label class="tr-ack-label" style="margin-top:10px; font-size:12px; color:var(--ink-2); font-weight:700;"><input type="checkbox" ${_trState.onSiteBypass?'checked':''} onchange="_trState.onSiteBypass=this.checked; refreshTrGateUI_();"><span>${esc(ui.onSiteBypass)}</span></label>`
+        : '';
+      html += `
+        <div class="tr-signer-card">
+          ${deptChips}
+          <div style="font-size:12px; font-weight:800; color:var(--ink-2);">${esc(ui.selectMissing)} (${missList.length}${L('unitPpl')})</div>
+          <div class="tr-miss-grid">${chips}</div>
+          ${_trState.targetEmp ? `<div class="tr-target-banner">✍️ ${esc(ui.currentSigner)}: [${esc(_trState.targetEmp[2])} · ${esc(_trState.targetEmp[1])}]<div style="font-size:11.5px; font-weight:600; margin-top:2px; opacity:0.9;">${esc(ui.handDevice)}</div></div>` : ''}
+          ${bypassHtml}
+        </div>
+      `;
+    }
+  }
+
+  area.innerHTML = html;
+  if (window.lucide) lucide.createIcons();
+}
+
+function goLoginForTraining_(trId) {
+  app.pendingTrainingId = trId;
+  closeModal('modal-training');
+  switchNav('view-my');
+}
+
+function switchTrSignerMode_(mode) {
+  _trState.signerMode = mode;
+  _trState.targetEmp = null;
+  app.sigs.training = '';
+  renderSigTrigger('training');
+  renderTrSignerArea_();
+  refreshTrGateUI_();
+}
+
+function pickTrTeamTarget_(empName) {
+  const emp = (app.data.employees || []).find(e => e[1] === empName);
+  if (!emp) return;
+  _trState.targetEmp = emp;
+  app.sigs.training = '';
+  renderSigTrigger('training');
+  renderTrSignerArea_();
+  refreshTrGateUI_();
+}
+
+function openTrSigSafe_() {
+  const ui = getTrUi_();
+  if (!app.user) { showToast(ui.loginNeed); return; }
+  if (!_trState.targetEmp) { showToast(ui.pickMemberFirst); return; }
+  if (!isTrGateSatisfied_()) { showToast(ui.gateBlocked); return; }
+  openFsSig('training');
+}
+
 function openTrainingModal(id) {
-  const tr = app.data.trainings.find(x=>x.id===id); if (!tr) return;
+  const tr = app.data.trainings.find(x => x.id === id);
+  if (!tr) return;
+  stopTrWatchTimer_();
+  const ui = getTrUi_();
+  const mode = getEffectiveTrMode_(tr);
+  const leaderDepts = getIdxLeaderDepts_(app.user);
+  const myDone = app.user && (app.data.completions || []).some(c => c.trainingId === tr.id && c.name === app.user);
+  const defaultSignerMode = (leaderDepts.length && myDone) ? 'TEAM' : 'SELF';
+
+  _trState = {
+    trId: tr.id,
+    mode,
+    leaderDepts,
+    signerMode: defaultSignerMode,
+    activeDept: leaderDepts[0] || '',
+    targetEmp: null,
+    noticeChecked: false,
+    cardIdx: 0,
+    maxCardIdx: 0,
+    watchElapsed: 0,
+    timerId: null,
+    onSiteBypass: false
+  };
+
   document.getElementById('mt-id').value = tr.id;
   document.getElementById('mt-title').textContent = tr.title;
+
+  // Meta strip (purpose, date/time, hours, instructor, place)
+  const metaParts = [];
+  const modeLabel = mode === 'SIMPLE' ? ui.simpleMode : (mode === 'NOTICE' ? ui.noticeMode : ui.mediaMode);
+  metaParts.push(`<span class="badge ${mode==='SIMPLE'?'b-amber':(mode==='NOTICE'?'b-blue':'b-purple')}">${esc(modeLabel)}</span>`);
+  if (tr.purpose) metaParts.push(`<span class="tr-meta-item">🎯 ${esc(ui.purposeLbl)}: ${esc(tr.purpose)}</span>`);
+  if (tr.eduDate || tr.eduTime || tr.eduHours) {
+    const tStr = [tr.eduDate, tr.eduTime, tr.eduHours ? `(${tr.eduHours})` : ''].filter(Boolean).join(' ');
+    metaParts.push(`<span class="tr-meta-item">🕒 ${esc(tStr)}</span>`);
+  }
+  if (tr.instructor) metaParts.push(`<span class="tr-meta-item">👤 ${esc(ui.instructorLbl)}: ${esc(tr.instructor)}</span>`);
+  if (tr.eduPlace) metaParts.push(`<span class="tr-meta-item">📍 ${esc(tr.eduPlace)}</span>`);
+  document.getElementById('mt-meta-box').innerHTML = metaParts.length ? `<div class="tr-meta-box">${metaParts.join('')}</div>` : '';
+
   document.getElementById('mt-desc').textContent = tr.description || '';
   const mtTrWrap = document.getElementById('mt-tr-wrap');
   if (mtTrWrap) mtTrWrap.innerHTML = buildTranslateBarHTML_('mt-tr-res', (tr.title || '') + '\n\n' + (tr.description || ''), false);
+
+  renderTrCardViewer_();
+
   const m = document.getElementById('mt-media'); m.innerHTML = '';
   if (tr.mediaUrl) {
     const yt = tr.mediaUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
     m.innerHTML = yt
-      ? `<iframe class="video-embed" src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe>`
-      : `<a href="${esc(tr.mediaUrl)}" target="_blank" rel="noopener" class="btn btn-soft btn-full tap" style="margin-bottom:12px; text-decoration:none;"><i data-lucide="external-link"></i><span>${esc(tr.mediaType||'Link')}</span></a>`;
+      ? `<iframe class="video-embed" src="https://www.youtube.com/embed/${yt[1]}?rel=0" allowfullscreen></iframe>`
+      : `<a href="${esc(tr.mediaUrl)}" target="_blank" rel="noopener" class="btn btn-soft btn-full tap" style="margin-bottom:12px; text-decoration:none;"><i data-lucide="external-link"></i><span>${esc(tr.mediaType || '교육자료 열기')}</span></a>`;
   }
-  app.sigs.training = ''; renderSigTrigger('training'); openModal('modal-training');
+
+  app.sigs.training = '';
+  renderSigTrigger('training');
+  renderTrSignerArea_();
+  refreshTrGateUI_();
+  openModal('modal-training');
+
+  // Start watch timer for MEDIA mode (or track elapsed seconds)
+  const minSec = Math.max(0, Number(tr.minWatchSec || 0));
+  _trState.timerId = setInterval(() => {
+    const mask = document.getElementById('modal-training');
+    if (!mask || !mask.classList.contains('open')) { stopTrWatchTimer_(); return; }
+    _trState.watchElapsed++;
+    if (_trState.mode === 'MEDIA' && minSec > 0 && _trState.watchElapsed <= minSec + 1) {
+      refreshTrGateUI_();
+    }
+  }, 1000);
 }
+
 function submitTrainingSign() {
-  const tr = app.data.trainings.find(x=>x.id===document.getElementById('mt-id').value);
-  const dept = document.getElementById('tr-dept').value, name = document.getElementById('tr-name').value;
-  if (!tr || !dept || !name) return;
+  const tr = app.data.trainings.find(x => x.id === document.getElementById('mt-id').value);
+  const ui = getTrUi_();
+  if (!tr || !app.user) { showToast(ui.loginNeed); return; }
+  if (!_trState.targetEmp) { showToast(ui.pickMemberFirst); return; }
+  if (!isTrGateSatisfied_()) { showToast(ui.gateBlocked); return; }
   if (!app.sigs.training) { showToast(L('drawSigFirst')); return; }
-  if (app.data.completions.some(c => c.trainingId===tr.id && c.name===name)) {
-    showToast(L('trAlready')); closeModal('modal-training'); return;
+
+  const emp = _trState.targetEmp;
+  const code = emp[0] || '', name = emp[1], dept = emp[2] || '';
+  if (app.data.completions.some(c => c.trainingId === tr.id && c.name === name)) {
+    showToast(L('trAlready'));
+    renderTrSignerArea_();
+    return;
   }
-  if (!lockSubmit('training', 'btn-submit-tr')) return;
-  const emp = app.data.employees.find(e=>e[1]===name) || ['',name,dept];
-  const comp = { id:nextDocNo('CMP', app.data.completions), completedAt:nowStr(), trainingId:tr.id, trainingTitle:tr.title, dept, code:emp[0]||'', name, sig:app.sigs.training, hasSig:true };
-  app.data.completions.unshift(comp); postToServer({ action:'SIGN_TRAINING', completion:comp });
-  app.sigs.training = ''; closeModal('modal-training'); renderTrainings(); renderHome();
-  showSuccessBurst_(L('trDone'), tr.title);
+  if (!lockSubmit('training', 'btn-submit-tr', 900)) return;
+
+  const isTeamAssist = (_trState.signerMode === 'TEAM' && name !== app.user);
+  const comp = {
+    id: nextDocNo('CMP', app.data.completions),
+    completedAt: nowStrSec(),
+    trainingId: tr.id,
+    trainingTitle: tr.title,
+    dept,
+    code,
+    name,
+    sig: app.sigs.training,
+    hasSig: true,
+    signChannel: isTeamAssist ? `반장기기지원(${app.user})` : '본인기기',
+    lang: app.lang,
+    watchSec: _trState.watchElapsed || 0
+  };
+  app.data.completions.unshift(comp);
+  postToServer({ action: 'SIGN_TRAINING', completion: comp });
+  app.sigs.training = '';
+  renderSigTrigger('training');
+  renderTrainings();
+  renderHome();
+
+  if (_trState.signerMode === 'TEAM') {
+    const rem = getLeaderMissingEmps_(tr.id, _trState.activeDept || dept);
+    _trState.targetEmp = rem.length ? rem[0] : null;
+    renderTrSignerArea_();
+    refreshTrGateUI_();
+    if (rem.length > 0) {
+      showToast(ui.nextMissingToast.replace('{nm}', name).replace('{n}', rem.length));
+    } else {
+      closeModal('modal-training');
+      showSuccessBurst_(ui.allTeamDoneToast, tr.title);
+    }
+  } else {
+    closeModal('modal-training');
+    showSuccessBurst_(L('trDone'), tr.title);
+  }
 }
 
 // ==================== RENDERERS (v4.8: 4-LANG + MY-ONLY FILTER + SIG PRIVACY) ====================
@@ -8275,22 +9000,32 @@ async function viewSig(id) {
 }
 
 function renderTrainings() {
-  const list = app.data.trainings.filter(x=>x.status!=='종료');
+  const list = app.data.trainings.filter(x => x.status !== '종료');
   const el = document.getElementById('training-list');
-  if (!list.length) { el.innerHTML=`<div class="card" style="text-align:center;padding:30px;color:var(--ink-3);">${L('noItems')}</div>`; return; }
+  const ui = getTrUi_();
+  const leaderDepts = getIdxLeaderDepts_(app.user);
+  if (!list.length) { el.innerHTML = `<div class="card" style="text-align:center;padding:30px;color:var(--ink-3);">${L('noItems')}</div>`; return; }
   el.innerHTML = list.map(tr => {
-    const cnt = app.data.completions.filter(c=>c.trainingId===tr.id).length;
-    const myDone = app.user && app.data.completions.some(c=>c.trainingId===tr.id && c.name===app.user);
+    const cnt = app.data.completions.filter(c => c.trainingId === tr.id).length;
+    const myDone = app.user && app.data.completions.some(c => c.trainingId === tr.id && c.name === app.user);
+    const mode = getEffectiveTrMode_(tr);
+    const modeLbl = mode === 'SIMPLE' ? ui.simpleMode : (mode === 'NOTICE' ? ui.noticeMode : ui.mediaMode);
+    const modeCls = mode === 'SIMPLE' ? 'b-amber' : (mode === 'NOTICE' ? 'b-blue' : 'b-purple');
+    const teamMiss = leaderDepts.reduce((s, d) => s + getLeaderMissingEmps_(tr.id, d).length, 0);
+    const metaSub = [tr.purpose, tr.eduHours, tr.instructor].filter(Boolean).join(' · ');
     return `
       <div class="card tap" style="padding:18px; cursor:pointer;" onclick="openTrainingModal('${esc(tr.id)}')">
-        <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
-          ${tr.required?`<span class="badge b-red">${L('required')}</span>`:''}
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+          ${tr.required ? `<span class="badge b-red">${L('required')}</span>` : ''}
+          <span class="badge ${modeCls}">${esc(modeLbl)}</span>
           <span class="badge b-teal">${esc(tr.category)}</span>
-          ${myDone?`<span class="badge b-green">${L('done')}</span>`:''}
-          <span style="margin-left:auto;font-size:11.5px;color:var(--ink-3);">${esc(tr.dueDate||'')}</span>
+          ${myDone ? `<span class="badge b-green">${L('done')}</span>` : ''}
+          ${leaderDepts.length && teamMiss > 0 ? `<span class="badge b-amber">${esc(ui.leaderTeamBadge.replace('{n}', teamMiss))}</span>` : ''}
+          <span style="margin-left:auto;font-size:11.5px;color:var(--ink-3);">${esc(tr.dueDate || '')}</span>
         </div>
-        <div style="font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;">${esc(tr.title)}</div>
-        <div style="font-size:12px;color:var(--ink-3);font-weight:600;">${L('signedCnt', { n: cnt })}</div>
+        <div style="font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:5px;">${esc(tr.title)}</div>
+        ${metaSub ? `<div style="font-size:12px;color:var(--ink-2);font-weight:600;margin-bottom:4px;">${esc(metaSub)}</div>` : ''}
+        <div style="font-size:12px;color:var(--ink-3);font-weight:600;">${L('signedCnt', { n: cnt })}${(mode==='MEDIA' && tr.minWatchSec>0) ? ` · ⏱ ${tr.minWatchSec}s` : ''}</div>
       </div>
     `;
   }).join('');
@@ -8331,7 +9066,12 @@ function verifyMyLogin() {
   document.getElementById('my-login-card').style.display='none';
   document.getElementById('my-dash-content').style.display='block';
   switchMySub(app.pendingTabAfterLogin || 'work');
-  renderHome(); updateBadges(); updateIdentityGuards();
+  renderHome();
+  if (app.pendingTrainingId) {
+    const tid = app.pendingTrainingId;
+    app.pendingTrainingId = '';
+    setTimeout(() => { openSubView('view-training'); openTrainingModal(tid); }, 240);
+  } updateBadges(); updateIdentityGuards();
   if (window.lucide) lucide.createIcons();
 }
 
@@ -9706,4 +10446,4 @@ function renderMealsModalBody_() {
 </body>
 </html>
 
-<!-- taerim-hr-export-v7.0-7lang-uniform-note -->
+<!-- taerim-hr-export-v7.1-training-audit -->
