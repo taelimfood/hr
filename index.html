@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 태림에프웰 HR 포털 v7.4 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -3927,7 +3928,7 @@
     <div class="modal-head">
       <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
         <i data-lucide="file-check-2" style="width:19px;height:19px;color:var(--primary);"></i>
-        <span>증명서 발급 · PDF 저장</span>
+        <span data-i18n="certModalTitle">증명서 발급 · PDF 저장</span>
       </div>
       <button type="button" class="modal-x tap" onclick="closeModal('modal-cert')"><i data-lucide="x"></i></button>
     </div>
@@ -3936,19 +3937,19 @@
       <!-- Section 1: Approval Required (Employment Certificate) -->
       <div style="background:var(--bg); border-radius:16px; padding:14px 15px; border:1px solid var(--line);">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-          <span style="font-size:14px; font-weight:800; color:var(--ink);">1. 재직증명서 (총무 승인 후 PDF 발급)</span>
-          <span class="badge b-amber">승인 필요</span>
+          <span style="font-size:14px; font-weight:800; color:var(--ink);" data-i18n="certSec1">1. 재직증명서 (총무 승인 후 PDF 발급)</span>
+          <span class="badge b-amber" data-i18n="certNeedAppr">승인 필요</span>
         </div>
         <div class="form-row-2" style="margin-bottom:8px;">
           <div class="field">
-            <label>발급 언어</label>
+            <label data-i18n="certLangLbl">발급 언어</label>
             <select id="cert-lang" style="background:#fff; padding:10px 12px; font-size:13.5px;">
-              <option value="KO">국문 (재직증명서)</option>
-              <option value="EN">영문 (Certificate of Employment)</option>
+              <option value="KO" data-i18n="certLangKo">국문 (재직증명서)</option>
+              <option value="EN" data-i18n="certLangEn">영문 (Certificate of Employment)</option>
             </select>
           </div>
           <div class="field">
-            <label>제출 용도</label>
+            <label data-i18n="certPurposeLbl">제출 용도</label>
             <input type="text" id="cert-purpose" value="금융기관 제출용" placeholder="예: 은행, 관공서, 비자" style="background:#fff; padding:10px 12px; font-size:13.5px;">
           </div>
         </div>
@@ -3959,7 +3960,7 @@
           <button type="button" class="chip tap" style="background:#fff;" onclick="setVal('cert-purpose','비자 연장 제출용')">비자 연장</button>
         </div>
         <button type="button" class="btn btn-primary btn-full tap tap-light" id="btn-submit-cert" onclick="submitCertRequest()" style="padding:11px; font-size:14px;">
-          <i data-lucide="send"></i><span>재직증명서 발급 신청</span>
+          <i data-lucide="send"></i><span data-i18n="certSubmitBtn">재직증명서 발급 신청</span>
         </button>
         <div id="cert-my-list" style="margin-top:12px;"></div>
       </div>
@@ -3967,20 +3968,20 @@
       <!-- Section 2: Instant PDF Download (No Approval Needed) -->
       <div style="background:var(--surface); border-radius:16px; padding:14px 15px; border:1px solid var(--line);">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-          <span style="font-size:14px; font-weight:800; color:var(--ink);">2. 즉시 PDF 저장 (승인 불필요)</span>
-          <span class="badge b-green">바로 출력</span>
+          <span style="font-size:14px; font-weight:800; color:var(--ink);" data-i18n="certSec2">2. 즉시 PDF 저장 (승인 불필요)</span>
+          <span class="badge b-green" data-i18n="certInstant">바로 출력</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:8px;">
           <button type="button" class="btn btn-ghost btn-full tap" style="justify-content:space-between; padding:12px 14px; font-size:13.5px;" onclick="printMyWorkPdf()">
-            <span style="display:inline-flex; align-items:center; gap:8px;"><i data-lucide="calendar-clock" style="color:var(--primary);"></i><span>월별 근태(출퇴근) 확인서</span></span>
+            <span style="display:inline-flex; align-items:center; gap:8px;"><i data-lucide="calendar-clock" style="color:var(--primary);"></i><span data-i18n="certWorkDoc">월별 근태(출퇴근) 확인서</span></span>
             <span class="badge b-blue" id="cert-work-ym-tag">PDF</span>
           </button>
           <button type="button" class="btn btn-ghost btn-full tap" style="justify-content:space-between; padding:12px 14px; font-size:13.5px;" onclick="printMyLeavePdf()">
-            <span style="display:inline-flex; align-items:center; gap:8px;"><i data-lucide="leaf" style="color:var(--green);"></i><span>연간 연차 사용 확인서</span></span>
+            <span style="display:inline-flex; align-items:center; gap:8px;"><i data-lucide="leaf" style="color:var(--green);"></i><span data-i18n="certLeaveDoc">연간 연차 사용 확인서</span></span>
             <span class="badge b-green">PDF</span>
           </button>
           <button type="button" class="btn btn-ghost btn-full tap" style="justify-content:space-between; padding:12px 14px; font-size:13.5px;" onclick="printMyTrainingPdf()">
-            <span style="display:inline-flex; align-items:center; gap:8px;"><i data-lucide="graduation-cap" style="color:var(--teal);"></i><span>안전 · 위생 교육 이수증</span></span>
+            <span style="display:inline-flex; align-items:center; gap:8px;"><i data-lucide="graduation-cap" style="color:var(--teal);"></i><span data-i18n="certTrDoc">안전 · 위생 교육 이수증</span></span>
             <span class="badge b-teal">PDF</span>
           </button>
         </div>
@@ -4123,8 +4124,8 @@
     </div>
     <div class="seg-wrap" id="mm-week-seg" style="margin-bottom:10px;">
       <div class="seg-thumb"></div>
-      <button type="button" class="seg-btn active" id="mm-btn-this" onclick="switchMealWeek('THIS')"><span id="mm-lbl-this">이번 주</span></button>
-      <button type="button" class="seg-btn" id="mm-btn-next" onclick="switchMealWeek('NEXT')"><span id="mm-lbl-next">다음 주</span></button>
+      <button type="button" class="seg-btn active" id="mm-btn-this" onclick="switchMealWeek('THIS')"><span id="mm-lbl-this" data-i18n="mealThisWk">이번 주</span></button>
+      <button type="button" class="seg-btn" id="mm-btn-next" onclick="switchMealWeek('NEXT')"><span id="mm-lbl-next" data-i18n="mealNextWk">다음 주</span></button>
     </div>
     <div id="mm-toolbar" style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:10px;"></div>
     <div id="mm-photo-wrap" style="display:none; margin-bottom:12px;"></div>
@@ -4191,6 +4192,7 @@ const KEY_DARK_MODE = 'taerim_hr_v6_dark_mode';
 const KEY_PWA_HIDE = 'taerim_hr_v6_pwa_hide';
 const KEY_LAST_UNI = 'taerim_hr_v4_last_uniforms';
 const KEY_MEALS = 'taerim_hr_v69_meals_state';
+const KEY_REJECTS = 'taerim_hr_v74_rejects';
 const UNIFORM_TR = {
   ko: {'위생복 상의':'위생복 상의','위생복 하의':'위생복 하의','관리직 상의':'관리직 상의','관리직 하의':'관리직 하의','조끼':'조끼','장화':'장화','위생모자':'위생모자'},
   en: {'위생복 상의':'Hygiene Top','위생복 하의':'Hygiene Pants','관리직 상의':'Office Top','관리직 하의':'Office Pants','조끼':'Vest','장화':'Safety Boots','위생모자':'Hygiene Cap'},
@@ -4422,6 +4424,7 @@ function buildDemoData() {
 
 const I18N = {
   ko: {
+    certModalTitle:'증명서 발급 · PDF 저장', certSec1:'1. 재직증명서 (총무 승인 후 PDF 발급)', certNeedAppr:'승인 필요', certLangLbl:'발급 언어', certLangKo:'국문 (재직증명서)', certLangEn:'영문 (Certificate of Employment)', certPurposeLbl:'제출 용도', certSubmitBtn:'재직증명서 발급 신청', certSec2:'2. 즉시 PDF 저장 (승인 불필요)', certInstant:'바로 출력', certWorkDoc:'월별 근태(출퇴근) 확인서', certLeaveDoc:'연간 연차 사용 확인서', certTrDoc:'안전 · 위생 교육 이수증', mealThisWk:'이번 주', mealNextWk:'다음 주', stRejected:'반려', mgrNoticeTitle:'관리직 연차 전용 안내', mgrNoticeDesc:'관리직은 출퇴근 카드 없이 별도 장표로 관리됩니다. [연차 현황] 탭에서 잔여 연차를 확인해 주세요.', mgrGoLeaveBtn:'연차 현황 보기',
     admin:'관리자', qLeave:'연차 신청', qLeaveSub:'연차 · 반차 · 2h', qUniform:'위생복 신청', qUniformSub:'지급 · 교체 · 수령', qAttendance:'내 근태', qAttendanceSub:'달력 · 연장 · 연차', qTraining:'안전 교육', qTrainingSub:'위생 · HACCP 이수',
     qMeals:'주간 식단표', mealsModalTitle:'주간 구내식당 식단표', qSuggestion:'익명 건의', noticeTitle:'공지사항', tabLeave:'연차 · 반반차', tabUniform:'개인위생복',
     drGrpWork:'업무 메뉴', drGrpComm:'소통 · 교육', drMyHr:'내 근태 · 연차', drAdminGo:'관리자 콘솔 이동',
@@ -4453,6 +4456,7 @@ const I18N = {
     cancelBtn:'신청 취소', loadLastSize:'최근 사이즈 불러오기', postSigTitle:'대리 연차 본인 확인 서명', postSigNote:'위 대리 등록된 연차 사용 내역을 확인하였으며 본인 서명으로 동의합니다.', btnPostSig:'본인 확인 서명 완료', postSigBtn:'본인 확인 서명', certBtn:'증명서 · PDF', nfMust:'필독', nfInfo:'안내', nfSafe:'안전', nfHr:'인사'
   },
   en: {
+    certModalTitle:'Certificates & PDF', certSec1:'1. Employment Certificate (HR Approval)', certNeedAppr:'Approval', certLangLbl:'Language', certLangKo:'Korean', certLangEn:'English (Certificate of Employment)', certPurposeLbl:'Purpose', certSubmitBtn:'Request Certificate', certSec2:'2. Instant PDF Download', certInstant:'Instant', certWorkDoc:'Monthly Attendance Record', certLeaveDoc:'Annual Leave Statement', certTrDoc:'Safety Training Certificate', mealThisWk:'This Week', mealNextWk:'Next Week', stRejected:'Rejected', mgrNoticeTitle:'Office/Management Staff Notice', mgrNoticeDesc:'Daily clock-in records are managed separately for office/management staff. Check your annual leave balance in the [Leave] tab.', mgrGoLeaveBtn:'View Leave Balance',
     admin:'Admin', qLeave:'Leave', qLeaveSub:'Full · Half · 2h', qUniform:'Uniform', qUniformSub:'Issue · Replace', qAttendance:'Attendance', qAttendanceSub:'Calendar · OT', qTraining:'Training', qTrainingSub:'Safety · HACCP',
     qMeals:'Weekly Menu', mealsModalTitle:'Cafeteria Weekly Menu', qSuggestion:'Voice', noticeTitle:'Notices', tabLeave:'Leave', tabUniform:'Uniform',
     drGrpWork:'WORKPLACE', drGrpComm:'COMMUNICATION', drMyHr:'My Attendance & Leave', drAdminGo:'Admin Console',
@@ -4484,6 +4488,7 @@ const I18N = {
     cancelBtn:'Cancel', loadLastSize:'Use Last Sizes', postSigTitle:'Confirm Proxy Leave', postSigNote:'I confirm the proxy-registered leave details above and sign below.', btnPostSig:'Complete Signature', postSigBtn:'Confirm & Sign', certBtn:'Certificates · PDF', nfMust:'Must Read', nfInfo:'Info', nfSafe:'Safety', nfHr:'HR'
   },
   ne: {
+    certModalTitle:'प्रमाणपत्र · PDF बचत', certSec1:'१. कार्यरत प्रमाणपत्र (HR स्वीकृति पछि PDF)', certNeedAppr:'स्वीकृति आवश्यक', certLangLbl:'भाषा', certLangKo:'कोरियन', certLangEn:'अंग्रेजी (English)', certPurposeLbl:'प्रयोजन', certSubmitBtn:'प्रमाणपत्र निवेदन पठाउनुहोस्', certSec2:'२. तुरुन्त PDF बचत', certInstant:'तुरुन्त प्रिन्ट', certWorkDoc:'मासिक हाजिरी विवरण', certLeaveDoc:'वार्षिक बिदा विवरण', certTrDoc:'सुरक्षा तालिम प्रमाणपत्र', mealThisWk:'यो हप्ता', mealNextWk:'अर्को हप्ता', stRejected:'अस्वीकृत', mgrNoticeTitle:'व्यवस्थापन कर्मचारी सूचना', mgrNoticeDesc:'व्यवस्थापन कर्मचारीको दैनिक हाजिरी अलगै व्यवस्थापन गरिन्छ। [बिदा विवरण] ट्याबमा बाँकी बिदा हेर्नुहोस्।', mgrGoLeaveBtn:'बिदा विवरण हेर्नुहोस्',
     admin:'प्रशासक', qLeave:'बिदा निवेदन', qLeaveSub:'पूरा · आधा · २घ', qUniform:'युनिफर्म', qUniformSub:'माग · साइज परिवर्तन', qAttendance:'मेरो हाजिरी', qAttendanceSub:'पात्रो · ओटी · बिदा', qTraining:'सुरक्षा तालिम', qTrainingSub:'सरसफाइ · HACCP',
     qMeals:'साप्ताहिक खाना', mealsModalTitle:'क्यान्टिन साप्ताहिक खाना', qSuggestion:'गोप्य सुझाव', noticeTitle:'सूचनाहरू', tabLeave:'बिदा · आधा बिदा', tabUniform:'युनिफर्म',
     drGrpWork:'कामको मेनु', drGrpComm:'सञ्चार · तालिम', drMyHr:'मेरो हाजिरी · बिदा', drAdminGo:'प्रशासक प्यानल',
@@ -4515,6 +4520,7 @@ const I18N = {
     cancelBtn:'रद्द गर्नुहोस्', loadLastSize:'पछिल्लो साइज भर्नुहोस्', postSigTitle:'बिदा पुष्टि हस्ताक्षर', postSigNote:'माथिको बिदा विवरण सही छ भनी म हस्ताक्षर गर्दछु।', btnPostSig:'हस्ताक्षर पूरा गर्नुहोस्', postSigBtn:'पुष्टि हस्ताक्षर', certBtn:'प्रमाणपत्र · PDF', nfMust:'जरूरी', nfInfo:'जानकारी', nfSafe:'सुरक्षा', nfHr:'HR'
   },
   vi: {
+    certModalTitle:'Giấy xác nhận · Lưu PDF', certSec1:'1. Giấy xác nhận công tác (HR duyệt)', certNeedAppr:'Cần duyệt', certLangLbl:'Ngôn ngữ', certLangKo:'Tiếng Hàn', certLangEn:'Tiếng Anh (English)', certPurposeLbl:'Mục đích nộp', certSubmitBtn:'Gửi yêu cầu cấp giấy xác nhận', certSec2:'2. Tải PDF ngay (Không cần duyệt)', certInstant:'In ngay', certWorkDoc:'Bảng chấm công tháng', certLeaveDoc:'Bảng tổng hợp phép năm', certTrDoc:'Chứng nhận đào tạo an toàn', mealThisWk:'Tuần này', mealNextWk:'Tuần sau', stRejected:'Từ chối', mgrNoticeTitle:'Thông báo khối Quản lý', mgrNoticeDesc:'Khối quản lý không dùng thẻ chấm công. Vui lòng xem số ngày phép còn lại tại mục [Ngày phép].', mgrGoLeaveBtn:'Xem ngày phép',
     admin:'Quản trị', qLeave:'Nghỉ phép', qLeaveSub:'Cả ngày · Nửa · 2h', qUniform:'Đồng phục', qUniformSub:'Cấp mới · Đổi cỡ', qAttendance:'Chấm công', qAttendanceSub:'Lịch · Tăng ca', qTraining:'Đào tạo AT', qTrainingSub:'Vệ sinh · HACCP',
     qMeals:'Thực đơn tuần', mealsModalTitle:'Thực đơn nhà ăn tuần', qSuggestion:'Góp ý ẩn danh', noticeTitle:'Thông báo', tabLeave:'Nghỉ phép', tabUniform:'Đồng phục',
     drGrpWork:'CÔNG VIỆC', drGrpComm:'THÔNG BÁO · ĐÀO TẠO', drMyHr:'Công & Phép của tôi', drAdminGo:'Trang quản trị',
@@ -4546,6 +4552,7 @@ const I18N = {
     cancelBtn:'Hủy đơn', loadLastSize:'Dùng cỡ lần trước', postSigTitle:'Ký xác nhận nghỉ phép đăng ký hộ', postSigNote:'Tôi xác nhận thông tin nghỉ phép trên là đúng và ký tên bên dưới.', btnPostSig:'Hoàn tất ký xác nhận', postSigBtn:'Ký xác nhận', certBtn:'Giấy tờ · PDF', nfMust:'Quan trọng', nfInfo:'Thông báo', nfSafe:'An toàn', nfHr:'Nhân sự'
   },
   th: {
+    certModalTitle:'หนังสือรับรอง · บันทึก PDF', certSec1:'1. หนังสือรับรองการทำงาน (รอ HR อนุมัติ)', certNeedAppr:'รออนุมัติ', certLangLbl:'ภาษา', certLangKo:'ภาษาเกาหลี', certLangEn:'ภาษาอังกฤษ (English)', certPurposeLbl:'วัตถุประสงค์', certSubmitBtn:'ยื่นขอหนังสือรับรองการทำงาน', certSec2:'2. บันทึก PDF ทันที', certInstant:'พิมพ์ทันที', certWorkDoc:'ใบรับรองเวลาทำงานรายเดือน', certLeaveDoc:'ใบสรุปการใช้วันลาประจำปี', certTrDoc:'ใบรับรองการอบรมความปลอดภัย', mealThisWk:'สัปดาห์นี้', mealNextWk:'สัปดาห์หน้า', stRejected:'ไม่อนุมัติ', mgrNoticeTitle:'แจ้งสำหรับพนักงานสำนักงาน/บริหาร', mgrNoticeDesc:'พนักงานบริหารไม่มีการสแกนบัตรเข้า-ออกงาน กรุณาตรวจสอบวันลาคงเหลือที่แท็บ [วันลาคงเหลือ]', mgrGoLeaveBtn:'ดูวันลาคงเหลือ',
     admin:'ผู้ดูแล', qLeave:'ขอลาพักร้อน', qLeaveSub:'เต็มวัน · ครึ่งวัน · 2ชม.', qUniform:'ขอชุดทำงาน', qUniformSub:'เบิกใหม่ · เปลี่ยนไซส์', qAttendance:'เวลาทำงาน', qAttendanceSub:'ปฏิทิน · โอที · วันลา', qTraining:'อบรมความปลอดภัย', qTrainingSub:'สุขอนามัย · HACCP',
     qMeals:'เมนูอาหารรายสัปดาห์', mealsModalTitle:'เมนูอาหารโรงอาหารประจำสัปดาห์', qSuggestion:'ข้อเสนอแนะนิรนาม', noticeTitle:'ประกาศบริษัท', tabLeave:'ลาพักร้อน', tabUniform:'ชุดทำงาน',
     drGrpWork:'เมนูงาน', drGrpComm:'ประกาศ · อบรม', drMyHr:'เวลาทำงานและวันลาของฉัน', drAdminGo:'หน้าผู้ดูแลระบบ',
@@ -4577,6 +4584,7 @@ const I18N = {
     cancelBtn:'ยกเลิกคำขอ', loadLastSize:'ใช้ไซส์ครั้งก่อน', postSigTitle:'เซ็นยืนยันวันลาที่ยื่นแทน', postSigNote:'ข้าพเจ้ายืนยันว่าข้อมูลการลาด้านบนถูกต้องและลงลายมือชื่อไว้เป็นหลักฐาน', btnPostSig:'เซ็นยืนยันเสร็จสิ้น', postSigBtn:'เซ็นยืนยัน', certBtn:'หนังสือรับรอง · PDF', nfMust:'สำคัญ', nfInfo:'ประกาศ', nfSafe:'ความปลอดภัย', nfHr:'ฝ่ายบุคคล'
   },
   ru: {
+    certModalTitle:'Справки · Сохранить PDF', certSec1:'1. Справка с места работы (после одобрения HR)', certNeedAppr:'Нужно одобрение', certLangLbl:'Язык', certLangKo:'Корейский', certLangEn:'Английский (English)', certPurposeLbl:'Цель подачи', certSubmitBtn:'Запросить справку с работы', certSec2:'2. Мгновенный PDF (без одобрения)', certInstant:'Сразу PDF', certWorkDoc:'Табель за месяц', certLeaveDoc:'Справка об отпусках за год', certTrDoc:'Сертификат об обучении ТБ', mealThisWk:'Эта неделя', mealNextWk:'След. неделя', stRejected:'Отклонено', mgrNoticeTitle:'Информация для офисного персонала', mgrNoticeDesc:'Учёт рабочего времени офисных сотрудников ведётся отдельно. Остаток отпуска доступен во вкладке [Отпуск].', mgrGoLeaveBtn:'Перейти к отпуску',
     admin:'Админ', qLeave:'Отпуск', qLeaveSub:'День · Полдня · 2ч', qUniform:'Спецодежда', qUniformSub:'Выдача · Замена', qAttendance:'Мой табель', qAttendanceSub:'Календарь · Сверхур.', qTraining:'Обучение ТБ', qTrainingSub:'Гигиена · HACCP',
     qMeals:'Меню столовой', mealsModalTitle:'Меню столовой на неделю', qSuggestion:'Анонимно', noticeTitle:'Объявления', tabLeave:'Отпуск', tabUniform:'Спецодежда',
     drGrpWork:'РАБОЧИЕ РАЗДЕЛЫ', drGrpComm:'СВЯЗЬ · ОБУЧЕНИЕ', drMyHr:'Табель и отпуск', drAdminGo:'Панель администратора',
@@ -4608,6 +4616,7 @@ const I18N = {
     cancelBtn:'Отменить', loadLastSize:'Взять прошлые размеры', postSigTitle:'Подтверждение отпуска', postSigNote:'Подтверждаю данные об отпуске, оформленном через руководителя, и ставлю свою подпись.', btnPostSig:'Подтвердить подписью', postSigBtn:'Подписать', certBtn:'Справки · PDF', nfMust:'Важно', nfInfo:'Инфо', nfSafe:'ТБ', nfHr:'Кадры'
   },
   kk: {
+    certModalTitle:'Анықтамалар · PDF сақтау', certSec1:'1. Жұмыс орнынан анықтама (HR растауымен)', certNeedAppr:'Растау қажет', certLangLbl:'Тілі', certLangKo:'Корей тілі', certLangEn:'Ағылшын тілі (English)', certPurposeLbl:'Мақсаты', certSubmitBtn:'Анықтамаға өтінім беру', certSec2:'2. Бірден PDF сақтау', certInstant:'Бірден басып шығару', certWorkDoc:'Айлық жұмыс уақыты табелі', certLeaveDoc:'Жылдық демалыс анықтамасы', certTrDoc:'Қауіпсіздік оқыту сертификаты', mealThisWk:'Осы апта', mealNextWk:'Келесі апта', stRejected:'Қабылданбады', mgrNoticeTitle:'Әкімшілік қызметкерлерге ақпарат', mgrNoticeDesc:'Әкімшілік қызметкерлердің келу-кету уақыты бөлек жүргізіледі. Қалған демалысты [Демалыс] бөлімінен көріңіз.', mgrGoLeaveBtn:'Демалысты көру',
     admin:'Әкімші', qLeave:'Демалыс', qLeaveSub:'Толық · Жарты · 2сағ', qUniform:'Арнайы киім', qUniformSub:'Беру · Ауыстыру', qAttendance:'Жұмыс кестем', qAttendanceSub:'Күнтізбе · Үстеме', qTraining:'Қауіпсіздік', qTrainingSub:'Гигиена · HACCP',
     qMeals:'Асхана мәзірі', mealsModalTitle:'Апталық асхана мәзірі', qSuggestion:'Жасырын ұсыныс', noticeTitle:'Хабарландырулар', tabLeave:'Демалыс', tabUniform:'Арнайы киім',
     drGrpWork:'ЖҰМЫС МӘЗІРІ', drGrpComm:'ХАБАР · ОҚЫТУ', drMyHr:'Жұмыс уақыты және демалыс', drAdminGo:'Әкімші панелі',
@@ -5608,6 +5617,17 @@ function saveDemoCache() {
 }
 
 function hasReqSig_(r) { return Boolean(r && (r.sig || r.hasSig)); }
+function hydrateIdxRejects_() {
+  try {
+    const map = JSON.parse(localStorage.getItem(KEY_REJECTS) || '{}') || {};
+    (app.data.requests || []).forEach(r => {
+      if (!r.rejected && map[r.id]) Object.assign(r, map[r.id]);
+    });
+    (app.data.attFixes || []).forEach(f => {
+      if (!f.rejected && map[f.id]) Object.assign(f, map[f.id]);
+    });
+  } catch (e) {}
+}
 function hasRecSig_(r) { return Boolean(r && (r.receiptSig || r.hasReceiptSig)); }
 function hasCompSig_(c) { return Boolean(c && (c.sig || c.hasSig)); }
 
@@ -5660,6 +5680,7 @@ function tryFastBootFromLiveCache() {
     app.data.trainings = Array.isArray(d.trainings) ? d.trainings : [];
     app.data.completions = Array.isArray(d.completions) ? d.completions : [];
     app.data.attFixes = Array.isArray(d.attFixes) ? d.attFixes : [];
+    hydrateIdxRejects_();
     populateDepts();
     restoreRememberedUser();
     if (!app.user) {
@@ -5860,6 +5881,7 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       if (j.mealLikes && typeof j.mealLikes === 'object') app.data.mealLikes = j.mealLikes;
       if (j.mealDinners && typeof j.mealDinners === 'object') app.data.mealDinners = j.mealDinners;
       hydrateMealsFromLocal_();
+      hydrateIdxRejects_();
       populateDepts();
       restoreRememberedUser();
       renderAll();
@@ -7063,7 +7085,7 @@ function openQuickLeaveHistModal() {
   const entries = [];
   const seenDates = new Set();
 
-  app.data.requests.filter(r => r.kind === 'LEAVE' && r.name === nm).forEach(r => {
+  app.data.requests.filter(r => r.kind === 'LEAVE' && !r.rejected && r.name === nm).forEach(r => {
     const dInYr = countLeaveDaysInYear(r, curYr);
     const reqYr = Number(String(r.date || '').slice(0, 4)) || curYr;
     if (dInYr <= 0 && reqYr !== curYr) return;
@@ -7263,7 +7285,7 @@ function findDuplicateLeave(nm, sel) {
   const newTp = String(sel.leaveType || '연차').trim();
   for (let i = 0; i < app.data.requests.length; i++) {
     const r = app.data.requests[i];
-    if (r.kind !== 'LEAVE' || r.name !== nm) continue;
+    if (r.kind !== 'LEAVE' || r.rejected || r.name !== nm) continue;
     const rDates = expandLeaveDates(r.date);
     if (!rDates.some(d => targetSet.has(d))) continue;
     const exTp = String(r.leaveType || '연차').trim();
@@ -7276,7 +7298,7 @@ function getLeaveStats(nm) {
   const emp = app.data.employees.find(e => e[1] === nm) || ['',nm,'','','','2026-01-01','000000',0,'재직'];
   const c = app.data.config, ent = calcEntitlement(emp[5], c.year);
   const baseUsed = Number(emp[7]||0);
-  const portalUsed = app.data.requests.filter(r => r.kind==='LEAVE' && r.name===nm).reduce((s,r)=>s+countLeaveDaysInYear(r, c.year), 0);
+  const portalUsed = app.data.requests.filter(r => r.kind==='LEAVE' && !r.rejected && r.name===nm).reduce((s,r)=>s+countLeaveDaysInYear(r, c.year), 0);
   const used = Math.round((baseUsed + portalUsed)*100)/100;
   const remain = Math.round(Math.max(0, ent.totalDays - used)*100)/100;
   const rate = ent.totalDays > 0 ? Number(((used/ent.totalDays)*100).toFixed(1)) : 0;
@@ -8603,8 +8625,8 @@ function renderAll() {
 function updateBadges() {
   const myOrAll = app.user ? app.data.requests.filter(r => r.name === app.user) : app.data.requests;
   const myFixes = app.user ? (app.data.attFixes || []).filter(f => f.name === app.user) : (app.data.attFixes || []);
-  const pend = myOrAll.filter(r => r.kind==='UNIFORM' ? !(r.leaderOk&&r.adminOk&&r.receiptOk) : !(r.leaderOk&&r.adminOk&&hasReqSig_(r))).length
-    + myFixes.filter(f => !f.adminOk).length;
+  const pend = myOrAll.filter(r => !r.rejected && (r.kind==='UNIFORM' ? !(r.leaderOk&&r.adminOk&&r.receiptOk) : !(r.leaderOk&&r.adminOk&&hasReqSig_(r)))).length
+    + myFixes.filter(f => !f.adminOk && !f.rejected).length;
   const b = document.getElementById('nav-badge');
   b.style.display = pend > 0 ? 'flex' : 'none'; b.textContent = pend > 99 ? '99+' : pend;
   const drSt = document.getElementById('dr-status-cnt');
@@ -8712,8 +8734,12 @@ function renderHome() {
     const st = getLeaveStats(app.user), u = L('unitD');
     gr.textContent = app.lang==='ko' ? `${app.user}님, ${mood.ko}` : `${mood[app.lang]||mood.en}, ${app.user}`;
     rp.innerHTML = `<button type="button" class="glass-pill-btn tap tap-light" onclick="goMyLeave()"><span>${L('leaveShort')} ${fmtDays(st.remain)}${u}</span><i data-lucide="chevron-right"></i></button>`;
-    const tm = computeTeamMetrics(st.emp[2], app.user);
-    tw.innerHTML = buildTeamCardHTML(tm, true);
+    if (String(st.emp[4] || '').trim() === '관리직') {
+      tw.innerHTML = `<div class="glass-inset" style="display:flex; align-items:center; justify-content:space-between; gap:10px;"><div><div style="font-size:13px; font-weight:800; color:#fff;">${esc(st.emp[2])} · ${esc(I18N[app.lang].mgrNoticeTitle)}</div><div style="font-size:11.5px; color:#E0F2FE; margin-top:2px;">${L('grant')} ${fmtDays(st.totalDays)}${u} · ${L('remain')} <b>${fmtDays(st.remain)}${u}</b></div></div><button type="button" class="glass-pill-btn tap tap-light" onclick="goMyLeave()"><span>${esc(I18N[app.lang].mgrGoLeaveBtn)}</span><i data-lucide="chevron-right"></i></button></div>`;
+    } else {
+      const tm = computeTeamMetrics(st.emp[2], app.user);
+      tw.innerHTML = buildTeamCardHTML(tm, true);
+    }
   } else {
     gr.textContent = mood[app.lang] || mood.ko;
     rp.innerHTML = '';
@@ -8902,28 +8928,29 @@ function setStatusFilter(f, btn) {
 
 function buildIdxAttFixCardHTML_(f) {
   const isMine = (app.user && app.user === f.name);
+  const isRej = Boolean(f.rejected);
   const timeTxt = [f.reqIn ? `${L('thIn')} ${f.reqIn}` : '', f.reqOut ? `${L('thOut')} ${f.reqOut}` : ''].filter(Boolean).join(' · ');
-  const s2Cls = f.leaderOk ? 'done' : 'now';
-  const s2Txt = f.leaderOk ? (f.leaderBy ? `${f.leaderBy}✓` : L('stLeaderOk')) : L('stPending');
-  const s3Cls = f.adminOk ? 'done' : (f.leaderOk ? 'now' : '');
-  const s3Txt = f.adminOk ? L('stDone') : L('stFinalWait');
+  const s2Cls = isRej ? 'warn' : (f.leaderOk ? 'done' : 'now');
+  const s2Txt = isRej ? (I18N[app.lang].stRejected || '반려') : (f.leaderOk ? (f.leaderBy ? `${f.leaderBy}✓` : L('stLeaderOk')) : L('stPending'));
+  const s3Cls = isRej ? '' : (f.adminOk ? 'done' : (f.leaderOk ? 'now' : ''));
+  const s3Txt = isRej ? '-' : (f.adminOk ? L('stDone') : L('stFinalWait'));
   return `
-    <div class="req-card" style="border-left:4px solid var(--green);">
+    <div class="req-card" style="border-left:4px solid ${isRej ? 'var(--red)' : 'var(--green)'};">
       <div class="req-head">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <span class="badge b-green">${esc(f.fixType || '출퇴근정정')}</span>
+          <span class="badge ${isRej ? 'b-red' : 'b-green'}">${isRej ? esc(I18N[app.lang].stRejected || '반려') : esc(f.fixType || '출퇴근정정')}</span>
           <span class="req-who">${esc(f.name)}</span>
           <span style="font-size:12px;color:var(--ink-3);">${esc(f.dept)}</span>
         </div>
         <span style="font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;">${esc(f.id)} · ${esc((f.createdAt||'').slice(5,16))}</span>
       </div>
-      <div class="req-sub"><b>${esc(f.date)}</b>${timeTxt ? ' · ' + esc(timeTxt) : ''}${isMine && f.reason ? ' — ' + esc(f.reason) : ''}</div>
+      <div class="req-sub"><b>${esc(f.date)}</b>${timeTxt ? ' · ' + esc(timeTxt) : ''}${isMine && f.reason ? ' — ' + esc(f.reason) : ''}${isRej && f.rejectReason ? `<div style="margin-top:6px;"><span class="badge b-red">${esc(I18N[app.lang].stRejected || '반려')}: ${esc(f.rejectReason)}</span></div>` : ''}</div>
       <div class="step-track">
         <div class="st-pill done">${L('stApplied')}</div>
         <div class="st-pill ${s2Cls}">${esc(s2Txt)}</div>
         <div class="st-pill ${s3Cls}">${esc(s3Txt)}</div>
       </div>
-      ${(isMine && !f.leaderOk && !f.adminOk) ? `<div class="req-foot"><button type="button" class="btn btn-sm tap" style="background:var(--red-soft);color:var(--red);" onclick="cancelMyAttFix('${esc(f.id)}')">${esc(I18N[app.lang].cancelBtn)}</button></div>` : ''}
+      ${(isMine && !isRej && !f.leaderOk && !f.adminOk) ? `<div class="req-foot"><button type="button" class="btn btn-sm tap" style="background:var(--red-soft);color:var(--red);" onclick="cancelMyAttFix('${esc(f.id)}')">${esc(I18N[app.lang].cancelBtn)}</button></div>` : ''}
     </div>
   `;
 }
@@ -8970,40 +8997,42 @@ function renderStatusList() {
       : (isLv
         ? `${esc(r.date)}${r.timeSlot?' '+esc(r.timeSlot):''} · ${fmtDays(r.days)}${u}`
         : (r.items&&r.items.length ? r.items.map(i=>`${esc(trUniItem(i.item))}[${esc(i.size)}]×${i.qty}`).join(', ') : esc(r.itemSummary||'')));
-    const midDone = r.leaderOk && r.adminOk;
-    const s2Cls = midDone ? 'done' : ((r.leaderOk||r.adminOk)?'now':'');
+    const isRej = Boolean(r.rejected);
+    const midDone = !isRej && r.leaderOk && r.adminOk;
+    const s2Cls = isRej ? 'warn' : (midDone ? 'done' : ((r.leaderOk||r.adminOk)?'now':''));
     const ldShort = (r.leaderOk && r.leaderBy) ? r.leaderBy : L('stLeaderOk');
-    const s2Txt = midDone ? (r.leaderBy ? `${r.leaderBy}✓` : L('stApproved')) : (r.adminOk ? L('stHrDone') : (r.leaderOk ? ldShort : L('stPending')));
-    const needPostSig = isLv && !hasReqSig_(r);
-    const s3Cls = isLv
+    const s2Txt = isRej ? (I18N[app.lang].stRejected || '반려') : (midDone ? (r.leaderBy ? `${r.leaderBy}✓` : L('stApproved')) : (r.adminOk ? L('stHrDone') : (r.leaderOk ? ldShort : L('stPending'))));
+    const needPostSig = isLv && !hasReqSig_(r) && !isRej;
+    const s3Cls = isRej ? '' : (isLv
       ? (needPostSig ? 'warn' : (midDone ? 'done' : ''))
-      : (r.receiptOk ? 'done' : (r.adminOk ? 'warn' : ''));
-    const s3Txt = isLv
+      : (r.receiptOk ? 'done' : (r.adminOk ? 'warn' : '')));
+    const s3Txt = isRej ? '-' : (isLv
       ? (needPostSig ? L('stPostSigWait') : (midDone ? L('stDone') : L('stFinalWait')))
-      : (r.receiptOk ? L('stRecDone') : L('stRecSign'));
+      : (r.receiptOk ? L('stRecDone') : L('stRecSign')));
     const pBdg = r.proxy
       ? (isLv
           ? `<span class="badge b-amber">${L('proxyTag', { ch: esc(r.proxyChannel||'전화') })}${r.proxyBy ? ' · '+esc(r.proxyBy) : ''}</span>`
           : `<span class="badge b-amber">${esc(r.proxyBy || L('stProxy'))}</span>`)
       : '';
+    const rejBdg = isRej ? `<span class="badge b-red">${esc(I18N[app.lang].stRejected || '반려')}</span>` : '';
     const isMine = (app.user && app.user === r.name);
     const sigBtnHtml = isMine
       ? `<button type="button" class="btn btn-ghost btn-sm tap" onclick="viewSig('${esc(r.id)}')">${esc(I18N[app.lang].lblSign)}</button>`
       : `<button type="button" class="btn btn-ghost btn-sm tap" onclick="viewSig('${esc(r.id)}')" style="color:var(--ink-3);"><i data-lucide="lock" style="width:13px;height:13px;"></i><span>${L('lockedSig')}</span></button>`;
 
     return `
-      <div class="req-card">
+      <div class="req-card" ${isRej ? 'style="border-left:4px solid var(--red);"' : ''}>
         <div class="req-head">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${bdg}${pBdg}<span class="req-who">${esc(r.name)}</span><span style="font-size:12px;color:var(--ink-3);">${esc(r.dept)}</span></div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${bdg}${rejBdg}${pBdg}<span class="req-who">${esc(r.name)}</span><span style="font-size:12px;color:var(--ink-3);">${esc(r.dept)}</span></div>
           <span style="font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;">${esc(r.id)} · ${esc((r.createdAt||'').slice(5,16))}</span>
         </div>
-        <div class="req-sub">${sub}</div>
+        <div class="req-sub">${sub}${isRej && r.rejectReason ? `<div style="margin-top:6px;"><span class="badge b-red">${esc(I18N[app.lang].stRejected || '반려')}: ${esc(r.rejectReason)}</span></div>` : ''}</div>
         <div class="step-track"><div class="st-pill done">${r.proxy && isLv ? L('stProxy') : L('stApplied')}</div><div class="st-pill ${s2Cls}">${s2Txt}</div><div class="st-pill ${s3Cls}">${s3Txt}</div></div>
         <div class="req-foot">
-          ${((isCert && !r.adminOk) || (!isCert && !r.leaderOk && !r.adminOk)) ? `<button type="button" class="btn btn-sm tap" style="background:var(--red-soft);color:var(--red);" onclick="cancelMyRequest('${esc(r.id)}')">${esc(I18N[app.lang].cancelBtn)}</button>` : ''}
-          ${isCert ? (r.adminOk && isMine ? `<button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="printCertPdf('${esc(r.id)}')">PDF 저장</button>` : '') : (needPostSig ? `<button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openLeavePostSigModal('${esc(r.id)}')">${esc(I18N[app.lang].postSigBtn)}</button>` : sigBtnHtml)}
+          ${(!isRej && ((isCert && !r.adminOk) || (!isCert && !r.leaderOk && !r.adminOk))) ? `<button type="button" class="btn btn-sm tap" style="background:var(--red-soft);color:var(--red);" onclick="cancelMyRequest('${esc(r.id)}')">${esc(I18N[app.lang].cancelBtn)}</button>` : ''}
+          ${isCert ? (r.adminOk && !isRej && isMine ? `<button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="printCertPdf('${esc(r.id)}')">PDF 저장</button>` : '') : (needPostSig ? `<button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openLeavePostSigModal('${esc(r.id)}')">${esc(I18N[app.lang].postSigBtn)}</button>` : sigBtnHtml)}
           ${!isCert && isMine ? `<button type="button" class="btn btn-soft btn-sm tap" onclick="printMyReqCopyPdf('${esc(r.id)}')">PDF 사본</button>` : ''}
-          ${!isLv && !isCert && !r.receiptOk ? `<button type="button" class="btn ${r.adminOk?'btn-green':'btn-soft'} btn-sm tap tap-light" onclick="openReceiptModal('${esc(r.id)}')">${esc(I18N[app.lang].recTitle)}</button>` : ''}
+          ${!isLv && !isCert && !isRej && !r.receiptOk ? `<button type="button" class="btn ${r.adminOk?'btn-green':'btn-soft'} btn-sm tap tap-light" onclick="openReceiptModal('${esc(r.id)}')">${esc(I18N[app.lang].recTitle)}</button>` : ''}
         </div>
       </div>
     `;
@@ -9240,8 +9269,20 @@ function renderMyDash() {
   document.getElementById('my-who').textContent = `${st.emp[1]} · ${st.emp[2]}`;
   document.getElementById('my-meta').textContent = `${L('hired')} ${st.hireDate}`;
 
-  const tm = computeTeamMetrics(st.emp[2], nm, app.viewYm || getLatestDataYm());
-  document.getElementById('my-team-summary-wrap').innerHTML = buildTeamCardHTML(tm);
+  if (String(st.emp[4] || '').trim() === '관리직') {
+    document.getElementById('my-team-summary-wrap').innerHTML = `
+      <div class="card" style="background:var(--primary-soft); border:1px solid #BFDBFE; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:13.5px; font-weight:800; color:var(--primary-dark);">📋 ${esc(I18N[app.lang].mgrNoticeTitle)}</div>
+          <div style="font-size:12px; color:var(--ink-2); margin-top:3px; line-height:1.45;">${esc(I18N[app.lang].mgrNoticeDesc)}</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="switchMySub('leave')">${esc(I18N[app.lang].mgrGoLeaveBtn)}</button>
+      </div>
+    `;
+  } else {
+    const tm = computeTeamMetrics(st.emp[2], nm, app.viewYm || getLatestDataYm());
+    document.getElementById('my-team-summary-wrap').innerHTML = buildTeamCardHTML(tm);
+  }
 
   const curYr = Number(c.year) || 2026;
   const prevYr = curYr - 1;
