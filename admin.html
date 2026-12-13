@@ -2825,6 +2825,125 @@
   body.dark-mode .eh-cal-c.selected { background: rgba(56,189,248,0.2); border-color: #38BDF8; }
   body.dark-mode .eh-dd-item, body.dark-mode .eh-lv-list { background: #111A2E; border-color: #2A3B58; }
 
+
+  /* ==================== v7.5: ROSTER AUDIT BANNER, 4-STATE EMP STATUS BUTTONS & TYPO-FREE CHIPS ==================== */
+  .emp-st-sel {
+    width: auto !important;
+    padding: 4px 8px !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    border-radius: 8px !important;
+    border: 1.5px solid transparent !important;
+    cursor: pointer;
+    text-align: center;
+  }
+  .emp-st-sel.st-active { background: var(--green-soft) !important; color: var(--green) !important; border-color: #A7F3D0 !important; }
+  .emp-st-sel.st-leave { background: var(--purple-soft) !important; color: var(--purple) !important; border-color: #DDD6FE !important; }
+  .emp-st-sel.st-retiring { background: var(--amber-soft) !important; color: var(--amber) !important; border-color: #FDE68A !important; }
+  .emp-st-sel.st-retired { background: var(--bg) !important; color: var(--ink-3) !important; border-color: var(--line-strong) !important; }
+
+  .st-btn-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .st-pick-btn {
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 8px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.14s ease;
+  }
+  .st-pick-btn.active[data-st="재직"] { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+  .st-pick-btn.active[data-st="휴직"] { background: var(--purple-soft); color: var(--purple); border-color: var(--purple); }
+  .st-pick-btn.active[data-st="퇴사예정"] { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+  .st-pick-btn.active[data-st="퇴사"] { background: var(--bg); color: var(--ink); border-color: var(--ink-2); }
+
+  .me-chip-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+    max-height: 76px;
+    overflow-y: auto;
+  }
+  .me-mini-chip {
+    border: 1px solid var(--line);
+    background: var(--surface-sub);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .me-mini-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+  .ra-banner {
+    width: 100%;
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    border: 1.5px solid #C4B5FD;
+    background: linear-gradient(135deg, #F5F3FF 0%, #EFF6FF 100%);
+    box-shadow: 0 5px 18px rgba(99, 68, 198, 0.1);
+  }
+  .ra-banner:hover { border-color: #8B5CF6; box-shadow: 0 8px 22px rgba(99, 68, 198, 0.16); }
+  .ra-banner.ok {
+    border-color: #A7F3D0;
+    background: linear-gradient(135deg, #ECFDF5 0%, #F0F9FF 100%);
+    box-shadow: 0 4px 12px rgba(10, 135, 84, 0.08);
+  }
+  .ra-banner.empty {
+    border-color: var(--line-strong);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+  .ra-ic {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: #6344C6;
+    color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .ra-banner.ok .ra-ic { background: var(--green); }
+  .ra-banner.empty .ra-ic { background: var(--primary); }
+  .ra-cta {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 8px 13px; border-radius: 10px;
+    background: #6344C6; color: #FFFFFF;
+    font-size: 12.5px; font-weight: 800; flex-shrink: 0;
+  }
+  .ra-banner.ok .ra-cta { background: var(--green); }
+  .ra-banner.empty .ra-cta { background: var(--primary); }
+  @media (max-width: 600px) {
+    .ra-banner { flex-direction: column; align-items: stretch; }
+    .ra-cta { justify-content: center; }
+  }
+  .ra-diff-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
+    background: var(--amber-soft); color: var(--amber); border: 1px solid #FDE68A;
+  }
+  body.dark-mode .ra-banner { background: #1E1B3A; border-color: #5B21B6; }
+  body.dark-mode .ra-banner.ok { background: #0E2925; border-color: #065F46; }
+  body.dark-mode .ra-banner.empty { background: #111A2E; border-color: #2A3B58; }
+
 </style>
 </head>
 <body class="adm-splash-active sync-booting">
@@ -3234,6 +3353,7 @@
 
         <div id="ov-sec-warn"></div>
         <div id="ov-noon-alarm-wrap" class="stagger-item" style="--st:1;"></div>
+        <div id="ov-roster-audit-wrap" class="stagger-item" style="--st:1;"></div>
         <div class="kpi-grid-4 stagger-item" id="ov-kpis" style="--st:1;"></div>
 
         <!-- Executive Operations Row: Factory Attendance + 52h Overtime Risk Monitor -->
@@ -3416,10 +3536,13 @@
           <div class="filter-bar">
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <select id="emp-dept-filter" onchange="renderEmployeesPanel()" style="width:150px; padding:8px 10px; font-size:13px;"></select>
-              <select id="emp-status-filter" onchange="renderEmployeesPanel()" style="width:110px; padding:8px 10px; font-size:13px;">
-                <option value="재직">재직자</option>
-                <option value="ALL">전체</option>
+              <select id="emp-status-filter" onchange="renderEmployeesPanel()" style="width:136px; padding:8px 10px; font-size:13px;">
+                <option value="ACTIVE">재직·휴직·예정</option>
+                <option value="재직">재직만</option>
+                <option value="휴직">휴직자</option>
+                <option value="퇴사예정">퇴사예정</option>
                 <option value="퇴사">퇴사자</option>
+                <option value="ALL">전체(퇴사포함)</option>
               </select>
               <input type="text" id="emp-search" placeholder="이름 · 사번 · 부서 검색 (이름 클릭 시 근태달력)" oninput="_debounceAdm('emp', renderEmployeesPanel, 180)" style="width:170px; padding:8px 12px; font-size:13px;">
             </div>
@@ -4038,8 +4161,27 @@
     <div class="form-grid-2" style="margin-bottom:16px;">
       <div class="field"><label>이름 *</label><input type="text" id="me-name" placeholder="홍길동"></div>
       <div class="field"><label>사번</label><input type="text" id="me-code" placeholder="28402"></div>
-      <div class="field"><label>부서 / 반 *</label><input type="text" id="me-dept" list="dept-datalist" placeholder="냉동반"><datalist id="dept-datalist"></datalist></div>
-      <div class="field"><label>직급 / 구분</label><input type="text" id="me-pos" placeholder="태림 / 주임"></div>
+      <div class="field">
+        <label>부서 / 반 * (아래 클릭 선택 가능)</label>
+        <input type="text" id="me-dept" list="dept-datalist" placeholder="냉동반"><datalist id="dept-datalist"></datalist>
+        <div class="me-chip-wrap" id="me-dept-chips"></div>
+      </div>
+      <div class="field">
+        <label>직급 / 구분 (아래 클릭 선택 가능)</label>
+        <input type="text" id="me-pos" placeholder="태림 / 주임">
+        <div class="me-chip-wrap" id="me-pos-chips">
+          <button type="button" class="me-mini-chip" onclick="document.getElementById('me-pos').value='태림'">태림</button>
+          <button type="button" class="me-mini-chip" onclick="document.getElementById('me-pos').value='태림/촉탁'">태림/촉탁</button>
+          <button type="button" class="me-mini-chip" onclick="document.getElementById('me-pos').value='퍼스트원'">퍼스트원</button>
+          <button type="button" class="me-mini-chip" onclick="document.getElementById('me-pos').value='월급'">월급</button>
+          <button type="button" class="me-mini-chip" onclick="document.getElementById('me-pos').value='사원'">사원</button>
+          <button type="button" class="me-mini-chip" onclick="document.getElementById('me-pos').value='주임'">주임</button>
+          <button type="button" class="me-mini-chip" onclick="document.getElementById('me-pos').value='대리'">대리</button>
+          <button type="button" class="me-mini-chip" onclick="document.getElementById('me-pos').value='과장'">과장</button>
+          <button type="button" class="me-mini-chip" onclick="document.getElementById('me-pos').value='차장'">차장</button>
+          <button type="button" class="me-mini-chip" onclick="document.getElementById('me-pos').value='부장'">부장</button>
+        </div>
+      </div>
       <div class="field">
         <label>고용형태</label>
         <select id="me-type">
@@ -4056,12 +4198,15 @@
       <div class="field"><label>생년월일 (6자리)</label><input type="text" id="me-birth" maxlength="6" placeholder="900101"></div>
       <div class="field"><label>연락처 (문자 발송용)</label><input type="text" id="me-phone" maxlength="15" placeholder="010-1234-5678"></div>
       <div class="field"><label>기존 사용 연차 (일)</label><input type="number" id="me-used" step="0.25" value="0"></div>
-      <div class="field" id="me-status-wrap" style="display:none;">
-        <label>재직 상태</label>
-        <select id="me-status">
-          <option value="재직">재직</option>
-          <option value="퇴사">퇴사</option>
-        </select>
+      <div class="field" id="me-status-wrap" style="display:none; grid-column: 1 / -1;">
+        <label>재직 상태 (클릭 선택 · 휴직/퇴사예정 포함)</label>
+        <input type="hidden" id="me-status" value="재직">
+        <div class="st-btn-grid" id="me-status-btns">
+          <button type="button" class="st-pick-btn tap active" data-st="재직" onclick="pickEmpModalStatus_('재직')">✓ 재직</button>
+          <button type="button" class="st-pick-btn tap" data-st="휴직" onclick="pickEmpModalStatus_('휴직')">⏸ 휴직</button>
+          <button type="button" class="st-pick-btn tap" data-st="퇴사예정" onclick="pickEmpModalStatus_('퇴사예정')">⏳ 퇴사예정</button>
+          <button type="button" class="st-pick-btn tap" data-st="퇴사" onclick="pickEmpModalStatus_('퇴사')">✕ 퇴사</button>
+        </div>
       </div>
     </div>
     <div id="me-pw-box" style="display:none; margin-bottom:16px; padding:12px 14px; border-radius:12px; background:var(--surface-sub); border:1px solid var(--line); align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
@@ -4983,6 +5128,32 @@
   </div>
 </div>
 
+<!-- ==================== v7.5: ROSTER & ON-LEAVE RECONCILIATION MODAL (EXCEL 명단/휴직자 ↔ 시트 직원명단) ==================== -->
+<div class="modal-mask" id="modal-roster-audit" onclick="if(event.target===this) closeModal('modal-roster-audit')">
+  <div class="modal-box" style="max-width:780px;">
+    <div class="modal-head" style="margin-bottom:12px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:8px;">
+        <i data-lucide="user-check" style="width:19px;height:19px;color:#6344C6;"></i>
+        <span>엑셀 명단 · 휴직자 ↔ 구글 시트 직원명단 자동 대조</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-roster-audit')"><i data-lucide="x"></i></button>
+    </div>
+    <div id="ra-meta-bar" style="font-size:12.5px; color:var(--ink-2); margin-bottom:12px;"></div>
+    <div id="ra-summary-chips" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;"></div>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+      <div class="chip-row" id="ra-tab-chips">
+        <button type="button" class="chip tap active" data-rat="ALL" onclick="setRosterAuditTab_('ALL',this)">전체</button>
+        <button type="button" class="chip tap" data-rat="ONLY_SHEET" onclick="setRosterAuditTab_('ONLY_SHEET',this)">퇴사 의심</button>
+        <button type="button" class="chip tap" data-rat="ONLY_EXCEL" onclick="setRosterAuditTab_('ONLY_EXCEL',this)">신규·누락</button>
+        <button type="button" class="chip tap" data-rat="DIFF" onclick="setRosterAuditTab_('DIFF',this)">정보 불일치</button>
+        <button type="button" class="chip tap" data-rat="ON_LEAVE" onclick="setRosterAuditTab_('ON_LEAVE',this)">휴직자 시트</button>
+      </div>
+      <div id="ra-bulk-actions" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+    </div>
+    <div id="ra-body"></div>
+  </div>
+</div>
+
 <!-- ==================== v7.5: EMPLOYEE PERSONAL WORK CALENDAR & LEAVE DETAIL MODAL ==================== -->
 <div class="modal-mask" id="modal-emp-hr" onclick="if(event.target===this) closeModal('modal-emp-hr')">
   <div class="modal-box" style="max-width:720px;">
@@ -5049,6 +5220,7 @@ const KEY_ADMIN_SESS = 'taerim_hr_v64_admin_sess';
 const KEY_MEALS = 'taerim_hr_v69_meals_state';
 const KEY_UNI_NOTES = 'taerim_hr_v70_uni_notes';
 const KEY_REJECTS = 'taerim_hr_v74_rejects';
+const KEY_ROSTER_SNAP = 'taerim_hr_v75_roster_snap';
 const DEFAULT_KR_HOLIDAYS = {"2026-01-01": "신정", "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴", "2026-03-01": "삼일절", "2026-03-02": "삼일절 대체공휴일", "2026-05-01": "근로자의 날", "2026-05-05": "어린이날", "2026-05-24": "부처님오신날", "2026-05-25": "부처님오신날 대체공휴일", "2026-06-03": "지방선거일", "2026-06-06": "현충일", "2026-08-15": "광복절", "2026-08-17": "광복절 대체공휴일", "2026-09-24": "추석 연휴", "2026-09-25": "추석", "2026-09-26": "추석 연휴", "2026-10-03": "개천절", "2026-10-05": "개천절 대체공휴일", "2026-10-09": "한글날", "2026-12-25": "성탄절", "2027-01-01": "신정", "2027-02-06": "설날 연휴", "2027-02-07": "설날", "2027-02-08": "설날 연휴", "2027-02-09": "설날 대체공휴일", "2027-03-01": "삼일절", "2027-05-01": "근로자의 날", "2027-05-05": "어린이날", "2027-05-13": "부처님오신날", "2027-06-06": "현충일", "2027-08-15": "광복절", "2027-08-16": "광복절 대체공휴일", "2027-09-14": "추석 연휴", "2027-09-15": "추석", "2027-09-16": "추석 연휴", "2027-10-03": "개천절", "2027-10-04": "개천절 대체공휴일", "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일", "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"};
 
 function makeDemoSig(txt) {
@@ -5576,6 +5748,11 @@ function parseCfg(raw) {
   } else {
     c.holidays = Object.assign({}, DEFAULT_KR_HOLIDAYS);
   }
+  ['excelRoster', 'excelOnLeave', 'rosterIgnored'].forEach(k => {
+    if (raw[k] !== undefined && raw[k] !== '') {
+      try { c[k] = typeof raw[k] === 'string' ? JSON.parse(raw[k]) : raw[k]; } catch (e) {}
+    }
+  });
   return c;
 }
 
@@ -5729,6 +5906,7 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       hydrateAdmMealsFromLocal_();
       hydrateUniformNotes_();
       hydrateRejects_();
+      hydrateLocalRosterSnap_();
       populateGateDepts();
       restoreAdminSession_();
       renderCurrentShell();
@@ -6609,10 +6787,10 @@ function renderLeaderConsole() {
   const allDone = list.filter(r => r.leaderOk && r.adminOk && !r.rejected).length + fixList.filter(f => f.leaderOk && f.adminOk && !f.rejected).length;
   const ldFixChip = document.getElementById('ld-chip-attfix');
   if (ldFixChip) {
-    const waitFixCnt = fixList.filter(f => !f.leaderOk).length;
+    const waitFixCnt = fixList.filter(f => !f.leaderOk && !f.rejected).length;
     ldFixChip.textContent = waitFixCnt > 0 ? `출퇴근 정정 (${waitFixCnt})` : '출퇴근 정정';
   }
-  const ldPsCnt = list.filter(r => r.kind === 'LEAVE' && !hasReqSig_(r)).length;
+  const ldPsCnt = list.filter(r => r.kind === 'LEAVE' && !r.rejected && !hasReqSig_(r)).length;
   const ldPsBtn = document.getElementById('ld-post-sig-batch-btn');
   const ldPsTxt = document.getElementById('ld-post-sig-batch-txt');
   if (ldPsBtn && ldPsTxt) {
@@ -7048,7 +7226,7 @@ function getSameDeptLeaveOverlap_(dept, dateStr, excludeReqId = '', excludeName 
   const hitDateSet = new Set();
 
   (app.data.requests || []).forEach(other => {
-    if (other.kind !== 'LEAVE') return;
+    if (other.kind !== 'LEAVE' || other.rejected) return;
     if (other.dept !== dept) return;
     if (excludeReqId && other.id === excludeReqId) return;
     if (excludeName && other.name === excludeName) return;
@@ -7497,13 +7675,13 @@ function computeFactoryAnalytics() {
   const ym = getAdminActiveYm();
   if (_anRenderCache && _anRenderCacheYm === ym) return _anRenderCache;
   const [yr, mo] = ym.split('-').map(Number);
-  const allRawActive = app.data.employees || [];
-  const mgrCount = allRawActive.filter(e => isMgrEmp_(e)).length;
-  const activeEmps = allRawActive.filter(e => !isMgrEmp_(e));
   const records = getAdminRecordsForYm(ym);
-
-  // Find latest active working day across all records
   const latestDay = findLatestWorkDay_(records);
+  const latestIso = latestDay > 0 ? `${yr}-${String(mo).padStart(2, '0')}-${String(latestDay).padStart(2, '0')}` : null;
+  const allRawActive = app.data.employees || [];
+  const onLeaveCount = allRawActive.filter(e => isOnLeaveEmp_(e, latestIso)).length;
+  const mgrCount = allRawActive.filter(e => isMgrEmp_(e) && !isOnLeaveEmp_(e, latestIso)).length;
+  const activeEmps = allRawActive.filter(e => !isMgrEmp_(e) && !isOnLeaveEmp_(e, latestIso));
 
   const firstDowMon = (new Date(yr, mo - 1, 1).getDay() + 6) % 7;
   const weekOf = d => Math.floor((d - 1 + firstDowMon) / 7) + 1;
@@ -7599,7 +7777,7 @@ function computeFactoryAnalytics() {
 
   const _res = {
     yr, mo, latestDay, latestWeek, hasData: latestDay > 0,
-    totalActive: activeEmps.length, mgrCount, totalPresent, totalLeave, totalMissing,
+    totalActive: activeEmps.length, mgrCount, onLeaveCount, totalPresent, totalLeave, totalMissing,
     attRate: activeEmps.length ? Math.round((totalPresent / activeEmps.length) * 100) : 0,
     totalWeekOt, topOtDept, deptList, deptMap, riskList,
     overCnt: riskList.filter(x => x.level === 'OVER').length,
@@ -7971,7 +8149,7 @@ function getRecent3WorkdaysInfo(baseYm) {
 function computeUnexcusedNoonCheck(scopeDept = 'ALL') {
   const ym = getAdminActiveYm();
   const wdInfo = getRecent3WorkdaysInfo(ym);
-  const allActive = (app.data.employees || []).filter(e => !isMgrEmp_(e) && (scopeDept === 'ALL' || e[2] === scopeDept));
+  const allActive = (app.data.employees || []).filter(e => !isMgrEmp_(e) && String(e[8]||'재직').trim() !== '휴직' && (scopeDept === 'ALL' || e[2] === scopeDept));
 
   if (!wdInfo.hasData) {
     return {
@@ -7998,6 +8176,7 @@ function computeUnexcusedNoonCheck(scopeDept = 'ALL') {
   const attFixByDate = {};
   targetDates.forEach(dt => { attFixByDate[dt.iso] = new Set(); });
   (app.data.attFixes || []).forEach(f => {
+    if (f.rejected) return;
     const fIso = String(f.date || '').slice(0, 10);
     if (targetIsoSet.has(fIso)) attFixByDate[fIso].add(f.name);
   });
@@ -8014,8 +8193,9 @@ function computeUnexcusedNoonCheck(scopeDept = 'ALL') {
     const code = emp[0] || '', name = emp[1], dept = emp[2] || '미지정', hireDate = String(emp[5] || '').slice(0, 10);
 
     targetDates.forEach(dt => {
-      // Do not flag new hires for days prior to their hire date
+      // Do not flag new hires for days prior to their hire date, or employees on leave of absence (휴직자 시트)
       if (hireDate && /^\d{4}-\d{2}-\d{2}$/.test(hireDate) && dt.iso < hireDate) return;
+      if (isOnLeaveEmp_(emp, dt.iso)) { byDate[dt.iso].excusedCnt++; return; }
 
       const ymRecs = getAdminRecordsForYm(dt.ym);
       const recs = ymRecs[name] || [];
@@ -8584,10 +8764,10 @@ function computeLeaveReconciliation(targetYm = null) {
     });
   });
 
-  // 2) Mobile/Portal LEAVE requests covering dates in ym
+  // 2) Mobile/Portal LEAVE requests covering dates in ym (반려 제외)
   const mobileMap = {};
   (app.data.requests || []).forEach(r => {
-    if (r.kind !== 'LEAVE') return;
+    if (r.kind !== 'LEAVE' || r.rejected) return;
     const dates = expandAdminLeaveDates(r.date);
     dates.forEach(ds => {
       if (!ds.startsWith(ymPrefix)) return;
@@ -8852,7 +9032,7 @@ function copyLeaveForExcel(mode = 'ALL', param = '') {
 function renderOverview() {
   const waitAdm = app.data.requests.filter(r => !r.adminOk && !r.rejected);
   const waitFixAdm = (app.data.attFixes || []).filter(f => !f.adminOk && !f.rejected);
-  const waitRec = app.data.requests.filter(r => r.kind === 'UNIFORM' && r.adminOk && !r.receiptOk);
+  const waitRec = app.data.requests.filter(r => r.kind === 'UNIFORM' && !r.rejected && r.adminOk && !r.receiptOk);
   const waitSug = app.data.suggestions.filter(s => !s.reply);
   const an = computeFactoryAnalytics();
   const riskTotal = an.overCnt + an.dangerCnt + an.warnCnt;
@@ -8872,6 +9052,8 @@ function renderOverview() {
   }
   const ovNoonEl = document.getElementById('ov-noon-alarm-wrap');
   if (ovNoonEl) ovNoonEl.innerHTML = buildNoonAlarmBannerHTML(computeUnexcusedNoonCheck('ALL'), false);
+  const ovRaEl = document.getElementById('ov-roster-audit-wrap');
+  if (ovRaEl) ovRaEl.innerHTML = buildRosterAuditBannerHTML_();
   renderLeaveReconCard();
   renderComplianceCard();
   const ovKpiEl = document.getElementById('ov-kpis');
@@ -8879,7 +9061,7 @@ function renderOverview() {
     <div class="kpi-card clickable tap" onclick="jumpToFactoryAtt()">
       <div class="kpi-top"><span class="kpi-lbl">전사 출근 현황</span><span class="kpi-ic sq-blue"><i data-lucide="user-check"></i></span></div>
       <div class="kpi-val" style="color:var(--primary);" ${an.hasData ? `data-count="${an.attRate}" data-dec="0" data-suffix="%"` : ''}>${an.hasData ? an.attRate+'%' : '-'}</div>
-      <div class="kpi-sub">${an.hasData ? `${an.mo}/${an.latestDay} 현장직 ${an.totalPresent}/${an.totalActive}명 (연차 ${an.totalLeave}${an.mgrCount ? ` · 관리직 ${an.mgrCount}명 별도` : ''})` : '근태 엑셀 업로드 대기'}</div>
+      <div class="kpi-sub">${an.hasData ? `${an.mo}/${an.latestDay} 현장직 ${an.totalPresent}/${an.totalActive}명 (연차 ${an.totalLeave}${an.onLeaveCount ? ` · 휴직 ${an.onLeaveCount}` : ''}${an.mgrCount ? ` · 관리직 ${an.mgrCount}` : ''})` : '근태 엑셀 업로드 대기'}</div>
       <div class="kpi-foot-link"><span>공정별 현황 보기</span><i data-lucide="chevron-right"></i></div>
     </div>
     <div class="kpi-card clickable tap" onclick="openPanel('panel-overtime')">
@@ -8970,7 +9152,7 @@ function renderRequestsPanel() {
   const allFixes = app.data.attFixes || [];
   const admFixChip = document.getElementById('adm-chip-attfix');
   if (admFixChip) {
-    const wFix = allFixes.filter(f => !f.adminOk).length;
+    const wFix = allFixes.filter(f => !f.adminOk && !f.rejected).length;
     admFixChip.textContent = wFix > 0 ? `출퇴근 정정 (${wFix})` : '출퇴근 정정';
   }
   const list = app.reqFilter === 'ATT_FIX' ? [] : app.data.requests.filter(r => {
@@ -9014,7 +9196,7 @@ function renderRequestsPanel() {
       copyBar.style.display = 'none';
     }
   }
-  const bulkCandidates = app.data.requests.filter(r => !r.adminOk && (r.leaderOk || !hasDeptLeader(r.dept)));
+  const bulkCandidates = app.data.requests.filter(r => !r.adminOk && !r.rejected && (r.leaderOk || !hasDeptLeader(r.dept)));
   const bulkAutoLdCnt = bulkCandidates.filter(r => !r.leaderOk && !hasDeptLeader(r.dept)).length;
   const bulkBtn = document.getElementById('adm-bulk-approve-btn');
   const bulkTxt = document.getElementById('adm-bulk-approve-txt');
@@ -9028,11 +9210,11 @@ function renderRequestsPanel() {
       bulkBtn.style.display = 'none';
     }
   }
-  const unconfirmedPending = app.data.requests.filter(r => !r.adminOk && !r.leaderOk && hasDeptLeader(r.dept));
+  const unconfirmedPending = app.data.requests.filter(r => !r.adminOk && !r.rejected && !r.leaderOk && hasDeptLeader(r.dept));
   const forceBtn = document.getElementById('adm-bulk-force-btn');
   const forceTxt = document.getElementById('adm-bulk-force-txt');
   if (forceBtn && forceTxt) {
-    const allPendingCnt = app.data.requests.filter(r => !r.adminOk).length;
+    const allPendingCnt = app.data.requests.filter(r => !r.adminOk && !r.rejected).length;
     if (unconfirmedPending.length > 0) {
       forceBtn.style.display = 'inline-flex';
       forceTxt.textContent = `미확인 포함 전체 승인 (${allPendingCnt}건)`;
@@ -9040,7 +9222,7 @@ function renderRequestsPanel() {
       forceBtn.style.display = 'none';
     }
   }
-  const waitPostSigCnt = app.data.requests.filter(r => r.kind === 'LEAVE' && !hasReqSig_(r)).length;
+  const waitPostSigCnt = app.data.requests.filter(r => r.kind === 'LEAVE' && !r.rejected && !hasReqSig_(r)).length;
   const psBatchBtn = document.getElementById('adm-post-sig-batch-btn');
   const psBatchTxt = document.getElementById('adm-post-sig-batch-txt');
   if (psBatchBtn && psBatchTxt) {
@@ -9093,7 +9275,7 @@ function renderRequestsPanel() {
 }
 
 async function approveAllLeaderDoneAdmin() {
-  const targets = app.data.requests.filter(r => !r.adminOk && (r.leaderOk || !hasDeptLeader(r.dept)));
+  const targets = app.data.requests.filter(r => !r.adminOk && !r.rejected && (r.leaderOk || !hasDeptLeader(r.dept)));
   if (!targets.length) { showToast('일괄 승인할 대기 건이 없습니다.'); return; }
   const lvCnt = targets.filter(r => r.kind === 'LEAVE').length;
   const uniCnt = targets.filter(r => r.kind === 'UNIFORM').length;
@@ -9701,7 +9883,7 @@ function getPendingPostSigList_(deptFilter = 'ALL', query = '') {
   const isLeader = (app.role === 'leader');
   const q = String(query || '').trim().toLowerCase();
   return (app.data.requests || []).filter(r => {
-    if (r.kind !== 'LEAVE' || hasReqSig_(r)) return false;
+    if (r.kind !== 'LEAVE' || r.rejected || hasReqSig_(r)) return false;
     if (isLeader && r.dept !== app.leaderDept) return false;
     if (!isLeader && deptFilter !== 'ALL' && r.dept !== deptFilter) return false;
     if (q && !(String(r.name || '').toLowerCase().includes(q) || String(r.dept || '').toLowerCase().includes(q) || String(r.date || '').includes(q))) return false;
@@ -9840,7 +10022,7 @@ function copyAllPostSigNotice_() {
 }
 
 async function approveAllPendingAdminForce() {
-  const targets = app.data.requests.filter(r => !r.adminOk);
+  const targets = app.data.requests.filter(r => !r.adminOk && !r.rejected);
   if (!targets.length) { showToast('승인 대기 중인 건이 없습니다.'); return; }
   const lvCnt = targets.filter(r => r.kind === 'LEAVE').length;
   const uniCnt = targets.filter(r => r.kind === 'UNIFORM').length;
@@ -10421,6 +10603,9 @@ function renderEmployeesPanel() {
 
   const all = app.data.allEmployees || app.data.employees || [];
   const active = all.filter(e => (e[8] || '재직') !== '퇴사');
+  const cntOnLeave = active.filter(e => (e[8] || '재직') === '휴직').length;
+  const cntRetiring = active.filter(e => (e[8] || '재직') === '퇴사예정').length;
+  const cntRetired = all.filter(e => (e[8] || '재직') === '퇴사').length;
   let sumG = 0, sumU = 0, sumR = 0, eligibleCnt = 0;
   active.forEach(e => {
     const s = getEmpLeaveSummary(e, targetYr);
@@ -10428,9 +10613,13 @@ function renderEmployeesPanel() {
     sumG += s.totalDays; sumU += s.totalUsed; sumR += s.remain;
   });
   const avgP = sumG > 0 ? ((sumU / sumG) * 100).toFixed(1) : '0.0';
+  const subParts = [];
+  if (cntOnLeave) subParts.push(`휴직 ${cntOnLeave}`);
+  if (cntRetiring) subParts.push(`퇴사예정 ${cntRetiring}`);
+  if (cntRetired) subParts.push(`퇴사 ${cntRetired}`);
 
   document.getElementById('emp-kpis').innerHTML = `
-    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">재직 인원</span><span class="kpi-ic sq-blue"><i data-lucide="users"></i></span></div><div class="kpi-val">${active.length}명</div>${isPrev?`<div class="kpi-sub">${prevYr}년 재직대상 ${eligibleCnt}명</div>`:''}</div>
+    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">재직 인원</span><span class="kpi-ic sq-blue"><i data-lucide="users"></i></span></div><div class="kpi-val">${active.length}명</div><div class="kpi-sub">${isPrev ? `${prevYr}년 재직대상 ${eligibleCnt}명` : (subParts.length ? subParts.join(' · ') : '전원 정상 재직')}</div></div>
     <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">${targetYr}년 총 발생</span><span class="kpi-ic sq-teal"><i data-lucide="calendar"></i></span></div><div class="kpi-val">${fmtDays(sumG)}일</div></div>
     <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">${targetYr}년 총 사용</span><span class="kpi-ic sq-amber"><i data-lucide="calendar-check"></i></span></div><div class="kpi-val">${fmtDays(sumU)}일</div></div>
     <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">${isPrev ? `${targetYr}년 미사용` : '전사 총 잔여'}</span><span class="kpi-ic sq-green"><i data-lucide="leaf"></i></span></div><div class="kpi-val" style="color:var(--green);">${fmtDays(sumR)}일</div><div class="kpi-sub">평균 소진율 ${avgP}%</div></div>
@@ -10451,7 +10640,8 @@ function renderEmployeesPanel() {
   const filtered = all.filter(e => {
     const st = e[8] || '재직';
     if (deptF && deptF !== 'ALL' && e[2] !== deptF) return false;
-    if (stF !== 'ALL' && st !== stF) return false;
+    if (stF === 'ACTIVE' && st === '퇴사') return false;
+    if (stF !== 'ALL' && stF !== 'ACTIVE' && st !== stF) return false;
     if (app.empTypeFilter === 'MGR' && !isMgrEmp_(e)) return false;
     if (app.empTypeFilter === 'FIELD' && isMgrEmp_(e)) return false;
     if (q && !(String(e[1]||'').toLowerCase().includes(q) || String(e[0]||'').toLowerCase().includes(q) || String(e[2]||'').toLowerCase().includes(q))) return false;
@@ -10480,7 +10670,14 @@ function renderEmployeesPanel() {
         <td style="color:var(--primary); font-weight:700;">${s.notHiredYet ? '-' : fmtDays(s.portalUsed)}</td>
         <td style="color:var(--green); font-weight:800;">${s.notHiredYet ? '-' : fmtDays(s.remain)}</td>
         <td>${s.notHiredYet ? '-' : (s.rate + '%')}</td>
-        <td><span class="badge ${st==='재직'?'b-green':'b-gray'}">${esc(st)}</span></td>
+        <td>
+          <select class="emp-st-sel ${empStatusCls_(st)}" onchange="quickChangeEmpStatus_('${esc(e[1])}', this.value, this)" title="클릭하여 재직·휴직·퇴사예정·퇴사 즉시 변경">
+            <option value="재직" ${st==='재직'?'selected':''}>재직</option>
+            <option value="휴직" ${st==='휴직'?'selected':''}>휴직</option>
+            <option value="퇴사예정" ${st==='퇴사예정'?'selected':''}>퇴사예정</option>
+            <option value="퇴사" ${st==='퇴사'?'selected':''}>퇴사</option>
+          </select>
+        </td>
         <td>
           <div style="display:inline-flex; gap:4px; align-items:center;">
             <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openEmpHrDetailModal('${esc(e[1])}')" title="개인 근무 달력 및 연차 세부내역 보기">근태·연차</button>
@@ -10542,12 +10739,26 @@ function copyLowRateList() {
   }
 }
 
-function openEmpModal(empName) {
+function pickEmpModalStatus_(st) {
+  const val = ['재직', '휴직', '퇴사예정', '퇴사'].includes(st) ? st : '재직';
+  const inp = document.getElementById('me-status');
+  if (inp) inp.value = val;
+  document.querySelectorAll('#me-status-btns .st-pick-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.st === val);
+  });
+}
+
+function openEmpModal(empName, prefillObj = null) {
   const isEdit = Boolean(empName);
   document.getElementById('me-title').textContent = isEdit ? `직원 정보 수정 · ${empName}` : '신규 입사자 등록';
   document.getElementById('me-orig-name').value = empName || '';
-  document.getElementById('me-status-wrap').style.display = isEdit ? 'flex' : 'none';
+  document.getElementById('me-status-wrap').style.display = 'flex';
   document.getElementById('me-pw-box').style.display = isEdit ? 'flex' : 'none';
+
+  const dWrap = document.getElementById('me-dept-chips');
+  if (dWrap) {
+    dWrap.innerHTML = getAllDepts().map(d => `<button type="button" class="me-mini-chip" onclick="document.getElementById('me-dept').value='${esc(d)}'">${esc(d)}</button>`).join('');
+  }
 
   if (isEdit) {
     const all = app.data.allEmployees || app.data.employees;
@@ -10562,7 +10773,7 @@ function openEmpModal(empName) {
     document.getElementById('me-birth').value = emp[6] || '';
     document.getElementById('me-phone').value = formatPhoneDisplay_(emp[10] || '');
     document.getElementById('me-used').value = Number(emp[7] || 0);
-    document.getElementById('me-status').value = emp[8] || '재직';
+    pickEmpModalStatus_(emp[8] || '재직');
     const hasCustomPw = Boolean(String(emp[9] || '').trim());
     document.getElementById('me-pw-status-txt').innerHTML = hasCustomPw
       ? '<span class="badge b-blue">개인 비밀번호 설정됨</span> · 분실 시 생년월일로 초기화 가능'
@@ -10570,16 +10781,19 @@ function openEmpModal(empName) {
     document.getElementById('me-pw-reset-btn').style.display = hasCustomPw ? 'inline-flex' : 'none';
   } else {
     const d = new Date();
-    document.getElementById('me-name').value = '';
-    document.getElementById('me-code').value = '';
-    document.getElementById('me-dept').value = '';
-    document.getElementById('me-pos').value = '태림';
-    document.getElementById('me-type').value = '생산 남';
-    document.getElementById('me-hire').value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const pf = prefillObj || {};
+    document.getElementById('me-name').value = pf.name || '';
+    document.getElementById('me-code').value = pf.code || '';
+    document.getElementById('me-dept').value = pf.dept || '';
+    document.getElementById('me-pos').value = pf.pos || '태림';
+    const typeSel = document.getElementById('me-type');
+    if (pf.empType && Array.from(typeSel.options).some(o => o.value === pf.empType)) typeSel.value = pf.empType;
+    else typeSel.value = '생산 남';
+    document.getElementById('me-hire').value = pf.hireDate || `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     document.getElementById('me-birth').value = '';
     document.getElementById('me-phone').value = '';
     document.getElementById('me-used').value = 0;
-    document.getElementById('me-status').value = '재직';
+    pickEmpModalStatus_(pf.status || '재직');
   }
   openModal('modal-emp');
 }
@@ -10596,7 +10810,7 @@ function saveEmployee() {
     birth6: (document.getElementById('me-birth').value.trim() || '000000').replace(/\D/g, '').padStart(6, '0').slice(0, 6),
     phone: formatPhoneDisplay_(document.getElementById('me-phone').value.trim()),
     baseUsed: Number(document.getElementById('me-used').value || 0),
-    status: origName ? document.getElementById('me-status').value : '재직'
+    status: document.getElementById('me-status').value || '재직'
   };
   if (!empObj.name || !empObj.dept || !empObj.hireDate) {
     showToast('이름, 부서/반, 입사일자는 필수입니다.'); return;
@@ -10832,7 +11046,57 @@ function handleExcelUpload(event) {
 
 
 
+      // v7.5: 엑셀 [명단] 시트 & [휴직자] 시트 자동 추출 (구글 시트 직원명단 대조용)
       const ymStr = `${yr}-${String(mo).padStart(2,'0')}`;
+      let excelRoster = null;
+      if (sn.includes('명단')) {
+        const rowsM = XLSX.utils.sheet_to_json(wb.Sheets['명단'], { header: 1, defval: '' });
+        let hdrRow = 1;
+        for (let i = 0; i < Math.min(6, rowsM.length); i++) {
+          if (String((rowsM[i] && rowsM[i][0]) || '').trim() === '이름') { hdrRow = i; break; }
+        }
+        const rList = [];
+        for (let i = hdrRow + 1; i < rowsM.length; i++) {
+          const rm = rowsM[i] || [];
+          const rNm = String(rm[0] || '').trim();
+          if (!rNm || ['테스트', '이름', '0'].includes(rNm)) continue;
+          const rPos = String(rm[1] || '').trim();
+          const rDept = String(rm[2] || '').trim();
+          const rType = String(rm[3] || '').trim();
+          let rCode = String(rm[4] == null ? '' : rm[4]).trim();
+          if (rCode.endsWith('.0')) rCode = rCode.slice(0, -2);
+          rList.push({ name: rNm, pos: rPos, dept: rDept, empType: rType, code: rCode });
+        }
+        if (rList.length) {
+          excelRoster = { ym: ymStr, fileName: file.name, uploadedAt: nowStr(), count: rList.length, list: rList };
+        }
+      }
+
+      let excelOnLeave = null;
+      if (sn.includes('휴직자')) {
+        const rowsH = XLSX.utils.sheet_to_json(wb.Sheets['휴직자'], { header: 1, defval: '' });
+        let hHdr = -1;
+        for (let i = 0; i < Math.min(10, rowsH.length); i++) {
+          if (String((rowsH[i] && rowsH[i][0]) || '').trim() === '이름') { hHdr = i; break; }
+        }
+        const hList = [];
+        if (hHdr >= 0) {
+          for (let i = hHdr + 1; i < rowsH.length; i++) {
+            const rh = rowsH[i] || [];
+            const hNm = String(rh[0] || '').trim();
+            if (!hNm || ['이름', '테스트'].includes(hNm)) continue;
+            const sIso = fmtExcelDate(rh[1]);
+            const eIso = fmtExcelDate(rh[2]);
+            const stTxt = String(rh[4] || '적용').trim();
+            const memoTxt = String(rh[5] || '').trim();
+            if (sIso || eIso) {
+              hList.push({ name: hNm, start: sIso, end: eIso, status: stTxt, memo: memoTxt });
+            }
+          }
+        }
+        excelOnLeave = hList;
+      }
+
       const addedHolCnt = Object.keys(holidays).filter(k => !beforeHols[k]).length;
       if (!app.data.recordsByMonth) app.data.recordsByMonth = {};
       app.data.recordsByMonth[ymStr] = records;
@@ -10846,14 +11110,22 @@ function handleExcelUpload(event) {
       app.data.config.workYear = ly;
       app.data.config.workMonth = lm;
       app.data.config.holidays = holidays;
+      if (excelRoster) app.data.config.excelRoster = excelRoster;
+      if (excelOnLeave !== null) app.data.config.excelOnLeave = excelOnLeave;
+      saveLocalRosterSnap_();
       app.data.records = app.data.recordsByMonth[latestYm] || records;
       app.viewYm = ymStr;
 
-      postToServer({ action: 'UPLOAD_WORK_DATA', workData: { year: yr, month: mo, holidays, records } });
+      const workDataPayload = { year: yr, month: mo, holidays, records };
+      if (excelRoster) workDataPayload.excelRoster = excelRoster;
+      if (excelOnLeave !== null) workDataPayload.excelOnLeave = excelOnLeave;
+      postToServer({ action: 'UPLOAD_WORK_DATA', workData: workDataPayload });
       renderAdminConsole();
       const box = document.getElementById('excel-result-box');
       box.style.display = 'block';
-      box.textContent = `업로드 완료: [${file.name}] — ${yr}년 ${mo}월 · 근태일보 ${ilboCnt}명 반영 (관리직 제외 · 연차만 관리)${nightCnt > 0 ? ` · 야간근무 ${nightCnt}건 합산` : ''}${addedHolCnt > 0 ? ` · 엑셀 공휴일 ${addedHolCnt}일 추가 병합` : ''} · 누적보관 시트 즉시 복사${overflowYms.length ? ` · 메인 초과월(${overflowYms.join(', ')}) 정리` : ` · 메인 ${keepN}개 월 자동 유지`})`;
+      const raInfo = excelRoster ? ` · 엑셀 명단 ${excelRoster.count}명 대조 완료` : '';
+      const hlInfo = (excelOnLeave && excelOnLeave.length) ? ` · 휴직자 ${excelOnLeave.length}명 연동` : '';
+      box.textContent = `업로드 완료: [${file.name}] — ${yr}년 ${mo}월 · 근태일보 ${ilboCnt}명 반영 (관리직 제외 · 연차만 관리)${raInfo}${hlInfo}${nightCnt > 0 ? ` · 야간근무 ${nightCnt}건 합산` : ''}${addedHolCnt > 0 ? ` · 엑셀 공휴일 ${addedHolCnt}일 추가 병합` : ''} · 누적보관 시트 즉시 복사${overflowYms.length ? ` · 메인 초과월(${overflowYms.join(', ')}) 정리` : ` · 메인 ${keepN}개 월 자동 유지`}`;
       showSuccessBurst_(`근태 엑셀 업로드 완료`, `${yr}년 ${mo}월 · 총 ${Object.keys(records).length}명 반영`);
       event.target.value = '';
     } catch (err) {
@@ -13178,11 +13450,11 @@ function getUnexcusedSetForDate_(iso) {
 
   const leaveNames = new Set();
   (app.data.requests || []).forEach(r => {
-    if (r.kind === 'LEAVE' && expandAdminLeaveDates(r.date).includes(iso)) leaveNames.add(r.name);
+    if (r.kind === 'LEAVE' && !r.rejected && expandAdminLeaveDates(r.date).includes(iso)) leaveNames.add(r.name);
   });
   const fixNames = new Set();
   (app.data.attFixes || []).forEach(f => {
-    if (String(f.date || '').slice(0, 10) === iso) fixNames.add(f.name);
+    if (!f.rejected && String(f.date || '').slice(0, 10) === iso) fixNames.add(f.name);
   });
 
   const isLeader = (app.role === 'leader');
@@ -13368,7 +13640,7 @@ function getExistingLeaveOnBulkDate_(empName, rangeInfo) {
   if (!targetDates.length) return null;
   const tSet = new Set(targetDates);
   const hits = (app.data.requests || []).filter(r => {
-    if (r.kind !== 'LEAVE' || r.name !== empName) return false;
+    if (r.kind !== 'LEAVE' || r.rejected || r.name !== empName) return false;
     return expandAdminLeaveDates(r.date).some(d => tSet.has(d));
   });
   if (!hits.length) return null;
@@ -13775,7 +14047,7 @@ function renderEmpHrDetailModal_() {
         <b style="font-size:16px; color:var(--ink);">${esc(emp[1])}</b>
         <span class="badge b-blue">${esc(emp[2] || '-')}</span>
         ${isMgr ? '<span class="badge b-purple">관리직</span>' : `<span class="badge b-gray">${esc(emp[4] || '현장직')}</span>`}
-        <span class="badge ${st==='재직'?'b-green':'b-gray'}">${esc(st)}</span>
+        <span class="badge ${empStatusBadgeCls_(st)}">${esc(st)}</span>
       </div>
       <div style="font-size:12px; color:var(--ink-3); margin-top:4px;">
         사번 ${esc(emp[0] || '-')} · 직급 ${esc(emp[3] || '-')} · 입사일 ${esc(emp[5] || '-')} · ${esc(ph)}
@@ -14175,8 +14447,533 @@ function renderEmpHrLeavePane_(emp, c) {
   `;
 }
 
+
+// ==================== v7.5: 4-STATE EMPLOYEE STATUS, ON-LEAVE ENGINE & EXCEL↔SHEET ROSTER AUDIT ====================
+function empStatusCls_(st) {
+  if (st === '휴직') return 'st-leave';
+  if (st === '퇴사예정') return 'st-retiring';
+  if (st === '퇴사') return 'st-retired';
+  return 'st-active';
+}
+
+function empStatusBadgeCls_(st) {
+  if (st === '휴직') return 'b-purple';
+  if (st === '퇴사예정') return 'b-amber';
+  if (st === '퇴사') return 'b-gray';
+  return 'b-green';
+}
+
+function saveLocalRosterSnap_() {
+  try {
+    localStorage.setItem(KEY_ROSTER_SNAP, JSON.stringify({
+      excelRoster: app.data.config.excelRoster || null,
+      excelOnLeave: app.data.config.excelOnLeave || [],
+      rosterIgnored: app.data.config.rosterIgnored || {}
+    }));
+  } catch (e) {}
+}
+
+function hydrateLocalRosterSnap_() {
+  try {
+    const raw = localStorage.getItem(KEY_ROSTER_SNAP);
+    if (!raw) return;
+    const s = JSON.parse(raw);
+    if (!app.data.config.excelRoster && s.excelRoster) app.data.config.excelRoster = s.excelRoster;
+    if ((!Array.isArray(app.data.config.excelOnLeave) || !app.data.config.excelOnLeave.length) && Array.isArray(s.excelOnLeave) && s.excelOnLeave.length) {
+      app.data.config.excelOnLeave = s.excelOnLeave;
+    }
+    if (!app.data.config.rosterIgnored && s.rosterIgnored) app.data.config.rosterIgnored = s.rosterIgnored;
+  } catch (e) {}
+}
+
+function isOnLeaveEmp_(empOrName, isoDate = null) {
+  const emp = Array.isArray(empOrName)
+    ? empOrName
+    : (app.data.allEmployees || app.data.employees || []).find(e => e[1] === empOrName);
+  const nm = Array.isArray(empOrName) ? empOrName[1] : String(empOrName || '').trim();
+  if (emp && String(emp[8] || '재직').trim() === '휴직') return true;
+  const list = (app.data.config && Array.isArray(app.data.config.excelOnLeave)) ? app.data.config.excelOnLeave : [];
+  if (!list.length || !nm) return false;
+  const targetIso = isoDate || nowStr().slice(0, 10);
+  return list.some(h => {
+    if (!h || h.name !== nm) return false;
+    if (h.status && String(h.status).includes('해제')) return false;
+    const s = String(h.start || '').slice(0, 10);
+    const e = String(h.end || '').slice(0, 10);
+    if (s && e) return targetIso >= s && targetIso <= e;
+    if (s) return targetIso >= s;
+    return false;
+  });
+}
+
+function quickChangeEmpStatus_(empName, newStatus, selEl = null) {
+  const all = app.data.allEmployees || app.data.employees || [];
+  const emp = all.find(e => e[1] === empName);
+  if (!emp) return;
+  const prevStatus = emp[8] || '재직';
+  if (prevStatus === newStatus) return;
+  emp[8] = newStatus;
+  if (selEl) selEl.className = 'emp-st-sel ' + empStatusCls_(newStatus);
+  app.data.employees = all.filter(e => (e[8] || '재직') !== '퇴사');
+  postToServer({ action: 'UPDATE_EMP_STATUS', name: empName, status: newStatus });
+  populateGateDepts();
+  renderAdminConsole();
+  if (document.getElementById('modal-roster-audit')?.classList.contains('open')) renderRosterAuditModal_();
+  showToast(`${empName}님 재직상태가 [${prevStatus} → ${newStatus}]로 변경되었습니다.`);
+}
+
+let _rosterAuditTab = 'ALL';
+
+function computeRosterAudit_() {
+  hydrateLocalRosterSnap_();
+  const snap = app.data.config && app.data.config.excelRoster;
+  const onLeaveList = (app.data.config && Array.isArray(app.data.config.excelOnLeave)) ? app.data.config.excelOnLeave : [];
+  const ignored = (app.data.config && app.data.config.rosterIgnored && typeof app.data.config.rosterIgnored === 'object') ? app.data.config.rosterIgnored : {};
+
+  if (!snap || !Array.isArray(snap.list) || !snap.list.length) {
+    return {
+      hasSnap: false, snap: null,
+      onlySheet: [], onlyExcel: [], diffs: [], onLeave: onLeaveList,
+      ignoredCnt: Object.keys(ignored).length, totalIssues: 0,
+      sheetActiveCnt: (app.data.employees || []).length, excelCnt: 0
+    };
+  }
+
+  const allEmps = app.data.allEmployees || app.data.employees || [];
+  const sheetByName = {};
+  const sheetByCode = {};
+  allEmps.forEach(e => {
+    sheetByName[e[1]] = e;
+    const c = String(e[0] || '').trim().replace(/^0+/, '');
+    if (c && (e[8] || '재직') !== '퇴사') sheetByCode[c] = e;
+  });
+
+  const xlByName = {};
+  snap.list.forEach(x => { if (x && x.name) xlByName[x.name] = x; });
+
+  const todayIso = nowStr().slice(0, 10);
+  const onLeaveActiveNames = new Set(onLeaveList.filter(h => {
+    const s = String(h.start || '').slice(0, 10), e = String(h.end || '').slice(0, 10);
+    return (!s || todayIso >= s) && (!e || todayIso <= e);
+  }).map(h => h.name));
+
+  const onlySheet = [];
+  const onlyExcel = [];
+  const diffs = [];
+
+  // 1) 시트(재직·휴직·퇴사예정)에만 있고 엑셀 명단엔 없음 -> 퇴사 의심
+  allEmps.forEach(e => {
+    const st = String(e[8] || '재직').trim();
+    if (st === '퇴사') return;
+    const nm = e[1];
+    const key = `ONLY_SHEET|${nm}`;
+    if (!xlByName[nm] && !ignored[key]) {
+      onlySheet.push({
+        key, name: nm, code: e[0] || '', dept: e[2] || '', pos: e[3] || '', empType: e[4] || '', status: st,
+        inOnLeave: onLeaveActiveNames.has(nm)
+      });
+    }
+  });
+
+  // 2) 엑셀 명단에만 있고 시트 재직에 없음 -> 신규 입사 / 퇴사복귀 / 사번중복 의심
+  Object.values(xlByName).forEach(x => {
+    const sh = sheetByName[x.name];
+    const isActiveInSheet = Boolean(sh && String(sh[8] || '재직').trim() !== '퇴사');
+    const key = `ONLY_EXCEL|${x.name}`;
+    if (!isActiveInSheet && !ignored[key]) {
+      const cleanCode = String(x.code || '').trim().replace(/^0+/, '');
+      const dupCodeEmp = cleanCode ? sheetByCode[cleanCode] : null;
+      onlyExcel.push({
+        key,
+        name: x.name, code: x.code || '', dept: x.dept || '', pos: x.pos || '', empType: x.empType || '',
+        wasRetired: Boolean(sh && String(sh[8] || '').trim() === '퇴사'),
+        dupCodeOf: (dupCodeEmp && dupCodeEmp[1] !== x.name) ? dupCodeEmp[1] : ''
+      });
+    }
+  });
+
+  // 3) 공통 인원 중 부서(근무처) · 고용형태 · 직급 · 사번 불일치
+  const normCode = v => String(v || '').trim().replace(/\.0$/, '').replace(/^0+/, '');
+  Object.values(xlByName).forEach(x => {
+    const sh = sheetByName[x.name];
+    if (!sh || String(sh[8] || '재직').trim() === '퇴사') return;
+    const key = `DIFF|${x.name}`;
+    if (ignored[key]) return;
+    const changes = [];
+    if (x.dept && String(sh[2] || '').trim() !== x.dept) {
+      changes.push({ field: 'dept', label: '부서/근무처', sheetVal: sh[2] || '(공란)', excelVal: x.dept });
+    }
+    if (x.empType && String(sh[4] || '').trim() !== x.empType) {
+      changes.push({ field: 'empType', label: '고용형태', sheetVal: sh[4] || '(공란)', excelVal: x.empType });
+    }
+    if (x.pos && String(sh[3] || '').trim() !== x.pos) {
+      changes.push({ field: 'pos', label: '직급/구분', sheetVal: sh[3] || '(공란)', excelVal: x.pos });
+    }
+    if (x.code && normCode(sh[0]) !== normCode(x.code)) {
+      changes.push({ field: 'code', label: '사번', sheetVal: sh[0] || '(미입력)', excelVal: x.code });
+    }
+    if (changes.length) {
+      diffs.push({
+        key, name: x.name, sheetDept: sh[2] || '',
+        excel: x, changes
+      });
+    }
+  });
+
+  // 4) 휴직자 시트 연동 상태 점검
+  const onLeaveAudit = onLeaveList.map(h => {
+    const sh = sheetByName[h.name];
+    const st = sh ? (sh[8] || '재직') : '명단없음';
+    const isActiveNow = (!h.start || todayIso >= h.start) && (!h.end || todayIso <= h.end);
+    return {
+      name: h.name, dept: sh ? (sh[2] || '-') : '-',
+      start: h.start || '-', end: h.end || '-', status: h.status || '적용', memo: h.memo || '',
+      sheetStatus: st, isActiveNow,
+      needSync: Boolean(sh && isActiveNow && st !== '휴직')
+    };
+  });
+
+  const onLeaveNeedSync = onLeaveAudit.filter(x => x.needSync).length;
+  const totalIssues = onlySheet.length + onlyExcel.length + diffs.length + onLeaveNeedSync;
+  const sheetActiveCnt = allEmps.filter(e => String(e[8] || '재직').trim() !== '퇴사').length;
+
+  return {
+    hasSnap: true,
+    snap,
+    onlySheet,
+    onlyExcel,
+    diffs,
+    onLeave: onLeaveAudit,
+    onLeaveNeedSync,
+    ignoredCnt: Object.keys(ignored).length,
+    totalIssues,
+    sheetActiveCnt,
+    excelCnt: Object.keys(xlByName).length
+  };
+}
+
+function buildRosterAuditBannerHTML_() {
+  const ra = computeRosterAudit_();
+  if (!ra.hasSnap) {
+    return `
+      <button type="button" class="ra-banner empty tap" onclick="openPanel('panel-upload')">
+        <div class="noon-alarm-left">
+          <div class="ra-ic"><i data-lucide="user-search"></i></div>
+          <div>
+            <div style="font-size:14.5px; font-weight:800; color:var(--ink);">엑셀 명단 ↔ 구글 시트 직원명단 대조 대기</div>
+            <div class="noon-alarm-sub">근태 엑셀(.xlsm)을 한 번 업로드하면 [명단]·[휴직자] 시트와 직원명단을 자동 비교해 퇴사·신규·부서·사번 차이를 바로 알려드립니다.</div>
+          </div>
+        </div>
+        <span class="ra-cta"><span>근태 엑셀 올리기</span><i data-lucide="chevron-right" style="width:15px;height:15px;"></i></span>
+      </button>
+    `;
+  }
+
+  if (ra.totalIssues === 0) {
+    return `
+      <button type="button" class="ra-banner ok tap" onclick="openRosterAuditModal('ALL')">
+        <div class="noon-alarm-left">
+          <div class="ra-ic"><i data-lucide="user-check"></i></div>
+          <div>
+            <div style="font-size:14.5px; font-weight:800; color:#065F46;">명단 대조 정상 · 엑셀 ${ra.excelCnt}명 ↔ 시트 ${ra.sheetActiveCnt}명 일치</div>
+            <div class="noon-alarm-sub">기준: ${esc(ra.snap.ym || '-')} (${esc((ra.snap.uploadedAt || '').slice(5, 16))})${ra.onLeave.length ? ` · 휴직자 ${ra.onLeave.length}명 연동됨` : ''}${ra.ignoredCnt ? ` · 무시 처리 ${ra.ignoredCnt}건` : ''}</div>
+          </div>
+        </div>
+        <span class="ra-cta"><span>상세 보기</span><i data-lucide="chevron-right" style="width:15px;height:15px;"></i></span>
+      </button>
+    `;
+  }
+
+  const parts = [];
+  if (ra.onlySheet.length) parts.push(`퇴사의심 ${ra.onlySheet.length}명`);
+  if (ra.onlyExcel.length) parts.push(`신규·누락 ${ra.onlyExcel.length}명`);
+  if (ra.diffs.length) parts.push(`정보불일치 ${ra.diffs.length}명`);
+  if (ra.onLeaveNeedSync) parts.push(`휴직미반영 ${ra.onLeaveNeedSync}명`);
+
+  return `
+    <button type="button" class="ra-banner tap" onclick="openRosterAuditModal('ALL')">
+      <div class="noon-alarm-left">
+        <div class="ra-ic"><i data-lucide="users"></i></div>
+        <div>
+          <div style="font-size:15px; font-weight:800; color:#4C1D95; display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+            <span>명단 불일치 · 휴직자 점검 필요 (${ra.totalIssues}건)</span>
+            <span class="badge b-purple">엑셀 ${ra.excelCnt}명 vs 시트 ${ra.sheetActiveCnt}명</span>
+          </div>
+          <div class="noon-alarm-sub">${esc(parts.join(' · '))} — 클릭하여 원클릭 퇴사/휴직/정보 동기화</div>
+        </div>
+      </div>
+      <span class="ra-cta"><span>상세 확인 · 동기화</span><i data-lucide="chevron-right" style="width:15px;height:15px;"></i></span>
+    </button>
+  `;
+}
+
+function openRosterAuditModal(tab = 'ALL') {
+  _rosterAuditTab = tab || 'ALL';
+  renderRosterAuditModal_();
+  openModal('modal-roster-audit');
+}
+
+function setRosterAuditTab_(tab, btn) {
+  _rosterAuditTab = tab;
+  document.querySelectorAll('#ra-tab-chips .chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRosterAuditModal_();
+}
+
+function ignoreRosterAuditItem_(key, label) {
+  if (!app.data.config.rosterIgnored || typeof app.data.config.rosterIgnored !== 'object') app.data.config.rosterIgnored = {};
+  app.data.config.rosterIgnored[key] = nowStr();
+  saveLocalRosterSnap_();
+  postToServer({ action: 'SAVE_CONFIG', config: { rosterIgnored: app.data.config.rosterIgnored } });
+  renderAdminConsole();
+  renderRosterAuditModal_();
+  showToast(`[${label}] 항목을 점검 목록에서 숨겼습니다.`);
+}
+
+function resetRosterAuditIgnored_() {
+  app.data.config.rosterIgnored = {};
+  saveLocalRosterSnap_();
+  postToServer({ action: 'SAVE_CONFIG', config: { rosterIgnored: {} } });
+  renderAdminConsole();
+  renderRosterAuditModal_();
+  showToast('숨김(무시) 처리한 항목을 모두 복원했습니다.');
+}
+
+function syncSingleDiffFromExcel_(empName) {
+  const ra = computeRosterAudit_();
+  const item = ra.diffs.find(d => d.name === empName);
+  if (!item) return;
+  const all = app.data.allEmployees || app.data.employees || [];
+  const emp = all.find(e => e[1] === empName);
+  if (!emp) return;
+  const x = item.excel;
+  if (x.code) emp[0] = x.code;
+  if (x.dept) emp[2] = x.dept;
+  if (x.pos) emp[3] = x.pos;
+  if (x.empType) emp[4] = x.empType;
+  app.data.employees = all.filter(e => (e[8] || '재직') !== '퇴사');
+  postToServer({ action: 'SYNC_EMPLOYEES_BATCH', updates: [{ name: empName, code: emp[0], dept: emp[2], pos: emp[3], empType: emp[4] }] });
+  populateGateDepts();
+  renderAdminConsole();
+  renderRosterAuditModal_();
+  showToast(`${empName}님 정보를 엑셀 [명단] 기준으로 반영했습니다.`);
+}
+
+async function syncAllDiffsFromExcel_() {
+  const ra = computeRosterAudit_();
+  if (!ra.diffs.length) { showToast('일괄 반영할 정보 불일치 항목이 없습니다.'); return; }
+  if (!(await appConfirm_(`정보 불일치 ${ra.diffs.length}명(부서·고용형태·직급·사번)을 엑셀 [명단] 기준으로 한 번에 덮어쓰기 할까요?`, { title: '정보 불일치 일괄 동기화', okText: `${ra.diffs.length}명 일괄 반영` }))) return;
+  const all = app.data.allEmployees || app.data.employees || [];
+  const updates = [];
+  ra.diffs.forEach(item => {
+    const emp = all.find(e => e[1] === item.name);
+    if (!emp) return;
+    const x = item.excel;
+    if (x.code) emp[0] = x.code;
+    if (x.dept) emp[2] = x.dept;
+    if (x.pos) emp[3] = x.pos;
+    if (x.empType) emp[4] = x.empType;
+    updates.push({ name: item.name, code: emp[0], dept: emp[2], pos: emp[3], empType: emp[4] });
+  });
+  app.data.employees = all.filter(e => (e[8] || '재직') !== '퇴사');
+  postToServer({ action: 'SYNC_EMPLOYEES_BATCH', updates });
+  populateGateDepts();
+  renderAdminConsole();
+  renderRosterAuditModal_();
+  showSuccessBurst_(`${updates.length}명 정보 동기화 완료!`, '구글 시트 직원명단에 즉시 반영되었습니다');
+}
+
+function syncAllOnLeaveStatuses_() {
+  const ra = computeRosterAudit_();
+  const targets = ra.onLeave.filter(x => x.needSync);
+  if (!targets.length) { showToast('휴직 상태로 변경할 대상이 없습니다.'); return; }
+  const all = app.data.allEmployees || app.data.employees || [];
+  const updates = [];
+  targets.forEach(t => {
+    const emp = all.find(e => e[1] === t.name);
+    if (emp) { emp[8] = '휴직'; updates.push({ name: t.name, status: '휴직' }); }
+  });
+  app.data.employees = all.filter(e => (e[8] || '재직') !== '퇴사');
+  postToServer({ action: 'SYNC_EMPLOYEES_BATCH', updates });
+  renderAdminConsole();
+  renderRosterAuditModal_();
+  showToast(`휴직자 ${updates.length}명의 상태를 [휴직]으로 동기화했습니다.`);
+}
+
+function openEmpModalFromExcel_(empName) {
+  const ra = computeRosterAudit_();
+  const item = ra.onlyExcel.find(x => x.name === empName);
+  if (!item) return;
+  closeModal('modal-roster-audit');
+  openEmpModal(null, { name: item.name, dept: item.dept, pos: item.pos, empType: item.empType, code: item.code, status: '재직' });
+}
+
+function renderRosterAuditModal_() {
+  const ra = computeRosterAudit_();
+  const metaEl = document.getElementById('ra-meta-bar');
+  const sumEl = document.getElementById('ra-summary-chips');
+  const actEl = document.getElementById('ra-bulk-actions');
+  const bodyEl = document.getElementById('ra-body');
+  if (!bodyEl) return;
+
+  if (!ra.hasSnap) {
+    metaEl.innerHTML = '업로드된 엑셀 명단 스냅샷이 없습니다.';
+    sumEl.innerHTML = '';
+    actEl.innerHTML = '';
+    bodyEl.innerHTML = '<div style="text-align:center; padding:28px; color:var(--ink-3);">[근태 엑셀 업로드]에서 .xlsm 파일을 올려주세요.</div>';
+    return;
+  }
+
+  metaEl.innerHTML = `최근 업로드: <b>${esc(ra.snap.fileName || '-')}</b> (${esc(ra.snap.uploadedAt || '-')}) · 엑셀 명단 <b>${ra.excelCnt}명</b> vs 시트(퇴사제외) <b>${ra.sheetActiveCnt}명</b>`;
+  sumEl.innerHTML = `
+    <span class="badge ${ra.onlySheet.length?'b-red':'b-gray'}">퇴사 의심 ${ra.onlySheet.length}명</span>
+    <span class="badge ${ra.onlyExcel.length?'b-blue':'b-gray'}">신규·누락 ${ra.onlyExcel.length}명</span>
+    <span class="badge ${ra.diffs.length?'b-amber':'b-gray'}">정보 불일치 ${ra.diffs.length}명</span>
+    <span class="badge ${ra.onLeaveNeedSync?'b-purple':'b-green'}">휴직자 시트 ${ra.onLeave.length}명${ra.onLeaveNeedSync ? ` (미반영 ${ra.onLeaveNeedSync})` : ''}</span>
+  `;
+
+  document.querySelectorAll('#ra-tab-chips .chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.rat === _rosterAuditTab);
+  });
+
+  let bulkHtml = '';
+  if (ra.diffs.length) {
+    bulkHtml += `<button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="syncAllDiffsFromExcel_()"><i data-lucide="refresh-cw"></i>정보 불일치 ${ra.diffs.length}명 일괄 반영</button>`;
+  }
+  if (ra.onLeaveNeedSync) {
+    bulkHtml += `<button type="button" class="btn btn-soft btn-xs tap" onclick="syncAllOnLeaveStatuses_()">휴직자 ${ra.onLeaveNeedSync}명 상태 일괄 동기화</button>`;
+  }
+  if (ra.ignoredCnt) {
+    bulkHtml += `<button type="button" class="btn btn-ghost btn-xs tap" onclick="resetRosterAuditIgnored_()">숨김 ${ra.ignoredCnt}건 복원</button>`;
+  }
+  actEl.innerHTML = bulkHtml;
+
+  const sections = [];
+
+  // Section 1: 퇴사 의심 (시트에만 있음)
+  if (_rosterAuditTab === 'ALL' || _rosterAuditTab === 'ONLY_SHEET') {
+    if (ra.onlySheet.length) {
+      sections.push(`
+        <div style="font-size:13.5px; font-weight:800; color:var(--red); margin-bottom:8px;">1. 시트에만 있고 엑셀 [명단]에 없음 — 퇴사 · 휴직 의심 (${ra.onlySheet.length}명)</div>
+        ${ra.onlySheet.map(x => `
+          <div class="req-row" style="border-left:4px solid var(--red);">
+            <div class="req-info">
+              <div class="req-meta">
+                <span class="badge b-red">엑셀 명단 없음</span>
+                <span class="req-who">${esc(x.dept)} · ${esc(x.name)}</span>
+                <span class="badge ${empStatusBadgeCls_(x.status)}">현재: ${esc(x.status)}</span>
+                ${x.inOnLeave ? '<span class="badge b-purple">휴직자 시트 포함</span>' : ''}
+              </div>
+              <div class="req-sub">고용형태: ${esc(x.empType || '-')} · 직급: ${esc(x.pos || '-')} · 사번: ${esc(x.code || '-')}</div>
+            </div>
+            <div class="req-btns">
+              <button type="button" class="btn btn-danger-soft btn-xs tap" onclick="quickChangeEmpStatus_('${esc(x.name)}','퇴사')">퇴사 처리</button>
+              <button type="button" class="btn btn-amber-soft btn-xs tap" onclick="quickChangeEmpStatus_('${esc(x.name)}','퇴사예정')">퇴사예정</button>
+              <button type="button" class="btn btn-soft btn-xs tap" onclick="quickChangeEmpStatus_('${esc(x.name)}','휴직')">휴직 처리</button>
+              <button type="button" class="btn btn-ghost btn-xs tap" onclick="ignoreRosterAuditItem_('${esc(x.key)}','${esc(x.name)}')">무시</button>
+            </div>
+          </div>
+        `).join('')}
+      `);
+    } else if (_rosterAuditTab === 'ONLY_SHEET') {
+      sections.push('<div style="text-align:center; padding:24px; color:var(--green); font-weight:700;">✓ 퇴사 의심 인원이 없습니다.</div>');
+    }
+  }
+
+  // Section 2: 신규/누락 의심 (엑셀에만 있음)
+  if (_rosterAuditTab === 'ALL' || _rosterAuditTab === 'ONLY_EXCEL') {
+    if (ra.onlyExcel.length) {
+      sections.push(`
+        <div style="font-size:13.5px; font-weight:800; color:var(--primary); margin:12px 0 8px;">2. 엑셀 [명단]에만 있고 시트에 없음 — 신규 입사 · 중복 의심 (${ra.onlyExcel.length}명)</div>
+        ${ra.onlyExcel.map(x => `
+          <div class="req-row" style="border-left:4px solid var(--primary);">
+            <div class="req-info">
+              <div class="req-meta">
+                <span class="badge b-blue">엑셀에만 있음</span>
+                <span class="req-who">${esc(x.dept)} · ${esc(x.name)}</span>
+                ${x.wasRetired ? '<span class="badge b-amber">시트상 퇴사 상태</span>' : ''}
+                ${x.dupCodeOf ? `<span class="badge b-red">⚠ 사번 중복 의심 (기존: ${esc(x.dupCodeOf)})</span>` : ''}
+              </div>
+              <div class="req-sub">고용형태: ${esc(x.empType || '-')} · 직급: ${esc(x.pos || '-')} · 사번: ${esc(x.code || '-')}</div>
+            </div>
+            <div class="req-btns">
+              ${x.wasRetired
+                ? `<button type="button" class="btn btn-green btn-xs tap tap-light" onclick="quickChangeEmpStatus_('${esc(x.name)}','재직')">재직 복구</button>`
+                : `<button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openEmpModalFromExcel_('${esc(x.name)}')">신규 등록</button>`}
+              <button type="button" class="btn btn-ghost btn-xs tap" onclick="ignoreRosterAuditItem_('${esc(x.key)}','${esc(x.name)}')">무시</button>
+            </div>
+          </div>
+        `).join('')}
+      `);
+    } else if (_rosterAuditTab === 'ONLY_EXCEL') {
+      sections.push('<div style="text-align:center; padding:24px; color:var(--green); font-weight:700;">✓ 신규·누락 의심 인원이 없습니다.</div>');
+    }
+  }
+
+  // Section 3: 정보 불일치 (부서 · 고용형태 · 직급 · 사번)
+  if (_rosterAuditTab === 'ALL' || _rosterAuditTab === 'DIFF') {
+    if (ra.diffs.length) {
+      sections.push(`
+        <div style="font-size:13.5px; font-weight:800; color:var(--amber); margin:12px 0 8px;">3. 부서 · 고용형태 · 직급 · 사번 불일치 (${ra.diffs.length}명)</div>
+        ${ra.diffs.map(item => `
+          <div class="req-row" style="border-left:4px solid #F59E0B;">
+            <div class="req-info">
+              <div class="req-meta">
+                <span class="req-who">${esc(item.sheetDept)} · ${esc(item.name)}</span>
+                ${item.changes.map(ch => `<span class="ra-diff-tag">${esc(ch.label)}: ${esc(ch.sheetVal)} → <b>${esc(ch.excelVal)}</b></span>`).join('')}
+              </div>
+            </div>
+            <div class="req-btns">
+              <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="syncSingleDiffFromExcel_('${esc(item.name)}')">엑셀 기준 반영</button>
+              <button type="button" class="btn btn-ghost btn-xs tap" onclick="ignoreRosterAuditItem_('${esc(item.key)}','${esc(item.name)}')">무시</button>
+            </div>
+          </div>
+        `).join('')}
+      `);
+    } else if (_rosterAuditTab === 'DIFF') {
+      sections.push('<div style="text-align:center; padding:24px; color:var(--green); font-weight:700;">✓ 부서·고용형태·직급·사번 불일치 인원이 없습니다.</div>');
+    }
+  }
+
+  // Section 4: 휴직자 시트 연동 현황
+  if (_rosterAuditTab === 'ALL' || _rosterAuditTab === 'ON_LEAVE') {
+    if (ra.onLeave.length) {
+      sections.push(`
+        <div style="font-size:13.5px; font-weight:800; color:var(--purple); margin:12px 0 8px;">4. 엑셀 [휴직자] 시트 연동 현황 (${ra.onLeave.length}명 · 미출근 알람 자동 제외)</div>
+        ${ra.onLeave.map(h => `
+          <div class="req-row" style="border-left:4px solid var(--purple);">
+            <div class="req-info">
+              <div class="req-meta">
+                <span class="badge b-purple">휴직자 시트</span>
+                <span class="req-who">${esc(h.dept)} · ${esc(h.name)}</span>
+                <span class="badge ${empStatusBadgeCls_(h.sheetStatus)}">시트 상태: ${esc(h.sheetStatus)}</span>
+                ${h.isActiveNow ? '<span class="badge b-blue">현재 휴직 기간</span>' : '<span class="badge b-gray">기간 외</span>'}
+              </div>
+              <div class="req-sub">기간: <b>${esc(h.start)} ~ ${esc(h.end)}</b>${h.memo ? ` · 메모: ${esc(h.memo)}` : ''}</div>
+            </div>
+            <div class="req-btns">
+              ${h.needSync
+                ? `<button type="button" class="btn btn-soft btn-xs tap" onclick="quickChangeEmpStatus_('${esc(h.name)}','휴직')">시트 [휴직] 반영</button>`
+                : (h.sheetStatus === '휴직' && !h.isActiveNow
+                    ? `<button type="button" class="btn btn-green btn-xs tap tap-light" onclick="quickChangeEmpStatus_('${esc(h.name)}','재직')">복직(재직) 처리</button>`
+                    : '<span class="badge b-green">동기화 완료</span>')}
+            </div>
+          </div>
+        `).join('')}
+      `);
+    } else if (_rosterAuditTab === 'ON_LEAVE') {
+      sections.push('<div style="text-align:center; padding:24px; color:var(--ink-3); font-size:13px;">엑셀 [휴직자] 시트에 등록된 인원이 없습니다.</div>');
+    }
+  }
+
+  bodyEl.innerHTML = sections.length
+    ? sections.join('')
+    : '<div style="text-align:center; padding:32px; color:var(--green); font-weight:800; font-size:14px;">✓ 엑셀 [명단]·[휴직자]와 구글 시트 직원명단이 100% 일치합니다!</div>';
+  if (window.lucide) lucide.createIcons();
+}
+
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v7.4-30person-batch -->
+<!-- taerim-hr-export-v7.5-final -->
