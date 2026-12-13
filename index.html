@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림에프웰 HR 포털 v7.4 -->
+<!-- 태림에프웰 HR 포털 v7.5 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -10519,10 +10519,8 @@ function renderMealsModalBody_() {
     const lBadges = detectMealDietBadges_(m.lunch);
     const dBadges = detectMealDietBadges_(m.dinner);
     const likes = Array.isArray(app.data.mealLikes[m.date]) ? app.data.mealLikes[m.date] : [];
-    const dinners = Array.isArray(app.data.mealDinners[m.date]) ? app.data.mealDinners[m.date] : [];
     const isLiked = likes.includes(actor);
-    const isDining = dinners.includes(actor);
-    const canCheckDinner = Boolean(m.dinner && m.date >= todayIso);
+    // (석식 신청 UI는 v7.5에서 비활성화 · 추후 요청 시 toggleMealDinner_ 즉시 재연결 가능)
 
     return `
       <div class="meal-day-card ${isToday ? 'is-today' : ''}">
@@ -10532,7 +10530,6 @@ function renderMealsModalBody_() {
             ${isToday ? `<span class="badge b-blue">${esc(mt.today)}</span>` : ''}
             ${m.note ? `<span class="badge b-amber">${esc(m.note)}</span>` : ''}
           </div>
-          ${dinners.length ? `<span class="badge b-green">${esc(mt.dinnerCnt.replace('{n}', dinners.length))}</span>` : ''}
         </div>
         <div class="meal-grid-2">
           <div class="meal-slot-box">
@@ -10554,11 +10551,6 @@ function renderMealsModalBody_() {
           <button type="button" class="meal-act-btn tap ${isLiked ? 'liked' : ''}" onclick="toggleMealLike_('${esc(m.date)}')">
             <span>👍</span><span>${esc(mt.like)}</span><b>${likes.length}</b>
           </button>
-          ${canCheckDinner ? `
-            <button type="button" class="meal-act-btn tap ${isDining ? 'dining' : ''}" onclick="toggleMealDinner_('${esc(m.date)}')">
-              <span>🍽</span><span>${esc(isDining ? mt.dinnerChkOn : mt.dinnerChk)}</span>
-            </button>
-          ` : ''}
         </div>
       </div>
     `;

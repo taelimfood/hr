@@ -2737,6 +2737,94 @@
   body.dark-mode .bl-tile.selected { background: rgba(56, 189, 248, 0.18); border-color: #38BDF8; }
   body.dark-mode .bl-tile.already-full { background: #0B1220; }
 
+
+  /* ==================== v7.5: ADMIN EMPLOYEE HR DETAIL MODAL (PERSONAL WORK CAL & LEAVE VIEW) ==================== */
+  .eh-header-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 13px 15px; border-radius: 14px; background: var(--surface-sub); border: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .eh-kpi-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .eh-kpi-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 12px; }
+  @media (max-width: 560px) { .eh-kpi-4 { grid-template-columns: repeat(2, 1fr); } }
+  .eh-kpi {
+    background: var(--surface-sub); border: 1px solid var(--line); border-radius: 13px;
+    padding: 11px 12px; text-align: center;
+  }
+  .eh-kpi-l { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+  .eh-kpi-v { font-size: 18px; font-weight: 800; color: var(--ink); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .eh-cal-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .eh-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+  .eh-cal-h { font-size: 11.5px; font-weight: 800; color: var(--ink-3); padding: 4px 0 6px; }
+  .eh-cal-h.sun { color: var(--red); }
+  .eh-cal-h.sat { color: var(--primary); }
+  .eh-cal-c {
+    min-height: 54px; border-radius: 10px; background: var(--surface-sub); border: 1.5px solid transparent;
+    padding: 4px 3px; display: flex; flex-direction: column; justify-content: space-between;
+    cursor: pointer; transition: all 0.14s ease;
+  }
+  .eh-cal-c:hover { border-color: #93C5FD; }
+  .eh-cal-c.empty { background: transparent; cursor: default; pointer-events: none; }
+  .eh-cal-c.selected { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 2px 8px rgba(1,104,183,0.16); }
+  .eh-cal-d { font-size: 11.5px; font-weight: 800; text-align: left; padding-left: 3px; }
+  .eh-cal-t { font-size: 10.5px; font-weight: 800; padding: 2px 3px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .eh-ct-n { background: var(--primary-soft); color: var(--primary); }
+  .eh-ct-o { background: var(--amber-soft); color: var(--amber); }
+  .eh-ct-h { background: var(--green-soft); color: var(--green); }
+  .eh-ct-l { background: var(--purple-soft); color: var(--purple); }
+  .eh-ct-q { background: var(--teal-soft); color: var(--teal); }
+  .eh-ct-w { background: var(--red-soft); color: var(--red); }
+  .eh-cal-legend {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px;
+    margin-top: 10px; padding: 7px 10px; border-radius: 10px; background: var(--surface-sub);
+    font-size: 11.5px; font-weight: 700; color: var(--ink-2);
+  }
+  .eh-leg-item { display: inline-flex; align-items: center; gap: 4px; }
+  .eh-leg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .eh-day-card {
+    margin-top: 12px; padding: 13px 15px; border-radius: 14px; background: var(--surface-sub); border: 1px solid var(--line);
+  }
+  .eh-dd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .eh-dd-item { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; text-align: center; }
+  .eh-dd-l { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+  .eh-dd-v { font-size: 13.5px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+  .eh-wk-row { margin-bottom: 10px; }
+  .eh-wk-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--ink-2); }
+  .eh-wk-bar { position: relative; height: 11px; background: var(--bg); border-radius: 999px; overflow: hidden; display: flex; }
+  .eh-wk-n { background: var(--primary); }
+  .eh-wk-o { background: #F59E0B; }
+  .eh-wk-h { background: #10B981; }
+  .eh-wk-lim { position: absolute; left: 86.6%; top: 0; bottom: 0; width: 2px; background: var(--red); }
+  .eh-gauge-track { position: relative; height: 11px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 10px 0 7px; }
+  .eh-gauge-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), #0A8754); transition: width 0.4s var(--spring); }
+  .eh-gauge-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--red); }
+  .eh-lv-list {
+    border: 1px solid var(--line); border-radius: 14px; padding: 4px 14px; background: var(--surface);
+    max-height: 300px; overflow-y: auto;
+  }
+  .eh-lv-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 10px 2px; border-bottom: 1px solid var(--bg); font-size: 13px;
+  }
+  .eh-lv-item:last-child { border-bottom: none; }
+  .eh-meal-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 9px 13px; border-radius: 12px; background: var(--surface-sub); border: 1px solid var(--line);
+    margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: var(--ink-2);
+  }
+  .emp-name-link {
+    background: none; border: none; padding: 0; font: inherit; font-weight: 800; color: var(--ink);
+    cursor: pointer; text-decoration: underline; text-decoration-color: rgba(1,104,183,0.35); text-underline-offset: 3px;
+  }
+  .emp-name-link:hover { color: var(--primary); text-decoration-color: var(--primary); }
+  .lc-pill.p-excel { border-left: 2.5px solid #0A8754; }
+  body.dark-mode .eh-cal-c { background: #17233B; }
+  body.dark-mode .eh-cal-c.selected { background: rgba(56,189,248,0.2); border-color: #38BDF8; }
+  body.dark-mode .eh-dd-item, body.dark-mode .eh-lv-list { background: #111A2E; border-color: #2A3B58; }
+
 </style>
 </head>
 <body class="adm-splash-active sync-booting">
@@ -3026,7 +3114,7 @@
         <i data-lucide="calendar-days"></i><span>월간 휴가 달력</span>
       </button>
       <button type="button" class="sb-item" data-panel="panel-employees" onclick="openPanel('panel-employees', this)">
-        <i data-lucide="users"></i><span>직원 · 연차 관리</span>
+        <i data-lucide="users"></i><span>직원 · 연차 · 근태 관리</span>
       </button>
       <button type="button" class="sb-item" data-panel="panel-upload" onclick="openPanel('panel-upload', this)">
         <i data-lucide="file-spreadsheet"></i><span>근태 엑셀 업로드</span>
@@ -3333,7 +3421,7 @@
                 <option value="ALL">전체</option>
                 <option value="퇴사">퇴사자</option>
               </select>
-              <input type="text" id="emp-search" placeholder="이름 · 사번 검색" oninput="_debounceAdm('emp', renderEmployeesPanel, 180)" style="width:170px; padding:8px 12px; font-size:13px;">
+              <input type="text" id="emp-search" placeholder="이름 · 사번 · 부서 검색 (이름 클릭 시 근태달력)" oninput="_debounceAdm('emp', renderEmployeesPanel, 180)" style="width:170px; padding:8px 12px; font-size:13px;">
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-amber-soft btn-sm tap" onclick="copyLowRateList()">
@@ -3525,15 +3613,11 @@
             <div id="meal-excel-res" style="display:none; margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--green-soft); color:var(--green); font-size:12.5px; font-weight:700;"></div>
           </div>
 
-          <!-- Right: Original Photo + Quick Paste + Dinner Headcount -->
+          <!-- Right: Original Photo + Quick Paste (석식 신청 UI는 v7.5에서 비활성화 · 추후 요청 시 즉시 복구 가능) -->
           <div class="card">
             <div class="card-head">
-              <div class="card-title"><i data-lucide="image"></i><span>원본 식단 사진 & 오늘 석식 신청 현황</span></div>
-              <button type="button" class="btn btn-outline btn-xs tap" onclick="copyTodayDinnerList()">
-                <i data-lucide="copy"></i><span>오늘 석식 명단 복사</span>
-              </button>
+              <div class="card-title"><i data-lucide="image"></i><span>원본 식단 사진 & 텍스트 빠른 붙여넣기</span></div>
             </div>
-            <div id="meal-dinner-today-box" style="padding:11px 13px; border-radius:12px; background:var(--surface-sub); border:1px solid var(--line); margin-bottom:12px; font-size:12.5px;"></div>
             <div class="field" style="margin-bottom:10px;">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
                 <label style="margin:0;">식단표 원본 이미지 (선택 · 직원 팝업에 [원본 사진] 버튼 표시)</label>
@@ -3579,7 +3663,6 @@
                   <th style="text-align:left;">🌙 석식</th>
                   <th>비고</th>
                   <th>👍 좋아요</th>
-                  <th>🍽 석식신청</th>
                   <th>관리</th>
                 </tr>
               </thead>
@@ -4671,7 +4754,7 @@
             <li><b>반장 등록 (중간관리자 지정):</b> <b>[시스템 설정] → [부서/반별 반장 등록 · PIN 관리]</b>에서 부서별 반장 실명을 등록합니다. 반장이 없는 부서는 <b>인사총무팀이 반장 역할을 자동 대행</b>합니다.</li>
             <li><b>반장 비밀번호(반별 PIN) 설정·초기화:</b> 같은 카드 오른쪽 <b>② 반별 전용 PIN 잠금</b>에서 부서별 4~6자리 숫자를 저장합니다. 분실 시 파란색 배지 옆 <b>× 버튼</b>을 누르거나 빈칸으로 저장하면 즉시 초기화(잠금 해제)됩니다.</li>
             <li><b>인사총무팀 관리자 비밀번호:</b> <b>[시스템 설정] → [구글 시트 연동 & 보안]</b>에서 변경합니다. (초기값 <code>0000</code> · 구글 시트 <code>설정</code> 탭에 저장)</li>
-            <li><b>직원 비밀번호 초기화:</b> 직원이 개인 비밀번호를 분실하면 <b>[직원 · 연차 관리]</b>에서 해당 직원 <b>[수정] → [비밀번호 초기화 (생년월일 복구)]</b>를 누르세요.</li>
+            <li><b>직원 비밀번호 초기화:</b> 직원이 개인 비밀번호를 분실하면 <b>[직원 · 연차 · 근태 관리]</b>에서 해당 직원 <b>[수정] → [비밀번호 초기화 (생년월일 복구)]</b>를 누르세요.</li>
           </ul>
         </div>
       </details>
@@ -4897,6 +4980,32 @@
         <button type="button" class="btn tap tap-light" style="flex:1.6; background:var(--red); color:#fff;" onclick="confirmRejectAction_()">반려 확정</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ==================== v7.5: EMPLOYEE PERSONAL WORK CALENDAR & LEAVE DETAIL MODAL ==================== -->
+<div class="modal-mask" id="modal-emp-hr" onclick="if(event.target===this) closeModal('modal-emp-hr')">
+  <div class="modal-box" style="max-width:720px;">
+    <div class="modal-head" style="margin-bottom:12px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:8px;">
+        <i data-lucide="calendar-clock" style="width:19px;height:19px;color:var(--primary);"></i>
+        <span id="eh-modal-title">직원 개인 근태 · 연차 상세</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-emp-hr')"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="eh-header-card" id="eh-emp-header"></div>
+
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+      <div class="seg-wrap" id="eh-sub-seg">
+        <button type="button" class="seg-btn active tap" id="eh-seg-work" onclick="switchEmpHrTab_('work')">📅 근무 달력</button>
+        <button type="button" class="seg-btn tap" id="eh-seg-leave" onclick="switchEmpHrTab_('leave')">🌿 연차 현황 · 세부내역</button>
+      </div>
+      <div id="eh-quick-actions" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+    </div>
+
+    <div id="eh-work-pane"></div>
+    <div id="eh-leave-pane" style="display:none;"></div>
   </div>
 </div>
 
@@ -6706,6 +6815,7 @@ function renderLeaderEmpRoster_() {
                 <td style="font-size:12px;">${esc(ph)}</td>
                 <td>
                   <div style="display:inline-flex; gap:4px;">
+                    <button type="button" class="btn btn-outline btn-xs tap" onclick="openEmpHrDetailModal('${esc(e[1])}')">근태·연차</button>
                     <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openProxyLeaveForMember_('${esc(e[1])}')">대리연차</button>
                     <button type="button" class="btn btn-soft btn-xs tap" onclick="sendEmpLeaveSms('${esc(e[1])}')">문자</button>
                   </div>
@@ -6733,7 +6843,7 @@ const PANEL_TITLES = {
   'panel-overview': '대시보드',
   'panel-requests': '결재 · 지급 관리',
   'panel-leave-cal': '월간 휴가 달력',
-  'panel-employees': '직원 · 연차 관리',
+  'panel-employees': '직원 · 연차 · 근태 관리',
   'panel-upload': '근태 엑셀 업로드',
   'panel-overtime': '주 52시간 관리',
   'panel-notices': '공지사항 관리',
@@ -9757,6 +9867,7 @@ async function approveAllPendingAdminForce() {
 
 // ==================== v4.8: MONTHLY LEAVE CALENDAR (ADMIN & TEAM LEADER) ====================
 function shiftLeaveCalMonth(delta) {
+  app._leaveCalManual = true;
   const nd = new Date(app.leaveCalYear, app.leaveCalMonth - 1 + delta, 1);
   app.leaveCalYear = nd.getFullYear();
   app.leaveCalMonth = nd.getMonth() + 1;
@@ -9765,6 +9876,7 @@ function shiftLeaveCalMonth(delta) {
 }
 
 function resetLeaveCalToday() {
+  app._leaveCalManual = true;
   const d = new Date();
   app.leaveCalYear = d.getFullYear();
   app.leaveCalMonth = d.getMonth() + 1;
@@ -9778,32 +9890,125 @@ function selectLeaveCalDate(ds) {
 }
 
 function buildLeaveCalendarData(yr, mo, deptFilter) {
-  const ymPrefix = `${yr}-${String(mo).padStart(2, '0')}-`;
+  const ym = `${yr}-${String(mo).padStart(2, '0')}`;
+  const ymPrefix = `${ym}-`;
   const byDate = {};
-  let cntFull = 0, cntHalf = 0, cntQtr = 0, cntWait = 0;
+  const seenKey = new Set();
+  let cntFull = 0, cntHalf = 0, cntQtr = 0, cntWait = 0, cntPortal = 0, cntExcel = 0;
   const uniquePeople = new Set();
 
+  // 1) 모바일 포털 연차·반차·반반차 신청 (반려 건 제외)
   (app.data.requests || []).forEach(r => {
-    if (r.kind !== 'LEAVE') return;
+    if (r.kind !== 'LEAVE' || r.rejected) return;
     if (deptFilter && deptFilter !== 'ALL' && r.dept !== deptFilter) return;
     const dates = expandAdminLeaveDates(r.date);
     dates.forEach(ds => {
       if (!ds.startsWith(ymPrefix)) return;
       if (!byDate[ds]) byDate[ds] = [];
-      byDate[ds].push(r);
+      byDate[ds].push(Object.assign({}, r, { _src: 'PORTAL' }));
+      seenKey.add(`${r.name}|${ds}`);
       uniquePeople.add(r.name);
       const tp = String(r.leaveType || '연차');
       if (tp.includes('반반차')) cntQtr++;
       else if (tp.includes('반차')) cntHalf++;
       else cntFull++;
+      cntPortal++;
       if (!r.adminOk) cntWait++;
     });
   });
 
-  return { byDate, uniqueCount: uniquePeople.size, cntFull, cntHalf, cntQtr, cntWait };
+  // 2) 엑셀 근태데이터(근태일보)에 반영된 연차·반차·반반차 합산 (모바일 중복 제외)
+  const empByName = {};
+  (app.data.allEmployees || app.data.employees || []).forEach(e => { empByName[e[1]] = e; });
+  const monthRecs = getAdminRecordsForYm(ym) || {};
+  Object.keys(monthRecs).forEach(nm => {
+    const emp = empByName[nm];
+    const dept = (emp && emp[2]) ? emp[2] : '미지정';
+    const code = (emp && emp[0]) ? emp[0] : '';
+    if (deptFilter && deptFilter !== 'ALL' && dept !== deptFilter) return;
+    (monthRecs[nm] || []).forEach(rec => {
+      const lvH = Number(rec && rec[6] || 0);
+      const dn = Number(rec && rec[0] || 0);
+      if (lvH <= 0 || dn <= 0) return;
+      const ds = `${ymPrefix}${String(dn).padStart(2, '0')}`;
+      if (seenKey.has(`${nm}|${ds}`)) return;
+      seenKey.add(`${nm}|${ds}`);
+      let leaveType = '연차', days = 1.0;
+      if (lvH >= 8) { leaveType = '연차'; days = 1.0; cntFull++; }
+      else if (lvH >= 4) { leaveType = '반차'; days = 0.5; cntHalf++; }
+      else { leaveType = '반반차'; days = 0.25; cntQtr++; }
+      if (!byDate[ds]) byDate[ds] = [];
+      byDate[ds].push({
+        id: `EX-${yr}${String(mo).padStart(2,'0')}${String(dn).padStart(2,'0')}-${nm}`,
+        kind: 'LEAVE',
+        _src: 'EXCEL',
+        dept,
+        code,
+        name: nm,
+        date: ds,
+        leaveType,
+        days,
+        timeSlot: '',
+        inS: String(rec[1] || '').trim(),
+        outS: String(rec[2] || '').trim(),
+        totH: Number(rec[3] || 0),
+        reason: String(rec[10] || rec[7] || '엑셀 근태일보 반영').trim(),
+        adminOk: true,
+        leaderOk: true
+      });
+      uniquePeople.add(nm);
+      cntExcel++;
+    });
+  });
+
+  return { byDate, uniqueCount: uniquePeople.size, cntFull, cntHalf, cntQtr, cntWait, cntPortal, cntExcel };
+}
+
+function buildExcelLeaveCalRowHTML_(r) {
+  const tp = String(r.leaveType || '연차');
+  const tpCls = tp.includes('반반차') ? 'b-teal' : (tp.includes('반차') ? 'b-amber' : 'b-blue');
+  const workTxt = (r.inS || r.outS || r.totH > 0)
+    ? ` · 근무 ${esc(r.inS || '-')}~${esc(r.outS || '-')} (${Number(r.totH || 0).toFixed(1)}h)`
+    : '';
+  return `
+    <div class="req-row" style="border-left:4px solid var(--green);">
+      <div class="req-info">
+        <div class="req-meta">
+          <span class="badge ${tpCls}">${esc(tp)}</span>
+          <span class="req-who">${esc(r.dept)} · ${esc(r.name)}</span>
+          <span class="badge b-green">엑셀 근태반영</span>
+          <span class="badge b-gray">모바일 신청 없음</span>
+        </div>
+        <div class="req-desc">${esc(r.date)} · ${fmtDays(r.days)}일${workTxt}${r.reason ? ' — ' + esc(r.reason) : ''}</div>
+      </div>
+      <div class="req-btns">
+        <button type="button" class="btn btn-soft btn-xs tap" onclick="openEmpHrDetailModal('${esc(r.name)}','work')"><i data-lucide="calendar-clock"></i>근태·연차 보기</button>
+        <button type="button" class="btn btn-outline btn-xs tap" onclick="openProxyLeaveModal('${esc(r.dept)}','${esc(r.name)}','${esc(r.date)}')"><i data-lucide="pen-tool"></i>대리등록(서명)</button>
+      </div>
+    </div>
+  `;
 }
 
 function renderLeaveCalInto(gridId, summaryId, detailId, titleId, deptFilter, mode) {
+  // 최초 진입 시 현재 월에 휴가 데이터가 전혀 없고 최신 업로드 근태월에 데이터가 있으면 자동 맞춤
+  if (!app._leaveCalManual) {
+    const curCheck = buildLeaveCalendarData(app.leaveCalYear, app.leaveCalMonth, deptFilter);
+    if (curCheck.uniqueCount === 0) {
+      const actYm = getAdminActiveYm();
+      if (actYm) {
+        const [ay, am] = actYm.split('-').map(Number);
+        if (ay && am && (ay !== app.leaveCalYear || am !== app.leaveCalMonth)) {
+          const actCheck = buildLeaveCalendarData(ay, am, deptFilter);
+          if (actCheck.uniqueCount > 0) {
+            app.leaveCalYear = ay;
+            app.leaveCalMonth = am;
+            app.leaveCalSelectedDate = '';
+          }
+        }
+      }
+    }
+  }
+
   const yr = app.leaveCalYear, mo = app.leaveCalMonth;
   if (titleId) {
     const tEl = document.getElementById(titleId);
@@ -9830,6 +10035,7 @@ function renderLeaveCalInto(gridId, summaryId, detailId, titleId, deptFilter, mo
         <span class="badge b-green">연차 ${cal.cntFull}건</span>
         <span class="badge b-amber">반차 ${cal.cntHalf}건</span>
         <span class="badge b-teal">반반차 ${cal.cntQtr}건</span>
+        <span class="badge b-gray">모바일 ${cal.cntPortal} · 엑셀 ${cal.cntExcel}</span>
         ${cal.cntWait > 0 ? `<span class="badge b-red">총무 승인대기 ${cal.cntWait}건</span>` : ''}
       `;
     }
@@ -9854,7 +10060,8 @@ function renderLeaveCalInto(gridId, summaryId, detailId, titleId, deptFilter, mo
       const tp = String(r.leaveType || '연차');
       const pCls = tp.includes('반반차') ? 'p-qtr' : (tp.includes('반차') ? 'p-half' : 'p-full');
       const shortTp = tp.includes('반반차') ? '2h' : (tp.includes('반차') ? '반' : '연');
-      return `<div class="lc-pill ${pCls}" title="${esc(r.dept)} ${esc(r.name)} (${esc(tp)})">${esc(r.name)}<span style="opacity:0.75;font-weight:600;">(${shortTp})</span></div>`;
+      const srcTag = r._src === 'EXCEL' ? ' · 엑셀반영' : '';
+      return `<div class="lc-pill ${pCls} ${r._src==='EXCEL'?'p-excel':''}" title="${esc(r.dept)} ${esc(r.name)} (${esc(tp)}${srcTag})">${esc(r.name)}<span style="opacity:0.75;font-weight:600;">(${shortTp})</span></div>`;
     }).join('') + (items.length > 3 ? `<div class="lc-more">+${items.length - 3}명 더보기</div>` : '');
 
     cells.push(`
@@ -9883,12 +10090,12 @@ function renderLeaveCalInto(gridId, summaryId, detailId, titleId, deptFilter, mo
     dEl.innerHTML = `
       <div class="lc-detail-box">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-          <div style="font-size:15px; font-weight:800; color:var(--ink);">${esc(selDs)} ${dwStr}${selHol} — 휴가 예정 <b>${selList.length}명</b></div>
+          <div style="font-size:15px; font-weight:800; color:var(--ink);">${esc(selDs)} ${dwStr}${selHol} — 휴가 <b>${selList.length}명</b></div>
           ${deptFilter !== 'ALL' ? `<span class="badge b-blue">${esc(deptFilter)}</span>` : ''}
         </div>
         ${selList.length
-          ? selList.map(r => buildRequestRowHTML(r, mode)).join('')
-          : '<div style="text-align:center; padding:20px; color:var(--ink-3); font-size:13px;">선택한 날짜에 예정된 휴가자가 없습니다.</div>'}
+          ? selList.map(r => r._src === 'EXCEL' ? buildExcelLeaveCalRowHTML_(r) : buildRequestRowHTML(r, mode)).join('')
+          : '<div style="text-align:center; padding:20px; color:var(--ink-3); font-size:13px;">선택한 날짜에 휴가 내역이 없습니다.</div>'}
       </div>
     `;
   }
@@ -10264,7 +10471,7 @@ function renderEmployeesPanel() {
     return `
       <tr class="${st==='퇴사'?'retired':''}">
         <td>${esc(e[2])}</td>
-        <td><b>${esc(e[1])}</b>${getLeaderDeptsForEmp(e[1]).length ? ' <span class="badge b-green" style="font-size:10.5px;padding:1px 6px;">반장</span>' : ''}</td>
+        <td><button type="button" class="emp-name-link" onclick="openEmpHrDetailModal('${esc(e[1])}')" title="클릭하여 개인 근무 달력 · 연차 세부내역 보기">${esc(e[1])}</button>${isMgrEmp_(e) ? ' <span class="badge b-purple" style="font-size:10px;padding:1px 5px;">관리직</span>' : ''}${getLeaderDeptsForEmp(e[1]).length ? ' <span class="badge b-green" style="font-size:10px;padding:1px 5px;">반장</span>' : ''}</td>
         <td>${esc(e[0] || '-')}</td>
         <td>${esc(e[5])}</td>
         <td>${tenureTxt}</td>
@@ -10276,6 +10483,7 @@ function renderEmployeesPanel() {
         <td><span class="badge ${st==='재직'?'b-green':'b-gray'}">${esc(st)}</span></td>
         <td>
           <div style="display:inline-flex; gap:4px; align-items:center;">
+            <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openEmpHrDetailModal('${esc(e[1])}')" title="개인 근무 달력 및 연차 세부내역 보기">근태·연차</button>
             <button type="button" class="btn btn-soft btn-xs tap" onclick="sendEmpLeaveSms('${esc(e[1])}')" title="${e[10] ? esc(formatPhoneDisplay_(e[10])) : '연락처 미등록'}">문자</button>
             <button type="button" class="btn btn-outline btn-xs tap" onclick="openEmpModal('${esc(e[1])}')">수정</button>
           </div>
@@ -12474,7 +12682,7 @@ function renderMealsPanel() {
   hydrateAdmMealsFromLocal_();
   const meals = (app.data.meals || []).slice().sort((a, b) => a.date.localeCompare(b.date));
   const todayIso = admIsoOffset_(new Date(), 0);
-  const todayDinners = Array.isArray(app.data.mealDinners[todayIso]) ? app.data.mealDinners[todayIso] : [];
+  const hasPhoto = Boolean(app.data.mealMeta && String(app.data.mealMeta.photoUrl || '').trim());
   const totalLikes = Object.values(app.data.mealLikes || {}).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
   const dows = ['일','월','화','수','목','금','토'];
 
@@ -12482,17 +12690,10 @@ function renderMealsPanel() {
   if (kpiEl) {
     kpiEl.innerHTML = `
       <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">등록된 식단 일수</span><span class="kpi-ic sq-blue"><i data-lucide="calendar-days"></i></span></div><div class="kpi-val">${meals.length}일</div><div class="kpi-sub">이번 주 · 다음 주 포함</div></div>
-      <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">오늘 석식 신청 인원</span><span class="kpi-ic sq-green"><i data-lucide="utensils"></i></span></div><div class="kpi-val" style="color:var(--green);">${todayDinners.length}명</div><div class="kpi-sub">${esc(todayIso)} 기준</div></div>
+      <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">원본 식단 사진</span><span class="kpi-ic sq-green"><i data-lucide="image"></i></span></div><div class="kpi-val" style="font-size:20px; padding-top:3px; color:${hasPhoto?'var(--green)':'var(--ink-3)'};">${hasPhoto ? '등록됨' : '미등록'}</div><div class="kpi-sub">${hasPhoto ? '직원 팝업에 [원본 사진] 표시' : '필요 시 사진 첨부'}</div></div>
       <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">누적 식단 좋아요</span><span class="kpi-ic sq-amber"><i data-lucide="thumbs-up"></i></span></div><div class="kpi-val" style="color:var(--amber);">${totalLikes}개</div><div class="kpi-sub">직원 선호도 반응</div></div>
       <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">마지막 업데이트</span><span class="kpi-ic sq-teal"><i data-lucide="clock"></i></span></div><div class="kpi-val" style="font-size:17px; padding-top:5px;">${esc((app.data.mealMeta && app.data.mealMeta.updatedAt) ? app.data.mealMeta.updatedAt.slice(5, 16) : '샘플')}</div><div class="kpi-sub">엑셀 업로드 시 자동 덮어쓰기</div></div>
     `;
-  }
-
-  const dinBox = document.getElementById('meal-dinner-today-box');
-  if (dinBox) {
-    dinBox.innerHTML = todayDinners.length
-      ? `<b>🍽 오늘(${todayIso}) 석식 신청 (${todayDinners.length}명):</b> <span style="color:var(--ink-2);">${esc(todayDinners.join(', '))}</span>`
-      : `<span style="color:var(--ink-3);">오늘(${todayIso}) 아직 석식 신청자가 없습니다. 직원이 포털 식단 팝업에서 <b>[석식 먹을게요]</b>를 누르면 실시간 집계됩니다.</span>`;
   }
 
   const pInp = document.getElementById('meal-photo-url');
@@ -12501,7 +12702,7 @@ function renderMealsPanel() {
   const tbody = document.getElementById('meal-adm-tbody');
   if (!tbody) return;
   if (!meals.length) {
-    tbody.innerHTML = '<tr><td colspan="7" style="padding:28px; color:var(--ink-3);">등록된 식단이 없습니다. 상단에서 식단 엑셀을 업로드해 주세요.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" style="padding:28px; color:var(--ink-3);">등록된 식단이 없습니다. 상단에서 식단 엑셀을 업로드해 주세요.</td></tr>';
     return;
   }
   tbody.innerHTML = meals.map(m => {
@@ -12509,7 +12710,6 @@ function renderMealsPanel() {
     const dow = isNaN(dt.getTime()) ? '' : `(${dows[dt.getDay()]})`;
     const isToday = m.date === todayIso;
     const likeCnt = Array.isArray(app.data.mealLikes[m.date]) ? app.data.mealLikes[m.date].length : 0;
-    const dinArr = Array.isArray(app.data.mealDinners[m.date]) ? app.data.mealDinners[m.date] : [];
     return `
       <tr style="${isToday ? 'background:var(--primary-soft);' : ''}">
         <td><b>${esc(m.date)}</b> <span style="color:var(--ink-3);">${dow}</span> ${isToday ? '<span class="badge b-blue">오늘</span>' : ''}</td>
@@ -12517,7 +12717,6 @@ function renderMealsPanel() {
         <td style="text-align:left; white-space:normal; min-width:200px; font-size:12.5px;">${esc(m.dinner || '-')}</td>
         <td>${m.note ? `<span class="badge b-amber">${esc(m.note)}</span>` : '-'}</td>
         <td><b>${likeCnt}</b></td>
-        <td><span class="badge ${dinArr.length ? 'b-green' : 'b-gray'}" title="${esc(dinArr.join(', '))}">${dinArr.length}명</span></td>
         <td>
           <button type="button" class="btn btn-outline btn-xs tap" onclick="openMealEditModal('${esc(m.date)}')">수정</button>
           <button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteMealRow('${esc(m.date)}')">삭제</button>
@@ -13497,6 +13696,483 @@ async function applyBulkAttFix_() {
   renderBulkLeaveGrid_();
   renderCurrentShell();
   showSuccessBurst_(`${okCount}명 출근함(미태그) 일괄 처리 완료!`, `${rangeInfo.start} · 미출근 알람에서 즉시 해소되었습니다.`);
+}
+
+
+// ==================== v7.5: ADMIN EMPLOYEE PERSONAL WORK CALENDAR & LEAVE DETAIL VIEW ====================
+const empHrState_ = {
+  name: '',
+  tab: 'work',
+  ym: '',
+  selectedDay: null,
+  showTable: false,
+  leaveYearMode: 'CUR'
+};
+
+function openEmpHrDetailModal(empName, defaultTab = 'work') {
+  const all = app.data.allEmployees || app.data.employees || [];
+  const emp = all.find(e => e[1] === empName);
+  if (!emp) { showToast('직원 정보를 찾을 수 없습니다.'); return; }
+  empHrState_.name = empName;
+  empHrState_.tab = (defaultTab === 'leave' || isMgrEmp_(emp)) ? 'leave' : 'work';
+  empHrState_.ym = getAdminActiveYm();
+  empHrState_.selectedDay = null;
+  empHrState_.showTable = false;
+  empHrState_.leaveYearMode = app.empLeaveYearMode || 'CUR';
+  renderEmpHrDetailModal_();
+  openModal('modal-emp-hr');
+}
+
+function switchEmpHrTab_(tab) {
+  empHrState_.tab = (tab === 'leave') ? 'leave' : 'work';
+  renderEmpHrDetailModal_();
+}
+
+function selectEmpHrMonth_(ym) {
+  empHrState_.ym = ym;
+  empHrState_.selectedDay = null;
+  renderEmpHrDetailModal_();
+}
+
+function shiftEmpHrMonth_(delta) {
+  const cur = empHrState_.ym || getAdminActiveYm();
+  const [y, m] = cur.split('-').map(Number);
+  const nd = new Date(y, m - 1 + delta, 1);
+  empHrState_.ym = `${nd.getFullYear()}-${String(nd.getMonth() + 1).padStart(2, '0')}`;
+  empHrState_.selectedDay = null;
+  renderEmpHrDetailModal_();
+}
+
+function selectEmpHrDay_(dayNum) {
+  empHrState_.selectedDay = Number(dayNum);
+  renderEmpHrDetailModal_();
+}
+
+function toggleEmpHrDailyTable_() {
+  empHrState_.showTable = !empHrState_.showTable;
+  renderEmpHrDetailModal_();
+}
+
+function setEmpHrLeaveYr_(mode) {
+  empHrState_.leaveYearMode = (mode === 'PREV') ? 'PREV' : 'CUR';
+  renderEmpHrDetailModal_();
+}
+
+function renderEmpHrDetailModal_() {
+  const nm = empHrState_.name;
+  const all = app.data.allEmployees || app.data.employees || [];
+  const emp = all.find(e => e[1] === nm);
+  if (!emp) return;
+  const c = app.data.config || {};
+  const isMgr = isMgrEmp_(emp);
+  const st = emp[8] || '재직';
+  const ph = emp[10] ? formatPhoneDisplay_(emp[10]) : '연락처 미등록';
+
+  document.getElementById('eh-modal-title').textContent = `${emp[1]} · ${emp[2]} 개인 근태 · 연차`;
+  document.getElementById('eh-emp-header').innerHTML = `
+    <div>
+      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+        <b style="font-size:16px; color:var(--ink);">${esc(emp[1])}</b>
+        <span class="badge b-blue">${esc(emp[2] || '-')}</span>
+        ${isMgr ? '<span class="badge b-purple">관리직</span>' : `<span class="badge b-gray">${esc(emp[4] || '현장직')}</span>`}
+        <span class="badge ${st==='재직'?'b-green':'b-gray'}">${esc(st)}</span>
+      </div>
+      <div style="font-size:12px; color:var(--ink-3); margin-top:4px;">
+        사번 ${esc(emp[0] || '-')} · 직급 ${esc(emp[3] || '-')} · 입사일 ${esc(emp[5] || '-')} · ${esc(ph)}
+      </div>
+    </div>
+  `;
+
+  const qa = document.getElementById('eh-quick-actions');
+  if (qa) {
+    qa.innerHTML = `
+      <button type="button" class="btn btn-soft btn-xs tap" onclick="closeModal('modal-emp-hr'); openProxyLeaveModal('${esc(emp[2])}','${esc(emp[1])}');"><i data-lucide="phone-call"></i>대리연차</button>
+      ${app.role === 'admin' ? `<button type="button" class="btn btn-outline btn-xs tap" onclick="closeModal('modal-emp-hr'); openEmpModal('${esc(emp[1])}');"><i data-lucide="edit-3"></i>정보 수정</button>` : ''}
+    `;
+  }
+
+  document.getElementById('eh-seg-work').classList.toggle('active', empHrState_.tab === 'work');
+  document.getElementById('eh-seg-leave').classList.toggle('active', empHrState_.tab === 'leave');
+  document.getElementById('eh-work-pane').style.display = empHrState_.tab === 'work' ? 'block' : 'none';
+  document.getElementById('eh-leave-pane').style.display = empHrState_.tab === 'leave' ? 'block' : 'none';
+
+  if (empHrState_.tab === 'work') {
+    renderEmpHrWorkPane_(emp, c, isMgr);
+  } else {
+    renderEmpHrLeavePane_(emp, c);
+  }
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderEmpHrWorkPane_(emp, c, isMgr) {
+  const nm = emp[1];
+  const pane = document.getElementById('eh-work-pane');
+  const availYms = getAdminAvailableMonths().slice();
+  const now = new Date();
+  const curYm = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  if (!availYms.includes(curYm)) availYms.push(curYm);
+  if (!empHrState_.ym) empHrState_.ym = availYms[0] || curYm;
+  if (!availYms.includes(empHrState_.ym)) availYms.push(empHrState_.ym);
+  availYms.sort().reverse();
+
+  const [yr, mo] = empHrState_.ym.split('-').map(Number);
+  const daysInMo = new Date(yr, mo, 0).getDate();
+  const monthRecsMap = getAdminRecordsForYm(empHrState_.ym) || {};
+  const rawRecs = monthRecsMap[nm] || [];
+  const recMap = {};
+  let lastActiveDay = null;
+  rawRecs.forEach(r => { const dn = Number(r[0]); if (dn > 0) { recMap[dn] = r; lastActiveDay = dn; } });
+
+  // Also map mobile leave requests in this month so admin sees scheduled/approved leaves on the calendar too
+  const ymPrefix = `${yr}-${String(mo).padStart(2, '0')}-`;
+  const portalLvByDay = {};
+  (app.data.requests || []).forEach(r => {
+    if (r.kind !== 'LEAVE' || r.rejected || r.name !== nm) return;
+    expandAdminLeaveDates(r.date).forEach(ds => {
+      if (ds.startsWith(ymPrefix)) {
+        const dn = Number(ds.slice(8, 10));
+        if (dn > 0) { portalLvByDay[dn] = r; if (!lastActiveDay) lastActiveDay = dn; }
+      }
+    });
+  });
+
+  if (!empHrState_.selectedDay || empHrState_.selectedDay > daysInMo) {
+    empHrState_.selectedDay = lastActiveDay || 1;
+  }
+
+  const hols = (c && c.holidays) || DEFAULT_KR_HOLIDAYS;
+  const dows = ['일','월','화','수','목','금','토'];
+  const firstDow = new Date(yr, mo - 1, 1).getDay();
+  let wDays = 0, totH = 0, otH = 0, lunchCnt = 0, dinnerCnt = 0;
+  const weeks = {}, cells = [], dRows = [];
+
+  for (let i = 0; i < firstDow; i++) cells.push('<div class="eh-cal-c empty"></div>');
+
+  for (let d = 1; d <= daysInMo; d++) {
+    const dow = new Date(yr, mo - 1, d).getDay();
+    const ds = `${ymPrefix}${String(d).padStart(2, '0')}`;
+    const isHol = Boolean(hols[ds]);
+    const isOff = dow === 0 || dow === 6 || isHol;
+    const r = recMap[d];
+    const pLv = portalLvByDay[d];
+
+    let inS = '', outS = '', tot = 0, ot = 0, lv = 0, stStr = '', noteStr = '';
+    if (r) {
+      inS = r[1] || ''; outS = r[2] || ''; tot = Number(r[3] || 0); ot = Number(r[5] || 0);
+      lv = Number(r[6] || 0); stStr = r[7] || ''; noteStr = r[10] || '';
+      lunchCnt += Number(r[8] || 0); dinnerCnt += Number(r[9] || 0);
+    }
+
+    let tTxt = '', tCls = '';
+    if (lv >= 8) { tTxt = '연차'; tCls = 'eh-ct-l'; }
+    else if (lv >= 4) { tTxt = '반차'; tCls = 'eh-ct-l'; }
+    else if (lv >= 2) { tTxt = '반반차'; tCls = 'eh-ct-q'; }
+    else if (pLv) {
+      const ptp = String(pLv.leaveType || '연차');
+      if (ptp.includes('반반차')) { tTxt = '반반차'; tCls = 'eh-ct-q'; }
+      else if (ptp.includes('반차')) { tTxt = '반차'; tCls = 'eh-ct-l'; }
+      else { tTxt = '연차'; tCls = 'eh-ct-l'; }
+    }
+
+    let regP = 0, otP = 0, holP = 0;
+    if (tot > 0) {
+      wDays++; totH += tot;
+      if (isOff) { holP = tot; if (!tTxt) { tTxt = tot + 'h'; tCls = 'eh-ct-h'; } }
+      else { otP = Math.max(0, ot); regP = Math.max(0, Math.round((tot - otP) * 100) / 100); otH += otP; if (!tTxt) { tTxt = tot + 'h'; tCls = otP > 0 ? 'eh-ct-o' : 'eh-ct-n'; } }
+    } else if (stStr.includes('미태그')) {
+      tTxt = '미태그'; tCls = 'eh-ct-w';
+    } else if (isHol && !tTxt) {
+      tTxt = String(hols[ds] || '공휴일').replace(' 대체공휴일', '대체').replace(' 연휴', '').slice(0, 4);
+      tCls = 'eh-ct-w';
+    }
+
+    const wk = Math.floor((d - 1 + ((firstDow + 6) % 7)) / 7) + 1;
+    if (!weeks[wk]) weeks[wk] = { n: 0, o: 0, h: 0, t: 0 };
+    weeks[wk].n += regP; weeks[wk].o += otP; weeks[wk].h += holP; weeks[wk].t += tot;
+
+    const col = (dow === 0 || isHol) ? 'color:var(--red);' : (dow === 6 ? 'color:var(--primary);' : '');
+    cells.push(`<div class="eh-cal-c tap ${empHrState_.selectedDay===d?'selected':''}" onclick="selectEmpHrDay_(${d})"><div class="eh-cal-d" style="${col}">${d}</div>${tTxt ? `<div class="eh-cal-t ${tCls}">${esc(tTxt)}</div>` : ''}</div>`);
+
+    if (tot > 0 || lv > 0 || pLv) {
+      const lvLabel = lv >= 8 ? '연차' : (lv >= 4 ? '반차' : (lv >= 2 ? '반반차' : (pLv ? `${pLv.leaveType}(신청)` : '-')));
+      dRows.push(`<tr><td><b>${mo}/${d} (${dows[dow]})</b></td><td>${esc(inS || '-')}</td><td>${esc(outS || '-')}</td><td><b>${tot > 0 ? tot.toFixed(1) + 'h' : '-'}</b></td><td style="color:${ot > 0 ? 'var(--amber)' : 'var(--ink-3)'};">${ot > 0 ? '+' + ot.toFixed(1) + 'h' : '-'}</td><td>${esc(lvLabel)}</td><td style="font-size:11.5px;color:var(--ink-3);">${esc(noteStr || stStr || '-')}</td></tr>`);
+    }
+  }
+
+  // Selected day detail box
+  const sd = empHrState_.selectedDay;
+  const sDow = new Date(yr, mo - 1, sd).getDay();
+  const sDs = `${ymPrefix}${String(sd).padStart(2, '0')}`;
+  const sRec = recMap[sd];
+  const sPlv = portalLvByDay[sd];
+  const holName = hols[sDs] || '';
+  let dayStateBadge = '<span class="badge b-gray">기록 없음</span>';
+  let clockTxt = '-', workOtTxt = '-', mealTxt = '-', extraNote = '';
+  if (sRec) {
+    const inS = sRec[1] || '-', outS = sRec[2] || '-', tot = Number(sRec[3] || 0), ot = Number(sRec[5] || 0), lv = Number(sRec[6] || 0);
+    const lM = Number(sRec[8] || 0), dM = Number(sRec[9] || 0);
+    clockTxt = (inS !== '-' || outS !== '-') ? `${inS} ~ ${outS}` : '-';
+    workOtTxt = tot > 0 ? `${tot.toFixed(1)}h / +${ot.toFixed(1)}h` : (lv > 0 ? `연차 ${lv}h` : '-');
+    mealTxt = (lM || dM) ? `중식 ${lM} · 석식 ${dM}` : '-';
+    extraNote = sRec[10] || sRec[7] || '';
+    if (lv >= 8) dayStateBadge = '<span class="badge b-purple">연차</span>';
+    else if (lv >= 4) dayStateBadge = '<span class="badge b-purple">반차</span>';
+    else if (lv >= 2) dayStateBadge = '<span class="badge b-teal">반반차</span>';
+    else if (tot > 0) dayStateBadge = `<span class="badge ${ot>0?'b-amber':'b-blue'}">${esc(sRec[7] || '정상근무')}</span>`;
+    else if (extraNote) dayStateBadge = `<span class="badge b-red">${esc(extraNote)}</span>`;
+  } else if (sPlv) {
+    dayStateBadge = `<span class="badge b-purple">${esc(sPlv.leaveType)} (모바일 ${sPlv.adminOk?'승인':'대기'})</span>`;
+    extraNote = sPlv.reason || '';
+  } else if (holName) {
+    dayStateBadge = `<span class="badge b-red">${esc(holName)}</span>`;
+  } else if (sDow === 0 || sDow === 6) {
+    dayStateBadge = '<span class="badge b-gray">주말 휴무</span>';
+  }
+
+  const weekBarsHtml = Object.keys(weeks).sort((a, b) => Number(a) - Number(b)).map(w => {
+    const wd = weeks[w];
+    const pN = Math.min(100, (wd.n / 60) * 100);
+    const pO = Math.min(100 - pN, (wd.o / 60) * 100);
+    const pH = Math.min(100 - pN - pO, (wd.h / 60) * 100);
+    const overCls = wd.t > 52 ? 'color:var(--red);font-weight:800;' : (wd.t >= 48 ? 'color:var(--amber);font-weight:800;' : '');
+    return `
+      <div class="eh-wk-row">
+        <div class="eh-wk-top">
+          <span>${w}주차</span>
+          <span style="${overCls}">총 ${wd.t.toFixed(1)}h (연장 +${wd.o.toFixed(1)}h${wd.h > 0 ? ' · 휴일 ' + wd.h.toFixed(1) + 'h' : ''})</span>
+        </div>
+        <div class="eh-wk-bar">
+          <div class="eh-wk-n" style="width:${pN}%;"></div>
+          <div class="eh-wk-o" style="width:${pO}%;"></div>
+          <div class="eh-wk-h" style="width:${pH}%;"></div>
+          <div class="eh-wk-lim" title="주 52시간 상한"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const totalMeals = lunchCnt + dinnerCnt;
+  const mgrBanner = isMgr ? `
+    <div style="padding:11px 14px; border-radius:12px; background:var(--purple-soft); color:var(--purple); font-size:12.5px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+      <span>📋 관리직은 출퇴근 카드 없이 별도 장표로 관리됩니다. 연차 세부내역은 오른쪽 탭에서 확인하세요.</span>
+      <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="switchEmpHrTab_('leave')">연차 현황 보기</button>
+    </div>
+  ` : '';
+
+  pane.innerHTML = `
+    ${mgrBanner}
+    <div class="eh-cal-bar">
+      <div style="display:inline-flex; align-items:center; gap:6px;">
+        <button type="button" class="btn btn-outline btn-xs tap" onclick="shiftEmpHrMonth_(-1)"><i data-lucide="chevron-left"></i></button>
+        <select onchange="selectEmpHrMonth_(this.value)" style="width:auto; min-width:128px; padding:6px 10px; font-size:13.5px; font-weight:800;">
+          ${availYms.map(y => {
+            const [yy, mm] = y.split('-').map(Number);
+            const hasRec = Boolean(app.data.recordsByMonth && app.data.recordsByMonth[y] && (app.data.recordsByMonth[y][nm] || []).length);
+            return `<option value="${y}" ${y===empHrState_.ym?'selected':''}>${yy}년 ${mm}월${hasRec ? '' : ' (기록없음)'}</option>`;
+          }).join('')}
+        </select>
+        <button type="button" class="btn btn-outline btn-xs tap" onclick="shiftEmpHrMonth_(1)"><i data-lucide="chevron-right"></i></button>
+      </div>
+      <span style="font-size:12px; color:var(--ink-3); font-weight:600;">날짜를 눌러 상세 확인</span>
+    </div>
+
+    <div class="eh-kpi-3">
+      <div class="eh-kpi"><div class="eh-kpi-l">출근일수</div><div class="eh-kpi-v">${wDays}일</div></div>
+      <div class="eh-kpi"><div class="eh-kpi-l">총 근로시간</div><div class="eh-kpi-v" style="color:var(--primary);">${totH.toFixed(1)}h</div></div>
+      <div class="eh-kpi"><div class="eh-kpi-l">연장근무</div><div class="eh-kpi-v" style="color:var(--amber);">${otH.toFixed(1)}h</div></div>
+    </div>
+
+    ${totalMeals > 0 ? `
+      <div class="eh-meal-strip">
+        <span>🍽️ ${mo}월 구내식당 식수</span>
+        <span style="display:inline-flex; gap:6px;"><span class="badge b-blue">중식 ${lunchCnt}회</span><span class="badge b-amber">석식 ${dinnerCnt}회</span><span class="badge b-green">총 ${totalMeals}식</span></span>
+      </div>
+    ` : ''}
+
+    <div style="border:1px solid var(--line); border-radius:14px; padding:12px; background:var(--surface); margin-bottom:12px;">
+      <div class="eh-cal-grid">
+        ${dows.map((dw, i) => `<div class="eh-cal-h ${i===0?'sun':(i===6?'sat':'')}">${dw}</div>`).join('')}
+        ${cells.join('')}
+      </div>
+      <div class="eh-cal-legend">
+        <span class="eh-leg-item"><span class="eh-leg-dot" style="background:var(--primary);"></span>정상</span>
+        <span class="eh-leg-item"><span class="eh-leg-dot" style="background:#F59E0B;"></span>연장</span>
+        <span class="eh-leg-item"><span class="eh-leg-dot" style="background:var(--green);"></span>휴일특근</span>
+        <span class="eh-leg-item"><span class="eh-leg-dot" style="background:var(--purple);"></span>연차·반차</span>
+        <span class="eh-leg-item"><span class="eh-leg-dot" style="background:var(--teal);"></span>반반차</span>
+      </div>
+
+      <div class="eh-day-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div style="font-size:14px; font-weight:800; color:var(--ink);">${mo}월 ${sd}일 (${dows[sDow]})${holName ? ` · <span style="color:var(--red);">${esc(holName)}</span>` : ''}</div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            ${dayStateBadge}
+            <button type="button" class="btn btn-outline btn-xs tap" onclick="closeModal('modal-emp-hr'); openQuickAttFixModal('${esc(emp[2])}','${esc(nm)}','${sDs}');">미태그 정정</button>
+            <button type="button" class="btn btn-soft btn-xs tap" onclick="closeModal('modal-emp-hr'); openProxyLeaveModal('${esc(emp[2])}','${esc(nm)}','${sDs}');">연차 대리등록</button>
+          </div>
+        </div>
+        <div class="eh-dd-grid">
+          <div class="eh-dd-item"><div class="eh-dd-l">출퇴근</div><div class="eh-dd-v">${esc(clockTxt)}</div></div>
+          <div class="eh-dd-item"><div class="eh-dd-l">총근로 / 연장</div><div class="eh-dd-v">${esc(workOtTxt)}</div></div>
+          <div class="eh-dd-item"><div class="eh-dd-l">식수</div><div class="eh-dd-v">${esc(mealTxt)}</div></div>
+        </div>
+        ${extraNote ? `<div style="margin-top:8px; font-size:12px; color:var(--ink-2); font-weight:600;">비고: ${esc(extraNote)}</div>` : ''}
+      </div>
+    </div>
+
+    <div style="border:1px solid var(--line); border-radius:14px; padding:13px 15px; background:var(--surface); margin-bottom:12px;">
+      <div style="font-size:13.5px; font-weight:800; color:var(--ink); margin-bottom:10px;">주간 근로시간 (주 52시간 기준선)</div>
+      ${weekBarsHtml}
+    </div>
+
+    <button type="button" class="btn btn-outline btn-full btn-sm tap" onclick="toggleEmpHrDailyTable_()">
+      <i data-lucide="${empHrState_.showTable ? 'chevron-up' : 'chevron-down'}"></i>
+      <span>${empHrState_.showTable ? '일별 전체 기록 접기' : `일별 전체 기록 보기 (${dRows.length}일)`}</span>
+    </button>
+    ${empHrState_.showTable ? `
+      <div class="tbl-wrap" style="margin-top:10px; max-height:260px;">
+        <table>
+          <thead><tr><th>날짜</th><th>출근</th><th>퇴근</th><th>총근로</th><th>연장</th><th>연차</th><th>비고</th></tr></thead>
+          <tbody>${dRows.length ? dRows.join('') : '<tr><td colspan="7" style="padding:18px; color:var(--ink-3);">해당 월 근로 기록이 없습니다.</td></tr>'}</tbody>
+        </table>
+      </div>
+    ` : ''}
+  `;
+}
+
+function renderEmpHrLeavePane_(emp, c) {
+  const nm = emp[1];
+  const pane = document.getElementById('eh-leave-pane');
+  const curYr = Number(c.year) || 2026;
+  const prevYr = curYr - 1;
+  const isPrev = empHrState_.leaveYearMode === 'PREV';
+  const targetYr = isPrev ? prevYr : curYr;
+  const s = getEmpLeaveSummary(emp, targetYr);
+  const targetRate = Number(c.targetRate || 80);
+
+  // Build detailed leave date list mirroring index.html (Portal requests + Excel records)
+  const entries = [];
+  const seenDates = new Set();
+  (app.data.requests || []).filter(r => r.kind === 'LEAVE' && !r.rejected && r.name === nm).forEach(r => {
+    const dInYr = countAdminLeaveDaysInYear(r, targetYr);
+    const reqYr = Number(String(r.date || '').slice(0, 4)) || curYr;
+    if (dInYr <= 0 && reqYr !== targetYr) return;
+    expandAdminLeaveDates(r.date).forEach(ds => {
+      if (ds.startsWith(String(targetYr))) seenDates.add(ds.replace(/-/g, '.'));
+    });
+    const dotDate = String(r.date || '').replace(/-/g, '.');
+    seenDates.add(dotDate);
+    entries.push({
+      id: r.id,
+      date: dotDate,
+      type: r.leaveType || '연차',
+      timeSlot: r.timeSlot || '',
+      days: dInYr > 0 ? dInYr : Number(r.days || 0),
+      reason: r.reason || '',
+      state: r.adminOk ? '등록완료' : '승인대기',
+      stateCls: r.adminOk ? 'b-green' : 'b-amber',
+      hasSig: hasReqSig_(r),
+      fromRecord: false
+    });
+  });
+
+  let recLeaveDaysSum = 0;
+  const allMonthRecs = (app.data.recordsByMonth && Object.keys(app.data.recordsByMonth).length)
+    ? app.data.recordsByMonth
+    : { [`${c.workYear || curYr}-${String(c.workMonth || 12).padStart(2, '0')}`]: (app.data.records || {}) };
+  Object.keys(allMonthRecs).sort().forEach(ymKey => {
+    const [rY, rM] = ymKey.split('-').map(Number);
+    if (rY !== targetYr) return;
+    ((allMonthRecs[ymKey] && allMonthRecs[ymKey][nm]) || []).forEach(r => {
+      const lvH = Number(r[6] || 0);
+      if (lvH <= 0) return;
+      const dn = Number(r[0] || 0);
+      const dotDate = `${rY}.${String(rM).padStart(2, '0')}.${String(dn).padStart(2, '0')}`;
+      const dVal = lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25);
+      const tpStr = lvH >= 8 ? '연차' : (lvH >= 4 ? '반차' : '반반차');
+      if (!seenDates.has(dotDate)) {
+        seenDates.add(dotDate);
+        recLeaveDaysSum = round2(recLeaveDaysSum + dVal);
+        entries.push({
+          id: '',
+          date: dotDate,
+          type: tpStr,
+          timeSlot: '',
+          days: dVal,
+          reason: String(r[10] || r[7] || '').trim(),
+          state: '엑셀 근태반영',
+          stateCls: 'b-gray',
+          hasSig: false,
+          fromRecord: true
+        });
+      }
+    });
+  });
+  entries.sort((a, b) => b.date.localeCompare(a.date));
+
+  const unlistedPrior = !isPrev ? round2(Math.max(0, s.baseUsed - recLeaveDaysSum)) : 0;
+  const needed = Math.max(0, round2((s.totalDays * targetRate / 100) - s.totalUsed));
+
+  const listHtml = entries.length ? entries.map(e => {
+    const tpCls = e.type.includes('반반차') ? 'b-teal' : (e.type.includes('반차') ? 'b-amber' : 'b-green');
+    return `
+      <div class="eh-lv-item">
+        <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+          <b style="font-variant-numeric:tabular-nums; color:var(--ink);">${esc(e.date)}</b>
+          <span class="badge ${tpCls}">${esc(e.type)}${e.timeSlot ? ' ' + esc(e.timeSlot) : ''}</span>
+          ${e.reason ? `<span style="font-size:12px; color:var(--ink-3);">${esc(e.reason)}</span>` : ''}
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <b style="font-size:13px; color:var(--ink-2);">${fmtDays(e.days)}일</b>
+          <span class="badge ${e.stateCls}">${esc(e.state)}</span>
+          ${!e.fromRecord ? (e.hasSig
+            ? `<button type="button" class="btn btn-outline btn-xs tap" onclick="viewSig('${esc(e.id)}')">서명</button>`
+            : `<button type="button" class="btn btn-amber-soft btn-xs tap" onclick="openAdminPostSigModal('${esc(e.id)}')">미서명</button>`) : ''}
+        </div>
+      </div>
+    `;
+  }).join('') : `<div style="text-align:center; padding:24px; color:var(--ink-3); font-size:13px;">${targetYr}년 등록된 연차 사용 일자가 없습니다.</div>`;
+
+  pane.innerHTML = `
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <div class="chip-row">
+        <button type="button" class="chip tap ${!isPrev?'active':''}" onclick="setEmpHrLeaveYr_('CUR')">올해 (${curYr}년)</button>
+        <button type="button" class="chip tap ${isPrev?'active':''}" onclick="setEmpHrLeaveYr_('PREV')">작년 (${prevYr}년)</button>
+      </div>
+      <span style="font-size:12px; color:var(--ink-3); font-weight:600;">세부 사용 내역 <b>${entries.length}건</b></span>
+    </div>
+
+    <div class="eh-kpi-4">
+      <div class="eh-kpi"><div class="eh-kpi-l">${targetYr}년 발생</div><div class="eh-kpi-v" style="color:var(--primary);">${s.notHiredYet ? '-' : fmtDays(s.totalDays) + '일'}</div></div>
+      <div class="eh-kpi"><div class="eh-kpi-l">총 사용</div><div class="eh-kpi-v">${s.notHiredYet ? '-' : fmtDays(s.totalUsed) + '일'}</div></div>
+      <div class="eh-kpi"><div class="eh-kpi-l">${isPrev ? '미사용' : '잔여'}</div><div class="eh-kpi-v" style="color:var(--green);">${s.notHiredYet ? '-' : fmtDays(s.remain) + '일'}</div></div>
+      <div class="eh-kpi"><div class="eh-kpi-l">소진율</div><div class="eh-kpi-v" style="color:${s.rate >= targetRate ? 'var(--green)' : 'var(--amber)'};">${s.notHiredYet ? '-' : s.rate + '%'}</div></div>
+    </div>
+
+    <div style="border:1px solid var(--line); border-radius:14px; padding:13px 15px; background:var(--surface); margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:800;">
+        <span>연차 소진율</span>
+        <span class="badge b-blue">${s.rate}% (목표 ${targetRate}%)</span>
+      </div>
+      <div class="eh-gauge-track">
+        <div class="eh-gauge-fill" style="width:${Math.min(100, s.rate)}%;"></div>
+        <div class="eh-gauge-mark" style="left:${Math.min(99, targetRate)}%;"></div>
+      </div>
+      <div style="font-size:12px; color:var(--ink-2); margin-top:6px;">
+        ${s.notHiredYet
+          ? `${prevYr}년 이후 입사 (${esc(emp[5])})`
+          : `만 <b>${s.completedYears}년</b> 근속 · 차기 +1일 가산 <b>${s.nextAddYear}.01.01</b>${(!isPrev && needed > 0) ? ` · 목표 소진율까지 <b>${fmtDays(needed)}일</b> 남음` : ''}`}
+      </div>
+    </div>
+
+    <div style="font-size:13.5px; font-weight:800; color:var(--ink); margin-bottom:8px;">
+      세부 연차 사용 일자 (모바일 신청 + 엑셀 근태반영)
+    </div>
+    <div class="eh-lv-list">
+      ${listHtml}
+    </div>
+    ${unlistedPrior > 0 ? `<div style="margin-top:8px; padding:9px 12px; border-radius:10px; background:var(--green-soft); color:var(--green); font-size:12px; font-weight:700;">※ 이전 기간 일괄 반영 연차 ${fmtDays(unlistedPrior)}일 포함 (총 사용 ${fmtDays(s.totalUsed)}일)</div>` : ''}
+  `;
 }
 
 </script>
