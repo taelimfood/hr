@@ -61,7 +61,6 @@
     background-image:
       radial-gradient(at 10% 0%, rgba(186, 224, 255, 0.42) 0px, transparent 48%),
       radial-gradient(at 92% 14%, rgba(196, 242, 232, 0.34) 0px, transparent 44%);
-    background-attachment: fixed;
     color: var(--ink);
     line-height: 1.45;
     letter-spacing: -0.02em;
@@ -2069,6 +2068,7 @@
     visibility: hidden;
     pointer-events: none;
   }
+  .app-splash.hide, .app-splash.hide * { animation: none !important; }
   .splash-stage {
     position: relative;
     display: flex;
@@ -3412,7 +3412,7 @@
       <div class="form-stack">
         <div id="lv-id-guard"></div>
 
-        <input type="text" id="lv-emp-search" class="emp-quick-search" placeholder="이름 빠른 검색" oninput="quickSearchEmp('lv', this.value)">
+        <input type="text" id="lv-emp-search" class="emp-quick-search" placeholder="이름 빠른 검색" oninput="_debounceIdx('lvq', () => quickSearchEmp('lv', this.value), 160)">
 
         <div class="form-row-2">
           <div class="field"><label data-i18n="lblDept">부서</label><select id="lv-dept" onchange="onLeaveDeptChange()"></select></div>
@@ -3507,7 +3507,7 @@
       <div class="form-stack">
         <div id="uni-id-guard"></div>
 
-        <input type="text" id="uni-emp-search" class="emp-quick-search" placeholder="이름 빠른 검색" oninput="quickSearchEmp('uni', this.value)">
+        <input type="text" id="uni-emp-search" class="emp-quick-search" placeholder="이름 빠른 검색" oninput="_debounceIdx('uniq', () => quickSearchEmp('uni', this.value), 160)">
 
         <div class="form-row-2">
           <div class="field"><label data-i18n="lblDept">부서</label><select id="uni-dept" onchange="onUniDeptChange()"></select></div>
@@ -3577,7 +3577,7 @@
         <button type="button" class="chip tap" onclick="setStatusFilter('PENDING',this)" data-i18n="fPending">진행중</button>
         <button type="button" class="chip tap" onclick="setStatusFilter('DONE',this)" data-i18n="fDone">완료</button>
       </div>
-      <input type="text" id="status-search" placeholder="이름 · 부서 검색" oninput="renderStatusList()" style="padding:10px 13px; font-size:13.5px;">
+      <input type="text" id="status-search" placeholder="이름 · 부서 검색" oninput="_debounceIdx('st', () => { _statusRenderLimit = 30; renderStatusList(); }, 180)" style="padding:10px 13px; font-size:13.5px;">
     </div>
     <div id="status-list"></div>
   </section>
@@ -3732,7 +3732,7 @@
     </div>
     <div class="card-list">
       <div style="padding:12px 16px 8px;">
-        <input type="text" id="all-noti-search" placeholder="공지 제목 · 내용 검색" oninput="renderAllNoticesView()" style="padding:10px 13px; font-size:13.5px;">
+        <input type="text" id="all-noti-search" placeholder="공지 제목 · 내용 검색" oninput="_debounceIdx('nt', renderAllNoticesView, 180)" style="padding:10px 13px; font-size:13.5px;">
       </div>
       <div id="all-notice-list"></div>
     </div>
@@ -5155,6 +5155,12 @@ function L(key, vars) {
   return str;
 }
 
+const _idxDebTimers = {};
+function _debounceIdx(key, fn, wait = 180) {
+  clearTimeout(_idxDebTimers[key]);
+  _idxDebTimers[key] = setTimeout(fn, wait);
+}
+let _statusRenderLimit = 30;
 const submitLocks = {};
 function lockSubmit(key, btnId, ms = 1600) {
   if (submitLocks[key]) return false;
@@ -5913,7 +5919,7 @@ async function postToServer(payload) {
 }
 
 function saveApiUrl() {
-  const v = document.getElementById('api-url-input').value.trim();
+  const v = (document.getElementById('api-url-input')?.value || '').trim();
   if (!v || !v.startsWith('https://script.google.com/')) {
     showToast(L('invalidUrl')); return;
   }
@@ -7219,7 +7225,7 @@ function pickLeaveType(el) {
 }
 function pickChip(el, r) { document.querySelectorAll(`#${r} .chip`).forEach(c=>c.classList.remove('active')); el.classList.add('active'); }
 function setVal(id, v) { document.getElementById(id).value = v; }
-function openModal(id) { if(id==='modal-api') document.getElementById('api-url-input').value=app.apiUrl||''; document.getElementById(id).classList.add('open'); try { history.pushState({ taelimModal: id }, ''); } catch (e) {} if(window.lucide) lucide.createIcons(); }
+function openModal(id) { if(id==='modal-api') { const ai=document.getElementById('api-url-input'); if(ai) ai.value=app.apiUrl||''; } const mEl=document.getElementById(id); if(!mEl) return; mEl.classList.add('open'); try { history.pushState({ taelimModal: id }, ''); } catch (e) {} if(window.lucide) lucide.createIcons(); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); if(id==='modal-training') { stopTrWatchTimer_(); document.getElementById('mt-media').innerHTML=''; } }
 
 // ==================== LEAVE ENGINE + TEAM OVERLAP ====================
@@ -8889,6 +8895,7 @@ function setStatusFilter(f, btn) {
     return;
   }
   app.statusFilter = f;
+  _statusRenderLimit = 30;
   syncStatusChipActive();
   renderStatusList();
 }
@@ -8910,7 +8917,7 @@ function buildIdxAttFixCardHTML_(f) {
         </div>
         <span style="font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;">${esc(f.id)} · ${esc((f.createdAt||'').slice(5,16))}</span>
       </div>
-      <div class="req-sub"><b>${esc(f.date)}</b>${timeTxt ? ' · ' + esc(timeTxt) : ''} — ${esc(f.reason || '')}</div>
+      <div class="req-sub"><b>${esc(f.date)}</b>${timeTxt ? ' · ' + esc(timeTxt) : ''}${isMine && f.reason ? ' — ' + esc(f.reason) : ''}</div>
       <div class="step-track">
         <div class="st-pill done">${L('stApplied')}</div>
         <div class="st-pill ${s2Cls}">${esc(s2Txt)}</div>
@@ -8925,6 +8932,7 @@ function renderStatusList() {
   syncStatusChipActive();
   const q = (document.getElementById('status-search')?.value||'').trim().toLowerCase();
   const list = app.statusFilter === 'ATT_FIX' ? [] : app.data.requests.filter(r => {
+    if (r.kind==='CERT' && (!app.user || r.name !== app.user)) return false;
     const done = r.kind==='CERT' ? Boolean(r.adminOk) : (r.kind==='UNIFORM' ? (r.leaderOk&&r.adminOk&&r.receiptOk) : (r.leaderOk&&r.adminOk&&hasReqSig_(r)));
     if (app.statusFilter==='MY' && (!app.user || r.name !== app.user)) return false;
     if (app.statusFilter==='LEAVE' && r.kind!=='LEAVE') return false;
@@ -8946,7 +8954,13 @@ function renderStatusList() {
   const el = document.getElementById('status-list');
   if (!list.length && !fixList.length) { el.innerHTML = `<div class="card" style="text-align:center;padding:30px;color:var(--ink-3);font-size:13.5px;">${L('noItems')}</div>`; return; }
   const u = L('unitD');
-  el.innerHTML = fixList.map(buildIdxAttFixCardHTML_).join('') + list.map(r => {
+  const combinedItems = fixList.map(f => ({ _isFix: true, item: f })).concat(list.map(r => ({ _isFix: false, item: r })));
+  const totalCombined = combinedItems.length;
+  const visibleSlice = combinedItems.slice(0, _statusRenderLimit);
+  const moreRemain = totalCombined - visibleSlice.length;
+  el.innerHTML = visibleSlice.map(entry => {
+    if (entry._isFix) return buildIdxAttFixCardHTML_(entry.item);
+    const r = entry.item;
     const isLv = r.kind==='LEAVE', isCert = r.kind==='CERT';
     const bdg = isCert
       ? `<span class="badge b-teal">${esc(r.leaveType||'재직증명서')}</span>`
@@ -8993,7 +9007,7 @@ function renderStatusList() {
         </div>
       </div>
     `;
-  }).join('');
+  }).join('') + (moreRemain > 0 ? `<button type="button" class="btn btn-ghost btn-full tap" style="margin-top:8px;" onclick="_statusRenderLimit+=30; renderStatusList();">더 보기 (+${moreRemain}건)</button>` : '');
   if (window.lucide) lucide.createIcons();
 }
 
@@ -10035,27 +10049,33 @@ async function printMyReqCopyPdf(reqId) {
 
 // ==================== INIT ====================
 window.addEventListener('DOMContentLoaded', () => {
-  loadDemoCache();
-  const d = new Date();
-  const todayIso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  document.getElementById('lv-date').value = todayIso;
-  document.getElementById('lv-date-end').value = todayIso;
-  document.getElementById('lv-date-end').min = todayIso;
-  _lvLastStartDate = todayIso;
-  syncLeaveQuickDateChips_();
-  applyLargeTextUI();
-  applyDarkModeUI();
-  initPullToRefresh_();
-  initIdxHistoryGuard_();
-  hydrateMealsFromLocal_();
-  initFsSigCanvas();
-  addUniRow('위생복 상의');
-  const fastBooted = tryFastBootFromLiveCache();
-  if (!fastBooted) {
-    populateDepts();
-    restoreRememberedUser();
-  }
-  setLang(app.lang);
+  const safeRun_ = fn => { try { fn(); } catch (err) { console.error('[Init]', err); } };
+  safeRun_(() => loadDemoCache());
+  safeRun_(() => {
+    const d = new Date();
+    const todayIso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const sEl = document.getElementById('lv-date'), eEl = document.getElementById('lv-date-end');
+    if (sEl) sEl.value = todayIso;
+    if (eEl) { eEl.value = todayIso; eEl.min = todayIso; }
+    _lvLastStartDate = todayIso;
+    syncLeaveQuickDateChips_();
+  });
+  safeRun_(applyLargeTextUI);
+  safeRun_(applyDarkModeUI);
+  safeRun_(initPullToRefresh_);
+  safeRun_(initIdxHistoryGuard_);
+  safeRun_(hydrateMealsFromLocal_);
+  safeRun_(initFsSigCanvas);
+  safeRun_(() => addUniRow('위생복 상의'));
+  let fastBooted = false;
+  safeRun_(() => {
+    fastBooted = tryFastBootFromLiveCache();
+    if (!fastBooted) {
+      populateDepts();
+      restoreRememberedUser();
+    }
+  });
+  safeRun_(() => setLang(app.lang));
   if (app.apiUrl) {
     if (fastBooted) {
       _idxDataReady = true;
@@ -10067,8 +10087,8 @@ window.addEventListener('DOMContentLoaded', () => {
       dismissSplash();
     }
   } else {
-    updateSyncUi();
-    renderAll();
+    safeRun_(updateSyncUi);
+    safeRun_(renderAll);
     dismissSplash();
   }
 });
@@ -10077,8 +10097,16 @@ window.addEventListener('DOMContentLoaded', () => {
 let _mealWeekTab = 'THIS';
 let _mealPhotoShown = false;
 
-function getIsoDateOffset_(baseDate, offsetDays) {
-  const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + offsetDays);
+function getIsoDateOffset_(baseDateOrOffset, offsetDays) {
+  let base, off;
+  if (baseDateOrOffset instanceof Date) {
+    base = baseDateOrOffset;
+    off = Number(offsetDays || 0);
+  } else {
+    base = new Date();
+    off = Number(baseDateOrOffset || 0);
+  }
+  const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + off);
   const p = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }

@@ -55,7 +55,6 @@
     background-image:
       radial-gradient(at 12% 0%, rgba(186, 224, 255, 0.42) 0px, transparent 48%),
       radial-gradient(at 92% 14%, rgba(196, 242, 232, 0.34) 0px, transparent 44%);
-    background-attachment: fixed;
     color: var(--ink);
     line-height: 1.48;
     letter-spacing: -0.02em;
@@ -726,6 +725,9 @@
   }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
     background: var(--surface-sub);
     color: var(--ink-2);
     font-weight: 700;
@@ -739,6 +741,7 @@
     text-align: center;
     border-bottom: 1px solid var(--bg);
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
   tr:hover td { background: var(--surface-sub); }
   tr.retired td { opacity: 0.55; background: #FAFAFB; }
@@ -1223,6 +1226,7 @@
     visibility: hidden;
     pointer-events: none;
   }
+  .app-splash.hide, .app-splash.hide * { animation: none !important; }
   .gate-screen {
     transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s ease;
     transform-origin: center top;
@@ -2981,7 +2985,7 @@
           <button type="button" class="chip tap" id="ld-chip-attfix" onclick="setLeaderReqFilter('ATT_FIX',this)">출퇴근 정정</button>
           <button type="button" class="chip tap" onclick="setLeaderReqFilter('POST_SIG',this)">본인서명 대기</button>
         </div>
-        <input type="text" id="ld-req-search" placeholder="이름 · 문서번호 검색" oninput="renderLeaderConsole()" style="width:185px; padding:7px 12px; font-size:13px;">
+        <input type="text" id="ld-req-search" placeholder="이름 · 문서번호 검색" oninput="_debounceAdm('ld', renderLeaderConsole, 180)" style="width:185px; padding:7px 12px; font-size:13px;">
       </div>
       <div id="ld-req-list"></div>
       <div id="ld-cal-box" style="display:none;"></div>
@@ -3238,7 +3242,7 @@
               <button type="button" class="chip tap" onclick="setReqFilter('DONE',this)">완료</button>
             </div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <input type="text" id="adm-req-search" placeholder="이름 · 부서 · 문서번호 · 비고" oninput="renderRequestsPanel()" style="width:165px; padding:7px 12px; font-size:13px;">
+              <input type="text" id="adm-req-search" placeholder="이름 · 부서 · 문서번호 · 비고" oninput="_debounceAdm('req', () => { _admReqRenderLimit = 40; renderRequestsPanel(); }, 180)" style="width:165px; padding:7px 12px; font-size:13px;">
               <button type="button" class="btn btn-green btn-sm tap tap-light" id="adm-bulk-approve-btn" onclick="approveAllLeaderDoneAdmin()" style="display:none;">
                 <i data-lucide="check-check"></i><span id="adm-bulk-approve-txt">반장확인 일괄 승인</span>
               </button>
@@ -3322,7 +3326,7 @@
                 <option value="ALL">전체</option>
                 <option value="퇴사">퇴사자</option>
               </select>
-              <input type="text" id="emp-search" placeholder="이름 · 사번 검색" oninput="renderEmployeesPanel()" style="width:170px; padding:8px 12px; font-size:13px;">
+              <input type="text" id="emp-search" placeholder="이름 · 사번 검색" oninput="_debounceAdm('emp', renderEmployeesPanel, 180)" style="width:170px; padding:8px 12px; font-size:13px;">
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-amber-soft btn-sm tap" onclick="copyLowRateList()">
@@ -3429,7 +3433,7 @@
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <select id="ot-dept-filter" onchange="renderOvertimePanel()" style="width:140px; padding:7px 10px; font-size:13px;"></select>
-              <input type="text" id="ot-search" placeholder="이름 · 부서 검색" oninput="renderOvertimePanel()" style="width:170px; padding:7px 11px; font-size:13px;">
+              <input type="text" id="ot-search" placeholder="이름 · 부서 검색" oninput="_debounceAdm('ot', renderOvertimePanel, 180)" style="width:170px; padding:7px 11px; font-size:13px;">
             </div>
           </div>
 
@@ -4221,7 +4225,7 @@
     <div id="mts-banner" style="padding:10px 13px; border-radius:11px; background:var(--primary-soft); color:var(--primary-dark); font-size:12.5px; font-weight:700; margin-bottom:12px; line-height:1.5;"></div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
       <select id="mts-dept" onchange="renderAdmTrSignMissing_()" style="width:155px; padding:7px 10px; font-size:13px;"></select>
-      <input type="text" id="mts-search" placeholder="미이수 직원 이름 검색" oninput="renderAdmTrSignMissing_()" style="flex:1; min-width:150px; padding:7px 11px; font-size:13px;">
+      <input type="text" id="mts-search" placeholder="미이수 직원 이름 검색" oninput="_debounceAdm('trs', renderAdmTrSignMissing_, 160)" style="flex:1; min-width:150px; padding:7px 11px; font-size:13px;">
     </div>
     <div style="font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:5px;" id="mts-miss-label">미이수 직원 선택</div>
     <div id="mts-miss-picker" class="tr-miss-picker" style="margin-bottom:12px;"></div>
@@ -4301,7 +4305,7 @@
     <div style="display:flex; flex-direction:column; gap:13px;">
       <div id="pl-role-banner" style="padding:10px 13px; border-radius:11px; background:var(--primary-soft); color:var(--primary-dark); font-size:12.5px; font-weight:700;"></div>
 
-      <input type="text" id="pl-emp-search" placeholder="직원 이름 · 사번 빠른 검색" oninput="quickSearchProxyEmp(this.value)">
+      <input type="text" id="pl-emp-search" placeholder="직원 이름 · 사번 빠른 검색" oninput="_debounceAdm('plq', () => quickSearchProxyEmp(this.value), 160)">
 
       <div class="form-grid-2">
         <div class="field"><label>부서 / 반 *</label><select id="pl-dept" onchange="onProxyDeptChange()"></select></div>
@@ -4398,7 +4402,7 @@
 
     <!-- Step 2: Dept Chips + Search -->
     <div class="bl-toolbar">
-      <input type="text" id="bl-search" placeholder="이름 · 사번 · 부서 빠른 검색" oninput="renderBulkLeaveGrid_()" style="flex:1; min-width:160px; padding:7px 11px; font-size:13px;">
+      <input type="text" id="bl-search" placeholder="이름 · 사번 · 부서 빠른 검색" oninput="_debounceAdm('bl', renderBulkLeaveGrid_, 160)" style="flex:1; min-width:160px; padding:7px 11px; font-size:13px;">
       <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
         <button type="button" class="chip tap" id="bl-unexcused-chip" onclick="toggleBulkUnexcusedOnly_()" style="display:none; border-color:#FCA5A5; color:var(--red);">🚨 미출근자만 보기</button>
         <button type="button" class="btn btn-outline btn-xs tap" onclick="selectAllVisibleBulk_()">현재 목록 전체선택</button>
@@ -4478,7 +4482,7 @@
     <div id="ps-queue-section" style="margin-bottom:12px;">
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
         <select id="ps-dept-filter" onchange="renderPostSigPicker_()" style="width:145px; padding:6px 9px; font-size:12.5px;"></select>
-        <input type="text" id="ps-search" placeholder="미서명 직원 검색" oninput="renderPostSigPicker_()" style="flex:1; min-width:130px; padding:6px 10px; font-size:12.5px;">
+        <input type="text" id="ps-search" placeholder="미서명 직원 검색" oninput="_debounceAdm('ps', renderPostSigPicker_, 160)" style="flex:1; min-width:130px; padding:6px 10px; font-size:12.5px;">
       </div>
       <div id="ps-picker" class="tr-miss-picker" style="max-height:112px;"></div>
     </div>
@@ -4624,7 +4628,7 @@
     </div>
 
     <div style="margin-bottom:14px;">
-      <input type="text" id="help-search-input" placeholder="궁금한 기능 검색 (예: 비밀번호, 반장, 초기화, 엑셀, 연차, 공지)" oninput="filterAdminHelp(this.value)" style="padding:9px 13px; font-size:13.5px;">
+      <input type="text" id="help-search-input" placeholder="궁금한 기능 검색 (예: 비밀번호, 반장, 초기화, 엑셀, 연차, 공지)" oninput="_debounceAdm('hlp', () => filterAdminHelp(this.value), 160)" style="padding:9px 13px; font-size:13.5px;">
     </div>
 
     <div id="help-accordion-list">
@@ -5208,6 +5212,15 @@ function openSmsComposer_(empName, msg) {
 
 
 const TAELIM_LOGO_URI = "data:image/png;base64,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";
+const _admDebTimers = {};
+function _debounceAdm(key, fn, wait = 180) {
+  clearTimeout(_admDebTimers[key]);
+  _admDebTimers[key] = setTimeout(fn, wait);
+}
+let _anRenderCache = null;
+let _anRenderCacheYm = '';
+function invalidateAnalyticsCache_() { _anRenderCache = null; _anRenderCacheYm = ''; }
+let _admReqRenderLimit = 40;
 const admSubmitLocks = {};
 function lockAdmSubmit(key, btnId, ms = 1500) {
   if (admSubmitLocks[key]) return false;
@@ -6362,6 +6375,7 @@ function setLeaderReqFilter(f, btn) {
 }
 
 function renderLeaderConsole() {
+  invalidateAnalyticsCache_();
   populateAdminMonthSelectors();
   updateBirthdayPills_();
   updateLdNavBtns_();
@@ -6691,21 +6705,23 @@ function openPanel(panelId, btnEl, skipHist = false) {
 }
 
 function renderAdminConsole() {
+  invalidateAnalyticsCache_();
   populateAdminMonthSelectors();
   updateBirthdayPills_();
   updateAdmNavBtns_();
   updateAdminBadges();
-  renderOverview();
-  renderRequestsPanel();
-  renderLeaveCalPanel();
-  renderEmployeesPanel();
-  renderUploadPanel();
-  renderOvertimePanel();
-  renderNoticesPanel();
-  renderSuggestionsPanel();
-  renderTrainingsPanel();
-  renderMealsPanel();
-  renderSettingsPanel();
+  const p = app.activePanel || 'panel-overview';
+  if (p === 'panel-overview') renderOverview();
+  else if (p === 'panel-requests') renderRequestsPanel();
+  else if (p === 'panel-leave-cal') renderLeaveCalPanel();
+  else if (p === 'panel-employees') renderEmployeesPanel();
+  else if (p === 'panel-upload') renderUploadPanel();
+  else if (p === 'panel-overtime') renderOvertimePanel();
+  else if (p === 'panel-notices') renderNoticesPanel();
+  else if (p === 'panel-suggestions') renderSuggestionsPanel();
+  else if (p === 'panel-trainings') renderTrainingsPanel();
+  else if (p === 'panel-meals') renderMealsPanel();
+  else if (p === 'panel-settings') renderSettingsPanel();
   if (window.lucide) lucide.createIcons();
 }
 
@@ -7163,6 +7179,7 @@ function findLatestWorkDay_(recMap) {
 
 function computeFactoryAnalytics() {
   const ym = getAdminActiveYm();
+  if (_anRenderCache && _anRenderCacheYm === ym) return _anRenderCache;
   const [yr, mo] = ym.split('-').map(Number);
   const activeEmps = app.data.employees || [];
   const records = getAdminRecordsForYm(ym);
@@ -7262,7 +7279,7 @@ function computeFactoryAnalytics() {
 
   const topOtDept = [...deptList].sort((a, b) => b.weekOt - a.weekOt)[0] || null;
 
-  return {
+  const _res = {
     yr, mo, latestDay, latestWeek, hasData: latestDay > 0,
     totalActive: activeEmps.length, totalPresent, totalLeave, totalMissing,
     attRate: activeEmps.length ? Math.round((totalPresent / activeEmps.length) * 100) : 0,
@@ -7271,6 +7288,9 @@ function computeFactoryAnalytics() {
     dangerCnt: riskList.filter(x => x.level === 'DANGER').length,
     warnCnt: riskList.filter(x => x.level === 'WARN').length
   };
+  _anRenderCache = _res;
+  _anRenderCacheYm = ym;
+  return _res;
 }
 
 function setOtRiskFilter(f, btn) {
@@ -8620,6 +8640,7 @@ function renderOverview() {
 
 function setReqFilter(f, btn) {
   app.reqFilter = f;
+  _admReqRenderLimit = 40;
   document.querySelectorAll('#adm-req-filters .chip').forEach(c => c.classList.remove('active'));
   btn.classList.add('active');
   renderRequestsPanel();
@@ -8738,8 +8759,12 @@ function renderRequestsPanel() {
       noteSumBar.style.display = 'none';
     }
   }
-  document.getElementById('adm-req-list').innerHTML = (fixList.length || list.length)
-    ? fixList.map(f => buildAttFixRowHTML(f, 'admin')).join('') + list.map(r => buildRequestRowHTML(r, 'admin')).join('')
+  const _combinedAdm = fixList.map(f => ({ _isFix: true, item: f })).concat(list.map(r => ({ _isFix: false, item: r })));
+  const _visAdm = _combinedAdm.slice(0, _admReqRenderLimit);
+  const _remAdm = _combinedAdm.length - _visAdm.length;
+  document.getElementById('adm-req-list').innerHTML = _combinedAdm.length
+    ? _visAdm.map(x => x._isFix ? buildAttFixRowHTML(x.item, 'admin') : buildRequestRowHTML(x.item, 'admin')).join('')
+      + (_remAdm > 0 ? `<button type="button" class="btn btn-outline btn-full tap" style="margin-top:8px;" onclick="_admReqRenderLimit+=40; renderRequestsPanel();">더 보기 (+${_remAdm}건)</button>` : '')
     : '<div style="text-align:center; padding:36px; color:var(--ink-3); font-size:13.5px;">해당 조건의 내역이 없습니다.</div>';
   if (window.lucide) lucide.createIcons();
 }
@@ -11528,8 +11553,9 @@ function exportLeaveRosterCSV() {
 }
 
 function openModal(id) {
-  if (id === 'modal-api') document.getElementById('modal-api-input').value = app.apiUrl || '';
-  document.getElementById(id).classList.add('open');
+  if (id === 'modal-api') { const mi = document.getElementById('modal-api-input'); if (mi) mi.value = app.apiUrl || ''; }
+  const mEl = document.getElementById(id); if (!mEl) return;
+  mEl.classList.add('open');
   if (window.lucide) lucide.createIcons();
  try { history.pushState({ taelimAdmModal: id }, ''); } catch (e) {} }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
