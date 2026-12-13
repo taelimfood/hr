@@ -10413,12 +10413,8 @@ function parseMealsFromWorksheet_(ws) {
       const row = rows[r] || [];
       const iso = parseExcelDateCell_(row[colDate], detectedYear);
       if (!iso) continue;
-      const lunch = colLunch >= 0 ? String(row[colLunch] || '').replace(/
-?
-+/g, ' · ').trim() : '';
-      const dinner = colDinner >= 0 ? String(row[colDinner] || '').replace(/
-?
-+/g, ' · ').trim() : '';
+      const lunch = colLunch >= 0 ? String(row[colLunch] || '').replace(/\r?\n+/g, ' · ').trim() : '';
+      const dinner = colDinner >= 0 ? String(row[colDinner] || '').replace(/\r?\n+/g, ' · ').trim() : '';
       const note = colNote >= 0 ? String(row[colNote] || '').trim() : '';
       if (lunch || dinner) byDate[iso] = { date: iso, lunch, dinner, note };
     }
@@ -10453,9 +10449,7 @@ function parseMealsFromWorksheet_(ws) {
     if (activeMealType === 'skip') continue;
 
     Object.entries(activeDateCols).forEach(([cStr, iso]) => {
-      const val = String(row[Number(cStr)] || '').replace(/
-?
-+/g, ' · ').trim();
+      const val = String(row[Number(cStr)] || '').replace(/\r?\n+/g, ' · ').trim();
       if (!val || /^(원산지|칼로리|kcal|구분|메뉴)$/i.test(val)) return;
       if (!acc[iso]) acc[iso] = { date: iso, lunch: [], dinner: [], note: '' };
       acc[iso][activeMealType].push(val);
@@ -10561,10 +10555,8 @@ function applyMealBulkPaste() {
   const map = {};
   (app.data.meals || []).forEach(m => { map[m.date] = m; });
   let cnt = 0;
-  raw.split(/
-?
-/).forEach(line => {
-    const parts = line.split(/[|	]/).map(s => s.trim());
+  raw.split(/\r?\n/).forEach(line => {
+    const parts = line.split(/[|\t]/).map(s => s.trim());
     if (parts.length < 2) return;
     const iso = parseExcelDateCell_(parts[0], curYr);
     if (!iso) return;
@@ -10621,8 +10613,7 @@ function copyTodayDinnerList() {
   const todayIso = admIsoOffset_(new Date(), 0);
   const list = Array.isArray(app.data.mealDinners[todayIso]) ? app.data.mealDinners[todayIso] : [];
   if (!list.length) { showToast('오늘 석식 신청자가 아직 없습니다.'); return; }
-  const txt = `[태림에프웰 ${todayIso} 석식 신청 현황]
-총 ${list.length}명: ${list.join(', ')}`;
+  const txt = `[태림에프웰 ${todayIso} 석식 신청 현황]\n총 ${list.length}명: ${list.join(', ')}`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(() => showToast(`오늘 석식 신청 ${list.length}명 명단이 복사되었습니다.`));
   } else {
@@ -10635,4 +10626,4 @@ function copyTodayDinnerList() {
 </body>
 </html>
 
-<!-- taerim-hr-export-v6.9-meals -->
+<!-- taerim-hr-export-v6.9.1-meals-fix -->

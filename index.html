@@ -4241,7 +4241,7 @@ function buildDemoData() {
 const I18N = {
   ko: {
     admin:'관리자', qLeave:'연차 신청', qLeaveSub:'연차 · 반차 · 2h', qUniform:'위생복 신청', qUniformSub:'지급 · 교체 · 수령', qAttendance:'내 근태', qAttendanceSub:'달력 · 연장 · 연차', qTraining:'안전 교육', qTrainingSub:'위생 · HACCP 이수',
-    qMeals:'주간 식단표', mealsModalTitle:'주간 구내식당 식단표', qMeals:'Weekly Menu', mealsModalTitle:'Cafeteria Weekly Menu', qMeals:'साप्ताहिक खाना', mealsModalTitle:'क्यान्टिन साप्ताहिक खाना', qMeals:'Thực đơn tuần', mealsModalTitle:'Thực đơn nhà ăn tuần', qSuggestion:'익명 건의', noticeTitle:'공지사항', tabLeave:'연차 · 반반차', tabUniform:'개인위생복',
+    qMeals:'주간 식단표', mealsModalTitle:'주간 구내식당 식단표', qSuggestion:'익명 건의', noticeTitle:'공지사항', tabLeave:'연차 · 반반차', tabUniform:'개인위생복',
     drGrpWork:'업무 메뉴', drGrpComm:'소통 · 교육', drMyHr:'내 근태 · 연차', drAdminGo:'관리자 콘솔 이동',
     largeTextLbl:'큰 글씨 모드', darkModeLbl:'다크 모드', sizeGuideBtn:'사이즈표', sizeGuideTitle:'위생복 · 장화 사이즈 가이드', sizeGuideTip:'💡 동절기 내복·기모 착용 시 상의·하의는 평소보다 1치수 크게 선택하면 편합니다.', sgTopTitle:'위생복 상의 · 관리직 상의 · 조끼', sgBotTitle:'위생복 하의 · 관리직 하의 (허리 인치)', sgBootsTitle:'작업용 장화 (mm) · 위생모자', pwaGuideTitle:'바탕화면에 태림 HR 앱 추가하기', confirmOk:'확인',
     lblDept:'부서', lblName:'이름', lblRemain:'잔여 연차', lblDate:'사용 일자',
@@ -4272,7 +4272,7 @@ const I18N = {
   },
   en: {
     admin:'Admin', qLeave:'Leave', qLeaveSub:'Full · Half · 2h', qUniform:'Uniform', qUniformSub:'Issue · Replace', qAttendance:'Attendance', qAttendanceSub:'Calendar · OT', qTraining:'Training', qTrainingSub:'Safety · HACCP',
-    qSuggestion:'Voice', noticeTitle:'Notices', tabLeave:'Leave', tabUniform:'Uniform',
+    qMeals:'Weekly Menu', mealsModalTitle:'Cafeteria Weekly Menu', qSuggestion:'Voice', noticeTitle:'Notices', tabLeave:'Leave', tabUniform:'Uniform',
     drGrpWork:'WORKPLACE', drGrpComm:'COMMUNICATION', drMyHr:'My Attendance & Leave', drAdminGo:'Admin Console',
     largeTextLbl:'Large Text Mode', darkModeLbl:'Dark Mode', sizeGuideBtn:'Size Guide', sizeGuideTitle:'Uniform & Boots Size Guide', sizeGuideTip:'💡 For winter thermal layers, choosing 1 size larger for top/pants is recommended.', sgTopTitle:'Top / Office Shirt / Vest', sgBotTitle:'Pants (Waist Inches)', sgBootsTitle:'Safety Boots (mm) & Cap', pwaGuideTitle:'Add Taelim HR to Home Screen', confirmOk:'OK',
     lblDept:'Team', lblName:'Name', lblRemain:'Remaining', lblDate:'Date',
@@ -4303,7 +4303,7 @@ const I18N = {
   },
   ne: {
     admin:'प्रशासक', qLeave:'बिदा निवेदन', qLeaveSub:'पूरा · आधा · २घ', qUniform:'युनिफर्म', qUniformSub:'माग · साइज परिवर्तन', qAttendance:'मेरो हाजिरी', qAttendanceSub:'पात्रो · ओटी · बिदा', qTraining:'सुरक्षा तालिम', qTrainingSub:'सरसफाइ · HACCP',
-    qSuggestion:'गोप्य सुझाव', noticeTitle:'सूचनाहरू', tabLeave:'बिदा · आधा बिदा', tabUniform:'युनिफर्म',
+    qMeals:'साप्ताहिक खाना', mealsModalTitle:'क्यान्टिन साप्ताहिक खाना', qSuggestion:'गोप्य सुझाव', noticeTitle:'सूचनाहरू', tabLeave:'बिदा · आधा बिदा', tabUniform:'युनिफर्म',
     drGrpWork:'कामको मेनु', drGrpComm:'सञ्चार · तालिम', drMyHr:'मेरो हाजिरी · बिदा', drAdminGo:'प्रशासक प्यानल',
     largeTextLbl:'ठूलो अक्षर मोड', darkModeLbl:'डार्क मोड', sizeGuideBtn:'साइज तालिका', sizeGuideTitle:'युनिफर्म · बुट साइज गाइड', sizeGuideTip:'💡 जाडोमा भित्र बाक्लो लुगा लगाउँदा १ साइज ठूलो छान्नु राम्रो हुन्छ।', sgTopTitle:'माथिल्लो लुगा · भेस्ट', sgBotTitle:'पाइन्ट (कम्मर इन्च)', sgBootsTitle:'बुट जुत्ता (mm) · टोपी', pwaGuideTitle:'होम स्क्रिनमा एप थप्नुहोस्', confirmOk:'ठीक छ',
     lblDept:'विभाग / टिम', lblName:'नाम', lblRemain:'बाँकी बिदा', lblDate:'मिति',
@@ -4334,7 +4334,7 @@ const I18N = {
   },
   vi: {
     admin:'Quản trị', qLeave:'Nghỉ phép', qLeaveSub:'Cả ngày · Nửa · 2h', qUniform:'Đồng phục', qUniformSub:'Cấp mới · Đổi cỡ', qAttendance:'Chấm công', qAttendanceSub:'Lịch · Tăng ca', qTraining:'Đào tạo AT', qTrainingSub:'Vệ sinh · HACCP',
-    qSuggestion:'Góp ý ẩn danh', noticeTitle:'Thông báo', tabLeave:'Nghỉ phép', tabUniform:'Đồng phục',
+    qMeals:'Thực đơn tuần', mealsModalTitle:'Thực đơn nhà ăn tuần', qSuggestion:'Góp ý ẩn danh', noticeTitle:'Thông báo', tabLeave:'Nghỉ phép', tabUniform:'Đồng phục',
     drGrpWork:'CÔNG VIỆC', drGrpComm:'THÔNG BÁO · ĐÀO TẠO', drMyHr:'Công & Phép của tôi', drAdminGo:'Trang quản trị',
     largeTextLbl:'Chế độ chữ lớn', darkModeLbl:'Chế độ tối', sizeGuideBtn:'Bảng cỡ', sizeGuideTitle:'Hướng dẫn chọn cỡ đồng phục & ủng', sizeGuideTip:'💡 Mùa đông mặc thêm áo giữ nhiệt nên chọn lớn hơn 1 cỡ cho thoải mái.', sgTopTitle:'Áo bảo hộ · Áo văn phòng · Gile', sgBotTitle:'Quần (Eo theo inch)', sgBootsTitle:'Ủng bảo hộ (mm) · Mũ', pwaGuideTitle:'Thêm ứng dụng Taelim HR vào màn hình chính', confirmOk:'Xác nhận',
     lblDept:'Bộ phận', lblName:'Họ tên', lblRemain:'Phép còn lại', lblDate:'Ngày nghỉ',
@@ -9107,8 +9107,7 @@ function renderMealsModalBody_() {
       const dt = new Date(m.date + 'T00:00:00');
       const dStr = `${dt.getMonth()+1}/${dt.getDate()}(${mt.dows[dt.getDay()]})`;
       return `[${dStr}] 중식: ${m.lunch || '-'} / 석식: ${m.dinner || '-'}`;
-    }).join('
-');
+    }).join('\n');
     trWrap.innerHTML = buildTranslateBarHTML_('mm-tr-res', fullText, false);
   }
 
@@ -9179,4 +9178,4 @@ function renderMealsModalBody_() {
 </body>
 </html>
 
-<!-- taerim-hr-export-v6.9-meals -->
+<!-- taerim-hr-export-v6.9.1-meals-fix -->
