@@ -2508,6 +2508,231 @@
     border-color: #38BDF8 !important;
   }
 
+
+  /* ==================== v7.3: BULK QUICK LEAVE CLICK MODAL ==================== */
+  .bl-date-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+  .bl-date-bar input[type="date"] {
+    width: auto;
+    min-width: 142px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .bl-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .bl-dept-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+    scrollbar-width: thin;
+  }
+  .bl-dept-chips .chip { flex-shrink: 0; }
+  .bl-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    max-height: 295px;
+    overflow-y: auto;
+    padding: 8px;
+    border-radius: 14px;
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+  @media (max-width: 720px) { .bl-grid { grid-template-columns: repeat(2, 1fr); max-height: 260px; } }
+  .bl-tile {
+    position: relative;
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 10px 10px 9px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: transform 0.14s var(--spring), border-color 0.14s, background 0.14s, box-shadow 0.14s;
+  }
+  .bl-tile:hover { border-color: #93C5FD; background: #FAFDFE; }
+  .bl-tile:active { transform: scale(0.965); }
+  .bl-tile.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    box-shadow: 0 0 0 2.5px var(--primary-ring);
+  }
+  .bl-tile.already-full {
+    opacity: 0.56;
+    background: var(--bg);
+    border-style: dashed;
+    cursor: not-allowed;
+  }
+  .bl-tile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .bl-tile-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bl-tile.selected .bl-tile-name { color: var(--primary-dark); }
+  .bl-chk {
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .bl-tile.selected .bl-chk {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .bl-tile-meta {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .bl-tile-rem { font-weight: 800; color: var(--primary); }
+  .bl-tile-rem.low { color: var(--red); }
+  .bl-tile-tag {
+    margin-top: 2px;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--green-soft);
+    color: var(--green);
+    display: inline-block;
+    width: fit-content;
+  }
+  .bl-tile-tag.half { background: var(--amber-soft); color: var(--amber); }
+  .bl-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    margin-bottom: 12px;
+    font-size: 12.5px;
+  }
+  .bl-meta-strip select, .bl-meta-strip input[type="text"] {
+    width: auto;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .bl-action-dock {
+    padding: 13px 14px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bl-dock-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .bl-dock-btns {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 680px) {
+    .bl-dock-btns { grid-template-columns: repeat(2, 1fr); }
+    .bl-act-att { grid-column: 1 / -1; }
+  }
+  .bl-act-att { background: linear-gradient(135deg, #10B981 0%, #0A8754 100%); }
+  .bl-tile-tag.unex { background: var(--red-soft); color: var(--red); }
+  .ec-opt-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 15px;
+    border-radius: 13px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    transition: border-color 0.16s, background 0.16s;
+  }
+  .ec-opt-card:hover { border-color: var(--primary); background: var(--primary-soft); }
+  body.dark-mode .ec-opt-card { background: #17233B; border-color: #2A3B58; }
+  .bl-act-btn {
+    border: none;
+    border-radius: 11px;
+    padding: 11px 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: transform 0.14s var(--spring), filter 0.15s;
+  }
+  .bl-act-btn:hover { filter: brightness(1.08); }
+  .bl-act-btn:active { transform: scale(0.96); }
+  .bl-act-btn:disabled { opacity: 0.42; cursor: not-allowed; filter: none; }
+  .bl-act-btn .sub { font-size: 10.5px; font-weight: 600; opacity: 0.88; }
+  .bl-act-full { background: linear-gradient(135deg, #2563EB 0%, #0168B7 100%); }
+  .bl-act-am { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
+  .bl-act-pm { background: linear-gradient(135deg, #EA580C 0%, #C2410C 100%); }
+  .bl-act-qtr { background: linear-gradient(135deg, #0D9488 0%, #0B7A8C 100%); }
+  body.dark-mode .bl-tile { background: #111A2E; border-color: #2A3B58; }
+  body.dark-mode .bl-tile.selected { background: rgba(56, 189, 248, 0.18); border-color: #38BDF8; }
+  body.dark-mode .bl-tile.already-full { background: #0B1220; }
+
 </style>
 </head>
 <body class="adm-splash-active sync-booting">
@@ -2692,8 +2917,11 @@
           <div class="adm-aurora-sub" id="ld-mood-sub">우리 반 현황을 한눈에 확인하고 중간 결재를 처리하세요.</div>
         </div>
         <div class="adm-aurora-actions">
+          <button type="button" class="glass-action-btn tap tap-light" onclick="openBulkLeaveModal()" style="background:rgba(255,255,255,0.26); border-color:rgba(255,255,255,0.5);">
+            <i data-lucide="zap"></i><span>빠른 일괄 연차</span>
+          </button>
           <button type="button" class="glass-action-btn tap tap-light" onclick="openProxyLeaveModal()">
-            <i data-lucide="phone-call"></i><span>연차 대리 등록</span>
+            <i data-lucide="phone-call"></i><span>1명 상세 등록</span>
           </button>
           <button type="button" class="glass-action-btn tap tap-light" onclick="approveAllLeader()">
             <i data-lucide="check-check"></i><span>미확인 일괄 확인</span>
@@ -2730,8 +2958,14 @@
           <button type="button" class="seg-btn" id="ld-seg-edu" onclick="switchLeaderView('edu')">우리 반 교육 이수</button>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-navy btn-sm tap tap-light" onclick="openBulkLeaveModal()">
+            <i data-lucide="zap"></i><span>빠른 일괄 연차</span>
+          </button>
           <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openProxyLeaveModal()">
             <i data-lucide="phone-call"></i><span>연차 대리 등록</span>
+          </button>
+          <button type="button" class="btn btn-amber-soft btn-sm tap" id="ld-post-sig-batch-btn" onclick="openAdminPostSigBatchModal()" style="display:none;">
+            <i data-lucide="pen-tool"></i><span id="ld-post-sig-batch-txt">본인서명 연속받기</span>
           </button>
           <button type="button" class="btn btn-green btn-sm tap tap-light" id="ld-bulk-btn" onclick="approveAllLeader()">
             <i data-lucide="check-check"></i><span>미확인 일괄 확인</span>
@@ -2884,6 +3118,9 @@
               <div class="adm-aurora-sub" id="ov-mood-sub">전사 출퇴근 · 주 52시간 · 결재 현황을 실시간으로 모니터링합니다.</div>
             </div>
             <div class="adm-aurora-actions">
+              <button type="button" class="glass-action-btn tap tap-light" onclick="openBulkLeaveModal()" style="background:rgba(255,255,255,0.26); border-color:rgba(255,255,255,0.5);">
+                <i data-lucide="zap"></i><span>빠른 일괄 연차</span>
+              </button>
               <button type="button" class="glass-action-btn tap tap-light" onclick="openProxyLeaveModal()">
                 <i data-lucide="phone-call"></i><span>연차 대리 등록</span>
               </button>
@@ -3005,13 +3242,22 @@
               <button type="button" class="btn btn-green btn-sm tap tap-light" id="adm-bulk-approve-btn" onclick="approveAllLeaderDoneAdmin()" style="display:none;">
                 <i data-lucide="check-check"></i><span id="adm-bulk-approve-txt">반장확인 일괄 승인</span>
               </button>
+              <button type="button" class="btn btn-amber-soft btn-sm tap" id="adm-bulk-force-btn" onclick="approveAllPendingAdminForce()" style="display:none;">
+                <i data-lucide="shield-check"></i><span id="adm-bulk-force-txt">미확인 포함 전체 승인</span>
+              </button>
+              <button type="button" class="btn btn-amber-soft btn-sm tap" id="adm-post-sig-batch-btn" onclick="openAdminPostSigBatchModal()" style="display:none;">
+                <i data-lucide="pen-tool"></i><span id="adm-post-sig-batch-txt">본인서명 연속받기</span>
+              </button>
+              <button type="button" class="btn btn-navy btn-sm tap tap-light" onclick="openBulkLeaveModal()">
+                <i data-lucide="zap"></i><span>빠른 일괄 연차</span>
+              </button>
               <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openProxyLeaveModal()">
                 <i data-lucide="phone-call"></i><span>연차 대리 등록</span>
               </button>
               <button type="button" class="btn btn-outline btn-sm tap" onclick="openQuickAttFixModal()">
                 <i data-lucide="clock-alert"></i><span>미태그 정정 등록</span>
               </button>
-              <button type="button" class="btn btn-navy btn-sm tap tap-light" onclick="copyLeaveForExcel('ALL')" title="엑셀 연차 시트 A~C열(날짜·이름·구분)에 바로 붙여넣기">
+              <button type="button" class="btn btn-navy btn-sm tap tap-light" onclick="openExcelCopyModal()" title="어제/오늘/미반영/월별 선택 후 엑셀 A~C열 붙여넣기 복사">
                 <i data-lucide="clipboard-copy"></i><span>엑셀 붙여넣기용 복사</span>
               </button>
               <button type="button" class="btn btn-soft btn-sm tap" onclick="openUniformOrderModal()">
@@ -3041,8 +3287,11 @@
             </div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <select id="adm-lc-dept" onchange="renderLeaveCalPanel()" style="width:155px; padding:7px 10px; font-size:13px;"></select>
+              <button type="button" class="btn btn-navy btn-xs tap tap-light" onclick="openBulkLeaveModal()">
+                <i data-lucide="zap"></i><span>일괄 연차</span>
+              </button>
               <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openProxyLeaveModal()">
-                <i data-lucide="phone-call"></i><span>연차 대리 등록</span>
+                <i data-lucide="phone-call"></i><span>1명 대리 등록</span>
               </button>
             </div>
           </div>
@@ -4044,7 +4293,10 @@
   <div class="modal-box" style="max-width:560px;">
     <div class="modal-head">
       <div class="modal-title" id="pl-modal-title">연차 · 반차 대리 등록 (유선 · 구두)</div>
-      <button type="button" class="modal-x tap" onclick="closeModal('modal-proxy-leave')"><i data-lucide="x"></i></button>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button type="button" class="btn btn-soft btn-xs tap" onclick="closeModal('modal-proxy-leave'); openBulkLeaveModal();"><i data-lucide="zap"></i>여러 명 일괄등록</button>
+        <button type="button" class="modal-x tap" onclick="closeModal('modal-proxy-leave')"><i data-lucide="x"></i></button>
+      </div>
     </div>
     <div style="display:flex; flex-direction:column; gap:13px;">
       <div id="pl-role-banner" style="padding:10px 13px; border-radius:11px; background:var(--primary-soft); color:var(--primary-dark); font-size:12.5px; font-weight:700;"></div>
@@ -4114,19 +4366,127 @@
   </div>
 </div>
 
-<!-- 11. On-the-spot Employee Post-hoc Signature Pad Modal (v4.7) -->
+
+
+<!-- 10-B. Bulk Quick Click Leave Registration Modal (v7.3: 딱딱딱 클릭 일괄 연차·반차·반반차) -->
+<div class="modal-mask" id="modal-bulk-leave" onclick="if(event.target===this) closeModal('modal-bulk-leave')">
+  <div class="modal-box" style="max-width:760px;">
+    <div class="modal-head" style="margin-bottom:12px;">
+      <div class="modal-title" id="bl-modal-title" style="display:flex; align-items:center; gap:8px;">
+        <i data-lucide="zap" style="width:19px;height:19px;color:var(--primary);"></i>
+        <span>빠른 일괄 연차 · 반차 등록</span>
+        <span class="badge b-green" id="bl-session-cnt" style="display:none;">0건 등록됨</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-bulk-leave')"><i data-lucide="x"></i></button>
+    </div>
+
+    <!-- Step 1: Date Picker Bar -->
+    <div class="bl-date-bar">
+      <span style="font-size:12.5px; font-weight:800; color:var(--ink-2);">① 날짜</span>
+      <div class="chip-row" id="bl-quick-dates">
+        <button type="button" class="chip tap" data-off="-1" onclick="setBulkQuickDate_(-1)">어제</button>
+        <button type="button" class="chip tap active" data-off="0" onclick="setBulkQuickDate_(0)">오늘</button>
+        <button type="button" class="chip tap" data-off="1" onclick="setBulkQuickDate_(1)">내일</button>
+      </div>
+      <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+        <input type="date" id="bl-date" onchange="onBulkDateChange_()">
+        <span style="font-size:12px; color:var(--ink-3); font-weight:700;">~</span>
+        <input type="date" id="bl-date-end" onchange="onBulkDateChange_()" title="연속 연차 시 종료일 선택 (하루면 시작일과 동일)">
+      </div>
+      <span id="bl-date-hint" style="font-size:12px; font-weight:700; color:var(--primary); margin-left:auto;"></span>
+    </div>
+
+    <!-- Step 2: Dept Chips + Search -->
+    <div class="bl-toolbar">
+      <input type="text" id="bl-search" placeholder="이름 · 사번 · 부서 빠른 검색" oninput="renderBulkLeaveGrid_()" style="flex:1; min-width:160px; padding:7px 11px; font-size:13px;">
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="chip tap" id="bl-unexcused-chip" onclick="toggleBulkUnexcusedOnly_()" style="display:none; border-color:#FCA5A5; color:var(--red);">🚨 미출근자만 보기</button>
+        <button type="button" class="btn btn-outline btn-xs tap" onclick="selectAllVisibleBulk_()">현재 목록 전체선택</button>
+        <button type="button" class="btn btn-ghost btn-xs tap" onclick="clearBulkSelection_()">선택 해제</button>
+      </div>
+    </div>
+    <div class="bl-dept-chips" id="bl-dept-chips"></div>
+
+    <!-- Step 3: Multi-Select Employee Tile Grid -->
+    <div id="bl-grid" class="bl-grid"></div>
+
+    <!-- Step 4: Optional Channel / Reason / Qtr TimeSlot -->
+    <div class="bl-meta-strip">
+      <span style="font-weight:800; color:var(--ink-2);">접수:</span>
+      <select id="bl-channel">
+        <option value="전화">전화 요청</option>
+        <option value="문자·카톡">문자 · 카톡</option>
+        <option value="구두">구두 요청</option>
+        <option value="현장일괄">현장 일괄등록</option>
+      </select>
+      <span style="font-weight:800; color:var(--ink-2);">사유:</span>
+      <input type="text" id="bl-reason" value="개인사유" placeholder="사유 입력" style="flex:1; min-width:120px;">
+      <span style="font-weight:800; color:var(--teal);">반반차 시간:</span>
+      <select id="bl-slot">
+        <option value="08:00~10:00">08:00~10:00</option>
+        <option value="10:00~12:00">10:00~12:00</option>
+        <option value="13:00~15:00">13:00~15:00</option>
+        <option value="15:00~17:00" selected>15:00~17:00</option>
+        <option value="16:00~18:00">16:00~18:00</option>
+      </select>
+    </div>
+
+    <!-- Step 5: One-Click Bulk Apply Dock -->
+    <div class="bl-action-dock">
+      <div class="bl-dock-head">
+        <div>
+          <span style="color:#7DD3FC;" id="bl-sel-count">0명 선택됨</span>
+          <span style="font-size:12px; color:#CBD5E1; font-weight:500; margin-left:6px;" id="bl-sel-preview">직원을 딱딱딱 클릭한 뒤 아래 버튼을 누르세요 (연속 등록 가능)</span>
+        </div>
+        <button type="button" class="btn btn-xs tap tap-light" style="background:rgba(255,255,255,0.14); color:#fff;" onclick="closeModal('modal-bulk-leave')">닫기</button>
+      </div>
+      <div class="bl-dock-btns">
+        <button type="button" class="bl-act-btn bl-act-full tap tap-light" id="bl-btn-full" onclick="applyBulkLeave_('연차')" disabled>
+          <span>연차 일괄</span><span class="sub" id="bl-btn-full-sub">1.0일 차감</span>
+        </button>
+        <button type="button" class="bl-act-btn bl-act-am tap tap-light" id="bl-btn-am" onclick="applyBulkLeave_('오전 반차')" disabled>
+          <span>오전 반차 일괄</span><span class="sub">0.5일 차감</span>
+        </button>
+        <button type="button" class="bl-act-btn bl-act-pm tap tap-light" id="bl-btn-pm" onclick="applyBulkLeave_('오후 반차')" disabled>
+          <span>오후 반차 일괄</span><span class="sub">0.5일 차감</span>
+        </button>
+        <button type="button" class="bl-act-btn bl-act-qtr tap tap-light" id="bl-btn-qtr" onclick="applyBulkLeave_('반반차')" disabled>
+          <span>반반차 일괄</span><span class="sub">0.25일 (2시간)</span>
+        </button>
+        <button type="button" class="bl-act-btn bl-act-att tap tap-light" id="bl-btn-att" onclick="applyBulkAttFix_()" disabled>
+          <span>출근함(미태그)</span><span class="sub">현장출근 일괄</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 11. On-the-spot Employee Post-hoc Signature Pad Modal (v7.4: Continuous Signing + Kakao Notice) -->
 <div class="modal-mask" id="modal-post-sig" onclick="if(event.target===this) closeModal('modal-post-sig')">
-  <div class="modal-box" style="max-width:520px;">
-    <div class="modal-head">
-      <div class="modal-title">대리등록 연차 — 본인 확인 사후 서명</div>
-      <button type="button" class="modal-x tap" onclick="closeModal('modal-post-sig')"><i data-lucide="x"></i></button>
+  <div class="modal-box" style="max-width:580px;">
+    <div class="modal-head" style="margin-bottom:12px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+        <span>연차 본인 확인 사후 서명</span>
+        <span class="badge b-amber" id="ps-remain-badge">0건 대기</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button type="button" class="btn btn-soft btn-xs tap" onclick="copyAllPostSigNotice_()" title="미서명 명단 단톡방 안내 복사"><i data-lucide="copy"></i>미서명 카톡공지</button>
+        <button type="button" class="modal-x tap" onclick="closeModal('modal-post-sig')"><i data-lucide="x"></i></button>
+      </div>
     </div>
     <input type="hidden" id="ps-req-id">
-    <div id="ps-info" style="padding:12px 14px; border-radius:12px; background:var(--amber-soft); color:var(--ink); font-size:13.5px; font-weight:700; margin-bottom:12px;"></div>
+    <div id="ps-queue-section" style="margin-bottom:12px;">
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
+        <select id="ps-dept-filter" onchange="renderPostSigPicker_()" style="width:145px; padding:6px 9px; font-size:12.5px;"></select>
+        <input type="text" id="ps-search" placeholder="미서명 직원 검색" oninput="renderPostSigPicker_()" style="flex:1; min-width:130px; padding:6px 10px; font-size:12.5px;">
+      </div>
+      <div id="ps-picker" class="tr-miss-picker" style="max-height:112px;"></div>
+    </div>
+    <div id="ps-info" style="padding:12px 14px; border-radius:12px; background:var(--amber-soft); color:var(--ink); font-size:13.5px; font-weight:700; margin-bottom:10px;"></div>
     <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:10px;">
-      위 연차 사용 내역을 본인이 확인하였으며, 자필 서명으로 동의합니다. (직원 본인이 직접 화면에 서명해 주세요)
+      위 연차 사용 내역을 본인이 확인하였으며, 자필 서명으로 동의합니다. (저장 후 남은 미서명자로 자동 이동합니다)
     </p>
-    <div class="adm-sig-pad-wrap">
+    <div class="adm-sig-pad-wrap" style="height:210px; margin-bottom:12px;">
       <div class="adm-sig-pad-guide"></div>
       <div class="adm-sig-pad-ph" id="adm-sig-pad-ph">
         <i data-lucide="pen-tool" style="width:24px;height:24px;"></i>
@@ -4136,7 +4496,29 @@
     </div>
     <div style="display:flex; gap:8px;">
       <button type="button" class="btn btn-ghost tap" style="flex:1;" onclick="clearAdminSigPad()">지우기</button>
-      <button type="button" class="btn btn-green tap tap-light" style="flex:2;" id="btn-submit-post-sig" onclick="submitAdminPostSig()">본인 확인 서명 저장</button>
+      <button type="button" class="btn btn-green tap tap-light" style="flex:2;" id="btn-submit-post-sig" onclick="submitAdminPostSig()">본인 서명 저장 (다음 사람)</button>
+    </div>
+  </div>
+</div>
+
+<!-- 11-B. Smart Excel Copy Picker Modal (v7.4: 어제/오늘/미반영/월별 선택 복사) -->
+<div class="modal-mask" id="modal-excel-copy" onclick="if(event.target===this) closeModal('modal-excel-copy')">
+  <div class="modal-box" style="max-width:500px;">
+    <div class="modal-head" style="margin-bottom:12px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:8px;">
+        <i data-lucide="clipboard-copy" style="width:19px;height:19px;color:var(--primary);"></i>
+        <span>엑셀 [연차] 시트 붙여넣기용 복사</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-excel-copy')"><i data-lucide="x"></i></button>
+    </div>
+    <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:12px; line-height:1.55;">
+      복사 후 엑셀 <code>연차</code> 시트의 빈 행 <b>A열(날짜 · 이름 · 구분)</b>에 <code>Ctrl+V</code> 하세요. (오전/오후 반차는 자동으로 <code>반차</code> 통일, 연속 연차는 일자별 분할됩니다.)
+    </p>
+    <div id="ec-options-box" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
+    <div style="display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid var(--line);">
+      <span style="font-size:12.5px; font-weight:800; color:var(--ink-2); white-space:nowrap;">직접 날짜:</span>
+      <input type="date" id="ec-custom-date" style="flex:1; padding:7px 10px; font-size:13px;">
+      <button type="button" class="btn btn-navy btn-sm tap tap-light" onclick="copyLeaveForExcel('DATE', document.getElementById('ec-custom-date').value)">해당 날짜 복사</button>
     </div>
   </div>
 </div>
@@ -4154,6 +4536,9 @@
     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
       <select id="mun-dept-filter" onchange="renderUnexcusedModalBody()" style="width:170px; padding:7px 10px; font-size:13px;"></select>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-xs tap tap-light" id="mun-bulk-btn" onclick="openBulkFromUnexcused_()" style="display:none;">
+          <i data-lucide="zap"></i><span id="mun-bulk-btn-txt">미출근자 일괄 처리</span>
+        </button>
         <button type="button" class="btn btn-soft btn-xs tap" onclick="copyAllUnexcusedMsg()">
           <i data-lucide="copy"></i><span>미확인 명단 전체 복사</span>
         </button>
@@ -5991,6 +6376,13 @@ function renderLeaderConsole() {
     const waitFixCnt = fixList.filter(f => !f.leaderOk).length;
     ldFixChip.textContent = waitFixCnt > 0 ? `출퇴근 정정 (${waitFixCnt})` : '출퇴근 정정';
   }
+  const ldPsCnt = list.filter(r => r.kind === 'LEAVE' && !hasReqSig_(r)).length;
+  const ldPsBtn = document.getElementById('ld-post-sig-batch-btn');
+  const ldPsTxt = document.getElementById('ld-post-sig-batch-txt');
+  if (ldPsBtn && ldPsTxt) {
+    ldPsBtn.style.display = (app.leaderView === 'req' && ldPsCnt > 0) ? 'inline-flex' : 'none';
+    ldPsTxt.textContent = `본인서명 연속받기 (${ldPsCnt})`;
+  }
 
   const ldMood = applyAuroraMood('ld-aurora', 'ld-mood-ic', 'ld-today-date');
   const ldMt = document.getElementById('ld-mood-title');
@@ -7442,6 +7834,20 @@ function renderUnexcusedModalBody() {
     );
   });
   document.getElementById('mun-date-chips').innerHTML = chipHtml.join('');
+  const munBulkBtn = document.getElementById('mun-bulk-btn');
+  const munBulkTxt = document.getElementById('mun-bulk-btn-txt');
+  if (munBulkBtn && munBulkTxt) {
+    const targetIso = df === 'ALL' ? (chk.dates[0] ? chk.dates[0].iso : '') : df;
+    const bTarget = targetIso ? chk.byDate[targetIso] : null;
+    const uCnt = bTarget ? bTarget.unexcused.length : 0;
+    if (uCnt > 0) {
+      munBulkBtn.style.display = 'inline-flex';
+      munBulkBtn.dataset.iso = targetIso;
+      munBulkTxt.textContent = `${bTarget.short.split('(')[0]} 미출근자 일괄처리 (${uCnt}명)`;
+    } else {
+      munBulkBtn.style.display = 'none';
+    }
+  }
 
   const body = document.getElementById('mun-body');
 
@@ -7989,43 +8395,110 @@ function renderLeaveReconModalBody() {
   if (window.lucide) lucide.createIcons();
 }
 
-function copyLeaveForExcel(mode = 'ALL') {
+function collectExcelLeaveRows_(mode = 'ALL', param = '') {
   const rows = [];
   if (mode === 'MISSING_EXCEL') {
     const rc = computeLeaveReconciliation();
     rc.items.filter(x => x.status === 'MISSING_EXCEL').forEach(x => {
-      rows.push(`${x.date}	${x.name}	${x.type}`);
+      rows.push({ date: x.date, name: x.name, type: x.type });
     });
   } else {
-    const ym = getAdminActiveYm();
-    const q = (document.getElementById('adm-req-search')?.value || '').trim().toLowerCase();
+    const q = (mode === 'ALL') ? (document.getElementById('adm-req-search')?.value || '').trim().toLowerCase() : '';
     const targetReqs = (app.data.requests || []).filter(r => {
       if (r.kind !== 'LEAVE') return false;
-      if (q && !(String(r.name||'').toLowerCase().includes(q) || String(r.dept||'').toLowerCase().includes(q))) return false;
+      if (q && !(String(r.name || '').toLowerCase().includes(q) || String(r.dept || '').toLowerCase().includes(q))) return false;
       return true;
     });
-    const expanded = [];
+    const filterYm = mode === 'MONTH' ? String(param || '').trim() : (mode === 'ALL' ? getAdminActiveYm() : '');
+    const filterDate = mode === 'DATE' ? String(param || '').trim() : '';
+
     targetReqs.forEach(r => {
       const tp = normalizeExcelLeaveType_(r.leaveType);
       expandAdminLeaveDates(r.date).forEach(ds => {
-        if (ds.startsWith(ym + '-')) expanded.push({ date: ds, name: r.name, type: tp });
+        if (filterDate && ds !== filterDate) return;
+        if (filterYm && !ds.startsWith(filterYm + '-')) return;
+        rows.push({ date: ds, name: r.name, type: tp });
       });
     });
-    // If current month has 0, fallback to all leave requests
-    if (!expanded.length) {
+
+    if (mode === 'ALL' && !rows.length) {
       targetReqs.forEach(r => {
         const tp = normalizeExcelLeaveType_(r.leaveType);
         expandAdminLeaveDates(r.date).forEach(ds => {
-          expanded.push({ date: ds, name: r.name, type: tp });
+          rows.push({ date: ds, name: r.name, type: tp });
         });
       });
     }
-    expanded.sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name, 'ko'));
-    expanded.forEach(x => rows.push(`${x.date}	${x.name}	${x.type}`));
   }
+  rows.sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name, 'ko'));
+  return rows;
+}
 
+function openExcelCopyModal() {
+  const yestIso = isoOffsetDate_(-1);
+  const todayIso = isoOffsetDate_(0);
+  const curCalYm = todayIso.slice(0, 7);
+  const actYm = getAdminActiveYm();
+
+  const yestCnt = collectExcelLeaveRows_('DATE', yestIso).length;
+  const todayCnt = collectExcelLeaveRows_('DATE', todayIso).length;
+  const missCnt = collectExcelLeaveRows_('MISSING_EXCEL').length;
+
+  const ymSet = new Set([curCalYm, actYm]);
+  (app.data.requests || []).forEach(r => {
+    if (r.kind !== 'LEAVE') return;
+    expandAdminLeaveDates(r.date).forEach(ds => { if (ds.length >= 7) ymSet.add(ds.slice(0, 7)); });
+  });
+  const sortedYms = Array.from(ymSet).sort().reverse();
+  const curMonthCnt = collectExcelLeaveRows_('MONTH', curCalYm).length;
+
+  document.getElementById('ec-custom-date').value = yestIso;
+  const box = document.getElementById('ec-options-box');
+  box.innerHTML = `
+    <button type="button" class="ec-opt-card tap" onclick="copyLeaveForExcel('DATE','${esc(yestIso)}'); closeModal('modal-excel-copy');">
+      <div>
+        <div style="font-size:14px; font-weight:800; color:var(--ink);">어제 (전일 · ${esc(yestIso)})</div>
+        <div style="font-size:12px; color:var(--ink-3); margin-top:2px;">전일 기준 연차·반차만 깔끔하게 복사</div>
+      </div>
+      <span class="badge ${yestCnt ? 'b-blue' : 'b-gray'}" style="font-size:12.5px;">${yestCnt}줄</span>
+    </button>
+    <button type="button" class="ec-opt-card tap" onclick="copyLeaveForExcel('DATE','${esc(todayIso)}'); closeModal('modal-excel-copy');">
+      <div>
+        <div style="font-size:14px; font-weight:800; color:var(--ink);">오늘 (${esc(todayIso)})</div>
+        <div style="font-size:12px; color:var(--ink-3); margin-top:2px;">오늘 날짜 연차·반차 복사</div>
+      </div>
+      <span class="badge ${todayCnt ? 'b-blue' : 'b-gray'}" style="font-size:12.5px;">${todayCnt}줄</span>
+    </button>
+    <button type="button" class="ec-opt-card tap" onclick="copyLeaveForExcel('MISSING_EXCEL'); closeModal('modal-excel-copy');">
+      <div>
+        <div style="font-size:14px; font-weight:800; color:var(--ink);">엑셀 미반영분만 (${esc(actYm)} 자동대조)</div>
+        <div style="font-size:12px; color:var(--ink-3); margin-top:2px;">모바일에는 있고 업로드 엑셀에 없는 건만 복사</div>
+      </div>
+      <span class="badge ${missCnt ? 'b-red' : 'b-green'}" style="font-size:12.5px;">${missCnt}줄</span>
+    </button>
+    <div style="display:flex; gap:8px; align-items:center; padding:11px 13px; border-radius:13px; border:1.5px solid var(--line); background:var(--surface-sub);">
+      <span style="font-size:13px; font-weight:800; color:var(--ink); white-space:nowrap;">월별 전체:</span>
+      <select id="ec-month-sel" style="flex:1; padding:7px 9px; font-size:13px; font-weight:700;">
+        ${sortedYms.map(ym => {
+          const cnt = collectExcelLeaveRows_('MONTH', ym).length;
+          return `<option value="${esc(ym)}" ${ym === curCalYm ? 'selected' : ''}>${esc(ym)} (${cnt}줄)</option>`;
+        }).join('')}
+      </select>
+      <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="copyLeaveForExcel('MONTH', document.getElementById('ec-month-sel').value); closeModal('modal-excel-copy');">복사</button>
+    </div>
+  `;
+  openModal('modal-excel-copy');
+  if (window.lucide) lucide.createIcons();
+}
+
+function copyLeaveForExcel(mode = 'ALL', param = '') {
+  const list = collectExcelLeaveRows_(mode, param);
+  const rows = list.map(x => `${x.date}	${x.name}	${x.type}`);
   if (!rows.length) {
-    showToast(mode === 'MISSING_EXCEL' ? '엑셀에 미반영된 모바일 연차 건이 없습니다.' : '복사할 모바일 연차 신청 내역이 없습니다.');
+    const emptyMsg = mode === 'MISSING_EXCEL'
+      ? '엑셀에 미반영된 모바일 연차 건이 없습니다.'
+      : (mode === 'DATE' ? `${param} 날짜에 등록된 연차 내역이 없습니다.` : '복사할 모바일 연차 신청 내역이 없습니다.');
+    showToast(emptyMsg);
     return;
   }
   const tsv = rows.join('\n');
@@ -8037,7 +8510,6 @@ function copyLeaveForExcel(mode = 'ALL') {
     prompt('엑셀 [연차] 시트 A열에 붙여넣기 하세요:', tsv);
   }
 }
-
 function renderOverview() {
   const waitAdm = app.data.requests.filter(r => !r.adminOk);
   const waitFixAdm = (app.data.attFixes || []).filter(f => !f.adminOk);
@@ -8211,6 +8683,25 @@ function renderRequestsPanel() {
     } else {
       bulkBtn.style.display = 'none';
     }
+  }
+  const unconfirmedPending = app.data.requests.filter(r => !r.adminOk && !r.leaderOk && hasDeptLeader(r.dept));
+  const forceBtn = document.getElementById('adm-bulk-force-btn');
+  const forceTxt = document.getElementById('adm-bulk-force-txt');
+  if (forceBtn && forceTxt) {
+    const allPendingCnt = app.data.requests.filter(r => !r.adminOk).length;
+    if (unconfirmedPending.length > 0) {
+      forceBtn.style.display = 'inline-flex';
+      forceTxt.textContent = `미확인 포함 전체 승인 (${allPendingCnt}건)`;
+    } else {
+      forceBtn.style.display = 'none';
+    }
+  }
+  const waitPostSigCnt = app.data.requests.filter(r => r.kind === 'LEAVE' && !hasReqSig_(r)).length;
+  const psBatchBtn = document.getElementById('adm-post-sig-batch-btn');
+  const psBatchTxt = document.getElementById('adm-post-sig-batch-txt');
+  if (psBatchBtn && psBatchTxt) {
+    psBatchBtn.style.display = waitPostSigCnt > 0 ? 'inline-flex' : 'none';
+    psBatchTxt.textContent = `본인서명 연속받기 (${waitPostSigCnt})`;
   }
   const noteSumBar = document.getElementById('uni-note-summary-bar');
   if (noteSumBar) {
@@ -8814,10 +9305,85 @@ function exportAdminSigPng() {
   return exportTrimmedAdminSig(admSig.canvas);
 }
 
+function getPendingPostSigList_(deptFilter = 'ALL', query = '') {
+  const isLeader = (app.role === 'leader');
+  const q = String(query || '').trim().toLowerCase();
+  return (app.data.requests || []).filter(r => {
+    if (r.kind !== 'LEAVE' || hasReqSig_(r)) return false;
+    if (isLeader && r.dept !== app.leaderDept) return false;
+    if (!isLeader && deptFilter !== 'ALL' && r.dept !== deptFilter) return false;
+    if (q && !(String(r.name || '').toLowerCase().includes(q) || String(r.dept || '').toLowerCase().includes(q) || String(r.date || '').includes(q))) return false;
+    return true;
+  }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(a.dept || '').localeCompare(String(b.dept || ''), 'ko') || String(a.name || '').localeCompare(String(b.name || ''), 'ko'));
+}
+
+function populatePostSigDeptSelect_() {
+  const sel = document.getElementById('ps-dept-filter');
+  if (!sel) return;
+  const isLeader = (app.role === 'leader');
+  const allPend = getPendingPostSigList_('ALL', '');
+  if (isLeader) {
+    sel.innerHTML = `<option value="${esc(app.leaderDept)}">${esc(app.leaderDept)} (${allPend.length}건)</option>`;
+    sel.disabled = true;
+    return;
+  }
+  const byDept = {};
+  allPend.forEach(r => { byDept[r.dept] = (byDept[r.dept] || 0) + 1; });
+  const prev = sel.value || 'ALL';
+  const depts = Object.keys(byDept).sort((a, b) => a.localeCompare(b, 'ko'));
+  sel.innerHTML = `<option value="ALL">전체 부서 (${allPend.length}건)</option>` + depts.map(d => `<option value="${esc(d)}">${esc(d)} (${byDept[d]}건)</option>`).join('');
+  sel.disabled = false;
+  sel.value = depts.includes(prev) ? prev : 'ALL';
+}
+
+function selectPostSigTarget_(id) {
+  const r = (app.data.requests || []).find(x => x.id === id);
+  if (!r) return;
+  document.getElementById('ps-req-id').value = r.id;
+  document.getElementById('ps-info').innerHTML = `[${esc(r.proxyChannel || '대리')} 등록] ${esc(r.dept)} <b>${esc(r.name)}</b> · <b>${esc(r.date)}</b> (${esc(r.leaveType)} ${fmtDays(r.days)}일)`;
+  document.querySelectorAll('#ps-picker .tr-miss-btn').forEach(b => b.classList.toggle('active', b.dataset.rid === id));
+  clearAdminSigPad();
+}
+
+function renderPostSigPicker_(preferredId = '') {
+  const deptF = document.getElementById('ps-dept-filter')?.value || 'ALL';
+  const q = document.getElementById('ps-search')?.value || '';
+  const list = getPendingPostSigList_(deptF, q);
+  const totalScope = getPendingPostSigList_('ALL', '').length;
+  const badge = document.getElementById('ps-remain-badge');
+  if (badge) badge.textContent = `${totalScope}건 대기`;
+
+  const picker = document.getElementById('ps-picker');
+  const qSec = document.getElementById('ps-queue-section');
+  if (qSec) qSec.style.display = totalScope > 0 ? 'block' : 'none';
+  if (!picker) return;
+
+  if (!list.length) {
+    picker.innerHTML = '<div style="font-size:12.5px; color:var(--green); font-weight:700; padding:6px;">해당 조건에 남은 미서명 건이 없습니다.</div>';
+    return;
+  }
+  const curId = preferredId || document.getElementById('ps-req-id').value;
+  const activeId = list.some(x => x.id === curId) ? curId : list[0].id;
+  picker.innerHTML = list.map(r => {
+    const dtShort = String(r.date || '').slice(5).replace('-', '/');
+    return `<button type="button" class="tr-miss-btn ${r.id === activeId ? 'active' : ''}" data-rid="${esc(r.id)}" onclick="selectPostSigTarget_('${esc(r.id)}')">${esc(r.name)} <span style="opacity:0.78; font-size:11px;">(${esc(dtShort)}·${esc(r.leaveType)})</span></button>`;
+  }).join('');
+  selectPostSigTarget_(activeId);
+}
+
+function openAdminPostSigBatchModal() {
+  const list = getPendingPostSigList_('ALL', '');
+  if (!list.length) { showToast('본인 서명 대기 중인 연차가 없습니다.'); return; }
+  openAdminPostSigModal(list[0].id);
+}
+
 function openAdminPostSigModal(id) {
   const r = app.data.requests.find(x => x.id === id); if (!r) return;
+  const srch = document.getElementById('ps-search');
+  if (srch) srch.value = '';
+  populatePostSigDeptSelect_();
   document.getElementById('ps-req-id').value = r.id;
-  document.getElementById('ps-info').innerHTML = `[${esc(r.proxyChannel || '대리')} 등록] ${esc(r.dept)} <b>${esc(r.name)}</b> · ${esc(r.date)} (${esc(r.leaveType)} ${fmtDays(r.days)}일)`;
+  renderPostSigPicker_(r.id);
   openModal('modal-post-sig');
   requestAnimationFrame(() => setTimeout(resizeAdminSigPad, 50));
 }
@@ -8826,16 +9392,84 @@ function submitAdminPostSig() {
   const id = document.getElementById('ps-req-id').value;
   const r = app.data.requests.find(x => x.id === id); if (!r) return;
   if (!admSig.ink) { showToast('직원 본인의 서명을 먼저 입력해 주세요.'); return; }
-  if (!lockAdmSubmit('postSig', 'btn-submit-post-sig')) return;
+  if (!lockAdmSubmit('postSig', 'btn-submit-post-sig', 700)) return;
   const at = nowStr();
   const sig = exportAdminSigPng();
   r.sig = sig;
   r.hasSig = true;
   r.postSignAt = at;
   postToServer({ action: 'SIGN_LEAVE_POST', id: r.id, name: r.name, at, sig });
-  closeModal('modal-post-sig');
   renderCurrentShell();
-  showToast(`${r.name} 님 연차 본인 확인 사후 서명이 완료되었습니다.`);
+
+  populatePostSigDeptSelect_();
+  const deptF = document.getElementById('ps-dept-filter')?.value || 'ALL';
+  const q = document.getElementById('ps-search')?.value || '';
+  const remain = getPendingPostSigList_(deptF, q);
+  if (remain.length > 0) {
+    renderPostSigPicker_(remain[0].id);
+    showToast(`${r.name} 님 서명 완료! 다음: ${remain[0].name} 님 (남은 ${remain.length}건)`);
+  } else {
+    const anyLeft = getPendingPostSigList_('ALL', '');
+    if (anyLeft.length > 0) {
+      if (document.getElementById('ps-dept-filter')) document.getElementById('ps-dept-filter').value = 'ALL';
+      if (document.getElementById('ps-search')) document.getElementById('ps-search').value = '';
+      renderPostSigPicker_(anyLeft[0].id);
+      showToast(`${r.name} 님 서명 완료! 전체 남은 ${anyLeft.length}건으로 이동합니다.`);
+    } else {
+      closeModal('modal-post-sig');
+      showSuccessBurst_('본인 확인 서명 모두 완료!', `${r.name} 님까지 모든 대기 서명이 저장되었습니다.`);
+    }
+  }
+}
+
+function copyAllPostSigNotice_() {
+  const list = getPendingPostSigList_('ALL', '');
+  if (!list.length) { showToast('미서명 연차 건이 없습니다.'); return; }
+  const byDept = {};
+  list.forEach(r => {
+    if (!byDept[r.dept]) byDept[r.dept] = [];
+    const dt = String(r.date || '').slice(5).replace('-', '/');
+    byDept[r.dept].push(`${r.name}(${dt} ${r.leaveType})`);
+  });
+  const lines = [
+    `[태림에프웰 연차 대리등록 본인 확인 서명 안내]`,
+    `아래 대상자께서는 모바일 HR 포털 접속 후 상단 주황색 알림 또는 [현황] 탭에서 '본인 확인 서명'을 완료해 주세요. (총 ${list.length}건)`,
+    ''
+  ];
+  Object.keys(byDept).sort((a, b) => a.localeCompare(b, 'ko')).forEach(d => {
+    lines.push(`• ${d} (${byDept[d].length}건): ${byDept[d].join(', ')}`);
+  });
+  const txt = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(`사후서명 미완료 ${list.length}건 카톡 공지 문구가 복사되었습니다.`));
+  } else {
+    prompt('카톡 공지 문구를 복사하세요:', txt);
+  }
+}
+
+async function approveAllPendingAdminForce() {
+  const targets = app.data.requests.filter(r => !r.adminOk);
+  if (!targets.length) { showToast('승인 대기 중인 건이 없습니다.'); return; }
+  const lvCnt = targets.filter(r => r.kind === 'LEAVE').length;
+  const uniCnt = targets.filter(r => r.kind === 'UNIFORM').length;
+  const certCnt = targets.filter(r => r.kind === 'CERT').length;
+  const unconfirmed = targets.filter(r => !r.leaderOk);
+  const autoLeaderIds = unconfirmed.map(r => r.id);
+  const unconfDepts = Array.from(new Set(unconfirmed.map(r => r.dept))).join(', ');
+  const msg = `반장 미확인 ${unconfirmed.length}건(${unconfDepts})을 포함해 총 ${targets.length}건(연차 ${lvCnt} · 위생복 ${uniCnt}${certCnt ? ' · 증명서 ' + certCnt : ''})을 인사총무팀 권한으로 일괄 최종 승인할까요?\n\n※ 반장 미확인 건은 '인사총무팀(반장대행)'으로 함께 확인 처리됩니다.`;
+  if (!(await appConfirm_(msg, { title: '미확인 포함 전체 일괄 승인', danger: true, okText: `${targets.length}건 전체 승인` }))) return;
+
+  const at = nowStr();
+  const ids = targets.map(r => r.id);
+  targets.forEach(r => {
+    r.adminOk = true; r.adminAt = at;
+    if (!r.leaderOk) {
+      r.leaderOk = true; r.leaderAt = at; r.leaderBy = '인사총무팀(반장대행)';
+    }
+  });
+  postToServer({ action: 'APPROVE_ADMIN', ids, autoLeaderIds, autoLeaderBy: '인사총무팀(반장대행)', at });
+  renderAdminConsole();
+  showSuccessBurst_(`총 ${ids.length}건 전체 일괄 승인 완료!`, `반장대행 ${autoLeaderIds.length}건 포함`);
 }
 
 
@@ -12004,8 +12638,570 @@ function copyLabUrl_(file, label) {
   }
 }
 
+
+// ==================== v7.4: BULK QUICK LEAVE & ATT-FIX REGISTRATION (30-PERSON BATCH) ====================
+const bulkLeaveState = {
+  dept: 'ALL',
+  selected: new Set(),
+  sessionAdded: 0,
+  onlyUnexcused: false,
+  lastStart: '',
+  busy: false
+};
+
+function isoOffsetDate_(daysOffset) {
+  const d = new Date();
+  d.setDate(d.getDate() + (daysOffset || 0));
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+function getUnexcusedSetForDate_(iso) {
+  const out = new Set();
+  if (!iso || iso.length < 10) return out;
+  const ym = iso.slice(0, 7);
+  const dNum = Number(iso.slice(8, 10));
+  const ymRecs = getAdminRecordsForYm(ym);
+  if (!ymRecs || !Object.keys(ymRecs).length) return out;
+
+  // Check if that date has any attendance activity uploaded at all
+  let dayHasActivity = false;
+  const recVals = Object.values(ymRecs);
+  for (let i = 0; i < recVals.length && !dayHasActivity; i++) {
+    const arr = recVals[i] || [];
+    for (let j = 0; j < arr.length; j++) {
+      const r = arr[j];
+      if (Number(r[0] || 0) === dNum && (String(r[1] || '').trim() || String(r[2] || '').trim() || Number(r[3] || 0) > 0 || Number(r[6] || 0) > 0)) {
+        dayHasActivity = true; break;
+      }
+    }
+  }
+  if (!dayHasActivity) return out;
+
+  const leaveNames = new Set();
+  (app.data.requests || []).forEach(r => {
+    if (r.kind === 'LEAVE' && expandAdminLeaveDates(r.date).includes(iso)) leaveNames.add(r.name);
+  });
+  const fixNames = new Set();
+  (app.data.attFixes || []).forEach(f => {
+    if (String(f.date || '').slice(0, 10) === iso) fixNames.add(f.name);
+  });
+
+  const isLeader = (app.role === 'leader');
+  (app.data.employees || []).forEach(emp => {
+    const nm = emp[1], dept = emp[2] || '', hireDate = String(emp[5] || '').slice(0, 10);
+    if (isLeader && dept !== app.leaderDept) return;
+    if (hireDate && /^\d{4}-\d{2}-\d{2}$/.test(hireDate) && iso < hireDate) return;
+    const dayRec = (ymRecs[nm] || []).find(r => Number(r[0] || 0) === dNum);
+    const inS = dayRec ? String(dayRec[1] || '').trim() : '';
+    const outS = dayRec ? String(dayRec[2] || '').trim() : '';
+    const dayH = dayRec ? Number(dayRec[3] || 0) : 0;
+    const lvH = dayRec ? Number(dayRec[6] || 0) : 0;
+    const noteStr = dayRec ? String(dayRec[10] || '').trim() : '';
+    if (inS || outS || dayH > 0 || fixNames.has(nm)) return;
+    if (lvH > 0 || leaveNames.has(nm)) return;
+    if (noteStr && !['결근', '무단결근', '미출근'].includes(noteStr)) return;
+    out.add(nm);
+  });
+  return out;
+}
+
+function openBulkFromUnexcused_() {
+  const btn = document.getElementById('mun-bulk-btn');
+  const iso = (btn && btn.dataset.iso) || isoOffsetDate_(-1);
+  closeModal('modal-unexcused');
+  openBulkLeaveModal(iso, true);
+}
+
+function openBulkLeaveModal(prefillDate = '', onlyUnexcused = false) {
+  const isLeader = (app.role === 'leader');
+  bulkLeaveState.dept = isLeader ? app.leaderDept : 'ALL';
+  bulkLeaveState.selected = new Set();
+  bulkLeaveState.sessionAdded = 0;
+  bulkLeaveState.onlyUnexcused = Boolean(onlyUnexcused);
+  bulkLeaveState.busy = false;
+
+  const targetDate = prefillDate || isoOffsetDate_(0);
+  bulkLeaveState.lastStart = targetDate;
+  document.getElementById('bl-date').value = targetDate;
+  document.getElementById('bl-date-end').value = targetDate;
+  document.getElementById('bl-date-end').min = targetDate;
+  document.getElementById('bl-search').value = '';
+  document.getElementById('bl-reason').value = '개인사유';
+  document.getElementById('bl-channel').value = '전화';
+
+  const sessBadge = document.getElementById('bl-session-cnt');
+  if (sessBadge) { sessBadge.style.display = 'none'; sessBadge.textContent = '0건 등록됨'; }
+
+  syncBulkQuickDateChips_();
+  renderBulkDeptChips_();
+  onBulkDateChange_();
+  openModal('modal-bulk-leave');
+  if (window.lucide) lucide.createIcons();
+}
+
+function setBulkQuickDate_(offset) {
+  const iso = isoOffsetDate_(offset);
+  bulkLeaveState.lastStart = iso;
+  document.getElementById('bl-date').value = iso;
+  document.getElementById('bl-date-end').value = iso;
+  document.getElementById('bl-date-end').min = iso;
+  syncBulkQuickDateChips_();
+  onBulkDateChange_();
+}
+
+function toggleBulkUnexcusedOnly_() {
+  bulkLeaveState.onlyUnexcused = !bulkLeaveState.onlyUnexcused;
+  renderBulkLeaveGrid_();
+}
+
+function syncBulkQuickDateChips_() {
+  const s = document.getElementById('bl-date').value;
+  const e = document.getElementById('bl-date-end').value;
+  document.querySelectorAll('#bl-quick-dates .chip').forEach(c => {
+    const off = Number(c.dataset.off || 0);
+    c.classList.toggle('active', s === e && s === isoOffsetDate_(off));
+  });
+}
+
+function getBulkRangeInfo_() {
+  const start = document.getElementById('bl-date').value;
+  const endEl = document.getElementById('bl-date-end');
+  let end = endEl.value || start;
+  if (start && start !== bulkLeaveState.lastStart) {
+    if (!end || end === bulkLeaveState.lastStart || end < start) {
+      end = start;
+      endEl.value = start;
+    }
+    bulkLeaveState.lastStart = start;
+  } else if (end < start) {
+    end = start;
+    endEl.value = start;
+  }
+  endEl.min = start;
+  const info = start ? analyzeAdminLeaveRange(start, end) : { workDates: [], excludedHolidays: [], weekendCount: 0 };
+  return {
+    start,
+    end,
+    isRange: Boolean(start && end && end > start),
+    dateLabel: (start && end && end > start) ? `${start} ~ ${end}` : start,
+    workDays: info.workDates.length,
+    workDates: info.workDates,
+    excludedHolidays: info.excludedHolidays,
+    weekendCount: info.weekendCount
+  };
+}
+
+function onBulkDateChange_() {
+  const info = getBulkRangeInfo_();
+  syncBulkQuickDateChips_();
+  const hint = document.getElementById('bl-date-hint');
+  const fullSub = document.getElementById('bl-btn-full-sub');
+  if (info.isRange) {
+    const ex = [];
+    if (info.excludedHolidays.length) ex.push(`공휴일 ${info.excludedHolidays.length}일`);
+    if (info.weekendCount) ex.push(`주말 ${info.weekendCount}일`);
+    hint.textContent = info.workDays > 0
+      ? `연속 ${info.workDays}일 차감${ex.length ? ' (' + ex.join('·') + ' 제외)' : ''}`
+      : '선택 기간 근무일 0일';
+    hint.style.color = info.workDays > 0 ? 'var(--primary)' : 'var(--red)';
+    if (fullSub) fullSub.textContent = `${info.workDays}일 연속`;
+  } else {
+    const isOff = info.workDays === 0;
+    const offReason = info.excludedHolidays.length ? info.excludedHolidays[0] : (info.weekendCount ? '주말' : '');
+    hint.textContent = isOff ? `⚠ 휴무일 (${offReason})` : '평일 (정상 차감)';
+    hint.style.color = isOff ? 'var(--red)' : 'var(--green)';
+    if (fullSub) fullSub.textContent = '1.0일 차감';
+  }
+  renderBulkLeaveGrid_();
+}
+
+function renderBulkDeptChips_() {
+  const wrap = document.getElementById('bl-dept-chips');
+  if (!wrap) return;
+  const isLeader = (app.role === 'leader');
+  const activeEmps = app.data.employees || [];
+  if (isLeader) {
+    const cnt = activeEmps.filter(e => e[2] === app.leaderDept).length;
+    wrap.innerHTML = `<button type="button" class="chip active">${esc(app.leaderDept)} (${cnt}명)</button>`;
+    return;
+  }
+  const depts = getAllDepts();
+  const chips = [`<button type="button" class="chip tap ${bulkLeaveState.dept==='ALL'?'active':''}" onclick="setBulkDept_('ALL')">전체 (${activeEmps.length})</button>`];
+  depts.forEach(d => {
+    const cnt = activeEmps.filter(e => e[2] === d).length;
+    if (cnt > 0) {
+      chips.push(`<button type="button" class="chip tap ${bulkLeaveState.dept===d?'active':''}" onclick="setBulkDept_('${esc(d)}')">${esc(d)} (${cnt})</button>`);
+    }
+  });
+  wrap.innerHTML = chips.join('');
+}
+
+function setBulkDept_(dept) {
+  bulkLeaveState.dept = dept;
+  renderBulkDeptChips_();
+  renderBulkLeaveGrid_();
+}
+
+function getBulkVisibleEmps_(unexSet = null) {
+  const isLeader = (app.role === 'leader');
+  const q = (document.getElementById('bl-search')?.value || '').trim().toLowerCase();
+  return (app.data.employees || []).filter(e => {
+    if (isLeader && e[2] !== app.leaderDept) return false;
+    if (!isLeader && bulkLeaveState.dept !== 'ALL' && e[2] !== bulkLeaveState.dept) return false;
+    if (bulkLeaveState.onlyUnexcused && unexSet && !unexSet.has(e[1])) return false;
+    if (q) {
+      const hay = `${e[1]||''} ${e[0]||''} ${e[2]||''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a, b) => {
+    if (unexSet && unexSet.size) {
+      const ua = unexSet.has(a[1]) ? 0 : 1, ub = unexSet.has(b[1]) ? 0 : 1;
+      if (ua !== ub) return ua - ub;
+    }
+    return String(a[2]||'').localeCompare(String(b[2]||''), 'ko') || String(a[1]||'').localeCompare(String(b[1]||''), 'ko');
+  });
+}
+
+function getExistingLeaveOnBulkDate_(empName, rangeInfo) {
+  if (!rangeInfo.start) return null;
+  const targetDates = rangeInfo.isRange ? rangeInfo.workDates : [rangeInfo.start];
+  if (!targetDates.length) return null;
+  const tSet = new Set(targetDates);
+  const hits = (app.data.requests || []).filter(r => {
+    if (r.kind !== 'LEAVE' || r.name !== empName) return false;
+    return expandAdminLeaveDates(r.date).some(d => tSet.has(d));
+  });
+  if (!hits.length) return null;
+  const hasFull = hits.some(h => h.leaveType === '연차');
+  return {
+    hasFull,
+    types: hits.map(h => h.leaveType),
+    label: hits.map(h => h.leaveType).join('+')
+  };
+}
+
+function renderBulkLeaveGrid_() {
+  const grid = document.getElementById('bl-grid');
+  if (!grid) return;
+  const rangeInfo = getBulkRangeInfo_();
+  const unexSet = (!rangeInfo.isRange && rangeInfo.start) ? getUnexcusedSetForDate_(rangeInfo.start) : new Set();
+
+  const uChip = document.getElementById('bl-unexcused-chip');
+  if (uChip) {
+    if (unexSet.size > 0) {
+      uChip.style.display = 'inline-flex';
+      uChip.textContent = `🚨 미출근자만 보기 (${unexSet.size}명)`;
+      uChip.classList.toggle('active', bulkLeaveState.onlyUnexcused);
+      uChip.style.background = bulkLeaveState.onlyUnexcused ? 'var(--red)' : '';
+      uChip.style.color = bulkLeaveState.onlyUnexcused ? '#FFFFFF' : 'var(--red)';
+    } else {
+      uChip.style.display = 'none';
+      if (bulkLeaveState.onlyUnexcused) bulkLeaveState.onlyUnexcused = false;
+    }
+  }
+
+  const list = getBulkVisibleEmps_(unexSet);
+
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--ink-3); font-size:13px;">${bulkLeaveState.onlyUnexcused ? '✓ 이 날짜의 미출근 인원을 모두 처리했습니다!' : '표시할 직원이 없습니다.'}</div>`;
+    updateBulkDock_();
+    return;
+  }
+
+  grid.innerHTML = list.map(emp => {
+    const nm = emp[1], dept = emp[2] || '';
+    const sum = getEmpLeaveSummary(emp);
+    const ex = getExistingLeaveOnBulkDate_(nm, rangeInfo);
+    const isUnex = unexSet.has(nm);
+    const blocked = Boolean(ex && ex.hasFull);
+    if (blocked && bulkLeaveState.selected.has(nm)) bulkLeaveState.selected.delete(nm);
+    const isSel = bulkLeaveState.selected.has(nm);
+    const cls = blocked ? 'already-full' : (isSel ? 'selected' : '');
+    const remCls = sum.remain <= 0 ? 'low' : '';
+    const tagHtml = ex
+      ? `<span class="bl-tile-tag ${ex.hasFull ? '' : 'half'}">✓ ${esc(ex.label)} 등록됨</span>`
+      : (isUnex ? `<span class="bl-tile-tag unex">🚨 미출근·미신청</span>` : '');
+    return `
+      <button type="button" class="bl-tile ${cls}" onclick="toggleBulkEmp_('${esc(nm)}', ${blocked ? 'true' : 'false'})">
+        <div class="bl-tile-top">
+          <span class="bl-tile-name">${esc(nm)}</span>
+          <span class="bl-chk">${isSel ? '✓' : ''}</span>
+        </div>
+        <div class="bl-tile-meta">
+          <span>${esc(dept)}</span>
+          <span class="bl-tile-rem ${remCls}">잔여 ${fmtDays(sum.remain)}일</span>
+        </div>
+        ${tagHtml}
+      </button>
+    `;
+  }).join('');
+
+  updateBulkDock_();
+}
+
+function toggleBulkEmp_(empName, blocked) {
+  if (blocked) {
+    showToast(`${empName} 님은 선택한 날짜에 이미 연차가 등록되어 있습니다.`);
+    return;
+  }
+  if (bulkLeaveState.selected.has(empName)) bulkLeaveState.selected.delete(empName);
+  else bulkLeaveState.selected.add(empName);
+  renderBulkLeaveGrid_();
+}
+
+function selectAllVisibleBulk_() {
+  const rangeInfo = getBulkRangeInfo_();
+  const unexSet = (!rangeInfo.isRange && rangeInfo.start) ? getUnexcusedSetForDate_(rangeInfo.start) : new Set();
+  const list = getBulkVisibleEmps_(unexSet);
+  let added = 0;
+  list.forEach(emp => {
+    const ex = getExistingLeaveOnBulkDate_(emp[1], rangeInfo);
+    if (!(ex && ex.hasFull)) {
+      bulkLeaveState.selected.add(emp[1]);
+      added++;
+    }
+  });
+  renderBulkLeaveGrid_();
+  if (added) showToast(`현재 목록에서 ${added}명 선택했습니다.`);
+}
+
+function clearBulkSelection_() {
+  bulkLeaveState.selected.clear();
+  renderBulkLeaveGrid_();
+}
+
+function updateBulkDock_() {
+  const names = Array.from(bulkLeaveState.selected);
+  const cnt = names.length;
+  const rangeInfo = getBulkRangeInfo_();
+  document.getElementById('bl-sel-count').textContent = `${cnt}명 선택됨`;
+  document.getElementById('bl-sel-preview').textContent = cnt
+    ? (names.slice(0, 6).join(', ') + (cnt > 6 ? ` 외 ${cnt - 6}명` : ''))
+    : '직원을 딱딱딱 클릭한 뒤 아래 버튼을 누르세요 (연속 등록 가능)';
+
+  const disableAll = bulkLeaveState.busy || cnt === 0 || !rangeInfo.start;
+  document.getElementById('bl-btn-full').disabled = disableAll || rangeInfo.workDays <= 0;
+  document.getElementById('bl-btn-am').disabled = disableAll || rangeInfo.isRange;
+  document.getElementById('bl-btn-pm').disabled = disableAll || rangeInfo.isRange;
+  document.getElementById('bl-btn-qtr').disabled = disableAll || rangeInfo.isRange;
+  const attBtn = document.getElementById('bl-btn-att');
+  if (attBtn) attBtn.disabled = disableAll || rangeInfo.isRange;
+}
+
+async function applyBulkLeave_(leaveType) {
+  if (bulkLeaveState.busy) return;
+  const names = Array.from(bulkLeaveState.selected);
+  if (!names.length) { showToast('먼저 직원을 선택해 주세요.'); return; }
+
+  const rangeInfo = getBulkRangeInfo_();
+  if (!rangeInfo.start) { showToast('날짜를 선택해 주세요.'); return; }
+  if (leaveType === '연차' && rangeInfo.workDays <= 0) {
+    showToast('선택한 날짜는 주말·공휴일(차감 0일)입니다. 평일을 선택해 주세요.');
+    return;
+  }
+  if (leaveType !== '연차' && rangeInfo.isRange) {
+    showToast('반차 · 반반차는 시작일과 종료일을 같은 날짜(하루)로 맞춰 주세요.');
+    return;
+  }
+
+  const days = leaveType === '연차' ? rangeInfo.workDays : (leaveType === '반반차' ? 0.25 : 0.5);
+  const dateLabel = leaveType === '연차' ? rangeInfo.dateLabel : rangeInfo.start;
+  const timeSlot = leaveType === '반반차' ? (document.getElementById('bl-slot').value || '15:00~17:00') : '';
+  const channel = document.getElementById('bl-channel').value || '전화';
+  const reason = (document.getElementById('bl-reason').value || '').trim() || '개인사유';
+
+  const selCheck = { leaveType, start: rangeInfo.start, end: leaveType === '연차' ? rangeInfo.end : rangeInfo.start };
+  const validTargets = [];
+  const skippedDups = [];
+  const overEmps = [];
+
+  names.forEach(nm => {
+    const emp = (app.data.employees || []).find(e => e[1] === nm);
+    if (!emp) return;
+    const dup = findAdminDuplicateLeave(nm, selCheck);
+    if (dup) { skippedDups.push(nm); return; }
+    const rem = getEmpLeaveSummary(emp).remain;
+    if (days > rem) overEmps.push(`${nm}(잔여 ${fmtDays(rem)}일)`);
+    validTargets.push(emp);
+  });
+
+  if (!validTargets.length) {
+    showToast(`선택한 인원 모두 이미 ${dateLabel}에 중복 연차가 등록되어 있습니다.`);
+    return;
+  }
+
+  if (overEmps.length) {
+    const ok = await appConfirm_(
+      `아래 직원은 잔여 연차보다 차감 일수(${fmtDays(days)}일)가 많습니다.\n• ${overEmps.join(', ')}\n\n총 ${validTargets.length}명 ${leaveType} 일괄 등록을 진행할까요?`,
+      { title: '잔여 연차 초과 포함 확인', danger: true, okText: `${validTargets.length}명 일괄 등록` }
+    );
+    if (!ok) return;
+  }
+
+  bulkLeaveState.busy = true;
+  updateBulkDock_();
+  const isLeader = (app.role === 'leader');
+  const at = nowStr();
+  const batchReqs = [];
+
+  for (let i = 0; i < validTargets.length; i++) {
+    const emp = validTargets[i];
+    const dept = emp[2] || '';
+    const req = {
+      id: nextDocNo('PRX', app.data.requests),
+      kind: 'LEAVE',
+      createdAt: at,
+      dept,
+      code: emp[0] || '',
+      name: emp[1],
+      date: dateLabel,
+      leaveType,
+      timeSlot,
+      days,
+      reason,
+      sig: '',
+      leaderOk: true,
+      leaderAt: at,
+      adminOk: !isLeader,
+      adminAt: !isLeader ? at : '',
+      proxy: true,
+      proxyChannel: channel,
+      proxyBy: isLeader ? formatLeaderTag(app.leaderName) : '인사총무팀',
+      leaderBy: isLeader ? formatLeaderTag(app.leaderName) : (hasDeptLeader(dept) ? '인사총무팀(일괄등록)' : '인사총무팀(반장대행)'),
+      postSignAt: ''
+    };
+    app.data.requests.unshift(req);
+    batchReqs.push(req);
+  }
+
+  let okCount = batchReqs.length;
+  try {
+    document.getElementById('bl-sel-count').textContent = `${batchReqs.length}명 한 번에 저장 중...`;
+    const res = await postToServer({ action: 'SUBMIT_REQUESTS_BATCH', requests: batchReqs });
+    if (res && res.ok) {
+      if (Array.isArray(res.created)) {
+        const idMap = {};
+        res.created.forEach(c => { if (c.clientId && c.id) idMap[c.clientId] = c.id; });
+        batchReqs.forEach(r => { if (idMap[r.id]) r.id = idMap[r.id]; });
+      }
+      if (Array.isArray(res.skipped) && res.skipped.length) {
+        const skipIds = new Set(res.skipped.map(s => s.clientId));
+        app.data.requests = app.data.requests.filter(r => !skipIds.has(r.id));
+        res.skipped.forEach(s => skippedDups.push(s.name));
+        okCount = Math.max(0, batchReqs.length - res.skipped.length);
+      }
+    } else if (res && String(res.error || '').includes('Unknown action')) {
+      // 구버전 Apps Script 자동 폴백 (v7.3 미배포 시에도 무중단 동작)
+      if (_failedWrites.length) _failedWrites.pop();
+      okCount = 0;
+      for (let i = 0; i < batchReqs.length; i++) {
+        document.getElementById('bl-sel-count').textContent = `순차 저장 중 (${i + 1}/${batchReqs.length})...`;
+        const r1 = await postToServer({ action: 'SUBMIT_REQUEST', request: batchReqs[i] });
+        if (r1 && r1.ok) okCount++;
+      }
+    }
+  } finally {
+    bulkLeaveState.busy = false;
+  }
+
+  bulkLeaveState.sessionAdded += okCount;
+  bulkLeaveState.selected.clear();
+  const sessBadge = document.getElementById('bl-session-cnt');
+  if (sessBadge) {
+    sessBadge.style.display = 'inline-flex';
+    sessBadge.textContent = `이번 작업 ${bulkLeaveState.sessionAdded}건 등록됨`;
+  }
+
+  renderBulkLeaveGrid_();
+  renderCurrentShell();
+  const skipTxt = skippedDups.length ? ` (중복 ${skippedDups.length}명 제외)` : '';
+  showSuccessBurst_(`${okCount}명 ${leaveType} 일괄 등록 완료!`, `${dateLabel} · 이어서 다른 직원도 바로 선택하세요${skipTxt}`);
+}
+
+async function applyBulkAttFix_() {
+  if (bulkLeaveState.busy) return;
+  const names = Array.from(bulkLeaveState.selected);
+  if (!names.length) { showToast('먼저 직원을 선택해 주세요.'); return; }
+  const rangeInfo = getBulkRangeInfo_();
+  if (!rangeInfo.start || rangeInfo.isRange) {
+    showToast('출근함(미태그) 일괄 처리는 하루 날짜만 선택해 주세요.');
+    return;
+  }
+  const reason = (document.getElementById('bl-reason').value || '').trim();
+  const fixReason = (!reason || reason === '개인사유') ? '카드 미지참(현장 출근확인)' : reason;
+  const isLeader = (app.role === 'leader');
+  const at = nowStr();
+
+  bulkLeaveState.busy = true;
+  updateBulkDock_();
+  if (!app.data.attFixes) app.data.attFixes = [];
+  const batchFixes = [];
+
+  names.forEach(nm => {
+    const emp = (app.data.employees || []).find(e => e[1] === nm);
+    if (!emp) return;
+    const dept = emp[2] || '';
+    const isMgmt = String(emp[4] || '').includes('관리');
+    const item = {
+      id: nextDocNo('AF', app.data.attFixes),
+      createdAt: at,
+      dept,
+      code: emp[0] || '',
+      name: emp[1],
+      date: rangeInfo.start,
+      fixType: '출근확인(미태그)',
+      reqIn: isMgmt ? '09:00' : '08:00',
+      reqOut: isMgmt ? '18:00' : '17:00',
+      reason: fixReason,
+      channel: isLeader ? '반장현장일괄확인' : '총무일괄정정',
+      leaderOk: true,
+      leaderAt: at,
+      leaderBy: isLeader ? formatLeaderTag(app.leaderName) : (hasDeptLeader(dept) ? '인사총무팀(일괄정정)' : '인사총무팀(반장대행)'),
+      adminOk: !isLeader,
+      adminAt: !isLeader ? at : '',
+      note: ''
+    };
+    app.data.attFixes.unshift(item);
+    if (!isLeader) applyAttFixLocally_(item);
+    batchFixes.push(item);
+  });
+
+  let okCount = batchFixes.length;
+  try {
+    document.getElementById('bl-sel-count').textContent = `${batchFixes.length}명 출근확인 일괄 저장 중...`;
+    const res = await postToServer({ action: 'SUBMIT_ATT_FIXES_BATCH', attFixes: batchFixes, applyToWork: !isLeader });
+    if (res && res.ok && Array.isArray(res.created)) {
+      const idMap = {};
+      res.created.forEach(c => { if (c.clientId && c.id) idMap[c.clientId] = c.id; });
+      batchFixes.forEach(f => { if (idMap[f.id]) f.id = idMap[f.id]; });
+    } else if (res && String(res.error || '').includes('Unknown action')) {
+      if (_failedWrites.length) _failedWrites.pop();
+      okCount = 0;
+      for (let i = 0; i < batchFixes.length; i++) {
+        const r1 = await postToServer({ action: 'SUBMIT_ATT_FIX', attFix: batchFixes[i], applyToWork: !isLeader });
+        if (r1 && r1.ok) okCount++;
+      }
+    }
+  } finally {
+    bulkLeaveState.busy = false;
+  }
+
+  bulkLeaveState.sessionAdded += okCount;
+  bulkLeaveState.selected.clear();
+  const sessBadge = document.getElementById('bl-session-cnt');
+  if (sessBadge) {
+    sessBadge.style.display = 'inline-flex';
+    sessBadge.textContent = `이번 작업 ${bulkLeaveState.sessionAdded}건 등록됨`;
+  }
+  renderBulkLeaveGrid_();
+  renderCurrentShell();
+  showSuccessBurst_(`${okCount}명 출근함(미태그) 일괄 처리 완료!`, `${rangeInfo.start} · 미출근 알람에서 즉시 해소되었습니다.`);
+}
+
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v7.2-labs-hub -->
+<!-- taerim-hr-export-v7.4-30person-batch -->

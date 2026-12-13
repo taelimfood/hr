@@ -3428,6 +3428,11 @@
         </button>
 
         <div class="field">
+          <div class="chip-row" id="lv-quick-dates" style="margin-bottom:6px;">
+            <button type="button" class="chip tap" data-off="-1" onclick="setLeaveQuickDate_(-1)" data-i18n="qdYest">어제(전일)</button>
+            <button type="button" class="chip tap active" data-off="0" onclick="setLeaveQuickDate_(0)" data-i18n="qdToday">오늘</button>
+            <button type="button" class="chip tap" data-off="1" onclick="setLeaveQuickDate_(1)" data-i18n="qdTom">내일</button>
+          </div>
           <div class="form-row-2" id="lv-date-row">
             <div class="field">
               <label data-i18n="lblStartDate">시작 일자</label>
@@ -3435,7 +3440,7 @@
             </div>
             <div class="field" id="lv-end-wrap">
               <label data-i18n="lblEndDate">종료 일자 (연속 휴가)</label>
-              <input type="date" id="lv-date-end" onchange="updateLeaveRangeUI()">
+              <input type="date" id="lv-date-end" onchange="onLeaveEndDateChange_()">
             </div>
           </div>
           <div id="lv-range-summary"></div>
@@ -4422,7 +4427,7 @@ const I18N = {
     drGrpWork:'업무 메뉴', drGrpComm:'소통 · 교육', drMyHr:'내 근태 · 연차', drAdminGo:'관리자 콘솔 이동',
     largeTextLbl:'큰 글씨 모드', darkModeLbl:'다크 모드', sizeGuideBtn:'사이즈표', sizeGuideTitle:'위생복 · 장화 사이즈 가이드', sizeGuideTip:'💡 동절기 내복·기모 착용 시 상의·하의는 평소보다 1치수 크게 선택하면 편합니다.', sgTopTitle:'위생복 상의 · 관리직 상의 · 조끼', sgBotTitle:'위생복 하의 · 관리직 하의 (허리 인치)', sgBootsTitle:'작업용 장화 (mm) · 위생모자', pwaGuideTitle:'바탕화면에 태림 HR 앱 추가하기', confirmOk:'확인',
     lblDept:'부서', lblName:'이름', lblRemain:'잔여 연차', lblDate:'사용 일자',
-    lblStartDate:'시작 일자', lblEndDate:'종료 일자 (연속 휴가)', lblType:'구분',
+    lblStartDate:'시작 일자', qdYest:'어제(전일)', qdToday:'오늘', qdTom:'내일', postSigNext:'서명 완료! 남은 서명 {n}건 이어서 진행합니다.', lblEndDate:'종료 일자 (연속 휴가)', lblType:'구분',
     optFull:'연차', optAm:'오전 반차', optPm:'오후 반차', optQtr:'반반차',
     lblSlot:'시간대 (2시간)', lblReason:'사유', rsP:'개인사유', rsH:'병원', rsF:'가사', rsE:'경조사',
     lblSign:'서명', clear:'지우기', btnSubmitLeave:'신청하기',
@@ -4453,7 +4458,7 @@ const I18N = {
     drGrpWork:'WORKPLACE', drGrpComm:'COMMUNICATION', drMyHr:'My Attendance & Leave', drAdminGo:'Admin Console',
     largeTextLbl:'Large Text Mode', darkModeLbl:'Dark Mode', sizeGuideBtn:'Size Guide', sizeGuideTitle:'Uniform & Boots Size Guide', sizeGuideTip:'💡 For winter thermal layers, choosing 1 size larger for top/pants is recommended.', sgTopTitle:'Top / Office Shirt / Vest', sgBotTitle:'Pants (Waist Inches)', sgBootsTitle:'Safety Boots (mm) & Cap', pwaGuideTitle:'Add Taelim HR to Home Screen', confirmOk:'OK',
     lblDept:'Team', lblName:'Name', lblRemain:'Remaining', lblDate:'Date',
-    lblStartDate:'Start Date', lblEndDate:'End Date (Multi-day)', lblType:'Type',
+    lblStartDate:'Start Date', qdYest:'Yesterday', qdToday:'Today', qdTom:'Tomorrow', postSigNext:'Signed! Opening next ({n} left).', lblEndDate:'End Date (Multi-day)', lblType:'Type',
     optFull:'Full Day', optAm:'AM Half', optPm:'PM Half', optQtr:'2-Hour',
     lblSlot:'Time Slot (2h)', lblReason:'Reason', rsP:'Personal', rsH:'Medical', rsF:'Family', rsE:'Event',
     lblSign:'Signature', clear:'Clear', btnSubmitLeave:'Submit Leave',
@@ -4484,7 +4489,7 @@ const I18N = {
     drGrpWork:'कामको मेनु', drGrpComm:'सञ्चार · तालिम', drMyHr:'मेरो हाजिरी · बिदा', drAdminGo:'प्रशासक प्यानल',
     largeTextLbl:'ठूलो अक्षर मोड', darkModeLbl:'डार्क मोड', sizeGuideBtn:'साइज तालिका', sizeGuideTitle:'युनिफर्म · बुट साइज गाइड', sizeGuideTip:'💡 जाडोमा भित्र बाक्लो लुगा लगाउँदा १ साइज ठूलो छान्नु राम्रो हुन्छ।', sgTopTitle:'माथिल्लो लुगा · भेस्ट', sgBotTitle:'पाइन्ट (कम्मर इन्च)', sgBootsTitle:'बुट जुत्ता (mm) · टोपी', pwaGuideTitle:'होम स्क्रिनमा एप थप्नुहोस्', confirmOk:'ठीक छ',
     lblDept:'विभाग / टिम', lblName:'नाम', lblRemain:'बाँकी बिदा', lblDate:'मिति',
-    lblStartDate:'सुरु मिति', lblEndDate:'अन्तिम मिति (लगातार बिदा)', lblType:'प्रकार',
+    lblStartDate:'सुरु मिति', qdYest:'हिजो', qdToday:'आज', qdTom:'भोलि', postSigNext:'हस्ताक्षर पूरा! अर्को खुल्दैछ ({n} बाँकी)।', lblEndDate:'अन्तिम मिति (लगातार बिदा)', lblType:'प्रकार',
     optFull:'पूरा बिदा', optAm:'बिहान आधा', optPm:'दिउँसो आधा', optQtr:'२ घण्टा बिदा',
     lblSlot:'समय (२ घण्टा)', lblReason:'कारण', rsP:'व्यक्तिगत', rsH:'अस्पताल', rsF:'घरायसी', rsE:'विशेष काम',
     lblSign:'हस्ताक्षर', clear:'मेटाउनुहोस्', btnSubmitLeave:'निवेदन पठाउनुहोस्',
@@ -4515,7 +4520,7 @@ const I18N = {
     drGrpWork:'CÔNG VIỆC', drGrpComm:'THÔNG BÁO · ĐÀO TẠO', drMyHr:'Công & Phép của tôi', drAdminGo:'Trang quản trị',
     largeTextLbl:'Chế độ chữ lớn', darkModeLbl:'Chế độ tối', sizeGuideBtn:'Bảng cỡ', sizeGuideTitle:'Hướng dẫn chọn cỡ đồng phục & ủng', sizeGuideTip:'💡 Mùa đông mặc thêm áo giữ nhiệt nên chọn lớn hơn 1 cỡ cho thoải mái.', sgTopTitle:'Áo bảo hộ · Áo văn phòng · Gile', sgBotTitle:'Quần (Eo theo inch)', sgBootsTitle:'Ủng bảo hộ (mm) · Mũ', pwaGuideTitle:'Thêm ứng dụng Taelim HR vào màn hình chính', confirmOk:'Xác nhận',
     lblDept:'Bộ phận', lblName:'Họ tên', lblRemain:'Phép còn lại', lblDate:'Ngày nghỉ',
-    lblStartDate:'Từ ngày', lblEndDate:'Đến ngày (nghỉ nhiều ngày)', lblType:'Loại nghỉ',
+    lblStartDate:'Từ ngày', qdYest:'Hôm qua', qdToday:'Hôm nay', qdTom:'Ngày mai', postSigNext:'Đã ký! Mở mục tiếp theo (còn {n}).', lblEndDate:'Đến ngày (nghỉ nhiều ngày)', lblType:'Loại nghỉ',
     optFull:'Cả ngày', optAm:'Nửa ngày sáng', optPm:'Nửa ngày chiều', optQtr:'Nghỉ 2 giờ',
     lblSlot:'Khung giờ (2 giờ)', lblReason:'Lý do', rsP:'Việc riêng', rsH:'Khám bệnh', rsF:'Gia đình', rsE:'Hiếu hỉ',
     lblSign:'Chữ ký', clear:'Xóa', btnSubmitLeave:'Gửi đơn nghỉ phép',
@@ -4546,7 +4551,7 @@ const I18N = {
     drGrpWork:'เมนูงาน', drGrpComm:'ประกาศ · อบรม', drMyHr:'เวลาทำงานและวันลาของฉัน', drAdminGo:'หน้าผู้ดูแลระบบ',
     largeTextLbl:'โหมดตัวอักษรใหญ่', darkModeLbl:'โหมดกลางคืน', sizeGuideBtn:'ตารางไซส์', sizeGuideTitle:'ตารางเทียบไซส์ชุดทำงานและรองเท้าบูท', sizeGuideTip:'💡 ช่วงหน้าหนาวใส่เสื้อกันหนาวข้างใน แนะนำเลือกใหญ่ขึ้น 1 ไซส์', sgTopTitle:'เสื้อชุดทำงาน · เสื้อสำนักงาน · เสื้อกั๊ก', sgBotTitle:'กางเกง (รอบเอวเป็นนิ้ว)', sgBootsTitle:'รองเท้าบูท (มม.) · หมวก', pwaGuideTitle:'เพิ่มแอป Taelim HR ลงหน้าจอหลัก', confirmOk:'ตกลง',
     lblDept:'แผนก / ทีม', lblName:'ชื่อ', lblRemain:'วันลาคงเหลือ', lblDate:'วันที่ลา',
-    lblStartDate:'วันเริ่มต้น', lblEndDate:'วันสิ้นสุด (ลาต่อเนื่อง)', lblType:'ประเภทการลา',
+    lblStartDate:'วันเริ่มต้น', qdYest:'เมื่อวาน', qdToday:'วันนี้', qdTom:'พรุ่งนี้', postSigNext:'เซ็นแล้ว! เปิดรายการถัดไป (เหลือ {n})', lblEndDate:'วันสิ้นสุด (ลาต่อเนื่อง)', lblType:'ประเภทการลา',
     optFull:'ลาเต็มวัน', optAm:'ลาครึ่งเช้า', optPm:'ลาครึ่งบ่าย', optQtr:'ลา 2 ชั่วโมง',
     lblSlot:'ช่วงเวลา (2 ชม.)', lblReason:'เหตุผล', rsP:'ธุระส่วนตัว', rsH:'หาหมอ', rsF:'เรื่องครอบครัว', rsE:'งานสำคัญ',
     lblSign:'ลายเซ็น', clear:'ล้าง', btnSubmitLeave:'ส่งคำขอลา',
@@ -4577,7 +4582,7 @@ const I18N = {
     drGrpWork:'РАБОЧИЕ РАЗДЕЛЫ', drGrpComm:'СВЯЗЬ · ОБУЧЕНИЕ', drMyHr:'Табель и отпуск', drAdminGo:'Панель администратора',
     largeTextLbl:'Крупный шрифт', darkModeLbl:'Тёмная тема', sizeGuideBtn:'Размеры', sizeGuideTitle:'Таблица размеров спецодежды и сапог', sizeGuideTip:'💡 Зимой под термобельё лучше выбирать на 1 размер больше.', sgTopTitle:'Куртка · Рубашка · Жилет', sgBotTitle:'Брюки (талия в дюймах)', sgBootsTitle:'Сапоги (мм) · Шапочка', pwaGuideTitle:'Добавить Taelim HR на главный экран', confirmOk:'ОК',
     lblDept:'Отдел / Цех', lblName:'Имя', lblRemain:'Остаток', lblDate:'Дата',
-    lblStartDate:'Дата начала', lblEndDate:'Дата окончания (неск. дней)', lblType:'Тип отпуска',
+    lblStartDate:'Дата начала', qdYest:'Вчера', qdToday:'Сегодня', qdTom:'Завтра', postSigNext:'Подписано! Осталось: {n}.', lblEndDate:'Дата окончания (неск. дней)', lblType:'Тип отпуска',
     optFull:'Полный день', optAm:'Утро (полдня)', optPm:'Вечер (полдня)', optQtr:'2 часа',
     lblSlot:'Время (2 ч.)', lblReason:'Причина', rsP:'Личные дела', rsH:'Больница', rsF:'Семья', rsE:'Событие',
     lblSign:'Подпись', clear:'Очистить', btnSubmitLeave:'Подать заявку',
@@ -4608,7 +4613,7 @@ const I18N = {
     drGrpWork:'ЖҰМЫС МӘЗІРІ', drGrpComm:'ХАБАР · ОҚЫТУ', drMyHr:'Жұмыс уақыты және демалыс', drAdminGo:'Әкімші панелі',
     largeTextLbl:'Ірі қаріп режимі', darkModeLbl:'Қараңғы режим', sizeGuideBtn:'Өлшем кестесі', sizeGuideTitle:'Киім және етік өлшем кестесі', sizeGuideTip:'💡 Қыста ішінен жылы киім кисеңіз, 1 өлшем үлкен таңдаған дұрыс.', sgTopTitle:'Күртеше · Жейде · Жилет', sgBotTitle:'Шалбар (бел дюйммен)', sgBootsTitle:'Етік (мм) · Бас киім', pwaGuideTitle:'Taelim HR қолданбасын экранға қосу', confirmOk:'Жарайды',
     lblDept:'Бөлім / Бригада', lblName:'Аты-жөні', lblRemain:'Қалған күн', lblDate:'Күні',
-    lblStartDate:'Басталу күні', lblEndDate:'Аяқталу күні (бірнеше күн)', lblType:'Демалыс түрі',
+    lblStartDate:'Басталу күні', qdYest:'Кеше', qdToday:'Бүгін', qdTom:'Ертең', postSigNext:'Қол қойылды! Қалғаны: {n}.', lblEndDate:'Аяқталу күні (бірнеше күн)', lblType:'Демалыс түрі',
     optFull:'Толық күн', optAm:'Таңертең (жарты)', optPm:'Түстен кейін (жарты)', optQtr:'2 сағат',
     lblSlot:'Уақыт аралығы (2 сағ)', lblReason:'Себебі', rsP:'Жеке шаруа', rsH:'Аурухана', rsF:'Отбасы', rsE:'Маңызды іс',
     lblSign:'Қолтаңба', clear:'Тазалау', btnSubmitLeave:'Өтінім жіберу',
@@ -7314,13 +7319,45 @@ function getWorkingDatesInRange(startStr, endStr) {
   return analyzeLeaveRange(startStr, endStr).workDates;
 }
 
-function onLeaveStartDateChange() {
-  const s = document.getElementById('lv-date').value;
+let _lvLastStartDate = '';
+
+function syncLeaveQuickDateChips_() {
+  const s = document.getElementById('lv-date')?.value || '';
+  const e = document.getElementById('lv-date-end')?.value || s;
+  const isSingle = (!e || e === s);
+  document.querySelectorAll('#lv-quick-dates .chip').forEach(c => {
+    const off = Number(c.dataset.off || 0);
+    c.classList.toggle('active', isSingle && s === getIsoDateOffset_(off));
+  });
+}
+
+function setLeaveQuickDate_(offsetDays) {
+  const iso = getIsoDateOffset_(offsetDays || 0);
+  const sEl = document.getElementById('lv-date');
   const eEl = document.getElementById('lv-date-end');
-  if (eEl && (!eEl.value || eEl.value < s || document.getElementById('lv-end-wrap').style.display === 'none')) {
+  if (sEl) sEl.value = iso;
+  if (eEl) { eEl.value = iso; eEl.min = iso; }
+  _lvLastStartDate = iso;
+  syncLeaveQuickDateChips_();
+  updateLeaveRangeUI();
+}
+
+function onLeaveStartDateChange() {
+  const sEl = document.getElementById('lv-date');
+  const eEl = document.getElementById('lv-date-end');
+  const s = sEl ? sEl.value : '';
+  const wasSingleDay = Boolean(eEl && (!eEl.value || eEl.value === _lvLastStartDate));
+  if (eEl && (wasSingleDay || eEl.value < s || document.getElementById('lv-end-wrap').style.display === 'none')) {
     eEl.value = s;
   }
   if (eEl) eEl.min = s;
+  _lvLastStartDate = s;
+  syncLeaveQuickDateChips_();
+  updateLeaveRangeUI();
+}
+
+function onLeaveEndDateChange_() {
+  syncLeaveQuickDateChips_();
   updateLeaveRangeUI();
 }
 
@@ -7628,7 +7665,18 @@ function submitLeave() {
 
   const emp = app.data.employees.find(e=>e[1]===name) || ['',name,dept];
   const req = { id:nextDocNo('LV', app.data.requests), kind:'LEAVE', createdAt:nowStr(), dept, code:emp[0]||'', name, date, leaveType, timeSlot, days, reason, sig:app.sigs.leave, hasSig:true, leaderOk:false, leaderAt:'', adminOk:false, adminAt:'' };
-  app.data.requests.unshift(req); postToServer({ action:'SUBMIT_REQUEST', request:req });
+  app.data.requests.unshift(req);
+  postToServer({ action:'SUBMIT_REQUEST', request:req }).then(res => {
+    if (!res) return;
+    if (res.duplicate) {
+      app.data.requests = app.data.requests.filter(x => x !== req);
+      renderAll();
+      showToast(L('dupToast'));
+    } else if (res.ok && res.id && res.id !== req.id) {
+      req.id = res.id;
+      renderAll();
+    }
+  });
   app.sigs.leave = ''; renderSigTrigger('leave');
   document.getElementById('lv-date-end').value = document.getElementById('lv-date').value;
   onLeaveNameChange(); renderAll();
@@ -7708,7 +7756,13 @@ function submitLeavePostSig() {
   app.sigs.leavePost = '';
   closeModal('modal-leave-post-sig');
   renderAll();
-  showSuccessBurst_(L('postSigDone'), `${r.date} · ${r.leaveType}`);
+  const remainPending = app.data.requests.filter(x => x.kind === 'LEAVE' && x.name === r.name && !hasReqSig_(x));
+  if (remainPending.length > 0) {
+    showToast(L('postSigNext', { n: remainPending.length }));
+    setTimeout(() => openLeavePostSigModal(remainPending[0].id), 520);
+  } else {
+    showSuccessBurst_(L('postSigDone'), `${r.date} · ${r.leaveType}`);
+  }
 }
 
 function submitSuggestion() {
@@ -8710,7 +8764,7 @@ function renderHome() {
       ru: `${whoPrefix}Нужна подпись за отпуск (${waitPostSig.length})`,
       kk: `${whoPrefix}Демалысты растау қолтаңбасы қажет (${waitPostSig.length})`
     }[app.lang] || `${whoPrefix}대리등록 연차 본인 확인 서명 ${waitPostSig.length}건`;
-    const psClick = (app.user && waitPostSig.length === 1) ? `openLeavePostSigModal('${esc(waitPostSig[0].id)}')` : `switchNav('view-status')`;
+    const psClick = (app.user && waitPostSig.length >= 1) ? `openLeavePostSigModal('${esc(waitPostSig[0].id)}')` : `switchNav('view-status')`;
     alertHtml.push(`
       <button type="button" class="alert-row tap tap-light" style="background:linear-gradient(135deg,#D97706,#B45309); box-shadow:0 6px 18px rgba(180,83,9,0.22); margin-bottom:8px;" onclick="${psClick}">
         <span class="alert-row-left"><span class="alert-dot" style="background:#FDE68A;"></span><span>${psTxt}</span></span>
@@ -9987,6 +10041,8 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('lv-date').value = todayIso;
   document.getElementById('lv-date-end').value = todayIso;
   document.getElementById('lv-date-end').min = todayIso;
+  _lvLastStartDate = todayIso;
+  syncLeaveQuickDateChips_();
   applyLargeTextUI();
   applyDarkModeUI();
   initPullToRefresh_();
