@@ -460,6 +460,40 @@
     z-index: 60;
   }
   .topbar-left { display: flex; align-items: center; gap: 12px; }
+  .adm-nav-grp {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 11px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .adm-nav-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .adm-nav-btn:hover { background: var(--surface); color: var(--primary); }
+  .adm-nav-btn svg { width: 15px; height: 15px; }
+  .adm-nav-btn:disabled { opacity: 0.28; cursor: default; pointer-events: none; }
+  .adm-nav-grp.dark-pill {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  .adm-nav-grp.dark-pill .adm-nav-btn { color: #E2E8F0; }
+  .adm-nav-grp.dark-pill .adm-nav-btn:hover { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; }
+  body.dark-mode .adm-nav-grp { background: #17233B; border-color: #2A3B58; }
+  body.dark-mode .adm-nav-btn:hover { background: #1E293B; color: #38BDF8; }
   .menu-toggle {
     display: none;
     width: 36px; height: 36px;
@@ -1088,17 +1122,69 @@
   body.sync-booting .gate-card > * {
     opacity: 0 !important;
   }
-  .splash-status-msg {
-    min-height: 22px;
+  .splash-loading-lbl {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #93C5FD;
+    letter-spacing: 0.01em;
+    margin-top: -8px;
+  }
+  .splash-quote-card {
+    max-width: 344px;
+    min-height: 72px;
+    margin-top: 2px;
+    padding: 13px 20px;
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.58);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.45);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.36s ease, transform 0.36s var(--spring);
+  }
+  .splash-quote-card.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .splash-quote-card.fading {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  .splash-quote-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #7DD3FC;
+    background: rgba(56, 189, 248, 0.16);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .splash-quote-text {
     font-size: 13.5px;
     font-weight: 700;
-    color: #E0F2FE;
+    color: #F1F5F9;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .splash-status-msg {
+    min-height: 18px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FCA5A5;
     letter-spacing: -0.02em;
     text-align: center;
     padding: 0 20px;
     opacity: 0;
     transform: translateY(4px);
-    transition: opacity 0.42s ease, transform 0.42s var(--spring);
+    transition: opacity 0.32s ease, transform 0.32s var(--spring);
   }
   .splash-status-msg.show {
     opacity: 1;
@@ -2076,6 +2162,150 @@
     color: var(--primary-dark);
   }
 
+  /* ==================== v6.6 UX POLISH: DARK MODE, SUCCESS BURST, QR POSTER ==================== */
+  .adm-dark-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .adm-dark-btn svg { width: 16px; height: 16px; }
+  .adm-dark-btn.on {
+    background: #1E293B;
+    border-color: #334155;
+    color: #FDE047;
+  }
+
+  /* Success Checkmark Drawing Overlay */
+  .success-burst {
+    position: fixed;
+    inset: 0;
+    z-index: 620;
+    background: rgba(15, 23, 42, 0.36);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .success-burst.open { display: flex; animation: bdayFadeIn 0.2s ease; }
+  .success-burst-card {
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 26px 32px 24px;
+    text-align: center;
+    min-width: 240px;
+    max-width: 340px;
+    box-shadow: 0 22px 54px rgba(15, 23, 42, 0.28);
+    animation: modalPopIn 0.34s var(--spring) both;
+  }
+  .sb-svg { width: 64px; height: 64px; margin: 0 auto 12px; display: block; }
+  .sb-circle {
+    fill: var(--green-soft);
+    stroke: var(--green);
+    stroke-width: 3.5;
+    stroke-dasharray: 180;
+    stroke-dashoffset: 180;
+    animation: sbDrawCircle 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .sb-check {
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 56;
+    stroke-dashoffset: 56;
+    animation: sbDrawCheck 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+  }
+  @keyframes sbDrawCircle { to { stroke-dashoffset: 0; } }
+  @keyframes sbDrawCheck { to { stroke-dashoffset: 0; } }
+  .sb-title { font-size: 16.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
+  .sb-sub { font-size: 12.5px; font-weight: 600; color: var(--ink-3); margin-top: 4px; }
+
+  /* Dark Mode (조출 · 야간 근무 눈부심 방지) */
+  body.dark-mode {
+    --bg: #0B1220;
+    --surface: #111A2E;
+    --surface-sub: #17233B;
+    --ink: #F1F5F9;
+    --ink-2: #CBD5E1;
+    --ink-3: #94A3B8;
+    --ink-4: #64748B;
+    --line: #23314A;
+    --line-strong: #334666;
+    --primary: #38BDF8;
+    --primary-dark: #7DD3FC;
+    --primary-soft: rgba(56, 189, 248, 0.16);
+    --primary-ring: rgba(56, 189, 248, 0.25);
+    --green: #34D399;
+    --green-soft: rgba(52, 211, 153, 0.16);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.16);
+    --red: #F87171;
+    --red-soft: rgba(248, 113, 113, 0.18);
+    --purple: #A78BFA;
+    --purple-soft: rgba(167, 139, 250, 0.18);
+    --teal: #2DD4BF;
+    --teal-soft: rgba(45, 212, 191, 0.16);
+    background-color: #070C17;
+    background-image:
+      radial-gradient(at 12% 0%, rgba(14, 165, 233, 0.12) 0px, transparent 48%),
+      radial-gradient(at 92% 14%, rgba(16, 185, 129, 0.08) 0px, transparent 44%);
+    color: var(--ink);
+  }
+  body.dark-mode .topbar,
+  body.dark-mode .gate-header {
+    background: rgba(15, 23, 42, 0.92) !important;
+    border-bottom-color: #1E293B !important;
+  }
+  body.dark-mode .card,
+  body.dark-mode .kpi-card,
+  body.dark-mode .gate-card,
+  body.dark-mode .modal-box,
+  body.dark-mode .success-burst-card,
+  body.dark-mode .bday-card {
+    background: #111A2E !important;
+    border-color: #23314A !important;
+    color: var(--ink);
+  }
+  body.dark-mode .req-row,
+  body.dark-mode .help-item,
+  body.dark-mode .bday-person,
+  body.dark-mode .sync-pill,
+  body.dark-mode .ym-topbar-sel {
+    background: #17233B !important;
+    border-color: #2A3B58 !important;
+    color: var(--ink) !important;
+  }
+  body.dark-mode input[type="text"],
+  body.dark-mode input[type="password"],
+  body.dark-mode input[type="date"],
+  body.dark-mode input[type="number"],
+  body.dark-mode select,
+  body.dark-mode textarea {
+    background-color: #17233B;
+    color: var(--ink);
+    border-color: #2A3B58;
+  }
+  body.dark-mode th { background: #17233B; color: #94A3B8; border-bottom-color: #2A3B58; }
+  body.dark-mode td { border-bottom-color: #1C2942; color: var(--ink); }
+  body.dark-mode .gate-logo-img { background: #FFFFFF; padding: 3px 7px; border-radius: 7px; }
+  body.dark-mode .btn-outline,
+  body.dark-mode .btn-ghost {
+    background: #17233B;
+    border-color: #334666;
+    color: #E2E8F0;
+  }
+
 </style>
 </head>
 <body class="adm-splash-active sync-booting">
@@ -2088,6 +2318,11 @@
     </div>
     <div class="splash-loader-track"><div class="splash-loader-flow"></div></div>
     <div class="splash-dots" id="splash-dots"><span></span><span></span><span></span></div>
+    <div class="splash-loading-lbl" id="splash-loading-lbl">잠시만 기다려 주세요 · 불러오는 중...</div>
+    <div class="splash-quote-card" id="splash-quote-card">
+      <span class="splash-quote-tag" id="splash-quote-tag"></span>
+      <div class="splash-quote-text" id="splash-quote-text"></div>
+    </div>
     <div class="splash-status-msg" id="splash-status-msg"></div>
     <div class="splash-retry-box" id="splash-retry-box">
       <button type="button" class="splash-retry-btn tap tap-light" id="splash-retry-btn" onclick="retryAdminBootSync()">다시 연결</button>
@@ -2103,9 +2338,12 @@
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGEAAAA4CAYAAADth5acAAAXAklEQVR42u2ceZwd1XXnv+feqrf08rpbUmvf0Y6MhFhsbDBSQCYGszh2Y0xIjD35mNjYGTvEH3uccRplHDwZx8YOBBLGMzH5kMmMZGdI4gVjjCSwE4cgwKAFEItooQVtvb1+S1Xde+aPev16UUtqmICFTH0+T8unqm7dOsvv/M65p67wRh+qwtUbDMvahe0HlQ1Xu9GXCOA71Szu3zShp1iapiac7vAzkGCairQbn0x2gW0RYxsDEzSVo9hZkhZrTC5yvh+xJcBkgkAQX/WJ7w3giNjgsEmifRC+kAuD3RnT2PXs11fuMyJeR0+ic2MAwM2rHSL6eopE3gCxC50qsMnAas868SN00qlm3sEHZ1VtsDj28TKvstiJzo+9zkjQdlXXhglDbwIQQUVAFVWPoqA6qFxAQcxRjxcRRAwgGEDUYVyCQE9o7Z6MmBez1m5rspnHWsLsE498ZcVOGS74TjWcjtCBfz0UIq+b4DvWp9a+bk0y/MQ5v/XjiXsn5N4W+eTsyPuzqz5Z6ZW5Guaz3lq8gmoC3qU/daBeUXSEYFRlxCtI7f86lpCUQeHp4L0iBjFgQ8QEGGMJgCCuOIEdDWHwcN7mH5jb1PDPD61bvr8+aMd6CzCWB58cSujsNLDaDBd8Z+fG4J5ifsWhcnF11SUXAee6MDfR2xCvDnUx+Bi894AXABFBkVSw8noai6IogqKqmrqNJchgbJYACF3UnRf7cEMYrl82cdL99/3hooP1uzvUsgEP/3/e8e/zch3rLcs6dBBqtGO9nTl12jn9rvL+BN7nxCxLglwq9KQCLvECHgFUDIK8QdA4fsWgXkEw1kqYIxRL1kWHsib8XkuYu3vX187Z5EYoQ/ygo72xSuhYb1nf4ZEUC6bfcP/CAWuvcejVVZHlSZDFJ1VIqggkqYWrQeRkEfi4mASIV1Uw1ppMAxnvyIv5eVsY3nVBU+Xv7l63plKXx2uAKXntlr9NWbfOCzDtUxsvLmNuGHDRZUkmn/euCnFVBRyIqcXDU+BQBbyqGsK8ZGyGnIt3tAXhn3+7Jf7WmnVrkppXuNdPCZ2dqTBrwp964wNre5SbEmMvSUyARgOI+uTUEvwx9eEVlCBjM2EDeRc9MjMXfGHbV8/fmDLCTmHdOv/vqAQVLtxk2bwmMcDUTz54UZ8mn49suDY2Bq0OeJE6PxR+lQ7FK94TNgSNIrQZe8vub5z/JRHx44UnGRf01AaacMP6ZUnQekvVhFdGCBqVfI02Wt46nKpKkG81bZo8uKR88LqH7/rAvvHA0/GVUBvgjOv+pnFXYfoflNHPJUG2UavFt4R/bJRKJFsIWnzywjxXfv/jd176JJ0bg9H50jiUoEInwjrxMz5+75rusOkvKkFuqY8GEO8d8pbwT6CJRMN80Ix2L6J8+ZbbL/vZ8RQhYwbfdTerIDrpd+/7Qq+xt0TGisSVJBW+yFtSHpcinAYZWxDTP0cq73nqtkt/fixokqMVsM53dKzP3D+h5a9L+cK1caXHiyq14stbx6tVhM3YVpGe2Ta54Mk/v2TrWMFaRtRixOg7Pvt/8k9XWv+hL9u01ld6YoFgtPVLrbIwfgIBqkPJpBlViVAUPUauaV5F1cLXBhGhloQf/exjwcHw9xlrnNHnRs5Rjk65dZgiwpxtE3nxPDfwzh/ccdkrdN48gr5KPQZ0bDALHn84OHjx+/6pL9e0lkpvDBKOKVSvEI8nH5FUDFaQwNZfzEcevB86HxjEmjHv9rEDr0PXHusZIkjGHj0/I0hoT2CwClHt+sFxBDTxkIyi+hk7QmEC+Kqrza02FyNIGAzNV30i2eagNals+suDPRdfTQfDa07paBduDGTzmqT5Y/d+u1iY/BGt9IypACPgYs/8yTn+6rrlIycjo/JKwHvFGuFfd3XzxQ07yeRDomLEVedO4T9eNJdqomQD4ZYfvsCPnzxEkAtwdSsUfJTw1Q8t5uzZLSRex/S+FCmhvxLz0bu30tMTs2pBgT/74BIAnjswwA33bAczhpIFfKzMac/xrd86HWuEw8WIj/3NNvp7Y644t53PXjSPxA/dfsM9T/Hc/io2NCjg44Tbrl3K8unNRE7JWOGRXd18fv1ObDaoe47i4yA3IZxS7f0ve+789T8aHh+CFKPWJBOv/+7v9Da3f8RXemM5hgcYEVzkeOdprVy8dPK44ejp/UWIPZqDhgbLrR9aytyJTfXzG589zI8fO5Cmeq5mXV7J5yzXnzeTSU25Ez5j5ytF+ssJOM/qRW2sWdwOQLGaoFVH0Ghxo5ZurAg+Tjh7dnP9fR7f3UOxnID3XH7GZFbXxhk82hoC8BWsgbjsWDG3iU+tmT/G+zpMPsAPOhgmSCq9rjvIfnHJZzbf+/Q35LHB+BCwvsMvue6703ZlG78WxyUvqsGJCNC8SQ3s760QO8WIEAYwsTEDCM4rh4pRHT8DEX649SCElrhY5TNXzmfuxCYily7CWBFmteVHoI2IQOSYP62RlnwG55XEew4Vo6Mw2nkltML/fWI/rurBCitntdQF/uDTh8EfJ6p4ZdWcQv36zc8cRiseyVuWTWvGecWpx0j65MQPearGjk+8ezYAlTjBiMEa4cFnjqTFAx3teEpZxO6Lqrer6rvk5vSKABF95Xd/+LkoVyhIuTtBTHCs+SZekYaQWx/o4vYHuzBGiIox15w/nbt+eyUAm549yG9881FsLqwHxIHII1Zob8vyhUsWkNaIPapgrWHepDxYYdBQjYBLPGfMaCasxYofbj3Ab97xOGFDeJRFC1CKPZINEPWcMbOATSM6T77cD9aMGU08QCCsmt1Sv/4XL/eBVyYXMiyZ2oQ1woGeKpnAMLEpR1jDpSj2tLfnuObcGQxUIw4XK8yeWMB5z/Z9RQjMWEHcalRy5VzhvPmf3fQBvrHmO3RuDMyiD//jpJJynY8GFJFxJWHFqqO77OiuePpLMUunN9fPPfJiD339Cb0VR085/akYtBzzxfeexoTGLEbgtp88T18lzV1mtuYIshanOmSx6jl7TqE+7j8/30tff8LhkqNn1K+75Ih8GpCntmY5rb0BgP5KxI79AxCaoxiSAM4p+caQZdOa6p775J4iAAsn55nQmAFg654+Dg/EAATGpEG7kvDhc6bSks+w6ZmDFKN0/Je7y7xwqFx75hg0QoTIxXokir+knWq4ebUzrzTby5Mw1y4u1vEmYsYIxkp6dc5y1pyW+rnHuvqQwBDY9JogMLhqwqJ5BW549xy8wpMv9/CnP9pVp3ZTCjkmNAbgFKRGhkLDmbOGlLB9by/ZBkNzFhpqv3zt70woqSXHjtOnNdKUDWtBucT+nioyzMuGC4PYc9qkHDNa8wDs7y3z/KEyCKyYWajzli1dvXUYCqwBr2Tzlk+snoNX5Sc7DjGzNVX8tn1FysUEa+VYKzyWuKyVIH/GvN6HLkZEA6fu172IvpoF7EEy5hKl0JRh8ZRGAGLneWpPEQ0Mzte4soDGji9fuZBcmCLdLfe9wIHuiFKUMKExQ0s+ZFpLlgPdMSY0JInS1BSydFpzHfdvu3Y50Yc8Zhj/H/zXe2/bwjP7yuCVM2cNeeUvXu5Dq56wKagLcQTTSzxnzGzG1iBmx74ivcUYrHDW7CED2NLVx2+smgFAPjRIKWHtWdNYMrXAg08f5FAxppBPFf94Vy84jxmEu7FJtY9FpLsa/zZwf+Bs5nR8UlvTfTULEQJxwuI5jUwupOxld3eJXYcrEKSuaI2QlBLOXz6BD66aDsBTe3q599FXCLOWg8WImW0NiAiz2nL84vk+rAQkScKiyc1MKeTq48xqaxxzHqUoYU93FbEGFTh7TuuQ8F7qPf6Co3pWDRP2Y119UPXYRssZM1Nl9pUjtu4p1r3WWEFRbrwwDch3btrFGTMLI59pzAnWOcX4uCJVTVaf++kfFIJEZLp6h8irWwcwAs55Vsxqrmtv295+qqWYoCFT9wQxyleuWoyIkDjPp/9uK9XuCojSdbjEmbNaa4wrD15TPp4oK2YU0lzBK/v7KuzY0z/CxZ1XQiM8truXYinBZAJsPmD5jOa6vz6xuy81iLFJEYRmlMX3glemtmRZMDmNEy8cKtF1pEIYpN5SrHhmzW1m7bLJHCpW+cHWQ9z4a/NShpQ4nto7UDNCPZ4FG1ykPgin77fZcwNV/GsuySmcNbtlpBXUeL41QjIQ8YHzpnH+wkl4VXrLEefMaebceS0kUcKsthxeU5o7f1LDsAxT63HGGOHPfvQ8X//7ndCcYQxwx2YsLnbMbs8xb1KKzUcGIp5+pTQmSxkMys1NIUtqkJd4z7a9aVBeOqWBlnym5rn9lMoOW5NR4hwffecMrDH8j592UYkcK2pe03WkRNfhch0JjusLIt7ZjO2rxm8PDGjyGpbDnAJZw8pZLSOws1bswTsll7f8yZWLUE1lN7Epx1c7zjiK9hqBee0NYCStEmRkBLZv3Vsk05wjyA9l1MNLDl6B2LN8elM97rxwsERPMSaTCdLmiVFKiKKEhZMLTG7OArCnu5xCqcDKYc9OIS3tigFY3J7j+nfOwqtyx+Yuls8s0NaQKmz7nn6iUkLQmDmKRh+r1hX5aFmQVe2KbTiJJBp3VBABn3gmFTIsqgXlSpKklhQaxAi+P+Ljl81l8dQ0EQqMHKdAB3Mm5JGsJY49EwoZFk1NBdFdqvLQzm6iUkwUJ0djvBHChjBNuoZBy+adh0gOlaE5e7T3ZC04ZcXMZkytOLx1bz/FgRgCw5nDvPvx3f0jSh4fOW8G8yY18sD2A3Q938dlVy0YxqL60sRQxoUignpUzIwgsObnYoJVKpGOPx4IPnEsmtLAhMbUkl48VGL3kQomtCSRZ8LEDF+8dEENbpTrv/0YO14uEmTSNqO4mnDewgncek3qGdNasrQ2BnQfiVg8v42JTRlUoRw5PnLeVBQ5iqFZgYPFmHufOAyWOoR5VZZOa+IPP7yUYFj9Js3g4dGuPr7/s32cO3c4te6FWAmbAt42I1Vmbzlix/4iJjS4GtW5cMkUAG7f/BKicM7cUYHdygmhaDgxEDETg4Ix3xvwyScjVTPe8rSk4MiKGc11t9u6p5+k7MgWQqp9Jf7gqqVMaU759z88sY+7H3gZsmGt4gZUHANO6nDS2pBhSnOG7v1lVsxsxntw3jO9tYG/vO7MY87lJ08f4Lv/sp9cU8iSaU04n4536fJpXLp82pj3fP7vt/F99ayolTeMCI/XrHhGa5Y5E/M4rzx3YICDvRG5rCV2vv6uz73Sx31PHkJbMyyrPbMSJ2zbV4TAnrB0ngpRRVUJjbaYKyR6MO/j7QT5tMt23BxVWLNkAtakidITXSkdjCoJb1vUyn9678J6ceCP/nEnJheSyVuCfECYD7CNIZUkrclYI2QDy/z2Bkg8v1YbNxOceB3pJzsOQcWxZGoDiyY3Y40Q2uMb04+2HaZpcp5z5qblChFl274BUGXlrGYKuQzWCNv39UMlnWNj1tTf9b//tItqX8ysSbl6yWNvb4WXD1eRwOB1XHCkYiylWLsEYPYn7/vN/dmWe6Jy9zErqGMVXs47rZlJDWkg/LeuIvt7I1RhwZQcy6c24BWOlBN+urMXCUYVtBQygbB6YQuhTZuUtrxcZO+hKuctamFSQ5Am0MdaBU+XKXh0d5F9h6u0t2V4x5wC7ijgOjoYPvB0D5nAsGZhCkflxPPQzl7iSJk7OcvbpqVxbvsrJZ5/pYINhAsWFGjOWDzw0HO99JccLY2W809rwQD7+2Me2dWf5hHjUoJ6wrzJJdH3hY71VjZc7Vo//r2/7Wtsv9aVD8ei2PEsZ2rVDQW9jEWs1DJkD7GvB06Ts2NOTBWoJEMglzFIIGjFcWJzqpVdMxYJDOo8VMe30CQ5m9pDxQ0tCGUtGNB42IJQaJDBGlDFDS2U5CxiBHUKVT9YF0ey5tV0ozoJG2wuGvi6DHZWrD8d+dRDm+7qDbIfq8YlSCJXixHHbOgyInVL9Tq0pCcycsnveHTNmpHLiqojxx0PzRsMM8aM76bB+Qx/tvN61Nzr9Hf0PL3WyyaDz0xp+Pg1oIoPwoyZ6CrXDC1vpjai8z778LWHnf9SSeySxCdoXAH1TlId1zqoX9d29V+NFgAxkvG+ON1mlpvBUA2CdnaaF2694H99zIar2kWvbxUeaLDhQJgrWMk1BxrmjEogCqKqXlUTVU0Y/oMkXR9TfUvWx3ZgCXIaiNny0h0XvXS0NQ9ryTDAipu2zNmX9F8YeX9+5HWlqs5N1E/UIGu8sajUcsnaH6oK3qG+9vGHkoiIgJq3epbqWX5i861BSzzwe0f+Yu1tx+7AW49h2806ujXjg//1+ZZ/23d4qrfxzIFYp4ZEU6r4tsSrcYm0ZQNtj5DpqM51yPQkzOPUoXEZvHNpF8mvcg+TqoolB/0zA7fgudsuPXhiyxz8BApg3RrHOOK/AB/s3Nr0RF/xtH4fv6OSJO+J1F0chflC4qoQVwY/izK/gjpITL4laI1K3zx8x9rP0KFWXsMgws0I2zcIy9qPvn/7QWVDx4jvuAQ46/c3z9rtzRWlJL6+KvbsSD3EJS8YTvlvGUZ4QaANxpSWNzYtfeS/vX0PnTe/nhhdaypmkxn+vbKqyuzPbL68z/O5sjHnR0k0SIftqa8Cn9h8azAhKv3JwTvW/ufB3iN5A2cg3LzJDnYmW2DG7z/c0RMlXx6wmUWu2qe1ntdTM3grXm0oTbi9i5vN6VtyF/ezDgXRNw4GRLTeGt6x3jpUur5+wYZLJnLWxHjgK1kToDYQ1PtTUgeCy4RZaRb36S1/uraX7RtkZBvkL+sYRofn3nj/JQe8fKdkpEmSyHEKwZPiY5tvC5srvf+z9873/gcd1ZktJ4WNfHxLwF1nx3M/eu/bD+Sb/qlkbLvE5VNDEeoTcoWgEA08fNXk7Hvu3n4wHvzsuF7++eXPUpS7zo7p3Bjs+uur/nW6i1Y3OPeSZhpsLQN/E3uAxuQKQVNceXRlqXzF3evWVFi27aj2opMrCF64MWDzmmTR76yftyds+VEpzC2kWjxua+ZJS4TQxORawkJc/tlyX7n8p3e+r5tONaM3WDlJPGHYsXlNQsd6++y3rn5xUbW8ujEqP0GuNVD1yZuoFuVUlSDXGk6IK995X27vJcdTwMnnCaMC9lkf/qtJz7XN+9tipvE9rtKPpA1S9mQ1flUcYT7Ig2/Bdx64/aIv+8Gqw3E+LD95OXnNcgzQ9sn7bipK+MeRDRs0KjrRk6n+pIri1NggyDaSd9GjU43etPObFz2UvkOaC5yozHMyI2utCUd0wad/sOyAZm6pmMyVkXcQl3+531IrXlGPmMBmm8j6uLvV6Dc6y4Wv3FAjGsf7dvnNo4RR8CTA1N/b9P4+526KjH1XIoJGJUT1jdlPQ6k14GMIsiYIcmRctTdvg29PDuytO772rpdG5z+njhIGcRVg3boUom68/4oK9hOxd5ckmQZ5fbb00dreR6SCt6ExYY7AO7Lqt+Zt8L9nBPaex0cK/1Xve/Tmq9N0rLeDVVoB5t/4wKrD6IeqyGWJ6uku04D6BHURuARUfX3btsFGjMGt2oYsPM1XBten0q3dDCYg3QUsJHAxofqXssbc1xSYDXc3u81r6mUYtax/7fvjvXmLZcP2XIJ0Q8NZBx44q89wsUfeHXm/HNXpPswYj6lvWqjqQf0Q45XaskZtgxoxBlHFugRRjljhmZzIwy2h+fG7bNu/3PO1lQND3rkxgE1+vFvqnHpKGM6i2DRi3z0BVn3+0ZaD5fKCiMrycsxSj5ufqE5BaVPRCSI2o6IqqqqeIyrSkxUOemxX3todmTCzoynIP/PsV8/aO8K8OzcGtdL8a95ubfTx/wBiAoFNDP/yaAAAAABJRU5ErkJggg==" alt="TAELIM" class="gate-logo-img">
       <span class="gate-brand-sub">HR 관리자 콘솔</span>
     </div>
-    <a href="index.html" class="btn btn-outline btn-sm tap">
-      <i data-lucide="arrow-left"></i><span>직원 포털</span>
-    </a>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button type="button" class="adm-dark-btn tap" data-dark-btn="1" onclick="toggleDarkMode()" title="다크 모드" aria-label="Dark Mode"><i data-lucide="moon"></i></button>
+      <a href="index.html" class="btn btn-outline btn-sm tap">
+        <i data-lucide="arrow-left"></i><span>직원 포털</span>
+      </a>
+    </div>
   </header>
 
   <div class="gate-body stagger-ready" id="gate-stagger">
@@ -2211,10 +2449,18 @@
           <div style="font-size:14.5px; font-weight:800;" id="ld-dept-title">반장님 확인함</div>
           <div style="font-size:11px; color:#94A3B8;">중간 확인 전용 · 우리 반 내역만 표시</div>
         </div>
+        <div class="adm-nav-grp dark-pill" style="margin-left:4px;">
+          <button type="button" class="adm-nav-btn tap tap-light" id="ld-nav-home" onclick="navLeaderHome()" title="홈 (신청 확인함)" aria-label="Home"><i data-lucide="home"></i></button>
+          <button type="button" class="adm-nav-btn tap tap-light" id="ld-nav-back" onclick="navLeaderBack()" disabled title="뒤로" aria-label="Back"><i data-lucide="chevron-left"></i></button>
+          <button type="button" class="adm-nav-btn tap tap-light" id="ld-nav-fwd" onclick="navLeaderFwd()" disabled title="앞으로" aria-label="Forward"><i data-lucide="chevron-right"></i></button>
+        </div>
       </div>
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <button type="button" class="bday-mini-pill tap" id="ld-bday-pill" style="display:none;" onclick="openBirthdayPopup(true)"></button>
         <select id="ld-ym-select" onchange="selectAdminMonth(this.value)" style="width:auto; padding:6px 10px; font-size:12.5px; font-weight:700; border-radius:8px; background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.25);"></select>
+        <button type="button" class="btn btn-sm tap tap-light" data-dark-btn="1" style="background:rgba(255,255,255,0.1); color:#fff;" onclick="toggleDarkMode()" title="다크 모드">
+          <i data-lucide="moon"></i>
+        </button>
         <button type="button" class="btn btn-sm tap tap-light" style="background:rgba(255,255,255,0.1); color:#fff;" onclick="syncFromServer(true)">
           <i data-lucide="refresh-cw"></i><span>새로고침</span>
         </button>
@@ -2355,6 +2601,9 @@
       <button type="button" class="sb-item" data-panel="panel-trainings" onclick="openPanel('panel-trainings', this)">
         <i data-lucide="graduation-cap"></i><span>안전 · 위생 교육</span>
       </button>
+      <button type="button" class="sb-item" data-panel="panel-meals" onclick="openPanel('panel-meals', this)">
+        <i data-lucide="utensils"></i><span>식단표 관리</span>
+      </button>
 
       <div class="sb-group-lbl">시스템</div>
       <button type="button" class="sb-item" data-panel="panel-settings" onclick="openPanel('panel-settings', this)">
@@ -2382,9 +2631,15 @@
     <header class="topbar">
       <div class="topbar-left">
         <button type="button" class="menu-toggle tap" onclick="toggleSidebar(true)"><i data-lucide="menu"></i></button>
+        <div class="adm-nav-grp">
+          <button type="button" class="adm-nav-btn tap" id="adm-nav-home" onclick="navAdminHome()" title="홈 (대시보드)" aria-label="Home"><i data-lucide="home"></i></button>
+          <button type="button" class="adm-nav-btn tap" id="adm-nav-back" onclick="navAdminBack()" disabled title="뒤로" aria-label="Back"><i data-lucide="chevron-left"></i></button>
+          <button type="button" class="adm-nav-btn tap" id="adm-nav-fwd" onclick="navAdminFwd()" disabled title="앞으로" aria-label="Forward"><i data-lucide="chevron-right"></i></button>
+        </div>
         <div class="page-heading" id="admin-page-title">대시보드</div>
       </div>
       <div class="topbar-right">
+        <button type="button" class="adm-dark-btn tap" data-dark-btn="1" onclick="toggleDarkMode()" title="다크 모드 (눈부심 방지)" aria-label="Dark Mode"><i data-lucide="moon"></i></button>
         <button type="button" class="bday-mini-pill tap" id="adm-bday-pill" style="display:none;" onclick="openBirthdayPopup(true)"></button>
         <select id="adm-ym-select" class="ym-topbar-sel" onchange="selectAdminMonth(this.value)" title="조회 기준월 (전달 기록 확인)"></select>
         <button type="button" class="sync-pill tap" onclick="openModal('modal-api')">
@@ -2767,6 +3022,99 @@
         </div>
       </section>
 
+      <!-- ==================== PANEL 7-B: MEAL MENU MANAGEMENT (v6.9) ==================== -->
+      <section id="panel-meals" class="panel">
+        <div class="kpi-grid-4" id="meal-adm-kpis"></div>
+
+        <div class="grid-2">
+          <!-- Left: Excel Upload Overwrite -->
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title"><i data-lucide="file-spreadsheet"></i><span>식단 엑셀 업로드 (자동 덮어쓰기)</span></div>
+              <button type="button" class="btn btn-soft btn-xs tap" onclick="downloadSampleMealExcel()">
+                <i data-lucide="download"></i><span>표준 양식 (.xlsx)</span>
+              </button>
+            </div>
+            <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:12px; line-height:1.55;">
+              구내식당 식단 엑셀(<code>.xlsx / .xls</code>)을 첨부하면 <b>날짜별 중식·석식</b>을 자동 인식해 바로 덮어씁니다. (세로표 <code>날짜|중식|석식</code> 및 가로형 주간 식단표 모두 지원)
+            </p>
+            <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-bottom:10px; cursor:pointer;">
+              <input type="checkbox" id="meal-overwrite-all" style="width:15px; height:15px; accent-color:var(--primary);">
+              <span>기존 등록 식단 모두 비우고 이번 엑셀로 전체 교체 (해제 시 같은 날짜만 덮어쓰기)</span>
+            </label>
+            <label class="dropzone tap" style="padding:26px 16px;">
+              <div class="dropzone-ic" style="margin-bottom:8px;"><i data-lucide="upload-cloud"></i></div>
+              <div style="font-size:14.5px; font-weight:800; color:var(--ink); margin-bottom:3px;">식단 엑셀 파일 선택 (.xlsx / .xls / .xlsm)</div>
+              <div style="font-size:12px; color:var(--ink-3);">첨부 즉시 파싱되어 직원 포털 식단 팝업에 반영됩니다</div>
+              <input type="file" id="meal-excel-input" accept=".xlsx,.xls,.xlsm,.csv" style="display:none;" onchange="handleMealExcelUpload(event)">
+            </label>
+            <div id="meal-excel-res" style="display:none; margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--green-soft); color:var(--green); font-size:12.5px; font-weight:700;"></div>
+          </div>
+
+          <!-- Right: Original Photo + Quick Paste + Dinner Headcount -->
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title"><i data-lucide="image"></i><span>원본 식단 사진 & 오늘 석식 신청 현황</span></div>
+              <button type="button" class="btn btn-outline btn-xs tap" onclick="copyTodayDinnerList()">
+                <i data-lucide="copy"></i><span>오늘 석식 명단 복사</span>
+              </button>
+            </div>
+            <div id="meal-dinner-today-box" style="padding:11px 13px; border-radius:12px; background:var(--surface-sub); border:1px solid var(--line); margin-bottom:12px; font-size:12.5px;"></div>
+            <div class="field" style="margin-bottom:10px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <label style="margin:0;">식단표 원본 이미지 (선택 · 직원 팝업에 [원본 사진] 버튼 표시)</label>
+                <label class="btn btn-soft btn-xs tap" style="cursor:pointer; margin:0;">
+                  <i data-lucide="image-plus"></i><span>사진 첨부</span>
+                  <input type="file" id="meal-photo-file" accept="image/*" style="display:none;" onchange="handleMealPhotoFile(event)">
+                </label>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <input type="text" id="meal-photo-url" placeholder="이미지 URL / 드라이브 링크 또는 [사진 첨부]" style="font-size:12.5px;">
+                <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="saveMealPhotoUrl()">저장</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>텍스트 빠른 일괄 붙여넣기 (줄마다: <code>2026-12-14 | 중식 | 석식 | 비고</code>)</label>
+              <textarea id="meal-bulk-text" style="min-height:74px; font-size:12.5px;" placeholder="2026-12-14 | 잡곡밥, 제육볶음, 미역국 | 백미밥, 고등어조림, 순두부찌개"></textarea>
+              <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+                <button type="button" class="btn btn-navy btn-xs tap tap-light" onclick="applyMealBulkPaste()">붙여넣기 적용</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Registered 2-Week Meal Table -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><i data-lucide="calendar-range"></i><span>등록된 주간 식단표 목록</span></div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openMealEditModal(null)">
+                <i data-lucide="plus"></i><span>날짜별 식단 추가</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-sm tap" onclick="resetSampleMealsAdmin()">
+                <i data-lucide="rotate-ccw"></i><span>2주 샘플 채우기</span>
+              </button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>날짜</th>
+                  <th style="text-align:left;">☀️ 중식</th>
+                  <th style="text-align:left;">🌙 석식</th>
+                  <th>비고</th>
+                  <th>👍 좋아요</th>
+                  <th>🍽 석식신청</th>
+                  <th>관리</th>
+                </tr>
+              </thead>
+              <tbody id="meal-adm-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       <!-- ==================== PANEL 8: SYSTEM SETTINGS ==================== -->
       <section id="panel-settings" class="panel">
         <div class="grid-2">
@@ -2932,6 +3280,19 @@
             <button type="button" class="chip tap" onclick="setHolYearFilter('2027',this)">2027년</button>
           </div>
           <div id="set-hol-list" style="display:flex; flex-wrap:wrap; gap:7px; max-height:240px; overflow-y:auto; padding:4px 2px;"></div>
+        </div>
+
+        <!-- Workplace 4-Language QR Poster Print (Moved to Settings) -->
+        <div class="card">
+          <div class="card-head" style="margin-bottom:8px;">
+            <div class="card-title"><i data-lucide="qr-code"></i><span>현장 부착용 4개국어 QR 포스터</span></div>
+            <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openQrPosterModal()">
+              <i data-lucide="printer"></i><span>4개국어 QR 포스터 출력</span>
+            </button>
+          </div>
+          <p style="font-size:12.5px; color:var(--ink-3); margin:0;">
+            탈의실 · 구내식당 · 게시판에 부착할 <b>직원 포털 접속 QR코드 + 4개국어(한국어·EN·नेपाली·Tiếng Việt)</b> 로그인 안내 A4 포스터를 인쇄하거나 PDF로 저장합니다.
+          </p>
         </div>
       </section>
 
@@ -3525,6 +3886,85 @@
   </div>
 </div>
 
+<!-- ==================== v6.6: 4-LANGUAGE QR POSTER MODAL ==================== -->
+<div class="modal-mask" id="modal-qr-poster" onclick="if(event.target===this) closeModal('modal-qr-poster')">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-head">
+      <div class="modal-title" style="display:flex; align-items:center; gap:8px;">
+        <i data-lucide="qr-code" style="width:19px;height:19px;color:var(--primary);"></i>
+        <span>4개국어 현장 부착용 QR 포스터</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-qr-poster')"><i data-lucide="x"></i></button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <div style="font-size:13px; color:var(--ink-2); background:var(--primary-soft); padding:11px 14px; border-radius:12px; line-height:1.55;">
+        탈의실 · 구내식당 · 현장 게시판에 붙일 <b>A4 1장 안내 포스터</b>를 바로 인쇄/PDF 저장합니다.<br>
+        <b>한국어 · English · नेपाली · Tiếng Việt</b> 4개국어 로그인 안내가 함께 들어갑니다.
+      </div>
+      <div class="field">
+        <label>직원 포털 접속 주소 (QR코드에 들어갈 URL)</label>
+        <input type="text" id="qr-portal-url" placeholder="https://..." oninput="refreshQrPreview_()">
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:16px; background:var(--surface-sub); border:1px solid var(--line); border-radius:14px;">
+        <img id="qr-preview-img" src="" alt="QR 미리보기" style="width:168px; height:168px; background:#fff; padding:8px; border-radius:12px; border:1px solid var(--line); object-fit:contain;">
+        <div id="qr-preview-url-txt" style="font-size:11.5px; color:var(--ink-3); font-weight:700; word-break:break-all; text-align:center;"></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-outline tap" style="flex:1;" onclick="closeModal('modal-qr-poster')">닫기</button>
+        <button type="button" class="btn btn-primary tap tap-light" style="flex:1.8;" onclick="printQrPoster4Lang()">
+          <i data-lucide="printer"></i><span>A4 포스터 인쇄 · PDF 저장</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v6.9: MEAL DAY ADD / EDIT MODAL ==================== -->
+<div class="modal-mask" id="modal-meal-edit" onclick="if(event.target===this) closeModal('modal-meal-edit')">
+  <div class="modal-box" style="max-width:500px;">
+    <div class="modal-head">
+      <div class="modal-title" id="mme-title">식단 추가 · 수정</div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-meal-edit')"><i data-lucide="x"></i></button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="form-grid-2">
+        <div class="field"><label>날짜 *</label><input type="date" id="mme-date"></div>
+        <div class="field"><label>비고 (특식·토요특근 등)</label><input type="text" id="mme-note" placeholder="예: 수요일 특식"></div>
+      </div>
+      <div class="field"><label>☀️ 중식 메뉴</label><textarea id="mme-lunch" style="min-height:74px;" placeholder="잡곡밥 · 소고기미역국 · 제육볶음 · 계란말이 · 김치"></textarea></div>
+      <div class="field"><label>🌙 석식 메뉴</label><textarea id="mme-dinner" style="min-height:74px;" placeholder="백미밥 · 순두부찌개 · 고등어무조림 · 어묵볶음 · 깍두기"></textarea></div>
+      <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="saveSingleMealRow()">식단 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v6.6: CUSTOM CONFIRM MODAL ==================== -->
+<div class="modal-mask" id="modal-adm-confirm" style="z-index:540;" onclick="if(event.target===this) resolveAdmConfirm_(false)">
+  <div class="modal-box" style="max-width:430px;">
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" id="ac-title">확인</div>
+      <button type="button" class="modal-x tap" onclick="resolveAdmConfirm_(false)"><i data-lucide="x"></i></button>
+    </div>
+    <div id="ac-msg" style="font-size:14px; color:var(--ink-2); white-space:pre-wrap; line-height:1.65; margin-bottom:20px;"></div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button type="button" class="btn btn-outline tap" id="ac-cancel" onclick="resolveAdmConfirm_(false)">취소</button>
+      <button type="button" class="btn btn-primary tap tap-light" id="ac-ok" onclick="resolveAdmConfirm_(true)">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v6.6: SUCCESS CHECKMARK DRAWING OVERLAY ==================== -->
+<div class="success-burst" id="success-burst" onclick="hideSuccessBurst_()">
+  <div class="success-burst-card">
+    <svg class="sb-svg" id="sb-svg" viewBox="0 0 64 64" aria-hidden="true">
+      <circle class="sb-circle" cx="32" cy="32" r="28"></circle>
+      <path class="sb-check" d="M20 33.5l8 8 16.5-17"></path>
+    </svg>
+    <div class="sb-title" id="sb-title">처리 완료</div>
+    <div class="sb-sub" id="sb-sub"></div>
+  </div>
+</div>
+
 <div class="save-status-bar" id="save-status-bar" role="status" aria-live="polite"></div>
 <div class="toast" id="toast"></div>
 
@@ -3535,6 +3975,7 @@ const MAIN_SHEET_URL = 'https://docs.google.com/spreadsheets/d/11vWK1SgZKIZJiYyE
 const KEY_URL = 'taerim_hr_v4_api_url';
 const KEY_DEMO = 'taerim_hr_v4_demo_state_j';
 const KEY_ADMIN_SESS = 'taerim_hr_v64_admin_sess';
+const KEY_MEALS = 'taerim_hr_v69_meals_state';
 const DEFAULT_KR_HOLIDAYS = {"2026-01-01": "신정", "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴", "2026-03-01": "삼일절", "2026-03-02": "삼일절 대체공휴일", "2026-05-01": "근로자의 날", "2026-05-05": "어린이날", "2026-05-24": "부처님오신날", "2026-05-25": "부처님오신날 대체공휴일", "2026-06-03": "지방선거일", "2026-06-06": "현충일", "2026-08-15": "광복절", "2026-08-17": "광복절 대체공휴일", "2026-09-24": "추석 연휴", "2026-09-25": "추석", "2026-09-26": "추석 연휴", "2026-10-03": "개천절", "2026-10-05": "개천절 대체공휴일", "2026-10-09": "한글날", "2026-12-25": "성탄절", "2027-01-01": "신정", "2027-02-06": "설날 연휴", "2027-02-07": "설날", "2027-02-08": "설날 연휴", "2027-02-09": "설날 대체공휴일", "2027-03-01": "삼일절", "2027-05-01": "근로자의 날", "2027-05-05": "어린이날", "2027-05-13": "부처님오신날", "2027-06-06": "현충일", "2027-08-15": "광복절", "2027-08-16": "광복절 대체공휴일", "2027-09-14": "추석 연휴", "2027-09-15": "추석", "2027-09-16": "추석 연휴", "2027-10-03": "개천절", "2027-10-04": "개천절 대체공휴일", "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일", "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"};
 
 function makeDemoSig(txt) {
@@ -4159,6 +4600,11 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       app.data.completions = Array.isArray(j.completions) ? j.completions : [];
       app.data.overtimeLogs = Array.isArray(j.overtimeLogs) ? j.overtimeLogs : [];
       app.data.attFixes = Array.isArray(j.attFixes) ? j.attFixes : [];
+      if (Array.isArray(j.meals) && j.meals.length) app.data.meals = j.meals;
+      if (j.mealMeta && typeof j.mealMeta === 'object') app.data.mealMeta = j.mealMeta;
+      if (j.mealLikes && typeof j.mealLikes === 'object') app.data.mealLikes = j.mealLikes;
+      if (j.mealDinners && typeof j.mealDinners === 'object') app.data.mealDinners = j.mealDinners;
+      hydrateAdmMealsFromLocal_();
       populateGateDepts();
       restoreAdminSession_();
       renderCurrentShell();
@@ -4341,8 +4787,8 @@ function addDeptLeader() {
   showToast(`${dept} 반장(${name})으로 등록되어 구글 시트에 저장되었습니다.`);
 }
 
-function removeDeptLeader(dept, name) {
-  if (!confirm(`[${dept}] 반장(${name}) 등록을 해제할까요?`)) return;
+async function removeDeptLeader(dept, name) {
+  if (!(await appConfirm_(`[${dept}] 반장(${name}) 등록을 해제할까요?`, { title:'반장 등록 해제', danger:true, okText:'해제' }))) return;
   if (!app.data.config.deptLeaders) app.data.config.deptLeaders = {};
   const next = getDeptLeaders(dept).filter(x => x !== name);
   if (next.length) app.data.config.deptLeaders[dept] = next;
@@ -4485,9 +4931,177 @@ let _admSplashDone = false;
 let _admMinElapsed = false;
 let _admDataReady = false;
 let _admBootTimer = null;
-let _admMsgTimer1 = null;
-let _admMsgTimer2 = null;
+let _admQuoteTimer = null;
+let _admQuoteFadeTimer = null;
+let _admQuotePool = [];
+let _admQuoteIdx = 0;
 let _admRetryLock = false;
+
+const ADM_SPLASH_QUOTES = {
+  tags: {
+    morning: '🌅 상쾌한 아침', afternoon: '☀️ 힘나는 오후', evening: '🌙 수고한 저녁',
+    monday: '🌱 새로운 한 주', friday: '✨ 기분 좋은 금요일', weekend: '☕ 포근한 주말',
+    holiday: '🎉 즐거운 공휴일', seollal: '🧧 풍요로운 설날', chuseok: '🌕 넉넉한 추석',
+    christmas: '🎄 메리 크리스마스', newyear: '✨ 희망찬 새해', labor: '👏 근로자의 날'
+  },
+  morning: [
+    '오늘도 현장과 사무실 모두가 안전하고 웃으며 퇴근하는 하루 되세요.',
+    '물 한 잔과 가벼운 스트레칭으로 기분 좋게 하루를 시작해 볼까요?',
+    '작은 배려와 따뜻한 인사 한마디가 팀 전체에 큰 힘이 됩니다.',
+    '서두르지 않아도 괜찮아요. 오늘도 차분하게 한 걸음씩 풀어가요.',
+    '어제보다 조금 더 순조롭고 편안한 하루가 되길 응원합니다.',
+    '든든한 아침처럼 마음도 든든하고 여유로운 하루 보내세요.',
+    '좋은 생각 하나가 하루의 분위기를 바꿉니다. 오늘도 화이팅!',
+    '늘 현장을 꼼꼼히 챙겨주시는 마음 덕분에 오늘도 든든합니다.'
+  ],
+  afternoon: [
+    '잠깐 어깨를 펴고 깊게 숨 한 번 쉬어가세요.',
+    '오후에도 무리하지 말고 내 페이스로 차분하게 이어가요.',
+    '따뜻한 차나 시원한 물 한 잔으로 잠시 숨을 돌려보세요.',
+    '벌써 하루의 반을 멋지게 해내셨어요. 남은 오후도 순조롭게!',
+    '동료에게 건네는 미소 하나가 현장의 온도를 따뜻하게 바꿉니다.',
+    '조금 피곤할 땐 1분만 눈을 감고 쉬어가도 큰 힘이 됩니다.',
+    '오늘도 보이지 않는 곳에서 챙겨주시는 세심함에 감사드립니다.',
+    '차근차근 정리하다 보면 어느새 기분 좋은 퇴근 시간이 다가옵니다.'
+  ],
+  evening: [
+    '오늘 하루도 정말 고생 많으셨습니다. 조심히 귀가하세요.',
+    '수고한 나에게 따뜻한 저녁과 푹신한 휴식을 선물하세요.',
+    '오늘 흘린 정성과 땀방울이 내일의 든든한 밑거름이 됩니다.',
+    '퇴근길 발걸음은 가볍게, 마음은 편안하게 마무리하세요.',
+    '오늘도 무사히 하루를 지켜내 주셔서 진심으로 감사합니다.',
+    '어두운 퇴근길, 끝까지 안전 운전 · 안전 귀가하세요.',
+    '늦은 시간까지 애쓰고 계시다면 틈틈이 숨 돌리고 수분 섭취 잊지 마세요.',
+    '내일은 오늘보다 더 기분 좋은 소식이 기다리고 있을 거예요.'
+  ],
+  monday: [
+    '새로운 한 주의 시작! 무리하지 말고 가볍게 시동 걸어볼까요?',
+    '월요일 아침, 따뜻한 커피 한 잔처럼 부드럽게 시작해 보세요.',
+    '이번 주도 모든 부서가 안전하고 순조롭게 흘러가길 응원합니다.',
+    '첫 단추를 기분 좋게 끼우면 한 주가 술술 풀립니다.'
+  ],
+  friday: [
+    '한 주 동안 정말 수고 많으셨어요! 기분 좋은 금요일입니다.',
+    '주말이 코앞이에요. 마지막까지 안전하고 깔끔하게 마무리해요!',
+    '이번 주 열심히 달려온 나에게 박수를 보내는 하루 되세요.',
+    '금요일엔 조금 더 가벼운 마음으로, 웃으며 퇴근해요.'
+  ],
+  weekend: [
+    '휴일에도 챙겨주셔서 감사합니다. 여유롭고 안전한 하루 보내세요!',
+    '여유롭고 포근한 주말 보내며 지친 몸과 마음을 푹 충전하세요.',
+    '사랑하는 가족과 웃음 가득한 행복한 주말 되시길 바랍니다.',
+    '주말엔 잠시 숨을 고르고, 기분 좋은 휴식으로 에너지를 채워보세요.'
+  ],
+  holiday: [
+    '소중한 휴일, 푹 쉬며 에너지를 가득 채우는 하루 되세요.',
+    '오늘 하루만큼은 걱정 내려놓고 편안하고 즐겁게 보내세요.',
+    '휴일 근무 중이시라면 무리하지 마시고 안전에 꼭 유의하세요.',
+    '웃음과 여유가 가득한 뜻깊은 공휴일 되시길 바랍니다.'
+  ],
+  seollal: [
+    '새해 복 많이 받으세요! 가족과 따뜻하고 행복한 설 연휴 보내세요.',
+    '웃음꽃 피는 풍성한 설 명절, 오가는 길 안전 운전하세요.',
+    '올 한 해 건강과 행운이 늘 함께하시길 진심으로 기원합니다.'
+  ],
+  chuseok: [
+    '보름달처럼 넉넉하고 행복한 한가위 보내세요.',
+    '가족과 따뜻한 정 나누는 풍요로운 추석 연휴 되시길 바랍니다.',
+    '고향 오가는 길 안전 운전하시고, 웃음 가득한 명절 보내세요.'
+  ],
+  christmas: [
+    '메리 크리스마스! 따뜻하고 포근한 성탄절 보내세요.',
+    '소중한 분들과 웃음 가득한 행복한 크리스마스 되길 바랍니다.',
+    '한 해 동안 수고하신 모든 분들께 따뜻한 성탄 인사를 전합니다.'
+  ],
+  newyear: [
+    '새해 복 많이 받으세요! 희망차고 건강한 한 해 되시길 바랍니다.',
+    '새로운 한 해, 뜻하시는 모든 일이 순조롭게 이루어지길 응원합니다.',
+    '올해도 모두 건강하고 안전하게 웃는 날이 더 많기를 바랍니다.'
+  ],
+  labor: [
+    '근로자의 날! 매일 현장을 빛내주시는 모든 임직원께 감사드립니다.',
+    '땀 흘려 일하는 오늘의 주인공, 편안하고 행복한 하루 보내세요.'
+  ]
+};
+
+function buildAdminSplashQuotePool_() {
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const iso = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const mmdd = `${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const dow = now.getDay();
+  const h = now.getHours();
+  const hols = Object.assign({}, DEFAULT_KR_HOLIDAYS, (app.data && app.data.config && app.data.config.holidays) || {});
+  const holName = String(hols[iso] || '');
+
+  const timeKey = (h >= 5 && h < 12) ? 'morning' : ((h >= 12 && h < 18) ? 'afternoon' : 'evening');
+  const pool = [];
+  const pushList = (key, customTag = '') => {
+    const arr = ADM_SPLASH_QUOTES[key] || [];
+    const tag = customTag || (ADM_SPLASH_QUOTES.tags && ADM_SPLASH_QUOTES.tags[key]) || '';
+    arr.forEach(text => pool.push({ tag, text }));
+  };
+
+  if (holName.includes('설날')) pushList('seollal');
+  else if (holName.includes('추석')) pushList('chuseok');
+  else if (holName.includes('성탄') || mmdd === '12-24' || mmdd === '12-25') pushList('christmas');
+  else if (holName.includes('신정') || mmdd === '01-01' || mmdd === '01-02') pushList('newyear');
+  else if (holName.includes('근로자의 날') || mmdd === '05-01') pushList('labor');
+  else if (holName) pushList('holiday', `🎉 ${holName}`);
+
+  if (dow === 0 || dow === 6) pushList('weekend');
+  else if (dow === 1 && !holName) pushList('monday');
+  else if (dow === 5 && !holName) pushList('friday');
+
+  pushList(timeKey);
+
+  const headCount = (holName || mmdd === '12-24' || mmdd === '01-01') ? 1 : 0;
+  const head = pool.slice(0, headCount);
+  const rest = pool.slice(headCount);
+  for (let i = rest.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [rest[i], rest[j]] = [rest[j], rest[i]];
+  }
+  return head.concat(rest);
+}
+
+function renderAdminSplashQuote_(item, animate = false) {
+  const card = document.getElementById('splash-quote-card');
+  const tagEl = document.getElementById('splash-quote-tag');
+  const txtEl = document.getElementById('splash-quote-text');
+  if (!card || !txtEl || !item) return;
+  if (animate) {
+    card.classList.add('fading');
+    clearTimeout(_admQuoteFadeTimer);
+    _admQuoteFadeTimer = setTimeout(() => {
+      if (_admSplashDone) return;
+      if (tagEl) { tagEl.textContent = item.tag || ''; tagEl.style.display = item.tag ? 'inline-flex' : 'none'; }
+      txtEl.textContent = item.text;
+      card.classList.remove('fading');
+      card.classList.add('show');
+    }, 260);
+  } else {
+    if (tagEl) { tagEl.textContent = item.tag || ''; tagEl.style.display = item.tag ? 'inline-flex' : 'none'; }
+    txtEl.textContent = item.text;
+    card.classList.remove('fading');
+    requestAnimationFrame(() => card.classList.add('show'));
+  }
+}
+
+function startAdminSplashQuotes_() {
+  const st = document.getElementById('splash-status-msg');
+  if (st) { st.textContent = ''; st.classList.remove('show'); }
+  _admQuotePool = buildAdminSplashQuotePool_();
+  _admQuoteIdx = 0;
+  if (_admQuotePool.length) renderAdminSplashQuote_(_admQuotePool[0], false);
+
+  clearInterval(_admQuoteTimer);
+  _admQuoteTimer = setInterval(() => {
+    if (_admSplashDone || _admQuotePool.length < 2) return;
+    _admQuoteIdx = (_admQuoteIdx + 1) % _admQuotePool.length;
+    renderAdminSplashQuote_(_admQuotePool[_admQuoteIdx], true);
+  }, 2800);
+}
 
 function setAdminBootMsg(txt) {
   if (_admSplashDone) return;
@@ -4498,17 +5112,14 @@ function setAdminBootMsg(txt) {
 }
 
 function scheduleAdminBootTimers() {
-  clearTimeout(_admMsgTimer1);
-  clearTimeout(_admMsgTimer2);
   clearTimeout(_admBootTimer);
-  _admMsgTimer1 = setTimeout(() => setAdminBootMsg('잠시만 기다려 주세요, 곧 실행됩니다'), 2000);
-  _admMsgTimer2 = setTimeout(() => setAdminBootMsg('구글 시트 데이터를 불러오고 있습니다 · 곧 열립니다'), 6000);
+  startAdminSplashQuotes_();
   _admBootTimer = setTimeout(showAdminBootRetry, 15000);
 }
 
 function showAdminBootRetry() {
   if (_admSplashDone) return;
-  setAdminBootMsg('연결이 지연되고 있습니다. 아래 버튼을 눌러주세요');
+  setAdminBootMsg('연결이 조금 지연되고 있어요. 아래 버튼을 눌러주세요');
   const btn = document.getElementById('splash-retry-btn');
   if (btn) {
     btn.disabled = false;
@@ -4527,11 +5138,10 @@ function retryAdminBootSync() {
   if (btn) {
     btn.disabled = true;
     btn.style.opacity = '0.65';
-    btn.textContent = '연결 중입니다...';
+    btn.textContent = '다시 연결하는 중...';
   }
   const rb = document.getElementById('splash-retry-box');
   setTimeout(() => { if (rb) rb.classList.remove('show'); }, 600);
-  setAdminBootMsg('잠시만 기다려 주세요, 곧 실행됩니다');
   scheduleAdminBootTimers();
   syncFromServer(false);
 }
@@ -4544,8 +5154,8 @@ function openApiFromBoot() {
 function finishAdminSplashNow() {
   if (_admSplashDone) return;
   _admSplashDone = true;
-  clearTimeout(_admMsgTimer1);
-  clearTimeout(_admMsgTimer2);
+  clearInterval(_admQuoteTimer);
+  clearTimeout(_admQuoteFadeTimer);
   clearTimeout(_admBootTimer);
   document.body.classList.remove('adm-splash-active', 'sync-booting');
   const sp = document.getElementById('app-splash');
@@ -4559,16 +5169,18 @@ function dismissAdminSplash() {
   const m = applyAuroraMood('gate-aurora', 'gate-mood-ic', 'gate-today-date');
   const gt = document.getElementById('gate-mood-title');
   if (gt) gt.textContent = `${m.greet} · 관리자 콘솔`;
+  startAdminSplashQuotes_();
   if (!app.apiUrl) {
     _admDataReady = true;
-    setTimeout(() => { _admMinElapsed = true; finishAdminSplashNow(); }, 750);
+    setTimeout(() => { _admMinElapsed = true; finishAdminSplashNow(); }, 950);
     return;
   }
   setTimeout(() => {
     _admMinElapsed = true;
     if (_admDataReady) finishAdminSplashNow();
-  }, 750);
-  scheduleAdminBootTimers();
+  }, 950);
+  clearTimeout(_admBootTimer);
+  _admBootTimer = setTimeout(showAdminBootRetry, 15000);
 }
 
 function saveAdminSession_() {
@@ -4644,6 +5256,8 @@ function loginAsLeader() {
   document.getElementById('admin-shell').style.display = 'none';
   document.getElementById('leader-shell').style.display = 'block';
   document.getElementById('ld-dept-title').textContent = `${dept} · ${formatLeaderTag(leaderName)} 확인함`;
+  _ldNavHist = ['req']; _ldNavPtr = 0; updateLdNavBtns_();
+  try { history.replaceState({ taelimLd: 'req' }, ''); } catch (e) {}
   renderLeaderConsole();
   playStagger('leader-stagger');
   setTimeout(() => openBirthdayPopup(false), 420);
@@ -4662,6 +5276,8 @@ function loginAsAdmin() {
   document.getElementById('gate-screen').style.display = 'none';
   document.getElementById('leader-shell').style.display = 'none';
   document.getElementById('admin-shell').style.display = 'block';
+  _admNavHist = [app.activePanel || 'panel-overview']; _admNavPtr = 0; updateAdmNavBtns_();
+  try { history.replaceState({ taelimAdm: _admNavHist[0] }, ''); } catch (e) {}
   renderAdminConsole();
   playStagger('panel-overview');
   setTimeout(() => openBirthdayPopup(false), 420);
@@ -4811,8 +5427,9 @@ function getEmpLeaveSummary(emp, targetYearOverride = null) {
 }
 
 // ==================== 5. LEADER CONSOLE (MIDDLE APPROVAL ONLY) ====================
-function switchLeaderView(v) {
+function switchLeaderView(v, skipHist = false) {
   app.leaderView = v;
+  if (!skipHist) recordLeaderNav_(v);
   document.getElementById('ld-seg-req').classList.toggle('active', v === 'req');
   document.getElementById('ld-seg-cal').classList.toggle('active', v === 'cal');
   document.getElementById('ld-seg-edu').classList.toggle('active', v === 'edu');
@@ -4834,6 +5451,7 @@ function setLeaderReqFilter(f, btn) {
 function renderLeaderConsole() {
   populateAdminMonthSelectors();
   updateBirthdayPills_();
+  updateLdNavBtns_();
   const dept = app.leaderDept;
   const list = app.data.requests.filter(r => r.dept === dept && r.kind !== 'CERT');
   const fixList = (app.data.attFixes || []).filter(f => f.dept === dept);
@@ -4854,12 +5472,14 @@ function renderLeaderConsole() {
 
   const ldNoonEl = document.getElementById('ld-noon-alarm-wrap');
   if (ldNoonEl) ldNoonEl.innerHTML = buildNoonAlarmBannerHTML(computeUnexcusedNoonCheck(dept), true);
-  document.getElementById('ld-kpis').innerHTML = `
-    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">우리 반 전체</span><span class="kpi-ic sq-blue"><i data-lucide="inbox"></i></span></div><div class="kpi-val">${list.length}</div></div>
-    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">반장 확인 대기</span><span class="kpi-ic sq-amber"><i data-lucide="clock"></i></span></div><div class="kpi-val" style="color:${waitLeader>0?'var(--amber)':'var(--ink)'};">${waitLeader}</div></div>
-    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">총무 선처리(확인필요)</span><span class="kpi-ic sq-purple"><i data-lucide="zap"></i></span></div><div class="kpi-val" style="color:var(--purple);">${preDone}</div></div>
-    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">최종 완료</span><span class="kpi-ic sq-green"><i data-lucide="check-circle-2"></i></span></div><div class="kpi-val" style="color:var(--green);">${allDone}</div></div>
+  const ldKpiEl = document.getElementById('ld-kpis');
+  ldKpiEl.innerHTML = `
+    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">우리 반 전체</span><span class="kpi-ic sq-blue"><i data-lucide="inbox"></i></span></div><div class="kpi-val" data-count="${list.length}" data-dec="0">${list.length}</div></div>
+    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">반장 확인 대기</span><span class="kpi-ic sq-amber"><i data-lucide="clock"></i></span></div><div class="kpi-val" style="color:${waitLeader>0?'var(--amber)':'var(--ink)'};" data-count="${waitLeader}" data-dec="0">${waitLeader}</div></div>
+    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">총무 선처리(확인필요)</span><span class="kpi-ic sq-purple"><i data-lucide="zap"></i></span></div><div class="kpi-val" style="color:var(--purple);" data-count="${preDone}" data-dec="0">${preDone}</div></div>
+    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">최종 완료</span><span class="kpi-ic sq-green"><i data-lucide="check-circle-2"></i></span></div><div class="kpi-val" style="color:var(--green);" data-count="${allDone}" data-dec="0">${allDone}</div></div>
   `;
+  animateCountUps_(ldKpiEl, 'ld', `${app.leaderDept}|${list.length}|${waitLeader}|${preDone}|${allDone}`);
 
   // Team Attendance & Weekly Overtime Risk (Team Leader's own dept only)
   const an = computeFactoryAnalytics();
@@ -4996,6 +5616,7 @@ const PANEL_TITLES = {
   'panel-notices': '공지사항 관리',
   'panel-suggestions': '익명 건의함',
   'panel-trainings': '안전 · 위생 교육',
+  'panel-meals': '식단표 관리',
   'panel-settings': '시스템 설정'
 };
 
@@ -5004,8 +5625,123 @@ function toggleSidebar(open) {
   document.getElementById('sb-backdrop').classList.toggle('open', open);
 }
 
-function openPanel(panelId, btnEl) {
+let _admNavHist = ['panel-overview'];
+let _admNavPtr = 0;
+let _ldNavHist = ['req'];
+let _ldNavPtr = 0;
+
+function updateAdmNavBtns_() {
+  const b = document.getElementById('adm-nav-back');
+  const f = document.getElementById('adm-nav-fwd');
+  const h = document.getElementById('adm-nav-home');
+  if (b) b.disabled = _admNavPtr <= 0;
+  if (f) f.disabled = _admNavPtr >= _admNavHist.length - 1;
+  if (h) h.disabled = app.activePanel === 'panel-overview';
+}
+
+function updateLdNavBtns_() {
+  const b = document.getElementById('ld-nav-back');
+  const f = document.getElementById('ld-nav-fwd');
+  const h = document.getElementById('ld-nav-home');
+  if (b) b.disabled = _ldNavPtr <= 0;
+  if (f) f.disabled = _ldNavPtr >= _ldNavHist.length - 1;
+  if (h) h.disabled = app.leaderView === 'req';
+}
+
+function recordAdmNav_(panelId) {
+  if (_admNavHist[_admNavPtr] === panelId) { updateAdmNavBtns_(); return; }
+  _admNavHist = _admNavHist.slice(0, _admNavPtr + 1);
+  _admNavHist.push(panelId);
+  if (_admNavHist.length > 40) _admNavHist.shift();
+  _admNavPtr = _admNavHist.length - 1;
+  updateAdmNavBtns_();
+  try { history.pushState({ taelimAdm: panelId }, ''); } catch (e) {}
+}
+
+function recordLeaderNav_(v) {
+  if (_ldNavHist[_ldNavPtr] === v) { updateLdNavBtns_(); return; }
+  _ldNavHist = _ldNavHist.slice(0, _ldNavPtr + 1);
+  _ldNavHist.push(v);
+  if (_ldNavHist.length > 30) _ldNavHist.shift();
+  _ldNavPtr = _ldNavHist.length - 1;
+  updateLdNavBtns_();
+  try { history.pushState({ taelimLd: v }, ''); } catch (e) {}
+}
+
+function navAdminHome() {
+  openPanel('panel-overview');
+}
+
+function navAdminBack() {
+  if (_admNavPtr <= 0) return;
+  _admNavPtr--;
+  openPanel(_admNavHist[_admNavPtr], null, true);
+  updateAdmNavBtns_();
+  try { history.replaceState({ taelimAdm: _admNavHist[_admNavPtr] }, ''); } catch (e) {}
+}
+
+function navAdminFwd() {
+  if (_admNavPtr >= _admNavHist.length - 1) return;
+  _admNavPtr++;
+  openPanel(_admNavHist[_admNavPtr], null, true);
+  updateAdmNavBtns_();
+  try { history.replaceState({ taelimAdm: _admNavHist[_admNavPtr] }, ''); } catch (e) {}
+}
+
+function navLeaderHome() {
+  switchLeaderView('req');
+}
+
+function navLeaderBack() {
+  if (_ldNavPtr <= 0) return;
+  _ldNavPtr--;
+  switchLeaderView(_ldNavHist[_ldNavPtr], true);
+  updateLdNavBtns_();
+  try { history.replaceState({ taelimLd: _ldNavHist[_ldNavPtr] }, ''); } catch (e) {}
+}
+
+function navLeaderFwd() {
+  if (_ldNavPtr >= _ldNavHist.length - 1) return;
+  _ldNavPtr++;
+  switchLeaderView(_ldNavHist[_ldNavPtr], true);
+  updateLdNavBtns_();
+  try { history.replaceState({ taelimLd: _ldNavHist[_ldNavPtr] }, ''); } catch (e) {}
+}
+
+function closeTopAdmOverlay_() {
+  const sb = document.getElementById('sidebar');
+  if (sb && sb.classList.contains('open')) { toggleSidebar(false); return true; }
+  const bday = document.getElementById('modal-bday');
+  if (bday && bday.classList.contains('open')) { closeBirthdayPopup(false); return true; }
+  const openModals = Array.from(document.querySelectorAll('.modal-mask.open'));
+  if (openModals.length) {
+    const top = openModals[openModals.length - 1];
+    if (top.id === 'modal-adm-confirm') resolveAdmConfirm_(false);
+    else closeModal(top.id);
+    return true;
+  }
+  return false;
+}
+
+window.addEventListener('popstate', () => {
+  if (closeTopAdmOverlay_()) {
+    try { history.pushState({ taelimGuard: 1 }, ''); } catch (e) {}
+    return;
+  }
+  if (app.role === 'admin' && _admNavPtr > 0) {
+    _admNavPtr--;
+    openPanel(_admNavHist[_admNavPtr], null, true);
+    updateAdmNavBtns_();
+  } else if (app.role === 'leader' && _ldNavPtr > 0) {
+    _ldNavPtr--;
+    switchLeaderView(_ldNavHist[_ldNavPtr], true);
+    updateLdNavBtns_();
+  }
+});
+
+function openPanel(panelId, btnEl, skipHist = false) {
   app.activePanel = panelId;
+  if (!skipHist) recordAdmNav_(panelId);
   if (app.role === 'admin') saveAdminSession_();
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   const pnl = document.getElementById(panelId);
@@ -5031,6 +5767,7 @@ function openPanel(panelId, btnEl) {
 function renderAdminConsole() {
   populateAdminMonthSelectors();
   updateBirthdayPills_();
+  updateAdmNavBtns_();
   updateAdminBadges();
   renderOverview();
   renderRequestsPanel();
@@ -5041,6 +5778,7 @@ function renderAdminConsole() {
   renderNoticesPanel();
   renderSuggestionsPanel();
   renderTrainingsPanel();
+  renderMealsPanel();
   renderSettingsPanel();
   if (window.lucide) lucide.createIcons();
 }
@@ -5289,18 +6027,18 @@ function approveAttFixAdmin(id) {
   showToast(`${f.name}님(${f.date}) 출퇴근 정정 승인 및 근태데이터 반영 완료!`);
 }
 
-function revertAttFix(id) {
+async function revertAttFix(id) {
   const f = (app.data.attFixes || []).find(x => x.id === id); if (!f) return;
-  if (!confirm(`[${f.dept} ${f.name} · ${f.date}] 출퇴근 정정 승인을 취소할까요?`)) return;
+  if (!(await appConfirm_(`[${f.dept} ${f.name} · ${f.date}] 출퇴근 정정 승인을 취소할까요?`, { title:'정정 승인 취소', danger:true, okText:'승인 취소' }))) return;
   f.adminOk = false; f.adminAt = '';
   postToServer({ action: 'REVERT_ATT_FIX', id });
   renderAdminConsole();
   showToast('출퇴근 정정 승인이 대기 상태로 되돌려졌습니다.');
 }
 
-function deleteAttFix(id) {
+async function deleteAttFix(id) {
   const f = (app.data.attFixes || []).find(x => x.id === id); if (!f) return;
-  if (!confirm(`[${f.dept} ${f.name} · ${f.date}] 출퇴근 정정 요청을 삭제할까요?`)) return;
+  if (!(await appConfirm_(`[${f.dept} ${f.name} · ${f.date}] 출퇴근 정정 요청을 삭제할까요?`, { title:'정정 요청 삭제', danger:true, okText:'삭제' }))) return;
   app.data.attFixes = (app.data.attFixes || []).filter(x => x.id !== id);
   postToServer({ action: 'DELETE_ATT_FIX', id });
   renderAdminConsole();
@@ -6781,32 +7519,34 @@ function renderOverview() {
   if (ovNoonEl) ovNoonEl.innerHTML = buildNoonAlarmBannerHTML(computeUnexcusedNoonCheck('ALL'), false);
   renderLeaveReconCard();
   renderComplianceCard();
-  document.getElementById('ov-kpis').innerHTML = `
+  const ovKpiEl = document.getElementById('ov-kpis');
+  ovKpiEl.innerHTML = `
     <div class="kpi-card clickable tap" onclick="jumpToFactoryAtt()">
       <div class="kpi-top"><span class="kpi-lbl">전사 출근 현황</span><span class="kpi-ic sq-blue"><i data-lucide="user-check"></i></span></div>
-      <div class="kpi-val" style="color:var(--primary);">${an.hasData ? an.attRate+'%' : '-'}</div>
+      <div class="kpi-val" style="color:var(--primary);" ${an.hasData ? `data-count="${an.attRate}" data-dec="0" data-suffix="%"` : ''}>${an.hasData ? an.attRate+'%' : '-'}</div>
       <div class="kpi-sub">${an.hasData ? `${an.mo}/${an.latestDay} 기준 · ${an.totalPresent}/${an.totalActive}명 (연차 ${an.totalLeave})` : '근태 엑셀 업로드 대기'}</div>
       <div class="kpi-foot-link"><span>공정별 현황 보기</span><i data-lucide="chevron-right"></i></div>
     </div>
     <div class="kpi-card clickable tap" onclick="openPanel('panel-overtime')">
       <div class="kpi-top"><span class="kpi-lbl">주 52시간 주의 · 초과</span><span class="kpi-ic ${an.overCnt||an.dangerCnt?'sq-red':'sq-green'}"><i data-lucide="alert-triangle"></i></span></div>
-      <div class="kpi-val" style="color:${an.overCnt?'var(--red)':(an.dangerCnt?'var(--amber)':'var(--green)')};">${riskTotal}명</div>
+      <div class="kpi-val" style="color:${an.overCnt?'var(--red)':(an.dangerCnt?'var(--amber)':'var(--green)')};" data-count="${riskTotal}" data-dec="0" data-suffix="명">${riskTotal}명</div>
       <div class="kpi-sub">초과 ${an.overCnt} · 위험 ${an.dangerCnt} · 주의 ${an.warnCnt}</div>
       <div class="kpi-foot-link" style="color:${an.overCnt?'var(--red)':'var(--amber)'};"><span>리스트 · 시트 관리</span><i data-lucide="chevron-right"></i></div>
     </div>
     <div class="kpi-card clickable tap" onclick="goPendingRequests()">
       <div class="kpi-top"><span class="kpi-lbl">총무 결재 · 지급 대기</span><span class="kpi-ic sq-amber"><i data-lucide="clock"></i></span></div>
-      <div class="kpi-val" style="color:${(waitAdm.length+waitFixAdm.length)?'var(--amber)':'var(--ink)'};">${waitAdm.length + waitFixAdm.length}건</div>
+      <div class="kpi-val" style="color:${(waitAdm.length+waitFixAdm.length)?'var(--amber)':'var(--ink)'};" data-count="${waitAdm.length + waitFixAdm.length}" data-dec="0" data-suffix="건">${waitAdm.length + waitFixAdm.length}건</div>
       <div class="kpi-sub">근태정정 ${waitFixAdm.length}건 · 수령서명 ${waitRec.length}건</div>
       <div class="kpi-foot-link"><span>대기 결재함 이동</span><i data-lucide="chevron-right"></i></div>
     </div>
     <div class="kpi-card clickable tap" onclick="openPanel('panel-suggestions')">
       <div class="kpi-top"><span class="kpi-lbl">미답변 익명 건의</span><span class="kpi-ic sq-teal"><i data-lucide="message-square"></i></span></div>
-      <div class="kpi-val">${waitSug.length}건</div>
+      <div class="kpi-val" data-count="${waitSug.length}" data-dec="0" data-suffix="건">${waitSug.length}건</div>
       <div class="kpi-sub">재직 임직원 ${an.totalActive}명</div>
       <div class="kpi-foot-link" style="color:var(--teal);"><span>건의함 바로가기</span><i data-lucide="chevron-right"></i></div>
     </div>
   `;
+  animateCountUps_(ovKpiEl, 'ov', `${app.viewYm}|${an.attRate}|${riskTotal}|${waitAdm.length+waitFixAdm.length}|${waitSug.length}`);
 
   // 1) Factory Department Attendance List
   document.getElementById('ov-att-date-badge').textContent = an.hasData ? `${an.yr}.${String(an.mo).padStart(2,'0')}.${String(an.latestDay).padStart(2,'0')} 기준` : '데이터 없음';
@@ -6933,14 +7673,14 @@ function renderRequestsPanel() {
     : '<div style="text-align:center; padding:36px; color:var(--ink-3); font-size:13.5px;">해당 조건의 내역이 없습니다.</div>';
 }
 
-function approveAllLeaderDoneAdmin() {
+async function approveAllLeaderDoneAdmin() {
   const targets = app.data.requests.filter(r => !r.adminOk && (r.leaderOk || !hasDeptLeader(r.dept)));
   if (!targets.length) { showToast('일괄 승인할 대기 건이 없습니다.'); return; }
   const lvCnt = targets.filter(r => r.kind === 'LEAVE').length;
   const uniCnt = targets.filter(r => r.kind === 'UNIFORM').length;
   const autoLeaderIds = targets.filter(r => !r.leaderOk && !hasDeptLeader(r.dept)).map(r => r.id);
   const extraNote = autoLeaderIds.length ? `\n(※ 반장 미등록 부서 ${autoLeaderIds.length}건은 '인사총무팀(반장대행)'으로 자동 확인됩니다.)` : '';
-  if (!confirm(`승인 가능한 총 ${targets.length}건(연차 ${lvCnt}건 · 위생복 ${uniCnt}건)을 한 번에 최종 승인 처리할까요?${extraNote}`)) return;
+  if (!(await appConfirm_(`승인 가능한 총 ${targets.length}건(연차 ${lvCnt}건 · 위생복 ${uniCnt}건)을 한 번에 최종 승인 처리할까요?${extraNote}`, { title:'일괄 최종 승인', okText:'일괄 승인' }))) return;
   const at = nowStr();
   const ids = targets.map(r => r.id);
   targets.forEach(r => {
@@ -6951,7 +7691,7 @@ function approveAllLeaderDoneAdmin() {
   });
   postToServer({ action: 'APPROVE_ADMIN', ids, autoLeaderIds, autoLeaderBy: '인사총무팀(반장대행)', at });
   renderAdminConsole();
-  showToast(`총 ${ids.length}건 일괄 최종 승인 완료!`);
+  showSuccessBurst_(`총 ${ids.length}건 일괄 최종 승인 완료!`, `연차 ${lvCnt}건 · 위생복 ${uniCnt}건`);
 }
 
 function approveAdmin(id) {
@@ -7096,10 +7836,10 @@ function exportUniformOrderCSV() {
   downloadCSV(`태림에프웰_위생복발주집계_${nowStr().slice(0,10)}.csv`, rows);
 }
 
-function revertRequest(id) {
+async function revertRequest(id) {
   const r = app.data.requests.find(x => x.id === id); if (!r) return;
   const wasAutoLd = String(r.leaderBy || '').includes('반장대행');
-  if (!confirm(`[${r.dept} ${r.name}] 건의 승인을 취소하고 '대기' 상태로 되돌릴까요?`)) return;
+  if (!(await appConfirm_(`[${r.dept} ${r.name}] 건의 승인을 취소하고 '대기' 상태로 되돌릴까요?`, { title:'승인 취소', danger:true, okText:'되돌리기' }))) return;
   r.adminOk = false; r.adminAt = '';
   if (wasAutoLd) { r.leaderOk = false; r.leaderAt = ''; r.leaderBy = ''; }
   postToServer({ action: 'REVERT_REQUEST', id, target: wasAutoLd ? 'ALL' : 'ADMIN' });
@@ -7107,9 +7847,9 @@ function revertRequest(id) {
   showToast('대기 상태로 복구되었습니다.');
 }
 
-function deleteRequest(id) {
+async function deleteRequest(id) {
   const r = app.data.requests.find(x => x.id === id); if (!r) return;
-  if (!confirm(`[${r.dept} ${r.name}] 신청 건을 영구 삭제할까요? (시트에서도 삭제됩니다)`)) return;
+  if (!(await appConfirm_(`[${r.dept} ${r.name}] 신청 건을 영구 삭제할까요? (시트에서도 삭제됩니다)`, { title:'신청 건 영구 삭제', danger:true, okText:'영구 삭제' }))) return;
   app.data.requests = app.data.requests.filter(x => x.id !== id);
   postToServer({ action: 'DELETE_REQUEST', id });
   renderAdminConsole();
@@ -7351,7 +8091,7 @@ function updateProxyRangeSummary() {
   box.innerHTML = alerts.join('<div style="height:6px;"></div>');
 }
 
-function submitProxyLeave() {
+async function submitProxyLeave() {
   const dept = document.getElementById('pl-dept').value;
   const name = document.getElementById('pl-name').value;
   const sel = getProxyLeaveSelection();
@@ -7367,9 +8107,8 @@ function submitProxyLeave() {
   const emp = (app.data.employees || []).find(e => e[1] === name) || ['', name, dept];
   const remain = getEmpLeaveSummary(emp).remain;
   if (sel.days > remain) {
-    if (!confirm(`[잔여 연차 초과 확인]
-${name} 님의 잔여 연차(${fmtDays(remain)}일)보다 신청 일수(${fmtDays(sel.days)}일)가 많습니다.
-그래도 대리 등록을 진행할까요?`)) return;
+    if (!(await appConfirm_(`${name} 님의 잔여 연차(${fmtDays(remain)}일)보다 신청 일수(${fmtDays(sel.days)}일)가 많습니다.
+그래도 대리 등록을 진행할까요?`, { title:'잔여 연차 초과 확인', danger:true, okText:'대리 등록 진행' }))) return;
   }
   if (!lockAdmSubmit('proxyLeave', 'btn-submit-proxy')) return;
 
@@ -7403,7 +8142,7 @@ ${name} 님의 잔여 연차(${fmtDays(remain)}일)보다 신청 일수(${fmtDay
   postToServer({ action: 'SUBMIT_REQUEST', request: req });
   closeModal('modal-proxy-leave');
   renderCurrentShell();
-  showToast(`${name} 님 ${sel.leaveType}(${fmtDays(sel.days)}일) ${channel} 대리 등록 완료 · 본인 서명 대기`);
+  showSuccessBurst_(`${name} 님 ${sel.leaveType} 대리 등록 완료`, `${sel.dateLabel} (${fmtDays(sel.days)}일) · 본인 서명 대기`);
 }
 
 function buildPostSigGuideMsg_(r) {
@@ -8154,10 +8893,10 @@ function saveEmployee() {
   renderAdminConsole();
 }
 
-function resetEmployeePassword() {
+async function resetEmployeePassword() {
   const name = document.getElementById('me-orig-name').value;
   if (!name) return;
-  if (!confirm(`[${name}] 직원의 개인 비밀번호를 초기화할까요?\n초기화 후에는 기존 생년월일 6자리로 로그인하게 됩니다.`)) return;
+  if (!(await appConfirm_(`[${name}] 직원의 개인 비밀번호를 초기화할까요?\n초기화 후에는 기존 생년월일 6자리로 로그인하게 됩니다.`, { title:'비밀번호 초기화', danger:true, okText:'초기화' }))) return;
   const all = app.data.allEmployees || app.data.employees;
   const emp = all.find(e => e[1] === name);
   if (emp) emp[9] = '';
@@ -8380,7 +9119,7 @@ function handleExcelUpload(event) {
       const box = document.getElementById('excel-result-box');
       box.style.display = 'block';
       box.textContent = `업로드 완료: [${file.name}] — ${yr}년 ${mo}월 · 근태일보(${ilboCnt}명) + 관리직(${mgrCnt}명) 총 ${Object.keys(records).length}명 반영${addedHolCnt > 0 ? ` · 엑셀 공휴일 ${addedHolCnt}일 추가 병합` : ''}  · 누적보관 시트 즉시 복사${overflowYms.length ? ` · 메인 초과월(${overflowYms.join(', ')}) 정리` : ` · 메인 ${keepN}개 월 자동 유지`})`;
-      showToast(`근태 엑셀(${Object.keys(records).length}명) 구글 시트 전송 완료`);
+      showSuccessBurst_(`근태 엑셀 업로드 완료`, `${yr}년 ${mo}월 · 총 ${Object.keys(records).length}명 반영`);
       event.target.value = '';
     } catch (err) {
       alert('엑셀 분석 중 오류가 발생했습니다: ' + err.message);
@@ -8539,8 +9278,8 @@ function saveNotice() {
   showToast('공지사항이 저장되었습니다.');
 }
 
-function deleteNotice(id) {
-  if (!confirm('이 공지사항을 삭제할까요?')) return;
+async function deleteNotice(id) {
+  if (!(await appConfirm_('이 공지사항을 삭제할까요?', { title:'공지 삭제', danger:true, okText:'삭제' }))) return;
   app.data.notices = app.data.notices.filter(x => x.id !== id);
   postToServer({ action: 'DELETE_NOTICE', id });
   renderAdminConsole();
@@ -8665,8 +9404,8 @@ function saveTraining() {
   showToast('교육자료가 저장되었습니다.');
 }
 
-function deleteTraining(id) {
-  if (!confirm('이 교육자료를 삭제할까요?')) return;
+async function deleteTraining(id) {
+  if (!(await appConfirm_('이 교육자료를 삭제할까요?', { title:'교육자료 삭제', danger:true, okText:'삭제' }))) return;
   app.data.trainings = app.data.trainings.filter(x => x.id !== id);
   postToServer({ action: 'DELETE_TRAINING', id });
   renderAdminConsole();
@@ -8814,10 +9553,10 @@ function addCompanyHoliday() {
   showToast(`${ds} (${nm}) 휴무일이 추가되어 구글 시트에 저장되었습니다.`);
 }
 
-function removeCompanyHoliday(ds) {
+async function removeCompanyHoliday(ds) {
   if (!app.data.config.holidays || !app.data.config.holidays[ds]) return;
   const nm = app.data.config.holidays[ds];
-  if (!confirm(`[${ds} ${nm}] 휴일을 삭제할까요?`)) return;
+  if (!(await appConfirm_(`[${ds} ${nm}] 휴일을 삭제할까요?`, { title:'휴일 삭제', danger:true, okText:'삭제' }))) return;
   delete app.data.config.holidays[ds];
   postToServer({ action: 'SAVE_CONFIG', config: { holidays: app.data.config.holidays } });
   renderHolidayManager();
@@ -8924,7 +9663,7 @@ function openModal(id) {
   if (id === 'modal-api') document.getElementById('modal-api-input').value = app.apiUrl || '';
   document.getElementById(id).classList.add('open');
   if (window.lucide) lucide.createIcons();
-}
+ try { history.pushState({ taelimAdmModal: id }, ''); } catch (e) {} }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
 function openAdminHelp() {
@@ -9172,7 +9911,315 @@ function copyBirthdayCongratsMsg() {
 }
 
 // ==================== 12. BOOTSTRAP ====================
+
+// ==================== v6.6: DARK MODE, SUCCESS BURST, ROLLING NUMBERS, CUSTOM CONFIRM, 4-LANG QR POSTER ====================
+const KEY_DARK_MODE = 'taerim_hr_v6_dark_mode';
+
+function applyDarkModeUI() {
+  const on = localStorage.getItem(KEY_DARK_MODE) === '1';
+  document.body.classList.toggle('dark-mode', on);
+  document.querySelectorAll('[data-dark-btn="1"]').forEach(btn => {
+    btn.classList.toggle('on', on);
+    btn.innerHTML = `<i data-lucide="${on ? 'sun' : 'moon'}"></i>`;
+  });
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', on ? '#070C17' : '#0F172A');
+  if (window.lucide) lucide.createIcons();
+}
+
+function toggleDarkMode() {
+  const next = localStorage.getItem(KEY_DARK_MODE) !== '1';
+  localStorage.setItem(KEY_DARK_MODE, next ? '1' : '0');
+  applyDarkModeUI();
+  hapticTap_(10);
+  showToast(next ? '다크 모드가 켜졌습니다 (눈부심 방지)' : '라이트 모드로 전환되었습니다.');
+}
+
+function hapticTap_(pattern = 16) {
+  try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+}
+
+let _admSbTimer = null;
+function showSuccessBurst_(title, sub = '') {
+  const mask = document.getElementById('success-burst');
+  const svg = document.getElementById('sb-svg');
+  if (!mask || !svg) return;
+  document.getElementById('sb-title').textContent = title || '처리 완료';
+  document.getElementById('sb-sub').textContent = sub || '';
+  svg.innerHTML = '<circle class="sb-circle" cx="32" cy="32" r="28"></circle><path class="sb-check" d="M20 33.5l8 8 16.5-17"></path>';
+  mask.classList.add('open');
+  hapticTap_([18, 42, 24]);
+  clearTimeout(_admSbTimer);
+  _admSbTimer = setTimeout(hideSuccessBurst_, 950);
+}
+function hideSuccessBurst_() {
+  clearTimeout(_admSbTimer);
+  const mask = document.getElementById('success-burst');
+  if (mask) mask.classList.remove('open');
+}
+
+const _admCountKeys = {};
+function animateCountUps_(rootEl, slotKey = 'default', dataKey = '') {
+  if (!rootEl) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (dataKey && _admCountKeys[slotKey] === dataKey) return;
+  if (dataKey) _admCountKeys[slotKey] = dataKey;
+  const els = rootEl.querySelectorAll('[data-count]');
+  if (!els.length) return;
+  const start = performance.now();
+  const dur = 360;
+  const items = Array.from(els).map(el => ({
+    el,
+    to: Number(el.dataset.count || 0),
+    dec: Number(el.dataset.dec || 0),
+    suffix: el.dataset.suffix || '',
+    prefix: el.dataset.prefix || ''
+  }));
+  function step(now) {
+    const t = Math.min(1, (now - start) / dur);
+    const ease = 1 - Math.pow(1 - t, 3);
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const cur = it.to * ease;
+      const numStr = it.dec > 0 ? cur.toFixed(it.dec) : String(Math.round(cur));
+      it.el.textContent = it.prefix + (t >= 1 ? (it.dec > 0 ? it.to.toFixed(it.dec) : String(it.to)) : numStr) + it.suffix;
+    }
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+let _admConfirmResolve = null;
+function appConfirm_(message, opts = {}) {
+  return new Promise(resolve => {
+    _admConfirmResolve = resolve;
+    document.getElementById('ac-title').textContent = opts.title || '확인';
+    document.getElementById('ac-msg').textContent = message;
+    document.getElementById('ac-cancel').textContent = opts.cancelText || '취소';
+    const okBtn = document.getElementById('ac-ok');
+    okBtn.textContent = opts.okText || '확인';
+    okBtn.className = 'btn tap tap-light ' + (opts.danger ? '' : 'btn-primary');
+    okBtn.style.cssText = opts.danger ? 'background:var(--red); color:#fff;' : '';
+    openModal('modal-adm-confirm');
+  });
+}
+function resolveAdmConfirm_(val) {
+  closeModal('modal-adm-confirm');
+  const fn = _admConfirmResolve;
+  _admConfirmResolve = null;
+  if (fn) fn(Boolean(val));
+}
+
+// 4-Language Workplace QR Poster Generator
+function getDefaultPortalUrl_() {
+  try {
+    if (/^https?:$/i.test(window.location.protocol)) {
+      return new URL('index.html', window.location.href).href;
+    }
+  } catch (e) {}
+  return 'https://taelimfood.github.io/hr/index.html';
+}
+
+function getQrImgUrl_(url, size = 360) {
+  return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=10&ecc=M&data=${encodeURIComponent(url)}`;
+}
+
+function openQrPosterModal() {
+  const inp = document.getElementById('qr-portal-url');
+  if (inp && !inp.value.trim()) inp.value = getDefaultPortalUrl_();
+  refreshQrPreview_();
+  openModal('modal-qr-poster');
+}
+
+function refreshQrPreview_() {
+  const url = (document.getElementById('qr-portal-url')?.value || '').trim() || getDefaultPortalUrl_();
+  const img = document.getElementById('qr-preview-img');
+  const txt = document.getElementById('qr-preview-url-txt');
+  if (img) {
+    img.onerror = function() {
+      this.onerror = null;
+      this.src = `https://quickchart.io/qr?size=360&margin=2&text=${encodeURIComponent(url)}`;
+    };
+    img.src = getQrImgUrl_(url, 320);
+  }
+  if (txt) txt.textContent = url;
+}
+
+function printQrPoster4Lang() {
+  const url = (document.getElementById('qr-portal-url')?.value || '').trim() || getDefaultPortalUrl_();
+  const qrSrc = getQrImgUrl_(url, 440);
+  const qrFallback = `https://quickchart.io/qr?size=440&margin=2&text=${encodeURIComponent(url)}`;
+  const logoSrc = document.querySelector('.gate-logo-img')?.src || '';
+
+  const html = `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>태림에프웰 모바일 HR 포털 안내 포스터 (4개국어)</title>
+<style>
+  @page { size: A4 portrait; margin: 10mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif;
+    background: #FFFFFF; color: #0F172A; padding: 14px;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .poster {
+    max-width: 740px; margin: 0 auto;
+    border: 2.5px solid #0168B7; border-radius: 22px; overflow: hidden;
+  }
+  .p-head {
+    background: linear-gradient(135deg, #0168B7 0%, #014D8A 100%);
+    color: #FFFFFF; padding: 22px 26px 20px; text-align: center;
+  }
+  .p-logo {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #FFFFFF; padding: 5px 14px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .p-logo img { height: 22px; width: auto; display: block; }
+  .p-logo span { font-size: 13px; font-weight: 900; color: #0168B7; }
+  .p-title { font-size: 26px; font-weight: 900; letter-spacing: -0.6px; }
+  .p-sub { font-size: 13.5px; color: #BAE6FD; margin-top: 5px; font-weight: 700; }
+
+  .p-qr-sec {
+    display: flex; align-items: center; justify-content: center; gap: 24px;
+    padding: 20px 26px; background: #F0F8FF; border-bottom: 1.5px solid #CFE5FA;
+  }
+  .p-qr-box {
+    background: #FFFFFF; padding: 10px; border-radius: 16px;
+    border: 2px solid #0168B7; box-shadow: 0 6px 18px rgba(1,104,183,0.12);
+    flex-shrink: 0;
+  }
+  .p-qr-box img { width: 178px; height: 178px; display: block; }
+  .p-qr-info { text-align: left; }
+  .p-scan-badge {
+    display: inline-block; background: #0168B7; color: #FFFFFF;
+    font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .p-qr-h { font-size: 18px; font-weight: 900; color: #0F172A; line-height: 1.35; }
+  .p-qr-p { font-size: 12.5px; color: #334155; margin-top: 6px; line-height: 1.55; font-weight: 600; }
+  .p-url {
+    margin-top: 9px; font-size: 11px; font-weight: 800; color: #0168B7;
+    background: #FFFFFF; border: 1px solid #BFDBFE; padding: 5px 9px; border-radius: 8px;
+    word-break: break-all; display: inline-block;
+  }
+
+  .p-langs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    padding: 18px 20px; background: #FFFFFF;
+  }
+  .lang-card {
+    border: 1.5px solid #E2E8F0; border-radius: 14px; padding: 13px 14px;
+    background: #F8FAFC;
+  }
+  .lc-head {
+    display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 900;
+    color: #0168B7; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #E2E8F0;
+  }
+  .lc-steps { font-size: 12px; line-height: 1.6; color: #1E293B; padding-left: 16px; }
+  .lc-steps li { margin-bottom: 3px; }
+  .lc-feat {
+    margin-top: 7px; font-size: 11px; font-weight: 800; color: #0A8754;
+    background: #E6F6EE; padding: 4px 8px; border-radius: 7px;
+  }
+
+  .p-foot {
+    background: #0F172A; color: #CBD5E1; padding: 11px 20px;
+    display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 700;
+  }
+  .no-print { text-align: center; margin-bottom: 12px; }
+  .no-print button {
+    border: none; background: #0168B7; color: #fff; font-weight: 800;
+    font-size: 14px; padding: 10px 22px; border-radius: 10px; cursor: pointer;
+  }
+  @media print { .no-print { display: none; } body { padding: 0; } }
+</style>
+</head>
+<body>
+  <div class="no-print"><button onclick="window.print()">🖨️ A4 인쇄 / PDF 저장</button></div>
+  <div class="poster">
+    <div class="p-head">
+      <div class="p-logo">${logoSrc ? `<img src="${logoSrc}" alt="TAELIM">` : ''}<span>TAELIM F-WELL HR PORTAL</span></div>
+      <div class="p-title">스마트폰으로 간편하게! 모바일 HR 포털</div>
+      <div class="p-sub">Mobile HR Portal · मोबाइल HR पोर्टल · Cổng HR Di Động</div>
+    </div>
+
+    <div class="p-qr-sec">
+      <div class="p-qr-box">
+        <img src="${qrSrc}" alt="HR Portal QR Code" onerror="this.onerror=null;this.src='${qrFallback}';">
+      </div>
+      <div class="p-qr-info">
+        <span class="p-scan-badge">📷 카메라로 QR 스캔 / Scan QR</span>
+        <div class="p-qr-h">연차 신청 · 위생복 신청 · 내 근태 · 안전교육을<br>내 휴대폰에서 10초 만에!</div>
+        <div class="p-qr-p">
+          • 초기 비밀번호: <b>생년월일 6자리 (예: 900515)</b><br>
+          • 상단 언어 버튼에서 <b>한국어 · EN · नेपाली · Tiếng Việt</b> 선택 가능<br>
+          • <b>홈 화면에 추가</b>해 두면 전용 앱처럼 바로 열립니다.
+        </div>
+        <div class="p-url">${esc(url)}</div>
+      </div>
+    </div>
+
+    <div class="p-langs">
+      <div class="lang-card">
+        <div class="lc-head">🇰🇷 한국어 (Korean)</div>
+        <ol class="lc-steps">
+          <li>휴대폰 <b>카메라</b>로 위 QR코드를 비춰 접속합니다.</li>
+          <li><b>[내 정보]</b>에서 부서·이름 선택 후 <b>생년월일 6자리</b> 입력!</li>
+          <li><b>'이 기기에서 기억하기'</b> 체크하면 다음부터 자동 로그인됩니다.</li>
+        </ol>
+        <div class="lc-feat">✓ 연차·반반차 · 위생복 · 근태달력 · 안전교육 · 증명서</div>
+      </div>
+
+      <div class="lang-card">
+        <div class="lc-head">🇺🇸 English</div>
+        <ol class="lc-steps">
+          <li>Scan the <b>QR code</b> above with your phone camera.</li>
+          <li>Select <b>EN</b> at top-right, tap <b>[My HR]</b>, choose your name.</li>
+          <li>Enter default password: <b>6-digit Birth Date (YYMMDD)</b>.</li>
+        </ol>
+        <div class="lc-feat">✓ Leave · Uniform · Attendance Calendar · Safety Training</div>
+      </div>
+
+      <div class="lang-card">
+        <div class="lc-head">🇳🇵 नेपाली (Nepali)</div>
+        <ol class="lc-steps">
+          <li>मोबाइल <b>क्यामेरा</b>ले माथिको QR कोड स्क्यान गर्नुहोस्।</li>
+          <li>माथि दायाँ <b>ने (Nepali)</b> भाषा छानी <b>[मेरो जानकारी]</b> मा जानुहोस्।</li>
+          <li>आफ्नो नाम छानी सुरुको पासवर्ड <b>जन्ममिति ६ अंक (YYMMDD)</b> हाल्नुहोस्।</li>
+        </ol>
+        <div class="lc-feat">✓ बिदा निवेदन · युनिफर्म · हाजिरी पात्रो · सुरक्षा तालिम</div>
+      </div>
+
+      <div class="lang-card">
+        <div class="lc-head">🇻🇳 Tiếng Việt (Vietnamese)</div>
+        <ol class="lc-steps">
+          <li>Mở <b>Camera</b> điện thoại quét mã QR ở trên để truy cập.</li>
+          <li>Chọn ngôn ngữ <b>VI</b> ở góc trên phải, vào mục <b>[Cá nhân]</b>.</li>
+          <li>Chọn tên và nhập mật khẩu mặc định: <b>6 số ngày sinh (YYMMDD)</b>.</li>
+        </ol>
+        <div class="lc-feat">✓ Nghỉ phép · Đồng phục · Lịch chấm công · Đào tạo AT</div>
+      </div>
+    </div>
+
+    <div class="p-foot">
+      <span>태림에프웰 인사총무팀 (HR Team)</span>
+      <span>문의: 현장 반장님 또는 인사총무팀</span>
+    </div>
+  </div>
+  <script>setTimeout(() => { try { window.print(); } catch(e) {} }, 550);<\/script>
+</body>
+</html>`;
+  const w = window.open('', '_blank', 'width=860,height=980');
+  if (!w) { showToast('팝업 차단을 해제한 뒤 다시 눌러 주세요.'); return; }
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
+  closeModal('modal-qr-poster');
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+  applyDarkModeUI();
   loadDemoCache();
   populateGateDepts();
   updateSyncUi();
@@ -9181,8 +10228,411 @@ window.addEventListener('DOMContentLoaded', () => {
   else restoreAdminSession_();
   dismissAdminSplash();
 });
+
+// ==================== v6.9: ADMIN MEAL MENU MANAGEMENT & EXCEL PARSER ====================
+function admIsoOffset_(baseDate, offsetDays) {
+  const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + offsetDays);
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+function admMondayOf_(d) {
+  const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const dow = dt.getDay();
+  dt.setDate(dt.getDate() + (dow === 0 ? -6 : 1 - dow));
+  return dt;
+}
+function buildDefault2WeekMealsAdm_() {
+  const mon = admMondayOf_(new Date());
+  const sampleMenus = [
+    { l: '잡곡밥 · 소고기미역국 · 제육볶음 · 계란말이 · 숙주나물 · 배추김치', d: '백미밥 · 순두부찌개 · 고등어무조림 · 어묵볶음 · 콩나물무침 · 깍두기', n: '' },
+    { l: '현미밥 · 김치찌개 · 수제돈까스 · 양배추샐러드 · 마카로니 · 단무지', d: '백미밥 · 어묵국 · 간장닭조림 · 감자채볶음 · 시금치나물 · 배추김치', n: '' },
+    { l: '비빔밥 · 된장국 · 계란후라이 · 군만두 · 열무김치 · 요구르트', d: '잡곡밥 · 육개장 · 동그랑땡전 · 진미채볶음 · 깻잎지 · 배추김치', n: '수요일 특식' },
+    { l: '흑미밥 · 콩나물국 · 춘천닭갈비 · 두부조림 · 오이무침 · 배추김치', d: '백미밥 · 부대찌개 · 생선까스 · 무생채 · 김자반 · 깍두기', n: '' },
+    { l: '백미밥 · 뼈해장국 · 오징어볶음 · 잡채 · 미역줄기볶음 · 배추김치', d: '잡곡밥 · 시래기된장국 · 소불고기 · 연근조림 · 도라지무침 · 김치', n: '' },
+    { l: '백미밥 · 유부장국 · 카레라이스 · 치킨텐더 · 단무지무침 · 배추김치', d: '', n: '토요특근 중식' },
+    { l: '잡곡밥 · 북어해장국 · 매운돼지갈비찜 · 건파래볶음 · 콩자반 · 배추김치', d: '백미밥 · 김치콩나물국 · 삼치구이 · 메추리알장조림 · 미나리무침 · 깍두기', n: '' },
+    { l: '현미밥 · 쇠고기무국 · 치킨까스 · 쫄면야채무침 · 감자조림 · 배추김치', d: '백미밥 · 미소된장국 · 고추장불고기 · 계란찜 · 상추겉절이 · 배추김치', n: '' },
+    { l: '짜장덮밥 · 짬뽕국 · 탕수육 · 단무지 · 양파절임 · 바나나', d: '잡곡밥 · 설렁탕 · 수육보쌈 · 무말랭이 · 부추무침 · 석박지', n: '중식 데이' },
+    { l: '흑미밥 · 닭곰탕 · 코다리조림 · 비엔나소시지볶음 · 브로콜리 · 김치', d: '백미밥 · 된장찌개 · 제육두루치기 · 김구이 · 콩나물무침 · 배추김치', n: '' },
+    { l: '백미밥 · 감자수제비국 · 함박스테이크 · 크림스프 · 피클 · 깍두기', d: '잡곡밥 · 얼큰동태탕 · 찜닭 · 애호박볶음 · 멸치볶음 · 배추김치', n: '' },
+    { l: '백미밥 · 잔치국수 · 주먹밥 · 김말이튀김 · 배추겉절이', d: '', n: '토요특근 중식' }
+  ];
+  const out = [];
+  for (let w = 0; w < 2; w++) {
+    for (let i = 0; i < 6; i++) {
+      const m = sampleMenus[w * 6 + i];
+      out.push({ date: admIsoOffset_(mon, w * 7 + i), lunch: m.l, dinner: m.d, note: m.n });
+    }
+  }
+  return out;
+}
+
+function hydrateAdmMealsFromLocal_() {
+  try {
+    const raw = localStorage.getItem(KEY_MEALS);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if ((!app.data.meals || !app.data.meals.length) && Array.isArray(saved.meals) && saved.meals.length) {
+        app.data.meals = saved.meals;
+      }
+      if (!app.data.mealMeta && saved.mealMeta) app.data.mealMeta = saved.mealMeta;
+      if (!app.data.mealLikes || !Object.keys(app.data.mealLikes).length) app.data.mealLikes = saved.mealLikes || {};
+      if (!app.data.mealDinners || !Object.keys(app.data.mealDinners).length) app.data.mealDinners = saved.mealDinners || {};
+    }
+  } catch (e) {}
+  if (!Array.isArray(app.data.meals) || !app.data.meals.length) app.data.meals = buildDefault2WeekMealsAdm_();
+  if (!app.data.mealMeta) app.data.mealMeta = { photoUrl: '', updatedAt: '' };
+  if (!app.data.mealLikes) app.data.mealLikes = {};
+  if (!app.data.mealDinners) app.data.mealDinners = {};
+}
+
+function persistAdmMeals_(syncServer = true) {
+  app.data.meals = (app.data.meals || []).sort((a, b) => a.date.localeCompare(b.date));
+  if (!app.data.mealMeta) app.data.mealMeta = { photoUrl: '', updatedAt: '' };
+  app.data.mealMeta.updatedAt = nowStr();
+  try {
+    localStorage.setItem(KEY_MEALS, JSON.stringify({
+      meals: app.data.meals,
+      mealMeta: app.data.mealMeta,
+      mealLikes: app.data.mealLikes || {},
+      mealDinners: app.data.mealDinners || {}
+    }));
+  } catch (e) {}
+  if (syncServer) {
+    postToServer({ action: 'SAVE_MEALS', meals: app.data.meals, mealMeta: app.data.mealMeta });
+  }
+}
+
+function renderMealsPanel() {
+  hydrateAdmMealsFromLocal_();
+  const meals = (app.data.meals || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+  const todayIso = admIsoOffset_(new Date(), 0);
+  const todayDinners = Array.isArray(app.data.mealDinners[todayIso]) ? app.data.mealDinners[todayIso] : [];
+  const totalLikes = Object.values(app.data.mealLikes || {}).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
+  const dows = ['일','월','화','수','목','금','토'];
+
+  const kpiEl = document.getElementById('meal-adm-kpis');
+  if (kpiEl) {
+    kpiEl.innerHTML = `
+      <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">등록된 식단 일수</span><span class="kpi-ic sq-blue"><i data-lucide="calendar-days"></i></span></div><div class="kpi-val">${meals.length}일</div><div class="kpi-sub">이번 주 · 다음 주 포함</div></div>
+      <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">오늘 석식 신청 인원</span><span class="kpi-ic sq-green"><i data-lucide="utensils"></i></span></div><div class="kpi-val" style="color:var(--green);">${todayDinners.length}명</div><div class="kpi-sub">${esc(todayIso)} 기준</div></div>
+      <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">누적 식단 좋아요</span><span class="kpi-ic sq-amber"><i data-lucide="thumbs-up"></i></span></div><div class="kpi-val" style="color:var(--amber);">${totalLikes}개</div><div class="kpi-sub">직원 선호도 반응</div></div>
+      <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">마지막 업데이트</span><span class="kpi-ic sq-teal"><i data-lucide="clock"></i></span></div><div class="kpi-val" style="font-size:17px; padding-top:5px;">${esc((app.data.mealMeta && app.data.mealMeta.updatedAt) ? app.data.mealMeta.updatedAt.slice(5, 16) : '샘플')}</div><div class="kpi-sub">엑셀 업로드 시 자동 덮어쓰기</div></div>
+    `;
+  }
+
+  const dinBox = document.getElementById('meal-dinner-today-box');
+  if (dinBox) {
+    dinBox.innerHTML = todayDinners.length
+      ? `<b>🍽 오늘(${todayIso}) 석식 신청 (${todayDinners.length}명):</b> <span style="color:var(--ink-2);">${esc(todayDinners.join(', '))}</span>`
+      : `<span style="color:var(--ink-3);">오늘(${todayIso}) 아직 석식 신청자가 없습니다. 직원이 포털 식단 팝업에서 <b>[석식 먹을게요]</b>를 누르면 실시간 집계됩니다.</span>`;
+  }
+
+  const pInp = document.getElementById('meal-photo-url');
+  if (pInp && document.activeElement !== pInp) pInp.value = (app.data.mealMeta && app.data.mealMeta.photoUrl) || '';
+
+  const tbody = document.getElementById('meal-adm-tbody');
+  if (!tbody) return;
+  if (!meals.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="padding:28px; color:var(--ink-3);">등록된 식단이 없습니다. 상단에서 식단 엑셀을 업로드해 주세요.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = meals.map(m => {
+    const dt = new Date(m.date + 'T00:00:00');
+    const dow = isNaN(dt.getTime()) ? '' : `(${dows[dt.getDay()]})`;
+    const isToday = m.date === todayIso;
+    const likeCnt = Array.isArray(app.data.mealLikes[m.date]) ? app.data.mealLikes[m.date].length : 0;
+    const dinArr = Array.isArray(app.data.mealDinners[m.date]) ? app.data.mealDinners[m.date] : [];
+    return `
+      <tr style="${isToday ? 'background:var(--primary-soft);' : ''}">
+        <td><b>${esc(m.date)}</b> <span style="color:var(--ink-3);">${dow}</span> ${isToday ? '<span class="badge b-blue">오늘</span>' : ''}</td>
+        <td style="text-align:left; white-space:normal; min-width:200px; font-size:12.5px;">${esc(m.lunch || '-')}</td>
+        <td style="text-align:left; white-space:normal; min-width:200px; font-size:12.5px;">${esc(m.dinner || '-')}</td>
+        <td>${m.note ? `<span class="badge b-amber">${esc(m.note)}</span>` : '-'}</td>
+        <td><b>${likeCnt}</b></td>
+        <td><span class="badge ${dinArr.length ? 'b-green' : 'b-gray'}" title="${esc(dinArr.join(', '))}">${dinArr.length}명</span></td>
+        <td>
+          <button type="button" class="btn btn-outline btn-xs tap" onclick="openMealEditModal('${esc(m.date)}')">수정</button>
+          <button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteMealRow('${esc(m.date)}')">삭제</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function parseExcelDateCell_(val, defaultYear) {
+  if (val == null || val === '') return '';
+  if (typeof val === 'number' && val > 30000 && val < 60000) {
+    const dt = new Date(Math.round((val - 25569) * 86400 * 1000));
+    const p = n => String(n).padStart(2, '0');
+    return `${dt.getUTCFullYear()}-${p(dt.getUTCMonth() + 1)}-${p(dt.getUTCDate())}`;
+  }
+  const s = String(val).trim();
+  let m = s.match(/(20\d{2})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})/);
+  if (m) return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+  m = s.match(/(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*일?/);
+  if (m) {
+    const mo = Number(m[1]), da = Number(m[2]);
+    if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31) {
+      return `${defaultYear}-${String(mo).padStart(2,'0')}-${String(da).padStart(2,'0')}`;
+    }
+  }
+  return '';
+}
+
+function parseMealsFromWorksheet_(ws) {
+  const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+  const curYear = Number((app.data.config && app.data.config.year) || new Date().getFullYear());
+  const byDate = {};
+
+  // Detect default year from top title cells if any (e.g. "2026년 12월 식단표")
+  let detectedYear = curYear;
+  for (let r = 0; r < Math.min(5, rows.length); r++) {
+    const joined = (rows[r] || []).join(' ');
+    const ym = joined.match(/(202\d)\s*년/);
+    if (ym) { detectedYear = Number(ym[1]); break; }
+  }
+
+  // Strategy 1: Vertical table (Header has 날짜/일자 + 중식/점심)
+  let vHeaderIdx = -1, colDate = -1, colLunch = -1, colDinner = -1, colNote = -1;
+  for (let r = 0; r < Math.min(8, rows.length); r++) {
+    const row = rows[r] || [];
+    row.forEach((cell, c) => {
+      const t = String(cell || '').replace(/\s+/g, '');
+      if (colDate < 0 && (t === '날짜' || t === '일자' || t.includes('날짜'))) colDate = c;
+      if (colLunch < 0 && (t.includes('중식') || t.includes('점심'))) colLunch = c;
+      if (colDinner < 0 && (t.includes('석식') || t.includes('저녁'))) colDinner = c;
+      if (colNote < 0 && (t.includes('비고') || t.includes('특식') || t.includes('메모'))) colNote = c;
+    });
+    if (colDate >= 0 && (colLunch >= 0 || colDinner >= 0)) { vHeaderIdx = r; break; }
+    colDate = colLunch = colDinner = colNote = -1;
+  }
+
+  if (vHeaderIdx >= 0) {
+    for (let r = vHeaderIdx + 1; r < rows.length; r++) {
+      const row = rows[r] || [];
+      const iso = parseExcelDateCell_(row[colDate], detectedYear);
+      if (!iso) continue;
+      const lunch = colLunch >= 0 ? String(row[colLunch] || '').replace(/
+?
++/g, ' · ').trim() : '';
+      const dinner = colDinner >= 0 ? String(row[colDinner] || '').replace(/
+?
++/g, ' · ').trim() : '';
+      const note = colNote >= 0 ? String(row[colNote] || '').trim() : '';
+      if (lunch || dinner) byDate[iso] = { date: iso, lunch, dinner, note };
+    }
+    return Object.values(byDate);
+  }
+
+  // Strategy 2: Horizontal Weekly Grid (Date headers across columns, lunch/dinner across rows — supports multi-week stacked blocks!)
+  let activeDateCols = {}; // colIdx -> 'YYYY-MM-DD'
+  let activeMealType = 'lunch'; // 'lunch' | 'dinner'
+  const acc = {}; // iso -> { lunch:[], dinner:[], note:'' }
+
+  for (let r = 0; r < rows.length; r++) {
+    const row = rows[r] || [];
+    // Check if this row is a date header row (contains >= 3 valid dates)
+    const foundDates = {};
+    row.forEach((cell, c) => {
+      const iso = parseExcelDateCell_(cell, detectedYear);
+      if (iso) foundDates[c] = iso;
+    });
+    if (Object.keys(foundDates).length >= 3) {
+      activeDateCols = foundDates;
+      activeMealType = 'lunch';
+      continue;
+    }
+    if (!Object.keys(activeDateCols).length) continue;
+
+    // Check first 2 columns for meal slot marker (중식 / 석식 / 조식)
+    const headLabel = (String(row[0] || '') + ' ' + String(row[1] || '')).replace(/\s+/g, '');
+    if (headLabel.includes('조식') || headLabel.includes('아침')) { activeMealType = 'skip'; continue; }
+    if (headLabel.includes('중식') || headLabel.includes('점심')) activeMealType = 'lunch';
+    else if (headLabel.includes('석식') || headLabel.includes('저녁')) activeMealType = 'dinner';
+    if (activeMealType === 'skip') continue;
+
+    Object.entries(activeDateCols).forEach(([cStr, iso]) => {
+      const val = String(row[Number(cStr)] || '').replace(/
+?
++/g, ' · ').trim();
+      if (!val || /^(원산지|칼로리|kcal|구분|메뉴)$/i.test(val)) return;
+      if (!acc[iso]) acc[iso] = { date: iso, lunch: [], dinner: [], note: '' };
+      acc[iso][activeMealType].push(val);
+    });
+  }
+
+  return Object.values(acc)
+    .map(x => ({ date: x.date, lunch: x.lunch.join(' · '), dinner: x.dinner.join(' · '), note: x.note }))
+    .filter(x => x.lunch || x.dinner);
+}
+
+function handleMealExcelUpload(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+      let parsed = [];
+      wb.SheetNames.forEach(sn => {
+        const items = parseMealsFromWorksheet_(wb.Sheets[sn]);
+        parsed = parsed.concat(items);
+      });
+      if (!parsed.length) {
+        showToast('엑셀에서 날짜·식단 데이터를 찾지 못했습니다. [표준 양식]을 확인하거나 월요일 식단 엑셀을 공유해 주세요!');
+        e.target.value = '';
+        return;
+      }
+      const overwriteAll = Boolean(document.getElementById('meal-overwrite-all')?.checked);
+      const map = {};
+      if (!overwriteAll) {
+        (app.data.meals || []).forEach(m => { map[m.date] = m; });
+      }
+      parsed.forEach(m => { map[m.date] = m; });
+      app.data.meals = Object.values(map).sort((a, b) => a.date.localeCompare(b.date));
+      persistAdmMeals_(true);
+      renderMealsPanel();
+      const resEl = document.getElementById('meal-excel-res');
+      if (resEl) {
+        resEl.style.display = 'block';
+        resEl.textContent = `✓ [${file.name}]에서 총 ${parsed.length}일치 식단을 불러와 덮어쓰기 완료! (${parsed[0].date} ~ ${parsed[parsed.length-1].date})`;
+      }
+      showSuccessBurst_('식단 엑셀 업로드 완료', `총 ${parsed.length}일치 식단이 덮어쓰기 되었습니다`);
+    } catch (err) {
+      showToast('엑셀 읽기 오류: ' + err.message);
+    }
+    e.target.value = '';
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function downloadSampleMealExcel() {
+  hydrateAdmMealsFromLocal_();
+  const rows = [['날짜', '중식', '석식', '비고']];
+  (app.data.meals || []).forEach(m => rows.push([m.date, m.lunch || '', m.dinner || '', m.note || '']));
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  ws['!cols'] = [{ wch: 14 }, { wch: 48 }, { wch: 48 }, { wch: 16 }];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, '식단표');
+  XLSX.writeFile(wb, `태림에프웰_주간식단표_양식_${admIsoOffset_(new Date(),0)}.xlsx`);
+  showToast('표준 식단 엑셀 양식(.xlsx)을 다운로드했습니다.');
+}
+
+function openMealEditModal(dateIso) {
+  hydrateAdmMealsFromLocal_();
+  const target = dateIso ? (app.data.meals || []).find(m => m.date === dateIso) : null;
+  document.getElementById('mme-title').textContent = target ? `${dateIso} 식단 수정` : '새 날짜 식단 추가';
+  document.getElementById('mme-date').value = target ? target.date : admIsoOffset_(new Date(), 0);
+  document.getElementById('mme-note').value = target ? (target.note || '') : '';
+  document.getElementById('mme-lunch').value = target ? (target.lunch || '') : '';
+  document.getElementById('mme-dinner').value = target ? (target.dinner || '') : '';
+  openModal('modal-meal-edit');
+}
+
+function saveSingleMealRow() {
+  const date = document.getElementById('mme-date').value;
+  const note = document.getElementById('mme-note').value.trim();
+  const lunch = document.getElementById('mme-lunch').value.trim();
+  const dinner = document.getElementById('mme-dinner').value.trim();
+  if (!date || (!lunch && !dinner)) { showToast('날짜와 중식/석식 메뉴를 입력해 주세요.'); return; }
+  const idx = (app.data.meals || []).findIndex(m => m.date === date);
+  const item = { date, lunch, dinner, note };
+  if (idx >= 0) app.data.meals[idx] = item;
+  else app.data.meals.push(item);
+  persistAdmMeals_(true);
+  closeModal('modal-meal-edit');
+  renderMealsPanel();
+  showToast(`${date} 식단이 저장되었습니다.`);
+}
+
+async function deleteMealRow(dateIso) {
+  if (!(await appConfirm_(`${dateIso} 식단을 삭제할까요?`, { title: '식단 삭제', danger: true, okText: '삭제' }))) return;
+  app.data.meals = (app.data.meals || []).filter(m => m.date !== dateIso);
+  persistAdmMeals_(true);
+  renderMealsPanel();
+  showToast(`${dateIso} 식단이 삭제되었습니다.`);
+}
+
+function applyMealBulkPaste() {
+  const raw = (document.getElementById('meal-bulk-text')?.value || '').trim();
+  if (!raw) { showToast('붙여넣을 식단 내용을 입력해 주세요.'); return; }
+  const curYr = Number((app.data.config && app.data.config.year) || new Date().getFullYear());
+  const map = {};
+  (app.data.meals || []).forEach(m => { map[m.date] = m; });
+  let cnt = 0;
+  raw.split(/
+?
+/).forEach(line => {
+    const parts = line.split(/[|	]/).map(s => s.trim());
+    if (parts.length < 2) return;
+    const iso = parseExcelDateCell_(parts[0], curYr);
+    if (!iso) return;
+    map[iso] = { date: iso, lunch: parts[1] || '', dinner: parts[2] || '', note: parts[3] || '' };
+    cnt++;
+  });
+  if (!cnt) { showToast('날짜 형식을 인식하지 못했습니다. 예: 2026-12-14 | 중식 | 석식'); return; }
+  app.data.meals = Object.values(map).sort((a, b) => a.date.localeCompare(b.date));
+  persistAdmMeals_(true);
+  document.getElementById('meal-bulk-text').value = '';
+  renderMealsPanel();
+  showToast(`${cnt}일치 식단을 일괄 반영했습니다.`);
+}
+
+function handleMealPhotoFile(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 1000;
+      const sc = img.width > maxW ? (maxW / img.width) : 1;
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * sc);
+      c.height = Math.round(img.height * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const dataUrl = c.toDataURL('image/jpeg', 0.78);
+      document.getElementById('meal-photo-url').value = dataUrl;
+      saveMealPhotoUrl();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+
+function saveMealPhotoUrl() {
+  hydrateAdmMealsFromLocal_();
+  app.data.mealMeta.photoUrl = (document.getElementById('meal-photo-url')?.value || '').trim();
+  persistAdmMeals_(true);
+  showToast('식단표 원본 이미지가 저장되었습니다.');
+}
+
+function resetSampleMealsAdmin() {
+  app.data.meals = buildDefault2WeekMealsAdm_();
+  persistAdmMeals_(true);
+  renderMealsPanel();
+  showToast('이번 주·다음 주 2주치 샘플 식단표를 채웠습니다.');
+}
+
+function copyTodayDinnerList() {
+  hydrateAdmMealsFromLocal_();
+  const todayIso = admIsoOffset_(new Date(), 0);
+  const list = Array.isArray(app.data.mealDinners[todayIso]) ? app.data.mealDinners[todayIso] : [];
+  if (!list.length) { showToast('오늘 석식 신청자가 아직 없습니다.'); return; }
+  const txt = `[태림에프웰 ${todayIso} 석식 신청 현황]
+총 ${list.length}명: ${list.join(', ')}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(`오늘 석식 신청 ${list.length}명 명단이 복사되었습니다.`));
+  } else {
+    prompt('오늘 석식 신청 명단:', txt);
+  }
+}
+
+
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v6.5-step2 -->
+<!-- taerim-hr-export-v6.9-meals -->

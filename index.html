@@ -349,6 +349,34 @@
     padding: 4px;
     border-radius: 10px;
   }
+  .hdr-nav-grp {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 1px;
+  }
+  .hdr-nav-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .hdr-nav-btn svg { width: 15px; height: 15px; }
+  .hdr-nav-btn:disabled { opacity: 0.28; cursor: default; pointer-events: none; }
+  @media (max-width: 430px) {
+    .brand-tag { display: none; }
+    .brand-logo-img { height: 23px; }
+    .header-inner { padding: 0 10px; gap: 4px; }
+    .header-left { gap: 4px; }
+    .header-right { gap: 4px; }
+  }
   .brand-logo-img { height: 26px; width: auto; display: block; }
   .brand-tag { font-size: 13.5px; font-weight: 800; color: var(--ink); }
   .status-dot {
@@ -910,6 +938,176 @@
     color: var(--primary-dark); font-size: 13px; font-weight: 700;
   }
   .bal-num { font-size: 16px; font-weight: 800; color: var(--primary); }
+  .bal-bar.bal-btn {
+    width: 100%;
+    border: 1.5px solid #C2DFF8;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.2s var(--spring), background-color 0.16s ease, border-color 0.16s ease;
+  }
+  .bal-bar.bal-btn:hover { background: #DCEBFB; border-color: #93C5FD; }
+  .bal-view-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(1, 104, 183, 0.12);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    vertical-align: middle;
+  }
+  .bal-view-pill svg { width: 12px; height: 12px; }
+  .lq-kpi-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .lq-kpi {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 10px 4px;
+    text-align: center;
+  }
+  .lq-kpi-l { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+  .lq-kpi-v { font-size: 15.5px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+  .lq-list {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 2px 13px;
+    background: var(--surface);
+    margin-bottom: 14px;
+  }
+  body.dark-mode .hdr-nav-btn { background: #1E293B; border-color: #334155; color: #CBD5E1; }
+  body.dark-mode .bal-bar.bal-btn { border-color: rgba(56, 189, 248, 0.35); }
+  body.dark-mode .bal-view-pill { background: rgba(56, 189, 248, 0.22); color: #7DD3FC; }
+  body.dark-mode .lq-list { background: #162032; border-color: #293548; }
+
+  /* ==================== v6.9: WEEKLY MEAL MENU CARD & POPUP ==================== */
+  .meal-home-card {
+    width: 100%;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 249, 238, 0.9) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid #FDE68A;
+    border-radius: 18px;
+    padding: 13px 15px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 11px;
+    cursor: pointer;
+    text-align: left;
+    box-shadow: 0 6px 18px -6px rgba(217, 119, 6, 0.14);
+  }
+  .meal-home-ic {
+    width: 40px; height: 40px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #FBBF24 0%, #EA580C 100%);
+    color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 5px 12px -3px rgba(234, 88, 12, 0.36);
+  }
+  .meal-home-body { flex: 1; min-width: 0; }
+  .meal-home-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; flex-wrap: wrap; }
+  .meal-slot-badge {
+    font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    background: #FEF3C7; color: #B45309;
+  }
+  .meal-slot-badge.dinner { background: #E0E7FF; color: #3730A3; }
+  .meal-home-menu {
+    font-size: 13.5px; font-weight: 800; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .meal-home-cta {
+    display: inline-flex; align-items: center; gap: 2px;
+    padding: 5px 9px; border-radius: 999px;
+    background: rgba(217, 119, 6, 0.12); color: #B45309;
+    font-size: 11px; font-weight: 800; flex-shrink: 0; white-space: nowrap;
+  }
+  .meal-home-cta svg { width: 13px; height: 13px; }
+  .meal-diet-tags { display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+  .meal-diet-pill {
+    display: inline-flex; align-items: center; gap: 2px;
+    font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+    background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA;
+  }
+  .meal-diet-pill.beef { background: #FFF7ED; color: #9A3412; border-color: #FED7AA; }
+  .meal-diet-pill.chicken { background: #FEFCE8; color: #854D0E; border-color: #FEF08A; }
+  .meal-diet-pill.fish { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+
+  .meal-day-card {
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px;
+    background: var(--surface);
+    margin-bottom: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .meal-day-card.is-today {
+    border-color: var(--primary);
+    background: linear-gradient(160deg, #F4F9FF 0%, #FFFFFF 100%);
+    box-shadow: 0 6px 18px rgba(1, 104, 183, 0.12);
+  }
+  .meal-day-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px;
+  }
+  .meal-day-date { font-size: 14.5px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+  .meal-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 440px) { .meal-grid-2 { grid-template-columns: 1fr; } }
+  .meal-slot-box {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 10px 11px;
+  }
+  .meal-slot-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    font-size: 11.5px; font-weight: 800; color: var(--ink-2); margin-bottom: 5px;
+  }
+  .meal-slot-items {
+    font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.55; word-break: keep-all;
+  }
+  .meal-day-foot {
+    margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  }
+  .meal-act-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12px; font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 10px;
+    display: inline-flex; align-items: center; gap: 5px;
+    cursor: pointer;
+  }
+  .meal-act-btn.liked {
+    background: #FFF1F2; border-color: #FDA4AF; color: #BE123C;
+  }
+  .meal-act-btn.dining {
+    background: var(--green-soft); border-color: #6EE7B7; color: var(--green);
+  }
+  body.dark-mode .meal-home-card {
+    background: linear-gradient(150deg, #1E293B 0%, #27221A 100%) !important;
+    border-color: #78350F !important;
+  }
+  body.dark-mode .meal-home-cta { background: rgba(251, 191, 36, 0.16); color: #FCD34D; }
+  body.dark-mode .meal-day-card.is-today { background: #132238 !important; border-color: #38BDF8 !important; }
+  body.dark-mode .meal-slot-box { background: #0B1322; }
+  body.dark-mode .meal-act-btn { background: #1E293B; border-color: #334155; color: #CBD5E1; }
+  body.dark-mode .meal-act-btn.liked { background: rgba(244, 63, 94, 0.2); border-color: #FB7185; color: #FDA4AF; }
+  body.dark-mode .meal-act-btn.dining { background: rgba(52, 211, 153, 0.2); border-color: #34D399; color: #6EE7B7; }
 
   .overlap-pill {
     display: inline-flex; align-items: center; gap: 6px;
@@ -1299,6 +1497,262 @@
   body.large-text .tr-result-box { font-size: 16px; }
   body.large-text .hdr-large-btn { font-size: 13px; padding: 0 10px; }
 
+  /* ==================== v6.6 UX POLISH: DARK MODE, PTR, SUCCESS BURST, D-DAY, MEALS, PWA ==================== */
+  .hdr-dark-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .hdr-dark-btn svg { width: 15px; height: 15px; }
+  .hdr-dark-btn.on {
+    background: #1E293B;
+    border-color: #334155;
+    color: #FDE047;
+  }
+
+  /* Pull-to-Refresh Indicator */
+  .ptr-indicator {
+    position: fixed;
+    top: calc(var(--header-h) + 6px);
+    left: 50%;
+    transform: translate(-50%, -64px);
+    z-index: 98;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--primary);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s var(--spring), opacity 0.18s ease;
+  }
+  .ptr-indicator.pulling { transition: none; }
+  .ptr-indicator.show { opacity: 1; }
+  .ptr-ring {
+    width: 15px; height: 15px;
+    border: 2.2px solid rgba(1, 104, 183, 0.22);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    transition: transform 0.15s linear;
+  }
+  .ptr-indicator.loading .ptr-ring { animation: saveSpin 0.72s linear infinite; }
+
+  /* Success Checkmark Drawing Overlay */
+  .success-burst {
+    position: fixed;
+    inset: 0;
+    z-index: 600;
+    background: rgba(15, 23, 42, 0.34);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .success-burst.open { display: flex; animation: bdayFadeIn 0.2s ease; }
+  .success-burst-card {
+    background: var(--surface);
+    border-radius: 26px;
+    padding: 26px 30px 24px;
+    text-align: center;
+    min-width: 224px;
+    max-width: 310px;
+    box-shadow: 0 22px 54px rgba(15, 23, 42, 0.26);
+    animation: modalPopIn 0.36s var(--spring) both;
+  }
+  .sb-svg { width: 66px; height: 66px; margin: 0 auto 12px; display: block; }
+  .sb-circle {
+    fill: var(--green-soft);
+    stroke: var(--green);
+    stroke-width: 3.5;
+    stroke-dasharray: 180;
+    stroke-dashoffset: 180;
+    animation: sbDrawCircle 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .sb-check {
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 56;
+    stroke-dashoffset: 56;
+    animation: sbDrawCheck 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+  }
+  @keyframes sbDrawCircle { to { stroke-dashoffset: 0; } }
+  @keyframes sbDrawCheck { to { stroke-dashoffset: 0; } }
+  .sb-title { font-size: 16.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
+  .sb-sub { font-size: 12.5px; font-weight: 600; color: var(--ink-3); margin-top: 4px; }
+
+  /* Next Holiday D-Day Badge */
+  .dday-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 11px;
+    font-weight: 800;
+    color: #FEF08A;
+    white-space: nowrap;
+  }
+
+  /* Monthly Meal Summary Strip */
+  .meal-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 11px 15px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .meal-strip-left { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 800; }
+  .meal-strip-pills { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  /* PWA Install Banner Card */
+  .pwa-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 15px;
+    margin-bottom: 14px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(233,243,252,0.92) 100%);
+    border: 1.5px solid #BFDBFE;
+    box-shadow: 0 6px 18px rgba(1, 104, 183, 0.08);
+  }
+  .pwa-banner-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .pwa-banner-ic {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: linear-gradient(145deg, #2284E6, #015CB5);
+    color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .pwa-banner-ic svg { width: 19px; height: 19px; }
+  .pwa-banner-t { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+  .pwa-banner-s { font-size: 11.5px; font-weight: 600; color: var(--ink-3); margin-top: 1px; }
+
+  /* Size Guide Table inside Sheet */
+  .sg-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; margin-bottom: 14px; }
+  .sg-tbl th, .sg-tbl td { border: 1px solid var(--line); padding: 7px 6px; text-align: center; }
+  .sg-tbl th { background: var(--bg); color: var(--ink-2); font-weight: 800; }
+  .sg-sec-title { font-size: 13.5px; font-weight: 800; color: var(--primary); margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+
+  /* ==================== DARK MODE (조출 · 야간 근무 눈부심 방지) ==================== */
+  body.dark-mode {
+    --bg: #1E293B;
+    --surface: #0F172A;
+    --surface-hover: #1E293B;
+    --ink: #F1F5F9;
+    --ink-2: #CBD5E1;
+    --ink-3: #94A3B8;
+    --ink-4: #64748B;
+    --line: #293548;
+    --line-strong: #3B4C66;
+    --primary: #38BDF8;
+    --primary-dark: #7DD3FC;
+    --primary-soft: rgba(56, 189, 248, 0.16);
+    --primary-ring: rgba(56, 189, 248, 0.25);
+    --green: #34D399;
+    --green-soft: rgba(52, 211, 153, 0.16);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.16);
+    --red: #F87171;
+    --red-soft: rgba(248, 113, 113, 0.18);
+    --purple: #A78BFA;
+    --purple-soft: rgba(167, 139, 250, 0.18);
+    --teal: #2DD4BF;
+    --teal-soft: rgba(45, 212, 191, 0.16);
+    background-color: #090E1A;
+    background-image:
+      radial-gradient(at 10% 0%, rgba(14, 165, 233, 0.14) 0px, transparent 48%),
+      radial-gradient(at 92% 14%, rgba(16, 185, 129, 0.1) 0px, transparent 44%);
+    color: var(--ink);
+  }
+  body.dark-mode.theme-work,
+  body.dark-mode.theme-leave,
+  body.dark-mode.theme-apply-leave,
+  body.dark-mode.theme-apply-uniform {
+    background-color: #090E1A;
+  }
+  body.dark-mode .app-header {
+    background: rgba(15, 23, 42, 0.9) !important;
+    border-bottom-color: #1E293B !important;
+  }
+  body.dark-mode .card,
+  body.dark-mode .card-list,
+  body.dark-mode .ios-tile,
+  body.dark-mode .kpi-card,
+  body.dark-mode .req-card,
+  body.dark-mode .lv-detail-card,
+  body.dark-mode .meal-strip {
+    background: linear-gradient(165deg, rgba(22, 32, 50, 0.96) 0%, rgba(15, 23, 42, 0.92) 100%) !important;
+    border-color: #263449 !important;
+    box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.5) !important;
+  }
+  body.dark-mode .bottom-dock {
+    background: rgba(15, 23, 42, 0.92) !important;
+    border-color: #293548 !important;
+    box-shadow: 0 14px 34px -6px rgba(0, 0, 0, 0.58) !important;
+  }
+  body.dark-mode .tab-btn { color: #94A3B8; }
+  body.dark-mode .tab-btn.active { color: #FFFFFF; }
+  body.dark-mode .list-row.pinned-row { background: rgba(56, 189, 248, 0.08); }
+  body.dark-mode .seg-wrap.seg-my-themed { background: #0F172A; border-color: #334155 !important; }
+  body.dark-mode .seg-wrap.seg-my-themed .seg-thumb {
+    background: rgba(56, 189, 248, 0.22);
+    border-color: #38BDF8;
+  }
+  body.dark-mode .seg-wrap.seg-my-themed.right .seg-thumb {
+    background: rgba(52, 211, 153, 0.22);
+    border-color: #34D399;
+  }
+  body.dark-mode .seg-wrap.seg-my-themed #seg-my-work.active,
+  body.dark-mode .seg-wrap.seg-apply-themed #seg-leave.active { color: #7DD3FC; }
+  body.dark-mode .seg-wrap.seg-my-themed #seg-my-leave.active,
+  body.dark-mode .seg-wrap.seg-apply-themed #seg-uniform.active { color: #6EE7B7; }
+  body.dark-mode .cal-ym-select { background-color: #1E293B !important; border-color: #334155 !important; color: #7DD3FC !important; }
+  body.dark-mode .lv-detail-toggle { background: #162032; border-color: #2B4A3E; color: #6EE7B7; }
+  body.dark-mode .lv-base-foot { background: rgba(52, 211, 153, 0.1); color: #A7F3D0; }
+  body.dark-mode .modal-sheet,
+  body.dark-mode .sig-fs-mask,
+  body.dark-mode .bday-card,
+  body.dark-mode .success-burst-card { background: #0F172A; color: var(--ink); }
+  body.dark-mode .bday-person { background: #1E293B; border-color: #334155; }
+  body.dark-mode .bday-person-name { color: #F8FAFC; }
+  body.dark-mode .bday-btn-mute { background: #1E293B; border-color: #334155; color: #CBD5E1; }
+  body.dark-mode .sig-trigger.signed { background: #FFFFFF; }
+  body.dark-mode .tr-result-box { background: #1E293B; border-color: #334155; color: #F1F5F9; }
+  body.dark-mode .pwa-banner { background: linear-gradient(135deg, #162032 0%, #0F233A 100%); border-color: #29466B; }
+  body.dark-mode .brand-logo-img { background: #FFFFFF; padding: 2px 5px; border-radius: 6px; }
+
   /* Enhanced Themed Segment Control for 근무 달력 (연한 하늘색) / 연차 현황 (연한 연두색) */
   .seg-wrap.seg-my-themed {
     background: #FFFFFF;
@@ -1503,22 +1957,88 @@
   body.sync-booting #home-alert-wrap {
     opacity: 0 !important;
   }
-  .splash-status-msg {
-    min-height: 22px;
+  .splash-loading-lbl {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #547294;
+    letter-spacing: 0.01em;
+    margin-top: -8px;
+  }
+  .splash-quote-card {
+    max-width: 316px;
+    min-height: 70px;
+    margin-top: 2px;
+    padding: 13px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 26px -12px rgba(1, 104, 183, 0.22);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.36s ease, transform 0.36s var(--spring);
+  }
+  .splash-quote-card.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .splash-quote-card.fading {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  .splash-quote-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #0168B7;
+    background: rgba(1, 104, 183, 0.1);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .splash-quote-text {
     font-size: 13.5px;
     font-weight: 700;
     color: #1E3A5F;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .splash-status-msg {
+    min-height: 18px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #DC2626;
     letter-spacing: -0.02em;
     text-align: center;
     padding: 0 20px;
     opacity: 0;
     transform: translateY(4px);
-    transition: opacity 0.42s ease, transform 0.42s var(--spring);
+    transition: opacity 0.32s ease, transform 0.32s var(--spring);
   }
   .splash-status-msg.show {
     opacity: 1;
     transform: translateY(0);
   }
+  body.dark-mode .app-splash {
+    background:
+      radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
+      radial-gradient(circle at 82% 82%, rgba(52, 211, 153, 0.12) 0%, transparent 50%),
+      rgba(9, 14, 26, 0.9);
+  }
+  body.dark-mode .splash-loading-lbl { color: #94A3B8; }
+  body.dark-mode .splash-quote-card {
+    background: rgba(15, 23, 42, 0.85);
+    border-color: rgba(56, 189, 248, 0.22);
+    box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.55);
+  }
+  body.dark-mode .splash-quote-tag { color: #7DD3FC; background: rgba(56, 189, 248, 0.16); }
+  body.dark-mode .splash-quote-text { color: #E2E8F0; }
   .splash-retry-box {
     display: none;
     flex-direction: column;
@@ -2449,6 +2969,11 @@
     </div>
     <div class="splash-loader-track"><div class="splash-loader-flow"></div></div>
     <div class="splash-dots" id="splash-dots"><span></span><span></span><span></span></div>
+    <div class="splash-loading-lbl" id="splash-loading-lbl">잠시만 기다려 주세요 · 불러오는 중...</div>
+    <div class="splash-quote-card" id="splash-quote-card">
+      <span class="splash-quote-tag" id="splash-quote-tag"></span>
+      <div class="splash-quote-text" id="splash-quote-text"></div>
+    </div>
     <div class="splash-status-msg" id="splash-status-msg"></div>
     <div class="splash-retry-box" id="splash-retry-box">
       <button type="button" class="splash-retry-btn tap tap-light" id="splash-retry-btn" onclick="retryBootSync()">다시 연결</button>
@@ -2487,6 +3012,7 @@
     <div class="dr-grp" data-i18n="drGrpComm">소통 · 교육</div>
     <button type="button" class="dr-item" data-dr="view-notices" onclick="drawerSub('view-notices')"><i data-lucide="megaphone"></i><span data-i18n="noticeTitle">공지사항</span><span class="dr-badge" id="dr-noti-cnt">0</span></button>
     <button type="button" class="dr-item" data-dr="view-training" onclick="drawerSub('view-training')"><i data-lucide="graduation-cap"></i><span data-i18n="qTraining">안전 교육</span><span class="dr-badge" id="dr-tr-cnt" style="display:none;">0</span></button>
+    <button type="button" class="dr-item" data-dr="meal-modal" onclick="toggleDrawer(false); openMealsModal();"><i data-lucide="utensils"></i><span data-i18n="qMeals">주간 식단표</span></button>
     <button type="button" class="dr-item" data-dr="view-suggestion" onclick="drawerSub('view-suggestion')"><i data-lucide="message-circle"></i><span data-i18n="qSuggestion">익명 건의</span></button>
   </nav>
 
@@ -2501,6 +3027,13 @@
     <span style="display:inline-flex; align-items:center; gap:8px;">
       <i data-lucide="type" style="width:16px;height:16px;color:#60A5FA;"></i>
       <span data-i18n="largeTextLbl">큰 글씨 모드</span>
+    </span>
+    <span class="dr-toggle-pill"></span>
+  </div>
+  <div class="dr-toggle-row tap tap-light" id="dr-dark-toggle" onclick="toggleDarkMode()">
+    <span style="display:inline-flex; align-items:center; gap:8px;">
+      <i data-lucide="moon" style="width:16px;height:16px;color:#FDE047;"></i>
+      <span data-i18n="darkModeLbl">다크 모드</span>
     </span>
     <span class="dr-toggle-pill"></span>
   </div>
@@ -2524,8 +3057,13 @@
         <span class="brand-tag">HR</span>
         <span class="status-dot" id="sync-dot" title="연동 상태"></span>
       </button>
+      <div class="hdr-nav-grp">
+        <button type="button" class="hdr-nav-btn tap" id="hdr-nav-back" onclick="navIdxBack()" disabled title="뒤로" aria-label="Back"><i data-lucide="chevron-left"></i></button>
+        <button type="button" class="hdr-nav-btn tap" id="hdr-nav-fwd" onclick="navIdxFwd()" disabled title="앞으로" aria-label="Forward"><i data-lucide="chevron-right"></i></button>
+      </div>
     </div>
     <div class="header-right">
+      <button type="button" class="hdr-dark-btn tap" id="hdr-dark-btn" onclick="toggleDarkMode()" title="다크 모드" aria-label="Dark Mode"><i data-lucide="moon" id="hdr-dark-ic"></i></button>
       <button type="button" class="hdr-large-btn tap" id="hdr-large-btn" onclick="toggleLargeText()" title="큰 글씨 모드">가+</button>
       <div class="lang-select-wrap">
         <select class="lang-select" id="lang-select" onchange="setLang(this.value)" aria-label="Language">
@@ -2542,6 +3080,11 @@
     </div>
   </div>
 </header>
+
+<div class="ptr-indicator" id="ptr-indicator" aria-hidden="true">
+  <span class="ptr-ring" id="ptr-ring"></span>
+  <span id="ptr-text">당겨서 새로고침</span>
+</div>
 
 <main class="app-main">
 
@@ -2562,9 +3105,12 @@
       </div>
       <div class="aurora-inner">
         <div class="aurora-top-row">
-          <div class="aurora-date-pill">
-            <i data-lucide="sun" id="home-mood-icon"></i>
-            <span id="home-today-date">-</span>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <div class="aurora-date-pill">
+              <i data-lucide="sun" id="home-mood-icon"></i>
+              <span id="home-today-date">-</span>
+            </div>
+            <span class="dday-pill" id="home-dday-pill" style="display:none;"></span>
           </div>
           <div id="home-right-pill"></div>
         </div>
@@ -2575,6 +3121,10 @@
 
     <!-- Pending Uniform Receipt Alert -->
     <div id="home-alert-wrap" class="stagger-item" style="display:none; --st:1;"></div>
+    <div id="home-pwa-wrap" class="stagger-item" style="display:none; --st:1;"></div>
+
+    <!-- v6.9: Today's Cafeteria Meal Mini Card -->
+    <div id="home-meal-wrap" class="stagger-item" style="--st:1;"></div>
 
     <!-- Compact 2x2 iOS Squircle Mirror-Glass Bento Grid -->
     <div class="ios-bento-grid stagger-item" style="--st:2;">
@@ -2697,10 +3247,13 @@
           <div class="field"><label data-i18n="lblName">이름</label><select id="lv-name" onchange="onLeaveNameChange()"></select></div>
         </div>
 
-        <div id="lv-bal-bar" class="bal-bar" style="display:none;">
-          <span data-i18n="lblRemain">잔여 연차</span>
+        <button type="button" id="lv-bal-bar" class="bal-bar bal-btn tap" style="display:none;" onclick="openQuickLeaveHistModal()">
+          <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:2px;">
+            <span data-i18n="lblRemain">잔여 연차</span>
+            <span class="bal-view-pill"><span id="lv-bal-view-lbl">내역 보기</span><i data-lucide="chevron-right"></i></span>
+          </span>
           <span><span class="bal-num" id="lv-bal-remain">0</span> <span id="lv-bal-sub" style="font-size:12px; opacity:0.75;"></span></span>
-        </div>
+        </button>
 
         <div class="field">
           <div class="form-row-2" id="lv-date-row">
@@ -2797,11 +3350,16 @@
         <div id="uni-last-size-wrap" style="display:none;"></div>
 
         <div class="field">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
             <label data-i18n="lblItems">품목 · 사이즈 · 수량</label>
-            <button type="button" class="btn btn-soft btn-sm tap" onclick="addUniRow()" style="padding:5px 10px; font-size:12px;">
-              <i data-lucide="plus" style="width:13px;height:13px;"></i><span data-i18n="add">추가</span>
-            </button>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button type="button" class="btn btn-ghost btn-sm tap" onclick="openModal('modal-size-guide')" style="padding:5px 9px; font-size:11.5px;">
+                <i data-lucide="ruler" style="width:13px;height:13px;"></i><span data-i18n="sizeGuideBtn">사이즈표</span>
+              </button>
+              <button type="button" class="btn btn-soft btn-sm tap" onclick="addUniRow()" style="padding:5px 10px; font-size:12px;">
+                <i data-lucide="plus" style="width:13px;height:13px;"></i><span data-i18n="add">추가</span>
+              </button>
+            </div>
           </div>
           <div id="uni-rows-box"></div>
         </div>
@@ -2899,6 +3457,7 @@
 
       <div id="my-work-pane">
         <div class="kpi-3" id="my-wk-kpis"></div>
+        <div id="my-meal-strip-wrap"></div>
         <div class="card">
           <div class="cal-month-bar">
             <div class="cal-month-nav">
@@ -3320,6 +3879,121 @@
   </div>
 </div>
 
+<!-- ==================== v6.6: UNIFORM SIZE GUIDE MODAL ==================== -->
+<div class="modal-mask" id="modal-size-guide" onclick="if(event.target===this) closeModal('modal-size-guide')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title" data-i18n="sizeGuideTitle">위생복 · 장화 사이즈 가이드</div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-size-guide')"><i data-lucide="x"></i></button>
+    </div>
+    <div style="font-size:12.5px; color:var(--ink-2); margin-bottom:10px; background:var(--amber-soft); color:var(--amber); padding:9px 12px; border-radius:11px; font-weight:700;" data-i18n="sizeGuideTip">
+      💡 동절기 내복·기모 착용 시 상의·하의는 평소보다 1치수 크게 선택하면 편합니다.
+    </div>
+    <div class="sg-sec-title">👕 <span data-i18n="sgTopTitle">위생복 상의 · 관리직 상의 · 조끼</span></div>
+    <table class="sg-tbl">
+      <thead><tr><th>표기</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th><th>4XL</th></tr></thead>
+      <tbody><tr><td><b>호수</b></td><td>90</td><td>95</td><td>100</td><td>105</td><td>110</td><td>115</td><td>120</td></tr></tbody>
+    </table>
+    <div class="sg-sec-title">👖 <span data-i18n="sgBotTitle">위생복 하의 · 관리직 하의 (허리 인치)</span></div>
+    <table class="sg-tbl">
+      <thead><tr><th>사이즈</th><th>26~28</th><th>30~32</th><th>34~36</th><th>38~40</th><th>42~46</th></tr></thead>
+      <tbody><tr><td><b>허리(cm)</b></td><td>66~71</td><td>76~81</td><td>86~91</td><td>96~102</td><td>107~117</td></tr></tbody>
+    </table>
+    <div class="sg-sec-title">🥾 <span data-i18n="sgBootsTitle">작업용 장화 (mm) · 위생모자</span></div>
+    <table class="sg-tbl">
+      <thead><tr><th>장화</th><td colspan="3">230 ~ 290mm (10mm 단위 · 두꺼운 양말 착용 시 +10mm 권장)</td></tr></thead>
+      <tbody><tr><th>위생모자</th><td colspan="3"><b>FREE</b> (일반 표준) / <b>大</b> (여유 핏)</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== v6.6: PWA INSTALL GUIDE MODAL (iOS / SAFARI) ==================== -->
+<div class="modal-mask" id="modal-pwa-guide" onclick="if(event.target===this) closeModal('modal-pwa-guide')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title" data-i18n="pwaGuideTitle">바탕화면에 태림 HR 앱 추가하기</div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-pwa-guide')"><i data-lucide="x"></i></button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px; color:var(--ink-2); line-height:1.6;">
+      <div style="padding:12px 14px; border-radius:14px; background:var(--bg);">
+        <b style="color:var(--primary);">📱 아이폰 (Safari)</b><br>
+        1. 화면 맨 아래 가운데 <b>공유 버튼 (⬆️)</b>을 누르세요.<br>
+        2. 아래로 내려 <b>[홈 화면에 추가]</b> → <b>[추가]</b>를 누르면 앱처럼 설치됩니다.
+      </div>
+      <div style="padding:12px 14px; border-radius:14px; background:var(--bg);">
+        <b style="color:var(--green);">🤖 안드로이드 (Chrome / 삼성 인터넷)</b><br>
+        1. 우측 상단 <b>점 3개 (⋮)</b> 또는 하단 메뉴(≡)를 누르세요.<br>
+        2. <b>[앱 설치]</b> 또는 <b>[홈 화면에 추가]</b>를 누르면 바탕화면에 아이콘이 생깁니다.
+      </div>
+      <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="closeModal('modal-pwa-guide')" data-i18n="confirmOk">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v6.9: WEEKLY CAFETERIA MEAL MENU MODAL ==================== -->
+<div class="modal-mask" id="modal-meals" onclick="if(event.target===this) closeModal('modal-meals')">
+  <div class="modal-sheet" style="max-width:540px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
+        <span>🍱</span><span id="mm-title" data-i18n="mealsModalTitle">주간 구내식당 식단표</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-meals')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="seg-wrap" id="mm-week-seg" style="margin-bottom:10px;">
+      <div class="seg-thumb"></div>
+      <button type="button" class="seg-btn active" id="mm-btn-this" onclick="switchMealWeek('THIS')"><span id="mm-lbl-this">이번 주</span></button>
+      <button type="button" class="seg-btn" id="mm-btn-next" onclick="switchMealWeek('NEXT')"><span id="mm-lbl-next">다음 주</span></button>
+    </div>
+    <div id="mm-toolbar" style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:10px;"></div>
+    <div id="mm-photo-wrap" style="display:none; margin-bottom:12px;"></div>
+    <div id="mm-tr-wrap"></div>
+    <div id="mm-body"></div>
+  </div>
+</div>
+
+<!-- ==================== v6.8: QUICK LEAVE HISTORY POPUP (FROM APPLY SCREEN) ==================== -->
+<div class="modal-mask" id="modal-lv-quick" onclick="if(event.target===this) closeModal('modal-lv-quick')">
+  <div class="modal-sheet" style="max-width:480px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title" id="mlq-title">올해 연차 사용 내역</div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-lv-quick')"><i data-lucide="x"></i></button>
+    </div>
+    <div id="mlq-body"></div>
+  </div>
+</div>
+
+<!-- ==================== v6.6: CUSTOM CONFIRM BOTTOM SHEET ==================== -->
+<div class="modal-mask" id="modal-confirm" style="z-index:520;" onclick="if(event.target===this) resolveAppConfirm_(false)">
+  <div class="modal-sheet" style="max-width:420px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head" style="margin-bottom:8px;">
+      <div class="modal-title" id="mc-title">확인</div>
+      <button type="button" class="modal-x tap" onclick="resolveAppConfirm_(false)"><i data-lucide="x"></i></button>
+    </div>
+    <div id="mc-msg" style="font-size:14.5px; color:var(--ink-2); white-space:pre-wrap; line-height:1.6; margin-bottom:18px;"></div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn btn-ghost tap" style="flex:1;" id="mc-cancel" onclick="resolveAppConfirm_(false)">취소</button>
+      <button type="button" class="btn btn-primary tap tap-light" style="flex:1.4;" id="mc-ok" onclick="resolveAppConfirm_(true)">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v6.6: SUCCESS CHECKMARK DRAWING OVERLAY ==================== -->
+<div class="success-burst" id="success-burst" onclick="hideSuccessBurst_()">
+  <div class="success-burst-card">
+    <svg class="sb-svg" id="sb-svg" viewBox="0 0 64 64" aria-hidden="true">
+      <circle class="sb-circle" cx="32" cy="32" r="28"></circle>
+      <path class="sb-check" d="M20 33.5l8 8 16.5-17"></path>
+    </svg>
+    <div class="sb-title" id="sb-title">완료되었습니다</div>
+    <div class="sb-sub" id="sb-sub"></div>
+  </div>
+</div>
+
 <div class="save-status-bar" id="save-status-bar" role="status" aria-live="polite"></div>
 <div class="toast" id="toast"></div>
 
@@ -3334,7 +4008,10 @@ const KEY_LIVE_CACHE = 'taerim_hr_v6_live_cache';
 
 const UNIFORM_ITEMS = ['위생복 상의','위생복 하의','관리직 상의','관리직 하의','조끼','장화','위생모자'];
 const KEY_LARGE_TEXT = 'taerim_hr_v4_large_text';
+const KEY_DARK_MODE = 'taerim_hr_v6_dark_mode';
+const KEY_PWA_HIDE = 'taerim_hr_v6_pwa_hide';
 const KEY_LAST_UNI = 'taerim_hr_v4_last_uniforms';
+const KEY_MEALS = 'taerim_hr_v69_meals_state';
 const UNIFORM_TR = {
   ko: {'위생복 상의':'위생복 상의','위생복 하의':'위생복 하의','관리직 상의':'관리직 상의','관리직 하의':'관리직 하의','조끼':'조끼','장화':'장화','위생모자':'위생모자'},
   en: {'위생복 상의':'Hygiene Top','위생복 하의':'Hygiene Pants','관리직 상의':'Office Top','관리직 하의':'Office Pants','조끼':'Vest','장화':'Safety Boots','위생모자':'Hygiene Cap'},
@@ -3564,9 +4241,9 @@ function buildDemoData() {
 const I18N = {
   ko: {
     admin:'관리자', qLeave:'연차 신청', qLeaveSub:'연차 · 반차 · 2h', qUniform:'위생복 신청', qUniformSub:'지급 · 교체 · 수령', qAttendance:'내 근태', qAttendanceSub:'달력 · 연장 · 연차', qTraining:'안전 교육', qTrainingSub:'위생 · HACCP 이수',
-    qSuggestion:'익명 건의', noticeTitle:'공지사항', tabLeave:'연차 · 반반차', tabUniform:'개인위생복',
+    qMeals:'주간 식단표', mealsModalTitle:'주간 구내식당 식단표', qMeals:'Weekly Menu', mealsModalTitle:'Cafeteria Weekly Menu', qMeals:'साप्ताहिक खाना', mealsModalTitle:'क्यान्टिन साप्ताहिक खाना', qMeals:'Thực đơn tuần', mealsModalTitle:'Thực đơn nhà ăn tuần', qSuggestion:'익명 건의', noticeTitle:'공지사항', tabLeave:'연차 · 반반차', tabUniform:'개인위생복',
     drGrpWork:'업무 메뉴', drGrpComm:'소통 · 교육', drMyHr:'내 근태 · 연차', drAdminGo:'관리자 콘솔 이동',
-    largeTextLbl:'큰 글씨 모드',
+    largeTextLbl:'큰 글씨 모드', darkModeLbl:'다크 모드', sizeGuideBtn:'사이즈표', sizeGuideTitle:'위생복 · 장화 사이즈 가이드', sizeGuideTip:'💡 동절기 내복·기모 착용 시 상의·하의는 평소보다 1치수 크게 선택하면 편합니다.', sgTopTitle:'위생복 상의 · 관리직 상의 · 조끼', sgBotTitle:'위생복 하의 · 관리직 하의 (허리 인치)', sgBootsTitle:'작업용 장화 (mm) · 위생모자', pwaGuideTitle:'바탕화면에 태림 HR 앱 추가하기', confirmOk:'확인',
     lblDept:'부서', lblName:'이름', lblRemain:'잔여 연차', lblDate:'사용 일자',
     lblStartDate:'시작 일자', lblEndDate:'종료 일자 (연속 휴가)', lblType:'구분',
     optFull:'연차', optAm:'오전 반차', optPm:'오후 반차', optQtr:'반반차',
@@ -3597,7 +4274,7 @@ const I18N = {
     admin:'Admin', qLeave:'Leave', qLeaveSub:'Full · Half · 2h', qUniform:'Uniform', qUniformSub:'Issue · Replace', qAttendance:'Attendance', qAttendanceSub:'Calendar · OT', qTraining:'Training', qTrainingSub:'Safety · HACCP',
     qSuggestion:'Voice', noticeTitle:'Notices', tabLeave:'Leave', tabUniform:'Uniform',
     drGrpWork:'WORKPLACE', drGrpComm:'COMMUNICATION', drMyHr:'My Attendance & Leave', drAdminGo:'Admin Console',
-    largeTextLbl:'Large Text Mode',
+    largeTextLbl:'Large Text Mode', darkModeLbl:'Dark Mode', sizeGuideBtn:'Size Guide', sizeGuideTitle:'Uniform & Boots Size Guide', sizeGuideTip:'💡 For winter thermal layers, choosing 1 size larger for top/pants is recommended.', sgTopTitle:'Top / Office Shirt / Vest', sgBotTitle:'Pants (Waist Inches)', sgBootsTitle:'Safety Boots (mm) & Cap', pwaGuideTitle:'Add Taelim HR to Home Screen', confirmOk:'OK',
     lblDept:'Team', lblName:'Name', lblRemain:'Remaining', lblDate:'Date',
     lblStartDate:'Start Date', lblEndDate:'End Date (Multi-day)', lblType:'Type',
     optFull:'Full Day', optAm:'AM Half', optPm:'PM Half', optQtr:'2-Hour',
@@ -3628,7 +4305,7 @@ const I18N = {
     admin:'प्रशासक', qLeave:'बिदा निवेदन', qLeaveSub:'पूरा · आधा · २घ', qUniform:'युनिफर्म', qUniformSub:'माग · साइज परिवर्तन', qAttendance:'मेरो हाजिरी', qAttendanceSub:'पात्रो · ओटी · बिदा', qTraining:'सुरक्षा तालिम', qTrainingSub:'सरसफाइ · HACCP',
     qSuggestion:'गोप्य सुझाव', noticeTitle:'सूचनाहरू', tabLeave:'बिदा · आधा बिदा', tabUniform:'युनिफर्म',
     drGrpWork:'कामको मेनु', drGrpComm:'सञ्चार · तालिम', drMyHr:'मेरो हाजिरी · बिदा', drAdminGo:'प्रशासक प्यानल',
-    largeTextLbl:'ठूलो अक्षर मोड',
+    largeTextLbl:'ठूलो अक्षर मोड', darkModeLbl:'डार्क मोड', sizeGuideBtn:'साइज तालिका', sizeGuideTitle:'युनिफर्म · बुट साइज गाइड', sizeGuideTip:'💡 जाडोमा भित्र बाक्लो लुगा लगाउँदा १ साइज ठूलो छान्नु राम्रो हुन्छ।', sgTopTitle:'माथिल्लो लुगा · भेस्ट', sgBotTitle:'पाइन्ट (कम्मर इन्च)', sgBootsTitle:'बुट जुत्ता (mm) · टोपी', pwaGuideTitle:'होम स्क्रिनमा एप थप्नुहोस्', confirmOk:'ठीक छ',
     lblDept:'विभाग / टिम', lblName:'नाम', lblRemain:'बाँकी बिदा', lblDate:'मिति',
     lblStartDate:'सुरु मिति', lblEndDate:'अन्तिम मिति (लगातार बिदा)', lblType:'प्रकार',
     optFull:'पूरा बिदा', optAm:'बिहान आधा', optPm:'दिउँसो आधा', optQtr:'२ घण्टा बिदा',
@@ -3659,7 +4336,7 @@ const I18N = {
     admin:'Quản trị', qLeave:'Nghỉ phép', qLeaveSub:'Cả ngày · Nửa · 2h', qUniform:'Đồng phục', qUniformSub:'Cấp mới · Đổi cỡ', qAttendance:'Chấm công', qAttendanceSub:'Lịch · Tăng ca', qTraining:'Đào tạo AT', qTrainingSub:'Vệ sinh · HACCP',
     qSuggestion:'Góp ý ẩn danh', noticeTitle:'Thông báo', tabLeave:'Nghỉ phép', tabUniform:'Đồng phục',
     drGrpWork:'CÔNG VIỆC', drGrpComm:'THÔNG BÁO · ĐÀO TẠO', drMyHr:'Công & Phép của tôi', drAdminGo:'Trang quản trị',
-    largeTextLbl:'Chế độ chữ lớn',
+    largeTextLbl:'Chế độ chữ lớn', darkModeLbl:'Chế độ tối', sizeGuideBtn:'Bảng cỡ', sizeGuideTitle:'Hướng dẫn chọn cỡ đồng phục & ủng', sizeGuideTip:'💡 Mùa đông mặc thêm áo giữ nhiệt nên chọn lớn hơn 1 cỡ cho thoải mái.', sgTopTitle:'Áo bảo hộ · Áo văn phòng · Gile', sgBotTitle:'Quần (Eo theo inch)', sgBootsTitle:'Ủng bảo hộ (mm) · Mũ', pwaGuideTitle:'Thêm ứng dụng Taelim HR vào màn hình chính', confirmOk:'Xác nhận',
     lblDept:'Bộ phận', lblName:'Họ tên', lblRemain:'Phép còn lại', lblDate:'Ngày nghỉ',
     lblStartDate:'Từ ngày', lblEndDate:'Đến ngày (nghỉ nhiều ngày)', lblType:'Loại nghỉ',
     optFull:'Cả ngày', optAm:'Nửa ngày sáng', optPm:'Nửa ngày chiều', optQtr:'Nghỉ 2 giờ',
@@ -3718,6 +4395,7 @@ const _initIdxApiUrl = DEFAULT_API_URL;
 const app = {
   lang: ['ko','en','ne','vi'].includes(localStorage.getItem(KEY_LANG)) ? localStorage.getItem(KEY_LANG) : 'ko',
   largeText: localStorage.getItem(KEY_LARGE_TEXT) === '1',
+  darkMode: localStorage.getItem(KEY_DARK_MODE) === '1',
   apiUrl: _initIdxApiUrl,
   isOnline: false,
   data: _initIdxApiUrl ? buildEmptyData() : buildDemoData(),
@@ -4114,6 +4792,275 @@ function toggleLargeText() {
   const msgs = { ko: app.largeText?'큰 글씨 모드가 켜졌습니다':'기본 글씨 크기로 돌아갔습니다', en: app.largeText?'Large Text ON':'Large Text OFF', ne: app.largeText?'ठूलो अक्षर चालु भयो':'सामान्य अक्षर', vi: app.largeText?'Đã bật chữ lớn':'Đã tắt chữ lớn' };
   showToast(msgs[app.lang] || msgs.ko);
 }
+
+// ==================== v6.6: DARK MODE, HAPTIC, SUCCESS BURST, ROLLING NUMBERS, PTR, CUSTOM CONFIRM, D-DAY, PWA ====================
+function applyDarkModeUI() {
+  document.body.classList.toggle('dark-mode', Boolean(app.darkMode));
+  const dr = document.getElementById('dr-dark-toggle');
+  if (dr) dr.classList.toggle('on', Boolean(app.darkMode));
+  const btn = document.getElementById('hdr-dark-btn');
+  if (btn) btn.classList.toggle('on', Boolean(app.darkMode));
+  const ic = document.getElementById('hdr-dark-ic');
+  if (ic) ic.setAttribute('data-lucide', app.darkMode ? 'sun' : 'moon');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', app.darkMode ? '#090E1A' : '#0168B7');
+  if (window.lucide) lucide.createIcons();
+}
+
+function toggleDarkMode() {
+  app.darkMode = !app.darkMode;
+  localStorage.setItem(KEY_DARK_MODE, app.darkMode ? '1' : '0');
+  applyDarkModeUI();
+  hapticTap_(10);
+  const msgs = {
+    ko: app.darkMode ? '다크 모드가 켜졌습니다 (눈부심 방지)' : '라이트 모드로 전환되었습니다',
+    en: app.darkMode ? 'Dark Mode ON' : 'Light Mode ON',
+    ne: app.darkMode ? 'डार्क मोड चालु भयो' : 'लाइट मोड चालु भयो',
+    vi: app.darkMode ? 'Đã bật chế độ tối' : 'Đã bật chế độ sáng'
+  };
+  showToast(msgs[app.lang] || msgs.ko);
+}
+
+function hapticTap_(pattern = 16) {
+  try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+}
+
+let _sbTimer = null;
+function showSuccessBurst_(title, sub = '') {
+  const mask = document.getElementById('success-burst');
+  const svg = document.getElementById('sb-svg');
+  if (!mask || !svg) return;
+  document.getElementById('sb-title').textContent = title || '완료되었습니다';
+  document.getElementById('sb-sub').textContent = sub || '';
+  // Restart SVG draw animation cleanly
+  svg.innerHTML = '<circle class="sb-circle" cx="32" cy="32" r="28"></circle><path class="sb-check" d="M20 33.5l8 8 16.5-17"></path>';
+  mask.classList.add('open');
+  hapticTap_([18, 42, 24]);
+  clearTimeout(_sbTimer);
+  _sbTimer = setTimeout(hideSuccessBurst_, 950);
+}
+function hideSuccessBurst_() {
+  clearTimeout(_sbTimer);
+  const mask = document.getElementById('success-burst');
+  if (mask) mask.classList.remove('open');
+}
+
+// Rolling Number Count-Up (340ms ease-out, zero overhead)
+let _lastCountKey = '';
+function animateCountUps_(rootEl, key = '') {
+  if (!rootEl) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (key && key === _lastCountKey) return;
+  if (key) _lastCountKey = key;
+  const els = rootEl.querySelectorAll('[data-count]');
+  if (!els.length) return;
+  const start = performance.now();
+  const dur = 360;
+  const items = Array.from(els).map(el => ({
+    el,
+    to: Number(el.dataset.count || 0),
+    dec: Number(el.dataset.dec || 0),
+    suffix: el.dataset.suffix || '',
+    prefix: el.dataset.prefix || ''
+  }));
+  function step(now) {
+    const t = Math.min(1, (now - start) / dur);
+    const ease = 1 - Math.pow(1 - t, 3);
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const cur = it.to * ease;
+      const numStr = it.dec > 0 ? cur.toFixed(it.dec) : String(Math.round(cur));
+      it.el.textContent = it.prefix + (t >= 1 ? (it.dec > 0 ? it.to.toFixed(it.dec) : String(it.to)) : numStr) + it.suffix;
+    }
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// Custom Promise-based Confirm Bottom Sheet
+let _appConfirmResolve = null;
+function appConfirm_(message, opts = {}) {
+  return new Promise(resolve => {
+    _appConfirmResolve = resolve;
+    const trBtns = {
+      ko: { title:'확인', ok:'확인', cancel:'취소' },
+      en: { title:'Confirm', ok:'Confirm', cancel:'Cancel' },
+      ne: { title:'पुष्टि', ok:'ठीक छ', cancel:'रद्द' },
+      vi: { title:'Xác nhận', ok:'Đồng ý', cancel:'Hủy' }
+    }[app.lang] || { title:'확인', ok:'확인', cancel:'취소' };
+    document.getElementById('mc-title').textContent = opts.title || trBtns.title;
+    document.getElementById('mc-msg').textContent = message;
+    document.getElementById('mc-cancel').textContent = opts.cancelText || trBtns.cancel;
+    const okBtn = document.getElementById('mc-ok');
+    okBtn.textContent = opts.okText || trBtns.ok;
+    okBtn.className = 'btn tap tap-light ' + (opts.danger ? '' : 'btn-primary');
+    okBtn.style.cssText = opts.danger ? 'flex:1.4; background:var(--red); color:#fff;' : 'flex:1.4;';
+    openModal('modal-confirm');
+  });
+}
+function resolveAppConfirm_(val) {
+  closeModal('modal-confirm');
+  const fn = _appConfirmResolve;
+  _appConfirmResolve = null;
+  if (fn) fn(Boolean(val));
+}
+
+// Next Holiday D-Day Badge
+function renderNextHolidayDDay_() {
+  const el = document.getElementById('home-dday-pill');
+  if (!el) return;
+  const hols = (app.data.config && app.data.config.holidays) || DEFAULT_KR_HOLIDAYS;
+  const now = new Date();
+  const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const pad = n => String(n).padStart(2, '0');
+  const todayIso = `${todayMid.getFullYear()}-${pad(todayMid.getMonth() + 1)}-${pad(todayMid.getDate())}`;
+  const upcoming = Object.keys(hols).filter(k => k >= todayIso).sort();
+  if (!upcoming.length) { el.style.display = 'none'; return; }
+  const nextIso = upcoming[0];
+  const nextName = String(hols[nextIso] || '').replace(' 대체공휴일', ' 대체').replace(' 연휴', '');
+  const [ny, nm, nd] = nextIso.split('-').map(Number);
+  const diff = Math.round((new Date(ny, nm - 1, nd) - todayMid) / 86400000);
+  if (diff < 0 || diff > 90) { el.style.display = 'none'; return; }
+  el.textContent = diff === 0 ? `🎉 ${nextName} D-Day` : `🎉 ${nextName} D-${diff}`;
+  el.style.display = 'inline-flex';
+}
+
+// PWA Home Screen Install Prompt Banner
+let _deferredPwaPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  _deferredPwaPrompt = e;
+  renderPwaInstallBanner_();
+});
+window.addEventListener('appinstalled', () => {
+  _deferredPwaPrompt = null;
+  try { localStorage.setItem(KEY_PWA_HIDE, '1'); } catch (e) {}
+  renderPwaInstallBanner_();
+  showSuccessBurst_('앱 설치 완료', '이제 바탕화면에서 바로 실행하세요');
+});
+
+function isStandalonePwa_() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+
+function renderPwaInstallBanner_() {
+  const wrap = document.getElementById('home-pwa-wrap');
+  if (!wrap) return;
+  if (isStandalonePwa_() || localStorage.getItem(KEY_PWA_HIDE) === '1') {
+    wrap.style.display = 'none';
+    wrap.innerHTML = '';
+    return;
+  }
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  if (!_deferredPwaPrompt && !isMobile) {
+    wrap.style.display = 'none';
+    wrap.innerHTML = '';
+    return;
+  }
+  const t = {
+    ko: { title:'바탕화면에 태림 HR 앱 추가', sub:'아이콘 한 번 터치로 바로 실행', btn:'설치', close:'닫기' },
+    en: { title:'Add Taelim HR to Home Screen', sub:'Launch in 1 tap like a native app', btn:'Install', close:'Hide' },
+    ne: { title:'होम स्क्रिनमा एप थप्नुहोस्', sub:'१ थिचाइमै सिधै खोल्नुहोस्', btn:'थप्नुहोस्', close:'बन्द' },
+    vi: { title:'Thêm Taelim HR vào màn hình chính', sub:'Mở nhanh chỉ với 1 chạm', btn:'Cài đặt', close:'Ẩn' }
+  }[app.lang] || { title:'바탕화면에 태림 HR 앱 추가', sub:'아이콘 한 번 터치로 바로 실행', btn:'설치', close:'닫기' };
+  wrap.style.display = 'block';
+  wrap.innerHTML = `
+    <div class="pwa-banner">
+      <div class="pwa-banner-left">
+        <div class="pwa-banner-ic"><i data-lucide="smartphone"></i></div>
+        <div style="min-width:0;">
+          <div class="pwa-banner-t">${esc(t.title)}</div>
+          <div class="pwa-banner-s">${esc(t.sub)}</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+        <button type="button" class="btn btn-primary btn-sm tap tap-light" style="padding:7px 12px; font-size:12px;" onclick="triggerPwaInstall_()">${esc(t.btn)}</button>
+        <button type="button" class="icon-btn tap" style="width:28px; height:28px;" onclick="dismissPwaBanner_()" aria-label="${esc(t.close)}"><i data-lucide="x"></i></button>
+      </div>
+    </div>
+  `;
+  if (window.lucide) lucide.createIcons();
+}
+
+async function triggerPwaInstall_() {
+  if (_deferredPwaPrompt) {
+    _deferredPwaPrompt.prompt();
+    try {
+      const choice = await _deferredPwaPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        localStorage.setItem(KEY_PWA_HIDE, '1');
+        renderPwaInstallBanner_();
+      }
+    } catch (e) {}
+    _deferredPwaPrompt = null;
+  } else {
+    openModal('modal-pwa-guide');
+  }
+}
+
+function dismissPwaBanner_() {
+  try { localStorage.setItem(KEY_PWA_HIDE, '1'); } catch (e) {}
+  renderPwaInstallBanner_();
+}
+
+// Pull-to-Refresh Gesture (Home & Status views)
+function initPullToRefresh_() {
+  const ind = document.getElementById('ptr-indicator');
+  const txt = document.getElementById('ptr-text');
+  const ring = document.getElementById('ptr-ring');
+  if (!ind) return;
+  let startY = 0, pulling = false, dist = 0;
+  const THRESH = 68;
+  const hasOpenOverlay = () => Boolean(document.querySelector('.modal-mask.open, .sig-fs-mask.open, .drawer.open, .bday-mask.open'));
+  const labels = () => ({
+    ko: { pull:'당겨서 새로고침', rel:'놓으면 새로고침', load:'최신 데이터 불러오는 중...' },
+    en: { pull:'Pull to refresh', rel:'Release to refresh', load:'Refreshing...' },
+    ne: { pull:'तान्नुहोस् रिफ्रेस गर्न', rel:'छोड्नुहोस् रिफ्रेस गर्न', load:'अपडेट हुँदैछ...' },
+    vi: { pull:'Kéo để làm mới', rel:'Thả ra để làm mới', load:'Đang cập nhật...' }
+  }[app.lang] || { pull:'당겨서 새로고침', rel:'놓으면 새로고침', load:'불러오는 중...' });
+
+  window.addEventListener('touchstart', e => {
+    if (window.scrollY > 2 || hasOpenOverlay() || e.touches.length !== 1) return;
+    startY = e.touches[0].clientY;
+    pulling = true;
+    dist = 0;
+    ind.classList.add('pulling');
+  }, { passive: true });
+
+  window.addEventListener('touchmove', e => {
+    if (!pulling) return;
+    const dy = e.touches[0].clientY - startY;
+    if (dy <= 6 || window.scrollY > 2) { dist = 0; ind.classList.remove('show'); return; }
+    dist = Math.min(104, dy * 0.55);
+    const lb = labels();
+    txt.textContent = dist >= THRESH ? lb.rel : lb.pull;
+    ind.classList.add('show');
+    ind.style.transform = `translate(-50%, ${Math.round(-54 + dist)}px)`;
+    if (ring) ring.style.transform = `rotate(${Math.round(dist * 3.5)}deg)`;
+  }, { passive: true });
+
+  window.addEventListener('touchend', async () => {
+    if (!pulling) return;
+    pulling = false;
+    ind.classList.remove('pulling');
+    if (dist >= THRESH) {
+      const lb = labels();
+      txt.textContent = lb.load;
+      ind.classList.add('loading');
+      ind.style.transform = 'translate(-50%, 6px)';
+      hapticTap_(14);
+      await syncFromServer(true);
+      setTimeout(() => {
+        ind.classList.remove('loading', 'show');
+        ind.style.transform = 'translate(-50%, -64px)';
+      }, 350);
+    } else {
+      ind.classList.remove('show');
+      ind.style.transform = 'translate(-50%, -64px)';
+    }
+    dist = 0;
+  }, { passive: true });
+}
 function setLang(lang) {
   if (!I18N[lang]) lang = 'ko';
   app.lang = lang;
@@ -4146,6 +5093,8 @@ function setLang(lang) {
   document.querySelectorAll('#uni-rows-box .u-item').forEach(s => {
     Array.from(s.options).forEach(opt => { opt.textContent = trUniItem(opt.value); });
   });
+  const bvEl = document.getElementById('lv-bal-view-lbl');
+  if (bvEl) bvEl.textContent = ({ ko:'내역 보기', en:'History', ne:'विवरण', vi:'Chi tiết' }[lang] || '내역 보기');
   applyLargeTextUI();
   updateTodayDate();
   renderAllSigTriggers();
@@ -4429,6 +5378,11 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       app.data.trainings = Array.isArray(j.trainings) ? j.trainings : [];
       app.data.completions = Array.isArray(j.completions) ? j.completions : [];
       app.data.attFixes = Array.isArray(j.attFixes) ? j.attFixes : [];
+      if (Array.isArray(j.meals) && j.meals.length) app.data.meals = j.meals;
+      if (j.mealMeta && typeof j.mealMeta === 'object') app.data.mealMeta = j.mealMeta;
+      if (j.mealLikes && typeof j.mealLikes === 'object') app.data.mealLikes = j.mealLikes;
+      if (j.mealDinners && typeof j.mealDinners === 'object') app.data.mealDinners = j.mealDinners;
+      hydrateMealsFromLocal_();
       populateDepts();
       restoreRememberedUser();
       renderAll();
@@ -4675,69 +5629,369 @@ let _idxSplashDone = false;
 let _idxMinElapsed = false;
 let _idxDataReady = false;
 let _idxBootTimer = null;
-let _idxMsgTimer1 = null;
-let _idxMsgTimer2 = null;
+let _idxQuoteTimer = null;
+let _idxQuoteFadeTimer = null;
+let _idxQuotePool = [];
+let _idxQuoteIdx = 0;
 let _idxRetryLock = false;
 
-function getIdxBootMsg(step) {
-  const map = {
-    ko: {
-      1: '잠시만 기다려 주세요, 곧 실행됩니다',
-      2: '구글 시트와 연결 중입니다 · 조금만 더 기다려 주세요',
-      3: '연결이 지연되고 있습니다. 아래 버튼을 눌러주세요',
-      retry: '다시 연결',
-      retrying: '연결 중입니다...'
+const SPLASH_QUOTES = {
+  ko: {
+    loading: '잠시만 기다려 주세요 · 불러오는 중...',
+    delay: '연결이 조금 지연되고 있어요. 아래 버튼을 눌러주세요',
+    retry: '다시 연결',
+    retrying: '다시 연결하는 중...',
+    tags: {
+      morning: '🌅 상쾌한 아침', afternoon: '☀️ 힘나는 오후', evening: '🌙 수고한 저녁',
+      monday: '🌱 새로운 한 주', friday: '✨ 기분 좋은 금요일', weekend: '☕ 포근한 주말',
+      holiday: '🎉 즐거운 공휴일', seollal: '🧧 풍요로운 설날', chuseok: '🌕 넉넉한 추석',
+      christmas: '🎄 메리 크리스마스', newyear: '✨ 희망찬 새해', labor: '👏 근로자의 날'
     },
-    en: {
-      1: 'Please wait a moment, starting soon...',
-      2: 'Connecting to Google Sheets · Almost ready...',
-      3: 'Connection is taking longer than usual.',
-      retry: 'Reconnect',
-      retrying: 'Reconnecting...'
+    morning: [
+      '오늘도 다치지 않고 웃으며 퇴근하는 하루 되세요.',
+      '물 한 잔과 가벼운 스트레칭으로 기분 좋게 시작해 볼까요?',
+      '서두르지 않아도 괜찮아요. 오늘도 안전이 가장 먼저입니다.',
+      '작은 인사 한마디가 오늘 하루를 따뜻하게 만듭니다.',
+      '어제보다 조금 더 편안하고 순조로운 하루가 되길 응원합니다.',
+      '좋은 생각 하나가 하루의 분위기를 바꿉니다. 오늘도 화이팅!',
+      '든든한 아침처럼 마음도 든든한 하루 보내세요.',
+      '오늘의 작은 정성이 멋진 하루를 만들어 갑니다.'
+    ],
+    afternoon: [
+      '잠깐 어깨를 펴고 깊게 숨 한 번 쉬어가세요.',
+      '오후에도 무리하지 말고 내 페이스로 차분하게 이어가요.',
+      '따뜻한 차나 시원한 물 한 잔으로 잠시 숨을 돌려보세요.',
+      '벌써 하루의 반을 멋지게 해내셨어요. 남은 시간도 안전하게!',
+      '집중할수록 안전은 더 가까워집니다. 잠시 여유를 가져보세요.',
+      '함께 일하는 동료에게 건네는 미소 하나가 큰 힘이 됩니다.',
+      '천천히 가더라도 안전하고 정확하게, 오늘도 잘하고 계세요.',
+      '조금 피곤할 땐 1분만 눈을 감고 쉬어가도 큰 힘이 됩니다.'
+    ],
+    evening: [
+      '오늘 하루도 정말 고생 많으셨습니다. 조심히 귀가하세요.',
+      '수고한 나에게 따뜻한 저녁과 푹신한 휴식을 선물하세요.',
+      '오늘 흘린 땀방울이 내일의 든든한 밑거름이 됩니다.',
+      '퇴근길 발걸음은 가볍게, 마음은 편안하게 마무리하세요.',
+      '오늘도 무사히 하루를 지켜내 주셔서 감사합니다.',
+      '어두운 퇴근길, 끝까지 안전 운전 · 안전 귀가하세요.',
+      '야간·연장 근무 중이시라면 틈틈이 수분 섭취 잊지 마세요.',
+      '내일은 오늘보다 더 기분 좋은 일이 기다리고 있을 거예요.'
+    ],
+    monday: [
+      '새로운 한 주의 시작! 무리하지 말고 가볍게 시동 걸어볼까요?',
+      '월요일 아침, 따뜻한 커피 한 잔처럼 부드럽게 시작해 보세요.',
+      '이번 주도 건강하고 안전하게, 좋은 일만 가득하길 바랍니다.',
+      '첫 단추를 기분 좋게 끼우면 한 주가 술술 풀립니다.'
+    ],
+    friday: [
+      '한 주 동안 정말 수고 많으셨어요! 기분 좋은 금요일입니다.',
+      '주말이 코앞이에요. 마지막까지 안전하게 마무리해요!',
+      '이번 주 열심히 달려온 나에게 박수를 보내는 하루 되세요.',
+      '금요일엔 조금 더 가벼운 마음으로, 웃으며 퇴근해요.'
+    ],
+    weekend: [
+      '휴일에도 현장을 지켜주셔서 감사합니다. 안전 최우선으로 힘내세요!',
+      '여유롭고 포근한 주말 보내며 지친 몸과 마음을 충전하세요.',
+      '주말 출근길, 평소보다 한 박자 더 여유롭고 안전하게!',
+      '사랑하는 가족과 웃음 가득한 행복한 주말 되시길 바랍니다.'
+    ],
+    holiday: [
+      '소중한 휴일, 푹 쉬며 에너지를 가득 채우는 하루 되세요.',
+      '오늘 하루만큼은 걱정 내려놓고 편안하고 즐겁게 보내세요.',
+      '휴일 근무 중이시라면 무리하지 마시고 안전에 꼭 유의하세요.',
+      '웃음과 여유가 가득한 뜻깊은 공휴일 되시길 바랍니다.'
+    ],
+    seollal: [
+      '새해 복 많이 받으세요! 가족과 따뜻하고 행복한 설 연휴 보내세요.',
+      '웃음꽃 피는 풍성한 설 명절, 오가는 길 안전 운전하세요.',
+      '올 한 해 건강과 행운이 늘 함께하시길 진심으로 기원합니다.'
+    ],
+    chuseok: [
+      '보름달처럼 넉넉하고 행복한 한가위 보내세요.',
+      '가족과 따뜻한 정 나누는 풍요로운 추석 연휴 되시길 바랍니다.',
+      '고향 오가는 길 안전 운전하시고, 웃음 가득한 명절 보내세요.'
+    ],
+    christmas: [
+      '메리 크리스마스! 따뜻하고 포근한 성탄절 보내세요.',
+      '소중한 분들과 웃음 가득한 행복한 크리스마스 되길 바랍니다.',
+      '한 해 동안 수고하신 모든 분들께 따뜻한 성탄 인사를 전합니다.'
+    ],
+    newyear: [
+      '새해 복 많이 받으세요! 희망차고 건강한 한 해 되시길 바랍니다.',
+      '새로운 한 해, 뜻하시는 모든 일이 순조롭게 이루어지길 응원합니다.',
+      '올해도 모두 건강하고 안전하게 웃는 날이 더 많기를 바랍니다.'
+    ],
+    labor: [
+      '근로자의 날! 매일 현장을 빛내주시는 여러분께 진심으로 감사드립니다.',
+      '땀 흘려 일하는 오늘의 주인공, 편안하고 행복한 하루 보내세요.'
+    ]
+  },
+  en: {
+    loading: 'Please wait · Loading...',
+    delay: 'Connection is taking a bit longer. Please tap below.',
+    retry: 'Reconnect',
+    retrying: 'Reconnecting...',
+    tags: {
+      morning: '🌅 Good Morning', afternoon: '☀️ Good Afternoon', evening: '🌙 Good Evening',
+      monday: '🌱 Fresh Week', friday: '✨ Happy Friday', weekend: '☕ Nice Weekend',
+      holiday: '🎉 Happy Holiday', seollal: '🧧 Happy Lunar New Year', chuseok: '🌕 Happy Chuseok',
+      christmas: '🎄 Merry Christmas', newyear: '✨ Happy New Year', labor: '👏 Labor Day'
     },
-    ne: {
-      1: 'कृपया एकछिन पर्खनुहोस्, छिट्टै खुल्नेछ...',
-      2: 'गुगल सिटसँग जोडिँदैछ · अब छिट्टै खुल्छ...',
-      3: 'जडान हुन केही समय लाग्दैछ।',
-      retry: 'पुन: जडान',
-      retrying: 'जोडिँदैछ...'
+    morning: [
+      'Wishing you a safe, smooth, and smiling day ahead.',
+      'Start fresh with a glass of water and a quick stretch!',
+      'No need to rush — your safety always comes first.',
+      'A warm greeting makes everyone’s day brighter.',
+      'You’ve got this! Have a wonderful and safe morning.'
+    ],
+    afternoon: [
+      'Take a deep breath and relax your shoulders for a moment.',
+      'You’re doing great today — keep a steady and safe pace.',
+      'Stay hydrated and take a short breather when you need one.',
+      'A small smile goes a long way with your teammates.',
+      'Almost there! Stay focused and finish the day safely.'
+    ],
+    evening: [
+      'Thank you for your hard work today. Have a safe trip home!',
+      'Time to unwind — treat yourself to a warm meal and good rest.',
+      'Your dedication today builds a stronger tomorrow.',
+      'Thank you for keeping our workplace safe today.',
+      'Working late? Remember to stay hydrated and take care.'
+    ],
+    monday: [
+      'Happy Monday! Wishing you a smooth and healthy week ahead.',
+      'A calm start sets the tone for a great week. You got this!'
+    ],
+    friday: [
+      'Happy Friday! Thank you for all your hard work this week.',
+      'The weekend is right around the corner — finish safe and strong!'
+    ],
+    weekend: [
+      'Wishing you a peaceful weekend filled with rest and smiles.',
+      'Working on the weekend? Thank you so much — please stay safe!'
+    ],
+    holiday: [
+      'Enjoy a joyful, relaxing holiday with your loved ones.',
+      'Thank you for everything — have a wonderful holiday!'
+    ],
+    seollal: ['Happy Lunar New Year! Wishing you health and happiness.'],
+    chuseok: ['Happy Chuseok! Wishing you a warm and abundant holiday.'],
+    christmas: ['Merry Christmas! Wishing you warmth, peace, and joy.'],
+    newyear: ['Happy New Year! May this year bring health and good fortune.'],
+    labor: ['Happy Labor Day! Thank you for your dedication every day.']
+  },
+  ne: {
+    loading: 'कृपया पर्खनुहोस् · लोड हुँदैछ...',
+    delay: 'जडान हुन केही समय लाग्दैछ। तलको बटन थिच्नुहोस्।',
+    retry: 'पुन: जडान',
+    retrying: 'जोडिँदैछ...',
+    tags: {
+      morning: '🌅 शुभ प्रभात', afternoon: '☀️ शुभ दिन', evening: '🌙 शुभ सन्ध्या',
+      monday: '🌱 नयाँ हप्ता', friday: '✨ शुभ शुक्रबार', weekend: '☕ सुखद सप्ताहान्त',
+      holiday: '🎉 शुभ बिदा', seollal: '🧧 नयाँ वर्षको शुभकामना', chuseok: '🌕 चुसकको शुभकामना',
+      christmas: '🎄 मेरी क्रिसमस', newyear: '✨ ह्याप्पी न्यु इयर', labor: '👏 श्रमिक दिवस'
     },
-    vi: {
-      1: 'Vui lòng đợi một chút, sắp mở rồi...',
-      2: 'Đang kết nối Google Sheet · Sắp xong rồi...',
-      3: 'Kết nối hơi chậm, vui lòng thử lại bên dưới.',
-      retry: 'Kết nối lại',
-      retrying: 'Đang kết nối...'
-    }
+    morning: [
+      'आजको दिन सुरक्षित र खुसीसाथ बितोस् भन्ने शुभकामना।',
+      'एक गिलास पानी र हल्का स्ट्रेचिङसँगै दिनको सुरुवात गरौं!',
+      'हतार नगर्नुहोस्, तपाईंको सुरक्षा सधैं पहिलो प्राथमिकता हो।',
+      'सानो मुस्कान र अभिवादनले आजको दिन अझ सुन्दर बनाउँछ।',
+      'तपाईंको आजको दिन सहज र सफल होस्!'
+    ],
+    afternoon: [
+      'एकछिन लामो सास फेरेर काँधलाई आराम दिनुहोस्।',
+      'आज तपाईंले धेरै राम्रो काम गरिरहनुभएको छ, सुरक्षित रहनुहोस्!',
+      'कामको बीचमा पानी पिउन नबिर्सनुहोस् है।',
+      'सहकर्मीसँगको मिठो मुस्कानले ठूलो ऊर्जा दिन्छ।',
+      'बाँकी समय पनि सुरक्षित र शान्तपूर्वक पूरा गरौं।'
+    ],
+    evening: [
+      'आजको मिहिनेतको लागि धेरै धन्यवाद। सुरक्षित घर फर्कनुहोस्!',
+      'मिठो खाना र राम्रो आरामसँगै आजको थकान मेटाउनुहोस्।',
+      'आजको तपाईंको परिश्रमले उज्यालो भोलि निर्माण गर्छ।',
+      'आजको दिन सुरक्षित रूपमा पूरा गर्नुभएकोमा धन्यवाद।'
+    ],
+    monday: [
+      'नयाँ हप्ताको सुरुवात! यो हप्ता सुखद र सुरक्षित बितोस्।',
+      'हल्का मन र राम्रो ऊर्जाका साथ हप्ताको सुरुवात गरौं!'
+    ],
+    friday: [
+      'यो हप्ताको मिहिनेतको लागि धन्यवाद! शुभ शुक्रबार।',
+      'बिदा नजिकै छ, अन्तिम समयसम्म सुरक्षित रहनुहोस्!'
+    ],
+    weekend: [
+      'परिवार र साथीहरूसँग सुखद र आरामदायी सप्ताहान्त बिताउनुहोस्।',
+      'बिदाको दिनमा पनि काम गर्दै हुनुहुन्छ? सुरक्षित रहनुहोस्, धन्यवाद!'
+    ],
+    holiday: [
+      'आजको बिदा रमाइलो र आरामदायी तरिकाले बिताउनुहोस्।',
+      'तपाईंलाई सुख, शान्ति र खुशीको शुभकामना!'
+    ],
+    seollal: ['नयाँ वर्ष (सोललाल) को हार्दिक मंगलमय शुभकामना!'],
+    chuseok: ['चुसक पर्वको हार्दिक शुभकामना! खुसी र सुस्वास्थ्य रहोस्।'],
+    christmas: ['मेरी क्रिसमस! न्यानो र खुसीमय दिनको शुभकामना।'],
+    newyear: ['नयाँ वर्षको हार्दिक शुभकामना! सधैं स्वस्थ र खुसी रहनुहोस्।'],
+    labor: ['श्रमिक दिवसको शुभकामना! तपाईंको योगदानको लागि धन्यवाद।']
+  },
+  vi: {
+    loading: 'Vui lòng đợi · Đang tải...',
+    delay: 'Kết nối hơi chậm, vui lòng bấm nút bên dưới.',
+    retry: 'Kết nối lại',
+    retrying: 'Đang kết nối...',
+    tags: {
+      morning: '🌅 Chào buổi sáng', afternoon: '☀️ Chào buổi chiều', evening: '🌙 Chào buổi tối',
+      monday: '🌱 Tuần mới vui vẻ', friday: '✨ Thứ Sáu rực rỡ', weekend: '☕ Cuối tuần an lành',
+      holiday: '🎉 Ngày lễ vui vẻ', seollal: '🧧 Chúc Mừng Năm Mới', chuseok: '🌕 Trung Thu vui vẻ',
+      christmas: '🎄 Giáng Sinh An Lành', newyear: '✨ Năm Mới Hạnh Phúc', labor: '👏 Quốc tế Lao động'
+    },
+    morning: [
+      'Chúc bạn một ngày làm việc an toàn và nhiều niềm vui!',
+      'Bắt đầu ngày mới với một cốc nước và vài động tác giãn cơ nhé.',
+      'Đừng vội vàng — an toàn của bạn luôn là quan trọng nhất.',
+      'Một lời chào ấm áp sẽ làm cả ngày thêm tươi vui.',
+      'Chúc bạn một buổi sáng thật suôn sẻ và tràn đầy năng lượng!'
+    ],
+    afternoon: [
+      'Hít thở sâu và thả lỏng vai một chút nhé bạn!',
+      'Bạn đã làm rất tốt hôm nay — hãy giữ nhịp độ an toàn nhé.',
+      'Đừng quên uống nước và nghỉ ngơi ngắn khi thấy mệt.',
+      'Một nụ cười với đồng nghiệp sẽ tiếp thêm thật nhiều sức mạnh.',
+      'Cố lên nhé! Chúc bạn hoàn thành buổi chiều thật an toàn.'
+    ],
+    evening: [
+      'Cảm ơn bạn đã vất vả cả ngày hôm nay. Về nhà an toàn nhé!',
+      'Hãy tự thưởng cho mình bữa tối ngon và giấc ngủ thật sâu.',
+      'Nỗ lực hôm nay của bạn là nền tảng vững chắc cho ngày mai.',
+      'Cảm ơn bạn đã giữ an toàn trong suốt ngày làm việc hôm nay.'
+    ],
+    monday: [
+      'Chào tuần mới! Chúc bạn một tuần làm việc thật khỏe mạnh và an toàn.',
+      'Khởi đầu nhẹ nhàng để cả tuần trôi chảy thuận lợi nhé!'
+    ],
+    friday: [
+      'Thứ Sáu rồi! Cảm ơn bạn đã nỗ lực suốt cả tuần qua.',
+      'Cuối tuần đến gần rồi — cùng hoàn thành thật an toàn nhé!'
+    ],
+    weekend: [
+      'Chúc bạn có một cuối tuần ấm áp, nghỉ ngơi thật thoải mái.',
+      'Cảm ơn bạn đã đi làm ngày cuối tuần — luôn chú ý an toàn nhé!'
+    ],
+    holiday: [
+      'Chúc bạn có một ngày nghỉ lễ thật vui vẻ và bình an!',
+      'Hãy gác lại lo âu và tận hưởng kỳ nghỉ trọn vẹn bên người thân.'
+    ],
+    seollal: ['Chúc Mừng Năm Mới! Chúc bạn và gia đình vạn sự như ý.'],
+    chuseok: ['Chúc mừng lễ Chuseok! Chúc bạn kỳ nghỉ ấm áp và trọn vẹn.'],
+    christmas: ['Giáng Sinh An Lành! Chúc bạn thật nhiều niềm vui và ấm áp.'],
+    newyear: ['Chúc Mừng Năm Mới! Chúc một năm thật nhiều sức khỏe và may mắn.'],
+    labor: ['Chúc mừng Ngày Quốc tế Lao động! Cảm ơn sự cống hiến của bạn.']
+  }
+};
+
+function buildSplashQuotePool_() {
+  const pack = SPLASH_QUOTES[app.lang] || SPLASH_QUOTES.ko;
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const iso = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const mmdd = `${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const dow = now.getDay();
+  const h = now.getHours();
+  const hols = Object.assign({}, DEFAULT_KR_HOLIDAYS, (app.data && app.data.config && app.data.config.holidays) || {});
+  const holName = String(hols[iso] || '');
+
+  const timeKey = (h >= 5 && h < 12) ? 'morning' : ((h >= 12 && h < 18) ? 'afternoon' : 'evening');
+  const pool = [];
+  const pushList = (key, customTag = '') => {
+    const arr = pack[key] || [];
+    const tag = customTag || (pack.tags && pack.tags[key]) || '';
+    arr.forEach(text => pool.push({ tag, text }));
   };
-  return (map[app.lang] || map.ko)[step];
+
+  // 1) Holiday / Special date quotes first
+  if (holName.includes('설날')) pushList('seollal');
+  else if (holName.includes('추석')) pushList('chuseok');
+  else if (holName.includes('성탄') || mmdd === '12-24' || mmdd === '12-25') pushList('christmas');
+  else if (holName.includes('신정') || mmdd === '01-01' || mmdd === '01-02') pushList('newyear');
+  else if (holName.includes('근로자의 날') || mmdd === '05-01') pushList('labor');
+  else if (holName) pushList('holiday', app.lang === 'ko' ? `🎉 ${holName}` : (pack.tags.holiday || ''));
+
+  // 2) Day-of-week quotes
+  if (dow === 0 || dow === 6) pushList('weekend');
+  else if (dow === 1 && !holName) pushList('monday');
+  else if (dow === 5 && !holName) pushList('friday');
+
+  // 3) Time-of-day quotes
+  pushList(timeKey);
+
+  // Rotate starting offset by minute/random so every visit feels fresh, while keeping holiday quote first on holidays
+  const headCount = (holName || mmdd === '12-24' || mmdd === '01-01') ? 1 : 0;
+  const head = pool.slice(0, headCount);
+  const rest = pool.slice(headCount);
+  for (let i = rest.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [rest[i], rest[j]] = [rest[j], rest[i]];
+  }
+  return head.concat(rest);
 }
 
-function setIdxBootMsg(step) {
-  if (_idxSplashDone) return;
-  const el = document.getElementById('splash-status-msg');
-  if (!el) return;
-  el.textContent = getIdxBootMsg(step);
-  el.classList.add('show');
+function renderSplashQuoteItem_(item, animate = false) {
+  const card = document.getElementById('splash-quote-card');
+  const tagEl = document.getElementById('splash-quote-tag');
+  const txtEl = document.getElementById('splash-quote-text');
+  if (!card || !txtEl || !item) return;
+  if (animate) {
+    card.classList.add('fading');
+    clearTimeout(_idxQuoteFadeTimer);
+    _idxQuoteFadeTimer = setTimeout(() => {
+      if (_idxSplashDone) return;
+      if (tagEl) { tagEl.textContent = item.tag || ''; tagEl.style.display = item.tag ? 'inline-flex' : 'none'; }
+      txtEl.textContent = item.text;
+      card.classList.remove('fading');
+      card.classList.add('show');
+    }, 260);
+  } else {
+    if (tagEl) { tagEl.textContent = item.tag || ''; tagEl.style.display = item.tag ? 'inline-flex' : 'none'; }
+    txtEl.textContent = item.text;
+    card.classList.remove('fading');
+    requestAnimationFrame(() => card.classList.add('show'));
+  }
+}
+
+function startIdxSplashQuotes_() {
+  const pack = SPLASH_QUOTES[app.lang] || SPLASH_QUOTES.ko;
+  const lbl = document.getElementById('splash-loading-lbl');
+  if (lbl) lbl.textContent = pack.loading;
+  const st = document.getElementById('splash-status-msg');
+  if (st) { st.textContent = ''; st.classList.remove('show'); }
+
+  _idxQuotePool = buildSplashQuotePool_();
+  _idxQuoteIdx = 0;
+  if (_idxQuotePool.length) renderSplashQuoteItem_(_idxQuotePool[0], false);
+
+  clearInterval(_idxQuoteTimer);
+  _idxQuoteTimer = setInterval(() => {
+    if (_idxSplashDone || _idxQuotePool.length < 2) return;
+    _idxQuoteIdx = (_idxQuoteIdx + 1) % _idxQuotePool.length;
+    renderSplashQuoteItem_(_idxQuotePool[_idxQuoteIdx], true);
+  }, 2800);
 }
 
 function scheduleIdxBootTimers() {
-  clearTimeout(_idxMsgTimer1);
-  clearTimeout(_idxMsgTimer2);
   clearTimeout(_idxBootTimer);
-  _idxMsgTimer1 = setTimeout(() => setIdxBootMsg(1), 2000);
-  _idxMsgTimer2 = setTimeout(() => setIdxBootMsg(2), 6000);
+  startIdxSplashQuotes_();
   _idxBootTimer = setTimeout(showIdxBootRetry, 15000);
 }
 
 function showIdxBootRetry() {
   if (_idxSplashDone) return;
-  setIdxBootMsg(3);
+  const pack = SPLASH_QUOTES[app.lang] || SPLASH_QUOTES.ko;
+  const el = document.getElementById('splash-status-msg');
+  if (el) { el.textContent = pack.delay; el.classList.add('show'); }
   const btn = document.getElementById('splash-retry-btn');
   if (btn) {
     btn.disabled = false;
     btn.style.opacity = '1';
-    btn.textContent = getIdxBootMsg('retry');
+    btn.textContent = pack.retry;
   }
   const rb = document.getElementById('splash-retry-box');
   if (rb) rb.classList.add('show');
@@ -4747,15 +6001,15 @@ function retryBootSync() {
   if (_idxRetryLock) return;
   _idxRetryLock = true;
   setTimeout(() => { _idxRetryLock = false; }, 6000);
+  const pack = SPLASH_QUOTES[app.lang] || SPLASH_QUOTES.ko;
   const btn = document.getElementById('splash-retry-btn');
   if (btn) {
     btn.disabled = true;
     btn.style.opacity = '0.65';
-    btn.textContent = getIdxBootMsg('retrying');
+    btn.textContent = pack.retrying;
   }
   const rb = document.getElementById('splash-retry-box');
   setTimeout(() => { if (rb) rb.classList.remove('show'); }, 600);
-  setIdxBootMsg(1);
   scheduleIdxBootTimers();
   syncFromServer(false);
 }
@@ -4763,8 +6017,8 @@ function retryBootSync() {
 function finishSplashNow() {
   if (_idxSplashDone) return;
   _idxSplashDone = true;
-  clearTimeout(_idxMsgTimer1);
-  clearTimeout(_idxMsgTimer2);
+  clearInterval(_idxQuoteTimer);
+  clearTimeout(_idxQuoteFadeTimer);
   clearTimeout(_idxBootTimer);
   document.body.classList.remove('sync-booting');
   const sp = document.getElementById('app-splash');
@@ -4778,16 +6032,18 @@ function finishSplashNow() {
 }
 
 function dismissSplash() {
+  startIdxSplashQuotes_();
   if (!app.apiUrl) {
     _idxDataReady = true;
-    setTimeout(() => { _idxMinElapsed = true; finishSplashNow(); }, 750);
+    setTimeout(() => { _idxMinElapsed = true; finishSplashNow(); }, 950);
     return;
   }
   setTimeout(() => {
     _idxMinElapsed = true;
     if (_idxDataReady) finishSplashNow();
-  }, 750);
-  scheduleIdxBootTimers();
+  }, 950);
+  clearTimeout(_idxBootTimer);
+  _idxBootTimer = setTimeout(showIdxBootRetry, 15000);
 }
 
 function buildTeamCardHTML(m, asInset = false) {
@@ -4992,7 +6248,291 @@ function pulsePanePop(el) {
   void el.offsetWidth;
   el.classList.add('pane-pop');
 }
+// ==================== v6.8: IN-APP HISTORY + PHONE BACK (popstate) + QUICK LEAVE POPUP ====================
+let _idxNavHist = [{ view: 'view-home', applyMode: 'leave', mySub: 'work' }];
+let _idxNavPtr = 0;
+let _idxNavRestoring = false;
+let _idxCurrentView = 'view-home';
+
+function updateIdxNavBtns_() {
+  const b = document.getElementById('hdr-nav-back');
+  const f = document.getElementById('hdr-nav-fwd');
+  if (b) b.disabled = _idxNavPtr <= 0;
+  if (f) f.disabled = _idxNavPtr >= _idxNavHist.length - 1;
+}
+
+function recordIdxNav_(view, applyMode, mySub) {
+  if (_idxNavRestoring) return;
+  const snap = {
+    view: view || _idxCurrentView || 'view-home',
+    applyMode: applyMode || app.applyMode || 'leave',
+    mySub: mySub || app.mySub || 'work'
+  };
+  const cur = _idxNavHist[_idxNavPtr];
+  if (cur && cur.view === snap.view && cur.applyMode === snap.applyMode && cur.mySub === snap.mySub) {
+    updateIdxNavBtns_();
+    return;
+  }
+  _idxNavHist = _idxNavHist.slice(0, _idxNavPtr + 1);
+  _idxNavHist.push(snap);
+  if (_idxNavHist.length > 40) _idxNavHist.shift();
+  _idxNavPtr = _idxNavHist.length - 1;
+  updateIdxNavBtns_();
+  try { history.pushState({ taelimIdx: _idxNavPtr }, ''); } catch (e) {}
+}
+
+function applyIdxNavSnap_(snap) {
+  if (!snap) return;
+  _idxNavRestoring = true;
+  try {
+    if (['view-notices', 'view-training', 'view-suggestion'].includes(snap.view)) {
+      _idxCurrentView = snap.view;
+      activateViewWithPop(snap.view);
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('nav-home').classList.add('active');
+      syncDrawerActive(snap.view);
+      applyMyPageTheme(snap.view);
+      window.scrollTo({top:0, behavior:'instant'});
+      if (snap.view === 'view-notices') renderAllNoticesView();
+      if (snap.view === 'view-training') renderTrainings();
+      if (snap.view === 'view-suggestion') renderSuggestions();
+    } else {
+      switchNav(snap.view);
+      if (snap.view === 'view-apply') {
+        switchApplyMode(snap.applyMode || 'leave');
+        syncDrawerActive((snap.applyMode || 'leave') === 'leave' ? 'apply-leave' : 'apply-uniform');
+      } else if (snap.view === 'view-my' && app.user) {
+        switchMySub(snap.mySub || 'work');
+      }
+    }
+  } finally {
+    _idxNavRestoring = false;
+    updateIdxNavBtns_();
+  }
+}
+
+function navIdxBack() {
+  if (_idxNavPtr <= 0) return;
+  _idxNavPtr--;
+  applyIdxNavSnap_(_idxNavHist[_idxNavPtr]);
+  try { history.replaceState({ taelimIdx: _idxNavPtr }, ''); } catch (e) {}
+}
+
+function navIdxFwd() {
+  if (_idxNavPtr >= _idxNavHist.length - 1) return;
+  _idxNavPtr++;
+  applyIdxNavSnap_(_idxNavHist[_idxNavPtr]);
+  try { history.replaceState({ taelimIdx: _idxNavPtr }, ''); } catch (e) {}
+}
+
+function closeTopIdxOverlay_() {
+  const fs = document.getElementById('sig-fs-modal');
+  if (fs && fs.classList.contains('open')) { closeFsSig(); return true; }
+  const dr = document.getElementById('drawer');
+  if (dr && dr.classList.contains('open')) { toggleDrawer(false); return true; }
+  const bday = document.getElementById('modal-bday');
+  if (bday && bday.classList.contains('open')) { closeBirthdayPopup(false); return true; }
+  const openModals = Array.from(document.querySelectorAll('.modal-mask.open'));
+  if (openModals.length) {
+    const top = openModals[openModals.length - 1];
+    if (top.id === 'modal-confirm') resolveAppConfirm_(false);
+    else closeModal(top.id);
+    return true;
+  }
+  return false;
+}
+
+window.addEventListener('popstate', () => {
+  if (closeTopIdxOverlay_()) {
+    try { history.pushState({ taelimIdx: _idxNavPtr }, ''); } catch (e) {}
+    return;
+  }
+  if (_idxNavPtr > 0) {
+    _idxNavPtr--;
+    applyIdxNavSnap_(_idxNavHist[_idxNavPtr]);
+  }
+});
+
+function initIdxHistoryGuard_() {
+  try { history.replaceState({ taelimIdx: 0 }, ''); } catch (e) {}
+  updateIdxNavBtns_();
+}
+
+function openQuickLeaveHistModal() {
+  const nm = document.getElementById('lv-name')?.value || '';
+  if (!nm) return;
+  const c = app.data.config || {};
+  const curYr = Number(c.year) || 2026;
+  const u = L('unitD');
+
+  const lbls = {
+    ko: {
+      title: `${curYr}년 연차 사용 내역`,
+      grant: '발생', base: '기존사용', portal: '포털사용', rem: '잔여',
+      rate: '소진율', goMy: '내 연차 전체 화면으로 이동', close: '닫기',
+      needLogin: '개인정보 보호를 위해 본인 로그인 후 연차 사용 내역을 확인할 수 있습니다.',
+      loginBtn: '본인 확인 로그인',
+      otherWarn: `현재 [${app.user || ''}]님으로 로그인되어 있습니다. 본인 연차 내역만 열람할 수 있습니다.`,
+      switchMe: '내 이름으로 전환하고 내역 보기',
+      empty: `${curYr}년에 등록된 연차 사용 일자가 없습니다.`
+    },
+    en: {
+      title: `${curYr} Leave Usage Summary`,
+      grant: 'Grant', base: 'Prior', portal: 'Portal', rem: 'Left',
+      rate: 'Used Rate', goMy: 'Open Full Leave Screen', close: 'Close',
+      needLogin: 'For privacy, please sign in to view your leave usage history.',
+      loginBtn: 'Sign In',
+      otherWarn: `Signed in as [${app.user || ''}]. You can only view your own leave history.`,
+      switchMe: 'Switch to My Name & View',
+      empty: `No leave dates recorded in ${curYr}.`
+    },
+    ne: {
+      title: `${curYr} बिदा प्रयोग विवरण`,
+      grant: 'जम्मा', base: 'अघिल्लो', portal: 'एपबाट', rem: 'बाँकी',
+      rate: 'प्रयोग दर', goMy: 'पूर्ण बिदा स्क्रिन खोल्नुहोस्', close: 'बन्द',
+      needLogin: 'गोपनीयताका लागि पहिले लगइन गरेर आफ्नो बिदा विवरण हेर्नुहोस्।',
+      loginBtn: 'लगइन गर्नुहोस्',
+      otherWarn: `हाल [${app.user || ''}] लगइनमा छ। आफ्नो मात्र बिदा विवरण हेर्न मिल्छ।`,
+      switchMe: 'मेरो नाम छान्नुहोस् र हेर्नुहोस्',
+      empty: `${curYr} मा दर्ता भएको बिदा मिति छैन।`
+    },
+    vi: {
+      title: `Chi tiết nghỉ phép năm ${curYr}`,
+      grant: 'Phép năm', base: 'Đã dùng', portal: 'Qua App', rem: 'Còn lại',
+      rate: 'Tỷ lệ', goMy: 'Xem màn hình phép đầy đủ', close: 'Đóng',
+      needLogin: 'Để bảo mật, vui lòng đăng nhập để xem lịch sử nghỉ phép của bạn.',
+      loginBtn: 'Đăng nhập xác minh',
+      otherWarn: `Đang đăng nhập [${app.user || ''}]. Bạn chỉ có thể xem phép của chính mình.`,
+      switchMe: 'Chọn tên của tôi & Xem',
+      empty: `Chưa có ngày nghỉ nào trong năm ${curYr}.`
+    }
+  }[app.lang] || {
+    title: `${curYr}년 연차 사용 내역`, grant: '발생', base: '기존사용', portal: '포털사용', rem: '잔여',
+    rate: '소진율', goMy: '내 연차 전체 화면으로 이동', close: '닫기',
+    needLogin: '본인 로그인 후 연차 사용 내역을 확인할 수 있습니다.', loginBtn: '본인 확인 로그인',
+    otherWarn: '본인 연차 내역만 열람할 수 있습니다.', switchMe: '내 이름으로 전환하고 내역 보기',
+    empty: `${curYr}년에 등록된 연차 사용 일자가 없습니다.`
+  };
+
+  document.getElementById('mlq-title').textContent = `${nm} · ${lbls.title}`;
+  const body = document.getElementById('mlq-body');
+
+  if (!app.user || app.user !== nm) {
+    const isOther = Boolean(app.user && app.user !== nm);
+    body.innerHTML = `
+      <div style="text-align:center; padding:14px 8px 6px;">
+        <div style="width:46px; height:46px; margin:0 auto 10px; border-radius:14px; background:var(--amber-soft); color:var(--amber); display:flex; align-items:center; justify-content:center;">
+          <i data-lucide="lock" style="width:22px; height:22px;"></i>
+        </div>
+        <div style="font-size:13.5px; font-weight:700; color:var(--ink-2); line-height:1.6; margin-bottom:16px;">${esc(isOther ? lbls.otherWarn : lbls.needLogin)}</div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-ghost tap" style="flex:1;" onclick="closeModal('modal-lv-quick')">${esc(lbls.close)}</button>
+          ${isOther
+            ? `<button type="button" class="btn btn-primary tap tap-light" style="flex:1.7;" onclick="selectMyOwnName('lv'); openQuickLeaveHistModal();">${esc(lbls.switchMe)}</button>`
+            : `<button type="button" class="btn btn-primary tap tap-light" style="flex:1.5;" onclick="closeModal('modal-lv-quick'); goMyLeave();">${esc(lbls.loginBtn)}</button>`}
+        </div>
+      </div>
+    `;
+    openModal('modal-lv-quick');
+    return;
+  }
+
+  const st = getLeaveStats(nm);
+  const portalUsed = Math.round(app.data.requests.filter(r => r.kind === 'LEAVE' && r.name === nm).reduce((s, r) => s + countLeaveDaysInYear(r, curYr), 0) * 100) / 100;
+  const entries = [];
+  const seenDates = new Set();
+
+  app.data.requests.filter(r => r.kind === 'LEAVE' && r.name === nm).forEach(r => {
+    const dInYr = countLeaveDaysInYear(r, curYr);
+    const reqYr = Number(String(r.date || '').slice(0, 4)) || curYr;
+    if (dInYr <= 0 && reqYr !== curYr) return;
+    const dotDate = String(r.date || '').replace(/-/g, '.');
+    seenDates.add(dotDate);
+    entries.push({
+      date: dotDate,
+      type: r.leaveType || '연차',
+      timeSlot: r.timeSlot || '',
+      days: dInYr > 0 ? dInYr : Number(r.days || 0),
+      state: r.adminOk ? L('stApprovedShort') : L('stPending'),
+      stateCls: r.adminOk ? 'b-green' : 'b-amber'
+    });
+  });
+
+  let recLeaveDaysSum = 0;
+  const yrW = c.workYear || curYr, moW = c.workMonth || 11;
+  const allMonthRecs = (app.data.recordsByMonth && Object.keys(app.data.recordsByMonth).length)
+    ? app.data.recordsByMonth
+    : { [`${yrW}-${String(moW).padStart(2,'0')}`]: (app.data.records || {}) };
+  Object.keys(allMonthRecs).sort().forEach(ymKey => {
+    const [rY, rM] = ymKey.split('-').map(Number);
+    if (rY !== curYr) return;
+    ((allMonthRecs[ymKey] && allMonthRecs[ymKey][nm]) || []).forEach(r => {
+      const lvH = Number(r[6] || 0);
+      if (lvH <= 0) return;
+      const dn = Number(r[0] || 0);
+      const dotDate = `${rY}.${String(rM).padStart(2,'0')}.${String(dn).padStart(2,'0')}`;
+      const dVal = lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25);
+      const tpStr = lvH >= 8 ? '연차' : (lvH >= 4 ? '반차' : '반반차');
+      if (!seenDates.has(dotDate)) {
+        seenDates.add(dotDate);
+        recLeaveDaysSum = Math.round((recLeaveDaysSum + dVal) * 100) / 100;
+        entries.push({
+          date: dotDate,
+          type: tpStr,
+          timeSlot: '',
+          days: dVal,
+          state: L('stConfirmed'),
+          stateCls: 'b-gray'
+        });
+      }
+    });
+  });
+  entries.sort((a, b) => b.date.localeCompare(a.date));
+
+  const extraBase = Math.round(Math.max(0, st.baseUsed - recLeaveDaysSum) * 100) / 100;
+  const listHtml = entries.length
+    ? entries.map(e => {
+        const tCls = e.type.includes('반반차') ? 'b-teal' : (e.type.includes('반차') ? 'b-amber' : 'b-blue');
+        return `<div class="lv-date-item" style="padding:10px 0;">
+          <div class="lv-date-main">
+            <span class="lv-date-str" style="font-size:13.5px;">${esc(e.date)}</span>
+            <span class="badge ${tCls}">${esc(e.type)}${e.timeSlot ? ' ' + esc(e.timeSlot) : ''}</span>
+          </div>
+          <div class="lv-date-meta">
+            <span class="lv-date-days">${fmtDays(e.days)}${u}</span>
+            <span class="badge ${e.stateCls}">${esc(e.state)}</span>
+          </div>
+        </div>`;
+      }).join('')
+    : `<div style="text-align:center; padding:22px 8px; color:var(--ink-3); font-size:13px;">${esc(lbls.empty)}</div>`;
+
+  const priorNote = extraBase > 0
+    ? `<div class="lv-base-foot" style="margin:0 0 12px;">${L('priorFoot', { d: fmtDays(extraBase), u: fmtDays(st.used) })}</div>`
+    : '';
+
+  body.innerHTML = `
+    <div class="lq-kpi-4">
+      <div class="lq-kpi"><div class="lq-kpi-l">${esc(lbls.grant)}</div><div class="lq-kpi-v" style="color:var(--primary);">${fmtDays(st.totalDays)}${u}</div></div>
+      <div class="lq-kpi"><div class="lq-kpi-l">${esc(lbls.base)}</div><div class="lq-kpi-v">${fmtDays(st.baseUsed)}${u}</div></div>
+      <div class="lq-kpi"><div class="lq-kpi-l">${esc(lbls.portal)}</div><div class="lq-kpi-v">${fmtDays(portalUsed)}${u}</div></div>
+      <div class="lq-kpi" style="background:var(--green-soft);"><div class="lq-kpi-l" style="color:var(--green);">${esc(lbls.rem)}</div><div class="lq-kpi-v" style="color:var(--green);">${fmtDays(st.remain)}${u}</div></div>
+    </div>
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; font-size:12px; font-weight:700; color:var(--ink-3);">
+      <span>${esc(lbls.rate)} <b style="color:var(--primary);">${st.rate}%</b> (${fmtDays(st.used)} / ${fmtDays(st.totalDays)}${u})</span>
+      <span>${entries.length}${L('unitCnt')}</span>
+    </div>
+    <div class="lq-list">${listHtml}</div>
+    ${priorNote}
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn btn-ghost tap" style="flex:1;" onclick="closeModal('modal-lv-quick')">${esc(lbls.close)}</button>
+      <button type="button" class="btn btn-primary tap tap-light" style="flex:1.7;" onclick="closeModal('modal-lv-quick'); goMyLeave();">${esc(lbls.goMy)}</button>
+    </div>
+  `;
+  openModal('modal-lv-quick');
+}
+
 function switchNav(id) {
+  _idxCurrentView = id;
   activateViewWithPop(id);
   const map = {'view-home':'nav-home','view-apply':'nav-apply','view-status':'nav-status','view-my':'nav-my'};
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -5003,6 +6543,7 @@ function switchNav(id) {
   if (id === 'view-status') renderStatusList();
   if (id === 'view-home') triggerHomeStagger();
   if (id === 'view-my' && app.user) renderMyDash();
+  recordIdxNav_(id, app.applyMode, app.mySub);
 }
 function runWithCardPopBeat(fn) {
   const orig = window._lastTapOrigin;
@@ -5013,10 +6554,11 @@ function runWithCardPopBeat(fn) {
     fn();
   }
 }
-function goMyAttendance() { runWithCardPopBeat(() => { app.pendingTabAfterLogin = 'work'; switchNav('view-my'); if (app.user) switchMySub('work'); }); }
-function goMyLeave() { runWithCardPopBeat(() => { app.pendingTabAfterLogin = 'leave'; switchNav('view-my'); if (app.user) switchMySub('leave'); }); }
+function goMyAttendance() { runWithCardPopBeat(() => { app.pendingTabAfterLogin = 'work'; app.mySub = 'work'; switchNav('view-my'); if (app.user) switchMySub('work'); }); }
+function goMyLeave() { runWithCardPopBeat(() => { app.pendingTabAfterLogin = 'leave'; app.mySub = 'leave'; switchNav('view-my'); if (app.user) switchMySub('leave'); }); }
 function openSubView(id) {
   runWithCardPopBeat(() => {
+    _idxCurrentView = id;
     activateViewWithPop(id);
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('nav-home').classList.add('active');
@@ -5026,9 +6568,10 @@ function openSubView(id) {
     if (id === 'view-notices') renderAllNoticesView();
     if (id === 'view-training') renderTrainings();
     if (id === 'view-suggestion') renderSuggestions();
+    recordIdxNav_(id, app.applyMode, app.mySub);
   });
 }
-function goApply(mode) { runWithCardPopBeat(() => { switchNav('view-apply'); switchApplyMode(mode); syncDrawerActive(mode==='leave'?'apply-leave':'apply-uniform'); }); }
+function goApply(mode) { runWithCardPopBeat(() => { app.applyMode = mode; switchNav('view-apply'); switchApplyMode(mode); syncDrawerActive(mode==='leave'?'apply-leave':'apply-uniform'); }); }
 function switchApplyMode(mode) {
   app.applyMode = mode;
   document.getElementById('seg-apply').classList.toggle('right', mode === 'uniform');
@@ -5039,7 +6582,10 @@ function switchApplyMode(mode) {
   fLv.style.display = mode === 'leave' ? 'block' : 'none';
   fUni.style.display = mode === 'uniform' ? 'block' : 'none';
   pulsePanePop(mode === 'leave' ? fLv : fUni);
-  if (document.getElementById('view-apply').classList.contains('active')) applyMyPageTheme('view-apply');
+  if (document.getElementById('view-apply').classList.contains('active')) {
+    applyMyPageTheme('view-apply');
+    recordIdxNav_('view-apply', mode, app.mySub);
+  }
 }
 function pickOpt(el, g) { document.querySelectorAll(`#${g} .opt-btn`).forEach(b=>b.classList.remove('selected')); el.classList.add('selected'); }
 function pickLeaveType(el) {
@@ -5058,7 +6604,7 @@ function pickLeaveType(el) {
 }
 function pickChip(el, r) { document.querySelectorAll(`#${r} .chip`).forEach(c=>c.classList.remove('active')); el.classList.add('active'); }
 function setVal(id, v) { document.getElementById(id).value = v; }
-function openModal(id) { if(id==='modal-api') document.getElementById('api-url-input').value=app.apiUrl||''; document.getElementById(id).classList.add('open'); if(window.lucide) lucide.createIcons(); }
+function openModal(id) { if(id==='modal-api') document.getElementById('api-url-input').value=app.apiUrl||''; document.getElementById(id).classList.add('open'); try { history.pushState({ taelimModal: id }, ''); } catch (e) {} if(window.lucide) lucide.createIcons(); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); if(id==='modal-training') document.getElementById('mt-media').innerHTML=''; }
 
 // ==================== LEAVE ENGINE + TEAM OVERLAP ====================
@@ -5476,7 +7022,7 @@ function submitLeave() {
   app.sigs.leave = ''; renderSigTrigger('leave');
   document.getElementById('lv-date-end').value = document.getElementById('lv-date').value;
   onLeaveNameChange(); renderAll();
-  showToast(L('lvSubmitted', { d: fmtDays(days) })); switchNav('view-status');
+  showSuccessBurst_(L('lvSubmitted', { d: fmtDays(days) }), `${date} · ${leaveType}`); switchNav('view-status');
 }
 
 function submitUniform() {
@@ -5504,13 +7050,13 @@ function submitUniform() {
   app.data.requests.unshift(req); postToServer({ action:'SUBMIT_REQUEST', request:req });
   try { const m = JSON.parse(localStorage.getItem(KEY_LAST_UNI) || '{}'); m[name] = items; localStorage.setItem(KEY_LAST_UNI, JSON.stringify(m)); } catch(e) {}
   app.sigs.uniform = ''; renderSigTrigger('uniform'); updateLastUniformHint(); renderAll();
-  showToast(L('uniSubmitted')); switchNav('view-status');
+  showSuccessBurst_(L('uniSubmitted'), items.map(i=>`${trUniItem(i.item)}[${i.size}]`).join(', ')); switchNav('view-status');
 }
 
-function openReceiptModal(id) {
+async function openReceiptModal(id) {
   const r = app.data.requests.find(x=>x.id===id); if (!r) return;
   if (app.user && app.user !== r.name) {
-    if (!confirm(L('confirmOtherSign', { nm: r.name, me: app.user }))) return;
+    if (!(await appConfirm_(L('confirmOtherSign', { nm: r.name, me: app.user })))) return;
   }
   const sum = (r.items||[]).map(i=>`${trUniItem(i.item)}[${i.size}]×${i.qty}`).join(', ');
   document.getElementById('mr-id').value = r.id;
@@ -5525,13 +7071,13 @@ function submitReceiptSig() {
   r.receiptOk = true; r.receiptAt = at; r.receiptSig = sig; r.hasReceiptSig = true;
   postToServer({ action:'SIGN_UNIFORM_RECEIPT', id:r.id, name:r.name, at, receiptSig:sig });
   app.sigs.receipt = ''; closeModal('modal-receipt'); renderAll();
-  showToast(L('recDone'));
+  showSuccessBurst_(L('recDone'), `${r.dept} · ${r.name}`);
 }
 
-function openLeavePostSigModal(id) {
+async function openLeavePostSigModal(id) {
   const r = app.data.requests.find(x => x.id === id); if (!r) return;
   if (app.user && app.user !== r.name) {
-    if (!confirm(L('confirmOtherSign', { nm: r.name, me: app.user }))) return;
+    if (!(await appConfirm_(L('confirmOtherSign', { nm: r.name, me: app.user })))) return;
   }
   const u = L('unitD');
   document.getElementById('mlp-id').value = r.id;
@@ -5552,7 +7098,7 @@ function submitLeavePostSig() {
   app.sigs.leavePost = '';
   closeModal('modal-leave-post-sig');
   renderAll();
-  showToast(L('postSigDone'));
+  showSuccessBurst_(L('postSigDone'), `${r.date} · ${r.leaveType}`);
 }
 
 function submitSuggestion() {
@@ -5563,7 +7109,7 @@ function submitSuggestion() {
   const s = { id:nextDocNo('SUG', app.data.suggestions), createdAt:nowStr(), category:cat, title, content, status:'접수', reply:'', replyAt:'' };
   app.data.suggestions.unshift(s); postToServer({ action:'SUBMIT_SUGGESTION', suggestion:s });
   document.getElementById('sug-title').value=''; document.getElementById('sug-content').value='';
-  renderSuggestions(); showToast(L('sugSent'));
+  renderSuggestions(); showSuccessBurst_(L('sugSent'), cat);
 }
 
 // ==================== v6.5 STEP 2: INLINE MULTILINGUAL TRANSLATION FOR NOTICES / TRAINING / REPLIES ====================
@@ -5766,14 +7312,14 @@ function submitIdxAttFix() {
     ne: `${date} हाजिरी समय सुधार निवेदन पठाइयो।`,
     vi: `Đã gửi yêu cầu sửa công ngày ${date}.`
   }[app.lang] || `${date} 출퇴근 정정 요청이 접수되었습니다.`;
-  showToast(msg);
+  showSuccessBurst_(msg, `${date} · ${fixType}`);
 }
 
-function cancelMyAttFix(id) {
+async function cancelMyAttFix(id) {
   const f = (app.data.attFixes || []).find(x => x.id === id);
   if (!f) return;
   if (f.leaderOk || f.adminOk) { showToast(L('cannotCancel')); return; }
-  if (!confirm(L('confirmCancel', { nm: f.name }))) return;
+  if (!(await appConfirm_(L('confirmCancel', { nm: f.name }), { danger: true }))) return;
   app.data.attFixes = (app.data.attFixes || []).filter(x => x.id !== id);
   postToServer({ action: 'DELETE_ATT_FIX', id });
   renderAll();
@@ -5810,7 +7356,7 @@ function submitTrainingSign() {
   const comp = { id:nextDocNo('CMP', app.data.completions), completedAt:nowStr(), trainingId:tr.id, trainingTitle:tr.title, dept, code:emp[0]||'', name, sig:app.sigs.training, hasSig:true };
   app.data.completions.unshift(comp); postToServer({ action:'SIGN_TRAINING', completion:comp });
   app.sigs.training = ''; closeModal('modal-training'); renderTrainings(); renderHome();
-  showToast(L('trDone'));
+  showSuccessBurst_(L('trDone'), tr.title);
 }
 
 // ==================== RENDERERS (v4.8: 4-LANG + MY-ONLY FILTER + SIG PRIVACY) ====================
@@ -6025,6 +7571,9 @@ function renderHome() {
 
   const activeTr = app.data.trainings.filter(x => x.status !== '종료');
   document.getElementById('home-tr-cnt').textContent = activeTr.length ? String(activeTr.length) : '';
+  renderHomeMealCard_();
+  renderNextHolidayDDay_();
+  renderPwaInstallBanner_();
   renderHomeNotices();
 }
 
@@ -6207,7 +7756,7 @@ function renderStatusList() {
   if (window.lucide) lucide.createIcons();
 }
 
-function cancelMyRequest(id) {
+async function cancelMyRequest(id) {
   const r = app.data.requests.find(x => x.id === id);
   if (!r) return;
   if (r.leaderOk || r.adminOk) { showToast(L('cannotCancel')); return; }
@@ -6219,7 +7768,7 @@ function cancelMyRequest(id) {
       if (!checkEmpPassword(emp, entered)) { showToast(L('pwMismatchCancel')); return; }
     }
   } else {
-    if (!confirm(L('confirmCancel', { nm: r.name }))) return;
+    if (!(await appConfirm_(L('confirmCancel', { nm: r.name }), { danger: true }))) return;
   }
   app.data.requests = app.data.requests.filter(x => x.id !== id);
   postToServer({ action: 'CANCEL_REQUEST', id, name: r.name });
@@ -6386,7 +7935,10 @@ function switchMySub(sub) {
   wPane.style.display = sub==='work'?'block':'none';
   lPane.style.display = sub==='leave'?'block':'none';
   pulsePanePop(sub === 'work' ? wPane : lPane);
-  if (document.getElementById('view-my').classList.contains('active')) applyMyPageTheme('view-my');
+  if (document.getElementById('view-my').classList.contains('active')) {
+    applyMyPageTheme('view-my');
+    recordIdxNav_('view-my', app.applyMode, sub);
+  }
   renderMyDash();
 }
 
@@ -6493,10 +8045,12 @@ function renderMyDash() {
   entries.sort((a, b) => b.date.localeCompare(a.date));
 
   if (!isPrevYr) {
-    document.getElementById('my-lv-kpis').innerHTML = `
-      <div class="kpi-card"><div class="kpi-l">${curYr} ${L('grant')}</div><div class="kpi-v" style="color:var(--primary);">${fmtDays(st.totalDays)}${u}</div></div>
-      <div class="kpi-card"><div class="kpi-l">${L('remain')}</div><div class="kpi-v" style="color:var(--green);">${fmtDays(st.remain)}${u}</div></div>
+    const lvKpiEl = document.getElementById('my-lv-kpis');
+    lvKpiEl.innerHTML = `
+      <div class="kpi-card"><div class="kpi-l">${curYr} ${L('grant')}</div><div class="kpi-v" style="color:var(--primary);" data-count="${st.totalDays}" data-dec="${Number.isInteger(st.totalDays)?0:1}" data-suffix="${esc(u)}">${fmtDays(st.totalDays)}${u}</div></div>
+      <div class="kpi-card"><div class="kpi-l">${L('remain')}</div><div class="kpi-v" style="color:var(--green);" data-count="${st.remain}" data-dec="${Number.isInteger(st.remain)?0:2}" data-suffix="${esc(u)}">${fmtDays(st.remain)}${u}</div></div>
     `;
+    animateCountUps_(lvKpiEl, `lv|${nm}|${curYr}|${app.mySub}`);
     document.getElementById('my-lv-rate').textContent = `${st.rate}%`;
     document.getElementById('my-lv-bar').style.width = `${Math.min(100, st.rate)}%`;
     document.getElementById('my-lv-mark').style.left = `${Math.min(99, c.targetRate)}%`;
@@ -6576,7 +8130,7 @@ function renderMyDash() {
   rawRecs.forEach(r => { const dn = Number(r[0]); recMap[dn] = r; lastActiveDay = dn; });
   if (!app.selectedDay || app.selectedDay > daysInMo) app.selectedDay = lastActiveDay || 1;
 
-  let wDays=0, totH=0, otH=0, holH=0;
+  let wDays=0, totH=0, otH=0, holH=0, lunchCnt=0, dinnerCnt=0;
   const firstDow = new Date(yr,mo-1,1).getDay(), weeks = {}, cells = [], dRows = [];
   const dows = L('dows');
   for (let i=0;i<firstDow;i++) cells.push('<div class="cal-c empty"></div>');
@@ -6587,7 +8141,7 @@ function renderMyDash() {
     const isHol = Boolean(c.holidays && c.holidays[ds]), isOff = dow===0||dow===6||isHol;
     const r = recMap[d];
     let inS='',outS='',tot=0,ot=0,lv=0,stStr='';
-    if (r) { inS=r[1]||''; outS=r[2]||''; tot=Number(r[3]||0); ot=Number(r[5]||0); lv=Number(r[6]||0); stStr=r[7]||''; }
+    if (r) { inS=r[1]||''; outS=r[2]||''; tot=Number(r[3]||0); ot=Number(r[5]||0); lv=Number(r[6]||0); stStr=r[7]||''; lunchCnt+=Number(r[8]||0); dinnerCnt+=Number(r[9]||0); }
     let tTxt='', tCls='';
     if (lv>=8){tTxt=L('lvFull');tCls='ct-l';}
     else if (lv>=4){tTxt=L('lvHalf');tCls='ct-l';}
@@ -6609,11 +8163,23 @@ function renderMyDash() {
     if (tot>0||lv>0) dRows.push(`<tr><td><b>${mo}/${d}</b></td><td>${esc(inS||'-')}</td><td>${esc(outS||'-')}</td><td><b>${tot>0?tot.toFixed(1)+'h':'-'}</b></td><td style="color:${ot>0?'var(--amber)':'var(--ink-3)'};">${ot>0?'+'+ot.toFixed(1):'-'}</td></tr>`);
   }
 
-  document.getElementById('my-wk-kpis').innerHTML = `
-    <div class="kpi-card"><div class="kpi-l">${L('daysLbl')}</div><div class="kpi-v">${wDays}${u}</div></div>
-    <div class="kpi-card"><div class="kpi-l">${L('totLbl')}</div><div class="kpi-v" style="color:var(--primary);">${totH.toFixed(1)}h</div></div>
-    <div class="kpi-card"><div class="kpi-l">${L('otLbl')}</div><div class="kpi-v" style="color:var(--amber);">${otH.toFixed(1)}h</div></div>
+  const wkKpiEl = document.getElementById('my-wk-kpis');
+  wkKpiEl.innerHTML = `
+    <div class="kpi-card"><div class="kpi-l">${L('daysLbl')}</div><div class="kpi-v" data-count="${wDays}" data-dec="0" data-suffix="${esc(u)}">${wDays}${u}</div></div>
+    <div class="kpi-card"><div class="kpi-l">${L('totLbl')}</div><div class="kpi-v" style="color:var(--primary);" data-count="${totH.toFixed(1)}" data-dec="1" data-suffix="h">${totH.toFixed(1)}h</div></div>
+    <div class="kpi-card"><div class="kpi-l">${L('otLbl')}</div><div class="kpi-v" style="color:var(--amber);" data-count="${otH.toFixed(1)}" data-dec="1" data-suffix="h">${otH.toFixed(1)}h</div></div>
   `;
+  const mealWrap = document.getElementById('my-meal-strip-wrap');
+  if (mealWrap) {
+    const totalMeals = lunchCnt + dinnerCnt;
+    const mTitle = { ko:`${mo}월 구내식당 식수`, en:`${mo} Cafeteria Meals`, ne:`${mo} महिनाको खाना`, vi:`Bữa ăn tháng ${mo}` }[app.lang] || `${mo}월 구내식당 식수`;
+    const mUnit = app.lang === 'ko' ? '회' : '';
+    const mTotLbl = app.lang === 'ko' ? `총 ${totalMeals}식` : `Total ${totalMeals}`;
+    mealWrap.innerHTML = totalMeals > 0
+      ? `<div class="meal-strip"><span class="meal-strip-left">🍽️ <span>${esc(mTitle)}</span></span><span class="meal-strip-pills"><span class="badge b-blue">${L('lunch')} ${lunchCnt}${mUnit}</span><span class="badge b-amber">${L('dinner')} ${dinnerCnt}${mUnit}</span><span class="badge b-green">${mTotLbl}</span></span></div>`
+      : '';
+  }
+  animateCountUps_(wkKpiEl, `wk|${nm}|${app.viewYm}|${app.mySub}`);
   document.getElementById('my-wk-cal').innerHTML = dows.map((dw,i)=>`<div class="cal-h ${i===0?'sun':(i===6?'sat':'')}">${dw}</div>`).join('') + cells.join('');
 
   const sd = app.selectedDay, sDow = new Date(yr,mo-1,sd).getDay(), sDs = `${yr}-${String(mo).padStart(2,'0')}-${String(sd).padStart(2,'0')}`;
@@ -7187,6 +8753,10 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('lv-date-end').value = todayIso;
   document.getElementById('lv-date-end').min = todayIso;
   applyLargeTextUI();
+  applyDarkModeUI();
+  initPullToRefresh_();
+  initIdxHistoryGuard_();
+  hydrateMealsFromLocal_();
   initFsSigCanvas();
   addUniRow('위생복 상의');
   const fastBooted = tryFastBootFromLiveCache();
@@ -7211,8 +8781,402 @@ window.addEventListener('DOMContentLoaded', () => {
     dismissSplash();
   }
 });
+
+// ==================== v6.9: WEEKLY CAFETERIA MEAL MENU ENGINE ====================
+let _mealWeekTab = 'THIS';
+let _mealPhotoShown = false;
+
+function getIsoDateOffset_(baseDate, offsetDays) {
+  const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + offsetDays);
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+function getMondayOfWeek_(d) {
+  const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const dow = dt.getDay(); // 0=Sun..6=Sat
+  const diff = (dow === 0 ? -6 : 1 - dow);
+  dt.setDate(dt.getDate() + diff);
+  return dt;
+}
+
+function buildDefault2WeekMeals_() {
+  const mon = getMondayOfWeek_(new Date());
+  const sampleMenus = [
+    { l: '잡곡밥 · 소고기미역국 · 제육볶음 · 계란말이 · 숙주나물 · 배추김치', d: '백미밥 · 순두부찌개 · 고등어무조림 · 어묵볶음 · 콩나물무침 · 깍두기', n: '' },
+    { l: '현미밥 · 김치찌개 · 수제돈까스 · 양배추샐러드 · 마카로니 · 단무지', d: '백미밥 · 어묵국 · 간장닭조림 · 감자채볶음 · 시금치나물 · 배추김치', n: '' },
+    { l: '비빔밥 · 된장국 · 계란후라이 · 군만두 · 열무김치 · 요구르트', d: '잡곡밥 · 육개장 · 동그랑땡전 · 진미채볶음 · 깻잎지 · 배추김치', n: '수요일 특식' },
+    { l: '흑미밥 · 콩나물국 · 춘천닭갈비 · 두부조림 · 오이무침 · 배추김치', d: '백미밥 · 부대찌개 · 생선까스 · 무생채 · 김자반 · 깍두기', n: '' },
+    { l: '백미밥 · 뼈해장국 · 오징어볶음 · 잡채 · 미역줄기볶음 · 배추김치', d: '잡곡밥 · 시래기된장국 · 소불고기 · 연근조림 · 도라지무침 · 김치', n: '' },
+    { l: '백미밥 · 유부장국 · 카레라이스 · 치킨텐더 · 단무지무침 · 배추김치', d: '', n: '토요특근 중식' },
+    // Next week
+    { l: '잡곡밥 · 북어해장국 · 매운돼지갈비찜 · 건파래볶음 · 콩자반 · 배추김치', d: '백미밥 · 김치콩나물국 · 삼치구이 · 메추리알장조림 · 미나리무침 · 깍두기', n: '' },
+    { l: '현미밥 · 쇠고기무국 · 치킨까스 · 쫄면야채무침 · 감자조림 · 배추김치', d: '백미밥 · 미소된장국 · 고추장불고기 · 계란찜 · 상추겉절이 · 배추김치', n: '' },
+    { l: '짜장덮밥 · 짬뽕국 · 탕수육 · 단무지 · 양파절임 · 바나나', d: '잡곡밥 · 설렁탕 · 수육보쌈 · 무말랭이 · 부추무침 · 석박지', n: '중식 데이' },
+    { l: '흑미밥 · 닭곰탕 · 코다리조림 · 비엔나소시지볶음 · 브로콜리 · 김치', d: '백미밥 · 된장찌개 · 제육두루치기 · 김구이 · 콩나물무침 · 배추김치', n: '' },
+    { l: '백미밥 · 감자수제비국 · 함박스테이크 · 크림스프 · 피클 · 깍두기', d: '잡곡밥 · 얼큰동태탕 · 찜닭 · 애호박볶음 · 멸치볶음 · 배추김치', n: '' },
+    { l: '백미밥 · 잔치국수 · 주먹밥 · 김말이튀김 · 배추겉절이', d: '', n: '토요특근 중식' }
+  ];
+  const out = [];
+  for (let w = 0; w < 2; w++) {
+    for (let i = 0; i < 6; i++) {
+      const m = sampleMenus[w * 6 + i];
+      out.push({ date: getIsoDateOffset_(mon, w * 7 + i), lunch: m.l, dinner: m.d, note: m.n });
+    }
+  }
+  return out;
+}
+
+function hydrateMealsFromLocal_() {
+  try {
+    const raw = localStorage.getItem(KEY_MEALS);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if ((!app.data.meals || !app.data.meals.length) && Array.isArray(saved.meals) && saved.meals.length) {
+        app.data.meals = saved.meals;
+      }
+      if (!app.data.mealMeta && saved.mealMeta) app.data.mealMeta = saved.mealMeta;
+      if (!app.data.mealLikes || !Object.keys(app.data.mealLikes).length) app.data.mealLikes = saved.mealLikes || {};
+      if (!app.data.mealDinners || !Object.keys(app.data.mealDinners).length) app.data.mealDinners = saved.mealDinners || {};
+    }
+  } catch (e) {}
+  if (!Array.isArray(app.data.meals) || !app.data.meals.length) {
+    app.data.meals = buildDefault2WeekMeals_();
+  }
+  if (!app.data.mealMeta) app.data.mealMeta = { photoUrl: '', updatedAt: '' };
+  if (!app.data.mealLikes) app.data.mealLikes = {};
+  if (!app.data.mealDinners) app.data.mealDinners = {};
+}
+
+function saveMealsLocal_() {
+  try {
+    localStorage.setItem(KEY_MEALS, JSON.stringify({
+      meals: app.data.meals || [],
+      mealMeta: app.data.mealMeta || { photoUrl: '', updatedAt: '' },
+      mealLikes: app.data.mealLikes || {},
+      mealDinners: app.data.mealDinners || {}
+    }));
+  } catch (e) {}
+}
+
+function detectMealDietBadges_(menuStr) {
+  const s = String(menuStr || '');
+  if (!s) return [];
+  const badges = [];
+  const lbl = {
+    ko: { pork:'돼지', beef:'소고기', chicken:'닭', fish:'생선' },
+    en: { pork:'Pork', beef:'Beef', chicken:'Chicken', fish:'Fish' },
+    ne: { pork:'सुँगुर (Pork)', beef:'गाई/भैंसी (Beef)', chicken:'कुखुरा', fish:'माछा' },
+    vi: { pork:'Thịt heo', beef:'Thịt bò', chicken:'Thịt gà', fish:'Cá/Hải sản' }
+  }[app.lang] || { pork:'돼지', beef:'소고기', chicken:'닭', fish:'생선' };
+
+  if (/(돼지|제육|삼겹|돈까스|돈가스|수육|보쌈|목살|항정|순대|스팸|소시지|베이컨|부대찌개|감자탕|뼈해장국|탕수육|짜글이|두루치기|돈육|등뼈|함박)/.test(s)) {
+    badges.push({ cls: 'pork', txt: '🐷 ' + lbl.pork });
+  }
+  if (/(소고기|쇠고기|불고기|소불고기|갈비|육개장|설렁탕|곰탕|장조림|차돌|한우|우육)/.test(s)) {
+    badges.push({ cls: 'beef', txt: '🐮 ' + lbl.beef });
+  }
+  if (/(닭|치킨|삼계탕|찜닭|백숙|닭갈비|닭볶음탕|닭곰탕|닭강정)/.test(s)) {
+    badges.push({ cls: 'chicken', txt: '🐔 ' + lbl.chicken });
+  }
+  if (/(고등어|갈치|삼치|꽁치|오징어|낙지|쭈꾸미|새우|어묵|생선|동태|명태|북어|조기|가자미|해물|꽃게|코다리|멸치|미역)/.test(s)) {
+    badges.push({ cls: 'fish', txt: '🐟 ' + lbl.fish });
+  }
+  return badges;
+}
+
+function getMealActorId_() {
+  if (app.user) return app.user;
+  let gid = localStorage.getItem('taerim_hr_guest_meal_id');
+  if (!gid) {
+    gid = '손님_' + Math.random().toString(36).slice(2, 7);
+    try { localStorage.setItem('taerim_hr_guest_meal_id', gid); } catch (e) {}
+  }
+  return gid;
+}
+
+function getMealUiText_() {
+  return {
+    ko: {
+      lunch:'오늘 중식', dinner:'오늘 석식', lunchS:'중식', dinnerS:'석식',
+      weeklyBtn:'주간 식단', thisWk:'이번 주', nextWk:'다음 주', today:'오늘',
+      noMealToday:'오늘 등록된 식단이 없습니다 · 눌러서 주간 식단 확인',
+      noMealWeek:'등록된 식단이 없습니다.',
+      like:'좋아요', dinnerChk:'석식 먹을게요', dinnerChkOn:'석식 신청됨',
+      dinnerCnt:'석식 {n}명', photoBtn:'원본 사진', photoHide:'사진 닫기',
+      dows:['일','월','화','수','목','금','토'],
+      dinnerSaved:'석식 수요에 반영되었습니다', dinnerCancelled:'석식 신청이 취소되었습니다'
+    },
+    en: {
+      lunch:'Today Lunch', dinner:'Today Dinner', lunchS:'Lunch', dinnerS:'Dinner',
+      weeklyBtn:'Weekly', thisWk:'This Week', nextWk:'Next Week', today:'TODAY',
+      noMealToday:'No menu today · Tap for weekly menu',
+      noMealWeek:'No menu scheduled for this week.',
+      like:'Like', dinnerChk:'Eating Dinner', dinnerChkOn:'Dinner Checked',
+      dinnerCnt:'Dinner {n}', photoBtn:'Menu Photo', photoHide:'Hide Photo',
+      dows:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+      dinnerSaved:'Checked in for dinner', dinnerCancelled:'Dinner check-in cancelled'
+    },
+    ne: {
+      lunch:'आजको दिउँसो खाना', dinner:'आजको बेलुका खाना', lunchS:'दिउँसो', dinnerS:'बेलुका',
+      weeklyBtn:'साप्ताहिक', thisWk:'यो हप्ता', nextWk:'अर्को हप्ता', today:'आज',
+      noMealToday:'आज खाना तालिका छैन · साप्ताहिक हेर्नुहोस्',
+      noMealWeek:'यो हप्ताको खाना तालिका दर्ता छैन।',
+      like:'मन पर्यो', dinnerChk:'बेलुका खान्छु', dinnerChkOn:'दर्ता भयो',
+      dinnerCnt:'बेलुका {n} जना', photoBtn:'फोटो हेर्नुहोस्', photoHide:'फोटो बन्द',
+      dows:['आइत','सोम','मंगल','बुध','बिहि','शुक्र','शनि'],
+      dinnerSaved:'बेलुकाको खानामा दर्ता भयो', dinnerCancelled:'दर्ता रद्द गरियो'
+    },
+    vi: {
+      lunch:'Bữa trưa hôm nay', dinner:'Bữa tối hôm nay', lunchS:'Bữa trưa', dinnerS:'Bữa tối',
+      weeklyBtn:'Cả tuần', thisWk:'Tuần này', nextWk:'Tuần sau', today:'Hôm nay',
+      noMealToday:'Chưa có thực đơn hôm nay · Chạm xem cả tuần',
+      noMealWeek:'Chưa có thực đơn cho tuần này.',
+      like:'Thích', dinnerChk:'Tôi ăn tối', dinnerChkOn:'Đã đăng ký tối',
+      dinnerCnt:'Ăn tối {n}', photoBtn:'Ảnh gốc', photoHide:'Đóng ảnh',
+      dows:['CN','T2','T3','T4','T5','T6','T7'],
+      dinnerSaved:'Đã đăng ký suất ăn tối', dinnerCancelled:'Đã hủy đăng ký ăn tối'
+    }
+  }[app.lang] || {
+    lunch:'오늘 중식', dinner:'오늘 석식', lunchS:'중식', dinnerS:'석식',
+    weeklyBtn:'주간 식단', thisWk:'이번 주', nextWk:'다음 주', today:'오늘',
+    noMealToday:'오늘 등록된 식단이 없습니다 · 눌러서 주간 식단 확인',
+    noMealWeek:'등록된 식단이 없습니다.', like:'좋아요', dinnerChk:'석식 먹을게요', dinnerChkOn:'석식 신청됨',
+    dinnerCnt:'석식 {n}명', photoBtn:'원본 사진', photoHide:'사진 닫기',
+    dows:['일','월','화','수','목','금','토'], dinnerSaved:'석식 신청됨', dinnerCancelled:'석식 취소됨'
+  };
+}
+
+function renderHomeMealCard_() {
+  const wrap = document.getElementById('home-meal-wrap');
+  if (!wrap) return;
+  hydrateMealsFromLocal_();
+  const mt = getMealUiText_();
+  const now = new Date();
+  const todayIso = getIsoDateOffset_(now, 0);
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const preferDinner = mins >= (13 * 60 + 30);
+
+  let rec = (app.data.meals || []).find(m => m.date === todayIso);
+  let dateTag = '';
+  if (!rec) {
+    // If weekend/off-day without today's menu, preview the next upcoming meal date
+    const upcoming = (app.data.meals || []).filter(m => m.date >= todayIso && (m.lunch || m.dinner)).sort((a,b) => a.date.localeCompare(b.date));
+    if (upcoming.length) {
+      rec = upcoming[0];
+      const dt = new Date(rec.date + 'T00:00:00');
+      dateTag = `${dt.getMonth()+1}/${dt.getDate()}(${mt.dows[dt.getDay()]}) `;
+    }
+  }
+
+  let isDinnerSlot = false;
+  let menuStr = '';
+  if (rec) {
+    if (!dateTag && preferDinner && rec.dinner) {
+      isDinnerSlot = true;
+      menuStr = rec.dinner;
+    } else if (rec.lunch) {
+      menuStr = rec.lunch;
+    } else if (rec.dinner) {
+      isDinnerSlot = true;
+      menuStr = rec.dinner;
+    }
+  }
+
+  const slotLabel = dateTag
+    ? `${dateTag}${isDinnerSlot ? mt.dinnerS : mt.lunchS}`
+    : (isDinnerSlot ? mt.dinner : mt.lunch);
+  const badges = detectMealDietBadges_(menuStr);
+  const badgeHtml = badges.slice(0, 3).map(b => `<span class="meal-diet-pill ${b.cls}">${esc(b.txt)}</span>`).join('');
+
+  wrap.innerHTML = `
+    <button type="button" class="meal-home-card tap" onclick="openMealsModal()">
+      <div class="meal-home-ic">${isDinnerSlot ? '🍲' : '🍱'}</div>
+      <div class="meal-home-body">
+        <div class="meal-home-top">
+          <span class="meal-slot-badge ${isDinnerSlot ? 'dinner' : ''}">${esc(slotLabel)}</span>
+          <span class="meal-diet-tags">${badgeHtml}</span>
+        </div>
+        <div class="meal-home-menu">${menuStr ? esc(menuStr) : esc(mt.noMealToday)}</div>
+      </div>
+      <span class="meal-home-cta"><span>${esc(mt.weeklyBtn)}</span><i data-lucide="chevron-right"></i></span>
+    </button>
+  `;
+  if (window.lucide) lucide.createIcons();
+}
+
+function openMealsModal() {
+  hydrateMealsFromLocal_();
+  _mealWeekTab = 'THIS';
+  _mealPhotoShown = false;
+  renderMealsModalBody_();
+  openModal('modal-meals');
+  setTimeout(() => {
+    const tEl = document.querySelector('#mm-body .meal-day-card.is-today');
+    if (tEl) tEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 160);
+}
+
+function switchMealWeek(tab) {
+  _mealWeekTab = tab === 'NEXT' ? 'NEXT' : 'THIS';
+  renderMealsModalBody_();
+}
+
+function toggleMealPhotoView_() {
+  _mealPhotoShown = !_mealPhotoShown;
+  renderMealsModalBody_();
+}
+
+function toggleMealLike_(dateIso) {
+  hydrateMealsFromLocal_();
+  const actor = getMealActorId_();
+  if (!Array.isArray(app.data.mealLikes[dateIso])) app.data.mealLikes[dateIso] = [];
+  const arr = app.data.mealLikes[dateIso];
+  const idx = arr.indexOf(actor);
+  const liked = idx < 0;
+  if (liked) arr.push(actor);
+  else arr.splice(idx, 1);
+  saveMealsLocal_();
+  hapticTap_(12);
+  postToServer({ action: 'TOGGLE_MEAL_LIKE', date: dateIso, user: actor, liked });
+  renderMealsModalBody_();
+}
+
+function toggleMealDinner_(dateIso) {
+  hydrateMealsFromLocal_();
+  const actor = getMealActorId_();
+  const mt = getMealUiText_();
+  if (!Array.isArray(app.data.mealDinners[dateIso])) app.data.mealDinners[dateIso] = [];
+  const arr = app.data.mealDinners[dateIso];
+  const idx = arr.indexOf(actor);
+  const joining = idx < 0;
+  if (joining) arr.push(actor);
+  else arr.splice(idx, 1);
+  saveMealsLocal_();
+  hapticTap_(14);
+  postToServer({ action: 'TOGGLE_MEAL_DINNER', date: dateIso, user: actor, joining });
+  renderMealsModalBody_();
+  showToast(joining ? mt.dinnerSaved : mt.dinnerCancelled);
+}
+
+function renderMealsModalBody_() {
+  const mt = getMealUiText_();
+  const now = new Date();
+  const todayIso = getIsoDateOffset_(now, 0);
+  const thisMon = getMondayOfWeek_(now);
+  const startMon = _mealWeekTab === 'NEXT'
+    ? new Date(thisMon.getFullYear(), thisMon.getMonth(), thisMon.getDate() + 7)
+    : thisMon;
+  const startIso = getIsoDateOffset_(startMon, 0);
+  const endIso = getIsoDateOffset_(startMon, 6);
+
+  document.getElementById('mm-lbl-this').textContent = mt.thisWk;
+  document.getElementById('mm-lbl-next').textContent = mt.nextWk;
+  const seg = document.getElementById('mm-week-seg');
+  if (seg) seg.classList.toggle('right', _mealWeekTab === 'NEXT');
+  document.getElementById('mm-btn-this').classList.toggle('active', _mealWeekTab === 'THIS');
+  document.getElementById('mm-btn-next').classList.toggle('active', _mealWeekTab === 'NEXT');
+
+  const weekMeals = (app.data.meals || [])
+    .filter(m => m.date >= startIso && m.date <= endIso && (m.lunch || m.dinner))
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  const rangeLbl = `${startIso.slice(5).replace('-', '/')} ~ ${endIso.slice(5).replace('-', '/')}`;
+  const photoUrl = normalizeNoticeImgUrl_(app.data.mealMeta && app.data.mealMeta.photoUrl);
+  const toolbar = document.getElementById('mm-toolbar');
+  toolbar.innerHTML = `
+    <span style="font-size:12px; font-weight:700; color:var(--ink-3);">📅 ${esc(rangeLbl)}</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      ${photoUrl ? `<button type="button" class="btn btn-soft btn-sm tap" style="padding:5px 10px; font-size:11.5px;" onclick="toggleMealPhotoView_()">📷 ${esc(_mealPhotoShown ? mt.photoHide : mt.photoBtn)}</button>` : ''}
+    </div>
+  `;
+
+  const pWrap = document.getElementById('mm-photo-wrap');
+  if (photoUrl && _mealPhotoShown) {
+    pWrap.style.display = 'block';
+    pWrap.innerHTML = `<img src="${esc(photoUrl)}" alt="식단표 원본" style="width:100%; border-radius:14px; border:1px solid var(--line); background:var(--bg);">`;
+  } else {
+    pWrap.style.display = 'none';
+    pWrap.innerHTML = '';
+  }
+
+  // Inline 4-language translate bar for foreign workers
+  const trWrap = document.getElementById('mm-tr-wrap');
+  if (trWrap) {
+    const fullText = weekMeals.map(m => {
+      const dt = new Date(m.date + 'T00:00:00');
+      const dStr = `${dt.getMonth()+1}/${dt.getDate()}(${mt.dows[dt.getDay()]})`;
+      return `[${dStr}] 중식: ${m.lunch || '-'} / 석식: ${m.dinner || '-'}`;
+    }).join('
+');
+    trWrap.innerHTML = buildTranslateBarHTML_('mm-tr-res', fullText, false);
+  }
+
+  const body = document.getElementById('mm-body');
+  if (!weekMeals.length) {
+    body.innerHTML = `<div style="text-align:center; padding:32px 12px; color:var(--ink-3); font-size:13.5px;">${esc(mt.noMealWeek)}</div>`;
+    return;
+  }
+
+  const actor = getMealActorId_();
+  body.innerHTML = weekMeals.map(m => {
+    const dt = new Date(m.date + 'T00:00:00');
+    const isToday = (m.date === todayIso);
+    const dow = dt.getDay();
+    const dowCol = dow === 0 ? 'var(--red)' : (dow === 6 ? 'var(--primary)' : 'var(--ink)');
+    const lBadges = detectMealDietBadges_(m.lunch);
+    const dBadges = detectMealDietBadges_(m.dinner);
+    const likes = Array.isArray(app.data.mealLikes[m.date]) ? app.data.mealLikes[m.date] : [];
+    const dinners = Array.isArray(app.data.mealDinners[m.date]) ? app.data.mealDinners[m.date] : [];
+    const isLiked = likes.includes(actor);
+    const isDining = dinners.includes(actor);
+    const canCheckDinner = Boolean(m.dinner && m.date >= todayIso);
+
+    return `
+      <div class="meal-day-card ${isToday ? 'is-today' : ''}">
+        <div class="meal-day-head">
+          <div class="meal-day-date" style="color:${dowCol};">
+            <span>${dt.getMonth()+1}월 ${dt.getDate()}일 (${esc(mt.dows[dow])})</span>
+            ${isToday ? `<span class="badge b-blue">${esc(mt.today)}</span>` : ''}
+            ${m.note ? `<span class="badge b-amber">${esc(m.note)}</span>` : ''}
+          </div>
+          ${dinners.length ? `<span class="badge b-green">${esc(mt.dinnerCnt.replace('{n}', dinners.length))}</span>` : ''}
+        </div>
+        <div class="meal-grid-2">
+          <div class="meal-slot-box">
+            <div class="meal-slot-head">
+              <span>☀️ ${esc(mt.lunchS)}</span>
+              <span class="meal-diet-tags">${lBadges.map(b => `<span class="meal-diet-pill ${b.cls}">${esc(b.txt)}</span>`).join('')}</span>
+            </div>
+            <div class="meal-slot-items">${m.lunch ? esc(m.lunch) : '<span style="color:var(--ink-4);">-</span>'}</div>
+          </div>
+          <div class="meal-slot-box">
+            <div class="meal-slot-head">
+              <span>🌙 ${esc(mt.dinnerS)}</span>
+              <span class="meal-diet-tags">${dBadges.map(b => `<span class="meal-diet-pill ${b.cls}">${esc(b.txt)}</span>`).join('')}</span>
+            </div>
+            <div class="meal-slot-items">${m.dinner ? esc(m.dinner) : '<span style="color:var(--ink-4);">-</span>'}</div>
+          </div>
+        </div>
+        <div class="meal-day-foot">
+          <button type="button" class="meal-act-btn tap ${isLiked ? 'liked' : ''}" onclick="toggleMealLike_('${esc(m.date)}')">
+            <span>👍</span><span>${esc(mt.like)}</span><b>${likes.length}</b>
+          </button>
+          ${canCheckDinner ? `
+            <button type="button" class="meal-act-btn tap ${isDining ? 'dining' : ''}" onclick="toggleMealDinner_('${esc(m.date)}')">
+              <span>🍽</span><span>${esc(isDining ? mt.dinnerChkOn : mt.dinnerChk)}</span>
+            </button>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+  if (window.lucide) lucide.createIcons();
+}
+
+
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v6.5-step2 -->
+<!-- taerim-hr-export-v6.9-meals -->
