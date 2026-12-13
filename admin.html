@@ -10228,6 +10228,7 @@ function handleExcelUpload(event) {
         }
       }
 
+      const numVal = v => (typeof v === 'number' && !isNaN(v)) ? v : ((typeof v === 'string' && v.trim() !== '' && !isNaN(Number(v))) ? Number(v) : 0);
       const auxMap = {};
       let maxCalcDay = 0;
       if (hasCalc) {
@@ -10241,7 +10242,8 @@ function handleExcelUpload(event) {
           auxMap[String(r[1]).trim() + '|' + parts[2]] = {
             inS: fmtExcelTime(r[6]), outS: fmtExcelTime(r[7]),
             l: Number(r[22]||0) > 0 ? 1 : 0, dn: Number(r[23]||0) > 0 ? 1 : 0,
-            st: String(r[19]||'').trim()
+            st: String(r[19]||'').trim(),
+            calcTot: numVal(r[13])
           };
         }
       }
@@ -10251,7 +10253,6 @@ function handleExcelUpload(event) {
       const isCurMo = (yr === nowD.getFullYear() && mo === nowD.getMonth() + 1);
       const maxClosingDay = maxCalcDay > 0 ? maxCalcDay : (isCurMo ? Math.min(daysInMo, nowD.getDate()) : daysInMo);
       const records = {};
-      const numVal = v => (typeof v === 'number' && !isNaN(v)) ? v : ((typeof v === 'string' && v.trim() !== '' && !isNaN(Number(v))) ? Number(v) : 0);
       const cleanNote = v => { if (v==null || v===false || v===true) return ''; const s=String(v).trim(); return (!s || s.toUpperCase()==='FALSE' || s.toUpperCase()==='TRUE') ? '' : s; };
       const isOffDay = (d, nt) => {
         const dow = new Date(yr, mo-1, d).getDay();
@@ -10260,31 +10261,61 @@ function handleExcelUpload(event) {
         return dow===0 || dow===6 || Boolean(holidays[ds]);
       };
 
-      let ilboCnt = 0, mgrCnt = 0;
+      let ilboCnt = 0, mgrCnt = 0, nightCnt = 0;
 
       if (hasIlbo) {
         const rowsI = XLSX.utils.sheet_to_json(wb.Sheets['근태일보'], { header: 1, defval: '' });
         for (let i = 5; i < rowsI.length - 5; i++) {
           const r0 = rowsI[i]; if (!r0 || String(r0[2]||'').trim() !== '정상근무') continue;
-          const r1 = rowsI[i+1]||[], r2 = rowsI[i+2]||[], r4 = rowsI[i+4]||[], r5 = rowsI[i+5]||[];
+          const r1 = rowsI[i+1]||[], r2 = rowsI[i+2]||[], r3 = rowsI[i+3]||[], r4 = rowsI[i+4]||[], r5 = rowsI[i+5]||[];
           const nm = String(r2[1]||'').trim();
           if (!nm || ['테스트','이름','0'].includes(nm)) continue;
           ilboCnt++;
           const empRecs = [];
           for (let d = 1; d <= daysInMo; d++) {
             const c = 2 + d;
-            const norm = numVal(r0[c]), ot = numVal(r1[c]), nt = cleanNote(r2[c]), hol = numVal(r4[c]), hol2 = numVal(r5[c]);
-            const off = isOffDay(d, nt), a = auxMap[nm+'|'+d] || { inS:'', outS:'', l:0, dn:0, st:'' };
+            const norm = numVal(r0[c]), ot = numVal(r1[c]), nt = cleanNote(r2[c]), night = numVal(r3[c]), hol = numVal(r4[c]), hol2 = numVal(r5[c]);
+            const off = isOffDay(d, nt), a = auxMap[nm+'|'+d] || { inS:'', outS:'', l:0, dn:0, st:'', calcTot:0 };
             let lv = nt==='연차' ? 8 : (nt.includes('반반차') ? 2 : (nt.includes('반차') ? 4 : 0));
-            let tot = 0, std = 8, otEff = 0;
+            let tot = 0, std = 8, otEff = 0, nAdd = 0;
+            const calcNightAdd = (baseW, otW) => {
+              if (night <= 0) return 0;
+              return (otW > 0 || !a.calcTot) ? night : Math.min(night, Math.max(0, round2(a.calcTot - baseW)));
+            };
             if (d > maxClosingDay && !lv && !nt) { continue; }
-            if (off) { tot = d > maxClosingDay ? 0 : round2(hol+hol2); std = d > maxClosingDay ? 0 : round2(hol); otEff = d > maxClosingDay ? 0 : round2(hol2); }
-            else if (['연차','경조','결근','휴직','퇴사'].includes(nt)) { tot=0; std=8; otEff=0; }
-            else if (nt==='무급') { tot = norm>0?round2(norm+ot):0; std=norm>0?round2(norm):8; otEff=norm>0?round2(ot):0; }
-            else if (nt.includes('반반차')) { tot = round2(Math.max(0, norm>6?norm-2:norm)+ot); otEff=round2(ot); }
-            else if (nt.includes('반차')) { tot = round2(Math.max(0, norm>4?norm-4:norm)+ot); otEff=round2(ot); }
+            if (off) {
+              nAdd = d > maxClosingDay ? 0 : calcNightAdd(hol, hol2);
+              tot = d > maxClosingDay ? 0 : round2(hol + hol2 + nAdd);
+              std = d > maxClosingDay ? 0 : round2(hol);
+              otEff = d > maxClosingDay ? 0 : round2(hol2 + nAdd);
+            }
+            else if (['연차','경조','결근','휴직','퇴사','입사전'].includes(nt)) { tot=0; std=8; otEff=0; }
+            else if (nt==='무급') {
+              nAdd = norm>0 ? calcNightAdd(norm, ot) : 0;
+              tot = norm>0 ? round2(norm + ot + nAdd) : 0;
+              std = norm>0 ? round2(norm) : 8;
+              otEff = norm>0 ? round2(ot + nAdd) : 0;
+            }
+            else if (nt.includes('반반차')) {
+              const base = Math.max(0, norm>6?norm-2:norm);
+              nAdd = calcNightAdd(base, ot);
+              tot = round2(base + ot + nAdd);
+              otEff = round2(ot + nAdd);
+            }
+            else if (nt.includes('반차')) {
+              const base = Math.max(0, norm>4?norm-4:norm);
+              nAdd = calcNightAdd(base, ot);
+              tot = round2(base + ot + nAdd);
+              otEff = round2(ot + nAdd);
+            }
             else if (d > maxClosingDay) { tot = 0; std = 8; otEff = 0; }
-            else { tot = round2(norm+ot); std = round2(norm>0?norm:8); otEff = round2(ot); }
+            else {
+              nAdd = calcNightAdd(norm, ot);
+              tot = round2(norm + ot + nAdd);
+              std = round2(norm>0?norm:8);
+              otEff = round2(ot + nAdd);
+            }
+            if (nAdd > 0) nightCnt++;
             const noteOut = ['','주휴','유급','연차','반차','반반차'].includes(nt) ? '' : nt;
             let stOut = tot>0 ? (a.st&&a.st.includes('미태그') ? '일보수기반영' : ((!a.inS&&!a.outS)?'일보반영':(a.st||'정상'))) : ((!lv&&!noteOut&&!off)?a.st:'');
             if (tot>0 || lv>0 || noteOut || a.inS || a.outS || a.l || a.dn) {
@@ -10307,12 +10338,12 @@ function handleExcelUpload(event) {
           for (let d = 1; d <= daysInMo; d++) {
             const c = 2 + d;
             const norm = numVal(r0[c]), ot = numVal(r2[c]), nt = cleanNote(r3[c]);
-            const off = isOffDay(d, nt), a = auxMap[nm+'|'+d] || { inS:'', outS:'', l:0, dn:0, st:'' };
+            const off = isOffDay(d, nt), a = auxMap[nm+'|'+d] || { inS:'', outS:'', l:0, dn:0, st:'', calcTot:0 };
             let lv = nt==='연차' ? 8 : (nt.includes('반반차') ? 2 : (nt.includes('반차') ? 4 : 0));
             let tot = 0, std = 8, otEff = 0;
             if (d > maxClosingDay && !lv && !nt) { continue; }
             if (off) { tot = d > maxClosingDay ? 0 : round2(ot); std = 0; otEff = d > maxClosingDay ? 0 : round2(ot); }
-            else if (['연차','경조','결근','휴직','퇴사'].includes(nt)) { tot=0; std=8; otEff=0; }
+            else if (['연차','경조','결근','휴직','퇴사','입사전'].includes(nt)) { tot=0; std=8; otEff=0; }
             else if (nt.includes('반반차')) { tot = round2(Math.max(0, norm>6?norm-2:norm)+ot); otEff=round2(ot); }
             else if (nt.includes('반차')) { tot = round2(Math.max(0, norm>4?norm-4:norm)+ot); otEff=round2(ot); }
             else if (d > maxClosingDay) { tot = 0; std = 8; otEff = 0; }
@@ -10347,7 +10378,7 @@ function handleExcelUpload(event) {
       renderAdminConsole();
       const box = document.getElementById('excel-result-box');
       box.style.display = 'block';
-      box.textContent = `업로드 완료: [${file.name}] — ${yr}년 ${mo}월 · 근태일보(${ilboCnt}명) + 관리직(${mgrCnt}명) 총 ${Object.keys(records).length}명 반영${addedHolCnt > 0 ? ` · 엑셀 공휴일 ${addedHolCnt}일 추가 병합` : ''}  · 누적보관 시트 즉시 복사${overflowYms.length ? ` · 메인 초과월(${overflowYms.join(', ')}) 정리` : ` · 메인 ${keepN}개 월 자동 유지`})`;
+      box.textContent = `업로드 완료: [${file.name}] — ${yr}년 ${mo}월 · 근태일보(${ilboCnt}명) + 관리직(${mgrCnt}명) 총 ${Object.keys(records).length}명 반영${nightCnt > 0 ? ` · 야간근무 ${nightCnt}건 합산` : ''}${addedHolCnt > 0 ? ` · 엑셀 공휴일 ${addedHolCnt}일 추가 병합` : ''} · 누적보관 시트 즉시 복사${overflowYms.length ? ` · 메인 초과월(${overflowYms.join(', ')}) 정리` : ` · 메인 ${keepN}개 월 자동 유지`})`;
       showSuccessBurst_(`근태 엑셀 업로드 완료`, `${yr}년 ${mo}월 · 총 ${Object.keys(records).length}명 반영`);
       event.target.value = '';
     } catch (err) {
