@@ -2944,6 +2944,113 @@
   body.dark-mode .ra-banner.ok { background: #0E2925; border-color: #065F46; }
   body.dark-mode .ra-banner.empty { background: #111A2E; border-color: #2A3B58; }
 
+
+  /* ==================== v7.7: MEAL 30-MIN (점심30분 / 저녁30분) MANAGEMENT ==================== */
+  .m30-banner {
+    width: 100%;
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    border: 1.5px solid #FDBA74;
+    background: linear-gradient(135deg, #FFF7ED 0%, #FFFBEB 100%);
+    box-shadow: 0 5px 18px rgba(234, 88, 12, 0.1);
+  }
+  .m30-banner:hover { border-color: #EA580C; box-shadow: 0 8px 22px rgba(234, 88, 12, 0.16); }
+  .m30-banner-ic {
+    width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+    background: linear-gradient(145deg, #FB923C, #EA580C); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 19px;
+  }
+  .m30-banner-cta {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 8px 13px; border-radius: 10px;
+    background: #EA580C; color: #FFFFFF;
+    font-size: 12.5px; font-weight: 800; flex-shrink: 0;
+  }
+  .am30-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .am30-type-btn {
+    border: 2px solid var(--line-strong);
+    border-radius: 13px;
+    padding: 12px 10px;
+    background: var(--surface);
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .am30-type-btn.active {
+    border-color: #EA580C;
+    background: #FFF7ED;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.18);
+  }
+  .am30-type-btn .t { font-size: 14.5px; font-weight: 800; color: var(--ink); }
+  .am30-type-btn.active .t { color: #C2410C; }
+  .am30-type-btn .s { font-size: 11.5px; color: var(--ink-3); font-weight: 600; margin-top: 2px; }
+  .am30-late-box {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 13px;
+    background: #FFFBEB;
+    border: 1.5px solid #F59E0B;
+  }
+  .am30-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    max-height: 270px;
+    overflow-y: auto;
+    padding: 8px;
+    border-radius: 13px;
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 640px) { .am30-grid { grid-template-columns: repeat(2, 1fr); } }
+  .am30-tile {
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    border-radius: 11px;
+    padding: 9px 8px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: all 0.14s ease;
+  }
+  .am30-tile.sel {
+    border-color: #EA580C;
+    background: #FFF7ED;
+    box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.2);
+  }
+  .am30-tile.sel .nm { color: #C2410C; }
+  .am30-tile.done {
+    border-style: dashed;
+    border-color: var(--green);
+    background: var(--green-soft);
+    opacity: 0.72;
+    cursor: default;
+  }
+  .am30-tile .nm { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+  .am30-tile .sub { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+  body.dark-mode .m30-banner { background: #2A1B12; border-color: #C2410C; }
+  body.dark-mode .am30-type-btn { background: #17233B; border-color: #2A3B58; }
+  body.dark-mode .am30-type-btn.active { background: rgba(234, 88, 12, 0.24); border-color: #FB923C; }
+  body.dark-mode .am30-type-btn.active .t { color: #FDBA74; }
+  body.dark-mode .am30-tile { background: #111A2E; border-color: #2A3B58; }
+  body.dark-mode .am30-tile.sel { background: rgba(234, 88, 12, 0.24); border-color: #FB923C; }
+  body.dark-mode .am30-tile.sel .nm { color: #FDBA74; }
+
 </style>
 </head>
 <body class="adm-splash-active sync-booting">
@@ -3134,6 +3241,9 @@
           <button type="button" class="glass-action-btn tap tap-light" onclick="openBulkLeaveModal()" style="background:rgba(255,255,255,0.26); border-color:rgba(255,255,255,0.5);">
             <i data-lucide="zap"></i><span>빠른 일괄 연차</span>
           </button>
+          <button type="button" class="glass-action-btn tap tap-light" onclick="openAdmMeal30Modal()">
+            <i data-lucide="timer"></i><span>식사 30분 신청</span>
+          </button>
           <button type="button" class="glass-action-btn tap tap-light" onclick="openProxyLeaveModal()">
             <i data-lucide="phone-call"></i><span>1명 상세 등록</span>
           </button>
@@ -3175,6 +3285,9 @@
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="btn btn-navy btn-sm tap tap-light" onclick="openBulkLeaveModal()">
             <i data-lucide="zap"></i><span>빠른 일괄 연차</span>
+          </button>
+          <button type="button" class="btn btn-amber-soft btn-sm tap" onclick="openAdmMeal30Modal()">
+            <i data-lucide="timer"></i><span>식사 30분 신청</span>
           </button>
           <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openProxyLeaveModal()">
             <i data-lucide="phone-call"></i><span>연차 대리 등록</span>
@@ -3257,6 +3370,10 @@
       <button type="button" class="sb-item" data-panel="panel-meals" onclick="openPanel('panel-meals', this)">
         <i data-lucide="utensils"></i><span>식단표 관리</span>
       </button>
+      <button type="button" class="sb-item" data-panel="panel-meal30" onclick="openPanel('panel-meal30', this)">
+        <i data-lucide="timer"></i><span>식사 30분 관리</span>
+        <span class="sb-badge" id="sb-m30-badge" style="display:none; background:#EA580C;">0</span>
+      </button>
 
       <div class="sb-group-lbl">시스템</div>
       <button type="button" class="sb-item" data-panel="panel-settings" onclick="openPanel('panel-settings', this)">
@@ -3338,6 +3455,9 @@
               <button type="button" class="glass-action-btn tap tap-light" onclick="openBulkLeaveModal()" style="background:rgba(255,255,255,0.26); border-color:rgba(255,255,255,0.5);">
                 <i data-lucide="zap"></i><span>빠른 일괄 연차</span>
               </button>
+              <button type="button" class="glass-action-btn tap tap-light" onclick="openAdmMeal30Modal()">
+                <i data-lucide="timer"></i><span>식사 30분 신청</span>
+              </button>
               <button type="button" class="glass-action-btn tap tap-light" onclick="openProxyLeaveModal()">
                 <i data-lucide="phone-call"></i><span>연차 대리 등록</span>
               </button>
@@ -3354,6 +3474,7 @@
         <div id="ov-sec-warn"></div>
         <div id="ov-noon-alarm-wrap" class="stagger-item" style="--st:1;"></div>
         <div id="ov-roster-audit-wrap" class="stagger-item" style="--st:1;"></div>
+        <div id="ov-meal30-wrap" class="stagger-item" style="--st:1;"></div>
         <div class="kpi-grid-4 stagger-item" id="ov-kpis" style="--st:1;"></div>
 
         <!-- Executive Operations Row: Factory Attendance + 52h Overtime Risk Monitor -->
@@ -3790,6 +3911,79 @@
                 </tr>
               </thead>
               <tbody id="meal-adm-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PANEL 7-C: MEAL 30-MIN MANAGEMENT (v7.7) ==================== -->
+      <section id="panel-meal30" class="panel">
+        <div class="kpi-grid-4" id="m30-adm-kpis"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><i data-lucide="timer"></i><span>점심 · 저녁 30분 식사 신청 관리</span><span class="badge b-amber" id="m30-adm-badge">확인 전용 · 서명없음</span></div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openAdmMeal30Modal()">
+                <i data-lucide="users"></i><span>팀별 일괄 신청</span>
+              </button>
+              <button type="button" class="btn btn-navy btn-sm tap tap-light" onclick="copyMeal30ForExcel('UNSYNCED')" title="엑셀 [수기] 시트 빈 행 A열에 바로 Ctrl+V (G열=점심30, H열=저녁30 자동 입력)">
+                <i data-lucide="clipboard-copy"></i><span>미반영 엑셀 수기복사 (A~J열)</span>
+              </button>
+              <button type="button" class="btn btn-soft btn-sm tap" onclick="copyMeal30ForExcel('FILTERED')">
+                <i data-lucide="copy"></i><span>현재목록 수기복사</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-sm tap" onclick="copyMeal30NamesOnly()">
+                <i data-lucide="user-check"></i><span>이름만 복사</span>
+              </button>
+              <button type="button" class="btn btn-green btn-sm tap tap-light" id="m30-mark-all-btn" onclick="markAllFilteredMeal30Done()">
+                <i data-lucide="check-check"></i><span>미반영 일괄 반영완료</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-sm tap" onclick="exportMeal30CSV()">
+                <i data-lucide="download"></i><span>CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="padding:11px 14px; border-radius:12px; background:var(--surface-sub); border:1px solid var(--line); font-size:12.5px; color:var(--ink-2); margin-bottom:14px; line-height:1.55;">
+            📋 <b>엑셀 <code>수기</code> 시트 붙여넣기 방법:</b> 위 <b>[미반영 엑셀 수기복사 (A~J열)]</b> 클릭 → 근태 엑셀 <code>수기</code> 시트 빈 행의 <b>A열(날짜)에 Ctrl+V</b> 하세요.<br>
+            <span style="color:var(--primary); font-weight:700;">※ 같은 날짜·같은 직원이 점심30분과 저녁30분을 둘 다 신청한 경우 자동으로 1줄(G열=30, H열=30)로 합쳐 복사합니다. (K열 자동키 수식 유지)</span>
+          </div>
+
+          <div class="filter-bar">
+            <div class="chip-row" id="m30-adm-filters">
+              <button type="button" class="chip tap active" data-mf="ALL" onclick="setAdmMeal30Filter('ALL',this)">전체</button>
+              <button type="button" class="chip tap" data-mf="UNSYNCED" onclick="setAdmMeal30Filter('UNSYNCED',this)">엑셀 미반영</button>
+              <button type="button" class="chip tap" data-mf="DONE" onclick="setAdmMeal30Filter('DONE',this)">반영완료</button>
+              <button type="button" class="chip tap" data-mf="점심30분" onclick="setAdmMeal30Filter('점심30분',this)">☀️ 점심 30분</button>
+              <button type="button" class="chip tap" data-mf="저녁30분" onclick="setAdmMeal30Filter('저녁30분',this)">🌙 저녁 30분</button>
+              <button type="button" class="chip tap" data-mf="LATE" onclick="setAdmMeal30Filter('LATE',this)">사후신청(사유)</button>
+            </div>
+            <div style="display:flex; gap:7px; align-items:center; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-xs tap" onclick="setAdmMeal30DateFilter('TODAY')">오늘</button>
+              <button type="button" class="btn btn-outline btn-xs tap" onclick="setAdmMeal30DateFilter('YEST')">어제</button>
+              <button type="button" class="btn btn-ghost btn-xs tap" onclick="setAdmMeal30DateFilter('')">전체날짜</button>
+              <input type="date" id="m30-date-filter" onchange="renderMeal30Panel()" style="width:142px; padding:6px 9px; font-size:12.5px;">
+              <select id="m30-dept-filter" onchange="renderMeal30Panel()" style="width:136px; padding:6px 9px; font-size:12.5px;"></select>
+              <input type="text" id="m30-search" placeholder="이름 · 사유 검색" oninput="_debounceAdm('m30', renderMeal30Panel, 180)" style="width:145px; padding:6px 10px; font-size:12.5px;">
+            </div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>대상일자</th>
+                  <th>부서/반</th>
+                  <th>이름</th>
+                  <th>식사구분</th>
+                  <th style="text-align:left;">사유 (2일 초과 사후신청)</th>
+                  <th>신청자 · 접수일시</th>
+                  <th>엑셀 반영</th>
+                  <th>삭제</th>
+                </tr>
+              </thead>
+              <tbody id="m30-adm-tbody"></tbody>
             </table>
           </div>
         </div>
@@ -5194,6 +5388,83 @@
   </div>
 </div>
 
+<!-- ==================== v7.7: TEAM BATCH 30-MIN MEAL APPLICATION MODAL (ADMIN / LEADER) ==================== -->
+<div class="modal-mask" id="modal-adm-meal30" onclick="if(event.target===this) closeModal('modal-adm-meal30')">
+  <div class="modal-box" style="max-width:680px;">
+    <div class="modal-head" style="margin-bottom:12px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:8px;">
+        <i data-lucide="timer" style="width:19px;height:19px;color:#EA580C;"></i>
+        <span id="am30-modal-title">점심 · 저녁 30분 일괄 신청</span>
+        <span class="badge b-amber">서명 없음</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-adm-meal30')"><i data-lucide="x"></i></button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div id="am30-role-banner" style="padding:10px 13px; border-radius:11px; background:#FFF7ED; border:1px solid #FED7AA; color:#9A3412; font-size:12.5px; font-weight:700;"></div>
+
+      <!-- 1. Meal Type -->
+      <div class="am30-type-grid">
+        <button type="button" class="am30-type-btn tap active" id="am30-btn-lunch" onclick="pickAdmMeal30Type('점심30분')">
+          <div class="t">☀️ 점심 30분 (기본)</div>
+          <div class="s">엑셀 수기 시트 G열 = 30</div>
+        </button>
+        <button type="button" class="am30-type-btn tap" id="am30-btn-dinner" onclick="pickAdmMeal30Type('저녁30분')">
+          <div class="t">🌙 저녁 30분</div>
+          <div class="s">엑셀 수기 시트 H열 = 30</div>
+        </button>
+      </div>
+
+      <!-- 2. Date & Team Selection -->
+      <div class="form-grid-2">
+        <div class="field">
+          <label>대상 날짜 (시간 제한 없음)</label>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="chip tap" data-am30off="-1" onclick="setAdmMeal30QuickDate(-1)">어제</button>
+            <button type="button" class="chip tap active" data-am30off="0" onclick="setAdmMeal30QuickDate(0)">오늘</button>
+            <button type="button" class="chip tap" data-am30off="1" onclick="setAdmMeal30QuickDate(1)">내일</button>
+            <input type="date" id="am30-date" onchange="onAdmMeal30DateChange()" style="flex:1; min-width:136px; padding:7px 10px; font-size:13px;">
+          </div>
+        </div>
+        <div class="field" id="am30-team-wrap">
+          <label id="am30-team-label">팀(부서) 선택 *</label>
+          <select id="am30-team" onchange="onAdmMeal30TeamChange()"></select>
+        </div>
+      </div>
+
+      <!-- 2+ Days Late Reason -->
+      <div class="am30-late-box" id="am30-late-box">
+        <div style="font-size:12.5px; font-weight:800; color:#B45309;">⚠️ 이틀(2일) 이상 지난 날짜입니다. 사후 신청 사유를 입력해 주세요.</div>
+        <div class="chip-row">
+          <button type="button" class="chip tap" onclick="document.getElementById('am30-reason').value='현장 작업 바쁨(사후 누락)'">현장 바쁨</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('am30-reason').value='반장님 취합 전달 지연'">취합 지연</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('am30-reason').value='근태 확인 중 누락 발견'">누락 발견</button>
+        </div>
+        <input type="text" id="am30-reason" placeholder="사후 신청 사유 입력 (필수)">
+      </div>
+
+      <!-- 3. Team Members Tile Picker -->
+      <div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px; flex-wrap:wrap;">
+          <span style="font-size:13px; font-weight:800; color:var(--ink);" id="am30-sel-title">팀을 선택하면 팀원 이름이 표시됩니다</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-outline btn-xs tap" onclick="selectAllAdmMeal30(true)">전체 선택</button>
+            <button type="button" class="btn btn-ghost btn-xs tap" onclick="selectAllAdmMeal30(false)">선택 해제</button>
+          </div>
+        </div>
+        <div class="am30-grid" id="am30-member-grid"></div>
+      </div>
+
+      <div style="display:flex; gap:8px; justify-content:flex-end; padding-top:4px;">
+        <button type="button" class="btn btn-outline tap" onclick="closeModal('modal-adm-meal30')">닫기</button>
+        <button type="button" class="btn btn-primary tap tap-light" id="btn-submit-am30" onclick="submitAdmMeal30()" style="background:#EA580C; min-width:210px;">
+          ☀️ 점심 30분 일괄 신청
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== v6.6: CUSTOM CONFIRM MODAL ==================== -->
 <div class="modal-mask" id="modal-adm-confirm" style="z-index:540;" onclick="if(event.target===this) resolveAdmConfirm_(false)">
   <div class="modal-box" style="max-width:430px;">
@@ -5423,7 +5694,8 @@ function buildDemoData() {
     ],
     attFixes: [
       { id:'AF-261210-001', createdAt:'2026-12-10 09:25', dept:'냉동반', code:'10003', name:'최성호', date:'2026-11-26', fixType:'퇴근누락', reqIn:'07:40', reqOut:'19:00', reason:'단말기 태그 누락', channel:'직원앱', leaderOk:false, leaderAt:'', leaderBy:'', adminOk:false, adminAt:'', note:'' }
-    ]
+    ],
+    meal30s: []
   };
 }
 
@@ -5455,7 +5727,8 @@ function buildEmptyData() {
     trainings: [],
     completions: [],
     overtimeLogs: [],
-    attFixes: []
+    attFixes: [],
+    meal30s: []
   };
 }
 
@@ -5922,6 +6195,8 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       if (j.opsConfig && typeof j.opsConfig === 'object') app.data.opsConfig = j.opsConfig;
       if (Array.isArray(j.opsTickets)) app.data.opsTickets = j.opsTickets;
       if (j.lifeData && typeof j.lifeData === 'object') app.data.lifeData = j.lifeData;
+      if (Array.isArray(j.meal30s)) app.data.meal30s = j.meal30s;
+      hydrateAdmMeal30Local_();
       hydrateAdmMealsFromLocal_();
       hydrateUniformNotes_();
       hydrateRejects_();
@@ -7047,6 +7322,7 @@ const PANEL_TITLES = {
   'panel-suggestions': '익명 건의함',
   'panel-trainings': '안전 · 위생 교육',
   'panel-meals': '식단표 관리',
+  'panel-meal30': '식사 30분 관리',
   'panel-settings': '시스템 설정',
   'panel-labs': '확장 기능 (베타)'
 };
@@ -7212,6 +7488,7 @@ function renderAdminConsole() {
   else if (p === 'panel-suggestions') renderSuggestionsPanel();
   else if (p === 'panel-trainings') renderTrainingsPanel();
   else if (p === 'panel-meals') renderMealsPanel();
+  else if (p === 'panel-meal30') renderMeal30Panel();
   else if (p === 'panel-labs') renderLabsPanel();
   else if (p === 'panel-settings') renderSettingsPanel();
   if (window.lucide) lucide.createIcons();
@@ -7232,6 +7509,10 @@ function updateAdminBadges() {
   const otCnt = anBadge.overCnt + anBadge.dangerCnt + anBadge.warnCnt;
   const ob = document.getElementById('sb-ot-badge');
   if (ob) { ob.style.display = otCnt > 0 ? 'inline-block' : 'none'; ob.textContent = otCnt; }
+
+  const m30Wait = (app.data.meal30s || []).filter(x => !x.excelDone).length;
+  const mb = document.getElementById('sb-m30-badge');
+  if (mb) { mb.style.display = m30Wait > 0 ? 'inline-block' : 'none'; mb.textContent = m30Wait; }
 }
 
 // ==================== 7. OVERVIEW & REQUESTS ====================
@@ -9074,6 +9355,8 @@ function renderOverview() {
   if (ovNoonEl) ovNoonEl.innerHTML = buildNoonAlarmBannerHTML(computeUnexcusedNoonCheck('ALL'), false);
   const ovRaEl = document.getElementById('ov-roster-audit-wrap');
   if (ovRaEl) ovRaEl.innerHTML = buildRosterAuditBannerHTML_();
+  const ovM30El = document.getElementById('ov-meal30-wrap');
+  if (ovM30El) ovM30El.innerHTML = buildMeal30OverviewBannerHTML_();
   renderLeaveReconCard();
   renderComplianceCard();
   const ovKpiEl = document.getElementById('ov-kpis');
@@ -15446,6 +15729,437 @@ function renderRosterAuditModal_() {
     ? sections.join('')
     : '<div style="text-align:center; padding:32px; color:var(--green); font-weight:800; font-size:14px;">✓ 엑셀 [명단]·[휴직자]와 구글 시트 직원명단이 100% 일치합니다!</div>';
   if (window.lucide) lucide.createIcons();
+}
+
+
+// ==================== v7.7: MEAL 30-MIN (점심30분 / 저녁30분) ADMIN & LEADER ENGINE ====================
+const KEY_ADM_MEAL30_LOCAL = 'taerim_hr_v77_meal30_local';
+let _admM30Filter = 'ALL';
+const am30Modal = {
+  mealType: '점심30분',
+  date: '',
+  team: '',
+  selected: new Set()
+};
+
+function admTodayIso_(offDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offDays);
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+function admMeal30DiffDays_(iso) {
+  if (!iso) return 0;
+  const t0 = new Date(admTodayIso_(0) + 'T00:00:00');
+  const t1 = new Date(String(iso).slice(0, 10) + 'T00:00:00');
+  if (isNaN(t1.getTime())) return 0;
+  return Math.round((t0.getTime() - t1.getTime()) / 86400000);
+}
+
+function hydrateAdmMeal30Local_() {
+  if (!Array.isArray(app.data.meal30s)) app.data.meal30s = [];
+  if (app.apiUrl && app.isOnline) return;
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY_ADM_MEAL30_LOCAL) || '[]');
+    if (Array.isArray(raw) && raw.length && !app.data.meal30s.length) app.data.meal30s = raw;
+  } catch (e) {}
+}
+
+function saveAdmMeal30Local_() {
+  try { localStorage.setItem(KEY_ADM_MEAL30_LOCAL, JSON.stringify((app.data.meal30s || []).slice(0, 300))); } catch (e) {}
+}
+
+function buildMeal30OverviewBannerHTML_() {
+  const list = app.data.meal30s || [];
+  const unsynced = list.filter(x => !x.excelDone);
+  if (!unsynced.length) return '';
+  const lunchCnt = unsynced.filter(x => x.mealType !== '저녁30분').length;
+  const dinnerCnt = unsynced.filter(x => x.mealType === '저녁30분').length;
+  const preview = Array.from(new Set(unsynced.map(x => x.name))).slice(0, 5).join(', ') + (unsynced.length > 5 ? ` 외` : '');
+  return `
+    <button type="button" class="m30-banner tap" onclick="openPanel('panel-meal30')">
+      <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+        <div class="m30-banner-ic">⏱️</div>
+        <div style="min-width:0;">
+          <div style="font-size:14.5px; font-weight:800; color:#9A3412;">
+            식사 30분 신청 엑셀 미반영 <b>${unsynced.length}건</b> (점심 ${lunchCnt} · 저녁 ${dinnerCnt})
+          </div>
+          <div style="font-size:12.5px; color:var(--ink-2); font-weight:600; margin-top:2px;">
+            대상: ${esc(preview)} · 클릭해 확인 후 엑셀 [수기] 시트에 바로 붙여넣기 복사하세요.
+          </div>
+        </div>
+      </div>
+      <span class="m30-banner-cta">확인 · 복사 <i data-lucide="chevron-right" style="width:14px;height:14px;"></i></span>
+    </button>
+  `;
+}
+
+function getFilteredAdmMeal30_() {
+  const list = app.data.meal30s || [];
+  const dt = document.getElementById('m30-date-filter')?.value || '';
+  const dept = document.getElementById('m30-dept-filter')?.value || 'ALL';
+  const q = (document.getElementById('m30-search')?.value || '').trim().toLowerCase();
+  return list.filter(x => {
+    if (_admM30Filter === 'UNSYNCED' && x.excelDone) return false;
+    if (_admM30Filter === 'DONE' && !x.excelDone) return false;
+    if (_admM30Filter === '점심30분' && x.mealType !== '점심30분') return false;
+    if (_admM30Filter === '저녁30분' && x.mealType !== '저녁30분') return false;
+    if (_admM30Filter === 'LATE' && !String(x.reason || '').trim()) return false;
+    if (dt && x.date !== dt) return false;
+    if (dept && dept !== 'ALL' && x.dept !== dept) return false;
+    if (q && !(String(x.name || '').toLowerCase().includes(q) || String(x.dept || '').toLowerCase().includes(q) || String(x.reason || '').toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+
+function setAdmMeal30Filter(f, btn) {
+  _admM30Filter = f;
+  document.querySelectorAll('#m30-adm-filters .chip').forEach(b => b.classList.toggle('active', b === btn));
+  renderMeal30Panel();
+}
+
+function setAdmMeal30DateFilter(kind) {
+  const inp = document.getElementById('m30-date-filter');
+  if (!inp) return;
+  if (kind === 'TODAY') inp.value = admTodayIso_(0);
+  else if (kind === 'YEST') inp.value = admTodayIso_(-1);
+  else inp.value = '';
+  renderMeal30Panel();
+}
+
+function renderMeal30Panel() {
+  const all = app.data.meal30s || [];
+  const deptSel = document.getElementById('m30-dept-filter');
+  if (deptSel) {
+    const prev = deptSel.value || 'ALL';
+    const depts = getAllDepts();
+    deptSel.innerHTML = '<option value="ALL">전체 부서/반</option>' + depts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+    deptSel.value = depts.includes(prev) ? prev : 'ALL';
+  }
+
+  const unsyncedCnt = all.filter(x => !x.excelDone).length;
+  const lunchCnt = all.filter(x => x.mealType !== '저녁30분').length;
+  const dinnerCnt = all.filter(x => x.mealType === '저녁30분').length;
+  const kpiEl = document.getElementById('m30-adm-kpis');
+  if (kpiEl) {
+    kpiEl.innerHTML = `
+      <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">전체 식사 30분</span><span class="kpi-ic sq-blue"><i data-lucide="timer"></i></span></div><div class="kpi-val">${all.length}</div><div class="kpi-sub">구글 시트 [식사30분신청]</div></div>
+      <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">엑셀 미반영</span><span class="kpi-ic sq-amber"><i data-lucide="clipboard-list"></i></span></div><div class="kpi-val" style="color:${unsyncedCnt>0?'var(--amber)':'var(--green)'};">${unsyncedCnt}</div><div class="kpi-sub">수기 시트 붙여넣기 대기</div></div>
+      <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">☀️ 점심 30분</span><span class="kpi-ic sq-teal"><i data-lucide="sun"></i></span></div><div class="kpi-val">${lunchCnt}</div><div class="kpi-sub">수기 G열(점심공제=30)</div></div>
+      <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">🌙 저녁 30분</span><span class="kpi-ic sq-purple"><i data-lucide="moon"></i></span></div><div class="kpi-val">${dinnerCnt}</div><div class="kpi-sub">수기 H열(저녁공제=30)</div></div>
+    `;
+  }
+
+  const filtered = getFilteredAdmMeal30_();
+  const fUnsynced = filtered.filter(x => !x.excelDone).length;
+  const markBtn = document.getElementById('m30-mark-all-btn');
+  if (markBtn) markBtn.style.display = fUnsynced > 0 ? 'inline-flex' : 'none';
+
+  const tbody = document.getElementById('m30-adm-tbody');
+  if (!tbody) return;
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:32px; color:var(--ink-3); font-size:13.5px;">해당 조건의 식사 30분 신청 내역이 없습니다.</td></tr>';
+    if (window.lucide) lucide.createIcons();
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(x => `
+    <tr>
+      <td><b>${esc(x.date)}</b></td>
+      <td>${esc(x.dept || '-')}</td>
+      <td><b>${esc(x.name)}</b></td>
+      <td><span class="badge ${x.mealType==='저녁30분'?'b-purple':'b-amber'}">${x.mealType==='저녁30분'?'🌙 저녁 30분':'☀️ 점심 30분'}</span></td>
+      <td style="text-align:left; white-space:normal; max-width:220px;">${x.reason ? `<span class="badge b-red" style="margin-right:4px;">사후</span>${esc(x.reason)}` : '<span style="color:var(--ink-4);">-</span>'}</td>
+      <td style="font-size:12px; color:var(--ink-2);">${esc(x.submittedBy || x.name)}<div style="font-size:11px; color:var(--ink-3);">${esc(x.createdAt || '')}</div></td>
+      <td>
+        <button type="button" class="btn ${x.excelDone?'btn-green':'btn-outline'} btn-xs tap" onclick="toggleAdmMeal30Excel('${esc(x.id)}', ${!x.excelDone})">
+          ${x.excelDone ? '✓ 반영완료' : '미반영 (체크)'}
+        </button>
+      </td>
+      <td>
+        <button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteAdmMeal30('${esc(x.id)}')" title="삭제"><i data-lucide="trash-2"></i></button>
+      </td>
+    </tr>
+  `).join('');
+  if (window.lucide) lucide.createIcons();
+}
+
+function buildExcelManualRowsForMeal30_(items) {
+  // 엑셀 [수기] 시트 규칙: 같은 날짜+이름은 반드시 한 줄로 병합 (A~J열, 10개 열)
+  // A:날짜 | B:이름 | C:정상근무 | D:근태사항 | E:출근보정 | F:퇴근보정 | G:점심공제(분) | H:저녁공제(분) | I:연장근무 | J:메모
+  const map = new Map();
+  items.forEach(x => {
+    const k = `${x.date}|${x.name}`;
+    if (!map.has(k)) {
+      map.set(k, { date: x.date, name: x.name, lunch30: false, dinner30: false, reasons: [] });
+    }
+    const g = map.get(k);
+    if (x.mealType === '저녁30분') g.dinner30 = true;
+    else g.lunch30 = true;
+    if (x.reason && !g.reasons.includes(x.reason)) g.reasons.push(x.reason);
+  });
+  const merged = Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
+  return merged.map(g => {
+    const lbl = (g.lunch30 && g.dinner30) ? '점심·저녁 30분 신청' : (g.dinner30 ? '저녁 30분 신청' : '점심 30분 신청');
+    const memo = g.reasons.length ? `${lbl} (${g.reasons.join(', ')})` : lbl;
+    return [g.date, g.name, '', '', '', '', g.lunch30 ? '30' : '', g.dinner30 ? '30' : '', '', memo].join('\t');
+  });
+}
+
+function copyMeal30ForExcel(scope) {
+  const src = scope === 'UNSYNCED'
+    ? (app.data.meal30s || []).filter(x => !x.excelDone)
+    : getFilteredAdmMeal30_();
+  if (!src.length) {
+    showToast(scope === 'UNSYNCED' ? '엑셀 미반영 식사 30분 신청 건이 없습니다.' : '복사할 식사 30분 신청 내역이 없습니다.');
+    return;
+  }
+  const lines = buildExcelManualRowsForMeal30_(src);
+  const tsv = lines.join('\n');
+  const doneMsg = `${lines.length}줄 복사 완료! 엑셀 [수기] 시트 빈 행 A열에 Ctrl+V 하세요. (G열 점심30 · H열 저녁30 자동 입력)`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(tsv).then(() => showToast(doneMsg)).catch(() => prompt('엑셀 [수기] 시트 A열 붙여넣기용:', tsv));
+  } else {
+    prompt('엑셀 [수기] 시트 A열 붙여넣기용:', tsv);
+  }
+}
+
+function copyMeal30NamesOnly() {
+  const src = getFilteredAdmMeal30_();
+  if (!src.length) { showToast('복사할 직원이 없습니다.'); return; }
+  const names = Array.from(new Set(src.map(x => x.name)));
+  const txt = names.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(`직원 이름 ${names.length}명 복사 완료!`)).catch(() => prompt('이름 목록:', txt));
+  } else {
+    prompt('이름 목록:', txt);
+  }
+}
+
+async function toggleAdmMeal30Excel(id, done) {
+  const item = (app.data.meal30s || []).find(x => x.id === id);
+  if (!item) return;
+  item.excelDone = Boolean(done);
+  item.excelAt = done ? nowStr() : '';
+  saveAdmMeal30Local_();
+  updateAdminBadges();
+  renderMeal30Panel();
+  await postToServer({ action: 'MARK_MEAL30_EXCEL', ids: [id], done: Boolean(done), at: item.excelAt });
+  showToast(done ? `${item.name}님(${item.date}) 엑셀 반영 완료 처리` : '미반영 상태로 되돌렸습니다.');
+}
+
+async function markAllFilteredMeal30Done() {
+  const targets = getFilteredAdmMeal30_().filter(x => !x.excelDone);
+  if (!targets.length) { showToast('미반영 건이 없습니다.'); return; }
+  if (!(await appConfirm_(`현재 목록의 미반영 ${targets.length}건을 모두 [엑셀 반영완료] 처리할까요?`, { title: '일괄 반영완료', okText: '반영완료' }))) return;
+  const at = nowStr();
+  const ids = targets.map(x => { x.excelDone = true; x.excelAt = at; return x.id; });
+  saveAdmMeal30Local_();
+  updateAdminBadges();
+  renderMeal30Panel();
+  await postToServer({ action: 'MARK_MEAL30_EXCEL', ids, done: true, at });
+  showToast(`${ids.length}건 엑셀 반영완료 처리되었습니다.`);
+}
+
+async function deleteAdmMeal30(id) {
+  const item = (app.data.meal30s || []).find(x => x.id === id);
+  if (!item) return;
+  if (!(await appConfirm_(`[${item.date} · ${item.dept} ${item.name} · ${item.mealType}] 신청 건을 삭제할까요?`, { title: '식사 30분 삭제', danger: true, okText: '삭제' }))) return;
+  app.data.meal30s = (app.data.meal30s || []).filter(x => x.id !== id);
+  saveAdmMeal30Local_();
+  updateAdminBadges();
+  renderMeal30Panel();
+  await postToServer({ action: 'DELETE_MEAL30', id });
+  showToast('삭제되었습니다.');
+}
+
+function exportMeal30CSV() {
+  const src = getFilteredAdmMeal30_();
+  if (!src.length) { showToast('저장할 내역이 없습니다.'); return; }
+  const hdr = ['신청번호','대상일자','부서/반','사번','이름','식사구분','사유','신청자','접수일시','엑셀반영'];
+  const rows = src.map(x => [x.id, x.date, x.dept, x.code, x.name, x.mealType, x.reason, x.submittedBy, x.createdAt, x.excelDone ? 'Y' : 'N']);
+  const csv = '\uFEFF' + [hdr].concat(rows).map(r => r.map(v => '"' + String(v==null?'':v).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+  a.download = `태림_식사30분신청_${admTodayIso_(0)}.csv`;
+  a.click();
+}
+
+// ---- Team Batch Registration Modal (Admin chooses team / Leader fixed to own team) ----
+function openAdmMeal30Modal() {
+  const isLeader = (app.role === 'leader');
+  am30Modal.mealType = '점심30분';
+  am30Modal.date = admTodayIso_(0);
+  am30Modal.selected.clear();
+
+  document.getElementById('am30-date').value = am30Modal.date;
+  document.getElementById('am30-reason').value = '';
+  document.getElementById('am30-btn-lunch').classList.add('active');
+  document.getElementById('am30-btn-dinner').classList.remove('active');
+  document.querySelectorAll('[data-am30off]').forEach(b => b.classList.toggle('active', Number(b.dataset.am30off) === 0));
+
+  const teamWrap = document.getElementById('am30-team-wrap');
+  const teamSel = document.getElementById('am30-team');
+  const banner = document.getElementById('am30-role-banner');
+
+  if (isLeader) {
+    am30Modal.team = app.leaderDept;
+    teamWrap.style.display = 'none';
+    banner.innerHTML = `👷 <b>${esc(app.leaderDept)} ${esc(formatLeaderTag(app.leaderName))} 일괄 신청:</b> 우리 반 팀원을 클릭해 서명 없이 바로 30분 식사로 신청하세요.`;
+  } else {
+    teamWrap.style.display = 'flex';
+    const depts = getAllDepts();
+    am30Modal.team = '';
+    teamSel.innerHTML = '<option value="">-- 팀(부서)을 먼저 선택하세요 --</option>' + depts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+    banner.innerHTML = '🛡️ <b>인사총무팀 일괄 신청:</b> 오른쪽에서 팀(부서)을 선택하면 해당 팀원 이름이 표시됩니다. 클릭해서 한 번에 신청하세요.';
+  }
+
+  renderAdmMeal30ModalGrid_();
+  openModal('modal-adm-meal30');
+}
+
+function pickAdmMeal30Type(mt) {
+  am30Modal.mealType = (mt === '저녁30분') ? '저녁30분' : '점심30분';
+  am30Modal.selected.clear();
+  document.getElementById('am30-btn-lunch').classList.toggle('active', am30Modal.mealType === '점심30분');
+  document.getElementById('am30-btn-dinner').classList.toggle('active', am30Modal.mealType === '저녁30분');
+  renderAdmMeal30ModalGrid_();
+}
+
+function setAdmMeal30QuickDate(offDays) {
+  am30Modal.date = admTodayIso_(offDays);
+  document.getElementById('am30-date').value = am30Modal.date;
+  document.querySelectorAll('[data-am30off]').forEach(b => b.classList.toggle('active', Number(b.dataset.am30off) === offDays));
+  am30Modal.selected.clear();
+  renderAdmMeal30ModalGrid_();
+}
+
+function onAdmMeal30DateChange() {
+  am30Modal.date = document.getElementById('am30-date').value || admTodayIso_(0);
+  const diff = admMeal30DiffDays_(am30Modal.date);
+  document.querySelectorAll('[data-am30off]').forEach(b => b.classList.toggle('active', Number(b.dataset.am30off) === -diff));
+  am30Modal.selected.clear();
+  renderAdmMeal30ModalGrid_();
+}
+
+function onAdmMeal30TeamChange() {
+  am30Modal.team = document.getElementById('am30-team').value || '';
+  am30Modal.selected.clear();
+  renderAdmMeal30ModalGrid_();
+}
+
+function toggleAdmMeal30Member(nm) {
+  if (am30Modal.selected.has(nm)) am30Modal.selected.delete(nm);
+  else am30Modal.selected.add(nm);
+  renderAdmMeal30ModalGrid_();
+}
+
+function selectAllAdmMeal30(on) {
+  const team = am30Modal.team;
+  if (!team) return;
+  const members = (app.data.employees || []).filter(e => e[2] === team);
+  const doneSet = new Set((app.data.meal30s || []).filter(x => x.date === am30Modal.date && x.mealType === am30Modal.mealType).map(x => x.name));
+  am30Modal.selected.clear();
+  if (on) members.forEach(e => { if (!doneSet.has(e[1])) am30Modal.selected.add(e[1]); });
+  renderAdmMeal30ModalGrid_();
+}
+
+function renderAdmMeal30ModalGrid_() {
+  const diff = admMeal30DiffDays_(am30Modal.date);
+  document.getElementById('am30-late-box').style.display = diff >= 2 ? 'flex' : 'none';
+
+  const grid = document.getElementById('am30-member-grid');
+  const titleEl = document.getElementById('am30-sel-title');
+  const btn = document.getElementById('btn-submit-am30');
+  const mtLbl = am30Modal.mealType === '저녁30분' ? '🌙 저녁 30분' : '☀️ 점심 30분';
+
+  if (!am30Modal.team) {
+    titleEl.textContent = '팀(부서)을 선택하면 팀원 이름이 표시됩니다';
+    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:28px 10px; font-size:13px; color:var(--ink-3); font-weight:700;">위에서 팀(부서)을 먼저 선택해 주세요.</div>';
+    btn.disabled = true;
+    btn.textContent = `${mtLbl} 일괄 신청`;
+    return;
+  }
+
+  const members = (app.data.employees || []).filter(e => e[2] === am30Modal.team);
+  const doneSet = new Set((app.data.meal30s || []).filter(x => x.date === am30Modal.date && x.mealType === am30Modal.mealType).map(x => x.name));
+  am30Modal.selected.forEach(nm => { if (doneSet.has(nm) || !members.some(e => e[1] === nm)) am30Modal.selected.delete(nm); });
+
+  const selCnt = am30Modal.selected.size;
+  titleEl.textContent = `${am30Modal.team} 팀원 (${members.length}명) · ${selCnt}명 선택됨`;
+  grid.innerHTML = members.length ? members.map(e => {
+    const nm = e[1];
+    const isDone = doneSet.has(nm);
+    const isSel = am30Modal.selected.has(nm);
+    return `
+      <button type="button" class="am30-tile tap ${isDone?'done':(isSel?'sel':'')}" ${isDone ? 'disabled' : `onclick="toggleAdmMeal30Member('${esc(nm)}')"`}>
+        <span class="nm">${isDone ? '✓ ' : (isSel ? '● ' : '')}${esc(nm)}</span>
+        <span class="sub">${isDone ? '신청완료' : (isSel ? '선택됨' : esc(e[3] || am30Modal.team))}</span>
+      </button>
+    `;
+  }).join('') : '<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--ink-3);">소속 직원이 없습니다.</div>';
+
+  btn.disabled = selCnt === 0;
+  btn.textContent = selCnt > 0 ? `${mtLbl} · ${selCnt}명 일괄 신청하기` : '팀원을 클릭해 선택해 주세요';
+}
+
+async function submitAdmMeal30() {
+  const date = am30Modal.date || document.getElementById('am30-date').value;
+  if (!am30Modal.team || !date) { showToast('팀과 날짜를 선택해 주세요.'); return; }
+  const diff = admMeal30DiffDays_(date);
+  const reasonEl = document.getElementById('am30-reason');
+  const reason = diff >= 2 ? String(reasonEl.value || '').trim() : '';
+  if (diff >= 2 && !reason) {
+    showToast('이틀(2일) 이상 지난 날짜입니다. 사후 신청 사유를 입력해 주세요.');
+    reasonEl.focus();
+    return;
+  }
+  const members = (app.data.employees || []).filter(e => e[2] === am30Modal.team && am30Modal.selected.has(e[1]));
+  if (!members.length) { showToast('신청할 팀원을 클릭해 선택해 주세요.'); return; }
+  if (!lockAdmSubmit('am30', 'btn-submit-am30')) return;
+
+  if (!Array.isArray(app.data.meal30s)) app.data.meal30s = [];
+  const createdAt = nowStr();
+  const ymd = date.replace(/-/g, '').slice(2);
+  const submittedBy = app.role === 'leader' ? formatLeaderTag(app.leaderName) : '인사총무팀';
+  const items = [];
+  members.forEach((emp, i) => {
+    const dup = app.data.meal30s.some(x => x.date === date && x.name === emp[1] && x.mealType === am30Modal.mealType);
+    if (dup) return;
+    items.push({
+      id: `M30-${ymd}-${String(Date.now()).slice(-4)}${i}`,
+      createdAt,
+      date,
+      dept: emp[2] || am30Modal.team,
+      code: emp[0] || '',
+      name: emp[1],
+      mealType: am30Modal.mealType,
+      reason,
+      submittedBy,
+      excelDone: false,
+      excelAt: ''
+    });
+  });
+
+  if (!items.length) { showToast('이미 신청된 인원입니다.'); return; }
+  items.slice().reverse().forEach(it => app.data.meal30s.unshift(it));
+  am30Modal.selected.clear();
+  if (reasonEl) reasonEl.value = '';
+  saveAdmMeal30Local_();
+  renderAdmMeal30ModalGrid_();
+  renderCurrentShell();
+
+  const res = await postToServer({ action: 'SUBMIT_MEAL30_BATCH', items });
+  if (res && res.ok && Array.isArray(res.created)) {
+    res.created.forEach(c => {
+      const hit = app.data.meal30s.find(x => x.id === c.clientId);
+      if (hit && c.id) hit.id = c.id;
+    });
+    saveAdmMeal30Local_();
+  }
+  const mtLbl = am30Modal.mealType === '저녁30분' ? '저녁 30분' : '점심 30분';
+  showToast(`${items.length}명 ${mtLbl} (${date}) 신청 완료!`);
 }
 
 </script>

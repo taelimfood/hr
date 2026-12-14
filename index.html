@@ -123,6 +123,165 @@
     border: 1px solid #BCEAD2;
     box-shadow: 0 4px 16px rgba(10, 135, 84, 0.07);
   }
+  body.theme-apply-meal30 {
+    background: #FFF6EB;
+  }
+  body.theme-apply-meal30 .app-header {
+    background: rgba(255, 249, 240, 0.92);
+    border-bottom-color: #FED7AA;
+  }
+  body.theme-apply-meal30 #view-apply .card {
+    border: 1px solid #FED7AA;
+    box-shadow: 0 4px 16px rgba(217, 119, 6, 0.08);
+  }
+  /* 3-tab Apply Segmented Control (v7.7) */
+  .seg-wrap.seg-apply-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .seg-wrap.seg-apply-3 .seg-thumb {
+    width: calc(33.333% - 2.67px);
+  }
+  .seg-wrap.seg-apply-3.pos-1 .seg-thumb { transform: translateX(100%); }
+  .seg-wrap.seg-apply-3.pos-2 .seg-thumb { transform: translateX(200%); }
+  .seg-wrap.seg-apply-3.pos-2 {
+    border-color: #FDBA74 !important;
+    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.14);
+  }
+  .seg-wrap.seg-apply-3.pos-2 .seg-thumb {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%) !important;
+    border-color: #F59E0B !important;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.2) !important;
+  }
+  .seg-wrap.seg-apply-3 #seg-meal30.active { color: #B45309; }
+  .seg-wrap.seg-apply-3 .seg-btn { font-size: 13px; padding: 10px 4px; }
+  body.dark-mode .seg-wrap.seg-apply-3.pos-2 .seg-thumb {
+    background: rgba(245, 158, 11, 0.24) !important;
+    border-color: #FBBF24 !important;
+  }
+  body.dark-mode .seg-wrap.seg-apply-3 #seg-meal30.active { color: #FDE047; }
+
+  /* Home Quick Bar for Meal 30-min */
+  .m30-home-bar {
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 13px 15px;
+    border-radius: 20px;
+    border: 1.5px solid rgba(251, 146, 60, 0.35);
+    background: linear-gradient(135deg, rgba(255, 251, 235, 0.96) 0%, rgba(255, 247, 237, 0.92) 100%);
+    box-shadow: 0 8px 20px -10px rgba(217, 119, 6, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+  }
+  .m30-home-ic {
+    width: 40px; height: 40px; border-radius: 13px; flex-shrink: 0;
+    background: linear-gradient(145deg, #FB923C 0%, #EA580C 100%);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 19px; box-shadow: 0 6px 14px -4px rgba(234, 88, 12, 0.4);
+  }
+  body.dark-mode .m30-home-bar {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(251, 191, 36, 0.35);
+  }
+
+  /* Meal 30 Form Components */
+  .m30-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .m30-type-btn {
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 12px;
+    background: var(--surface);
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    transition: all 0.16s var(--spring);
+  }
+  .m30-type-btn .ic { font-size: 22px; display: block; margin-bottom: 4px; }
+  .m30-type-btn .t { font-size: 15px; font-weight: 800; color: var(--ink); }
+  .m30-type-btn .s { font-size: 11.5px; color: var(--ink-3); font-weight: 600; margin-top: 2px; }
+  .m30-type-btn.active {
+    border-color: #EA580C;
+    background: linear-gradient(145deg, #FFF7ED 0%, #FFEDD5 100%);
+    box-shadow: 0 6px 16px -6px rgba(234, 88, 12, 0.3);
+  }
+  .m30-type-btn.active .t { color: #C2410C; }
+  body.dark-mode .m30-type-btn { background: #17233B; border-color: #2A3B58; }
+  body.dark-mode .m30-type-btn.active { background: rgba(234, 88, 12, 0.22); border-color: #FB923C; }
+  body.dark-mode .m30-type-btn.active .t { color: #FDBA74; }
+
+  .m30-late-box {
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: #FFFBEB;
+    border: 1.5px solid #F59E0B;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  body.dark-mode .m30-late-box { background: rgba(245, 158, 11, 0.16); border-color: #FBBF24; }
+
+  .m30-member-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-height: 290px;
+    overflow-y: auto;
+    padding: 8px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 420px) { .m30-member-grid { grid-template-columns: repeat(2, 1fr); } }
+  .m30-tile {
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    transition: all 0.14s var(--spring);
+  }
+  .m30-tile:active { transform: scale(0.95); }
+  .m30-tile .nm { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .m30-tile .sub { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+  .m30-tile.sel {
+    border-color: #EA580C;
+    background: #FFF7ED;
+    box-shadow: 0 0 0 2.5px rgba(234, 88, 12, 0.2);
+  }
+  .m30-tile.sel .nm { color: #C2410C; }
+  .m30-tile.done {
+    border-style: dashed;
+    border-color: #34D399;
+    background: rgba(16, 185, 129, 0.08);
+    opacity: 0.72;
+    cursor: default;
+  }
+  body.dark-mode .m30-tile { background: #17233B; border-color: #2A3B58; }
+  body.dark-mode .m30-tile.sel { background: rgba(234, 88, 12, 0.24); border-color: #FB923C; }
+  body.dark-mode .m30-tile.sel .nm { color: #FDBA74; }
+
+  .m30-hist-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    margin-bottom: 7px;
+    font-size: 13px;
+  }
 
   /* ==================== LIQUID WATER-RIPPLE & PRESS ==================== */
   .tap {
@@ -3172,6 +3331,7 @@
     <button type="button" class="dr-item active" data-dr="view-home" onclick="drawerGo('view-home')"><i data-lucide="home"></i><span data-i18n="navHome">홈</span></button>
     <button type="button" class="dr-item" data-dr="apply-leave" onclick="toggleDrawer(false); goApply('leave')"><i data-lucide="calendar-plus"></i><span data-i18n="qLeave">연차 신청</span></button>
     <button type="button" class="dr-item" data-dr="apply-uniform" onclick="toggleDrawer(false); goApply('uniform')"><i data-lucide="shirt"></i><span data-i18n="qUniform">위생복 신청</span></button>
+    <button type="button" class="dr-item" data-dr="apply-meal30" onclick="toggleDrawer(false); goApply('meal30')"><i data-lucide="utensils"></i><span data-i18n="qMeal30">점심·저녁 30분 신청</span></button>
     <button type="button" class="dr-item" data-dr="view-status" onclick="drawerGo('view-status')"><i data-lucide="clipboard-list"></i><span data-i18n="statusTitle">진행현황</span><span class="dr-badge" id="dr-status-cnt" style="display:none;">0</span></button>
     <button type="button" class="dr-item" data-dr="view-my" onclick="toggleDrawer(false); goMyAttendance()"><i data-lucide="calendar-clock"></i><span data-i18n="drMyHr">내 근태 · 연차</span></button>
     <button type="button" class="dr-item" data-dr="cert-modal" onclick="toggleDrawer(false); openCertFromMenu()"><i data-lucide="file-check-2"></i><span data-i18n="certBtn">증명서 · PDF</span></button>
@@ -3373,6 +3533,21 @@
       </button>
     </div>
 
+    <!-- v7.7: Quick Bar for Lunch/Dinner 30-min Short Meal Application -->
+    <button type="button" class="m30-home-bar tap stagger-item" id="home-m30-bar" style="--st:3;" onclick="goApply('meal30')">
+      <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+        <div class="m30-home-ic">⏱️</div>
+        <div style="min-width:0;">
+          <div style="font-size:14.5px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span data-i18n="qMeal30">점심 · 저녁 30분 신청</span>
+            <span id="home-m30-role-pill" style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px; background:#FFEDD5; color:#C2410C;">서명 없음</span>
+          </div>
+          <div style="font-size:12px; color:var(--ink-3); font-weight:600; margin-top:2px;" data-i18n="qMeal30Sub">기본 1시간 → 30분 식사 단축 (개인 / 반장 일괄)</div>
+        </div>
+      </div>
+      <i data-lucide="chevron-right" style="width:18px; height:18px; color:#EA580C; flex-shrink:0;"></i>
+    </button>
+
     <!-- Multi-Notice Board with Category Filters + Compact Voice Box Button -->
     <div class="card-list stagger-item" style="--st:4;">
       <div class="card-head">
@@ -3402,10 +3577,11 @@
 
   <!-- ==================== 2. APPLY ==================== -->
   <section id="view-apply" class="view-section">
-    <div class="seg-wrap seg-my-themed seg-apply-themed" id="seg-apply">
+    <div class="seg-wrap seg-my-themed seg-apply-themed seg-apply-3 pos-0" id="seg-apply">
       <div class="seg-thumb"></div>
       <button type="button" class="seg-btn active" id="seg-leave" onclick="switchApplyMode('leave')"><i data-lucide="calendar-plus"></i><span data-i18n="tabLeave">연차 · 반반차</span></button>
       <button type="button" class="seg-btn" id="seg-uniform" onclick="switchApplyMode('uniform')"><i data-lucide="shirt"></i><span data-i18n="tabUniform">개인위생복</span></button>
+      <button type="button" class="seg-btn" id="seg-meal30" onclick="switchApplyMode('meal30')"><i data-lucide="timer"></i><span data-i18n="tabMeal30">식사 30분</span></button>
     </div>
 
     <!-- Leave Form -->
@@ -3558,6 +3734,98 @@
         </div>
 
         <button type="button" class="btn btn-primary btn-full tap tap-light" id="btn-submit-uni" onclick="submitUniform()" data-i18n="btnSubmitUni">위생복 신청하기</button>
+      </div>
+    </div>
+
+    <!-- Meal 30-min Form (v7.7: No signature · Personal / Leader Team / HR All-Team) -->
+    <div id="form-meal30" class="card" style="display:none;">
+      <div class="form-stack">
+        <div id="m30-role-banner" style="padding:11px 13px; border-radius:13px; background:#FFF7ED; border:1px solid #FED7AA; font-size:12.5px; font-weight:700; color:#9A3412; line-height:1.5;">
+          기본 점심 1시간 중 <b>30분만 식사</b>할 때 신청하세요. 서명 없이 바로 접수됩니다.
+        </div>
+
+        <!-- 1. Meal Type Toggle (Default: 점심30분, Click to switch to 저녁30분) -->
+        <div class="field">
+          <label>식사 구분 (기본: 점심 30분 · 클릭해서 저녁 변경)</label>
+          <div class="m30-type-grid">
+            <button type="button" class="m30-type-btn tap active" id="m30-btn-lunch" onclick="pickMeal30Type('점심30분')">
+              <span class="ic">☀️</span>
+              <div class="t">점심 30분</div>
+              <div class="s">기본 선택 (점심공제 30분)</div>
+            </button>
+            <button type="button" class="m30-type-btn tap" id="m30-btn-dinner" onclick="pickMeal30Type('저녁30분')">
+              <span class="ic">🌙</span>
+              <div class="t">저녁 30분</div>
+              <div class="s">석식 단축 (저녁공제 30분)</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Target Date (Free time, 2+ days past requires reason) -->
+        <div class="field">
+          <label>대상 날짜 (시간 제한 없이 자유 신청)</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+            <button type="button" class="nf-chip tap" data-m30off="-1" onclick="setMeal30QuickDate(-1)">어제</button>
+            <button type="button" class="nf-chip tap active" data-m30off="0" onclick="setMeal30QuickDate(0)">오늘</button>
+            <button type="button" class="nf-chip tap" data-m30off="1" onclick="setMeal30QuickDate(1)">내일</button>
+          </div>
+          <input type="date" id="m30-date" onchange="onMeal30DateChange()">
+        </div>
+
+        <!-- 2+ Days Late Reason Box (auto shows when today - date >= 2 days) -->
+        <div class="m30-late-box" id="m30-late-box">
+          <div style="font-size:12.5px; font-weight:800; color:#B45309;">⚠️ 이틀(2일) 이상 지난 날짜의 사후 신청입니다. 사유를 입력해 주세요.</div>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="document.getElementById('m30-reason').value='현장 작업 바쁨(사후 누락)'">현장 바쁨</button>
+            <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="document.getElementById('m30-reason').value='반장님 취합 전달 지연'">취합 지연</button>
+            <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="document.getElementById('m30-reason').value='근태 확인 중 누락 발견'">누락 발견</button>
+          </div>
+          <input type="text" id="m30-reason" placeholder="사후 신청 사유를 입력해 주세요 (필수)">
+        </div>
+
+        <!-- 3A. Personal Mode (Normal employee or Guest) -->
+        <div id="m30-personal-wrap">
+          <div class="form-row-2" id="m30-guest-pick" style="display:none;">
+            <div class="field"><label>부서 / 반</label><select id="m30-dept" onchange="onMeal30GuestDeptChange()"></select></div>
+            <div class="field"><label>이름</label><select id="m30-name" onchange="renderMeal30UI()"></select></div>
+          </div>
+          <div id="m30-self-card" style="padding:13px 15px; border-radius:14px; background:var(--surface-sub); border:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div>
+              <div style="font-size:12px; color:var(--ink-3); font-weight:700;">신청 대상 (본인)</div>
+              <div style="font-size:15.5px; font-weight:800; color:var(--ink); margin-top:2px;" id="m30-self-label">-</div>
+            </div>
+            <span id="m30-self-status"></span>
+          </div>
+        </div>
+
+        <!-- 3B. Team Batch Mode (Leader: own team only / HR Admin: choose team -> members) -->
+        <div id="m30-team-wrap" style="display:none;">
+          <div id="m30-team-sel-wrap" class="field" style="margin-bottom:10px; display:none;">
+            <label id="m30-team-sel-label">팀(부서) 선택</label>
+            <select id="m30-team-sel" onchange="onMeal30TeamChange()"></select>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+            <span style="font-size:13px; font-weight:800; color:var(--ink);" id="m30-team-title">팀원 클릭 선택 (0명 선택)</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="selectAllMeal30Team(true)">전체 선택</button>
+              <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="selectAllMeal30Team(false)">선택 해제</button>
+            </div>
+          </div>
+          <div class="m30-member-grid" id="m30-member-grid"></div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-full tap tap-light" id="btn-submit-m30" onclick="submitMeal30()" style="background:linear-gradient(135deg,#F97316,#EA580C);">
+          ☀️ 점심 30분 신청하기 (서명 없음)
+        </button>
+
+        <!-- Recent Meal30 List -->
+        <div style="margin-top:6px; padding-top:14px; border-top:1px dashed var(--line);">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <span style="font-size:13.5px; font-weight:800; color:var(--ink);" id="m30-hist-title">최근 식사 30분 신청 내역</span>
+            <span style="font-size:11.5px; color:var(--ink-3); font-weight:700;">엑셀 반영 전 취소 가능</span>
+          </div>
+          <div id="m30-hist-list"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -4418,7 +4686,8 @@ function buildDemoData() {
       }
     ],
     completions: [],
-    attFixes: []
+    attFixes: [],
+    meal30s: []
   };
 }
 
@@ -4426,7 +4695,7 @@ const I18N = {
   ko: {
     certModalTitle:'증명서 발급 · PDF 저장', certSec1:'1. 재직증명서 (총무 승인 후 PDF 발급)', certNeedAppr:'승인 필요', certLangLbl:'발급 언어', certLangKo:'국문 (재직증명서)', certLangEn:'영문 (Certificate of Employment)', certPurposeLbl:'제출 용도', certSubmitBtn:'재직증명서 발급 신청', certSec2:'2. 즉시 PDF 저장 (승인 불필요)', certInstant:'바로 출력', certWorkDoc:'월별 근태(출퇴근) 확인서', certLeaveDoc:'연간 연차 사용 확인서', certTrDoc:'안전 · 위생 교육 이수증', mealThisWk:'이번 주', mealNextWk:'다음 주', stRejected:'반려', mgrNoticeTitle:'관리직 연차 전용 안내', mgrNoticeDesc:'관리직은 출퇴근 카드 없이 별도 장표로 관리됩니다. [연차 현황] 탭에서 잔여 연차를 확인해 주세요.', mgrGoLeaveBtn:'연차 현황 보기',
     admin:'관리자', qLeave:'연차 신청', qLeaveSub:'연차 · 반차 · 2h', qUniform:'위생복 신청', qUniformSub:'지급 · 교체 · 수령', qAttendance:'내 근태', qAttendanceSub:'달력 · 연장 · 연차', qTraining:'안전 교육', qTrainingSub:'위생 · HACCP 이수',
-    qMeals:'주간 식단표', mealsModalTitle:'주간 구내식당 식단표', qSuggestion:'익명 건의', noticeTitle:'공지사항', tabLeave:'연차 · 반반차', tabUniform:'개인위생복',
+    qMeals:'주간 식단표', mealsModalTitle:'주간 구내식당 식단표', qSuggestion:'익명 건의', noticeTitle:'공지사항', tabLeave:'연차 · 반반차', tabUniform:'개인위생복', tabMeal30:'식사 30분', qMeal30:'점심 · 저녁 30분 신청', qMeal30Sub:'기본 1시간 → 30분 식사 단축 (개인 / 반장 일괄)',
     drGrpWork:'업무 메뉴', drGrpComm:'소통 · 교육', drMyHr:'내 근태 · 연차', drAdminGo:'관리자 콘솔 이동',
     largeTextLbl:'큰 글씨 모드', darkModeLbl:'다크 모드', sizeGuideBtn:'사이즈표', sizeGuideTitle:'위생복 · 장화 사이즈 가이드', sizeGuideTip:'💡 동절기 내복·기모 착용 시 상의·하의는 평소보다 1치수 크게 선택하면 편합니다.', sgTopTitle:'위생복 상의 · 관리직 상의 · 조끼', sgBotTitle:'위생복 하의 · 관리직 하의 (허리 인치)', sgBootsTitle:'작업용 장화 (mm) · 위생모자', pwaGuideTitle:'바탕화면에 태림 HR 앱 추가하기', confirmOk:'확인',
     lblDept:'부서', lblName:'이름', lblRemain:'잔여 연차', lblDate:'사용 일자',
@@ -4458,7 +4727,7 @@ const I18N = {
   en: {
     certModalTitle:'Certificates & PDF', certSec1:'1. Employment Certificate (HR Approval)', certNeedAppr:'Approval', certLangLbl:'Language', certLangKo:'Korean', certLangEn:'English (Certificate of Employment)', certPurposeLbl:'Purpose', certSubmitBtn:'Request Certificate', certSec2:'2. Instant PDF Download', certInstant:'Instant', certWorkDoc:'Monthly Attendance Record', certLeaveDoc:'Annual Leave Statement', certTrDoc:'Safety Training Certificate', mealThisWk:'This Week', mealNextWk:'Next Week', stRejected:'Rejected', mgrNoticeTitle:'Office/Management Staff Notice', mgrNoticeDesc:'Daily clock-in records are managed separately for office/management staff. Check your annual leave balance in the [Leave] tab.', mgrGoLeaveBtn:'View Leave Balance',
     admin:'Admin', qLeave:'Leave', qLeaveSub:'Full · Half · 2h', qUniform:'Uniform', qUniformSub:'Issue · Replace', qAttendance:'Attendance', qAttendanceSub:'Calendar · OT', qTraining:'Training', qTrainingSub:'Safety · HACCP',
-    qMeals:'Weekly Menu', mealsModalTitle:'Cafeteria Weekly Menu', qSuggestion:'Voice', noticeTitle:'Notices', tabLeave:'Leave', tabUniform:'Uniform',
+    qMeals:'Weekly Menu', mealsModalTitle:'Cafeteria Weekly Menu', qSuggestion:'Voice', noticeTitle:'Notices', tabLeave:'Leave', tabUniform:'Uniform', tabMeal30:'30m Meal', qMeal30:'30-Min Lunch / Dinner', qMeal30Sub:'Shorten 1h meal to 30m (No signature)',
     drGrpWork:'WORKPLACE', drGrpComm:'COMMUNICATION', drMyHr:'My Attendance & Leave', drAdminGo:'Admin Console',
     largeTextLbl:'Large Text Mode', darkModeLbl:'Dark Mode', sizeGuideBtn:'Size Guide', sizeGuideTitle:'Uniform & Boots Size Guide', sizeGuideTip:'💡 For winter thermal layers, choosing 1 size larger for top/pants is recommended.', sgTopTitle:'Top / Office Shirt / Vest', sgBotTitle:'Pants (Waist Inches)', sgBootsTitle:'Safety Boots (mm) & Cap', pwaGuideTitle:'Add Taelim HR to Home Screen', confirmOk:'OK',
     lblDept:'Team', lblName:'Name', lblRemain:'Remaining', lblDate:'Date',
@@ -4490,7 +4759,7 @@ const I18N = {
   ne: {
     certModalTitle:'प्रमाणपत्र · PDF बचत', certSec1:'१. कार्यरत प्रमाणपत्र (HR स्वीकृति पछि PDF)', certNeedAppr:'स्वीकृति आवश्यक', certLangLbl:'भाषा', certLangKo:'कोरियन', certLangEn:'अंग्रेजी (English)', certPurposeLbl:'प्रयोजन', certSubmitBtn:'प्रमाणपत्र निवेदन पठाउनुहोस्', certSec2:'२. तुरुन्त PDF बचत', certInstant:'तुरुन्त प्रिन्ट', certWorkDoc:'मासिक हाजिरी विवरण', certLeaveDoc:'वार्षिक बिदा विवरण', certTrDoc:'सुरक्षा तालिम प्रमाणपत्र', mealThisWk:'यो हप्ता', mealNextWk:'अर्को हप्ता', stRejected:'अस्वीकृत', mgrNoticeTitle:'व्यवस्थापन कर्मचारी सूचना', mgrNoticeDesc:'व्यवस्थापन कर्मचारीको दैनिक हाजिरी अलगै व्यवस्थापन गरिन्छ। [बिदा विवरण] ट्याबमा बाँकी बिदा हेर्नुहोस्।', mgrGoLeaveBtn:'बिदा विवरण हेर्नुहोस्',
     admin:'प्रशासक', qLeave:'बिदा निवेदन', qLeaveSub:'पूरा · आधा · २घ', qUniform:'युनिफर्म', qUniformSub:'माग · साइज परिवर्तन', qAttendance:'मेरो हाजिरी', qAttendanceSub:'पात्रो · ओटी · बिदा', qTraining:'सुरक्षा तालिम', qTrainingSub:'सरसफाइ · HACCP',
-    qMeals:'साप्ताहिक खाना', mealsModalTitle:'क्यान्टिन साप्ताहिक खाना', qSuggestion:'गोप्य सुझाव', noticeTitle:'सूचनाहरू', tabLeave:'बिदा · आधा बिदा', tabUniform:'युनिफर्म',
+    qMeals:'साप्ताहिक खाना', mealsModalTitle:'क्यान्टिन साप्ताहिक खाना', qSuggestion:'गोप्य सुझाव', noticeTitle:'सूचनाहरू', tabLeave:'बिदा · आधा बिदा', tabUniform:'युनिफर्म', tabMeal30:'३० मि. खाना', qMeal30:'३० मिनेट खाना आवेदन', qMeal30Sub:'१ घण्टाबाट ३० मिनेट खाना (हस्ताक्षर बिना)',
     drGrpWork:'कामको मेनु', drGrpComm:'सञ्चार · तालिम', drMyHr:'मेरो हाजिरी · बिदा', drAdminGo:'प्रशासक प्यानल',
     largeTextLbl:'ठूलो अक्षर मोड', darkModeLbl:'डार्क मोड', sizeGuideBtn:'साइज तालिका', sizeGuideTitle:'युनिफर्म · बुट साइज गाइड', sizeGuideTip:'💡 जाडोमा भित्र बाक्लो लुगा लगाउँदा १ साइज ठूलो छान्नु राम्रो हुन्छ।', sgTopTitle:'माथिल्लो लुगा · भेस्ट', sgBotTitle:'पाइन्ट (कम्मर इन्च)', sgBootsTitle:'बुट जुत्ता (mm) · टोपी', pwaGuideTitle:'होम स्क्रिनमा एप थप्नुहोस्', confirmOk:'ठीक छ',
     lblDept:'विभाग / टिम', lblName:'नाम', lblRemain:'बाँकी बिदा', lblDate:'मिति',
@@ -4522,7 +4791,7 @@ const I18N = {
   vi: {
     certModalTitle:'Giấy xác nhận · Lưu PDF', certSec1:'1. Giấy xác nhận công tác (HR duyệt)', certNeedAppr:'Cần duyệt', certLangLbl:'Ngôn ngữ', certLangKo:'Tiếng Hàn', certLangEn:'Tiếng Anh (English)', certPurposeLbl:'Mục đích nộp', certSubmitBtn:'Gửi yêu cầu cấp giấy xác nhận', certSec2:'2. Tải PDF ngay (Không cần duyệt)', certInstant:'In ngay', certWorkDoc:'Bảng chấm công tháng', certLeaveDoc:'Bảng tổng hợp phép năm', certTrDoc:'Chứng nhận đào tạo an toàn', mealThisWk:'Tuần này', mealNextWk:'Tuần sau', stRejected:'Từ chối', mgrNoticeTitle:'Thông báo khối Quản lý', mgrNoticeDesc:'Khối quản lý không dùng thẻ chấm công. Vui lòng xem số ngày phép còn lại tại mục [Ngày phép].', mgrGoLeaveBtn:'Xem ngày phép',
     admin:'Quản trị', qLeave:'Nghỉ phép', qLeaveSub:'Cả ngày · Nửa · 2h', qUniform:'Đồng phục', qUniformSub:'Cấp mới · Đổi cỡ', qAttendance:'Chấm công', qAttendanceSub:'Lịch · Tăng ca', qTraining:'Đào tạo AT', qTrainingSub:'Vệ sinh · HACCP',
-    qMeals:'Thực đơn tuần', mealsModalTitle:'Thực đơn nhà ăn tuần', qSuggestion:'Góp ý ẩn danh', noticeTitle:'Thông báo', tabLeave:'Nghỉ phép', tabUniform:'Đồng phục',
+    qMeals:'Thực đơn tuần', mealsModalTitle:'Thực đơn nhà ăn tuần', qSuggestion:'Góp ý ẩn danh', noticeTitle:'Thông báo', tabLeave:'Nghỉ phép', tabUniform:'Đồng phục', tabMeal30:'Ăn 30p', qMeal30:'Đăng ký ăn trưa · tối 30 phút', qMeal30Sub:'Rút gọn giờ ăn xuống 30 phút (Không cần ký)',
     drGrpWork:'CÔNG VIỆC', drGrpComm:'THÔNG BÁO · ĐÀO TẠO', drMyHr:'Công & Phép của tôi', drAdminGo:'Trang quản trị',
     largeTextLbl:'Chế độ chữ lớn', darkModeLbl:'Chế độ tối', sizeGuideBtn:'Bảng cỡ', sizeGuideTitle:'Hướng dẫn chọn cỡ đồng phục & ủng', sizeGuideTip:'💡 Mùa đông mặc thêm áo giữ nhiệt nên chọn lớn hơn 1 cỡ cho thoải mái.', sgTopTitle:'Áo bảo hộ · Áo văn phòng · Gile', sgBotTitle:'Quần (Eo theo inch)', sgBootsTitle:'Ủng bảo hộ (mm) · Mũ', pwaGuideTitle:'Thêm ứng dụng Taelim HR vào màn hình chính', confirmOk:'Xác nhận',
     lblDept:'Bộ phận', lblName:'Họ tên', lblRemain:'Phép còn lại', lblDate:'Ngày nghỉ',
@@ -4554,7 +4823,7 @@ const I18N = {
   th: {
     certModalTitle:'หนังสือรับรอง · บันทึก PDF', certSec1:'1. หนังสือรับรองการทำงาน (รอ HR อนุมัติ)', certNeedAppr:'รออนุมัติ', certLangLbl:'ภาษา', certLangKo:'ภาษาเกาหลี', certLangEn:'ภาษาอังกฤษ (English)', certPurposeLbl:'วัตถุประสงค์', certSubmitBtn:'ยื่นขอหนังสือรับรองการทำงาน', certSec2:'2. บันทึก PDF ทันที', certInstant:'พิมพ์ทันที', certWorkDoc:'ใบรับรองเวลาทำงานรายเดือน', certLeaveDoc:'ใบสรุปการใช้วันลาประจำปี', certTrDoc:'ใบรับรองการอบรมความปลอดภัย', mealThisWk:'สัปดาห์นี้', mealNextWk:'สัปดาห์หน้า', stRejected:'ไม่อนุมัติ', mgrNoticeTitle:'แจ้งสำหรับพนักงานสำนักงาน/บริหาร', mgrNoticeDesc:'พนักงานบริหารไม่มีการสแกนบัตรเข้า-ออกงาน กรุณาตรวจสอบวันลาคงเหลือที่แท็บ [วันลาคงเหลือ]', mgrGoLeaveBtn:'ดูวันลาคงเหลือ',
     admin:'ผู้ดูแล', qLeave:'ขอลาพักร้อน', qLeaveSub:'เต็มวัน · ครึ่งวัน · 2ชม.', qUniform:'ขอชุดทำงาน', qUniformSub:'เบิกใหม่ · เปลี่ยนไซส์', qAttendance:'เวลาทำงาน', qAttendanceSub:'ปฏิทิน · โอที · วันลา', qTraining:'อบรมความปลอดภัย', qTrainingSub:'สุขอนามัย · HACCP',
-    qMeals:'เมนูอาหารรายสัปดาห์', mealsModalTitle:'เมนูอาหารโรงอาหารประจำสัปดาห์', qSuggestion:'ข้อเสนอแนะนิรนาม', noticeTitle:'ประกาศบริษัท', tabLeave:'ลาพักร้อน', tabUniform:'ชุดทำงาน',
+    qMeals:'เมนูอาหารรายสัปดาห์', mealsModalTitle:'เมนูอาหารโรงอาหารประจำสัปดาห์', qSuggestion:'ข้อเสนอแนะนิรนาม', noticeTitle:'ประกาศบริษัท', tabLeave:'ลาพักร้อน', tabUniform:'ชุดทำงาน', tabMeal30:'พัก 30 นาที', qMeal30:'ขอพักอาหาร 30 นาที (กลางวัน/เย็น)', qMeal30Sub:'ลดเวลาพักจาก 1 ชม. เป็น 30 นาที (ไม่ต้องเซ็น)',
     drGrpWork:'เมนูงาน', drGrpComm:'ประกาศ · อบรม', drMyHr:'เวลาทำงานและวันลาของฉัน', drAdminGo:'หน้าผู้ดูแลระบบ',
     largeTextLbl:'โหมดตัวอักษรใหญ่', darkModeLbl:'โหมดกลางคืน', sizeGuideBtn:'ตารางไซส์', sizeGuideTitle:'ตารางเทียบไซส์ชุดทำงานและรองเท้าบูท', sizeGuideTip:'💡 ช่วงหน้าหนาวใส่เสื้อกันหนาวข้างใน แนะนำเลือกใหญ่ขึ้น 1 ไซส์', sgTopTitle:'เสื้อชุดทำงาน · เสื้อสำนักงาน · เสื้อกั๊ก', sgBotTitle:'กางเกง (รอบเอวเป็นนิ้ว)', sgBootsTitle:'รองเท้าบูท (มม.) · หมวก', pwaGuideTitle:'เพิ่มแอป Taelim HR ลงหน้าจอหลัก', confirmOk:'ตกลง',
     lblDept:'แผนก / ทีม', lblName:'ชื่อ', lblRemain:'วันลาคงเหลือ', lblDate:'วันที่ลา',
@@ -4586,7 +4855,7 @@ const I18N = {
   ru: {
     certModalTitle:'Справки · Сохранить PDF', certSec1:'1. Справка с места работы (после одобрения HR)', certNeedAppr:'Нужно одобрение', certLangLbl:'Язык', certLangKo:'Корейский', certLangEn:'Английский (English)', certPurposeLbl:'Цель подачи', certSubmitBtn:'Запросить справку с работы', certSec2:'2. Мгновенный PDF (без одобрения)', certInstant:'Сразу PDF', certWorkDoc:'Табель за месяц', certLeaveDoc:'Справка об отпусках за год', certTrDoc:'Сертификат об обучении ТБ', mealThisWk:'Эта неделя', mealNextWk:'След. неделя', stRejected:'Отклонено', mgrNoticeTitle:'Информация для офисного персонала', mgrNoticeDesc:'Учёт рабочего времени офисных сотрудников ведётся отдельно. Остаток отпуска доступен во вкладке [Отпуск].', mgrGoLeaveBtn:'Перейти к отпуску',
     admin:'Админ', qLeave:'Отпуск', qLeaveSub:'День · Полдня · 2ч', qUniform:'Спецодежда', qUniformSub:'Выдача · Замена', qAttendance:'Мой табель', qAttendanceSub:'Календарь · Сверхур.', qTraining:'Обучение ТБ', qTrainingSub:'Гигиена · HACCP',
-    qMeals:'Меню столовой', mealsModalTitle:'Меню столовой на неделю', qSuggestion:'Анонимно', noticeTitle:'Объявления', tabLeave:'Отпуск', tabUniform:'Спецодежда',
+    qMeals:'Меню столовой', mealsModalTitle:'Меню столовой на неделю', qSuggestion:'Анонимно', noticeTitle:'Объявления', tabLeave:'Отпуск', tabUniform:'Спецодежда', tabMeal30:'Обед 30м', qMeal30:'Обед / ужин 30 минут', qMeal30Sub:'Сократить перерыв до 30 мин (без подписи)',
     drGrpWork:'РАБОЧИЕ РАЗДЕЛЫ', drGrpComm:'СВЯЗЬ · ОБУЧЕНИЕ', drMyHr:'Табель и отпуск', drAdminGo:'Панель администратора',
     largeTextLbl:'Крупный шрифт', darkModeLbl:'Тёмная тема', sizeGuideBtn:'Размеры', sizeGuideTitle:'Таблица размеров спецодежды и сапог', sizeGuideTip:'💡 Зимой под термобельё лучше выбирать на 1 размер больше.', sgTopTitle:'Куртка · Рубашка · Жилет', sgBotTitle:'Брюки (талия в дюймах)', sgBootsTitle:'Сапоги (мм) · Шапочка', pwaGuideTitle:'Добавить Taelim HR на главный экран', confirmOk:'ОК',
     lblDept:'Отдел / Цех', lblName:'Имя', lblRemain:'Остаток', lblDate:'Дата',
@@ -4618,7 +4887,7 @@ const I18N = {
   kk: {
     certModalTitle:'Анықтамалар · PDF сақтау', certSec1:'1. Жұмыс орнынан анықтама (HR растауымен)', certNeedAppr:'Растау қажет', certLangLbl:'Тілі', certLangKo:'Корей тілі', certLangEn:'Ағылшын тілі (English)', certPurposeLbl:'Мақсаты', certSubmitBtn:'Анықтамаға өтінім беру', certSec2:'2. Бірден PDF сақтау', certInstant:'Бірден басып шығару', certWorkDoc:'Айлық жұмыс уақыты табелі', certLeaveDoc:'Жылдық демалыс анықтамасы', certTrDoc:'Қауіпсіздік оқыту сертификаты', mealThisWk:'Осы апта', mealNextWk:'Келесі апта', stRejected:'Қабылданбады', mgrNoticeTitle:'Әкімшілік қызметкерлерге ақпарат', mgrNoticeDesc:'Әкімшілік қызметкерлердің келу-кету уақыты бөлек жүргізіледі. Қалған демалысты [Демалыс] бөлімінен көріңіз.', mgrGoLeaveBtn:'Демалысты көру',
     admin:'Әкімші', qLeave:'Демалыс', qLeaveSub:'Толық · Жарты · 2сағ', qUniform:'Арнайы киім', qUniformSub:'Беру · Ауыстыру', qAttendance:'Жұмыс кестем', qAttendanceSub:'Күнтізбе · Үстеме', qTraining:'Қауіпсіздік', qTrainingSub:'Гигиена · HACCP',
-    qMeals:'Асхана мәзірі', mealsModalTitle:'Апталық асхана мәзірі', qSuggestion:'Жасырын ұсыныс', noticeTitle:'Хабарландырулар', tabLeave:'Демалыс', tabUniform:'Арнайы киім',
+    qMeals:'Асхана мәзірі', mealsModalTitle:'Апталық асхана мәзірі', qSuggestion:'Жасырын ұсыныс', noticeTitle:'Хабарландырулар', tabLeave:'Демалыс', tabUniform:'Арнайы киім', tabMeal30:'Ас 30м', qMeal30:'Түскі · кешкі ас 30 минут', qMeal30Sub:'1 сағаттан 30 минутқа қысқарту (қолсыз)',
     drGrpWork:'ЖҰМЫС МӘЗІРІ', drGrpComm:'ХАБАР · ОҚЫТУ', drMyHr:'Жұмыс уақыты және демалыс', drAdminGo:'Әкімші панелі',
     largeTextLbl:'Ірі қаріп режимі', darkModeLbl:'Қараңғы режим', sizeGuideBtn:'Өлшем кестесі', sizeGuideTitle:'Киім және етік өлшем кестесі', sizeGuideTip:'💡 Қыста ішінен жылы киім кисеңіз, 1 өлшем үлкен таңдаған дұрыс.', sgTopTitle:'Күртеше · Жейде · Жилет', sgBotTitle:'Шалбар (бел дюйммен)', sgBootsTitle:'Етік (мм) · Бас киім', pwaGuideTitle:'Taelim HR қолданбасын экранға қосу', confirmOk:'Жарайды',
     lblDept:'Бөлім / Бригада', lblName:'Аты-жөні', lblRemain:'Қалған күн', lblDate:'Күні',
@@ -4672,6 +4941,8 @@ function buildEmptyData() {
     trainings: [],
     completions: [],
     attFixes: []
+  ,
+    meal30s: []
   };
 }
 
@@ -5880,6 +6151,8 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       if (j.mealMeta && typeof j.mealMeta === 'object') app.data.mealMeta = j.mealMeta;
       if (j.mealLikes && typeof j.mealLikes === 'object') app.data.mealLikes = j.mealLikes;
       if (j.mealDinners && typeof j.mealDinners === 'object') app.data.mealDinners = j.mealDinners;
+      if (Array.isArray(j.meal30s)) app.data.meal30s = j.meal30s;
+      hydrateMeal30Local_();
       hydrateMealsFromLocal_();
       hydrateIdxRejects_();
       populateDepts();
@@ -6837,6 +7110,7 @@ function applyMyPageTheme(activeViewId) {
   document.body.classList.toggle('theme-leave', isMyActive && app.mySub === 'leave');
   document.body.classList.toggle('theme-apply-leave', isApplyActive && app.applyMode === 'leave');
   document.body.classList.toggle('theme-apply-uniform', isApplyActive && app.applyMode === 'uniform');
+  document.body.classList.toggle('theme-apply-meal30', isApplyActive && app.applyMode === 'meal30');
 }
 function activateViewWithPop(id) {
   document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
@@ -7214,17 +7488,25 @@ function openSubView(id) {
     recordIdxNav_(id, app.applyMode, app.mySub);
   });
 }
-function goApply(mode) { runWithCardPopBeat(() => { app.applyMode = mode; switchNav('view-apply'); switchApplyMode(mode); syncDrawerActive(mode==='leave'?'apply-leave':'apply-uniform'); }); }
+function goApply(mode) { runWithCardPopBeat(() => { app.applyMode = mode; switchNav('view-apply'); switchApplyMode(mode); syncDrawerActive(mode==='leave'?'apply-leave':(mode==='meal30'?'apply-meal30':'apply-uniform')); }); }
 function switchApplyMode(mode) {
   app.applyMode = mode;
-  document.getElementById('seg-apply').classList.toggle('right', mode === 'uniform');
+  const seg = document.getElementById('seg-apply');
+  seg.classList.remove('right', 'pos-0', 'pos-1', 'pos-2');
+  seg.classList.add(mode === 'meal30' ? 'pos-2' : (mode === 'uniform' ? 'pos-1' : 'pos-0'));
+  if (mode === 'uniform') seg.classList.add('right');
   document.getElementById('seg-leave').classList.toggle('active', mode === 'leave');
   document.getElementById('seg-uniform').classList.toggle('active', mode === 'uniform');
+  const sm = document.getElementById('seg-meal30');
+  if (sm) sm.classList.toggle('active', mode === 'meal30');
   const fLv = document.getElementById('form-leave');
   const fUni = document.getElementById('form-uniform');
+  const fM30 = document.getElementById('form-meal30');
   fLv.style.display = mode === 'leave' ? 'block' : 'none';
   fUni.style.display = mode === 'uniform' ? 'block' : 'none';
-  pulsePanePop(mode === 'leave' ? fLv : fUni);
+  if (fM30) fM30.style.display = mode === 'meal30' ? 'block' : 'none';
+  if (mode === 'meal30') renderMeal30UI();
+  pulsePanePop(mode === 'leave' ? fLv : (mode === 'meal30' ? fM30 : fUni));
   if (document.getElementById('view-apply').classList.contains('active')) {
     applyMyPageTheme('view-apply');
     recordIdxNav_('view-apply', mode, app.mySub);
@@ -8618,7 +8900,7 @@ function submitTrainingSign() {
 
 // ==================== RENDERERS (v4.8: 4-LANG + MY-ONLY FILTER + SIG PRIVACY) ====================
 function renderAll() {
-  renderHome(); renderStatusList(); renderAllNoticesView(); renderTrainings(); renderSuggestions(); updateBadges();
+  renderHome(); renderStatusList(); renderAllNoticesView(); renderTrainings(); renderSuggestions(); updateBadges(); renderMeal30UI();
   if (window.lucide) lucide.createIcons();
 }
 
@@ -10565,6 +10847,356 @@ function renderMealsModalBody_() {
   if (window.lucide) lucide.createIcons();
 }
 
+
+
+// ==================== v7.7: LUNCH/DINNER 30-MIN APPLICATION ENGINE ====================
+const KEY_MEAL30_LOCAL = 'taerim_hr_v77_meal30_local';
+const m30State = {
+  mealType: '점심30분',
+  date: '',
+  selectedTeam: '',
+  selectedNames: new Set()
+};
+
+function todayIsoKst_(offDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offDays);
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+function getMeal30DateDiffDays_(targetIso) {
+  if (!targetIso) return 0;
+  const t0 = new Date(todayIsoKst_(0) + 'T00:00:00');
+  const t1 = new Date(String(targetIso).slice(0, 10) + 'T00:00:00');
+  if (isNaN(t1.getTime())) return 0;
+  return Math.round((t0.getTime() - t1.getTime()) / 86400000);
+}
+
+function hydrateMeal30Local_() {
+  if (!Array.isArray(app.data.meal30s)) app.data.meal30s = [];
+  if (app.apiUrl && app.isOnline) return;
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY_MEAL30_LOCAL) || '[]');
+    if (Array.isArray(raw) && raw.length && !app.data.meal30s.length) app.data.meal30s = raw;
+  } catch (e) {}
+}
+
+function saveMeal30Local_() {
+  try { localStorage.setItem(KEY_MEAL30_LOCAL, JSON.stringify((app.data.meal30s || []).slice(0, 200))); } catch (e) {}
+}
+
+function getMeal30UserRole_() {
+  if (!app.user) return { role: 'guest', depts: [] };
+  const empName = app.user[1];
+  const empDept = String(app.user[2] || '').trim();
+  const isHr = empDept === '인사총무팀' || empDept.includes('총무') || empDept.includes('인사');
+  if (isHr) {
+    const allDepts = Array.from(new Set((app.data.employees || []).map(e => e[2]).filter(Boolean))).sort();
+    return { role: 'hr', depts: allDepts };
+  }
+  const ldDepts = getIdxLeaderDepts_(empName);
+  if (ldDepts.length) return { role: 'leader', depts: ldDepts };
+  return { role: 'self', depts: [empDept] };
+}
+
+function pickMeal30Type(mt) {
+  m30State.mealType = (mt === '저녁30분') ? '저녁30분' : '점심30분';
+  m30State.selectedNames.clear();
+  document.getElementById('m30-btn-lunch')?.classList.toggle('active', m30State.mealType === '점심30분');
+  document.getElementById('m30-btn-dinner')?.classList.toggle('active', m30State.mealType === '저녁30분');
+  renderMeal30UI();
+}
+
+function setMeal30QuickDate(offDays) {
+  const iso = todayIsoKst_(offDays);
+  m30State.date = iso;
+  const inp = document.getElementById('m30-date');
+  if (inp) inp.value = iso;
+  document.querySelectorAll('[data-m30off]').forEach(b => b.classList.toggle('active', Number(b.dataset.m30off) === offDays));
+  m30State.selectedNames.clear();
+  renderMeal30UI();
+}
+
+function onMeal30DateChange() {
+  const inp = document.getElementById('m30-date');
+  m30State.date = inp ? inp.value : todayIsoKst_(0);
+  const diff = getMeal30DateDiffDays_(m30State.date);
+  document.querySelectorAll('[data-m30off]').forEach(b => b.classList.toggle('active', Number(b.dataset.m30off) === -diff));
+  m30State.selectedNames.clear();
+  renderMeal30UI();
+}
+
+function onMeal30GuestDeptChange() {
+  const d = document.getElementById('m30-dept')?.value || '';
+  const emps = (app.data.employees || []).filter(e => e[2] === d);
+  const sel = document.getElementById('m30-name');
+  if (sel) sel.innerHTML = emps.map(e => `<option value="${esc(e[1])}">${esc(e[1])}</option>`).join('');
+  renderMeal30UI();
+}
+
+function onMeal30TeamChange() {
+  m30State.selectedTeam = document.getElementById('m30-team-sel')?.value || '';
+  m30State.selectedNames.clear();
+  renderMeal30UI();
+}
+
+function toggleMeal30Member(nm) {
+  if (m30State.selectedNames.has(nm)) m30State.selectedNames.delete(nm);
+  else m30State.selectedNames.add(nm);
+  renderMeal30UI();
+}
+
+function selectAllMeal30Team(selectOn) {
+  const team = m30State.selectedTeam;
+  const members = (app.data.employees || []).filter(e => e[2] === team);
+  const doneSet = new Set((app.data.meal30s || []).filter(x => x.date === m30State.date && x.mealType === m30State.mealType).map(x => x.name));
+  m30State.selectedNames.clear();
+  if (selectOn) {
+    members.forEach(e => { if (!doneSet.has(e[1])) m30State.selectedNames.add(e[1]); });
+  }
+  renderMeal30UI();
+}
+
+function renderMeal30UI() {
+  const roleInfo = getMeal30UserRole_();
+  const homePill = document.getElementById('home-m30-role-pill');
+  if (homePill) {
+    if (roleInfo.role === 'hr') homePill.textContent = '총무 · 팀별 일괄신청';
+    else if (roleInfo.role === 'leader') homePill.textContent = '반장 · 우리반 일괄신청';
+    else homePill.textContent = '서명 없음 · 3초 신청';
+  }
+
+  const form = document.getElementById('form-meal30');
+  if (!form) return;
+  if (!m30State.date) {
+    m30State.date = todayIsoKst_(0);
+    const inp = document.getElementById('m30-date');
+    if (inp && !inp.value) inp.value = m30State.date;
+  }
+
+  // Late check (2+ days passed -> show & require reason)
+  const diffDays = getMeal30DateDiffDays_(m30State.date);
+  const isLate = diffDays >= 2;
+  const lateBox = document.getElementById('m30-late-box');
+  if (lateBox) lateBox.style.display = isLate ? 'flex' : 'none';
+
+  const listAll = app.data.meal30s || [];
+  const doneMap = {};
+  listAll.forEach(x => {
+    if (x.date === m30State.date && x.mealType === m30State.mealType) doneMap[x.name] = x;
+  });
+
+  const banner = document.getElementById('m30-role-banner');
+  const pWrap = document.getElementById('m30-personal-wrap');
+  const tWrap = document.getElementById('m30-team-wrap');
+  const submitBtn = document.getElementById('btn-submit-m30');
+  const mtLabel = m30State.mealType === '저녁30분' ? '🌙 저녁 30분' : '☀️ 점심 30분';
+
+  if (roleInfo.role === 'leader' || roleInfo.role === 'hr') {
+    pWrap.style.display = 'none';
+    tWrap.style.display = 'block';
+    const selWrap = document.getElementById('m30-team-sel-wrap');
+    const selEl = document.getElementById('m30-team-sel');
+    if (roleInfo.role === 'hr') {
+      banner.innerHTML = '🛡️ <b>인사총무팀(관리자) 모드:</b> 아래에서 팀을 선택하면 팀원 이름이 모두 표시됩니다. 클릭해서 한 번에 일괄 신청하세요.';
+      selWrap.style.display = 'flex';
+      document.getElementById('m30-team-sel-label').textContent = '신청할 팀(부서) 선택 *';
+      const curVal = m30State.selectedTeam;
+      selEl.innerHTML = '<option value="">-- 팀(부서)을 먼저 선택하세요 --</option>' + roleInfo.depts.map(d => `<option value="${esc(d)}" ${d===curVal?'selected':''}>${esc(d)}</option>`).join('');
+    } else {
+      banner.innerHTML = `👷 <b>반장 일괄 신청 (${esc(roleInfo.depts.join(' · '))}):</b> 우리 반 팀원을 클릭해 서명 없이 한 번에 <b>${mtLabel}</b>으로 신청하세요.`;
+      if (!m30State.selectedTeam || !roleInfo.depts.includes(m30State.selectedTeam)) m30State.selectedTeam = roleInfo.depts[0] || '';
+      if (roleInfo.depts.length > 1) {
+        selWrap.style.display = 'flex';
+        document.getElementById('m30-team-sel-label').textContent = '담당 반 선택';
+        selEl.innerHTML = roleInfo.depts.map(d => `<option value="${esc(d)}" ${d===m30State.selectedTeam?'selected':''}>${esc(d)}</option>`).join('');
+      } else {
+        selWrap.style.display = 'none';
+      }
+    }
+
+    const team = m30State.selectedTeam;
+    const grid = document.getElementById('m30-member-grid');
+    const titleEl = document.getElementById('m30-team-title');
+    if (!team) {
+      titleEl.textContent = '팀을 선택하면 팀원 이름이 표시됩니다';
+      grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:26px 10px; font-size:13px; color:var(--ink-3); font-weight:700;">위에서 팀(부서)을 먼저 선택해 주세요.</div>';
+      submitBtn.textContent = `${mtLabel} 일괄 신청하기`;
+      submitBtn.disabled = true;
+    } else {
+      const members = (app.data.employees || []).filter(e => e[2] === team);
+      // Clean stale selections
+      m30State.selectedNames.forEach(nm => { if (doneMap[nm] || !members.some(e => e[1] === nm)) m30State.selectedNames.delete(nm); });
+      const selCnt = m30State.selectedNames.size;
+      titleEl.textContent = `${team} 팀원 (${members.length}명) · ${selCnt}명 선택됨`;
+      grid.innerHTML = members.length ? members.map(e => {
+        const nm = e[1];
+        const isDone = Boolean(doneMap[nm]);
+        const isSel = m30State.selectedNames.has(nm);
+        return `
+          <button type="button" class="m30-tile tap ${isDone ? 'done' : (isSel ? 'sel' : '')}" ${isDone ? 'disabled' : `onclick="toggleMeal30Member('${esc(nm)}')"`}>
+            <span class="nm">${isDone ? '✓ ' : (isSel ? '● ' : '')}${esc(nm)}</span>
+            <span class="sub">${isDone ? '신청완료' : (isSel ? '선택됨' : esc(e[3] || team))}</span>
+          </button>
+        `;
+      }).join('') : '<div style="grid-column:1/-1; text-align:center; padding:20px; color:var(--ink-3);">등록된 팀원이 없습니다.</div>';
+      submitBtn.disabled = selCnt === 0;
+      submitBtn.textContent = selCnt > 0 ? `${mtLabel} · 선택한 ${selCnt}명 일괄 신청하기` : `팀원을 클릭해 선택해 주세요`;
+    }
+  } else {
+    // Personal or Guest
+    tWrap.style.display = 'none';
+    pWrap.style.display = 'block';
+    banner.innerHTML = `기본 식사시간 1시간 대신 <b>30분만 사용</b>할 때 신청하세요. 서명 없이 바로 접수됩니다.`;
+    const gPick = document.getElementById('m30-guest-pick');
+    const sCard = document.getElementById('m30-self-card');
+    let targetName = '', targetDept = '';
+    if (app.user) {
+      gPick.style.display = 'none';
+      sCard.style.display = 'flex';
+      targetName = app.user[1]; targetDept = app.user[2];
+    } else {
+      gPick.style.display = 'grid';
+      sCard.style.display = 'flex';
+      const dSel = document.getElementById('m30-dept');
+      const nSel = document.getElementById('m30-name');
+      if (dSel && !dSel.options.length) {
+        const depts = Array.from(new Set((app.data.employees || []).map(e => e[2]).filter(Boolean)));
+        dSel.innerHTML = depts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+        const emps = (app.data.employees || []).filter(e => e[2] === dSel.value);
+        nSel.innerHTML = emps.map(e => `<option value="${esc(e[1])}">${esc(e[1])}</option>`).join('');
+      }
+      targetDept = dSel?.value || '';
+      targetName = nSel?.value || '';
+    }
+    document.getElementById('m30-self-label').textContent = targetName ? `${targetDept} · ${targetName}` : '직원을 선택해 주세요';
+    const already = targetName && doneMap[targetName];
+    document.getElementById('m30-self-status').innerHTML = already
+      ? '<span class="badge b-green">✓ 신청 완료됨</span>'
+      : '<span class="badge b-gray">미신청</span>';
+    submitBtn.disabled = Boolean(!targetName || already);
+    submitBtn.textContent = already ? `${m30State.date} ${mtLabel} 이미 신청됨` : `${m30State.date} ${mtLabel} 신청하기 (서명 없음)`;
+  }
+
+  // Render Recent History
+  const histEl = document.getElementById('m30-hist-list');
+  const histTitle = document.getElementById('m30-hist-title');
+  let hist = [];
+  if (roleInfo.role === 'hr') {
+    hist = m30State.selectedTeam ? listAll.filter(x => x.dept === m30State.selectedTeam) : listAll;
+    histTitle.textContent = m30State.selectedTeam ? `${m30State.selectedTeam} 최근 식사 30분 내역` : '전체 최근 식사 30분 내역';
+  } else if (roleInfo.role === 'leader') {
+    hist = listAll.filter(x => roleInfo.depts.includes(x.dept));
+    histTitle.textContent = `${m30State.selectedTeam || '우리 반'} 최근 식사 30분 내역`;
+  } else {
+    const myNm = app.user ? app.user[1] : (document.getElementById('m30-name')?.value || '');
+    hist = listAll.filter(x => x.name === myNm);
+    histTitle.textContent = '내 최근 식사 30분 신청 내역';
+  }
+  hist = hist.slice(0, 15);
+  histEl.innerHTML = hist.length ? hist.map(x => `
+    <div class="m30-hist-row">
+      <div style="min-width:0;">
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+          <span class="badge ${x.mealType==='저녁30분'?'b-purple':'b-amber'}">${x.mealType==='저녁30분'?'🌙 저녁 30분':'☀️ 점심 30분'}</span>
+          <b>${esc(x.date)}</b>
+          <span>${esc(x.name)}</span>
+          ${x.excelDone ? '<span class="badge b-green">반영완료</span>' : ''}
+        </div>
+        <div style="font-size:11.5px; color:var(--ink-3); margin-top:2px;">
+          ${x.reason ? `사유: ${esc(x.reason)} · ` : ''}신청: ${esc(x.submittedBy || x.name)}
+        </div>
+      </div>
+      ${!x.excelDone ? `<button type="button" class="nf-chip tap" style="color:var(--red); border-color:#FECACA; font-size:11.5px; padding:4px 9px; flex-shrink:0;" onclick="cancelMeal30('${esc(x.id)}')">취소</button>` : ''}
+    </div>
+  `).join('') : '<div style="text-align:center; padding:18px 8px; font-size:12.5px; color:var(--ink-3);">신청 내역이 없습니다.</div>';
+}
+
+async function submitMeal30() {
+  const date = m30State.date || document.getElementById('m30-date')?.value || todayIsoKst_(0);
+  const diffDays = getMeal30DateDiffDays_(date);
+  const reasonEl = document.getElementById('m30-reason');
+  const reason = (diffDays >= 2) ? String(reasonEl?.value || '').trim() : '';
+  if (diffDays >= 2 && !reason) {
+    showToast('이틀(2일) 이상 지난 날짜입니다. 사후 신청 사유를 입력해 주세요.');
+    if (reasonEl) reasonEl.focus();
+    return;
+  }
+
+  const roleInfo = getMeal30UserRole_();
+  let targets = [];
+  let submittedBy = '';
+  if (roleInfo.role === 'leader' || roleInfo.role === 'hr') {
+    const team = m30State.selectedTeam;
+    if (!team) { showToast('팀(부서)을 먼저 선택해 주세요.'); return; }
+    targets = (app.data.employees || []).filter(e => e[2] === team && m30State.selectedNames.has(e[1]));
+    if (!targets.length) { showToast('신청할 팀원을 클릭해 선택해 주세요.'); return; }
+    submittedBy = roleInfo.role === 'hr' ? `인사총무팀(${app.user[1]})` : `반장(${app.user[1]})`;
+  } else {
+    const nm = app.user ? app.user[1] : (document.getElementById('m30-name')?.value || '');
+    const emp = (app.data.employees || []).find(e => e[1] === nm);
+    if (!emp) { showToast('직원 정보를 확인해 주세요.'); return; }
+    targets = [emp];
+    submittedBy = emp[1];
+  }
+
+  const btn = document.getElementById('btn-submit-m30');
+  if (btn) btn.disabled = true;
+
+  if (!Array.isArray(app.data.meal30s)) app.data.meal30s = [];
+  const createdAt = nowStr();
+  const ymd = date.replace(/-/g, '').slice(2);
+  const items = [];
+  targets.forEach((emp, i) => {
+    const exists = app.data.meal30s.some(x => x.date === date && x.name === emp[1] && x.mealType === m30State.mealType);
+    if (exists) return;
+    items.push({
+      id: `M30-${ymd}-${String(Date.now()).slice(-4)}${i}`,
+      createdAt,
+      date,
+      dept: emp[2] || '',
+      code: emp[0] || '',
+      name: emp[1],
+      mealType: m30State.mealType,
+      reason,
+      submittedBy,
+      excelDone: false,
+      excelAt: ''
+    });
+  });
+
+  if (!items.length) {
+    showToast('이미 신청된 인원입니다.');
+    renderMeal30UI();
+    return;
+  }
+
+  items.slice().reverse().forEach(it => app.data.meal30s.unshift(it));
+  m30State.selectedNames.clear();
+  if (reasonEl) reasonEl.value = '';
+  saveMeal30Local_();
+  renderMeal30UI();
+
+  const res = await postToServer({ action: 'SUBMIT_MEAL30_BATCH', items });
+  if (res && res.ok && Array.isArray(res.created)) {
+    res.created.forEach(c => {
+      const hit = app.data.meal30s.find(x => x.id === c.clientId);
+      if (hit && c.id) hit.id = c.id;
+    });
+    saveMeal30Local_();
+  }
+  const mtLabel = m30State.mealType === '저녁30분' ? '저녁 30분' : '점심 30분';
+  showToast(`${items.length}명 ${mtLabel} (${date}) 신청 완료!`);
+}
+
+async function cancelMeal30(id) {
+  app.data.meal30s = (app.data.meal30s || []).filter(x => x.id !== id);
+  saveMeal30Local_();
+  renderMeal30UI();
+  await postToServer({ action: 'DELETE_MEAL30', id });
+  showToast('식사 30분 신청이 취소되었습니다.');
+}
 
 </script>
 </body>
