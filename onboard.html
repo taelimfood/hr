@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0D9488">
+<link rel="icon" type="image/png" href="icon.png">
+<title>태림에프웰 웰컴 온보딩 가이드</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --bg: #F4FAF7;
+    --surface: #FFFFFF;
+    --surface-warm: #FFFDF8;
+    --mint: #0D9488;
+    --mint-dark: #0F766E;
+    --mint-soft: #E6F7F4;
+    --sage: #059669;
+    --sage-soft: #ECFDF5;
+    --amber: #D97706;
+    --amber-soft: #FEF3C7;
+    --coral: #E11D48;
+    --coral-soft: #FFE4E6;
+    --ink: #132A24;
+    --ink-2: #3F5750;
+    --ink-3: #6B827B;
+    --line: #D9ECE6;
+    --shadow: 0 12px 32px -12px rgba(13, 148, 136, 0.16);
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 8% 4%, rgba(45, 212, 191, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 92% 18%, rgba(251, 191, 36, 0.13) 0%, transparent 38%),
+      radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.1) 0%, transparent 45%);
+    color: var(--ink);
+    line-height: 1.55;
+    padding-bottom: 72px;
+  }
+
+  /* Top Floating Navigation */
+  .ob-nav {
+    position: sticky; top: 0; z-index: 90;
+    background: rgba(244, 250, 247, 0.88);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+  }
+  .ob-nav-inner {
+    max-width: 780px; margin: 0 auto; padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .ob-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+  .ob-logo-pill {
+    background: #fff; padding: 4px 9px; border-radius: 10px;
+    border: 1px solid var(--line); display: inline-flex; align-items: center;
+  }
+  .ob-logo-pill img { height: 21px; width: auto; display: block; }
+  .ob-brand-tag {
+    font-size: 13px; font-weight: 800; color: var(--mint-dark);
+    background: var(--mint-soft); padding: 4px 10px; border-radius: 999px;
+  }
+  .ob-nav-right { display: flex; align-items: center; gap: 8px; }
+  .lang-sel {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    font-family: inherit; font-size: 12.5px; font-weight: 800;
+    padding: 6px 10px; border-radius: 999px; cursor: pointer;
+  }
+  .nav-pill-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    text-decoration: none; background: var(--mint); color: #fff;
+    font-size: 12.5px; font-weight: 800; padding: 7px 13px; border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+  }
+  .nav-pill-link svg { width: 14px; height: 14px; }
+
+  .ob-wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 40px; }
+
+  /* Illustrated Welcome Hero */
+  .hero-card {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #0D9488 0%, #059669 58%, #10B981 100%);
+    color: #fff; border-radius: 28px; padding: 28px 26px;
+    box-shadow: 0 18px 40px -14px rgba(13, 148, 136, 0.42);
+    display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 18px; align-items: center;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 640px) {
+    .hero-card { grid-template-columns: 1fr; text-align: center; padding: 24px 20px; }
+    .hero-badges { justify-content: center; }
+    .hero-illus { max-width: 170px; margin: 0 auto; }
+  }
+  .hero-card::before {
+    content: ''; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+    background: rgba(255,255,255,0.12); top: -70px; right: -40px; pointer-events: none;
+  }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; margin-bottom: 10px;
+  }
+  .hero-title { font-size: 25px; font-weight: 900; letter-spacing: -0.6px; line-height: 1.3; margin-bottom: 8px; }
+  .hero-sub { font-size: 14px; color: #D1FAE5; font-weight: 500; line-height: 1.55; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+  .hero-badge {
+    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
+    padding: 5px 11px; border-radius: 10px; font-size: 12px; font-weight: 700;
+  }
+  .hero-illus { position: relative; z-index: 2; display: flex; justify-content: center; }
+  .hero-illus svg { width: 100%; max-width: 195px; height: auto; filter: drop-shadow(0 10px 18px rgba(0,40,30,0.22)); }
+
+  /* Quick Fact Strip */
+  .fact-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px;
+  }
+  @media (max-width: 680px) { .fact-grid { grid-template-columns: repeat(2, 1fr); } }
+  .fact-box {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 14px 13px; box-shadow: var(--shadow);
+  }
+  .fact-ic { font-size: 20px; margin-bottom: 5px; display: block; }
+  .fact-lbl { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+  .fact-val { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-top: 2px; word-break: keep-all; }
+
+  /* Section Headings */
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin: 26px 4px 12px; flex-wrap: wrap;
+  }
+  .sec-title {
+    font-size: 18px; font-weight: 900; color: var(--ink);
+    display: flex; align-items: center; gap: 8px; letter-spacing: -0.4px;
+  }
+  .sec-pill {
+    font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: var(--mint-soft); color: var(--mint-dark);
+  }
+
+  /* Checklist Card */
+  .card {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 24px;
+    padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .chk-prog-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 13.5px; font-weight: 800; margin-bottom: 8px;
+  }
+  .chk-track {
+    height: 11px; border-radius: 999px; background: #E2F2EC; overflow: hidden; margin-bottom: 14px;
+  }
+  .chk-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #14B8A6, #059669);
+    transition: width 0.4s var(--spring);
+  }
+  .chk-list { display: flex; flex-direction: column; gap: 8px; }
+  .chk-item {
+    display: flex; align-items: flex-start; gap: 11px; padding: 12px 14px;
+    border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface-warm);
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .chk-item:hover { border-color: var(--mint); }
+  .chk-item.done { background: var(--sage-soft); border-color: #A7F3D0; }
+  .chk-box {
+    width: 22px; height: 22px; border-radius: 7px; border: 2px solid #94B8AE;
+    background: #fff; color: #fff; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px; font-weight: 900; font-size: 13px;
+  }
+  .chk-item.done .chk-box { background: var(--sage); border-color: var(--sage); }
+  .chk-item.done .chk-txt { text-decoration: line-through; color: var(--ink-3); }
+  .chk-txt { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .chk-sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; font-weight: 500; }
+
+  /* 5-Step Illustrated Day-1 Visual Cards */
+  .step-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .step-grid { grid-template-columns: 1fr; } }
+  .step-card {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 22px;
+    padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+  }
+  .step-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 10px;
+    background: var(--mint-soft); color: var(--mint-dark); font-size: 13px; font-weight: 900;
+  }
+  .step-svg { width: 58px; height: 58px; flex-shrink: 0; }
+  .step-title { font-size: 16px; font-weight: 800; color: var(--ink); }
+  .step-desc { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; white-space: pre-line; }
+
+  /* HACCP 4-Step Visual Strip */
+  .haccp-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px;
+  }
+  @media (max-width: 600px) { .haccp-strip { grid-template-columns: repeat(2, 1fr); } }
+  .haccp-step {
+    background: var(--surface-warm); border: 1.5px dashed #99D5C9; border-radius: 16px;
+    padding: 13px 10px; text-align: center;
+  }
+  .haccp-step svg { width: 48px; height: 48px; margin: 0 auto 6px; display: block; }
+  .haccp-step b { font-size: 13px; color: var(--ink); display: block; }
+  .haccp-step span { font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
+
+  /* Labor Law Guide Cards (2026~2027 Verified) */
+  .law-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .law-grid { grid-template-columns: 1fr; } }
+  .law-card {
+    background: linear-gradient(160deg, #FFFFFF 0%, #FFFBF2 100%);
+    border: 1.5px solid #FDE68A; border-radius: 20px; padding: 16px 18px;
+  }
+  .law-tag {
+    display: inline-block; font-size: 11px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px; background: var(--amber-soft); color: #B45309;
+    margin-bottom: 7px;
+  }
+  .law-title { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 5px; }
+  .law-body { font-size: 13px; color: var(--ink-2); line-height: 1.6; white-space: pre-line; }
+
+  /* FAQ Accordion */
+  .faq-item {
+    border: 1.5px solid var(--line); border-radius: 16px; background: var(--surface);
+    margin-bottom: 9px; overflow: hidden;
+  }
+  .faq-item summary {
+    list-style: none; padding: 14px 16px; font-size: 14.5px; font-weight: 800;
+    color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item[open] summary { background: var(--mint-soft); color: var(--mint-dark); }
+  .faq-ans { padding: 13px 16px 15px; font-size: 13.5px; color: var(--ink-2); line-height: 1.65; white-space: pre-line; }
+
+  /* Bottom Portal CTA */
+  .portal-cta {
+    background: linear-gradient(135deg, #132A24 0%, #0F4C45 100%);
+    color: #fff; border-radius: 24px; padding: 22px; margin-top: 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #2DD4BF; color: #062823; font-weight: 900; font-size: 14px;
+    padding: 12px 18px; border-radius: 14px; text-decoration: none;
+  }
+  .toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(12px);
+    background: #132A24; color: #fff; padding: 11px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s var(--spring); z-index: 300;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<nav class="ob-nav">
+  <div class="ob-nav-inner">
+    <a href="index.html" class="ob-brand">
+      <span class="ob-logo-pill"><img src="data:image/png;base64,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" alt="TAELIM"></span>
+      <span class="ob-brand-tag" id="nav-tag">웰컴 온보딩</span>
+    </a>
+    <div class="ob-nav-right">
+      <select class="lang-sel" id="ob-lang" onchange="setObLang(this.value)" aria-label="Language">
+        <option value="ko">🇰🇷 한국어</option>
+        <option value="vi">🇻🇳 Tiếng Việt</option>
+        <option value="th">🇹🇭 ภาษาไทย</option>
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="kk">🇰🇿 Қазақша</option>
+        <option value="ne">🇳🇵 नेपाली</option>
+        <option value="en">🇺🇸 English</option>
+      </select>
+      <a href="index.html" class="nav-pill-link">
+        <i data-lucide="smartphone"></i><span id="nav-portal">HR 포털</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main class="ob-wrap">
+  <!-- 1. Illustrated Welcome Hero -->
+  <section class="hero-card">
+    <div style="position:relative; z-index:2;">
+      <div class="hero-kicker"><span>🌱</span><span id="ob-kicker">TAELIM F-WELL WELCOME GUIDE</span></div>
+      <h1 class="hero-title" id="ob-hero-title">태림에프웰의 새 가족이 되신 것을 진심으로 환영합니다!</h1>
+      <p class="hero-sub" id="ob-hero-sub">처음 출근하면 헷갈리는 출퇴근 태그, 위생복 착용, 구내식당, 근로기준법 핵심과 HR 포털 사용법을 한 페이지에 담았습니다.</p>
+      <div class="hero-badges" id="ob-user-badges"></div>
+    </div>
+    <div class="hero-illus" aria-hidden="true">
+      <!-- Friendly Waving Mascot SVG Illustration -->
+      <svg viewBox="0 0 210 180" fill="none">
+        <circle cx="105" cy="96" r="74" fill="rgba(255,255,255,0.16)"/>
+        <circle cx="164" cy="36" r="14" fill="#FDE047" opacity="0.9"/>
+        <path d="M164 14v8M164 50v8M142 36h8M178 36h8" stroke="#FEF08A" stroke-width="3" stroke-linecap="round"/>
+        <!-- Body (Clean Hygiene Coat) -->
+        <rect x="64" y="96" width="82" height="66" rx="26" fill="#FFFFFF"/>
+        <path d="M90 96l15 22 15-22" stroke="#0D9488" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="115" y="122" width="18" height="11" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+        <!-- Waving Arm -->
+        <path d="M144 112c16-6 26-22 28-36" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/>
+        <circle cx="174" cy="70" r="10" fill="#FDE68A"/>
+        <!-- Left Arm Holding Card -->
+        <path d="M66 116c-12 6-18 14-18 24" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+        <rect x="34" y="124" width="24" height="30" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+        <circle cx="46" cy="135" r="4" fill="#0D9488"/>
+        <path d="M40 145h12" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Head & Hygiene Cap -->
+        <circle cx="105" cy="68" r="28" fill="#FEF3C7"/>
+        <path d="M77 62c0-18 12-30 28-30s28 12 28 30c-10-5-46-5-56 0z" fill="#FFFFFF" stroke="#CCFBF1" stroke-width="2"/>
+        <circle cx="95" cy="70" r="3.2" fill="#132A24"/>
+        <circle cx="115" cy="70" r="3.2" fill="#132A24"/>
+        <path d="M97 80c4 5 12 5 16 0" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="86" cy="76" r="4" fill="#FDA4AF" opacity="0.6"/>
+        <circle cx="124" cy="76" r="4" fill="#FDA4AF" opacity="0.6"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2. Essential Workplace Quick Facts (Editable in Admin) -->
+  <section class="fact-grid" id="ob-facts"></section>
+
+  <!-- 3. Interactive First-Week Checklist -->
+  <div class="sec-head">
+    <h2 class="sec-title"><span>✅</span><span id="sec-chk-title">입사 첫 주 필수 체크리스트</span></h2>
+    <span class="sec-pill" id="ob-chk-pill">0 / 0 완료</span>
+  </div>
+  <section class="card">
+    <div class="chk-prog-head">
+      <span id="ob-chk-msg">하나씩 클릭하며 입사 적응을 완료해 보세요!</span>
+      <span style="color:var(--mint-dark);" id="ob-chk-pct">0%</span>
+    </div>
+    <div class="chk-track"><div class="chk-fill" id="ob-chk-fill" style="width:0%;"></div></div>
+    <div class="chk-list" id="ob-chk-list"></div>
+  </section>
+
+  <!-- 4. HACCP Hygiene Dress Code 4-Cut Visual -->
+  <div class="sec-head">
+    <h2 class="sec-title"><span>🧼</span><span id="sec-haccp-title">작업장 입장 전 4단계 위생 수칙 (HACCP)</span></h2>
+    <span class="sec-pill" id="sec-haccp-pill">그림으로 쉽게</span>
+  </div>
+  <section class="card">
+    <p style="font-size:13.5px; color:var(--ink-2); margin-bottom:6px;" id="ob-haccp-desc">식품 안전은 우리 손에서 시작됩니다. 작업장 출입 전 아래 4단계를 꼭 지켜주세요.</p>
+    <div class="haccp-strip" id="ob-haccp-strip"></div>
+  </section>
+
+  <!-- 5. Day-1 Illustrated Guide Cards -->
+  <div class="sec-head">
+    <h2 class="sec-title"><span>🧭</span><span id="sec-guide-title">첫 출근 생활 가이드</span></h2>
+    <span class="sec-pill" id="sec-guide-pill">핵심 요약</span>
+  </div>
+  <section class="step-grid" id="ob-guide-grid"></section>
+
+  <!-- 6. 2026~2027 Korean Labor Law Essentials (Verified) -->
+  <div class="sec-head">
+    <h2 class="sec-title"><span>⚖️</span><span id="sec-law-title">꼭 알아두면 좋은 기본 근로기준법 (2026~2027)</span></h2>
+    <span class="sec-pill" style="background:var(--amber-soft); color:#B45309;" id="sec-law-pill">최신 법령 반영</span>
+  </div>
+  <section class="law-grid" id="ob-law-grid"></section>
+
+  <!-- 7. FAQ Accordion -->
+  <div class="sec-head">
+    <h2 class="sec-title"><span>💬</span><span id="sec-faq-title">신규 입사자 자주 묻는 질문 (FAQ)</span></h2>
+  </div>
+  <section id="ob-faq-list"></section>
+
+  <!-- Bottom CTA -->
+  <section class="portal-cta">
+    <div>
+      <div style="font-size:17px; font-weight:900;" id="cta-title">이제 모바일 HR 포털에 첫 로그인해 볼까요?</div>
+      <div style="font-size:13px; color:#A7F3D0; margin-top:3px;" id="cta-sub">초기 비밀번호는 생년월일 6자리(예: 950515)입니다. 연차·위생복·식단표를 바로 확인할 수 있어요.</div>
+    </div>
+    <a href="index.html" class="cta-btn">
+      <span id="cta-btn-txt">HR 포털 바로 열기</span>
+      <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+    </a>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxF_kh9xibPuwE0HIv6PVg6L1R2tWmQhCvPwbNz-ojutUm0us2mAC-_kIf6fEubyo-uRg/exec';
+const KEY_URL = 'taerim_hr_v4_api_url';
+const KEY_LANG = 'taerim_hr_v4_lang';
+const KEY_REMEMBER = 'taerim_hr_v4_remembered_user';
+const KEY_OB_CHK = 'taerim_hr_v76_ob_checks';
+
+const OB_I18N = {
+  ko: {
+    navTag:'웰컴 온보딩', navPortal:'HR 포털',
+    factWork:'정규 근무시간', factMeal:'중식 · 석식 시간', factPay:'급여 지급일', factHelp:'문의 · 담당부서',
+    secChk:'입사 첫 주 필수 체크리스트', secHaccp:'작업장 입장 전 4단계 위생 수칙 (HACCP)', secHaccpPill:'그림으로 쉽게',
+    haccpDesc:'식품 안전은 우리 손에서 시작됩니다. 작업장 출입 전 아래 4단계를 꼭 지켜주세요.',
+    haccpSteps:[['1. 위생모자','머리카락 완전 수납'],['2. 위생복·마스크','지퍼 끝까지 착용'],['3. 작업용 장화','소독 발판 통과'],['4. 손 세척·소독','30초 비누+알코올']],
+    secGuide:'첫 출근 생활 가이드', secGuidePill:'핵심 요약',
+    secLaw:'꼭 알아두면 좋은 기본 근로기준법 (2026~2027)', secLawPill:'최신 법령 반영',
+    secFaq:'신규 입사자 자주 묻는 질문 (FAQ)',
+    ctaTitle:'이제 모바일 HR 포털에 첫 로그인해 볼까요?',
+    ctaSub:'초기 비밀번호는 생년월일 6자리(예: 950515)입니다. 연차·위생복·식단표를 바로 확인할 수 있어요.',
+    ctaBtn:'HR 포털 바로 열기', doneAll:'🎉 축하합니다! 입사 첫 주 적응 체크리스트를 모두 완료했어요!',
+    chkHint:'하나씩 클릭하며 입사 적응을 완료해 보세요!', welcomeUser:'님, 입사를 환영합니다!'
+  },
+  en: {
+    navTag:'Welcome Guide', navPortal:'HR Portal',
+    factWork:'Working Hours', factMeal:'Lunch & Dinner', factPay:'Payday', factHelp:'HR Contact',
+    secChk:'First-Week Checklist', secHaccp:'4-Step Hygiene Rules (HACCP)', secHaccpPill:'Visual Guide',
+    haccpDesc:'Food safety starts with us. Follow these 4 hygiene steps before entering the workplace.',
+    haccpSteps:[['1. Hygiene Cap','Cover hair completely'],['2. Uniform & Mask','Zip up fully'],['3. Safety Boots','Step on sanitizer mat'],['4. Wash Hands','30s soap + alcohol']],
+    secGuide:'Day-1 Workplace Guide', secGuidePill:'Key Basics',
+    secLaw:'Korea Labor Law Basics (2026–2027)', secLawPill:'Updated',
+    secFaq:'Frequently Asked Questions (FAQ)',
+    ctaTitle:'Ready for your first HR Portal login?',
+    ctaSub:'Default password is your 6-digit birth date (YYMMDD). Check leave, uniform & menu easily.',
+    ctaBtn:'Open HR Portal', doneAll:'🎉 Awesome! You completed your entire first-week checklist!',
+    chkHint:'Tap each item as you complete your onboarding!', welcomeUser:', welcome aboard!'
+  },
+  vi: {
+    navTag:'Hướng dẫn nhân viên mới', navPortal:'Cổng HR',
+    factWork:'Giờ làm việc', factMeal:'Giờ ăn trưa · tối', factPay:'Ngày trả lương', factHelp:'Liên hệ HR',
+    secChk:'Danh sách việc cần làm tuần đầu', secHaccp:'4 bước vệ sinh trước khi vào xưởng (HACCP)', secHaccpPill:'Minh họa',
+    haccpDesc:'An toàn thực phẩm bắt đầu từ chúng ta. Vui lòng thực hiện đủ 4 bước trước khi vào xưởng.',
+    haccpSteps:[['1. Mũ bảo hộ','Che kín toàn bộ tóc'],['2. Áo bảo hộ · Khẩu trang','Kéo khóa kín cổ'],['3. Ủng bảo hộ','Đi qua thảm khử trùng'],['4. Rửa & sát khuẩn tay','Xà phòng 30 giây + cồn']],
+    secGuide:'Hướng dẫn ngày đầu đi làm', secGuidePill:'Tóm tắt',
+    secLaw:'Kiến thức Luật Lao động Hàn Quốc (2026–2027)', secLawPill:'Mới nhất',
+    secFaq:'Câu hỏi thường gặp (FAQ)',
+    ctaTitle:'Đăng nhập lần đầu vào Cổng HR nhé!',
+    ctaSub:'Mật khẩu mặc định là 6 số ngày sinh (YYMMDD). Xem ngày phép, đồng phục & thực đơn ngay.',
+    ctaBtn:'Mở Cổng HR', doneAll:'🎉 Chúc mừng! Bạn đã hoàn thành 100% danh sách tuần đầu!',
+    chkHint:'Chạm vào từng mục khi bạn đã hoàn thành nhé!', welcomeUser:', chào mừng bạn gia nhập!'
+  },
+  th: {
+    navTag:'คู่มือพนักงานใหม่', navPortal:'HR พอร์ทัล',
+    factWork:'เวลาทำงานปกติ', factMeal:'เวลาอาหารกลางวัน · เย็น', factPay:'วันจ่ายเงินเดือน', factHelp:'ติดต่อฝ่ายบุคคล',
+    secChk:'เช็กลิสต์สัปดาห์แรก', secHaccp:'4 ขั้นตอนสุขอนามัยก่อนเข้าไลน์ผลิต (HACCP)', secHaccpPill:'ภาพประกอบ',
+    haccpDesc:'ความปลอดภัยของอาหารเริ่มที่มือเรา กรุณาปฏิบัติตาม 4 ขั้นตอนก่อนเข้าพื้นที่ผลิต',
+    haccpSteps:[['1. หมวกคลุมผม','เก็บผมให้มิดชิด'],['2. ชุดทำงาน · หน้ากาก','รูดซิปให้เรียบร้อย'],['3. รองเท้าบูท','เหยียบแผ่นฆ่าเชื้อ'],['4. ล้างมือ · แอลกอฮอล์','ฟอกสบู่ 30 วินาที']],
+    secGuide:'คู่มือวันแรกในการทำงาน', secGuidePill:'สรุปสำคัญ',
+    secLaw:'กฎหมายแรงงานเกาหลีพื้นฐาน (2026–2027)', secLawPill:'อัปเดตล่าสุด',
+    secFaq:'คำถามที่พบบ่อย (FAQ)',
+    ctaTitle:'พร้อมเข้าสู่ระบบ HR พอร์ทัลครั้งแรกหรือยัง?',
+    ctaSub:'รหัสผ่านเริ่มต้นคือวันเกิด 6 หลัก (YYMMDD) ตรวจสอบวันลา ชุดทำงาน และเมนูอาหารได้ทันที',
+    ctaBtn:'เปิด HR พอร์ทัล', doneAll:'🎉 ยินดีด้วย! คุณทำเช็กลิสต์สัปดาห์แรกครบ 100% แล้ว!',
+    chkHint:'แตะทีละข้อเมื่อคุณดำเนินการเสร็จแล้ว', welcomeUser:' ยินดีต้อนรับสู่ครอบครัวแทริม!'
+  },
+  ru: {
+    navTag:'Гид новичка', navPortal:'HR Портал',
+    factWork:'Рабочие часы', factMeal:'Обед и ужин', factPay:'День зарплаты', factHelp:'Контакты HR',
+    secChk:'Чек-лист первой недели', secHaccp:'4 шага гигиены перед входом в цех (HACCP)', secHaccpPill:'Наглядно',
+    haccpDesc:'Пищевая безопасность начинается с нас. Выполните 4 шага перед входом в рабочую зону.',
+    haccpSteps:[['1. Шапочка','Полностью убрать волосы'],['2. Спецодежда и маска','Застегнуть до конца'],['3. Сапоги','Пройти дезковрик'],['4. Мытьё рук','Мыло 30 сек + антисептик']],
+    secGuide:'Памятка на первый день', secGuidePill:'Главное',
+    secLaw:'Основы трудового права Кореи (2026–2027)', secLawPill:'Актуально',
+    secFaq:'Частые вопросы (FAQ)',
+    ctaTitle:'Готовы к первому входу в HR Портал?',
+    ctaSub:'Начальный пароль — 6 цифр даты рождения (ГГММДД). Отпуск, одежда и меню в телефоне.',
+    ctaBtn:'Открыть HR Портал', doneAll:'🎉 Поздравляем! Чек-лист первой недели выполнен на 100%!',
+    chkHint:'Отмечайте пункты по мере выполнения!', welcomeUser:', добро пожаловать!'
+  },
+  kk: {
+    navTag:'Жаңа қызметкер нұсқаулығы', navPortal:'HR Портал',
+    factWork:'Жұмыс уақыты', factMeal:'Түскі · кешкі ас', factPay:'Жалақы күні', factHelp:'HR байланыс',
+    secChk:'Алғашқы апта чек-листі', secHaccp:'Цехқа кірер алдындағы 4 гигиена ережесі (HACCP)', secHaccpPill:'Көрнекі',
+    haccpDesc:'Тағам қауіпсіздігі өзімізден басталады. Жұмыс аймағына кірер алдында 4 қадамды орындаңыз.',
+    haccpSteps:[['1. Бас киім','Шашты толық жабу'],['2. Киім · маска','Сыдырманы толық жабу'],['3. Етік','Зарарсыздандыру кілемшесі'],['4. Қол жуу','30 сек сабын + спирт']],
+    secGuide:'Бірінші күн нұсқаулығы', secGuidePill:'Негізгі',
+    secLaw:'Корея еңбек заңының негіздері (2026–2027)', secLawPill:'Жаңартылған',
+    secFaq:'Жиі қойылатын сұрақтар (FAQ)',
+    ctaTitle:'HR Порталға алғаш рет кірейік пе?',
+    ctaSub:'Бастапқы құпиясөз — туған күннің 6 саны (ЖЖААКК). Демалыс, киім және ас мәзірі телефоныңызда.',
+    ctaBtn:'HR Порталды ашу', doneAll:'🎉 Құттықтаймыз! Алғашқы апта чек-листі 100% орындалды!',
+    chkHint:'Орындалған тармақтарды басып белгілеңіз!', welcomeUser:', қош келдіңіз!'
+  },
+  ne: {
+    navTag:'नयाँ कर्मचारी गाइड', navPortal:'HR पोर्टल',
+    factWork:'काम गर्ने समय', factMeal:'दिउँसो · बेलुका खाना', factPay:'तलब दिन', factHelp:'HR सम्पर्क',
+    secChk:'पहिलो हप्ताको चेकलिस्ट', secHaccp:'कार्यस्थल प्रवेश अघिका ४ सरसफाइ नियम (HACCP)', secHaccpPill:'चित्रसहित',
+    haccpDesc:'खाद्य सुरक्षा हामीबाट सुरु हुन्छ। कार्यस्थल पस्नुअघि यी ४ चरण पूरा गर्नुहोस्।',
+    haccpSteps:[['१. टोपी','कपाल पूरै छोप्नुहोस्'],['२. युनिफर्म · मास्क','जिप पूरै लगाउनुहोस्'],['३. बुट जुत्ता','सफाइ म्याटमा टेक्नुहोस्'],['४. हात धुनुहोस्','३० सेकेन्ड साबुन + अल्कोहल']],
+    secGuide:'पहिलो दिनको गाइड', secGuidePill:'मुख्य बुँदा',
+    secLaw:'कोरियाली श्रम कानुनका आधारभूत कुरा (२०२६–२०२७)', secLawPill:'अद्यावधिक',
+    secFaq:'प्राय सोधिने प्रश्नहरू (FAQ)',
+    ctaTitle:'अब HR पोर्टलमा पहिलो पटक लगइन गरौं?',
+    ctaSub:'सुरुको पासवर्ड जन्ममिति ६ अंक (YYMMDD) हो। बिदा, युनिफर्म र खानाको मेनु हेर्न मिल्छ।',
+    ctaBtn:'HR पोर्टल खोल्नुहोस्', doneAll:'🎉 बधाई छ! पहिलो हप्ताको चेकलिस्ट १००% पूरा भयो!',
+    chkHint:'पूरा भएका काममा थिचेर चिन्ह लगाउनुहोस्!', welcomeUser:', स्वागत छ!'
+  }
+};
+
+const DEFAULT_ONBOARD_CONFIG = {
+  heroTitle: '태림에프웰의 새 가족이 되신 것을 진심으로 환영합니다!',
+  heroSub: '처음 출근하면 헷갈리는 출퇴근 태그, 위생복 착용, 구내식당, 근로기준법 핵심과 HR 포털 사용법을 한 페이지에 담았습니다.',
+  workHours: '평일 08:00 ~ 17:00 (휴게 1시간)',
+  mealHours: '중식 12:00~13:00 / 석식 17:30~18:00',
+  payday: '매월 지정 급여일 (임금명세서 교부)',
+  contact: '인사총무팀 / 소속 반장님',
+  checklist: [
+    { id:'c1', title:'근로계약서 확인 및 서명 완료', sub:'근무시간·임금·휴게시간·연차 기준을 확인하고 1부 수령하세요.' },
+    { id:'c2', title:'출입·식수 카드 수령 및 첫 태그 테스트', sub:'출근·퇴근·식당 이용 시 매번 카드를 꼭 태그해 주세요.' },
+    { id:'c3', title:'개인위생복·장화·위생모자 수령 및 착용 확인', sub:'사이즈가 안 맞으면 HR 포털 [위생복 신청]에서 교체할 수 있어요.' },
+    { id:'c4', title:'채용 시 안전보건 · HACCP 개인위생 교육 이수', sub:'HR 포털 [안전 교육] 메뉴에서 내용 확인 후 전자서명을 완료하세요.' },
+    { id:'c5', title:'모바일 HR 포털 첫 로그인 & 홈 화면 추가', sub:'초기 비밀번호(생년월일 6자리)로 로그인 후 개인 비밀번호로 변경하세요.' }
+  ],
+  guides: [
+    { icon:'card', title:'출퇴근 카드 태그 방법', body:'• 출근 시 작업장 입구 단말기에 1회 태그, 퇴근 시 1회 태그해 주세요.\n• 카드를 깜빡하고 못 찍었다면 반장님께 알리거나 HR 포털 [내 근태 → 미태그 정정]으로 바로 요청하세요.' },
+    { icon:'meal', title:'구내식당 식수 이용 안내', body:'• 중식·석식 이용 전 식당 단말기에 사원 카드를 꼭 태그해 주세요.\n• 이번 주·다음 주 식단표는 HR 포털 홈 화면 [주간 식단표]에서 돼지고기·소고기 표시까지 한눈에 볼 수 있습니다.' },
+    { icon:'leave', title:'연차 · 반차 · 반반차(2시간) 신청', body:'• 휴가가 필요할 땐 종이 서류 없이 HR 포털 [신청 → 연차·반반차]에서 신청하고 자필 서명하면 끝!\n• 반장님 확인 → 인사총무팀 승인 단계를 [현황] 탭에서 실시간으로 볼 수 있습니다.' },
+    { icon:'uniform', title:'위생복 교체 및 실물 수령', body:'• 낡거나 사이즈 변경이 필요하면 HR 포털 [위생복 신청]으로 접수하세요.\n• 지급 준비가 완료되면 수령 시 휴대폰에서 [수령 서명]을 눌러 마무리합니다.' }
+  ],
+  laborLaws: [
+    { tag:'최저임금법 (2026~2027)', title:'법정 최저임금 기준', body:'• 2026년: 시급 10,320원 (주 40시간·월 209시간 기준 월 2,156,880원)\n• 2027년(1월 1일 시행): 시급 10,700원 (월 2,236,300원, 3.7% 인상)' },
+    { tag:'근로기준법 제50·53조', title:'법정근로시간 & 주 52시간 한도', body:'• 기본 근로시간은 휴게시간 제외 1일 8시간, 1주 40시간입니다.\n• 연장근로는 근로자 합의 시 1주 최대 12시간까지 가능하며(휴일 포함 주 52시간 한도), 포털 [내 근태]에서 주간 누적 시간을 언제든 확인할 수 있습니다.' },
+    { tag:'근로기준법 제54·55조', title:'휴게시간 & 유급 주휴일', body:'• 4시간 근무 시 30분 이상, 8시간 근무 시 1시간 이상의 휴게시간을 근로시간 도중에 자유롭게 사용합니다. (※ 2026.12.10 개정: 딱 4시간 근무에 한해 근로자가 명시적으로 요청하면 예외 가능)\n• 1주 소정근로일을 개근하면 유급 주휴일(주휴수당)이 보장됩니다.' },
+    { tag:'근로기준법 제56조', title:'연장 · 야간 · 휴일 가산수당', body:'• 연장근로(1일 8h·주 40h 초과) 및 야간근로(22:00~06:00)는 통상임금의 50% 가산(1.5배) 지급됩니다.\n• 휴일근로는 8시간 이내 1.5배, 8시간 초과분은 2.0배가 적용됩니다.' },
+    { tag:'근로기준법 제60조', title:'연차유급휴가 발생 기준', body:'• 입사 1년 미만: 1개월 개근 시 유급휴가 1일 발생 (최대 11일)\n• 1년 이상(출근율 80%↑): 기본 15일 부여, 근속 연수에 따라 가산되어 최대 25일까지 늘어납니다. (상세 잔여일수는 포털 [내 정보 → 연차 현황] 확인)' },
+    { tag:'근로기준법 제17·48조', title:'근로계약서 · 임금명세서 · 안전교육', body:'• 입사 시 근로조건이 명시된 근로계약서를 교부받으며, 매 급여일마다 산출내역이 담긴 임금명세서가 제공됩니다.\n• 모든 신규 입사자는 작업 배치 전 안전보건교육 및 HACCP 위생교육을 이수해야 합니다.' }
+  ],
+  faqs: [
+    { q:'HR 포털 초기 비밀번호를 잊어버렸거나 로그인이 안 돼요.', a:'초기 비밀번호는 생년월일 6자리(예: 950312)입니다. 개인 비밀번호를 변경했다가 분실하신 경우 인사총무팀에 요청하시면 즉시 생년월일로 초기화해 드립니다.' },
+    { q:'갑자기 아파서 당일 아침에 연차를 써야 하면 어떻게 하나요?', a:'먼저 소속 반장님께 연락해 주시고, 모바일 HR 포털로 신청하시거나 반장님/총무팀이 대리 등록한 뒤 출근 후 본인 확인 서명만 완료하시면 됩니다.' },
+    { q:'외국인 직원도 모국어로 HR 포털을 쓸 수 있나요?', a:'네! 화면 오른쪽 위 언어 선택에서 한국어·베트남어·태국어·러시아어·카자흐어·네팔어·영어 7개국어를 지원하며, 공지사항과 식단표 자동 번역 버튼도 제공합니다.' },
+    { q:'재직증명서나 근태 확인서가 필요할 때는 어디서 받나요?', a:'HR 포털 [내 정보 → 증명서 · PDF] 메뉴에서 월별 근태·연차 확인서는 즉시 PDF 저장할 수 있고, 재직증명서(국문/영문)도 바로 신청 가능합니다.' }
+  ]
+};
+
+let obState = {
+  lang: ['ko','en','vi','th','ru','kk','ne'].includes(localStorage.getItem(KEY_LANG)) ? localStorage.getItem(KEY_LANG) : 'ko',
+  cfg: JSON.parse(JSON.stringify(DEFAULT_ONBOARD_CONFIG)),
+  user: null,
+  checks: {}
+};
+
+function esc(s) { return String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(window._obtt); window._obtt = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function loadRememberedUser_() {
+  try {
+    const raw = localStorage.getItem(KEY_REMEMBER);
+    if (raw) {
+      const s = JSON.parse(raw);
+      if (s && s.name) obState.user = s.name;
+    }
+  } catch (e) {}
+  try {
+    const rawC = localStorage.getItem(KEY_OB_CHK + '_' + (obState.user || 'guest'));
+    if (rawC) obState.checks = JSON.parse(rawC) || {};
+  } catch (e) {}
+}
+
+function saveChecks_() {
+  try {
+    localStorage.setItem(KEY_OB_CHK + '_' + (obState.user || 'guest'), JSON.stringify(obState.checks));
+  } catch (e) {}
+}
+
+function setObLang(lang) {
+  if (!OB_I18N[lang]) lang = 'ko';
+  obState.lang = lang;
+  localStorage.setItem(KEY_LANG, lang);
+  document.documentElement.lang = lang;
+  document.getElementById('ob-lang').value = lang;
+  renderAll();
+}
+
+function getHaccpSvg_(idx) {
+  const svgs = [
+    '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="36" r="18" fill="#FEF3C7"/><path d="M13 33c0-13 8-22 19-22s19 9 19 22c-8-4-30-4-38 0z" fill="#0D9488"/><circle cx="26" cy="38" r="2.2" fill="#132A24"/><circle cx="38" cy="38" r="2.2" fill="#132A24"/><path d="M27 45c3 3 7 3 10 0" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 64 64" fill="none"><path d="M20 14l-10 6 4 12 6-3v23h24V29l6 3 4-12-10-6a10 10 0 0 1-24 0z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 22v30" stroke="#0D9488" stroke-width="2.5"/><rect x="24" y="34" width="16" height="9" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="2"/></svg>',
+    '<svg viewBox="0 0 64 64" fill="none"><path d="M20 14h15v24c0 3 3 4 9 5 4 1 6 3 6 7H18V14h2z" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.8" stroke-linejoin="round"/><rect x="12" y="51" width="42" height="5" rx="2.5" fill="#99F6E4"/></svg>',
+    '<svg viewBox="0 0 64 64" fill="none"><circle cx="24" cy="20" r="5" fill="#99F6E4"/><circle cx="38" cy="15" r="4" fill="#A7F3D0"/><circle cx="44" cy="24" r="3" fill="#5EEAD4"/><path d="M16 42c4-8 12-10 18-8l12 4c3 1 4 4 3 7-1 3-4 4-7 3l-10-3-8 7H16V42z" fill="#FEF3C7" stroke="#0D9488" stroke-width="2.4" stroke-linejoin="round"/></svg>'
+  ];
+  return svgs[idx % svgs.length];
+}
+
+function getGuideSvg_(kind) {
+  if (kind === 'card') return '<svg class="step-svg" viewBox="0 0 64 64" fill="none"><rect x="8" y="14" width="48" height="36" rx="9" fill="#E6F7F4" stroke="#0D9488" stroke-width="2.5"/><circle cx="23" cy="30" r="6" fill="#0D9488"/><path d="M34 26h14M34 34h10" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round"/><circle cx="50" cy="18" r="7" fill="#10B981"/><path d="M47 18l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if (kind === 'meal') return '<svg class="step-svg" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="34" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/><rect x="13" y="21" width="16" height="12" rx="4" fill="#FFFFFF"/><rect x="33" y="21" width="18" height="12" rx="4" fill="#FFFFFF"/><rect x="13" y="36" width="38" height="9" rx="4" fill="#FFFFFF"/><path d="M24 10c0 2 2 2 2 4M32 9c0 2 2 2 2 4M40 10c0 2 2 2 2 4" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  if (kind === 'leave') return '<svg class="step-svg" viewBox="0 0 64 64" fill="none"><rect x="10" y="14" width="44" height="40" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2.5"/><path d="M10 24h44" stroke="#059669" stroke-width="2.5"/><path d="M22 9v8M42 9v8" stroke="#059669" stroke-width="3" stroke-linecap="round"/><path d="M24 38l5 5 11-11" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return '<svg class="step-svg" viewBox="0 0 64 64" fill="none"><path d="M22 14l-12 7 5 12 6-3v22h22V30l6 3 5-12-12-7a10 10 0 0 1-20 0z" fill="#FFE4E6" stroke="#E11D48" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 22v30" stroke="#E11D48" stroke-width="2.2"/></svg>';
+}
+
+function toggleCheck(id) {
+  obState.checks[id] = !obState.checks[id];
+  saveChecks_();
+  renderChecklist();
+  const list = obState.cfg.checklist || [];
+  const doneCnt = list.filter(x => obState.checks[x.id]).length;
+  if (list.length > 0 && doneCnt === list.length) {
+    const t = OB_I18N[obState.lang] || OB_I18N.ko;
+    showToast(t.doneAll);
+  }
+}
+
+function renderChecklist() {
+  const t = OB_I18N[obState.lang] || OB_I18N.ko;
+  const list = obState.cfg.checklist || [];
+  const doneCnt = list.filter(x => obState.checks[x.id]).length;
+  const pct = list.length ? Math.round((doneCnt / list.length) * 100) : 0;
+  document.getElementById('ob-chk-pill').textContent = `${doneCnt} / ${list.length}`;
+  document.getElementById('ob-chk-pct').textContent = `${pct}%`;
+  document.getElementById('ob-chk-fill').style.width = `${pct}%`;
+  document.getElementById('ob-chk-msg').textContent = pct === 100 ? t.doneAll : t.chkHint;
+  document.getElementById('ob-chk-list').innerHTML = list.map(item => {
+    const done = Boolean(obState.checks[item.id]);
+    return `
+      <div class="chk-item ${done?'done':''}" onclick="toggleCheck('${esc(item.id)}')">
+        <div class="chk-box">${done ? '✓' : ''}</div>
+        <div>
+          <div class="chk-txt">${esc(item.title)}</div>
+          ${item.sub ? `<div class="chk-sub">${esc(item.sub)}</div>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderAll() {
+  const t = OB_I18N[obState.lang] || OB_I18N.ko;
+  const c = obState.cfg;
+  document.getElementById('nav-tag').textContent = t.navTag;
+  document.getElementById('nav-portal').textContent = t.navPortal;
+  document.getElementById('ob-hero-title').textContent = obState.user
+    ? `${obState.user}${t.welcomeUser}`
+    : (c.heroTitle || DEFAULT_ONBOARD_CONFIG.heroTitle);
+  document.getElementById('ob-hero-sub').textContent = c.heroSub || DEFAULT_ONBOARD_CONFIG.heroSub;
+
+  const ub = document.getElementById('ob-user-badges');
+  ub.innerHTML = `
+    <span class="hero-badge">🏭 (주)태림에프웰</span>
+    <span class="hero-badge">🌐 7개국어 지원</span>
+    ${obState.user ? `<span class="hero-badge">👤 ${esc(obState.user)}님 자동 연동됨</span>` : '<span class="hero-badge">📱 QR 모바일 가이드</span>'}
+  `;
+
+  document.getElementById('ob-facts').innerHTML = `
+    <div class="fact-box"><span class="fact-ic">⏰</span><div class="fact-lbl">${esc(t.factWork)}</div><div class="fact-val">${esc(c.workHours)}</div></div>
+    <div class="fact-box"><span class="fact-ic">🍱</span><div class="fact-lbl">${esc(t.factMeal)}</div><div class="fact-val">${esc(c.mealHours)}</div></div>
+    <div class="fact-box"><span class="fact-ic">💰</span><div class="fact-lbl">${esc(t.factPay)}</div><div class="fact-val">${esc(c.payday)}</div></div>
+    <div class="fact-box"><span class="fact-ic">☎️</span><div class="fact-lbl">${esc(t.factHelp)}</div><div class="fact-val">${esc(c.contact)}</div></div>
+  `;
+
+  document.getElementById('sec-chk-title').textContent = t.secChk;
+  renderChecklist();
+
+  document.getElementById('sec-haccp-title').textContent = t.secHaccp;
+  document.getElementById('sec-haccp-pill').textContent = t.secHaccpPill;
+  document.getElementById('ob-haccp-desc').textContent = t.haccpDesc;
+  document.getElementById('ob-haccp-strip').innerHTML = t.haccpSteps.map((st, idx) => `
+    <div class="haccp-step">${getHaccpSvg_(idx)}<b>${esc(st[0])}</b><span>${esc(st[1])}</span></div>
+  `).join('');
+
+  document.getElementById('sec-guide-title').textContent = t.secGuide;
+  document.getElementById('sec-guide-pill').textContent = t.secGuidePill;
+  document.getElementById('ob-guide-grid').innerHTML = (c.guides || []).map((g, idx) => `
+    <div class="step-card">
+      <div class="step-top">
+        <span class="step-num">0${idx+1}</span>
+        ${getGuideSvg_(g.icon)}
+      </div>
+      <div class="step-title">${esc(g.title)}</div>
+      <div class="step-desc">${esc(g.body)}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('sec-law-title').textContent = t.secLaw;
+  document.getElementById('sec-law-pill').textContent = t.secLawPill;
+  document.getElementById('ob-law-grid').innerHTML = (c.laborLaws || []).map(l => `
+    <div class="law-card">
+      <span class="law-tag">${esc(l.tag)}</span>
+      <div class="law-title">${esc(l.title)}</div>
+      <div class="law-body">${esc(l.body)}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('sec-faq-title').textContent = t.secFaq;
+  document.getElementById('ob-faq-list').innerHTML = (c.faqs || []).map((f, i) => `
+    <details class="faq-item" ${i===0?'open':''}>
+      <summary><span>Q. ${esc(f.q)}</span><i data-lucide="chevron-down" style="width:17px;height:17px;color:var(--mint-dark);flex-shrink:0;"></i></summary>
+      <div class="faq-ans">${esc(f.a)}</div>
+    </details>
+  `).join('');
+
+  document.getElementById('cta-title').textContent = t.ctaTitle;
+  document.getElementById('cta-sub').textContent = t.ctaSub;
+  document.getElementById('cta-btn-txt').textContent = t.ctaBtn;
+  if (window.lucide) lucide.createIcons();
+}
+
+async function syncOnboardFromServer() {
+  const url = localStorage.getItem(KEY_URL) || DEFAULT_API_URL;
+  if (!url) return;
+  try {
+    const sep = url.includes('?') ? '&' : '?';
+    const res = await fetch(`${url}${sep}lite=1`, { cache: 'no-store' });
+    const j = await res.json();
+    if (j && j.ok && j.onboardConfig && typeof j.onboardConfig === 'object') {
+      obState.cfg = Object.assign({}, DEFAULT_ONBOARD_CONFIG, j.onboardConfig);
+      renderAll();
+    }
+  } catch (e) {}
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadRememberedUser_();
+  document.getElementById('ob-lang').value = obState.lang;
+  renderAll();
+  syncOnboardFromServer();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#E11D48">
+<link rel="icon" type="image/png" href="icon.png">
+<title>태림에프웰 사내 복지 · 소통 라운지</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --bg: #FFFBF4;
+    --paper: #FFFFFF;
+    --cream: #FEF6E7;
+    --coral: #E11D48;
+    --coral-mid: #FB7185;
+    --coral-soft: #FFE4E6;
+    --sage: #3F7A5A;
+    --sage-soft: #E8F5EE;
+    --amber: #D97706;
+    --amber-soft: #FEF3C7;
+    --ink: #2B1D1B;
+    --ink-2: #5E4A45;
+    --ink-3: #8F7A74;
+    --line: #F0E4D4;
+    --shadow: 0 12px 30px -10px rgba(180, 90, 60, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 6% 6%, rgba(251, 113, 133, 0.14) 0%, transparent 40%),
+      radial-gradient(circle at 92% 14%, rgba(251, 191, 36, 0.14) 0%, transparent 42%),
+      radial-gradient(circle at 50% 90%, rgba(63, 122, 90, 0.1) 0%, transparent 45%);
+    color: var(--ink);
+    padding-bottom: 80px;
+  }
+
+  .lf-nav {
+    position: sticky; top: 0; z-index: 90;
+    background: rgba(255, 251, 244, 0.9);
+    backdrop-filter: blur(18px);
+    border-bottom: 1.5px solid var(--line);
+  }
+  .lf-nav-in {
+    max-width: 980px; margin: 0 auto; padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .lf-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .lf-logo { background: #fff; padding: 4px 9px; border-radius: 10px; border: 1px solid var(--line); display: inline-flex; }
+  .lf-logo img { height: 21px; width: auto; display: block; }
+  .lf-mag-tag {
+    font-size: 12px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+    background: var(--coral-soft); color: var(--coral);
+  }
+  .lf-pill-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 13px; border-radius: 999px; font-family: inherit;
+    font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none;
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+  }
+  .lf-pill-btn.coral { background: var(--coral); color: #fff; border-color: var(--coral); }
+
+  .lf-wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px; }
+
+  /* Magazine Editorial Hero */
+  .lf-hero {
+    background: linear-gradient(135deg, #FFF1F2 0%, #FEF3C7 55%, #ECFDF5 100%);
+    border: 2px solid #FDE2E4; border-radius: 30px; padding: 26px 28px;
+    display: grid; grid-template-columns: 1.35fr 0.75fr; gap: 18px; align-items: center;
+    margin-bottom: 24px; box-shadow: var(--shadow);
+  }
+  @media (max-width: 680px) { .lf-hero { grid-template-columns: 1fr; text-align: center; padding: 22px 18px; } }
+  .lf-hero-kicker {
+    display: inline-block; font-size: 12px; font-weight: 900; letter-spacing: 0.08em;
+    color: var(--coral); background: #fff; padding: 4px 12px; border-radius: 999px;
+    margin-bottom: 10px; border: 1px solid #FECDD3;
+  }
+  .lf-hero h1 { font-size: 25px; font-weight: 900; letter-spacing: -0.6px; line-height: 1.3; margin-bottom: 8px; }
+  .lf-hero p { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+
+  /* Two-Column Magazine Grid */
+  .lf-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+  @media (max-width: 820px) { .lf-grid { grid-template-columns: 1fr; } }
+
+  .mag-card {
+    background: var(--paper); border: 1.5px solid var(--line); border-radius: 26px;
+    padding: 22px; box-shadow: var(--shadow); margin-bottom: 20px;
+  }
+  .mag-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .mag-title { font-size: 18px; font-weight: 900; display: flex; align-items: center; gap: 8px; letter-spacing: -0.4px; }
+
+  /* Podium TOP 3 */
+  .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .pod-box {
+    background: var(--cream); border: 1.5px solid #FDE68A; border-radius: 18px;
+    padding: 12px 10px; text-align: center;
+  }
+  .pod-box.top1 { background: linear-gradient(180deg, #FEF3C7, #FFF7ED); border-color: #F59E0B; }
+  .pod-medal { font-size: 24px; display: block; margin-bottom: 4px; }
+  .pod-name { font-size: 14.5px; font-weight: 900; color: var(--ink); }
+  .pod-cnt { font-size: 12px; font-weight: 800; color: var(--amber); margin-top: 2px; }
+
+  /* Praise Cards */
+  .praise-item {
+    background: #FFFDF9; border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 14px 16px; margin-bottom: 10px;
+  }
+  .praise-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+  .praise-to { font-size: 15px; font-weight: 900; color: var(--ink); }
+  .praise-tag {
+    font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: var(--coral-soft); color: var(--coral);
+  }
+  .praise-msg { font-size: 13.8px; color: var(--ink-2); line-height: 1.6; margin-bottom: 8px; }
+  .praise-foot { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink-3); font-weight: 700; }
+  .cheer-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px; border-radius: 999px; border: 1.5px solid #FECDD3;
+    background: #FFF1F2; color: var(--coral); font-family: inherit;
+    font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .cheer-btn.on { background: var(--coral); color: #fff; border-color: var(--coral); }
+
+  /* Poll Gauge Bars */
+  .poll-opt {
+    position: relative; overflow: hidden;
+    border: 1.5px solid var(--line); border-radius: 15px;
+    padding: 12px 14px; margin-bottom: 9px; cursor: pointer; background: #FFFDF9;
+    transition: border-color 0.16s;
+  }
+  .poll-opt:hover { border-color: var(--sage); }
+  .poll-opt.picked { border-color: var(--sage); background: var(--sage-soft); }
+  .poll-bar {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: rgba(63, 122, 90, 0.14); transition: width 0.45s cubic-bezier(0.22,1,0.36,1);
+    pointer-events: none;
+  }
+  .poll-row { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .poll-lbl { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .poll-pct { font-size: 13px; font-weight: 900; color: var(--sage); }
+
+  /* Family / Celebration Event Cards */
+  .ev-item {
+    background: linear-gradient(135deg, #FFFFFF, #FFF7ED);
+    border: 1.5px solid #FDE68A; border-radius: 18px; padding: 14px 16px; margin-bottom: 10px;
+  }
+  .ev-badge {
+    display: inline-block; font-size: 11px; font-weight: 900; padding: 3px 9px;
+    border-radius: 999px; background: var(--amber-soft); color: #B45309; margin-bottom: 6px;
+  }
+
+  /* Polaroid Photo Album Grid */
+  .polaroid-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 700px) { .polaroid-grid { grid-template-columns: 1fr 1fr; } }
+  .polaroid {
+    background: #fff; padding: 10px 10px 14px; border-radius: 14px;
+    border: 1.5px solid var(--line); box-shadow: 0 10px 22px rgba(100,60,40,0.1);
+    cursor: pointer; transition: transform 0.2s;
+  }
+  .polaroid:nth-child(odd) { transform: rotate(-0.9deg); }
+  .polaroid:nth-child(even) { transform: rotate(0.9deg); }
+  .polaroid:hover { transform: rotate(0deg) translateY(-4px); }
+  .polaroid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; background: #F5EFE6; }
+  .polaroid-cap { font-size: 13px; font-weight: 800; color: var(--ink); margin-top: 9px; }
+  .polaroid-dt { font-size: 11.5px; color: var(--ink-3); font-weight: 600; margin-top: 2px; }
+
+  /* Modals */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(43, 29, 27, 0.62); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
+    background: #fff; border-radius: 24px; padding: 22px; box-shadow: 0 24px 50px rgba(0,0,0,0.25);
+  }
+  .f-lbl { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink-2); margin: 11px 0 5px; }
+  .f-inp, .f-sel, .f-ta {
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px;
+    font-family: inherit; font-size: 14px; background: #FFFDF9; color: var(--ink);
+  }
+  .f-ta { min-height: 84px; resize: vertical; }
+  .tag-picks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tag-pick {
+    padding: 6px 11px; border-radius: 999px; border: 1.5px solid var(--line);
+    background: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .tag-pick.on { background: var(--coral-soft); border-color: var(--coral); color: var(--coral); }
+
+  .toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(12px);
+    background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.22s; z-index: 300;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<nav class="lf-nav">
+  <div class="lf-nav-in">
+    <a href="index.html" class="lf-brand">
+      <span class="lf-logo"><img src="data:image/png;base64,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" alt="TAELIM"></span>
+      <span class="lf-mag-tag">✨ 복지 · 소통 라운지</span>
+    </a>
+    <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+      <button type="button" class="lf-pill-btn" onclick="openUserPicker()">👤 <span id="lf-user-lbl">내 이름 선택</span></button>
+      <button type="button" class="lf-pill-btn coral" onclick="openPraiseModal()">💌 칭찬 카드 보내기</button>
+      <a href="index.html" class="lf-pill-btn">HR 포털</a>
+    </div>
+  </div>
+</nav>
+
+<main class="lf-wrap">
+  <section class="lf-hero">
+    <div>
+      <span class="lf-hero-kicker">TAELIM CULTURE LOUNGE</span>
+      <h1>동료의 고마움을 나누고,<br>즐거운 태림의 순간을 기록하는 공간</h1>
+      <p>함께 땀 흘리는 동료에게 따뜻한 칭찬 한마디를 보내고, 이번 달 특식 투표와 경조사 축하·사내 앨범까지 함께 즐겨보세요.</p>
+    </div>
+    <div style="display:flex; justify-content:center;" aria-hidden="true">
+      <!-- Warm Trophy & Hearts Magazine Illustration -->
+      <svg viewBox="0 0 200 160" style="width:100%; max-width:190px;" fill="none">
+        <circle cx="100" cy="84" r="66" fill="#FFFFFF" opacity="0.72"/>
+        <path d="M68 42h64v24c0 22-14 38-32 38S68 88 68 66V42z" fill="#FBBF24" stroke="#D97706" stroke-width="3"/>
+        <path d="M68 50H52c0 16 7 26 16 26M132 50h16c0 16-7 26-16 26" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="93" y="104" width="14" height="18" fill="#D97706"/>
+        <rect x="74" y="120" width="52" height="12" rx="6" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
+        <path d="M100 58l4 8 9 1-6.5 6 1.5 9-8-4.5-8 4.5 1.5-9-6.5-6 9-1 4-8z" fill="#FFFBEB"/>
+        <path d="M44 38c0-6 8-10 12-3 4-7 12-3 12 3 0 8-12 15-12 15S44 46 44 38z" fill="#FB7185"/>
+        <path d="M144 26c0-4 6-7 9-2 3-5 9-2 9 2 0 6-9 11-9 11s-9-5-9-11z" fill="#F43F5E"/>
+        <circle cx="158" cy="112" r="7" fill="#34D399" opacity="0.8"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="lf-grid">
+    <!-- Left Column: Kindness Podium + Praise Wall -->
+    <div>
+      <section class="mag-card">
+        <div class="mag-head">
+          <h2 class="mag-title">🏆 이달의 칭찬 릴레이</h2>
+          <button type="button" class="lf-pill-btn coral" onclick="openPraiseModal()">+ 칭찬 남기기</button>
+        </div>
+        <div class="podium" id="lf-podium"></div>
+        <div id="lf-praise-list"></div>
+      </section>
+    </div>
+
+    <!-- Right Column: Special Meal Poll + Family Events -->
+    <div>
+      <section class="mag-card" style="background:linear-gradient(180deg,#FFFFFF,#F4FBF7); border-color:#CBE7D6;">
+        <div class="mag-head">
+          <h2 class="mag-title" style="color:var(--sage);">🍜 특식 · 간식 투표</h2>
+          <span style="font-size:12px; font-weight:800; color:var(--sage);" id="lf-poll-meta">-</span>
+        </div>
+        <div style="font-size:15.5px; font-weight:900; margin-bottom:12px;" id="lf-poll-q"></div>
+        <div id="lf-poll-opts"></div>
+      </section>
+
+      <section class="mag-card">
+        <div class="mag-head">
+          <h2 class="mag-title">💐 경조사 · 축하 소식</h2>
+          <span style="font-size:12px; color:var(--ink-3); font-weight:700;">함께 축하해요</span>
+        </div>
+        <div id="lf-event-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Full-width Polaroid Photo Album -->
+  <section class="mag-card">
+    <div class="mag-head">
+      <h2 class="mag-title">📸 태림 포토 앨범</h2>
+      <span style="font-size:12.5px; color:var(--ink-3); font-weight:700;">사진을 누르면 크게 볼 수 있어요</span>
+    </div>
+    <div class="polaroid-grid" id="lf-album-grid"></div>
+  </section>
+</main>
+
+<!-- Send Praise Modal -->
+<div class="modal-bg" id="m-praise" onclick="if(event.target===this) closeModal('m-praise')">
+  <div class="modal">
+    <h3 style="font-size:18px; font-weight:900; margin-bottom:4px;">💌 동료에게 칭찬 카드 보내기</h3>
+    <p style="font-size:12.5px; color:var(--ink-3); margin-bottom:10px;">작은 고마움 하나가 현장을 훨씬 따뜻하게 만듭니다.</p>
+    <label class="f-lbl">칭찬할 동료 선택 *</label>
+    <select class="f-sel" id="p-to"></select>
+    <label class="f-lbl">칭찬 스티커</label>
+    <div class="tag-picks" id="p-tags">
+      <button type="button" class="tag-pick on" onclick="pickPraiseTag(this)">💪 든든한 해결사</button>
+      <button type="button" class="tag-pick" onclick="pickPraiseTag(this)">😊 미소 천사</button>
+      <button type="button" class="tag-pick" onclick="pickPraiseTag(this)">🛡️ 안전 지킴이</button>
+      <button type="button" class="tag-pick" onclick="pickPraiseTag(this)">🤝 빠른 협업</button>
+      <button type="button" class="tag-pick" onclick="pickPraiseTag(this)">✨ 세심한 배려</button>
+    </div>
+    <label class="f-lbl">칭찬 메시지 *</label>
+    <textarea class="f-ta" id="p-msg" placeholder="예: 오늘 바쁜 출하 시간에 먼저 와서 도와주셔서 정말 감사했습니다!"></textarea>
+    <label class="f-lbl">보내는 사람 (비우면 익명)</label>
+    <input type="text" class="f-inp" id="p-from" placeholder="이름 또는 익명 동료">
+    <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
+      <button type="button" class="lf-pill-btn" onclick="closeModal('m-praise')">취소</button>
+      <button type="button" class="lf-pill-btn coral" id="p-send-btn" onclick="submitPraise()">칭찬 보내기</button>
+    </div>
+  </div>
+</div>
+
+<!-- User Picker Modal -->
+<div class="modal-bg" id="m-user" onclick="if(event.target===this) closeModal('m-user')">
+  <div class="modal" style="max-width:390px;">
+    <h3 style="font-size:17px; font-weight:900; margin-bottom:6px;">👤 내 이름 선택</h3>
+    <p style="font-size:12.5px; color:var(--ink-3); margin-bottom:10px;">HR 포털 로그인 정보가 있으면 자동 연동됩니다.</p>
+    <label class="f-lbl">부서</label>
+    <select class="f-sel" id="u-dept" onchange="populateUsers()"></select>
+    <label class="f-lbl">이름</label>
+    <select class="f-sel" id="u-name"></select>
+    <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+      <button type="button" class="lf-pill-btn" onclick="closeModal('m-user')">닫기</button>
+      <button type="button" class="lf-pill-btn coral" onclick="confirmUser()">적용</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="modal-bg" id="m-photo" onclick="closeModal('m-photo')">
+  <div class="modal" style="max-width:680px; padding:14px; text-align:center;" onclick="event.stopPropagation()">
+    <img id="lb-img" src="" alt="" style="width:100%; max-height:70vh; object-fit:contain; border-radius:14px;">
+    <div id="lb-cap" style="font-size:15px; font-weight:800; margin-top:10px;"></div>
+    <button type="button" class="lf-pill-btn" style="margin-top:10px;" onclick="closeModal('m-photo')">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxF_kh9xibPuwE0HIv6PVg6L1R2tWmQhCvPwbNz-ojutUm0us2mAC-_kIf6fEubyo-uRg/exec';
+const KEY_URL = 'taerim_hr_v4_api_url';
+const KEY_REMEMBER = 'taerim_hr_v4_remembered_user';
+const KEY_GUEST_USER = 'taerim_hr_v76_ext_guest';
+
+const DEFAULT_LIFE_DATA = {
+  poll: {
+    question: '이번 달 특식 데이, 가장 먹고 싶은 메뉴는?',
+    deadline: '매월 말일 마감',
+    closed: false,
+    options: [
+      { id: 'o1', label: '🍖 매콤 돼지갈비찜 & 잡채' },
+      { id: 'o2', label: '🍗 바삭 치킨마요 & 떡볶이' },
+      { id: 'o3', label: '🍲 따끈한 소고기 전골 & 전' },
+      { id: 'o4', label: '🍔 수제버거 세트 & 감자튀김' }
+    ],
+    votes: {}
+  },
+  praises: [
+    { id: 'PR-INIT1', createdAt: '2026-12-14 09:00', fromName: '인사총무팀', toName: '태림 전 직원', toDept: '전체', tag: '✨ 세심한 배려', message: '올 한 해도 현장에서 안전과 품질을 지켜주신 모든 동료분들께 진심으로 감사드립니다! 첫 칭찬 카드를 남겨보세요.', likes: 3, likedBy: [] }
+  ],
+  events: [
+    { id: 'EV-INIT1', type: '🎉 환영', title: '사내 소통 · 복지 라운지가 새로 열렸습니다!', date: '2026-12-14', body: '경조사·출산·결혼·장기근속 축하 소식은 어드민 [확장 서비스 관리]에서 등록하면 전 직원이 함께 축하할 수 있습니다.', cheers: 5, cheersBy: [] }
+  ],
+  albums: []
+};
+
+const lf = {
+  user: null,
+  employees: [],
+  data: JSON.parse(JSON.stringify(DEFAULT_LIFE_DATA)),
+  praiseTag: '💪 든든한 해결사'
+};
+
+function esc(s) { return String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(window._lftt); window._lftt = setTimeout(() => el.classList.remove('show'), 2500);
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function detectUser() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY_REMEMBER) || 'null');
+    if (s && s.name) lf.user = { name: s.name, dept: s.dept || '' };
+  } catch (e) {}
+  if (!lf.user) {
+    try {
+      const g = JSON.parse(localStorage.getItem(KEY_GUEST_USER) || 'null');
+      if (g && g.name) lf.user = g;
+    } catch (e) {}
+  }
+  document.getElementById('lf-user-lbl').textContent = lf.user ? lf.user.name : '내 이름 선택';
+}
+
+function openUserPicker() {
+  const depts = Array.from(new Set((lf.employees||[]).filter(e=>e[8]!=='퇴사').map(e=>e[2]||'기타'))).sort();
+  document.getElementById('u-dept').innerHTML = '<option value="">전체 부서</option>' + depts.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join('');
+  populateUsers();
+  document.getElementById('m-user').classList.add('open');
+}
+function populateUsers() {
+  const d = document.getElementById('u-dept').value;
+  const list = (lf.employees||[]).filter(e=>e[8]!=='퇴사' && (!d || (e[2]||'기타')===d));
+  document.getElementById('u-name').innerHTML = list.length
+    ? list.map(e=>`<option value="${esc(e[1])}|${esc(e[2]||'')}">${esc(e[1])} (${esc(e[2]||'-')})</option>`).join('')
+    : '<option value="동료|태림">동료</option>';
+}
+function confirmUser() {
+  const [name, dept] = (document.getElementById('u-name').value || '').split('|');
+  if (name) {
+    lf.user = { name, dept: dept || '' };
+    localStorage.setItem(KEY_GUEST_USER, JSON.stringify(lf.user));
+    document.getElementById('lf-user-lbl').textContent = name;
+    renderAll();
+    showToast(`${name}님으로 연동되었습니다.`);
+  }
+  closeModal('m-user');
+}
+
+function getVoterId() {
+  if (lf.user && lf.user.name) return lf.user.name;
+  let gid = localStorage.getItem('taerim_hr_v76_anon_id');
+  if (!gid) { gid = 'G-' + Math.random().toString(36).slice(2,8); localStorage.setItem('taerim_hr_v76_anon_id', gid); }
+  return gid;
+}
+
+function renderAll() {
+  const d = lf.data || DEFAULT_LIFE_DATA;
+  const praises = Array.isArray(d.praises) ? d.praises : [];
+  // 1) Podium TOP 3
+  const cntMap = {};
+  praises.forEach(p => {
+    if (!p.toName || p.toName === '태림 전 직원') return;
+    cntMap[p.toName] = (cntMap[p.toName] || 0) + 1;
+  });
+  const top3 = Object.entries(cntMap).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const medals = ['🥇','🥈','🥉'];
+  document.getElementById('lf-podium').innerHTML = top3.length ? top3.map((x,i) => `
+    <div class="pod-box ${i===0?'top1':''}">
+      <span class="pod-medal">${medals[i]}</span>
+      <div class="pod-name">${esc(x[0])} 님</div>
+      <div class="pod-cnt">칭찬 ${x[1]}건</div>
+    </div>
+  `).join('') : '<div class="pod-box" style="grid-column:1/-1; color:var(--ink-3); font-size:13px; font-weight:700;">✨ 첫 번째 칭찬 카드를 보내 이달의 친절왕 1위를 만들어 보세요!</div>';
+
+  // 2) Praise List
+  const me = getVoterId();
+  document.getElementById('lf-praise-list').innerHTML = praises.slice(0, 20).map(p => {
+    const liked = Array.isArray(p.likedBy) && p.likedBy.includes(me);
+    return `
+      <div class="praise-item">
+        <div class="praise-top">
+          <span class="praise-to">To. ${esc(p.toName)}${p.toDept ? ` <small style="color:var(--ink-3);font-weight:700;">(${esc(p.toDept)})</small>` : ''}</span>
+          <span class="praise-tag">${esc(p.tag || '💪 든든한 해결사')}</span>
+        </div>
+        <div class="praise-msg">${esc(p.message)}</div>
+        <div class="praise-foot">
+          <span>From. ${esc(p.fromName || '익명 동료')} · ${esc((p.createdAt||'').slice(0,10))}</span>
+          <button type="button" class="cheer-btn ${liked?'on':''}" onclick="reactItem('praise','${esc(p.id)}')">❤️ 공감 ${Number(p.likes||0)}</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // 3) Special Meal Poll
+  const poll = d.poll || DEFAULT_LIFE_DATA.poll;
+  const votes = poll.votes || {};
+  const totalV = Object.keys(votes).length;
+  const myPick = votes[me] || '';
+  document.getElementById('lf-poll-q').textContent = poll.question || '';
+  document.getElementById('lf-poll-meta').textContent = `${poll.closed ? '투표 마감' : (poll.deadline || '진행중')} · 총 ${totalV}명 참여`;
+  document.getElementById('lf-poll-opts').innerHTML = (poll.options || []).map(o => {
+    const c = Object.values(votes).filter(v => v === o.id).length;
+    const pct = totalV ? Math.round((c / totalV) * 100) : 0;
+    const picked = myPick === o.id;
+    return `
+      <div class="poll-opt ${picked?'picked':''}" onclick="votePoll('${esc(o.id)}')">
+        <div class="poll-bar" style="width:${pct}%;"></div>
+        <div class="poll-row">
+          <span class="poll-lbl">${picked ? '✓ ' : ''}${esc(o.label)}</span>
+          <span class="poll-pct">${pct}% (${c}표)</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // 4) Events
+  const evs = Array.isArray(d.events) ? d.events : [];
+  document.getElementById('lf-event-list').innerHTML = evs.length ? evs.map(ev => {
+    const cheered = Array.isArray(ev.cheersBy) && ev.cheersBy.includes(me);
+    return `
+      <div class="ev-item">
+        <span class="ev-badge">${esc(ev.type || '🎉 축하')}</span>
+        <div style="font-size:15px; font-weight:900; margin-bottom:4px;">${esc(ev.title)}</div>
+        <div style="font-size:13px; color:var(--ink-2); line-height:1.55; margin-bottom:8px;">${esc(ev.body || '')}</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; color:var(--ink-3); font-weight:700;">
+          <span>${esc(ev.date || '')}</span>
+          <button type="button" class="cheer-btn ${cheered?'on':''}" onclick="reactItem('event','${esc(ev.id)}')">🎉 축하해요 ${Number(ev.cheers||0)}</button>
+        </div>
+      </div>
+    `;
+  }).join('') : '<div style="text-align:center;padding:24px;color:var(--ink-3);font-size:13px;">등록된 경조사 소식이 없습니다.</div>';
+
+  // 5) Polaroid Photo Album
+  const albums = Array.isArray(d.albums) ? d.albums : [];
+  document.getElementById('lf-album-grid').innerHTML = albums.length ? albums.map(al => `
+    <div class="polaroid" onclick="openLightbox('${esc(al.url)}','${esc(al.caption||'')}')">
+      <img src="${esc(al.url)}" alt="${esc(al.caption||'')}">
+      <div class="polaroid-cap">${esc(al.caption || '태림의 순간')}</div>
+      <div class="polaroid-dt">${esc(al.date || '')}</div>
+    </div>
+  `).join('') : `
+    <div style="grid-column:1/-1; text-align:center; padding:34px 16px; background:var(--cream); border:1.5px dashed #E7D5BE; border-radius:18px; color:var(--ink-2);">
+      <div style="font-size:32px; margin-bottom:6px;">📷</div>
+      <div style="font-size:14.5px; font-weight:800;">아직 등록된 앨범 사진이 없습니다</div>
+      <div style="font-size:12.5px; color:var(--ink-3); margin-top:4px;">어드민 [확장 서비스 관리 → 복지 라운지]에서 체육대회·특식·간담회 사진을 올리면 폴라로이드 앨범으로 전시됩니다.</div>
+    </div>
+  `;
+}
+
+function openLightbox(url, cap) {
+  document.getElementById('lb-img').src = url;
+  document.getElementById('lb-cap').textContent = cap;
+  document.getElementById('m-photo').classList.add('open');
+}
+
+function pickPraiseTag(btn) {
+  document.querySelectorAll('#p-tags .tag-pick').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  lf.praiseTag = btn.textContent.trim();
+}
+
+function openPraiseModal() {
+  const list = (lf.employees || []).filter(e => e[8] !== '퇴사');
+  const sel = document.getElementById('p-to');
+  sel.innerHTML = list.length
+    ? list.map(e => `<option value="${esc(e[1])}|${esc(e[2]||'')}">${esc(e[1])} (${esc(e[2]||'-')})</option>`).join('')
+    : '<option value="동료|태림">동료</option>';
+  document.getElementById('p-msg').value = '';
+  document.getElementById('p-from').value = lf.user ? lf.user.name : '';
+  document.getElementById('m-praise').classList.add('open');
+}
+
+async function apiPost(payload) {
+  const url = localStorage.getItem(KEY_URL) || DEFAULT_API_URL;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+  return await res.json();
+}
+
+async function submitPraise() {
+  const [toName, toDept] = (document.getElementById('p-to').value || '').split('|');
+  const message = document.getElementById('p-msg').value.trim();
+  const fromName = document.getElementById('p-from').value.trim() || '익명 동료';
+  if (!toName || !message) { showToast('칭찬할 동료와 메시지를 입력해 주세요.'); return; }
+  const btn = document.getElementById('p-send-btn');
+  btn.disabled = true; btn.textContent = '전송 중...';
+  const now = new Date(), p = n => String(n).padStart(2,'0');
+  const praise = {
+    id: 'PR-' + Date.now(),
+    createdAt: `${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())} ${p(now.getHours())}:${p(now.getMinutes())}`,
+    fromName, toName, toDept: toDept || '',
+    tag: lf.praiseTag, message, likes: 0, likedBy: []
+  };
+  try {
+    const j = await apiPost({ action: 'ADD_LIFE_PRAISE', praise });
+    if (j && j.ok) {
+      if (!Array.isArray(lf.data.praises)) lf.data.praises = [];
+      lf.data.praises.unshift(praise);
+      renderAll();
+      closeModal('m-praise');
+      showToast(`${toName}님께 따뜻한 칭찬 카드가 전달되었습니다 💌`);
+    } else showToast('저장 실패: Apps Script v7.6 배포 확인 필요');
+  } catch (e) { showToast('통신 오류가 발생했습니다.'); }
+  finally { btn.disabled = false; btn.textContent = '칭찬 보내기'; }
+}
+
+async function votePoll(optionId) {
+  const poll = lf.data.poll;
+  if (!poll || poll.closed) { showToast('이미 마감된 투표입니다.'); return; }
+  const voter = getVoterId();
+  if (!poll.votes) poll.votes = {};
+  poll.votes[voter] = optionId;
+  renderAll();
+  showToast('투표가 반영되었습니다! 🍜');
+  try { await apiPost({ action: 'VOTE_LIFE_POLL', voter, optionId }); } catch (e) {}
+}
+
+async function reactItem(kind, id) {
+  const user = getVoterId();
+  const arr = kind === 'praise' ? (lf.data.praises || []) : (lf.data.events || []);
+  const item = arr.find(x => x.id === id);
+  if (item) {
+    const key = kind === 'praise' ? 'likedBy' : 'cheersBy';
+    if (!Array.isArray(item[key])) item[key] = [];
+    const idx = item[key].indexOf(user);
+    if (idx >= 0) item[key].splice(idx, 1); else item[key].push(user);
+    if (kind === 'praise') item.likes = item[key].length; else item.cheers = item[key].length;
+    renderAll();
+  }
+  try { await apiPost({ action: 'REACT_LIFE_EVENT', kind, id, user }); } catch (e) {}
+}
+
+async function syncLifeData() {
+  const url = localStorage.getItem(KEY_URL) || DEFAULT_API_URL;
+  try {
+    const sep = url.includes('?') ? '&' : '?';
+    const res = await fetch(`${url}${sep}lite=1&nocache=1`, { cache: 'no-store' });
+    const j = await res.json();
+    if (j && j.ok) {
+      if (Array.isArray(j.employees)) lf.employees = j.employees;
+      if (j.lifeData && typeof j.lifeData === 'object') {
+        lf.data = Object.assign({}, DEFAULT_LIFE_DATA, j.lifeData);
+        if (!lf.data.poll) lf.data.poll = DEFAULT_LIFE_DATA.poll;
+        if (!Array.isArray(lf.data.praises) || !lf.data.praises.length) lf.data.praises = DEFAULT_LIFE_DATA.praises;
+        if (!Array.isArray(lf.data.events) || !lf.data.events.length) lf.data.events = DEFAULT_LIFE_DATA.events;
+        if (!Array.isArray(lf.data.albums)) lf.data.albums = [];
+      }
+      renderAll();
+    }
+  } catch (e) {}
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  detectUser();
+  renderAll();
+  syncLifeData();
+  if (window.lucide) lucide.createIcons();
+});
+</script>
+</body>
+</html>

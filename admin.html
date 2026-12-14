@@ -3980,44 +3980,44 @@
       <section id="panel-labs" class="panel">
         <div class="card">
           <div class="card-head">
-            <div class="card-title"><i data-lucide="flask-conical"></i><span>확장 기능 (베타) · 시범 운영 페이지</span><span class="badge b-amber">4개 개발 진행중</span></div>
-            <span class="badge b-blue">GitHub 연동 · 새 탭 바로 열기</span>
+            <div class="card-title"><i data-lucide="sparkles"></i><span>확장 서비스 · 통합 관리 (v7.6)</span><span class="badge b-green">4개 모듈 실시간 연동</span></div>
+            <button type="button" class="btn btn-outline btn-xs tap" onclick="syncFromServer(true)"><i data-lucide="refresh-cw"></i>시트 새로고침</button>
           </div>
 
           <div class="labs-banner">
             <div style="font-size:13px; color:var(--ink-2); line-height:1.55;">
-              현재 기획·개발 진행 중인 <b>4개 확장 서비스</b>를 한곳에서 바로 테스트하고 열람할 수 있습니다.<br>
-              카드를 클릭하면 새 탭으로 바로 연결되며, <b>[링크 복사]</b>로 공용 TV나 담당자에게 주소를 전달할 수 있습니다.
+              기존 HR 포털과 완전히 다른 컨셉으로 제작된 <b>4대 독립 확장 서비스</b>를 새 탭으로 열거나 아래 편집기에서 <b>문구·항목·투표·사진·티켓을 바로 수정</b>할 수 있습니다.<br>
+              저장 시 구글 스프레드시트(<code>Code_v7_6</code>)에 즉시 반영되어 전 직원 휴대폰과 현장 TV에 자동 동기화됩니다.
             </div>
-            <span class="badge b-amber" style="font-size:12px; padding:5px 11px;">🚧 현재 개발 진행중 (Beta)</span>
+            <span class="badge b-blue" style="font-size:12px; padding:5px 11px;">✨ 실시간 시트 연동</span>
           </div>
 
           <div class="labs-grid">
-            <!-- 1. EXEC -->
-            <div class="lab-card tap" onclick="openLabPage_('exec.html')">
+            <!-- 1. ONBOARD -->
+            <div class="lab-card tap" onclick="openLabPage_('onboard.html')">
               <div class="lab-card-top">
                 <div class="lab-card-head">
-                  <div class="kpi-ic sq-blue" style="width:44px; height:44px; border-radius:14px;"><i data-lucide="bar-chart-3" style="width:21px; height:21px;"></i></div>
+                  <div class="kpi-ic sq-teal" style="width:44px; height:44px; border-radius:14px;"><i data-lucide="sprout" style="width:21px; height:21px;"></i></div>
                   <div>
-                    <div class="lab-title">경영 · 공장 현황판 (EXEC)</div>
-                    <div class="lab-file">exec.html · 공장장 · 임원 전용</div>
+                    <div class="lab-title">신규 입사자 웰컴 온보딩</div>
+                    <div class="lab-file">onboard.html · 7개국어 · 근로기준법</div>
                   </div>
                 </div>
-                <span class="lab-prog-pill"><span class="lab-live-dot"></span>진행중</span>
+                <span class="badge b-green">민트 가이드북</span>
               </div>
               <div class="lab-desc">
-                결재·편집 버튼 없이 전사 인력, 공정별 출근율, 주 52시간 근무 구간 분포, 연차 소진율 매트릭스만 한눈에 브리핑하는 읽기 전용 경영 대시보드입니다.
+                입사 첫날 QR로 여는 7개국어 웰컴북입니다. 첫 주 체크리스트, 그림으로 보는 HACCP 4단계 복장, 출퇴근·식당 가이드, 2026~2027 기본 근로기준법과 FAQ를 제공합니다.
               </div>
               <div class="lab-tags">
-                <span class="badge b-blue">전사 출근 브리핑</span>
-                <span class="badge b-gray">주 52시간 분포</span>
-                <span class="badge b-gray">브리핑 인쇄</span>
+                <span class="badge b-teal">7개국어</span>
+                <span class="badge b-gray">2026~27 노동법</span>
+                <span class="badge b-gray">첫주 체크리스트</span>
               </div>
               <div class="lab-foot">
-                <span style="font-size:12px; font-weight:700; color:var(--ink-3);">상태: 시범 테스트 중</span>
+                <button type="button" class="btn btn-outline btn-xs tap" onclick="event.stopPropagation(); setLabsTab('onboard')"><i data-lucide="pencil"></i>내용 수정</button>
                 <div style="display:flex; gap:6px;">
-                  <button type="button" class="btn btn-outline btn-xs tap" onclick="event.stopPropagation(); copyLabUrl_('exec.html','경영 · 공장 현황판 (EXEC)')"><i data-lucide="copy"></i>링크 복사</button>
-                  <a href="exec.html" target="_blank" rel="noopener" class="btn btn-primary btn-xs tap tap-light" onclick="event.stopPropagation()"><i data-lucide="external-link"></i>바로 열기</a>
+                  <button type="button" class="btn btn-outline btn-xs tap" onclick="event.stopPropagation(); copyLabUrl_('onboard.html','웰컴 온보딩 가이드')"><i data-lucide="copy"></i>링크</button>
+                  <a href="onboard.html" target="_blank" rel="noopener" class="btn btn-primary btn-xs tap tap-light" onclick="event.stopPropagation()"><i data-lucide="external-link"></i>열기</a>
                 </div>
               </div>
             </div>
@@ -4026,27 +4026,27 @@
             <div class="lab-card tap" onclick="openLabPage_('board.html')">
               <div class="lab-card-top">
                 <div class="lab-card-head">
-                  <div class="kpi-ic sq-teal" style="width:44px; height:44px; border-radius:14px;"><i data-lucide="tv" style="width:21px; height:21px;"></i></div>
+                  <div class="kpi-ic sq-blue" style="width:44px; height:44px; border-radius:14px;"><i data-lucide="tv" style="width:21px; height:21px;"></i></div>
                   <div>
-                    <div class="lab-title">스마트 현장 TV 현황판 (BOARD)</div>
-                    <div class="lab-file">board.html · 구내식당 · 탈의실 TV</div>
+                    <div class="lab-title">스마트 현장 TV 현황판</div>
+                    <div class="lab-file">board.html · 5분 자동 새로고침</div>
                   </div>
                 </div>
-                <span class="lab-prog-pill"><span class="lab-live-dot"></span>진행중</span>
+                <span class="badge b-blue">다크 사이니지</span>
               </div>
               <div class="lab-desc">
-                구내식당·탈의실·사무실 대형 TV나 키오스크에 띄워두는 자동 순환 현황판입니다. 오늘의 중식·석식, 주요 공지, 생일자 축하, 무재해 카운터, 모바일 QR 안내를 순환 표시합니다.
+                구내식당·탈의실 대형 TV용 시네마틱 다크 현황판입니다. 오늘·내일 식단, 주요 공지, 생일자 축하, 무재해 일수·안전표어, 듀얼 QR과 하단 흐르는 자막을 자동 순환합니다.
               </div>
               <div class="lab-tags">
-                <span class="badge b-teal">자동 순환 TV</span>
-                <span class="badge b-gray">오늘의 식단</span>
-                <span class="badge b-gray">무재해 · 생일</span>
+                <span class="badge b-blue">5분 자동갱신</span>
+                <span class="badge b-gray">무재해 카운터</span>
+                <span class="badge b-gray">뉴스 티커</span>
               </div>
               <div class="lab-foot">
-                <span style="font-size:12px; font-weight:700; color:var(--ink-3);">상태: 시범 테스트 중</span>
+                <button type="button" class="btn btn-outline btn-xs tap" onclick="event.stopPropagation(); setLabsTab('board')"><i data-lucide="sliders"></i>TV 설정</button>
                 <div style="display:flex; gap:6px;">
-                  <button type="button" class="btn btn-outline btn-xs tap" onclick="event.stopPropagation(); copyLabUrl_('board.html','스마트 현장 TV 현황판 (BOARD)')"><i data-lucide="copy"></i>링크 복사</button>
-                  <a href="board.html" target="_blank" rel="noopener" class="btn btn-primary btn-xs tap tap-light" onclick="event.stopPropagation()"><i data-lucide="external-link"></i>바로 열기</a>
+                  <button type="button" class="btn btn-outline btn-xs tap" onclick="event.stopPropagation(); copyLabUrl_('board.html','스마트 현장 TV 현황판')"><i data-lucide="copy"></i>링크</button>
+                  <a href="board.html" target="_blank" rel="noopener" class="btn btn-primary btn-xs tap tap-light" onclick="event.stopPropagation()"><i data-lucide="external-link"></i>열기</a>
                 </div>
               </div>
             </div>
@@ -4057,25 +4057,25 @@
                 <div class="lab-card-head">
                   <div class="kpi-ic sq-amber" style="width:44px; height:44px; border-radius:14px;"><i data-lucide="wrench" style="width:21px; height:21px;"></i></div>
                   <div>
-                    <div class="lab-title">현장 운영 · 소통 허브 (OPS)</div>
-                    <div class="lab-file">ops.html · 설비 · 교대 · 부서협업</div>
+                    <div class="lab-title">현장 운영 · 소통 허브</div>
+                    <div class="lab-file">ops.html · 설비 · 교대 · 협업</div>
                   </div>
                 </div>
-                <span class="lab-prog-pill"><span class="lab-live-dot"></span>진행중</span>
+                <span class="badge b-amber">인더스트리얼 칸반</span>
               </div>
               <div class="lab-desc">
-                단톡방에서 놓치기 쉬운 현장 이슈를 체계적으로 관리합니다. 설비·시설 고장 수리 요청, 교대·반별 인수인계, 부서 간 업무 요청을 진행 상태별로 한눈에 처리합니다.
+                설비·시설 고장 수리 요청, 교대 인수인계, 부서 간 업무 요청을 사진 첨부와 함께 3단계 칸반(접수→조치중→완료)으로 실시간 추적하는 현장 워크스페이스입니다.
               </div>
               <div class="lab-tags">
-                <span class="badge b-amber">설비 수리요청</span>
+                <span class="badge b-amber">3단 칸반</span>
+                <span class="badge b-gray">사진 첨부</span>
                 <span class="badge b-gray">교대 인수인계</span>
-                <span class="badge b-gray">부서 간 요청</span>
               </div>
               <div class="lab-foot">
-                <span style="font-size:12px; font-weight:700; color:var(--ink-3);">상태: 시범 테스트 중</span>
+                <button type="button" class="btn btn-outline btn-xs tap" onclick="event.stopPropagation(); setLabsTab('ops')"><i data-lucide="list-checks"></i>티켓 관리</button>
                 <div style="display:flex; gap:6px;">
-                  <button type="button" class="btn btn-outline btn-xs tap" onclick="event.stopPropagation(); copyLabUrl_('ops.html','현장 운영 · 소통 허브 (OPS)')"><i data-lucide="copy"></i>링크 복사</button>
-                  <a href="ops.html" target="_blank" rel="noopener" class="btn btn-primary btn-xs tap tap-light" onclick="event.stopPropagation()"><i data-lucide="external-link"></i>바로 열기</a>
+                  <button type="button" class="btn btn-outline btn-xs tap" onclick="event.stopPropagation(); copyLabUrl_('ops.html','현장 운영 소통 허브')"><i data-lucide="copy"></i>링크</button>
+                  <a href="ops.html" target="_blank" rel="noopener" class="btn btn-primary btn-xs tap tap-light" onclick="event.stopPropagation()"><i data-lucide="external-link"></i>열기</a>
                 </div>
               </div>
             </div>
@@ -4084,31 +4084,45 @@
             <div class="lab-card tap" onclick="openLabPage_('life.html')">
               <div class="lab-card-top">
                 <div class="lab-card-head">
-                  <div class="kpi-ic sq-purple" style="width:44px; height:44px; border-radius:14px;"><i data-lucide="sparkles" style="width:21px; height:21px;"></i></div>
+                  <div class="kpi-ic sq-purple" style="width:44px; height:44px; border-radius:14px;"><i data-lucide="heart-handshake" style="width:21px; height:21px;"></i></div>
                   <div>
-                    <div class="lab-title">사내 소통 · 복지 라운지 (LIFE)</div>
-                    <div class="lab-file">life.html · 사내문화 · 소통 · 투표</div>
+                    <div class="lab-title">사내 소통 · 복지 라운지</div>
+                    <div class="lab-file">life.html · 칭찬 · 특식투표 · 앨범</div>
                   </div>
                 </div>
-                <span class="lab-prog-pill"><span class="lab-live-dot"></span>진행중</span>
+                <span class="badge b-purple">웜 매거진</span>
               </div>
               <div class="lab-desc">
-                임직원이 매일 들르고 싶은 사내 문화 라운지입니다. 이달의 친절·칭찬왕 TOP 3, 사내 경조사·축하 알림, 수요일 특식 메뉴 투표, 행사 사진 앨범, 동료 칭찬 카드를 제공합니다.
+                이달의 친절왕 TOP 3 포디움, 동료 칭찬 카드, 실시간 게이지 특식 투표, 경조사 축하 보드, 폴라로이드형 사내 포토 앨범을 따뜻한 매거진 감성으로 제공합니다.
               </div>
               <div class="lab-tags">
-                <span class="badge b-purple">칭찬카드 · TOP3</span>
+                <span class="badge b-purple">칭찬 TOP 3</span>
                 <span class="badge b-gray">특식 투표</span>
-                <span class="badge b-gray">경조사 · 앨범</span>
+                <span class="badge b-gray">폴라로이드 앨범</span>
               </div>
               <div class="lab-foot">
-                <span style="font-size:12px; font-weight:700; color:var(--ink-3);">상태: 시범 테스트 중</span>
+                <button type="button" class="btn btn-outline btn-xs tap" onclick="event.stopPropagation(); setLabsTab('life')"><i data-lucide="sparkles"></i>콘텐츠 편집</button>
                 <div style="display:flex; gap:6px;">
-                  <button type="button" class="btn btn-outline btn-xs tap" onclick="event.stopPropagation(); copyLabUrl_('life.html','사내 소통 · 복지 라운지 (LIFE)')"><i data-lucide="copy"></i>링크 복사</button>
-                  <a href="life.html" target="_blank" rel="noopener" class="btn btn-primary btn-xs tap tap-light" onclick="event.stopPropagation()"><i data-lucide="external-link"></i>바로 열기</a>
+                  <button type="button" class="btn btn-outline btn-xs tap" onclick="event.stopPropagation(); copyLabUrl_('life.html','사내 복지 라운지')"><i data-lucide="copy"></i>링크</button>
+                  <a href="life.html" target="_blank" rel="noopener" class="btn btn-primary btn-xs tap tap-light" onclick="event.stopPropagation()"><i data-lucide="external-link"></i>열기</a>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Integrated 4-Tab CMS Editor -->
+        <div class="card" id="labs-cms-card" style="margin-top:16px;">
+          <div class="card-head">
+            <div class="card-title"><i data-lucide="sliders-horizontal"></i><span>확장 서비스 통합 편집기</span></div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" id="labs-cms-tabs">
+              <button type="button" class="btn btn-primary btn-xs" data-ltab="onboard" onclick="setLabsTab('onboard')">🌱 웰컴 온보딩</button>
+              <button type="button" class="btn btn-outline btn-xs" data-ltab="board" onclick="setLabsTab('board')">📺 스마트 TV</button>
+              <button type="button" class="btn btn-outline btn-xs" data-ltab="ops" onclick="setLabsTab('ops')">🔧 현장 운영</button>
+              <button type="button" class="btn btn-outline btn-xs" data-ltab="life" onclick="setLabsTab('life')">💐 복지 라운지</button>
+            </div>
+          </div>
+          <div id="labs-cms-body"></div>
         </div>
       </section>
 
@@ -5903,6 +5917,11 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       if (j.mealMeta && typeof j.mealMeta === 'object') app.data.mealMeta = j.mealMeta;
       if (j.mealLikes && typeof j.mealLikes === 'object') app.data.mealLikes = j.mealLikes;
       if (j.mealDinners && typeof j.mealDinners === 'object') app.data.mealDinners = j.mealDinners;
+      if (j.onboardConfig && typeof j.onboardConfig === 'object') app.data.onboardConfig = j.onboardConfig;
+      if (j.boardConfig && typeof j.boardConfig === 'object') app.data.boardConfig = j.boardConfig;
+      if (j.opsConfig && typeof j.opsConfig === 'object') app.data.opsConfig = j.opsConfig;
+      if (Array.isArray(j.opsTickets)) app.data.opsTickets = j.opsTickets;
+      if (j.lifeData && typeof j.lifeData === 'object') app.data.lifeData = j.lifeData;
       hydrateAdmMealsFromLocal_();
       hydrateUniformNotes_();
       hydrateRejects_();
@@ -7193,6 +7212,7 @@ function renderAdminConsole() {
   else if (p === 'panel-suggestions') renderSuggestionsPanel();
   else if (p === 'panel-trainings') renderTrainingsPanel();
   else if (p === 'panel-meals') renderMealsPanel();
+  else if (p === 'panel-labs') renderLabsPanel();
   else if (p === 'panel-settings') renderSettingsPanel();
   if (window.lucide) lucide.createIcons();
 }
@@ -13388,6 +13408,462 @@ async function confirmUniPay() {
 
 
 // ==================== v7.2: EXTENDED BETA MODULES HUB HELPERS ====================
+
+// ==================== v7.6: EXTENDED 4-SERVICE INTEGRATED CMS EDITOR ====================
+let _labsTab = 'onboard';
+
+const LABS_DEF_ONBOARD = {
+  heroTitle: '태림에프웰의 새 가족이 되신 것을 진심으로 환영합니다!',
+  heroSub: '처음 출근하면 헷갈리는 출퇴근 태그, 위생복 착용, 구내식당, 근로기준법 핵심과 HR 포털 사용법을 한 페이지에 담았습니다.',
+  workHours: '평일 08:00 ~ 17:00 (휴게 1시간)',
+  mealHours: '중식 12:00~13:00 / 석식 17:30~18:00',
+  payday: '매월 지정 급여일 (임금명세서 교부)',
+  contact: '인사총무팀 / 소속 반장님',
+  checklist: [
+    { id:'c1', title:'근로계약서 확인 및 서명 완료', sub:'근무시간·임금·휴게시간·연차 기준을 확인하고 1부 수령하세요.' },
+    { id:'c2', title:'출입·식수 카드 수령 및 첫 태그 테스트', sub:'출근·퇴근·식당 이용 시 매번 카드를 꼭 태그해 주세요.' },
+    { id:'c3', title:'개인위생복·장화·위생모자 수령 및 착용 확인', sub:'사이즈가 안 맞으면 HR 포털 [위생복 신청]에서 교체할 수 있어요.' },
+    { id:'c4', title:'채용 시 안전보건 · HACCP 개인위생 교육 이수', sub:'HR 포털 [안전 교육] 메뉴에서 내용 확인 후 전자서명을 완료하세요.' },
+    { id:'c5', title:'모바일 HR 포털 첫 로그인 & 홈 화면 추가', sub:'초기 비밀번호(생년월일 6자리)로 로그인 후 개인 비밀번호로 변경하세요.' }
+  ],
+  laborLaws: [
+    { tag:'최저임금법 (2026~2027)', title:'법정 최저임금 기준', body:'• 2026년: 시급 10,320원 (주 40시간·월 209시간 기준 월 2,156,880원)\n• 2027년(1월 1일 시행): 시급 10,700원 (월 2,236,300원, 3.7% 인상)' },
+    { tag:'근로기준법 제50·53조', title:'법정근로시간 & 주 52시간 한도', body:'• 기본 근로시간은 휴게시간 제외 1일 8시간, 1주 40시간입니다.\n• 연장근로는 합의 시 1주 최대 12시간까지 가능하며(휴일 포함 주 52시간 한도), 포털 [내 근태]에서 주간 누적 시간을 확인할 수 있습니다.' },
+    { tag:'근로기준법 제54·55조', title:'휴게시간 & 유급 주휴일', body:'• 4시간 근무 시 30분 이상, 8시간 근무 시 1시간 이상의 휴게시간을 근로시간 도중에 사용합니다. (※ 2026.12.10 개정: 4시간 근무에 한해 근로자 명시적 요청 시 예외 가능)\n• 1주 소정근로일 개근 시 유급 주휴일(주휴수당)이 보장됩니다.' },
+    { tag:'근로기준법 제56조', title:'연장 · 야간 · 휴일 가산수당', body:'• 연장근로(1일 8h·주 40h 초과) 및 야간근로(22:00~06:00)는 통상임금의 50% 가산(1.5배) 지급됩니다.\n• 휴일근로는 8시간 이내 1.5배, 8시간 초과분은 2.0배가 적용됩니다.' },
+    { tag:'근로기준법 제60조', title:'연차유급휴가 발생 기준', body:'• 입사 1년 미만: 1개월 개근 시 1일 발생 (최대 11일)\n• 1년 이상(출근율 80%↑): 기본 15일 부여, 계속근로에 따라 최대 25일까지 가산됩니다.' },
+    { tag:'근로기준법 제17·48조', title:'근로계약서 · 임금명세서 · 안전교육', body:'• 입사 시 근로계약서를 교부받으며, 매 급여일마다 임금명세서가 제공됩니다.\n• 모든 신규 입사자는 작업 배치 전 안전보건교육 및 HACCP 위생교육을 이수해야 합니다.' }
+  ],
+  faqs: [
+    { q:'HR 포털 초기 비밀번호를 잊어버렸거나 로그인이 안 돼요.', a:'초기 비밀번호는 생년월일 6자리(예: 950312)입니다. 분실 시 인사총무팀에 요청하시면 즉시 초기화해 드립니다.' },
+    { q:'당일 아침 갑자기 아파서 연차를 써야 하면 어떻게 하나요?', a:'소속 반장님께 먼저 연락하시고, 포털 신청 또는 대리 등록 후 출근 시 본인 서명을 완료하시면 됩니다.' }
+  ]
+};
+
+const LABS_DEF_BOARD = {
+  title: '태림에프웰 스마트 현장 현황판',
+  zeroAccidentStart: '2025-01-01',
+  safetySlogan: '오늘도 안전하게, 웃으며 퇴근하는 태림에프웰!',
+  safetyRules: [
+    '작업장 출입 전 위생모자·위생복·장화 완벽 착용 및 손 소독(30초)',
+    '회전·협착 설비 점검 및 청소 시 반드시 전원 차단 후 작업',
+    '지게차·운반차 이동 통로 주시 및 안전거리 확보'
+  ],
+  tickerText: '안전 제일! 작업장 입장 전 위생복·위생모자·장화 착용 및 손 소독을 꼭 지켜주세요  ★  연차·위생복 신청과 주간 식단표 확인은 모바일 HR 포털에서 바로 가능합니다  ★  무재해 사업장 함께 만들어 갑시다!',
+  intervalSec: 15,
+  slides: { meal: true, notice: true, safety: true, birthday: true, qr: true }
+};
+
+const LABS_DEF_LIFE = {
+  poll: {
+    question: '이번 달 특식 데이, 가장 먹고 싶은 메뉴는?',
+    deadline: '매월 말일 마감',
+    closed: false,
+    options: [
+      { id:'o1', label:'🍖 매콤 돼지갈비찜 & 잡채' },
+      { id:'o2', label:'🍗 바삭 치킨마요 & 떡볶이' },
+      { id:'o3', label:'🍲 따끈한 소고기 전골 & 전' },
+      { id:'o4', label:'🍔 수제버거 세트 & 감자튀김' }
+    ],
+    votes: {}
+  },
+  praises: [],
+  events: [],
+  albums: []
+};
+
+function getLabsOnboard_() { return Object.assign({}, LABS_DEF_ONBOARD, app.data.onboardConfig || {}); }
+function getLabsBoard_() {
+  const b = Object.assign({}, LABS_DEF_BOARD, app.data.boardConfig || {});
+  b.slides = Object.assign({}, LABS_DEF_BOARD.slides, (app.data.boardConfig && app.data.boardConfig.slides) || {});
+  return b;
+}
+function getLabsLife_() {
+  const d = Object.assign({}, LABS_DEF_LIFE, app.data.lifeData || {});
+  if (!d.poll) d.poll = JSON.parse(JSON.stringify(LABS_DEF_LIFE.poll));
+  if (!Array.isArray(d.praises)) d.praises = [];
+  if (!Array.isArray(d.events)) d.events = [];
+  if (!Array.isArray(d.albums)) d.albums = [];
+  return d;
+}
+
+function setLabsTab(tab) {
+  _labsTab = tab || 'onboard';
+  document.querySelectorAll('#labs-cms-tabs button[data-ltab]').forEach(b => {
+    const on = b.dataset.ltab === _labsTab;
+    b.className = on ? 'btn btn-primary btn-xs' : 'btn btn-outline btn-xs';
+  });
+  renderLabsPanel();
+  const card = document.getElementById('labs-cms-card');
+  if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderLabsPanel() {
+  const body = document.getElementById('labs-cms-body');
+  if (!body) return;
+  document.querySelectorAll('#labs-cms-tabs button[data-ltab]').forEach(b => {
+    b.className = b.dataset.ltab === _labsTab ? 'btn btn-primary btn-xs' : 'btn btn-outline btn-xs';
+  });
+
+  if (_labsTab === 'onboard') {
+    const c = getLabsOnboard_();
+    const chkText = (c.checklist || []).map(x => `${x.title} | ${x.sub || ''}`).join('\n');
+    const lawText = (c.laborLaws || []).map(l => `[${l.tag}] ${l.title} || ${String(l.body||'').replace(/\n/g, ' / ')}`).join('\n');
+    const faqText = (c.faqs || []).map(f => `${f.q} || ${f.a}`).join('\n');
+    body.innerHTML = `
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div><label class="field-label">웰컴 메인 제목</label><input class="inp" id="cms-ob-title" value="${esc(c.heroTitle)}"></div>
+        <div><label class="field-label">정규 근무시간</label><input class="inp" id="cms-ob-work" value="${esc(c.workHours)}"></div>
+        <div><label class="field-label">중식 · 석식 시간</label><input class="inp" id="cms-ob-meal" value="${esc(c.mealHours)}"></div>
+        <div><label class="field-label">급여 지급일</label><input class="inp" id="cms-ob-pay" value="${esc(c.payday)}"></div>
+        <div><label class="field-label">문의 · 담당부서</label><input class="inp" id="cms-ob-contact" value="${esc(c.contact)}"></div>
+        <div><label class="field-label">웰컴 서브 안내문</label><input class="inp" id="cms-ob-sub" value="${esc(c.heroSub)}"></div>
+      </div>
+      <div style="margin-top:12px;">
+        <label class="field-label">입사 첫 주 체크리스트 (한 줄당 1개 · <code>제목 | 보조설명</code> 형식)</label>
+        <textarea class="inp" id="cms-ob-chk" rows="5" style="height:auto;">${esc(chkText)}</textarea>
+      </div>
+      <div style="margin-top:12px;">
+        <label class="field-label">기본 근로기준법 안내 (한 줄당 1개 · <code>[법령태그] 제목 || 내용</code> 형식)</label>
+        <textarea class="inp" id="cms-ob-law" rows="6" style="height:auto;">${esc(lawText)}</textarea>
+      </div>
+      <div style="margin-top:12px;">
+        <label class="field-label">자주 묻는 질문 FAQ (한 줄당 1개 · <code>질문 || 답변</code> 형식)</label>
+        <textarea class="inp" id="cms-ob-faq" rows="4" style="height:auto;">${esc(faqText)}</textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <a href="onboard.html" target="_blank" class="btn btn-outline btn-sm">미리보기 열기</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveLabsOnboard()"><i data-lucide="save"></i>온보딩 설정 저장</button>
+      </div>
+    `;
+  } else if (_labsTab === 'board') {
+    const b = getLabsBoard_();
+    const startDt = new Date((b.zeroAccidentStart || '2025-01-01') + 'T00:00:00');
+    const days = isNaN(startDt.getTime()) ? 0 : Math.max(1, Math.floor((Date.now() - startDt.getTime()) / 86400000) + 1);
+    body.innerHTML = `
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+        <div><label class="field-label">TV 현황판 상단 제목</label><input class="inp" id="cms-bd-title" value="${esc(b.title)}"></div>
+        <div><label class="field-label">무재해 기산일 (현재 <b>${days}일째</b>)</label><input type="date" class="inp" id="cms-bd-start" value="${esc(b.zeroAccidentStart)}"></div>
+        <div>
+          <label class="field-label">슬라이드 자동 전환 속도</label>
+          <select class="inp" id="cms-bd-int">
+            <option value="10" ${Number(b.intervalSec)===10?'selected':''}>10초마다 전환</option>
+            <option value="15" ${Number(b.intervalSec)===15?'selected':''}>15초마다 전환 (추천)</option>
+            <option value="20" ${Number(b.intervalSec)===20?'selected':''}>20초마다 전환</option>
+            <option value="30" ${Number(b.intervalSec)===30?'selected':''}>30초마다 전환</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <label class="field-label">이달의 안전 표어</label>
+        <input class="inp" id="cms-bd-slogan" value="${esc(b.safetySlogan)}">
+      </div>
+      <div style="margin-top:12px;">
+        <label class="field-label">현장 3대 안전수칙 (한 줄당 1개)</label>
+        <textarea class="inp" id="cms-bd-rules" rows="3" style="height:auto;">${esc((b.safetyRules||[]).join('\n'))}</textarea>
+      </div>
+      <div style="margin-top:12px;">
+        <label class="field-label">TV 하단 흐르는 안내 자막 (티커)</label>
+        <input class="inp" id="cms-bd-ticker" value="${esc(b.tickerText)}">
+      </div>
+      <div style="margin-top:12px;">
+        <label class="field-label">표시할 슬라이드 선택 (ON / OFF)</label>
+        <div style="display:flex; gap:14px; flex-wrap:wrap; padding:10px 12px; background:var(--surface-2); border-radius:10px;">
+          <label><input type="checkbox" id="cms-bd-s-meal" ${b.slides.meal!==false?'checked':''}> 🍱 오늘의 식단</label>
+          <label><input type="checkbox" id="cms-bd-s-notice" ${b.slides.notice!==false?'checked':''}> 📢 사내 공지</label>
+          <label><input type="checkbox" id="cms-bd-s-safety" ${b.slides.safety!==false?'checked':''}> 🛡️ 무재해 안전</label>
+          <label><input type="checkbox" id="cms-bd-s-bday" ${b.slides.birthday!==false?'checked':''}> 🎂 생일 축하</label>
+          <label><input type="checkbox" id="cms-bd-s-qr" ${b.slides.qr!==false?'checked':''}> 📱 포털·온보딩 QR</label>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <a href="board.html" target="_blank" class="btn btn-outline btn-sm">TV 화면 열기</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveLabsBoard()"><i data-lucide="save"></i>TV 현황판 설정 저장</button>
+      </div>
+    `;
+  } else if (_labsTab === 'ops') {
+    const zones = (app.data.opsConfig && Array.isArray(app.data.opsConfig.zones) && app.data.opsConfig.zones.length)
+      ? app.data.opsConfig.zones : ['무균반','냉동반','조리실','포장라인','물류·출하장','구내식당·휴게실','공용설비·기타'];
+    const tickets = app.data.opsTickets || [];
+    body.innerHTML = `
+      <div style="display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; margin-bottom:14px; padding:12px; background:var(--surface-2); border-radius:12px;">
+        <div style="flex:1; min-width:240px;">
+          <label class="field-label" style="margin-top:0;">현장 구역 / 설비 분류 목록 (쉼표로 구분)</label>
+          <input class="inp" id="cms-ops-zones" value="${esc(zones.join(', '))}">
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveLabsOpsZones()">구역 목록 저장</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>접수일시</th><th>분류 · 구역</th><th>제목 · 내용</th><th>작성자</th><th>처리상태</th><th>담당 · 조치</th><th>삭제</th></tr></thead>
+          <tbody>
+            ${tickets.length ? tickets.map(t => `
+              <tr>
+                <td style="font-size:12px; white-space:nowrap;">${esc((t.createdAt||'').slice(5,16))}</td>
+                <td><span class="badge b-amber">${esc(t.category)}</span><div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">${esc(t.zone||'-')} · ${esc(t.priority||'보통')}</div></td>
+                <td><b>${esc(t.title)}</b><div style="font-size:12px;color:var(--ink-2);max-width:260px;">${esc(t.content)}</div></td>
+                <td style="white-space:nowrap;">${esc(t.author)}</td>
+                <td>
+                  <select class="inp" style="padding:4px 8px;font-size:12px;min-width:86px;" onchange="adminUpdateOpsStatus('${esc(t.id)}', this.value)">
+                    <option value="접수" ${t.status==='접수'?'selected':''}>접수</option>
+                    <option value="조치중" ${t.status==='조치중'?'selected':''}>조치중</option>
+                    <option value="완료" ${t.status==='완료'?'selected':''}>완료</option>
+                  </select>
+                </td>
+                <td style="font-size:12px;">${esc(t.assignee||'-')}<div style="color:var(--ink-3);">${esc(t.actionNote||'')}</div></td>
+                <td><button type="button" class="btn btn-outline btn-xs" style="color:var(--red);" onclick="adminDeleteOps('${esc(t.id)}')">삭제</button></td>
+              </tr>
+            `).join('') : '<tr><td colspan="7" style="text-align:center; padding:26px; color:var(--ink-3);">접수된 현장 운영 티켓이 없습니다.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else {
+    const d = getLabsLife_();
+    const poll = d.poll || LABS_DEF_LIFE.poll;
+    const optsTxt = (poll.options || []).map(o => o.label).join('\n');
+    body.innerHTML = `
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <!-- Poll Editor -->
+        <div style="border:1px solid var(--line); border-radius:14px; padding:14px;">
+          <div style="font-weight:900; margin-bottom:8px;">🍜 특식 · 간식 투표 설정</div>
+          <label class="field-label">투표 주제</label>
+          <input class="inp" id="cms-lf-pq" value="${esc(poll.question)}">
+          <div style="display:flex; gap:8px; margin-top:8px; align-items:center;">
+            <input class="inp" id="cms-lf-pd" value="${esc(poll.deadline||'')}" placeholder="예: 12/25 마감">
+            <label style="white-space:nowrap; font-size:12.5px; font-weight:700;"><input type="checkbox" id="cms-lf-pclosed" ${poll.closed?'checked':''}> 투표 마감</label>
+          </div>
+          <label class="field-label" style="margin-top:8px;">후보 메뉴 (한 줄당 1개)</label>
+          <textarea class="inp" id="cms-lf-popts" rows="4" style="height:auto;">${esc(optsTxt)}</textarea>
+          <div style="display:flex; gap:8px; margin-top:10px; justify-content:flex-end;">
+            <button type="button" class="btn btn-outline btn-xs" onclick="saveLabsPoll(true)">득표 초기화 저장</button>
+            <button type="button" class="btn btn-primary btn-xs" onclick="saveLabsPoll(false)">투표 저장</button>
+          </div>
+        </div>
+
+        <!-- Event Editor -->
+        <div style="border:1px solid var(--line); border-radius:14px; padding:14px;">
+          <div style="font-weight:900; margin-bottom:8px;">💐 경조사 · 축하 소식 등록</div>
+          <div style="display:grid; grid-template-columns:120px 1fr; gap:8px;">
+            <select class="inp" id="cms-lf-etype">
+              <option value="💍 결혼">💍 결혼</option>
+              <option value="👶 출산">👶 출산</option>
+              <option value="🏅 장기근속">🏅 장기근속</option>
+              <option value="🎉 승진·포상">🎉 승진·포상</option>
+              <option value="💐 사내소식">💐 사내소식</option>
+            </select>
+            <input class="inp" id="cms-lf-etitle" placeholder="예: 무균반 홍길동 님 득남 축하!">
+          </div>
+          <input class="inp" id="cms-lf-ebody" style="margin-top:8px;" placeholder="상세 내용 (일시·축하 메시지 등)">
+          <div style="display:flex; justify-content:flex-end; margin-top:8px;">
+            <button type="button" class="btn btn-primary btn-xs" onclick="addLabsEvent()">+ 경조사 추가</button>
+          </div>
+          <div style="margin-top:10px; max-height:140px; overflow-y:auto;">
+            ${(d.events||[]).map(ev => `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 8px; border-bottom:1px solid var(--line); font-size:12.5px;">
+                <span><b>${esc(ev.type)}</b> ${esc(ev.title)}</span>
+                <button type="button" class="btn btn-outline btn-xs" style="color:var(--red);" onclick="delLabsItem('events','${esc(ev.id)}')">삭제</button>
+              </div>
+            `).join('') || '<div style="font-size:12px;color:var(--ink-3);padding:8px;">등록된 소식 없음</div>'}
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Album + Praise Moderation -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:14px;">
+        <div style="border:1px solid var(--line); border-radius:14px; padding:14px;">
+          <div style="font-weight:900; margin-bottom:8px;">📸 사내 포토 앨범 사진 올리기</div>
+          <input class="inp" id="cms-lf-acap" placeholder="사진 설명 (예: 2026 겨울 특식 데이)">
+          <input type="file" accept="image/*" class="inp" id="cms-lf-afile" style="margin-top:8px;">
+          <input class="inp" id="cms-lf-aurl" style="margin-top:8px;" placeholder="또는 이미지 URL 직접 붙여넣기">
+          <div style="display:flex; justify-content:flex-end; margin-top:8px;">
+            <button type="button" class="btn btn-primary btn-xs" onclick="addLabsAlbum()">+ 앨범 사진 추가</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            ${(d.albums||[]).map(al => `
+              <div style="width:92px; text-align:center; border:1px solid var(--line); border-radius:8px; padding:4px;">
+                <img src="${esc(al.url)}" style="width:100%;height:58px;object-fit:cover;border-radius:5px;">
+                <div style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(al.caption)}</div>
+                <button type="button" class="btn btn-outline btn-xs" style="color:var(--red);padding:2px 6px;margin-top:2px;" onclick="delLabsItem('albums','${esc(al.id)}')">삭제</button>
+              </div>
+            `).join('') || '<div style="font-size:12px;color:var(--ink-3);">등록된 앨범 사진 없음</div>'}
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--line); border-radius:14px; padding:14px;">
+          <div style="font-weight:900; margin-bottom:8px;">💌 최근 칭찬 카드 관리 (${(d.praises||[]).length}건)</div>
+          <div style="max-height:210px; overflow-y:auto;">
+            ${(d.praises||[]).slice(0,15).map(p => `
+              <div style="display:flex; justify-content:space-between; gap:8px; padding:7px 6px; border-bottom:1px solid var(--line); font-size:12px;">
+                <div><b>To.${esc(p.toName)}</b> (${esc(p.tag)})<div style="color:var(--ink-2);">${esc(p.message)}</div></div>
+                <button type="button" class="btn btn-outline btn-xs" style="color:var(--red);flex-shrink:0;" onclick="delLabsItem('praises','${esc(p.id)}')">삭제</button>
+              </div>
+            `).join('') || '<div style="font-size:12px;color:var(--ink-3);padding:8px;">등록된 칭찬 없음</div>'}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  if (window.lucide) lucide.createIcons();
+}
+
+async function saveLabsOnboard() {
+  const chkLines = document.getElementById('cms-ob-chk').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const checklist = chkLines.map((ln, i) => {
+    const [title, sub] = ln.split('|').map(s=>s.trim());
+    return { id: 'c' + (i + 1), title: title || ln, sub: sub || '' };
+  });
+  const lawLines = document.getElementById('cms-ob-law').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const laborLaws = lawLines.map(ln => {
+    const [head, body] = ln.split('||').map(s=>s.trim());
+    const m = (head || '').match(/^\[([^\]]+)\]\s*(.*)$/);
+    return { tag: m ? m[1] : '근로기준법', title: m ? m[2] : (head || ''), body: (body || '').replace(/\s*\/\s*/g, '\n') };
+  });
+  const faqLines = document.getElementById('cms-ob-faq').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const faqs = faqLines.map(ln => {
+    const [q, a] = ln.split('||').map(s=>s.trim());
+    return { q: q || ln, a: a || '' };
+  });
+  const cur = getLabsOnboard_();
+  const next = Object.assign({}, cur, {
+    heroTitle: document.getElementById('cms-ob-title').value.trim(),
+    heroSub: document.getElementById('cms-ob-sub').value.trim(),
+    workHours: document.getElementById('cms-ob-work').value.trim(),
+    mealHours: document.getElementById('cms-ob-meal').value.trim(),
+    payday: document.getElementById('cms-ob-pay').value.trim(),
+    contact: document.getElementById('cms-ob-contact').value.trim(),
+    checklist, laborLaws, faqs
+  });
+  app.data.onboardConfig = next;
+  await postToServer({ action: 'SAVE_EXT_CONFIG', config: { onboardConfig: next } });
+  showToast('웰컴 온보딩 설정이 구글 시트에 저장되었습니다.');
+}
+
+async function saveLabsBoard() {
+  const rules = document.getElementById('cms-bd-rules').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const next = {
+    title: document.getElementById('cms-bd-title').value.trim() || LABS_DEF_BOARD.title,
+    zeroAccidentStart: document.getElementById('cms-bd-start').value || '2025-01-01',
+    intervalSec: Number(document.getElementById('cms-bd-int').value) || 15,
+    safetySlogan: document.getElementById('cms-bd-slogan').value.trim(),
+    safetyRules: rules.length ? rules : LABS_DEF_BOARD.safetyRules,
+    tickerText: document.getElementById('cms-bd-ticker').value.trim(),
+    slides: {
+      meal: document.getElementById('cms-bd-s-meal').checked,
+      notice: document.getElementById('cms-bd-s-notice').checked,
+      safety: document.getElementById('cms-bd-s-safety').checked,
+      birthday: document.getElementById('cms-bd-s-bday').checked,
+      qr: document.getElementById('cms-bd-s-qr').checked
+    }
+  };
+  app.data.boardConfig = next;
+  await postToServer({ action: 'SAVE_EXT_CONFIG', config: { boardConfig: next } });
+  renderLabsPanel();
+  showToast('스마트 TV 현황판 설정이 저장되었습니다. (5분 이내 자동 반영)');
+}
+
+async function saveLabsOpsZones() {
+  const zones = document.getElementById('cms-ops-zones').value.split(',').map(s=>s.trim()).filter(Boolean);
+  app.data.opsConfig = { zones };
+  await postToServer({ action: 'SAVE_EXT_CONFIG', config: { opsConfig: app.data.opsConfig } });
+  showToast('현장 구역/분류 목록이 저장되었습니다.');
+}
+
+async function adminUpdateOpsStatus(id, status) {
+  const t = (app.data.opsTickets || []).find(x => x.id === id);
+  if (t) t.status = status;
+  await postToServer({ action: 'UPDATE_OPS_STATUS', id, status, assignee: app.user || '관리자' });
+  showToast(`티켓 상태가 [${status}]로 변경되었습니다.`);
+}
+
+async function adminDeleteOps(id) {
+  if (!confirm('이 현장 운영 티켓을 삭제할까요?')) return;
+  app.data.opsTickets = (app.data.opsTickets || []).filter(x => x.id !== id);
+  renderLabsPanel();
+  await postToServer({ action: 'DELETE_OPS_TICKET', id });
+  showToast('티켓이 삭제되었습니다.');
+}
+
+async function saveLabsPoll(resetVotes) {
+  const d = getLabsLife_();
+  const lines = document.getElementById('cms-lf-popts').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  d.poll = {
+    question: document.getElementById('cms-lf-pq').value.trim(),
+    deadline: document.getElementById('cms-lf-pd').value.trim(),
+    closed: document.getElementById('cms-lf-pclosed').checked,
+    options: lines.map((label, i) => ({ id: 'o' + (i + 1), label })),
+    votes: resetVotes ? {} : ((d.poll && d.poll.votes) || {})
+  };
+  app.data.lifeData = d;
+  await postToServer({ action: 'SAVE_LIFE_DATA', lifeData: d });
+  renderLabsPanel();
+  showToast(resetVotes ? '특식 투표가 초기화되어 새로 열렸습니다.' : '특식 투표 설정이 저장되었습니다.');
+}
+
+async function addLabsEvent() {
+  const title = document.getElementById('cms-lf-etitle').value.trim();
+  if (!title) { showToast('축하/경조사 제목을 입력해 주세요.'); return; }
+  const d = getLabsLife_();
+  const now = new Date(), p = n => String(n).padStart(2,'0');
+  d.events.unshift({
+    id: 'EV-' + Date.now(),
+    type: document.getElementById('cms-lf-etype').value,
+    title,
+    body: document.getElementById('cms-lf-ebody').value.trim(),
+    date: `${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}`,
+    cheers: 0, cheersBy: []
+  });
+  app.data.lifeData = d;
+  await postToServer({ action: 'SAVE_LIFE_DATA', lifeData: d });
+  renderLabsPanel();
+  showToast('경조사·축하 소식이 등록되었습니다.');
+}
+
+async function addLabsAlbum() {
+  const caption = document.getElementById('cms-lf-acap').value.trim() || '태림의 순간';
+  const fileInp = document.getElementById('cms-lf-afile');
+  const urlVal = document.getElementById('cms-lf-aurl').value.trim();
+  const pushImg = async (finalUrl) => {
+    const d = getLabsLife_();
+    const now = new Date(), p = n => String(n).padStart(2,'0');
+    d.albums.unshift({ id: 'AL-' + Date.now(), url: finalUrl, caption, date: `${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}` });
+    if (d.albums.length > 18) d.albums = d.albums.slice(0, 18);
+    app.data.lifeData = d;
+    await postToServer({ action: 'SAVE_LIFE_DATA', lifeData: d });
+    renderLabsPanel();
+    showToast('포토 앨범에 사진이 추가되었습니다.');
+  };
+  if (fileInp && fileInp.files && fileInp.files[0]) {
+    const rd = new FileReader();
+    rd.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const sc = Math.min(1, 520 / img.width);
+        const cv = document.createElement('canvas');
+        cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        pushImg(cv.toDataURL('image/jpeg', 0.65));
+      };
+      img.src = e.target.result;
+    };
+    rd.readAsDataURL(fileInp.files[0]);
+  } else if (urlVal) {
+    await pushImg(urlVal);
+  } else {
+    showToast('사진 파일을 선택하거나 이미지 URL을 입력해 주세요.');
+  }
+}
+
+async function delLabsItem(kind, id) {
+  if (!confirm('선택한 항목을 삭제할까요?')) return;
+  const d = getLabsLife_();
+  if (Array.isArray(d[kind])) d[kind] = d[kind].filter(x => x.id !== id);
+  app.data.lifeData = d;
+  await postToServer({ action: 'SAVE_LIFE_DATA', lifeData: d });
+  renderLabsPanel();
+  showToast('삭제되었습니다.');
+}
+
 function openLabPage_(file) {
   window.open(file, '_blank', 'noopener');
 }
