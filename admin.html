@@ -4323,7 +4323,7 @@
       <section id="panel-labs" class="panel">
         <div class="card">
           <div class="card-head">
-            <div class="card-title"><i data-lucide="sparkles"></i><span>확장 서비스 · 통합 관리 (v7.6)</span><span class="badge b-green">4개 모듈 실시간 연동</span></div>
+            <div class="card-title"><i data-lucide="sparkles"></i><span>확장 서비스 · 통합 관리 (v7.8)</span><span class="badge b-green">5개 모듈 연동</span></div>
             <button type="button" class="btn btn-outline btn-xs tap" onclick="syncFromServer(true)"><i data-lucide="refresh-cw"></i>시트 새로고침</button>
           </div>
 
@@ -4451,6 +4451,35 @@
                 </div>
               </div>
             </div>
+
+            <!-- 5. PRODUCTS CATALOG (v7.8) -->
+            <div class="lab-card tap" onclick="openLabPage_('products.html')">
+              <div class="lab-card-top">
+                <div class="lab-card-head">
+                  <div class="kpi-ic sq-red" style="width:44px; height:44px; border-radius:14px; background:linear-gradient(150deg,#FB923C 0%,#EA580C 58%,#C2410C 100%);"><i data-lucide="utensils-crossed" style="width:21px; height:21px;"></i></div>
+                  <div>
+                    <div class="lab-title">모바일 제품소개 카탈로그</div>
+                    <div class="lab-file">products.html · 6개 라인 · 57종</div>
+                  </div>
+                </div>
+                <span class="badge b-amber">모바일 카탈로그</span>
+              </div>
+              <div class="lab-desc">
+                공식 홈페이지(taelimfwell.com) 제품소개 6대 라인·57종 원본 사진을 그대로 불러와 모바일 앱처럼 탐색·검색·관심제품 담기·제휴문의까지 한 번에 연결하는 모바일 랜딩페이지입니다.
+              </div>
+              <div class="lab-tags">
+                <span class="badge b-amber">6라인 57종</span>
+                <span class="badge b-gray">원본사진 연동</span>
+                <span class="badge b-gray">관심제품 문의함</span>
+              </div>
+              <div class="lab-foot">
+                <button type="button" class="btn btn-outline btn-xs tap" onclick="event.stopPropagation(); setLabsTab('products')"><i data-lucide="qr-code"></i>공유 · QR</button>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-outline btn-xs tap" onclick="event.stopPropagation(); copyLabUrl_('products.html','모바일 제품소개 카탈로그')"><i data-lucide="copy"></i>링크</button>
+                  <a href="products.html" target="_blank" rel="noopener" class="btn btn-primary btn-xs tap tap-light" onclick="event.stopPropagation()"><i data-lucide="external-link"></i>열기</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -4463,6 +4492,7 @@
               <button type="button" class="btn btn-outline btn-xs" data-ltab="board" onclick="setLabsTab('board')">📺 스마트 TV</button>
               <button type="button" class="btn btn-outline btn-xs" data-ltab="ops" onclick="setLabsTab('ops')">🔧 현장 운영</button>
               <button type="button" class="btn btn-outline btn-xs" data-ltab="life" onclick="setLabsTab('life')">💐 복지 라운지</button>
+              <button type="button" class="btn btn-outline btn-xs" data-ltab="products" onclick="setLabsTab('products')">🍽️ 제품소개</button>
             </div>
           </div>
           <div id="labs-cms-body"></div>
@@ -14222,6 +14252,38 @@ function renderLabsPanel() {
       </div>
     `;
   }
+  
+  if (_labsTab === 'products') {
+    let prodUrl = 'products.html';
+    try { prodUrl = new URL('products.html', window.location.href).href; } catch (e) {}
+    const qrSrc = getQrImgUrl_(prodUrl, 260);
+    body.innerHTML = `
+      <div style="display:grid; grid-template-columns:1.35fr 0.9fr; gap:14px; align-items:start;">
+        <div style="background:var(--surface-sub); border:1px solid var(--line); border-radius:14px; padding:14px 16px;">
+          <div style="font-size:14px; font-weight:800; color:var(--ink); margin-bottom:8px;">🍽️ (주)태림에프웰 모바일 제품소개 카탈로그 (6개 라인 · 총 57종)</div>
+          <div style="font-size:12.5px; color:var(--ink-2); line-height:1.7;">
+            • <b>레토르트라인 (13종):</b> 갈비탕, 곤약면파스타, 곤약밥, 곤약치밥, 꼬리곰탕, 닭가슴살죽, 닭다리삼계탕, 불고기덮밥, 사골곰탕, 상온닭가슴살, 자장소스, 카레소스, 통닭다리백숙죽<br>
+            • <b>비가열라인 (9종):</b> 돈까스, 돼지갈비찜, 돼지불고기, 새우패티, 생선까스, 소갈비찜, 소불고기, 춘천식닭갈비, 치킨까스<br>
+            • <b>스모크하우스 (11종):</b> 곤약프랑크, 그릴비엔나, 닭가슴살소시지, 롱소시지, 볼로냐소시지, 부대찌개스모크햄, 불고기비엔나, 소떡소떡, 스위트콘소시지, 치즈비엔나, 칼집비엔나<br>
+            • <b>오븐라인 (13종):</b> 그릴드통치킨, 닭가슴살바, 닭가슴살스테이크, 마늘떡갈비, 미트볼, 버팔로봉, 버팔로윙, 불고기패티, 소스IN닭가슴살, 소스IN닭다리살, 크런치닭가슴살, 크리스피닭가슴살, 통다리바베큐<br>
+            • <b>직수입품 (3종):</b> 닭꼬치, 데리야끼닭꼬치, 파닭꼬치<br>
+            • <b>후라이라인 (8종):</b> 깐쇼새우, 꿔바로우, 볼카츠, 순살닭다리튀김, 치킨가라아게, 치킨너겟, 치킨텐더, 탕수육
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <a href="products.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm tap tap-light"><i data-lucide="external-link"></i>모바일 랜딩페이지 열기</a>
+            <button type="button" class="btn btn-outline btn-sm tap" onclick="copyLabUrl_('products.html','모바일 제품소개 카탈로그')"><i data-lucide="copy"></i>주소 복사</button>
+            <a href="https://www.taelimfwell.com/sub/products01.php" target="_blank" rel="noopener" class="btn btn-soft btn-sm tap"><i data-lucide="globe"></i>공식 원본 사이트</a>
+          </div>
+        </div>
+        <div style="background:var(--surface-sub); border:1px solid var(--line); border-radius:14px; padding:14px; text-align:center;">
+          <div style="font-size:12.5px; font-weight:800; color:var(--ink); margin-bottom:8px;">📱 거래처·바이어 공유용 QR</div>
+          <img src="${esc(qrSrc)}" alt="제품소개 QR" style="width:156px; height:156px; background:#fff; padding:8px; border-radius:12px; border:1px solid var(--line);">
+          <div style="font-size:11px; color:var(--ink-3); margin-top:7px; word-break:break-all;">${esc(prodUrl)}</div>
+        </div>
+      </div>
+    `;
+  }
+
   if (window.lucide) lucide.createIcons();
 }
 

@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#0168B7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="태림에프웰 제품소개">
+<meta name="description" content="식품문화의 신문화를 창조하고, 식품의 가치를 만들어 가는 기업 (주)태림에프웰 모바일 제품 카탈로그 — 레토르트·비가열·스모크하우스·오븐·직수입·후라이 6개 라인 57종">
+<meta property="og:title" content="(주)태림에프웰 모바일 제품소개 카탈로그">
+<meta property="og:description" content="레토르트·비가열·스모크하우스·오븐·직수입·후라이 6대 생산라인 57종 제품 안내">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<title>(주)태림에프웰 — 제품소개 모바일 카탈로그</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --brand: #0168B7;
+    --brand-deep: #004A87;
+    --brand-soft: #EAF4FD;
+    --warm: #D95D24;
+    --warm-soft: #FFF2EA;
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-sub: #F1F4F8;
+    --ink: #141922;
+    --ink-2: #475467;
+    --ink-3: #838E9E;
+    --line: #E6EBF1;
+    --line-strong: #D0D8E2;
+    --green: #0A8754;
+    --green-soft: #E6F6EE;
+    --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+    --shadow-lg: 0 20px 52px rgba(15, 23, 42, 0.22);
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --header-h: 58px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.48;
+    letter-spacing: -0.02em;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  /* ==================== STICKY TOP HEADER ==================== */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    height: var(--header-h);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-in {
+    max-width: 980px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand-link img {
+    height: 26px;
+    width: auto;
+    display: block;
+  }
+  .brand-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    white-space: nowrap;
+  }
+  .hdr-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn {
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.16s var(--spring), background 0.15s;
+  }
+  .hdr-btn:active { transform: scale(0.95); }
+  .hdr-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .hdr-btn.call {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(1, 104, 183, 0.25);
+  }
+  .hdr-btn.icon-only {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  @media (max-width: 420px) {
+    .brand-pill { display: none; }
+    .hdr-btn .hide-xs { display: none; }
+  }
+
+  /* ==================== APP CONTAINER ==================== */
+  .page-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 14px 14px 28px;
+  }
+
+  /* ==================== HERO BANNER ==================== */
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 22px 20px 20px;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #003E73 0%, #0168B7 55%, #0A7D8C 100%);
+    box-shadow: 0 16px 36px -12px rgba(1, 104, 183, 0.4);
+    margin-bottom: 14px;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    right: -46px;
+    top: -54px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(125, 211, 252, 0.45), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-card::after {
+    content: '';
+    position: absolute;
+    left: -30px;
+    bottom: -60px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(251, 146, 60, 0.28), transparent 72%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 2; }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #E0F2FE;
+    margin-bottom: 10px;
+  }
+  .hero-title {
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.28;
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(240, 249, 255, 0.9);
+    font-weight: 500;
+    margin-bottom: 16px;
+    word-break: keep-all;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .hero-stat {
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    padding: 9px 8px;
+    text-align: center;
+  }
+  .hero-stat b { display: block; font-size: 15.5px; font-weight: 900; color: #FFFFFF; }
+  .hero-stat span { font-size: 11px; color: #BAE6FD; font-weight: 600; }
+
+  /* Search Input inside Hero */
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-box svg {
+    position: absolute;
+    left: 14px;
+    width: 17px;
+    height: 17px;
+    color: var(--ink-3);
+    pointer-events: none;
+  }
+  .search-box input {
+    width: 100%;
+    height: 44px;
+    border-radius: 14px;
+    border: none;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 0 40px 0 41px;
+    font-size: 14.5px;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--ink);
+    box-shadow: 0 6px 18px rgba(0, 24, 58, 0.16);
+  }
+  .search-box input:focus { outline: 2px solid #7DD3FC; }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface-sub);
+    color: var(--ink-2);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .search-clear.show { display: inline-flex; }
+
+  /* ==================== STICKY CATEGORY TABS ==================== */
+  .cat-bar-wrap {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 80;
+    margin: 0 -14px 12px;
+    padding: 10px 14px;
+    background: rgba(246, 247, 249, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+  }
+  .cat-scroll {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .cat-scroll::-webkit-scrollbar { display: none; }
+  .cat-chip {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: all 0.18s var(--spring);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  }
+  .cat-chip .cnt {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--surface-sub);
+    color: var(--ink-3);
+  }
+  .cat-chip.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #FFFFFF;
+    box-shadow: 0 6px 14px -4px rgba(1, 104, 183, 0.42);
+  }
+  .cat-chip.active .cnt {
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+  }
+
+  /* ==================== LINE INFO STRIP & TOOLBAR ==================== */
+  .line-strip {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 13px 15px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+  }
+  .line-strip-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .line-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    background: var(--brand-soft);
+  }
+  .line-strip-title {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .line-strip-desc {
+    font-size: 12px;
+    color: var(--ink-2);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .view-toggle {
+    display: inline-flex;
+    background: var(--surface-sub);
+    padding: 3px;
+    border-radius: 10px;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .vt-btn {
+    width: 30px;
+    height: 28px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink-3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .vt-btn.active {
+    background: var(--surface);
+    color: var(--brand);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  }
+  .vt-btn svg { width: 15px; height: 15px; }
+
+  /* ==================== PRODUCT GRID & CARDS ==================== */
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+  }
+  .prod-grid.single-col {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) {
+    .prod-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .prod-grid.single-col { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 900px) {
+    .prod-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  }
+
+  .prod-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.22s var(--spring), box-shadow 0.22s ease, border-color 0.2s ease;
+  }
+  .prod-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: #BDD8F1;
+  }
+  .prod-card:active { transform: scale(0.975); }
+
+  .prod-thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #F3F5F8;
+    overflow: hidden;
+  }
+  .prod-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.38s var(--spring);
+  }
+  .prod-card:hover .prod-thumb-wrap img { transform: scale(1.05); }
+  .prod-thumb-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(145deg, #EEF5FC, #F8FAFC);
+    color: var(--ink-3);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .prod-thumb-fallback span { font-size: 28px; }
+
+  .prod-cat-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .prod-fav-btn {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+    transition: transform 0.18s var(--spring), background 0.15s, color 0.15s;
+    z-index: 3;
+  }
+  .prod-fav-btn:active { transform: scale(0.86); }
+  .prod-fav-btn svg { width: 15px; height: 15px; }
+  .prod-fav-btn.saved {
+    background: #EF4444;
+    color: #FFFFFF;
+  }
+  .prod-fav-btn.saved svg { fill: #FFFFFF; }
+
+  .prod-body {
+    padding: 11px 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+  .prod-name {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .prod-sub {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 3px;
+  }
+  .prod-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    color: var(--ink-3);
+  }
+
+  /* Empty Search State */
+  .empty-box {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 48px 16px;
+    background: var(--surface);
+    border-radius: 20px;
+    border: 1px dashed var(--line-strong);
+    color: var(--ink-3);
+  }
+
+  /* ==================== COMPANY FOOTER CARD ==================== */
+  .footer-card {
+    margin-top: 26px;
+    background: #0F172A;
+    color: #CBD5E1;
+    border-radius: 22px;
+    padding: 22px 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .footer-logo {
+    background: #FFFFFF;
+    padding: 5px 10px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .footer-logo img { height: 22px; width: auto; display: block; }
+  .footer-links {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .footer-link {
+    padding: 6px 11px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #F1F5F9;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .footer-link.primary {
+    background: var(--brand);
+    border-color: var(--brand);
+  }
+  .footer-addr {
+    font-size: 12px;
+    line-height: 1.75;
+    color: #94A3B8;
+  }
+  .footer-addr b { color: #E2E8F0; font-weight: 700; }
+  .footer-addr a { color: #7DD3FC; text-decoration: none; font-weight: 700; }
+  .footer-copy {
+    margin-top: 12px;
+    font-size: 11px;
+    color: #64748B;
+  }
+
+  /* ==================== FLOATING BOTTOM INQUIRY DOCK ==================== */
+  .dock-wrap {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 95;
+    padding: 0 14px;
+    pointer-events: none;
+  }
+  .dock-bar {
+    pointer-events: auto;
+    max-width: 560px;
+    margin: 0 auto;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.34);
+  }
+  .dock-btn {
+    flex: 1;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 10px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .dock-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .dock-btn.primary { background: linear-gradient(135deg, #2563EB, #0168B7); }
+  .dock-btn.warm { background: linear-gradient(135deg, #F97316, #EA580C); }
+  .dock-cnt {
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #C2410C;
+    font-size: 11px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ==================== BOTTOM SHEET MODALS ==================== */
+  .sheet-mask {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(15, 23, 42, 0.54);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    align-items: flex-end;
+    justify-content: center;
+  }
+  @media (min-width: 640px) {
+    .sheet-mask { align-items: center; padding: 18px; }
+  }
+  .sheet-mask.open { display: flex; }
+  .sheet-box {
+    background: var(--surface);
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 26px 26px 0 0;
+    padding: 12px 18px calc(22px + env(safe-area-inset-bottom));
+    box-shadow: var(--shadow-lg);
+    animation: sheetUp 0.34s var(--spring) both;
+  }
+  @media (min-width: 640px) {
+    .sheet-box { border-radius: 24px; padding: 20px 22px 24px; }
+  }
+  @keyframes sheetUp {
+    from { opacity: 0; transform: translateY(28px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .sheet-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--line-strong);
+    margin: 0 auto 12px;
+  }
+  @media (min-width: 640px) { .sheet-handle { display: none; } }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .sheet-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface-sub);
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .detail-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #F3F5F8;
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+  }
+  .detail-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    cursor: zoom-in;
+  }
+  .detail-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(15, 23, 42, 0.56);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .detail-nav-btn.prev { left: 10px; }
+  .detail-nav-btn.next { right: 10px; }
+
+  .detail-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 12px 0 14px;
+  }
+  .detail-kv {
+    background: var(--surface-sub);
+    border-radius: 13px;
+    padding: 10px 12px;
+  }
+  .detail-kv span { display: block; font-size: 11px; color: var(--ink-3); font-weight: 700; margin-bottom: 2px; }
+  .detail-kv b { font-size: 13px; color: var(--ink); font-weight: 800; }
+
+  .btn {
+    border: none;
+    border-radius: 13px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.14s var(--spring);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .btn-primary { background: var(--brand); color: #FFFFFF; }
+  .btn-dark { background: #0F172A; color: #FFFFFF; }
+  .btn-warm { background: linear-gradient(135deg, #F97316, #EA580C); color: #FFFFFF; }
+  .btn-soft { background: var(--brand-soft); color: var(--brand); }
+  .btn-outline { background: var(--surface); color: var(--ink-2); border: 1.5px solid var(--line-strong); }
+  .btn-full { width: 100%; }
+
+  /* Fullscreen Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 350;
+    background: rgba(5, 10, 20, 0.94);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 18px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 78vh;
+    border-radius: 14px;
+    object-fit: contain;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+  .lightbox-cap {
+    color: #F8FAFC;
+    font-size: 15px;
+    font-weight: 800;
+    margin-top: 14px;
+  }
+
+  /* Inquiry Basket Item */
+  .basket-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 13px;
+    background: var(--surface-sub);
+    margin-bottom: 8px;
+  }
+  .basket-item img {
+    width: 48px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background: rgba(15, 23, 42, 0.95);
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 400;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.24s var(--spring);
+    white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ==================== TOP HEADER ==================== -->
+<header class="top-header">
+  <div class="header-in">
+    <a href="#" class="brand-link" onclick="selectCat('ALL'); window.scrollTo({top:0,behavior:'smooth'}); return false;">
+      <img src="https://www.taelimfwell.com/images/common/logo.png" alt="(주)태림에프웰" onerror="this.onerror=null; this.src='data:image/png;base64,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';">
+      <span class="brand-pill">제품소개</span>
+    </a>
+    <div class="hdr-actions">
+      <button type="button" class="hdr-btn icon-only" onclick="shareCatalogUrl()" title="카탈로그 링크 공유" aria-label="공유">
+        <i data-lucide="share-2"></i>
+      </button>
+      <a href="https://www.taelimfwell.com/bbs/write.php?bo_table=cooperate" target="_blank" rel="noopener" class="hdr-btn">
+        <i data-lucide="handshake"></i><span class="hide-xs">제휴문의</span>
+      </a>
+      <a href="tel:02-3661-4131" class="hdr-btn call">
+        <i data-lucide="phone"></i><span>전화</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="page-wrap">
+  <!-- ==================== HERO BANNER ==================== -->
+  <section class="hero-card">
+    <div class="hero-inner">
+      <div class="hero-kicker">
+        <i data-lucide="award" style="width:13px;height:13px;"></i>
+        <span>TAELIM F. WELL · OFFICIAL PRODUCT CATALOG</span>
+      </div>
+      <h1 class="hero-title">(주)태림에프웰 제품소개</h1>
+      <p class="hero-sub">식품문화의 신문화를 창조하고, 식품의 가치를 만들어 가는 기업</p>
+
+      <div class="hero-stats">
+        <div class="hero-stat"><b>6개 라인</b><span>전용 생산라인</span></div>
+        <div class="hero-stat"><b>57종</b><span>대표 제품군</span></div>
+        <div class="hero-stat"><b>파주 1·2·3</b><span>자체 생산공장</span></div>
+      </div>
+
+      <div class="search-box">
+        <i data-lucide="search"></i>
+        <input type="text" id="prod-search" placeholder="제품명 검색 (예: 갈비탕, 돈까스, 떡갈비, 닭가슴살)" oninput="onSearchInput()">
+        <button type="button" class="search-clear" id="search-clear" onclick="clearSearch()" aria-label="검색어 지우기">×</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STICKY 6-LINE CATEGORY TABS ==================== -->
+  <div class="cat-bar-wrap">
+    <div class="cat-scroll" id="cat-scroll"></div>
+  </div>
+
+  <!-- ==================== ACTIVE LINE HEADER & VIEW TOGGLE ==================== -->
+  <div class="line-strip">
+    <div class="line-strip-left">
+      <div class="line-icon" id="line-icon">🍽️</div>
+      <div style="min-width:0;">
+        <div class="line-strip-title">
+          <span id="line-title">전체 제품</span>
+          <span style="font-size:12px; font-weight:800; color:var(--brand);" id="line-cnt">57종</span>
+        </div>
+        <div class="line-strip-desc" id="line-desc">6개 생산라인의 전 품목을 모바일에서 한눈에 확인하세요.</div>
+      </div>
+    </div>
+    <div class="view-toggle" aria-label="보기 방식">
+      <button type="button" class="vt-btn active" id="vt-grid" onclick="setViewMode('grid')" title="2열 카드 보기"><i data-lucide="layout-grid"></i></button>
+      <button type="button" class="vt-btn" id="vt-single" onclick="setViewMode('single')" title="크게 보기"><i data-lucide="square"></i></button>
+    </div>
+  </div>
+
+  <!-- ==================== PRODUCT PHOTO GRID ==================== -->
+  <div class="prod-grid" id="prod-grid"></div>
+
+  <!-- ==================== COMPANY FOOTER ==================== -->
+  <footer class="footer-card">
+    <div class="footer-top">
+      <span class="footer-logo">
+        <img src="https://www.taelimfwell.com/images/common/logo.png" alt="(주)태림에프웰" onerror="this.onerror=null; this.src='data:image/png;base64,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';">
+      </span>
+      <div class="footer-links">
+        <a href="https://www.taelimfwell.com/sub/production_facilities01.php" target="_blank" rel="noopener" class="footer-link">생산설비</a>
+        <a href="https://www.taelimfwell.com/sub/products01.php" target="_blank" rel="noopener" class="footer-link">공식 PC사이트</a>
+        <a href="https://www.taelimfwell.com/bbs/write.php?bo_table=cooperate" target="_blank" rel="noopener" class="footer-link primary">제휴문의</a>
+      </div>
+    </div>
+    <div class="footer-addr">
+      <div><b>파주 1공장</b> : 경기도 파주시 파평면 청송로 208번길 100</div>
+      <div><b>파주 2,3공장</b> : 경기도 파주시 파평면 청송로 208번길 20-33</div>
+      <div><b>서울사무소</b> : 서울시 강서구 양천로 59길 24 가양빌딩</div>
+      <div style="margin-top:6px;">
+        <b>Tel.</b> <a href="tel:02-3661-4131">02-3661-4131</a> &nbsp;|&nbsp; <b>Fax.</b> 02-3661-9661
+      </div>
+    </div>
+    <div class="footer-copy">Copyright(c) TAELIM F. WELL CO.,LTD. All rights Reserved.</div>
+  </footer>
+</main>
+
+<!-- ==================== FLOATING BOTTOM DOCK ==================== -->
+<div class="dock-wrap">
+  <div class="dock-bar">
+    <button type="button" class="dock-btn warm" onclick="openBasketModal()">
+      <i data-lucide="heart"></i>
+      <span>관심제품</span>
+      <span class="dock-cnt" id="dock-fav-cnt">0</span>
+    </button>
+    <a href="https://www.taelimfwell.com/bbs/write.php?bo_table=cooperate" target="_blank" rel="noopener" class="dock-btn primary">
+      <i data-lucide="file-text"></i><span>제휴·납품 문의</span>
+    </a>
+    <a href="tel:02-3661-4131" class="dock-btn">
+      <i data-lucide="phone-call"></i><span>전화연결</span>
+    </a>
+  </div>
+</div>
+
+<!-- ==================== PRODUCT DETAIL BOTTOM SHEET ==================== -->
+<div class="sheet-mask" id="sheet-detail" onclick="if(event.target===this) closeSheet('sheet-detail')">
+  <div class="sheet-box">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+        <span id="dt-cat-pill" style="font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:var(--brand-soft); color:var(--brand);"></span>
+        <span id="dt-code" style="font-size:11.5px; color:var(--ink-3); font-family:ui-monospace,monospace;"></span>
+      </div>
+      <button type="button" class="sheet-close" onclick="closeSheet('sheet-detail')" aria-label="닫기"><i data-lucide="x" style="width:17px;height:17px;"></i></button>
+    </div>
+
+    <div class="detail-img-wrap">
+      <img id="dt-img" src="" alt="" onclick="openLightbox()">
+      <button type="button" class="detail-nav-btn prev" onclick="stepDetail(-1)" aria-label="이전 제품"><i data-lucide="chevron-left" style="width:18px;height:18px;"></i></button>
+      <button type="button" class="detail-nav-btn next" onclick="stepDetail(1)" aria-label="다음 제품"><i data-lucide="chevron-right" style="width:18px;height:18px;"></i></button>
+    </div>
+
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+      <div>
+        <h2 id="dt-name" style="font-size:21px; font-weight:900; color:var(--ink); letter-spacing:-0.03em;">-</h2>
+        <p id="dt-tagline" style="font-size:13px; color:var(--ink-2); margin-top:3px; font-weight:500;">-</p>
+      </div>
+      <button type="button" class="btn btn-outline" id="dt-fav-btn" onclick="toggleDetailFav()" style="padding:9px 12px; flex-shrink:0;">
+        <i data-lucide="heart"></i><span id="dt-fav-lbl">담기</span>
+      </button>
+    </div>
+
+    <div class="detail-info-grid">
+      <div class="detail-kv"><span>생산 라인</span><b id="dt-line">-</b></div>
+      <div class="detail-kv"><span>보관 · 유통 형태</span><b id="dt-storage">-</b></div>
+      <div class="detail-kv"><span>공정 · 제품 특징</span><b id="dt-feature">-</b></div>
+      <div class="detail-kv"><span>제조 · 공급</span><b>(주)태림에프웰</b></div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <a id="dt-official-link" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-full">
+        <i data-lucide="external-link"></i><span>공식 사이트 상세스펙 · 영양성분표 보기</span>
+      </a>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" class="btn btn-soft" onclick="shareCurrentProduct()">
+          <i data-lucide="share-2"></i><span>제품 링크 복사</span>
+        </button>
+        <a href="tel:02-3661-4131" class="btn btn-dark">
+          <i data-lucide="phone"></i><span>납품 · OEM 문의</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== INQUIRY BASKET BOTTOM SHEET ==================== -->
+<div class="sheet-mask" id="sheet-basket" onclick="if(event.target===this) closeSheet('sheet-basket')">
+  <div class="sheet-box">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div style="font-size:17px; font-weight:900; display:flex; align-items:center; gap:7px;">
+        <span>❤️ 관심 제품 문의함</span>
+        <span id="bsk-cnt-badge" style="font-size:12px; padding:2px 8px; border-radius:999px; background:var(--warm-soft); color:var(--warm); font-weight:800;">0종</span>
+      </div>
+      <button type="button" class="sheet-close" onclick="closeSheet('sheet-basket')"><i data-lucide="x" style="width:17px;height:17px;"></i></button>
+    </div>
+    <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:12px;">
+      관심 있는 제품을 담아두면 한 번에 <b>문의 문구 복사</b> 또는 <b>공식 제휴문의 페이지</b>로 연결할 수 있습니다.
+    </p>
+    <div id="bsk-list" style="max-height:42vh; overflow-y:auto; margin-bottom:14px;"></div>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="btn btn-primary btn-full" onclick="copyBasketInquiry()">
+        <i data-lucide="copy"></i><span>선택 제품 문의 문구 복사</span>
+      </button>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" class="btn btn-warm" onclick="openCooperateWithCopy()">
+          <i data-lucide="handshake"></i><span>복사 후 제휴문의</span>
+        </button>
+        <button type="button" class="btn btn-outline" onclick="clearBasket()">
+          <i data-lucide="trash-2"></i><span>비우기</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FULLSCREEN PHOTO LIGHTBOX ==================== -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lb-img" src="" alt="">
+  <div class="lightbox-cap" id="lb-cap"></div>
+  <div style="color:#94A3B8; font-size:12px; margin-top:6px;">화면을 터치하면 닫힙니다</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SITE_ORIGIN = 'https://www.taelimfwell.com';
+const FAV_KEY = 'taerim_products_fav_v1';
+
+const CATEGORIES = [
+  {
+    id: '01', name: '레토르트라인', icon: '🍲', color: '#0168B7',
+    storage: '상온 보관 (레토르트 살균)',
+    feature: '고온·고압 멸균 · 간편 조리 HMR',
+    desc: '상온 보관이 가능한 국·탕·죽·덮밥·소스·곤약 간편식 레토르트 전문 라인입니다.'
+  },
+  {
+    id: '02', name: '비가열라인', icon: '🥩', color: '#C2410C',
+    storage: '냉동 보관 (-18℃ 이하)',
+    feature: '양념육 · 돈까스 · 패티 원물 가공',
+    desc: '엄선된 원육과 특제 양념·빵가루 공정을 거친 비가열 식자재·가공육 라인입니다.'
+  },
+  {
+    id: '03', name: '스모크하우스', icon: '🌭', color: '#B45309',
+    storage: '냉장 / 냉동 보관',
+    feature: '훈연 열처리 · 탱글한 식감',
+    desc: '스모크하우스 훈연 공정으로 깊은 풍미를 살린 소시지·비엔나·햄·소떡소떡 라인입니다.'
+  },
+  {
+    id: '04', name: '오븐라인', icon: '🍗', color: '#BE123C',
+    storage: '냉동 보관 (-18℃ 이하)',
+    feature: '스팀·컨벡션 오븐 직화 구이',
+    desc: '기름기를 줄이고 육즙은 살린 오븐 구이 치킨·닭가슴살·떡갈비·패티 라인입니다.'
+  },
+  {
+    id: '05', name: '직수입품', icon: '🍢', color: '#0F766E',
+    storage: '냉동 보관 (-18℃ 이하)',
+    feature: '엄선된 글로벌 직수입 꼬치류',
+    desc: '철저한 검수 기준을 통과해 직수입 공급하는 인기 닭꼬치 전문 제품군입니다.'
+  },
+  {
+    id: '06', name: '후라이라인', icon: '🍤', color: '#D97706',
+    storage: '냉동 보관 (-18℃ 이하)',
+    feature: '연속식 유탕 · 바삭한 튀김옷',
+    desc: '연속식 후라이 설비로 겉은 바삭하고 속은 촉촉하게 완성한 프리미엄 튀김 라인입니다.'
+  }
+];
+
+const RAW_PRODUCTS = {
+  '01': ['갈비탕','곤약면파스타','곤약밥','곤약치밥','꼬리곰탕','닭가슴살죽','닭다리삼계탕','불고기덮밥','사골곰탕','상온닭가슴살','자장소스','카레소스','통닭다리백숙죽'],
+  '02': ['돈까스','돼지갈비찜','돼지불고기','새우패티','생선까스','소갈비찜','소불고기','춘천식닭갈비','치킨까스'],
+  '03': ['곤약프랑크','그릴비엔나','닭가슴살소시지','롱소시지','볼로냐소시지','부대찌개스모크햄','불고기비엔나','소떡소떡','스위트콘소시지','치즈비엔나','칼집비엔나'],
+  '04': ['그릴드통치킨','닭가슴살바','닭가슴살스테이크','마늘떡갈비','미트볼','버팔로봉','버팔로윙','불고기패티','소스IN닭가슴살','소스IN닭다리살','크런치닭가슴살','크리스피닭가슴살','통다리바베큐'],
+  '05': ['닭꼬치','데리야끼닭꼬치','파닭꼬치'],
+  '06': ['깐쇼새우','꿔바로우','볼카츠','순살닭다리튀김','치킨가라아게','치킨너겟','치킨텐더','탕수육']
+};
+
+const CAT_MAP = {};
+CATEGORIES.forEach(c => CAT_MAP[c.id] = c);
+
+const PRODUCTS = [];
+CATEGORIES.forEach(cat => {
+  (RAW_PRODUCTS[cat.id] || []).forEach((name, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    const id = `${cat.id}_${num}`;
+    PRODUCTS.push({
+      id,
+      catId: cat.id,
+      catName: cat.name,
+      name,
+      imgUrl: `${SITE_ORIGIN}/images/sub/products/s_products${id}.jpg`,
+      detailUrl: `${SITE_ORIGIN}/sub/products${id}.php`,
+      storage: cat.storage,
+      feature: cat.feature,
+      icon: cat.icon,
+      color: cat.color
+    });
+  });
+});
+
+const state = {
+  cat: 'ALL',
+  query: '',
+  view: 'grid',
+  favs: new Set(),
+  filtered: PRODUCTS.slice(),
+  activeId: null
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+  if (Array.isArray(saved)) saved.forEach(id => state.favs.add(id));
+} catch (e) {}
+
+function saveFavs() {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(state.favs))); } catch (e) {}
+  updateFavBadge();
+}
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._ptToast);
+  window._ptToast = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function updateFavBadge() {
+  const el = document.getElementById('dock-fav-cnt');
+  if (el) el.textContent = state.favs.size;
+}
+
+function renderCategories() {
+  const wrap = document.getElementById('cat-scroll');
+  const chips = [
+    `<button type="button" class="cat-chip ${state.cat==='ALL'?'active':''}" onclick="selectCat('ALL')">🍽️ 전체 <span class="cnt">${PRODUCTS.length}</span></button>`
+  ];
+  CATEGORIES.forEach(c => {
+    const cnt = (RAW_PRODUCTS[c.id] || []).length;
+    chips.push(
+      `<button type="button" class="cat-chip ${state.cat===c.id?'active':''}" onclick="selectCat('${c.id}')">${c.icon} ${esc(c.name)} <span class="cnt">${cnt}</span></button>`
+    );
+  });
+  wrap.innerHTML = chips.join('');
+}
+
+function selectCat(catId) {
+  state.cat = catId;
+  renderCategories();
+  renderProducts();
+}
+
+function onSearchInput() {
+  const inp = document.getElementById('prod-search');
+  state.query = (inp.value || '').trim();
+  document.getElementById('search-clear').classList.toggle('show', Boolean(state.query));
+  renderProducts();
+}
+
+function clearSearch() {
+  document.getElementById('prod-search').value = '';
+  state.query = '';
+  document.getElementById('search-clear').classList.remove('show');
+  renderProducts();
+}
+
+function setViewMode(mode) {
+  state.view = mode === 'single' ? 'single' : 'grid';
+  document.getElementById('vt-grid').classList.toggle('active', state.view === 'grid');
+  document.getElementById('vt-single').classList.toggle('active', state.view === 'single');
+  document.getElementById('prod-grid').classList.toggle('single-col', state.view === 'single');
+}
+
+function renderProducts() {
+  const q = state.query.toLowerCase();
+  state.filtered = PRODUCTS.filter(p => {
+    if (state.cat !== 'ALL' && p.catId !== state.cat) return false;
+    if (q && !(p.name.toLowerCase().includes(q) || p.catName.toLowerCase().includes(q) || p.feature.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  // Update line info strip
+  const catObj = CAT_MAP[state.cat];
+  document.getElementById('line-icon').textContent = catObj ? catObj.icon : '🍽️';
+  document.getElementById('line-title').textContent = catObj ? catObj.name : (q ? `'${state.query}' 검색 결과` : '전체 제품');
+  document.getElementById('line-cnt').textContent = `${state.filtered.length}종`;
+  document.getElementById('line-desc').textContent = catObj
+    ? `${catObj.desc} (${catObj.storage})`
+    : '6개 생산라인의 전 품목을 모바일에서 한눈에 확인하세요.';
+
+  const grid = document.getElementById('prod-grid');
+  if (!state.filtered.length) {
+    grid.innerHTML = `
+      <div class="empty-box">
+        <div style="font-size:32px; margin-bottom:8px;">🔍</div>
+        <div style="font-size:14.5px; font-weight:800; color:var(--ink);">일치하는 제품이 없습니다</div>
+        <div style="font-size:12.5px; margin-top:4px;">다른 검색어나 카테고리를 선택해 보세요.</div>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = state.filtered.map(p => {
+    const isFav = state.favs.has(p.id);
+    return `
+      <article class="prod-card" onclick="openDetail('${p.id}')">
+        <div class="prod-thumb-wrap">
+          <img src="${esc(p.imgUrl)}" alt="${esc(p.name)}" loading="lazy"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="prod-thumb-fallback" style="display:none;">
+            <span>${p.icon}</span>
+            <div>${esc(p.name)}</div>
+          </div>
+          <span class="prod-cat-tag">${esc(p.catName)}</span>
+          <button type="button" class="prod-fav-btn ${isFav?'saved':''}" onclick="event.stopPropagation(); toggleFav('${p.id}')" aria-label="관심 제품 담기">
+            <i data-lucide="heart"></i>
+          </button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">${esc(p.name)}</div>
+          <div class="prod-sub">
+            <span>${esc(p.storage.split(' ')[0])}</span>
+            <span class="prod-code">#${p.id}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+  if (window.lucide) lucide.createIcons();
+}
+
+function toggleFav(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  if (state.favs.has(id)) {
+    state.favs.delete(id);
+    showToast(`'${p.name}' 관심목록에서 제거`);
+  } else {
+    state.favs.add(id);
+    showToast(`'${p.name}' 관심제품에 담았습니다`);
+  }
+  saveFavs();
+  renderProducts();
+  if (state.activeId === id) syncDetailFavBtn();
+}
+
+function syncDetailFavBtn() {
+  const isFav = state.favs.has(state.activeId);
+  const btn = document.getElementById('dt-fav-btn');
+  const lbl = document.getElementById('dt-fav-lbl');
+  if (!btn || !lbl) return;
+  btn.className = 'btn ' + (isFav ? 'btn-warm' : 'btn-outline');
+  lbl.textContent = isFav ? '담김' : '담기';
+}
+
+function openDetail(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  state.activeId = id;
+  document.getElementById('dt-cat-pill').textContent = `${p.icon} ${p.catName}`;
+  document.getElementById('dt-code').textContent = `products${p.id}`;
+  const img = document.getElementById('dt-img');
+  img.src = p.imgUrl;
+  img.alt = p.name;
+  document.getElementById('dt-name').textContent = p.name;
+  document.getElementById('dt-tagline').textContent = CAT_MAP[p.catId].desc;
+  document.getElementById('dt-line').textContent = p.catName;
+  document.getElementById('dt-storage').textContent = p.storage;
+  document.getElementById('dt-feature').textContent = p.feature;
+  document.getElementById('dt-official-link').href = p.detailUrl;
+  syncDetailFavBtn();
+  document.getElementById('sheet-detail').classList.add('open');
+  try { history.replaceState(null, '', '#' + p.id); } catch (e) {}
+  if (window.lucide) lucide.createIcons();
+}
+
+function stepDetail(delta) {
+  const list = state.filtered.length ? state.filtered : PRODUCTS;
+  const idx = list.findIndex(x => x.id === state.activeId);
+  if (idx < 0) return;
+  const next = list[(idx + delta + list.length) % list.length];
+  openDetail(next.id);
+}
+
+function toggleDetailFav() {
+  if (state.activeId) toggleFav(state.activeId);
+}
+
+function closeSheet(id) {
+  document.getElementById(id).classList.remove('open');
+  if (id === 'sheet-detail') {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+}
+
+function openLightbox() {
+  const p = PRODUCTS.find(x => x.id === state.activeId);
+  if (!p) return;
+  document.getElementById('lb-img').src = p.imgUrl;
+  document.getElementById('lb-cap').textContent = `${p.catName} · ${p.name}`;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+function openBasketModal() {
+  const items = PRODUCTS.filter(p => state.favs.has(p.id));
+  document.getElementById('bsk-cnt-badge').textContent = `${items.length}종`;
+  const listEl = document.getElementById('bsk-list');
+  if (!items.length) {
+    listEl.innerHTML = '<div style="text-align:center; padding:28px 12px; color:var(--ink-3); font-size:13px; font-weight:700;">아직 담은 관심 제품이 없습니다.<br>제품 카드의 ♡ 버튼을 눌러 담아보세요.</div>';
+  } else {
+    listEl.innerHTML = items.map(p => `
+      <div class="basket-item">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0; cursor:pointer;" onclick="closeSheet('sheet-basket'); openDetail('${p.id}');">
+          <img src="${esc(p.imgUrl)}" alt="${esc(p.name)}">
+          <div style="min-width:0;">
+            <div style="font-size:14px; font-weight:800; color:var(--ink);">${esc(p.name)}</div>
+            <div style="font-size:11.5px; color:var(--ink-3); font-weight:600;">${esc(p.catName)}</div>
+          </div>
+        </div>
+        <button type="button" class="sheet-close" style="width:28px;height:28px;" onclick="toggleFav('${p.id}'); openBasketModal();" aria-label="삭제"><i data-lucide="x" style="width:14px;height:14px;"></i></button>
+      </div>
+    `).join('');
+  }
+  document.getElementById('sheet-basket').classList.add('open');
+  if (window.lucide) lucide.createIcons();
+}
+
+function buildBasketText() {
+  const items = PRODUCTS.filter(p => state.favs.has(p.id));
+  if (!items.length) return '';
+  const lines = items.map((p, i) => `${i+1}. [${p.catName}] ${p.name}`);
+  return `[(주)태림에프웰 제품 문의]\n아래 ${items.length}개 품목의 단가/샘플/OEM 납품 문의드립니다.\n` + lines.join('\n');
+}
+
+function copyTextSafe(txt, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(okMsg)).catch(() => prompt('복사할 내용:', txt));
+  } else {
+    prompt('복사할 내용:', txt);
+  }
+}
+
+function copyBasketInquiry() {
+  const txt = buildBasketText();
+  if (!txt) { showToast('먼저 관심 제품을 1개 이상 담아주세요.'); return; }
+  copyTextSafe(txt, '선택 제품 문의 문구가 복사되었습니다!');
+}
+
+function openCooperateWithCopy() {
+  const txt = buildBasketText();
+  if (txt && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).catch(() => {});
+    showToast('선택 제품 목록을 복사했습니다. 제휴문의 화면에 붙여넣기하세요!');
+  }
+  window.open(`${SITE_ORIGIN}/bbs/write.php?bo_table=cooperate`, '_blank', 'noopener');
+}
+
+function clearBasket() {
+  if (!state.favs.size) return;
+  state.favs.clear();
+  saveFavs();
+  renderProducts();
+  openBasketModal();
+  showToast('관심 제품 목록을 비웠습니다.');
+}
+
+function shareCurrentProduct() {
+  const p = PRODUCTS.find(x => x.id === state.activeId);
+  if (!p) return;
+  const shareUrl = `${location.origin}${location.pathname}#${p.id}`;
+  const txt = `[(주)태림에프웰] ${p.catName} - ${p.name}\n${shareUrl}`;
+  if (navigator.share) {
+    navigator.share({ title: `(주)태림에프웰 - ${p.name}`, text: `${p.catName} · ${p.name}`, url: shareUrl }).catch(() => copyTextSafe(txt, '제품 링크가 복사되었습니다!'));
+  } else {
+    copyTextSafe(txt, '제품 링크가 복사되었습니다!');
+  }
+}
+
+function shareCatalogUrl() {
+  const url = location.href.split('#')[0];
+  if (navigator.share) {
+    navigator.share({ title: '(주)태림에프웰 제품소개 카탈로그', text: '6개 생산라인 57종 모바일 제품소개', url }).catch(() => copyTextSafe(url, '제품 카탈로그 주소가 복사되었습니다!'));
+  } else {
+    copyTextSafe(url, '제품 카탈로그 주소가 복사되었습니다!');
+  }
+}
+
+// Init & Deep-link (?cat=01 or #04_04)
+(function init() {
+  const params = new URLSearchParams(location.search);
+  const qCat = params.get('cat');
+  if (qCat && CAT_MAP[qCat]) state.cat = qCat;
+
+  renderCategories();
+  renderProducts();
+  updateFavBadge();
+
+  const hashId = (location.hash || '').replace(/^#/, '').trim();
+  if (hashId && PRODUCTS.some(p => p.id === hashId)) {
+    const hit = PRODUCTS.find(p => p.id === hashId);
+    if (hit) {
+      selectCat(hit.catId);
+      setTimeout(() => openDetail(hit.id), 180);
+    }
+  }
+  if (window.lucide) lucide.createIcons();
+})();
+</script>
+</body>
+</html>
