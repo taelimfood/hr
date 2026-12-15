@@ -134,31 +134,7 @@
     border: 1px solid #FED7AA;
     box-shadow: 0 4px 16px rgba(217, 119, 6, 0.08);
   }
-  /* 3-tab Apply Segmented Control (v7.7) */
-  .seg-wrap.seg-apply-3 {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .seg-wrap.seg-apply-3 .seg-thumb {
-    width: calc(33.333% - 2.67px);
-  }
-  .seg-wrap.seg-apply-3.pos-1 .seg-thumb { transform: translateX(100%); }
-  .seg-wrap.seg-apply-3.pos-2 .seg-thumb { transform: translateX(200%); }
-  .seg-wrap.seg-apply-3.pos-2 {
-    border-color: #FDBA74 !important;
-    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.14);
-  }
-  .seg-wrap.seg-apply-3.pos-2 .seg-thumb {
-    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%) !important;
-    border-color: #F59E0B !important;
-    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.2) !important;
-  }
-  .seg-wrap.seg-apply-3 #seg-meal30.active { color: #B45309; }
-  .seg-wrap.seg-apply-3 .seg-btn { font-size: 13px; padding: 10px 4px; }
-  body.dark-mode .seg-wrap.seg-apply-3.pos-2 .seg-thumb {
-    background: rgba(245, 158, 11, 0.24) !important;
-    border-color: #FBBF24 !important;
-  }
-  body.dark-mode .seg-wrap.seg-apply-3 #seg-meal30.active { color: #FDE047; }
+
 
   /* Home Quick Bar for Meal 30-min */
   .m30-home-bar {
@@ -1986,6 +1962,45 @@
   .seg-wrap.seg-apply-themed #seg-uniform.active {
     color: #096844;
   }
+  /* 3-tab Apply Segmented Control (v7.7.1 — exact 1/3 thumb & button fit) */
+  .seg-wrap.seg-my-themed.seg-apply-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .seg-wrap.seg-my-themed.seg-apply-3 .seg-thumb {
+    top: 5px;
+    left: 5px;
+    width: calc((100% - 10px) / 3);
+    height: calc(100% - 10px);
+  }
+  .seg-wrap.seg-my-themed.seg-apply-3.pos-0 .seg-thumb { transform: translateX(0); }
+  .seg-wrap.seg-my-themed.seg-apply-3.pos-1 .seg-thumb { transform: translateX(100%); }
+  .seg-wrap.seg-my-themed.seg-apply-3.pos-2 .seg-thumb { transform: translateX(200%); }
+  .seg-wrap.seg-my-themed.seg-apply-3.pos-2 {
+    border-color: #FDBA74 !important;
+    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.14);
+  }
+  .seg-wrap.seg-my-themed.seg-apply-3.pos-2 .seg-thumb {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%) !important;
+    border-color: #F59E0B !important;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.2) !important;
+  }
+  .seg-wrap.seg-my-themed.seg-apply-3 #seg-meal30.active { color: #B45309; }
+  .seg-wrap.seg-my-themed.seg-apply-3 .seg-btn {
+    padding: 11px 4px;
+    font-size: 13px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .seg-wrap.seg-my-themed.seg-apply-3 .seg-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+  body.dark-mode .seg-wrap.seg-my-themed.seg-apply-3.pos-2 .seg-thumb {
+    background: rgba(245, 158, 11, 0.24) !important;
+    border-color: #FBBF24 !important;
+  }
+  body.dark-mode .seg-wrap.seg-my-themed.seg-apply-3 #seg-meal30.active { color: #FDE047; }
 
   /* Leave Detail Collapsible Accordion List */
   .lv-detail-toggle {
@@ -3789,7 +3804,7 @@
             <div class="field"><label>부서 / 반</label><select id="m30-dept" onchange="onMeal30GuestDeptChange()"></select></div>
             <div class="field"><label>이름</label><select id="m30-name" onchange="renderMeal30UI()"></select></div>
           </div>
-          <div id="m30-self-card" style="padding:13px 15px; border-radius:14px; background:var(--surface-sub); border:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div id="m30-self-card" style="padding:13px 15px; border-radius:14px; background:var(--bg); border:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:8px;">
             <div>
               <div style="font-size:12px; color:var(--ink-3); font-weight:700;">신청 대상 (본인)</div>
               <div style="font-size:15.5px; font-weight:800; color:var(--ink); margin-top:2px;" id="m30-self-label">-</div>
@@ -10886,18 +10901,26 @@ function saveMeal30Local_() {
   try { localStorage.setItem(KEY_MEAL30_LOCAL, JSON.stringify((app.data.meal30s || []).slice(0, 200))); } catch (e) {}
 }
 
+function getCurrentUserEmp_() {
+  if (!app.user) return null;
+  if (Array.isArray(app.user)) return app.user;
+  const nm = String(app.user).trim();
+  return (app.data.employees || []).find(e => e[1] === nm) || null;
+}
+
 function getMeal30UserRole_() {
-  if (!app.user) return { role: 'guest', depts: [] };
-  const empName = app.user[1];
-  const empDept = String(app.user[2] || '').trim();
+  const emp = getCurrentUserEmp_();
+  if (!emp) return { role: 'guest', depts: [], emp: null };
+  const empName = String(emp[1] || '').trim();
+  const empDept = String(emp[2] || '').trim();
   const isHr = empDept === '인사총무팀' || empDept.includes('총무') || empDept.includes('인사');
   if (isHr) {
     const allDepts = Array.from(new Set((app.data.employees || []).map(e => e[2]).filter(Boolean))).sort();
-    return { role: 'hr', depts: allDepts };
+    return { role: 'hr', depts: allDepts, emp };
   }
   const ldDepts = getIdxLeaderDepts_(empName);
-  if (ldDepts.length) return { role: 'leader', depts: ldDepts };
-  return { role: 'self', depts: [empDept] };
+  if (ldDepts.length) return { role: 'leader', depts: ldDepts, emp };
+  return { role: 'self', depts: [empDept], emp };
 }
 
 function pickMeal30Type(mt) {
@@ -11052,10 +11075,10 @@ function renderMeal30UI() {
     const gPick = document.getElementById('m30-guest-pick');
     const sCard = document.getElementById('m30-self-card');
     let targetName = '', targetDept = '';
-    if (app.user) {
+    if (roleInfo.emp) {
       gPick.style.display = 'none';
       sCard.style.display = 'flex';
-      targetName = app.user[1]; targetDept = app.user[2];
+      targetName = roleInfo.emp[1]; targetDept = roleInfo.emp[2];
     } else {
       gPick.style.display = 'grid';
       sCard.style.display = 'flex';
@@ -11090,7 +11113,7 @@ function renderMeal30UI() {
     hist = listAll.filter(x => roleInfo.depts.includes(x.dept));
     histTitle.textContent = `${m30State.selectedTeam || '우리 반'} 최근 식사 30분 내역`;
   } else {
-    const myNm = app.user ? app.user[1] : (document.getElementById('m30-name')?.value || '');
+    const myNm = roleInfo.emp ? roleInfo.emp[1] : (document.getElementById('m30-name')?.value || '');
     hist = listAll.filter(x => x.name === myNm);
     histTitle.textContent = '내 최근 식사 30분 신청 내역';
   }
@@ -11132,9 +11155,10 @@ async function submitMeal30() {
     if (!team) { showToast('팀(부서)을 먼저 선택해 주세요.'); return; }
     targets = (app.data.employees || []).filter(e => e[2] === team && m30State.selectedNames.has(e[1]));
     if (!targets.length) { showToast('신청할 팀원을 클릭해 선택해 주세요.'); return; }
-    submittedBy = roleInfo.role === 'hr' ? `인사총무팀(${app.user[1]})` : `반장(${app.user[1]})`;
+    const actorNm = roleInfo.emp ? roleInfo.emp[1] : String(app.user || '').trim();
+    submittedBy = roleInfo.role === 'hr' ? `인사총무팀(${actorNm})` : `반장(${actorNm})`;
   } else {
-    const nm = app.user ? app.user[1] : (document.getElementById('m30-name')?.value || '');
+    const nm = roleInfo.emp ? roleInfo.emp[1] : (document.getElementById('m30-name')?.value || '');
     const emp = (app.data.employees || []).find(e => e[1] === nm);
     if (!emp) { showToast('직원 정보를 확인해 주세요.'); return; }
     targets = [emp];
