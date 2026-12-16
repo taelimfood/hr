@@ -3402,6 +3402,7 @@
           <button type="button" class="chip tap" onclick="setLeaderReqFilter('LEAVE',this)">연차·반반차</button>
           <button type="button" class="chip tap" onclick="setLeaderReqFilter('UNIFORM',this)">위생복</button>
           <button type="button" class="chip tap" id="ld-chip-attfix" onclick="setLeaderReqFilter('ATT_FIX',this)">출퇴근 정정</button>
+          <button type="button" class="chip tap" id="ld-chip-rst" onclick="setLeaderReqFilter('REINSTATE',this)">복직원</button>
           <button type="button" class="chip tap" onclick="setLeaderReqFilter('POST_SIG',this)">본인서명 대기</button>
           <button type="button" class="chip tap" onclick="setLeaderReqFilter('REJECTED',this)">반려</button>
         </div>
@@ -3618,6 +3619,7 @@
                 <button type="button" class="btn btn-soft btn-xs tap" onclick="openPanel('panel-overtime')">리스트 관리</button>
               </div>
             </div>
+            <div class="chip-row" id="ov-ot-week-chips" style="margin-bottom:8px;"></div>
             <div id="ov-ot-summary"></div>
             <div class="chip-row" id="ov-ot-filters" style="margin-bottom:10px;">
               <button type="button" class="chip tap active" onclick="setOtRiskFilter('ALL',this)">전체</button>
@@ -3691,6 +3693,7 @@
               <button type="button" class="chip tap" onclick="setReqFilter('LEAVE',this)">연차·반반차</button>
               <button type="button" class="chip tap" onclick="setReqFilter('UNIFORM',this)">위생복</button>
               <button type="button" class="chip tap" onclick="setReqFilter('ATT_FIX',this)" id="adm-chip-attfix">출퇴근 정정</button>
+              <button type="button" class="chip tap" onclick="setReqFilter('REINSTATE',this)" id="adm-chip-rst">복직원</button>
               <button type="button" class="chip tap" onclick="setReqFilter('CERT',this)">재직증명서</button>
               <button type="button" class="chip tap" onclick="setReqFilter('POST_SIG_WAIT',this)">본인서명 대기</button>
               <button type="button" class="chip tap" onclick="setReqFilter('REC_WAIT',this)">수령서명 대기</button>
@@ -3893,6 +3896,7 @@
             </div>
           </div>
 
+          <div class="chip-row" id="ot-mgmt-week-chips" style="margin-bottom:10px;"></div>
           <div class="filter-bar">
             <div class="chip-row" id="ot-mgmt-filters">
               <button type="button" class="chip tap active" onclick="setOtMgmtFilter('ALL',this)">전체</button>
@@ -3967,7 +3971,7 @@
               </button>
             </div>
             <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:12px; line-height:1.55;">
-              구내식당 식단 엑셀(<code>.xlsx / .xls</code>)을 첨부하면 <b>날짜별 중식·석식</b>을 자동 인식해 바로 덮어씁니다. (세로표 <code>날짜|중식|석식</code> 및 가로형 주간 식단표 모두 지원)
+              <b>태림 주간 식단표 엑셀(<code>@2026 식당 메뉴.xlsx</code>)</b>을 그대로 첨부하면 가로 배치된 주간 블록과 원산지 문구를 자동 인식해 <b>가장 최신 4주(28일)</b>만 가볍게 추출·덮어씁니다. (표준 세로표도 지원)
             </p>
             <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-bottom:10px; cursor:pointer;">
               <input type="checkbox" id="meal-overwrite-all" style="width:15px; height:15px; accent-color:var(--primary);">
@@ -4626,6 +4630,7 @@
             <option value="필독">필독</option>
             <option value="위생안전">위생안전</option>
             <option value="인사·급여">인사·급여</option>
+            <option value="기타">기타</option>
           </select>
         </div>
         <div class="field">
@@ -5163,6 +5168,13 @@
     <div class="modal-head">
       <div class="modal-title" id="mun-title">최근 3 근무일 미출근 · 연차 미신청 확인</div>
       <button type="button" class="modal-x tap" onclick="closeModal('modal-unexcused')"><i data-lucide="x"></i></button>
+    </div>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+      <div class="seg-wrap" id="mun-days-seg">
+        <button type="button" class="seg-btn active tap" id="mun-days-3" onclick="setUnexcusedWindowDays(3)">최근 3근무일</button>
+        <button type="button" class="seg-btn tap" id="mun-days-7" onclick="setUnexcusedWindowDays(7)">최근 7근무일 (주말·공휴일 제외)</button>
+      </div>
+      <span style="font-size:11.5px; color:var(--ink-3); font-weight:600;">※ 주말·법정공휴일 자동 제외</span>
     </div>
     <div id="mun-summary" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;"></div>
     <div id="mun-date-chips" class="chip-row" style="margin-bottom:12px;"></div>
@@ -6008,6 +6020,8 @@ const app = {
   viewYm: null,
   holYearFilter: 'ALL',
   unexcusedDateFilter: 'ALL',
+  unexcusedDays: 3,
+  otSelectedWeek: 0,
   activePanel: 'panel-overview'
 };
 
@@ -6239,6 +6253,7 @@ async function ensureRequestSigs_(r) {
     if (j && j.ok) {
       if (j.sig) { r.sig = j.sig; r.hasSig = true; }
       if (j.receiptSig) { r.receiptSig = j.receiptSig; r.hasReceiptSig = true; }
+      if (j.docPhoto) { r.docPhoto = j.docPhoto; r.hasDocPhoto = true; }
     }
   } catch (e) {}
 }
@@ -7221,25 +7236,83 @@ function getEmpLeaveSummary(emp, targetYearOverride = null) {
   const curYr = Number(c.year) || 2026;
   const targetYr = targetYearOverride != null ? Number(targetYearOverride) : curYr;
   const isPrev = targetYr < curYr;
+  const isMgr = isMgrEmp_(emp);
+
+  // 관리직: 본사 별도 관리 → 총 발생 갯수만 표시, 사용·잔여·소진율 숨김
+  if (isMgr) {
+    const hireYrM = Number(String(emp[5] || '').slice(0, 4)) || curYr;
+    if (isPrev && hireYrM > targetYr) {
+      return { totalDays: 0, completedYears: 0, nextAddYear: hireYrM + (c.stepYears || 3), baseUsed: 0, portalUsed: 0, totalUsed: 0, remain: null, rate: 0, notHiredYet: true, isMgrOnly: true, cutoffDt: '' };
+    }
+    const entM = calcEntitlement(emp[5], targetYr);
+    return { ...entM, baseUsed: 0, portalUsed: 0, totalUsed: 0, remain: null, rate: 0, notHiredYet: false, isMgrOnly: true, cutoffDt: '' };
+  }
 
   if (!isPrev) {
     const ent = calcEntitlement(emp[5], targetYr);
+    const fixedTot = Number(emp[11] || 0);
+    const totalDays = fixedTot > 0 ? fixedTot : ent.totalDays;
     const baseUsed = Number(emp[7] || 0);
-    const portalUsed = app.data.requests
-      .filter(r => r.kind === 'LEAVE' && !r.rejected && r.name === emp[1])
-      .reduce((s, r) => s + countAdminLeaveDaysInYear(r, targetYr), 0);
+    const cutoffDt = String(emp[13] || '').trim().slice(0, 10); // e.g. '2026-11-30'
+
+    // 12월 1일 이후(cutoffDt 초과) 대시보드 사용분 집계: 포털 신청 + 근태일보(중복일자 제외)
+    const seenPostDates = new Set();
+    let portalUsed = 0;
+    (app.data.requests || []).forEach(r => {
+      if (r.kind !== 'LEAVE' || r.rejected || r.name !== emp[1]) return;
+      const dsList = expandAdminLeaveDates(r.date).filter(d => d.startsWith(String(targetYr)));
+      if (cutoffDt) {
+        const postDates = dsList.filter(d => d > cutoffDt);
+        if (!postDates.length) return;
+        const dVal = String(r.date || '').includes('~') ? postDates.length : Number(r.days || 0);
+        postDates.forEach(d => seenPostDates.add(d));
+        portalUsed = round2(portalUsed + dVal);
+      } else {
+        const dInYr = countAdminLeaveDaysInYear(r, targetYr);
+        if (dInYr <= 0) return;
+        dsList.forEach(d => seenPostDates.add(d));
+        portalUsed = round2(portalUsed + dInYr);
+      }
+    });
+
+    if (cutoffDt) {
+      const byMo = app.data.recordsByMonth || {};
+      Object.keys(byMo).forEach(ymKey => {
+        const [rY, rM] = ymKey.split('-').map(Number);
+        if (rY !== targetYr) return;
+        ((byMo[ymKey] && byMo[ymKey][emp[1]]) || []).forEach(r => {
+          const lvH = Number(r[6] || 0);
+          if (lvH <= 0) return;
+          const dn = Number(r[0] || 0);
+          const iso = `${rY}-${String(rM).padStart(2, '0')}-${String(dn).padStart(2, '0')}`;
+          if (iso > cutoffDt && !seenPostDates.has(iso)) {
+            seenPostDates.add(iso);
+            portalUsed = round2(portalUsed + (lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25)));
+          }
+        });
+      });
+    }
+
     const totalUsed = round2(baseUsed + portalUsed);
-    const remain = round2(Math.max(0, ent.totalDays - totalUsed));
-    const rate = ent.totalDays > 0 ? Number(((totalUsed / ent.totalDays) * 100).toFixed(1)) : 0;
-    return { ...ent, baseUsed, portalUsed, totalUsed, remain, rate, notHiredYet: false };
+    const remain = round2(totalDays - totalUsed); // B안: 마이너스 잔여 허용
+    const rate = totalDays > 0 ? Number(((totalUsed / totalDays) * 100).toFixed(1)) : 0;
+    return { ...ent, totalDays, baseUsed, portalUsed, totalUsed, remain, rate, notHiredYet: false, isMgrOnly: false, cutoffDt, hasFixedTot: fixedTot > 0 };
   }
 
+  // 작년(2025년) 조회
   const hireYr = Number(String(emp[5] || '').slice(0, 4)) || curYr;
   if (hireYr > targetYr) {
-    return { totalDays: 0, completedYears: 0, nextAddYear: hireYr + (c.stepYears || 3), baseUsed: 0, portalUsed: 0, totalUsed: 0, remain: 0, rate: 0, notHiredYet: true };
+    return { totalDays: 0, completedYears: 0, nextAddYear: hireYr + (c.stepYears || 3), baseUsed: 0, portalUsed: 0, totalUsed: 0, remain: 0, rate: 0, notHiredYet: true, isMgrOnly: false, cutoffDt: '' };
   }
 
   const ent = calcEntitlement(emp[5], targetYr);
+  const stored25 = Number(emp[12] || 0);
+  if (stored25 > 0) {
+    const remain = round2(ent.totalDays - stored25);
+    const rate = ent.totalDays > 0 ? Number(((stored25 / ent.totalDays) * 100).toFixed(1)) : 0;
+    return { ...ent, baseUsed: stored25, portalUsed: 0, totalUsed: stored25, remain, rate, notHiredYet: false, isMgrOnly: false, cutoffDt: '' };
+  }
+
   const seenDates = new Set();
   let portalUsed = 0;
   (app.data.requests || []).forEach(r => {
@@ -7270,9 +7343,9 @@ function getEmpLeaveSummary(emp, targetYearOverride = null) {
   });
 
   const totalUsed = round2(recUsed + portalUsed);
-  const remain = round2(Math.max(0, ent.totalDays - totalUsed));
+  const remain = round2(ent.totalDays - totalUsed);
   const rate = ent.totalDays > 0 ? Number(((totalUsed / ent.totalDays) * 100).toFixed(1)) : 0;
-  return { ...ent, baseUsed: recUsed, portalUsed, totalUsed, remain, rate, notHiredYet: false };
+  return { ...ent, baseUsed: recUsed, portalUsed, totalUsed, remain, rate, notHiredYet: false, isMgrOnly: false, cutoffDt: '' };
 }
 
 // ==================== 5. LEADER CONSOLE (MIDDLE APPROVAL ONLY) ====================
@@ -7351,7 +7424,7 @@ function renderLeaderConsole() {
   if (ldMs) ldMs.textContent = `확인 대기 ${waitLeader}건 · 총무 선처리 ${preDone}건 · 완료 ${allDone}건`;
 
   const ldNoonEl = document.getElementById('ld-noon-alarm-wrap');
-  if (ldNoonEl) ldNoonEl.innerHTML = buildNoonAlarmBannerHTML(computeUnexcusedNoonCheck(dept), true);
+  if (ldNoonEl) ldNoonEl.innerHTML = buildNoonAlarmBannerHTML(computeUnexcusedNoonCheck(dept, 3), true);
   const ldKpiEl = document.getElementById('ld-kpis');
   ldKpiEl.innerHTML = `
     <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">우리 반 전체</span><span class="kpi-ic sq-blue"><i data-lucide="inbox"></i></span></div><div class="kpi-val" data-count="${list.length}" data-dec="0">${list.length}</div></div>
@@ -7402,6 +7475,7 @@ function renderLeaderConsole() {
     if (app.leaderReqFilter === 'WAIT' && (r.leaderOk || r.rejected)) return false;
     if (app.leaderReqFilter === 'LEAVE' && r.kind !== 'LEAVE') return false;
     if (app.leaderReqFilter === 'UNIFORM' && r.kind !== 'UNIFORM') return false;
+    if (app.leaderReqFilter === 'REINSTATE' && r.kind !== 'REINSTATE') return false;
     if (app.leaderReqFilter === 'POST_SIG' && !(r.kind === 'LEAVE' && !hasReqSig_(r) && !r.rejected)) return false;
     if (lq && !(String(r.name || '').toLowerCase().includes(lq) || String(r.id || '').toLowerCase().includes(lq))) return false;
     return true;
@@ -8025,6 +8099,48 @@ async function deleteAttFix(id) {
 }
 
 function buildRequestRowHTML(r, mode) {
+  if (r.kind === 'REINSTATE') {
+    const m = r.docMeta || {};
+    const docList = Array.isArray(m.docs) && m.docs.length ? m.docs.join(', ') : (m.docsText || '-');
+    const rstStateBadge = r.rejected
+      ? `<span class="badge b-red">반려${r.rejectReason ? ': ' + esc(r.rejectReason) : ''}</span>`
+      : (r.adminOk
+        ? `<span class="badge b-green">복직 승인완료 (재직 전환)</span>`
+        : (r.leaderOk ? `<span class="badge b-blue">반장확인 완료 · 총무대기</span>` : `<span class="badge b-amber">반장 확인대기</span>`));
+    const rstBtns = `
+      ${r.hasDocPhoto || r.docPhoto ? `<button type="button" class="btn btn-soft btn-xs tap" onclick="viewReinstateDocPhoto('${esc(r.id)}')"><i data-lucide="image"></i>소견서 사진</button>` : ''}
+      ${hasReqSig_(r) ? `<button type="button" class="btn btn-outline btn-xs tap" onclick="viewSig('${esc(r.id)}')"><i data-lucide="pen-tool"></i>서명</button>` : ''}
+      <button type="button" class="btn btn-outline btn-xs tap" onclick="printReinstateDoc('${esc(r.id)}')"><i data-lucide="printer"></i>복직원 A4/PDF</button>
+      ${r.rejected
+        ? (mode === 'admin' ? `<button type="button" class="btn btn-amber-soft btn-xs tap" onclick="revertRequest('${esc(r.id)}')"><i data-lucide="rotate-ccw"></i>반려 취소</button>` : '')
+        : (mode === 'leader'
+          ? (!r.leaderOk ? `<button type="button" class="btn btn-green btn-xs tap tap-light" onclick="approveLeader('${esc(r.id)}')"><i data-lucide="check"></i>반장 확인</button><button type="button" class="btn btn-danger-soft btn-xs tap" onclick="openRejectModal('${esc(r.id)}','REQ')"><i data-lucide="x-circle"></i>반려</button>` : '')
+          : (!r.adminOk
+            ? `<button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="approveAdmin('${esc(r.id)}')"><i data-lucide="check-circle-2"></i>복직 승인 (재직전환)</button><button type="button" class="btn btn-danger-soft btn-xs tap" onclick="openRejectModal('${esc(r.id)}','REQ')"><i data-lucide="x-circle"></i>반려</button>`
+            : `<button type="button" class="btn btn-amber-soft btn-xs tap" onclick="revertRequest('${esc(r.id)}')"><i data-lucide="rotate-ccw"></i>승인 취소</button>`))}
+      ${mode === 'admin' ? `<button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteRequest('${esc(r.id)}')"><i data-lucide="trash-2"></i>삭제</button>` : ''}
+    `;
+    return `
+      <div class="req-row" style="border-left:4px solid var(--purple);">
+        <div class="req-info">
+          <div class="req-meta">
+            <span class="badge b-purple">복직원 (TLF33)</span>
+            ${rstStateBadge}
+            <span class="req-who">${esc(r.name)}</span>
+            <span style="font-size:12.5px; color:var(--ink-3); font-weight:600;">${esc(r.dept)}${r.code ? ' · ' + esc(r.code) : ''}</span>
+            <span style="font-size:11.5px; color:var(--ink-4);">${esc(r.id)}</span>
+          </div>
+          <div class="req-desc">
+            <b>복직예정일: ${esc(r.date || '-')}</b>${m.leavePeriod ? ` · 이전 휴직기간: ${esc(m.leavePeriod)}` : ''} · 사유: ${esc(r.reason || '-')}
+          </div>
+          <div class="req-sub">
+            제출서류: <b>${esc(docList)}</b>${m.handoverPerson ? ` · 인수자: ${esc(m.handoverPerson)}` : ''}${m.handoverNote ? ` · 인계: ${esc(m.handoverNote)}` : ''} · 접수: ${esc(r.createdAt || '')}
+          </div>
+        </div>
+        <div class="req-btns">${rstBtns}</div>
+      </div>
+    `;
+  }
   if (r.kind === 'CERT') {
     const certBtns = `
       <button type="button" class="btn btn-outline btn-xs tap" onclick="printAdminCertDoc('${esc(r.id)}')"><i data-lucide="printer"></i>미리보기 / PDF</button>
@@ -8184,6 +8300,7 @@ function populateAdminMonthSelectors() {
 }
 
 function selectAdminMonth(ym) {
+  app.otSelectedWeek = 0;
   app.viewYm = ym;
   renderCurrentShell();
   const [yy, mm] = ym.split('-').map(Number);
@@ -8226,7 +8343,9 @@ function findLatestWorkDay_(recMap) {
 
 function computeFactoryAnalytics() {
   const ym = getAdminActiveYm();
-  if (_anRenderCache && _anRenderCacheYm === ym) return _anRenderCache;
+  const selW = Number(app.otSelectedWeek || 0);
+  const cacheKey = `${ym}|w${selW}`;
+  if (_anRenderCache && _anRenderCacheYm === cacheKey) return _anRenderCache;
   const [yr, mo] = ym.split('-').map(Number);
   const records = getAdminRecordsForYm(ym);
   const latestDay = findLatestWorkDay_(records);
@@ -8238,7 +8357,18 @@ function computeFactoryAnalytics() {
 
   const firstDowMon = (new Date(yr, mo - 1, 1).getDay() + 6) % 7;
   const weekOf = d => Math.floor((d - 1 + firstDowMon) / 7) + 1;
-  const latestWeek = latestDay > 0 ? weekOf(latestDay) : 0;
+  const maxDayInMonth = new Date(yr, mo, 0).getDate();
+  const maxWeekInMonth = weekOf(maxDayInMonth);
+  const dataWeeksSet = new Set();
+  Object.values(records || {}).forEach(arr => {
+    (arr || []).forEach(r => {
+      const d = Number(r[0] || 0);
+      if (d > 0 && (Number(r[3] || 0) > 0 || String(r[1] || '').trim())) dataWeeksSet.add(weekOf(d));
+    });
+  });
+  const availableWeeks = Array.from(dataWeeksSet).sort((a, b) => a - b);
+  const actualLatestWeek = latestDay > 0 ? weekOf(latestDay) : (availableWeeks[availableWeeks.length - 1] || 0);
+  const latestWeek = (selW > 0 && (availableWeeks.includes(selW) || selW <= maxWeekInMonth)) ? selW : actualLatestWeek;
 
   const deptMap = {};
   const riskList = [];
@@ -8329,7 +8459,7 @@ function computeFactoryAnalytics() {
   const topOtDept = [...deptList].sort((a, b) => b.weekOt - a.weekOt)[0] || null;
 
   const _res = {
-    yr, mo, latestDay, latestWeek, hasData: latestDay > 0,
+    yr, mo, latestDay, latestWeek, actualLatestWeek, availableWeeks, hasData: latestDay > 0,
     totalActive: activeEmps.length, mgrCount, onLeaveCount, totalPresent, totalLeave, totalMissing,
     attRate: activeEmps.length ? Math.round((totalPresent / activeEmps.length) * 100) : 0,
     totalWeekOt, topOtDept, deptList, deptMap, riskList,
@@ -8338,7 +8468,7 @@ function computeFactoryAnalytics() {
     warnCnt: riskList.filter(x => x.level === 'WARN').length
   };
   _anRenderCache = _res;
-  _anRenderCacheYm = ym;
+  _anRenderCacheYm = cacheKey;
   return _res;
 }
 
@@ -8505,6 +8635,7 @@ function renderOvertimePanel() {
   const unguidedCnt = list.length - guidedCnt;
 
   document.getElementById('ot-mgmt-period').textContent = an.hasData ? `${an.yr}년 ${an.mo}월 ${an.latestWeek}주차` : '데이터 없음';
+  renderOtWeekChips_('ot-mgmt-week-chips', an);
   document.getElementById('ot-mgmt-kpis').innerHTML = `
     <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">관리 대상 합계</span><span class="kpi-ic sq-blue"><i data-lucide="users"></i></span></div><div class="kpi-val">${list.length}명</div><div class="kpi-sub">금주 전사 연장 ${an.totalWeekOt}h</div></div>
     <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">초과 (&gt;52h)</span><span class="kpi-ic sq-red"><i data-lucide="flame"></i></span></div><div class="kpi-val" style="color:${an.overCnt?'var(--red)':'var(--ink)'};">${an.overCnt}명</div><div class="kpi-sub">즉시 근무 조정 필요</div></div>
@@ -8643,7 +8774,8 @@ function exportOvertimeCSV() {
 
 
 // ==================== v5.1: RECENT 3 WORKDAYS UNEXCUSED ABSENCE ALARM (CLOSING-DATE BASED) ====================
-function getRecent3WorkdaysInfo(baseYm) {
+function getRecent3WorkdaysInfo(baseYm, targetDays = null) {
+  const wantN = Math.max(1, Number(targetDays || app.unexcusedDays || 3));
   const [yr, mo] = baseYm.split('-').map(Number);
   const baseRecs = getAdminRecordsForYm(baseYm);
   const hols = (app.data.config && app.data.config.holidays) || DEFAULT_KR_HOLIDAYS;
@@ -8675,7 +8807,7 @@ function getRecent3WorkdaysInfo(baseYm) {
   const dates = [];
   const cur = new Date(yr, mo - 1, latestDay);
   let guard = 0;
-  while (dates.length < 3 && guard < 21) {
+  while (dates.length < wantN && guard < 45) {
     guard++;
     const cy = cur.getFullYear(), cm = cur.getMonth() + 1, cd = cur.getDate();
     const dow = cur.getDay();
@@ -8699,9 +8831,9 @@ function getRecent3WorkdaysInfo(baseYm) {
   };
 }
 
-function computeUnexcusedNoonCheck(scopeDept = 'ALL') {
+function computeUnexcusedNoonCheck(scopeDept = 'ALL', daysOverride = null) {
   const ym = getAdminActiveYm();
-  const wdInfo = getRecent3WorkdaysInfo(ym);
+  const wdInfo = getRecent3WorkdaysInfo(ym, daysOverride);
   const allActive = (app.data.employees || []).filter(e => !isMgrEmp_(e) && String(e[8]||'재직').trim() !== '휴직' && (scopeDept === 'ALL' || e[2] === scopeDept));
 
   if (!wdInfo.hasData) {
@@ -8819,7 +8951,7 @@ function buildNoonAlarmBannerHTML(chk, isLeader) {
               <span class="badge b-green">미출근·미신청 0명 (0%)</span>
               <span class="badge b-gray">${esc(rangeTag)}</span>
             </div>
-            <div class="noon-alarm-sub">전일 마감 엑셀 기준 미출근·연차 미신청 인원이 없습니다 (눌러서 날짜별 상세 보기)</div>
+            <div class="noon-alarm-sub">전일 마감 엑셀 기준 미출근·연차 미신청 인원이 없습니다 (눌러서 3근무일 · 7근무일 상세 보기)</div>
           </div>
         </div>
         <span class="noon-alarm-cta"><span>상세 보기</span><i data-lucide="chevron-right" style="width:15px;height:15px;"></i></span>
@@ -8857,7 +8989,7 @@ function setUnexcusedDateFilter(iso) {
 function openUnexcusedModal() {
   app.unexcusedDateFilter = 'ALL';
   const isLeader = (app.role === 'leader');
-  const chk = computeUnexcusedNoonCheck(isLeader ? app.leaderDept : 'ALL');
+  const chk = computeUnexcusedNoonCheck(isLeader ? app.leaderDept : 'ALL', app.unexcusedDays || 3);
   const dSel = document.getElementById('mun-dept-filter');
   if (isLeader) {
     dSel.innerHTML = `<option value="${esc(app.leaderDept)}">${esc(app.leaderDept)}</option>`;
@@ -8872,13 +9004,34 @@ function openUnexcusedModal() {
   openModal('modal-unexcused');
 }
 
+function setUnexcusedWindowDays(days) {
+  app.unexcusedDays = (days === 7) ? 7 : 3;
+  app.unexcusedDateFilter = 'ALL';
+  const isLeader = (app.role === 'leader');
+  const chkAll = computeUnexcusedNoonCheck(isLeader ? app.leaderDept : 'ALL');
+  const dSel = document.getElementById('mun-dept-filter');
+  if (dSel && !isLeader) {
+    const prev = dSel.value || 'ALL';
+    const depts = getAllDepts();
+    dSel.innerHTML = `<option value="ALL">전체 부서/반 (${chkAll.people.length}명)</option>` + depts.map(d => `<option value="${esc(d)}">${esc(d)}${chkAll.deptCounts[d] ? ' ('+chkAll.deptCounts[d]+'명)' : ''}</option>`).join('');
+    dSel.value = prev;
+  }
+  renderUnexcusedModalBody();
+}
+
 function renderUnexcusedModalBody() {
+  const winN = app.unexcusedDays || 3;
+  const b3 = document.getElementById('mun-days-3');
+  const b7 = document.getElementById('mun-days-7');
+  if (b3) b3.classList.toggle('active', winN === 3);
+  if (b7) b7.classList.toggle('active', winN === 7);
+
   const isLeader = (app.role === 'leader');
   const deptF = isLeader ? app.leaderDept : (document.getElementById('mun-dept-filter')?.value || 'ALL');
   const chk = computeUnexcusedNoonCheck(deptF);
 
   if (!chk.hasData) {
-    document.getElementById('mun-title').textContent = '최근 3 근무일 미출근 · 연차 미신청 확인';
+    document.getElementById('mun-title').textContent = `최근 ${winN} 근무일 미출근 · 연차 미신청 확인`;
     document.getElementById('mun-summary').innerHTML = '';
     document.getElementById('mun-date-chips').innerHTML = '';
     document.getElementById('mun-body').innerHTML = '<div style="text-align:center; padding:32px; color:var(--ink-3);">업로드된 근태 데이터가 없습니다.</div>';
@@ -9604,7 +9757,7 @@ function renderOverview() {
       : '';
   }
   const ovNoonEl = document.getElementById('ov-noon-alarm-wrap');
-  if (ovNoonEl) ovNoonEl.innerHTML = buildNoonAlarmBannerHTML(computeUnexcusedNoonCheck('ALL'), false);
+  if (ovNoonEl) ovNoonEl.innerHTML = buildNoonAlarmBannerHTML(computeUnexcusedNoonCheck('ALL', 3), false);
   const ovRaEl = document.getElementById('ov-roster-audit-wrap');
   if (ovRaEl) ovRaEl.innerHTML = buildRosterAuditBannerHTML_();
   const ovM30El = document.getElementById('ov-meal30-wrap');
@@ -9673,6 +9826,7 @@ function renderOverview() {
 
   // 2) Weekly 52h Overtime Risk Monitor
   document.getElementById('ov-ot-week-badge').textContent = an.hasData ? `${an.mo}월 ${an.latestWeek}주차` : '-';
+  renderOtWeekChips_('ov-ot-week-chips', an);
   document.getElementById('ov-ot-summary').innerHTML = an.hasData
     ? `<div class="ot-summary-strip"><span>금주 전사 연장 합계 <b style="color:var(--primary);">${an.totalWeekOt}h</b></span><span>최다 연장 부서: <b>${an.topOtDept ? esc(an.topOtDept.dept)+' ('+an.topOtDept.weekOt+'h)' : '-'}</b></span></div>`
     : '';
@@ -9723,6 +9877,7 @@ function renderRequestsPanel() {
     if (app.reqFilter === 'WAIT' && (r.adminOk || r.rejected)) return false;
     if (app.reqFilter === 'LEAVE' && r.kind !== 'LEAVE') return false;
     if (app.reqFilter === 'UNIFORM' && r.kind !== 'UNIFORM') return false;
+    if (app.reqFilter === 'REINSTATE' && r.kind !== 'REINSTATE') return false;
     if (app.reqFilter === 'CERT' && r.kind !== 'CERT') return false;
     if (app.reqFilter === 'POST_SIG_WAIT' && !(r.kind === 'LEAVE' && !hasReqSig_(r) && !r.rejected)) return false;
     if (app.reqFilter === 'REC_WAIT' && !(r.kind === 'UNIFORM' && r.adminOk && !r.receiptOk && !r.rejected)) return false;
@@ -9883,7 +10038,21 @@ function approveAdmin(id, adminNoteOverride = null) {
   });
   renderAdminConsole();
   const ldNote = needAutoLeader ? ' (총무 반장대행 확인 포함)' : '';
-  if (r.kind === 'CERT') {
+  let autoReinstated = false;
+  if (r.kind === 'REINSTATE') {
+    const syncList = [app.data.employees || [], app.data.allEmployees || []];
+    syncList.forEach(arr => {
+      const emp = arr.find(e => e[1] === r.name);
+      if (emp && String(emp[8] || '').trim() === '휴직') {
+        emp[8] = '재직';
+        autoReinstated = true;
+      }
+    });
+    renderAdminConsole();
+  }
+  if (r.kind === 'REINSTATE') {
+    showToast(`${r.name} 님 복직원 최종 승인 완료${autoReinstated ? ' · 직원명단 [휴직 → 재직] 자동 전환됨!' : ''}${ldNote}`);
+  } else if (r.kind === 'CERT') {
     showToast(`${r.name} 님 ${r.leaveType || '재직증명서'} 발급 승인 완료! 직원 화면에서 PDF 저장 가능합니다.`);
   } else if (r.kind === 'UNIFORM') {
     showToast(`${r.name} 님 위생복 지급완료${ldNote}! [수령안내 복사] 버튼으로 카톡 안내하세요.`);
@@ -11155,11 +11324,11 @@ function renderEmployeesPanel() {
   if (hintEl) {
     hintEl.innerHTML = isPrev
       ? `<span class="badge b-amber">${prevYr}년(작년) 조회 중</span> 포털 연차신청 + 근태데이터 기준 (${prevYr}년 이후 입사자는 입사전 표시)`
-      : `<span class="badge b-blue">${curYr}년 기준</span> 기존사용 + 포털신청 합산`;
+      : `<span class="badge b-blue">${curYr}년 기준</span> ~11월 엑셀 누적(B안) + 12월~ 대시보드 합산 · 관리직은 발생 총 갯수만 표시`;
   }
   const thBase = document.getElementById('emp-th-base');
   const thRem = document.getElementById('emp-th-rem');
-  if (thBase) thBase.textContent = isPrev ? '근태반영' : '기존사용';
+  if (thBase) thBase.textContent = isPrev ? '25년사용' : '기존(~11월)';
   if (thRem) thRem.textContent = isPrev ? '미사용' : '잔여';
 
   const all = app.data.allEmployees || app.data.employees || [];
@@ -11167,13 +11336,18 @@ function renderEmployeesPanel() {
   const cntOnLeave = active.filter(e => (e[8] || '재직') === '휴직').length;
   const cntRetiring = active.filter(e => (e[8] || '재직') === '퇴사예정').length;
   const cntRetired = all.filter(e => (e[8] || '재직') === '퇴사').length;
-  let sumG = 0, sumU = 0, sumR = 0, eligibleCnt = 0;
+  let sumG = 0, sumU = 0, sumR = 0, eligibleCnt = 0, fieldG = 0;
   active.forEach(e => {
     const s = getEmpLeaveSummary(e, targetYr);
     if (!s.notHiredYet) eligibleCnt++;
-    sumG += s.totalDays; sumU += s.totalUsed; sumR += s.remain;
+    sumG += s.totalDays;
+    if (!s.isMgrOnly && !s.notHiredYet) {
+      fieldG += s.totalDays;
+      sumU += s.totalUsed;
+      sumR += (s.remain || 0);
+    }
   });
-  const avgP = sumG > 0 ? ((sumU / sumG) * 100).toFixed(1) : '0.0';
+  const avgP = fieldG > 0 ? ((sumU / fieldG) * 100).toFixed(1) : '0.0';
   const subParts = [];
   if (cntOnLeave) subParts.push(`휴직 ${cntOnLeave}`);
   if (cntRetiring) subParts.push(`퇴사예정 ${cntRetiring}`);
@@ -11186,7 +11360,7 @@ function renderEmployeesPanel() {
     <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">${isPrev ? `${targetYr}년 미사용` : '전사 총 잔여'}</span><span class="kpi-ic sq-green"><i data-lucide="leaf"></i></span></div><div class="kpi-val" style="color:var(--green);">${fmtDays(sumR)}일</div><div class="kpi-sub">평균 소진율 ${avgP}%</div></div>
   `;
 
-  const low50Cnt = active.filter(e => { const s = getEmpLeaveSummary(e, targetYr); return s.totalDays > 0 && s.rate < 50; }).length;
+  const low50Cnt = active.filter(e => { const s = getEmpLeaveSummary(e, targetYr); return !s.isMgrOnly && s.totalDays > 0 && s.rate < 50; }).length;
   const chipLow = document.getElementById('chip-low50');
   if (chipLow) chipLow.textContent = `촉진대상 (50% 미만 · ${low50Cnt}명)`;
 
@@ -11208,6 +11382,7 @@ function renderEmployeesPanel() {
     if (q && !(String(e[1]||'').toLowerCase().includes(q) || String(e[0]||'').toLowerCase().includes(q) || String(e[2]||'').toLowerCase().includes(q))) return false;
     if (app.empRateFilter !== 'ALL') {
       const s = getEmpLeaveSummary(e, targetYr);
+      if (s.isMgrOnly) return false;
       if (app.empRateFilter === 'LOW50' && !(s.totalDays > 0 && s.rate < 50)) return false;
       if (app.empRateFilter === 'MID' && !(s.totalDays > 0 && s.rate >= 50 && s.rate < 80)) return false;
       if (app.empRateFilter === 'HIGH' && !(s.totalDays > 0 && s.rate >= 80)) return false;
@@ -11226,11 +11401,11 @@ function renderEmployeesPanel() {
         <td>${esc(e[0] || '-')}</td>
         <td>${esc(e[5])}</td>
         <td>${tenureTxt}</td>
-        <td><b>${s.notHiredYet ? '-' : fmtDays(s.totalDays)}</b></td>
-        <td>${s.notHiredYet ? '-' : fmtDays(s.baseUsed)}</td>
-        <td style="color:var(--primary); font-weight:700;">${s.notHiredYet ? '-' : fmtDays(s.portalUsed)}</td>
-        <td style="color:var(--green); font-weight:800;">${s.notHiredYet ? '-' : fmtDays(s.remain)}</td>
-        <td>${s.notHiredYet ? '-' : (s.rate + '%')}</td>
+        <td><b>${s.notHiredYet ? '-' : fmtDays(s.totalDays)}</b>${s.hasFixedTot ? ' <span title="11월말 엑셀 확정 총연차(이월·선사용 반영)" style="font-size:10px;color:var(--primary);">●</span>' : ''}</td>
+        <td>${s.notHiredYet ? '-' : (s.isMgrOnly ? '<span style="color:var(--ink-4);font-size:11.5px;">본사관리</span>' : fmtDays(s.baseUsed))}</td>
+        <td style="color:var(--primary); font-weight:700;">${s.notHiredYet || s.isMgrOnly ? '-' : fmtDays(s.portalUsed)}</td>
+        <td style="color:${(!s.notHiredYet && !s.isMgrOnly && s.remain < 0) ? 'var(--red)' : 'var(--green)'}; font-weight:800;">${s.notHiredYet || s.isMgrOnly ? '-' : fmtDays(s.remain)}</td>
+        <td>${s.notHiredYet || s.isMgrOnly ? '-' : (s.rate + '%')}</td>
         <td>
           <select class="emp-st-sel ${empStatusCls_(st)}" onchange="quickChangeEmpStatus_('${esc(e[1])}', this.value, this)" title="클릭하여 재직·휴직·퇴사예정·퇴사 즉시 변경">
             <option value="재직" ${st==='재직'?'selected':''}>재직</option>
@@ -13586,17 +13761,101 @@ function parseExcelDateCell_(val, defaultYear) {
   return '';
 }
 
+function parseTaelimWeeklyBlocks_(rows, fallbackYear) {
+  const results = [];
+  let originText = '';
+  const maxC = rows.reduce((m, r) => Math.max(m, (r || []).length), 0);
+
+  for (let r = 0; r < Math.min(rows.length, 15); r++) {
+    const row = rows[r] || [];
+    for (let c = 0; c < maxC; c++) {
+      const titleClean = String(row[c] || '').replace(/\s+/g, '');
+      if (!titleClean.includes('주간식단표')) continue;
+
+      const rDate = rows[r + 1] || [];
+      const rangeStr = rDate.slice(c, c + 12).map(x => String(x == null ? '' : x).trim()).join(' ');
+      const mY = rangeStr.match(/(202\d)\s*년/);
+      const yr = mY ? Number(mY[1]) : fallbackYear;
+      const mRange = rangeStr.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*~\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+      if (!mRange) continue;
+      const startMo = Number(mRange[1]);
+      const endMo = Number(mRange[3]);
+
+      const rOrig = rows[r + 2] || [];
+      const origCand = String(rOrig[c] || '').trim();
+      if (origCand && origCand.includes('쌀') && !originText) originText = origCand.replace(/\s{2,}/g, ' · ');
+
+      let hdrR = r + 3;
+      let colLunch = c + 4, colDinner = c + 8;
+      for (let hr = r + 2; hr <= r + 4 && hr < rows.length; hr++) {
+        const rr = rows[hr] || [];
+        let fL = -1, fD = -1;
+        for (let k = 0; k < 12; k++) {
+          const t = String(rr[c + k] || '').replace(/\s+/g, '');
+          if (fL < 0 && (t === '중식' || t.includes('중식'))) fL = c + k;
+          if (fD < 0 && (t === '석식' || t.includes('석식'))) fD = c + k;
+        }
+        if (fL >= 0 || fD >= 0) {
+          hdrR = hr;
+          if (fL >= 0) colLunch = fL;
+          if (fD >= 0) colDinner = fD;
+          break;
+        }
+      }
+
+      let curIso = '', curMo = startMo, curYr = yr, prevDay = 0;
+      const dayBuckets = {};
+      for (let dr = hdrR + 1; dr <= Math.min(rows.length - 1, hdrR + 20); dr++) {
+        const rr = rows[dr] || [];
+        const firstTxt = String(rr[c] || '').trim();
+        if (firstTxt.startsWith('※') || firstTxt.includes('태 림') || firstTxt.includes('태림')) break;
+
+        const dayNumRaw = Number(rr[c]);
+        const dowTxt = String(rr[c + 1] || '').trim();
+        const isDayStart = (!isNaN(dayNumRaw) && dayNumRaw >= 1 && dayNumRaw <= 31 && /^[월화수목금토일]$/.test(dowTxt));
+        if (isDayStart) {
+          if (prevDay > 0 && dayNumRaw < prevDay) {
+            curMo = endMo || (curMo === 12 ? 1 : curMo + 1);
+            if (curMo < startMo) curYr = yr + 1;
+          }
+          prevDay = dayNumRaw;
+          curIso = `${curYr}-${String(curMo).padStart(2, '0')}-${String(dayNumRaw).padStart(2, '0')}`;
+          if (!dayBuckets[curIso]) dayBuckets[curIso] = { date: curIso, lunch: [], dinner: [], note: dowTxt === '토' ? '토요특근' : '' };
+        }
+        if (!curIso) continue;
+        const cleanMeal = v => String(v == null ? '' : v).replace(/\r?\n+/g, ' / ').replace(/\s{2,}/g, ' ').trim();
+        const lVal = cleanMeal(rr[colLunch]);
+        const dVal = cleanMeal(rr[colDinner]);
+        if (lVal) dayBuckets[curIso].lunch.push(lVal);
+        if (dVal) dayBuckets[curIso].dinner.push(dVal);
+      }
+
+      Object.values(dayBuckets).forEach(b => {
+        const lunch = b.lunch.join(' · ');
+        const dinner = b.dinner.join(' · ');
+        if (lunch || dinner) results.push({ date: b.date, lunch, dinner, note: b.note });
+      });
+    }
+  }
+  return { items: results, origin: originText };
+}
+
 function parseMealsFromWorksheet_(ws) {
   const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
   const curYear = Number((app.data.config && app.data.config.year) || new Date().getFullYear());
   const byDate = {};
 
-  // Detect default year from top title cells if any (e.g. "2026년 12월 식단표")
   let detectedYear = curYear;
-  for (let r = 0; r < Math.min(5, rows.length); r++) {
+  for (let r = 0; r < Math.min(6, rows.length); r++) {
     const joined = (rows[r] || []).join(' ');
     const ym = joined.match(/(202\d)\s*년/);
     if (ym) { detectedYear = Number(ym[1]); break; }
+  }
+
+  // Strategy 0: 태림 공식 가로블록 주간식단표 (@2026 식당 메뉴.xlsx)
+  const taelimRes = parseTaelimWeeklyBlocks_(rows, detectedYear);
+  if (taelimRes.items.length > 0) {
+    return taelimRes;
   }
 
   // Strategy 1: Vertical table (Header has 날짜/일자 + 중식/점심)
@@ -13624,17 +13883,15 @@ function parseMealsFromWorksheet_(ws) {
       const note = colNote >= 0 ? String(row[colNote] || '').trim() : '';
       if (lunch || dinner) byDate[iso] = { date: iso, lunch, dinner, note };
     }
-    return Object.values(byDate);
+    return { items: Object.values(byDate), origin: '' };
   }
 
-  // Strategy 2: Horizontal Weekly Grid (Date headers across columns, lunch/dinner across rows — supports multi-week stacked blocks!)
-  let activeDateCols = {}; // colIdx -> 'YYYY-MM-DD'
-  let activeMealType = 'lunch'; // 'lunch' | 'dinner'
-  const acc = {}; // iso -> { lunch:[], dinner:[], note:'' }
-
+  // Strategy 2: Horizontal Weekly Grid
+  let activeDateCols = {};
+  let activeMealType = 'lunch';
+  const acc = {};
   for (let r = 0; r < rows.length; r++) {
     const row = rows[r] || [];
-    // Check if this row is a date header row (contains >= 3 valid dates)
     const foundDates = {};
     row.forEach((cell, c) => {
       const iso = parseExcelDateCell_(cell, detectedYear);
@@ -13646,8 +13903,6 @@ function parseMealsFromWorksheet_(ws) {
       continue;
     }
     if (!Object.keys(activeDateCols).length) continue;
-
-    // Check first 2 columns for meal slot marker (중식 / 석식 / 조식)
     const headLabel = (String(row[0] || '') + ' ' + String(row[1] || '')).replace(/\s+/g, '');
     if (headLabel.includes('조식') || headLabel.includes('아침')) { activeMealType = 'skip'; continue; }
     if (headLabel.includes('중식') || headLabel.includes('점심')) activeMealType = 'lunch';
@@ -13661,10 +13916,12 @@ function parseMealsFromWorksheet_(ws) {
       acc[iso][activeMealType].push(val);
     });
   }
-
-  return Object.values(acc)
-    .map(x => ({ date: x.date, lunch: x.lunch.join(' · '), dinner: x.dinner.join(' · '), note: x.note }))
-    .filter(x => x.lunch || x.dinner);
+  return {
+    items: Object.values(acc)
+      .map(x => ({ date: x.date, lunch: x.lunch.join(' · '), dinner: x.dinner.join(' · '), note: x.note }))
+      .filter(x => x.lunch || x.dinner),
+    origin: ''
+  };
 }
 
 function handleMealExcelUpload(e) {
@@ -13674,31 +13931,51 @@ function handleMealExcelUpload(e) {
   reader.onload = ev => {
     try {
       const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
-      let parsed = [];
-      wb.SheetNames.forEach(sn => {
-        const items = parseMealsFromWorksheet_(wb.Sheets[sn]);
-        parsed = parsed.concat(items);
+      const allMap = {};
+      let foundOrigin = '';
+      wb.SheetNames.slice().reverse().forEach(sn => {
+        const res = parseMealsFromWorksheet_(wb.Sheets[sn]);
+        const items = Array.isArray(res) ? res : (res.items || []);
+        if (res && res.origin && !foundOrigin) foundOrigin = res.origin;
+        items.forEach(m => {
+          if (m && m.date && !allMap[m.date]) allMap[m.date] = m;
+        });
       });
-      if (!parsed.length) {
-        showToast('엑셀에서 날짜·식단 데이터를 찾지 못했습니다. [표준 양식]을 확인하거나 월요일 식단 엑셀을 공유해 주세요!');
+      const allSorted = Object.values(allMap).sort((a, b) => a.date.localeCompare(b.date));
+      if (!allSorted.length) {
+        showToast('엑셀에서 날짜·식단 데이터를 찾지 못했습니다. [표준 양식] 또는 태림 주간식단표 엑셀을 확인해 주세요.');
         e.target.value = '';
         return;
       }
+
+      // 최신 4주(28일) 자동 추출
+      const maxIso = allSorted[allSorted.length - 1].date;
+      const maxDt = new Date(maxIso + 'T00:00:00');
+      const minDt = new Date(maxDt);
+      minDt.setDate(minDt.getDate() - 27);
+      const p2 = n => String(n).padStart(2, '0');
+      const minIso = `${minDt.getFullYear()}-${p2(minDt.getMonth() + 1)}-${p2(minDt.getDate())}`;
+      const latest4w = allSorted.filter(m => m.date >= minIso);
+
       const overwriteAll = Boolean(document.getElementById('meal-overwrite-all')?.checked);
       const map = {};
       if (!overwriteAll) {
         (app.data.meals || []).forEach(m => { map[m.date] = m; });
       }
-      parsed.forEach(m => { map[m.date] = m; });
+      latest4w.forEach(m => { map[m.date] = m; });
       app.data.meals = Object.values(map).sort((a, b) => a.date.localeCompare(b.date));
+      if (!app.data.mealMeta) app.data.mealMeta = { photoUrl: '', updatedAt: '', origin: '' };
+      if (foundOrigin) app.data.mealMeta.origin = foundOrigin;
+      app.data.mealMeta.updatedAt = nowStr();
+
       persistAdmMeals_(true);
       renderMealsPanel();
       const resEl = document.getElementById('meal-excel-res');
       if (resEl) {
         resEl.style.display = 'block';
-        resEl.textContent = `✓ [${file.name}]에서 총 ${parsed.length}일치 식단을 불러와 덮어쓰기 완료! (${parsed[0].date} ~ ${parsed[parsed.length-1].date})`;
+        resEl.innerHTML = `✓ <b>[${esc(file.name)}]</b> 인식 완료! 전체 ${allSorted.length}일 중 <b>최신 4주 ${latest4w.length}일치</b> 반영 (${latest4w[0].date} ~ ${latest4w[latest4w.length-1].date})${foundOrigin ? `<br><span style="font-weight:600;color:var(--ink-2);">원산지 자동 반영: ${esc(foundOrigin)}</span>` : ''}`;
       }
-      showSuccessBurst_('식단 엑셀 업로드 완료', `총 ${parsed.length}일치 식단이 덮어쓰기 되었습니다`);
+      showSuccessBurst_('식단 엑셀 업로드 완료', `최신 4주 ${latest4w.length}일치 식단이 반영되었습니다`);
     } catch (err) {
       showToast('엑셀 읽기 오류: ' + err.message);
     }
@@ -16606,6 +16883,129 @@ function sendInstallSmsMobile() {
   a.click();
   setTimeout(() => a.remove(), 250);
   showToast(digits ? `${formatPhoneDisplay_(digits)} 문자 앱을 엽니다. (문구 자동 복사됨)` : '모바일 문자 앱을 엽니다. 수신자를 선택해 발송하세요. (문구 자동 복사됨)');
+}
+
+
+// ==================== v7.8: OT WEEK SELECTOR + REINSTATE PHOTO/TLF33 PDF ====================
+function renderOtWeekChips_(containerId, an) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  if (!an || !an.hasData || !an.availableWeeks || !an.availableWeeks.length) {
+    el.innerHTML = '';
+    return;
+  }
+  const selW = Number(app.otSelectedWeek || 0);
+  const chips = [
+    `<button type="button" class="chip tap ${selW === 0 ? 'active' : ''}" onclick="selectOtWeek(0)">최신 (${an.actualLatestWeek}주차)</button>`
+  ];
+  an.availableWeeks.forEach(w => {
+    chips.push(`<button type="button" class="chip tap ${selW === w ? 'active' : ''}" onclick="selectOtWeek(${w})">${w}주차</button>`);
+  });
+  el.innerHTML = chips.join('');
+}
+
+function selectOtWeek(w) {
+  app.otSelectedWeek = Number(w || 0);
+  invalidateAnalyticsCache_();
+  renderOverview();
+  renderOvertimePanel();
+}
+
+async function viewReinstateDocPhoto(id) {
+  const r = app.data.requests.find(x => x.id === id);
+  if (!r) return;
+  document.getElementById('ms-info').textContent = `복직원 증빙서류(의사소견서 등) · ${r.dept} · ${r.name} · 복직일 ${r.date}`;
+  const b = document.getElementById('ms-body');
+  if (app.apiUrl && r.hasDocPhoto && !r.docPhoto) {
+    b.innerHTML = '<div style="padding:36px 12px; text-align:center; color:var(--ink-3); font-size:13px; font-weight:700;">첨부 사진을 불러오는 중...</div>';
+    openModal('modal-sig');
+    await ensureRequestSigs_(r);
+  } else {
+    openModal('modal-sig');
+  }
+  b.innerHTML = r.docPhoto
+    ? `<div style="background:var(--bg); border-radius:14px; padding:14px; text-align:center;"><img src="${esc(r.docPhoto)}" style="max-width:100%; max-height:62vh; border-radius:10px; border:1px solid var(--line);"></div>`
+    : '<div style="padding:28px; text-align:center; color:var(--ink-3);">첨부된 증빙 사진이 없습니다.</div>';
+}
+
+async function printReinstateDoc(id) {
+  const r = app.data.requests.find(x => x.id === id);
+  if (!r) return;
+  await ensureRequestSigs_(r);
+  const emp = (app.data.allEmployees || app.data.employees || []).find(e => e[1] === r.name) || [];
+  const m = r.docMeta || {};
+  const docs = Array.isArray(m.docs) ? m.docs : [];
+  const hasDocMed = docs.some(d => d.includes('의사소견서'));
+  const hasDocEtc = docs.some(d => d.includes('기타'));
+  const reasons = String(r.reason || '');
+  const chk = kw => reasons.includes(kw) ? '■' : '□';
+  const retParts = String(r.date || '').split('-');
+  const retStr = retParts.length === 3 ? `${retParts[0]} 년  ${retParts[1]} 월  ${retParts[2]} 일` : (r.date || '');
+  const dtParts = String(r.createdAt || nowStr()).slice(0, 10).split('-');
+  const dtStr = dtParts.length === 3 ? `${dtParts[0]} 년  ${dtParts[1]} 월  ${dtParts[2]} 일` : '';
+  const birthStr = m.birth || emp[6] || '';
+  const phoneStr = m.phone || (emp[10] ? formatPhoneDisplay_(emp[10]) : '');
+  const posStr = m.pos || emp[3] || '';
+  const sigImg = isSigImg_(r.sig) ? `<img src="${r.sig}" style="height:44px; vertical-align:middle;">` : (r.hasSig ? '(전자서명 완료)' : '(서명 대기)');
+
+  const w = window.open('', '_blank', 'width=860,height=980');
+  if (!w) { showToast('팝업 차단을 해제해 주세요.'); return; }
+  w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>복직원_${esc(r.name)}_${esc(r.id)}</title>
+  <style>
+    @page { size: A4 portrait; margin: 14mm; }
+    body { font-family: 'Malgun Gothic', 'Pretendard', sans-serif; color: #111; margin: 0; padding: 18px; }
+    .doc-box { max-width: 760px; margin: 0 auto; border: 2px solid #111; padding: 20px 24px 26px; }
+    .doc-no { font-size: 12px; color: #333; margin-bottom: 6px; }
+    h1 { text-align: center; font-size: 26px; letter-spacing: 14px; margin: 8px 0 12px; }
+    .chk-row { text-align: center; font-size: 13.5px; margin-bottom: 14px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 13px; }
+    th, td { border: 1px solid #333; padding: 8px 10px; }
+    th { background: #F1F5F9; font-weight: 700; text-align: center; width: 18%; }
+    .sign-area { text-align: center; margin-top: 22px; line-height: 2.1; font-size: 14px; }
+    .foot-co { text-align: center; font-size: 18px; font-weight: 800; letter-spacing: 6px; margin-top: 20px; }
+    .apr-tbl { width: 260px; margin-left: auto; margin-bottom: 10px; font-size: 12px; }
+    .apr-tbl th { width: 33%; padding: 4px; }
+    .apr-tbl td { height: 42px; text-align: center; font-weight: 700; }
+    .no-print { text-align: center; margin-bottom: 14px; }
+    @media print { .no-print { display: none; } body { padding: 0; } }
+  </style></head><body>
+    <div class="no-print"><button onclick="window.print()" style="padding:10px 22px; background:#0168B7; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer;">인쇄 / PDF 저장</button></div>
+    <div class="doc-box">
+      <div class="doc-no">문서번호 : TLF33-인사총무팀-${esc(r.id)}</div>
+      <table class="apr-tbl">
+        <tr><th>신청자</th><th>반장 확인</th><th>인사총무팀</th></tr>
+        <tr><td>${esc(r.name)}</td><td>${r.leaderOk ? esc(r.leaderBy || '확인완료') + '<br><span style="font-size:10px;color:#555;">' + esc((r.leaderAt||'').slice(5,16)) + '</span>' : '대기'}</td><td>${r.adminOk ? '승인완료<br><span style="font-size:10px;color:#555;">' + esc((r.adminAt||'').slice(5,16)) + '</span>' : '대기'}</td></tr>
+      </table>
+      <h1>신 청 서</h1>
+      <div class="chk-row">□ 휴가 [ □ 반차 □ 연차 ] &nbsp;&nbsp; □ 유급휴가 &nbsp;&nbsp; □ 휴직원 &nbsp;&nbsp; <span style="color:#0168B7;">■ 복직원</span></div>
+      <table>
+        <tr><th>소 속</th><td style="width:32%;">㈜태림에프웰 파주공장 (${esc(r.dept)})</td><th>직 위</th><td>${esc(posStr)}</td></tr>
+        <tr><th>성 명</th><td><b>${esc(r.name)}</b></td><th>생년월일</th><td>${esc(birthStr)}</td></tr>
+        <tr><th>연 락 처</th><td colspan="3">${esc(phoneStr)}</td></tr>
+        <tr><th>기 간</th><td colspan="3">
+          <div style="margin-bottom:4px;">② 휴직기간 : ${esc(m.leavePeriod || '20   년   월   일 ~ 20   년   월   일')}</div>
+          <div><b>③ 복 직 일 : ${esc(retStr)}</b></div>
+        </td></tr>
+        <tr><th>사 유</th><td colspan="3">
+          <div>${chk('건강')} 건강 &nbsp;&nbsp; ${chk('육아휴직')} 육아휴직 &nbsp;&nbsp; ${chk('출산휴가')} 출산휴가 &nbsp;&nbsp; ${chk('개인사정')} 개인사정 &nbsp;&nbsp; ${chk('기타')} 기타</div>
+          <div style="margin-top:5px; color:#333;">상세 사유 : ${esc(r.reason || '-')}</div>
+        </td></tr>
+      </table>
+      <table>
+        <tr><th style="width:20%;">구 분</th><th>제 출 문 서</th><th style="width:22%;">확 인 란</th></tr>
+        <tr><td style="text-align:center; font-weight:700;">③ 복 직</td><td>${hasDocMed ? '■' : '□'} 의사소견서 &nbsp;&nbsp;&nbsp; ${hasDocEtc ? '■' : '□'} 기타서류 (${esc(m.etcDoc || '')})</td><td style="text-align:center;">${r.hasDocPhoto || r.docPhoto ? '사진첨부됨' : (r.adminOk ? '확인' : '')}</td></tr>
+        <tr><td style="text-align:center; font-weight:700;">인수인계</td><td colspan="2">업무 인수자 : ${esc(m.handoverPerson || '-')}<br>업무 인계사항 : ${esc(m.handoverNote || '-')}</td></tr>
+      </table>
+      <div class="sign-area">
+        <div>※ 위 본인은 위와 같은 사유로 &nbsp; □ 휴가 &nbsp; □ 휴직 &nbsp; <b>■ 복직</b> 하고자 하오니 승인하여 주시기 바랍니다.</div>
+        <div style="margin-top:12px;">${esc(dtStr)}</div>
+        <div style="margin-top:8px;">신청인 성명 : <b>${esc(r.name)}</b> &nbsp;&nbsp; ${sigImg}</div>
+      </div>
+      <div class="foot-co">㈜ 태 림 에 프 웰</div>
+      ${r.docPhoto ? `<div style="page-break-before:always; margin-top:24px; text-align:center;"><h3 style="margin-bottom:10px;">[첨부] 복직 증빙서류 (의사소견서 등)</h3><img src="${r.docPhoto}" style="max-width:100%; max-height:760px; border:1px solid #cbd5e1;"></div>` : ''}
+    </div>
+  </body></html>`);
+  w.document.close();
 }
 
 </script>

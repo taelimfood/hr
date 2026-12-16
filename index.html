@@ -3350,6 +3350,7 @@
     <button type="button" class="dr-item" data-dr="view-status" onclick="drawerGo('view-status')"><i data-lucide="clipboard-list"></i><span data-i18n="statusTitle">진행현황</span><span class="dr-badge" id="dr-status-cnt" style="display:none;">0</span></button>
     <button type="button" class="dr-item" data-dr="view-my" onclick="toggleDrawer(false); goMyAttendance()"><i data-lucide="calendar-clock"></i><span data-i18n="drMyHr">내 근태 · 연차</span></button>
     <button type="button" class="dr-item" data-dr="cert-modal" onclick="toggleDrawer(false); openCertFromMenu()"><i data-lucide="file-check-2"></i><span data-i18n="certBtn">증명서 · PDF</span></button>
+    <button type="button" class="dr-item" data-dr="reinstate-modal" onclick="toggleDrawer(false); openReinstateModal()"><i data-lucide="user-check"></i><span>복직원 신청 (TLF33)</span></button>
 
     <div class="dr-grp" data-i18n="drGrpComm">소통 · 교육</div>
     <button type="button" class="dr-item" data-dr="view-notices" onclick="drawerSub('view-notices')"><i data-lucide="megaphone"></i><span data-i18n="noticeTitle">공지사항</span><span class="dr-badge" id="dr-noti-cnt">0</span></button>
@@ -3597,6 +3598,10 @@
       <button type="button" class="seg-btn active" id="seg-leave" onclick="switchApplyMode('leave')"><i data-lucide="calendar-plus"></i><span data-i18n="tabLeave">연차 · 반반차</span></button>
       <button type="button" class="seg-btn" id="seg-uniform" onclick="switchApplyMode('uniform')"><i data-lucide="shirt"></i><span data-i18n="tabUniform">개인위생복</span></button>
       <button type="button" class="seg-btn" id="seg-meal30" onclick="switchApplyMode('meal30')"><i data-lucide="timer"></i><span data-i18n="tabMeal30">식사 30분</span></button>
+    </div>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin:-4px 0 12px; padding:9px 13px; border-radius:14px; background:var(--purple-soft); border:1px solid #DDD6FE;">
+      <span style="font-size:12.5px; font-weight:800; color:var(--purple);">📄 휴직 후 복직 신청이 필요하신가요?</span>
+      <button type="button" class="btn btn-sm tap" style="background:var(--purple); color:#fff; padding:6px 11px; font-size:12px;" onclick="openReinstateModal()">복직원 작성 (TLF33)</button>
     </div>
 
     <!-- Leave Form -->
@@ -4269,6 +4274,90 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v7.8: REINSTATE APPLICATION MODAL (TLF33 복직원) ==================== -->
+<div class="modal-mask" id="modal-reinstate" onclick="if(event.target===this) closeModal('modal-reinstate')">
+  <div class="modal-sheet" style="max-width:560px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
+        <i data-lucide="user-check" style="width:19px;height:19px;color:var(--purple);"></i>
+        <span>복직원 신청서 (TLF33)</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-reinstate')"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="form-stack" style="gap:12px;">
+      <div style="padding:10px 13px; border-radius:12px; background:var(--purple-soft); color:var(--purple); font-size:12.5px; font-weight:700; line-height:1.5;">
+        📋 <b>반장 확인 → 인사총무팀 최종 승인</b> 2단계로 처리됩니다. 승인 완료 시 재직 상태가 <b>[휴직 → 재직]</b>으로 자동 전환되며 공식 복직원(A4/PDF)으로 보관됩니다.
+      </div>
+
+      <div class="form-row-2">
+        <div class="field"><label>부서 / 반 *</label><select id="rst-dept" onchange="onRstDeptChange_()"></select></div>
+        <div class="field"><label>성명 *</label><select id="rst-name" onchange="onRstNameChange_()"></select></div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field"><label>직위 / 구분</label><input type="text" id="rst-pos" placeholder="예: 사원 / 태림"></div>
+        <div class="field"><label>연락처 *</label><input type="text" id="rst-phone" placeholder="010-1234-5678"></div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field"><label>복직 예정일 *</label><input type="date" id="rst-date"></div>
+        <div class="field"><label>이전 휴직기간 (선택)</label><input type="text" id="rst-leave-period" placeholder="예: 2026-09-01 ~ 2026-11-30"></div>
+      </div>
+
+      <div class="field">
+        <label>복직 사유 *</label>
+        <div class="chip-row" style="margin-bottom:4px;">
+          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='건강 회복으로 복직'">건강 회복</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='육아휴직 종료 복직'">육아휴직</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='출산휴가 종료 복직'">출산휴가</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='개인사정 해소 복직'">개인사정</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='기타 사유 복직'">기타</button>
+        </div>
+        <input type="text" id="rst-reason" value="건강 회복으로 복직" placeholder="복직 사유를 입력해 주세요">
+      </div>
+
+      <div class="field" style="background:var(--bg); border:1px solid var(--line); border-radius:13px; padding:11px 12px;">
+        <label style="margin-bottom:4px;">제출 서류 및 증빙 사진 첨부 (의사소견서 등)</label>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:13px; font-weight:700; margin-bottom:8px;">
+          <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" id="rst-doc-med" checked style="width:16px;height:16px;accent-color:var(--purple);"> 의사소견서</label>
+          <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" id="rst-doc-etc" style="width:16px;height:16px;accent-color:var(--purple);"> 기타서류</label>
+        </div>
+        <input type="text" id="rst-etc-doc" placeholder="기타서류명 (해당 시 입력)" style="margin-bottom:8px; font-size:13px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <label class="btn btn-soft btn-sm tap" style="cursor:pointer; margin:0;">
+            <i data-lucide="camera"></i><span>의사소견서 사진 촬영 · 첨부</span>
+            <input type="file" id="rst-photo-file" accept="image/*" style="display:none;" onchange="handleRstPhotoFile_(event)">
+          </label>
+          <span id="rst-photo-status" style="font-size:12px; color:var(--ink-3); font-weight:600;">첨부된 사진 없음 (선택)</span>
+        </div>
+        <div id="rst-photo-preview" style="display:none; margin-top:8px;"></div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field"><label>업무 인수자 (선택)</label><input type="text" id="rst-handover-who" placeholder="해당 시 입력"></div>
+        <div class="field"><label>업무 인계사항 (선택)</label><input type="text" id="rst-handover-note" placeholder="해당 시 입력"></div>
+      </div>
+
+      <div class="field">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <label style="margin:0;">신청인 자필 서명 *</label>
+          <button type="button" class="btn btn-ghost btn-sm tap" style="padding:4px 9px; font-size:11.5px;" onclick="clearRstSigPad_()">지우기</button>
+        </div>
+        <div style="position:relative; width:100%; height:150px; border-radius:14px; border:2px dashed var(--line-strong); background:#F8FAFC; overflow:hidden;">
+          <div id="rst-sig-ph" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--ink-4); font-size:13px; font-weight:700; pointer-events:none;">여기에 정자로 서명해 주세요</div>
+          <canvas id="rst-sig-canvas" style="width:100%; height:100%; display:block; touch-action:none;"></canvas>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full tap tap-light" id="btn-submit-rst" style="background:var(--purple);" onclick="submitReinstateRequest_()">
+        <i data-lucide="send"></i><span>복직원 제출하기</span>
+      </button>
     </div>
   </div>
 </div>
@@ -7593,14 +7682,59 @@ function findDuplicateLeave(nm, sel) {
 
 function getLeaveStats(nm) {
   const emp = app.data.employees.find(e => e[1] === nm) || ['',nm,'','','','2026-01-01','000000',0,'재직'];
-  const c = app.data.config, ent = calcEntitlement(emp[5], c.year);
-  const baseUsed = Number(emp[7]||0);
-  const portalUsed = app.data.requests.filter(r => r.kind==='LEAVE' && !r.rejected && r.name===nm).reduce((s,r)=>s+countLeaveDaysInYear(r, c.year), 0);
-  const used = Math.round((baseUsed + portalUsed)*100)/100;
-  const remain = Math.round(Math.max(0, ent.totalDays - used)*100)/100;
-  const rate = ent.totalDays > 0 ? Number(((used/ent.totalDays)*100).toFixed(1)) : 0;
-  const targetDays = Math.round((ent.totalDays*c.targetRate/100)*100)/100;
-  return { emp, hireDate: emp[5], ...ent, baseUsed, used, remain, rate, targetDays, needed: Math.round(Math.max(0, targetDays-used)*100)/100 };
+  const c = app.data.config, curYr = Number(c.year) || 2026;
+  const ent = calcEntitlement(emp[5], curYr);
+  const isMgrOnly = String(emp[4] || '').trim() === '관리직';
+  if (isMgrOnly) {
+    return { emp, hireDate: emp[5], ...ent, baseUsed: 0, portalUsed: 0, used: 0, remain: null, rate: 0, targetDays: 0, needed: 0, isMgrOnly: true, cutoffDt: '', hasFixedTot: false, used25: 0 };
+  }
+  const fixedTot = Number(emp[11] || 0);
+  const totalDays = fixedTot > 0 ? fixedTot : ent.totalDays;
+  const baseUsed = Number(emp[7] || 0);
+  const used25 = Number(emp[12] || 0);
+  const cutoffDt = String(emp[13] || '').trim().slice(0, 10);
+
+  const seenPost = new Set();
+  let portalUsed = 0;
+  (app.data.requests || []).forEach(r => {
+    if (r.kind !== 'LEAVE' || r.rejected || r.name !== nm) return;
+    const dsList = expandLeaveDates(r.date).filter(d => d.startsWith(String(curYr)));
+    if (cutoffDt) {
+      const post = dsList.filter(d => d > cutoffDt);
+      if (!post.length) return;
+      const dVal = String(r.date || '').includes('~') ? post.length : Number(r.days || 0);
+      post.forEach(d => seenPost.add(d));
+      portalUsed = Math.round((portalUsed + dVal) * 100) / 100;
+    } else {
+      const dInYr = countLeaveDaysInYear(r, curYr);
+      if (dInYr <= 0) return;
+      dsList.forEach(d => seenPost.add(d));
+      portalUsed = Math.round((portalUsed + dInYr) * 100) / 100;
+    }
+  });
+  if (cutoffDt) {
+    const byMo = app.data.recordsByMonth || {};
+    Object.keys(byMo).forEach(ymKey => {
+      const [rY, rM] = ymKey.split('-').map(Number);
+      if (rY !== curYr) return;
+      ((byMo[ymKey] && byMo[ymKey][nm]) || []).forEach(r => {
+        const lvH = Number(r[6] || 0);
+        if (lvH <= 0) return;
+        const dn = Number(r[0] || 0);
+        const iso = `${rY}-${String(rM).padStart(2,'0')}-${String(dn).padStart(2,'0')}`;
+        if (iso > cutoffDt && !seenPost.has(iso)) {
+          seenPost.add(iso);
+          portalUsed = Math.round((portalUsed + (lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25))) * 100) / 100;
+        }
+      });
+    });
+  }
+
+  const used = Math.round((baseUsed + portalUsed) * 100) / 100;
+  const remain = Math.round((totalDays - used) * 100) / 100;
+  const rate = totalDays > 0 ? Number(((used / totalDays) * 100).toFixed(1)) : 0;
+  const targetDays = Math.round((totalDays * c.targetRate / 100) * 100) / 100;
+  return { emp, hireDate: emp[5], ...ent, totalDays, baseUsed, portalUsed, used, remain, rate, targetDays, needed: Math.round(Math.max(0, targetDays - used) * 100) / 100, isMgrOnly: false, cutoffDt, hasFixedTot: fixedTot > 0, used25 };
 }
 
 function expandLeaveDates(dateStr) {
@@ -7896,8 +8030,16 @@ function onLeaveNameChange() {
   const nm = document.getElementById('lv-name').value, bar = document.getElementById('lv-bal-bar');
   if (!nm) { bar.style.display='none'; return; }
   const st = getLeaveStats(nm), u = L('unitD');
-  document.getElementById('lv-bal-remain').textContent = fmtDays(st.remain) + u;
-  document.getElementById('lv-bal-sub').textContent = `/ ${fmtDays(st.totalDays)}${u}`;
+  const remEl = document.getElementById('lv-bal-remain');
+  if (st.isMgrOnly) {
+    remEl.textContent = `${fmtDays(st.totalDays)}${u}`;
+    remEl.style.color = 'var(--primary)';
+    document.getElementById('lv-bal-sub').textContent = '(발생 총 갯수 · 본사관리)';
+  } else {
+    remEl.textContent = fmtDays(st.remain) + u;
+    remEl.style.color = st.remain < 0 ? 'var(--red)' : 'var(--primary)';
+    document.getElementById('lv-bal-sub').textContent = `/ ${fmtDays(st.totalDays)}${u}`;
+  }
   bar.style.display = 'flex'; updateIdentityGuards(); updateLeaveRangeUI();
 }
 function getIdxDeptLeaders(dept) {
@@ -9290,22 +9432,26 @@ function renderStatusList() {
   el.innerHTML = visibleSlice.map(entry => {
     if (entry._isFix) return buildIdxAttFixCardHTML_(entry.item);
     const r = entry.item;
-    const isLv = r.kind==='LEAVE', isCert = r.kind==='CERT';
-    const bdg = isCert
-      ? `<span class="badge b-teal">${esc(r.leaveType||'재직증명서')}</span>`
-      : (isLv ? `<span class="badge ${r.leaveType==='반반차'?'b-teal':'b-blue'}">${esc(r.leaveType)}</span>` : `<span class="badge b-purple">${L('uniform')}</span>`);
-    const sub = isCert
-      ? `${esc(r.reason||'제출용')} · 신청일 ${esc(r.date||'')}`
-      : (isLv
-        ? `${esc(r.date)}${r.timeSlot?' '+esc(r.timeSlot):''} · ${fmtDays(r.days)}${u}`
-        : (r.items&&r.items.length ? r.items.map(i=>`${esc(trUniItem(i.item))}[${esc(i.size)}]×${i.qty}`).join(', ') : esc(r.itemSummary||'')));
+    const isLv = r.kind==='LEAVE', isCert = r.kind==='CERT', isRst = r.kind==='REINSTATE';
+    const bdg = isRst
+      ? `<span class="badge b-purple">복직원 (TLF33)</span>`
+      : (isCert
+        ? `<span class="badge b-teal">${esc(r.leaveType||'재직증명서')}</span>`
+        : (isLv ? `<span class="badge ${r.leaveType==='반반차'?'b-teal':'b-blue'}">${esc(r.leaveType)}</span>` : `<span class="badge b-purple">${L('uniform')}</span>`));
+    const sub = isRst
+      ? `복직예정일 ${esc(r.date||'-')} · ${esc(r.reason||'복직 신청')}`
+      : (isCert
+        ? `${esc(r.reason||'제출용')} · 신청일 ${esc(r.date||'')}`
+        : (isLv
+          ? `${esc(r.date)}${r.timeSlot?' '+esc(r.timeSlot):''} · ${fmtDays(r.days)}${u}`
+          : (r.items&&r.items.length ? r.items.map(i=>`${esc(trUniItem(i.item))}[${esc(i.size)}]×${i.qty}`).join(', ') : esc(r.itemSummary||''))));
     const isRej = Boolean(r.rejected);
     const midDone = !isRej && r.leaderOk && r.adminOk;
     const s2Cls = isRej ? 'warn' : (midDone ? 'done' : ((r.leaderOk||r.adminOk)?'now':''));
     const ldShort = (r.leaderOk && r.leaderBy) ? r.leaderBy : L('stLeaderOk');
     const s2Txt = isRej ? (I18N[app.lang].stRejected || '반려') : (midDone ? (r.leaderBy ? `${r.leaderBy}✓` : L('stApproved')) : (r.adminOk ? L('stHrDone') : (r.leaderOk ? ldShort : L('stPending'))));
     const needPostSig = isLv && !hasReqSig_(r) && !isRej;
-    const s3Cls = isRej ? '' : (isLv
+    const s3Cls = isRej ? '' : ((isLv || isRst)
       ? (needPostSig ? 'warn' : (midDone ? 'done' : ''))
       : (r.receiptOk ? 'done' : (r.adminOk ? 'warn' : '')));
     const s3Txt = isRej ? '-' : (isLv
@@ -9659,23 +9805,45 @@ function renderMyDash() {
   });
   entries.sort((a, b) => b.date.localeCompare(a.date));
 
-  if (!isPrevYr) {
+  if (st.isMgrOnly) {
+    const yrShow = isPrevYr ? prevYr : curYr;
+    const hireYrM = Number(String(st.hireDate || '').slice(0, 4)) || curYr;
+    const entShow = (isPrevYr && hireYrM > prevYr) ? { totalDays: 0, completedYears: 0 } : calcEntitlement(st.hireDate, yrShow);
     const lvKpiEl = document.getElementById('my-lv-kpis');
     lvKpiEl.innerHTML = `
-      <div class="kpi-card"><div class="kpi-l">${curYr} ${L('grant')}</div><div class="kpi-v" style="color:var(--primary);" data-count="${st.totalDays}" data-dec="${Number.isInteger(st.totalDays)?0:1}" data-suffix="${esc(u)}">${fmtDays(st.totalDays)}${u}</div></div>
-      <div class="kpi-card"><div class="kpi-l">${L('remain')}</div><div class="kpi-v" style="color:var(--green);" data-count="${st.remain}" data-dec="${Number.isInteger(st.remain)?0:2}" data-suffix="${esc(u)}">${fmtDays(st.remain)}${u}</div></div>
+      <div class="kpi-card" style="grid-column:1/-1;"><div class="kpi-l">${yrShow}년 총 발생 연차 (관리직 · 본사 별도 관리)</div><div class="kpi-v" style="color:var(--primary);">${fmtDays(entShow.totalDays)}${u}</div></div>
+    `;
+    const gaugeCard = document.getElementById('my-lv-rate')?.closest('.card');
+    if (gaugeCard) gaugeCard.style.display = 'none';
+    const detBtn = document.getElementById('lv-detail-toggle');
+    if (detBtn) detBtn.style.display = 'none';
+    const detCard = document.getElementById('my-lv-detail-card');
+    if (detCard) detCard.style.display = 'none';
+  } else if (!isPrevYr) {
+    const gaugeCard = document.getElementById('my-lv-rate')?.closest('.card');
+    if (gaugeCard) gaugeCard.style.display = '';
+    const detBtn = document.getElementById('lv-detail-toggle');
+    if (detBtn) detBtn.style.display = '';
+    const lvKpiEl = document.getElementById('my-lv-kpis');
+    lvKpiEl.innerHTML = `
+      <div class="kpi-card"><div class="kpi-l">${curYr} ${st.hasFixedTot ? '확정 총연차' : L('grant')}</div><div class="kpi-v" style="color:var(--primary);" data-count="${st.totalDays}" data-dec="${Number.isInteger(st.totalDays)?0:1}" data-suffix="${esc(u)}">${fmtDays(st.totalDays)}${u}</div></div>
+      <div class="kpi-card"><div class="kpi-l">${L('remain')}</div><div class="kpi-v" style="color:${st.remain < 0 ? 'var(--red)' : 'var(--green)'};" data-count="${st.remain}" data-dec="${Number.isInteger(st.remain)?0:2}" data-suffix="${esc(u)}">${fmtDays(st.remain)}${u}</div></div>
     `;
     animateCountUps_(lvKpiEl, `lv|${nm}|${curYr}|${app.mySub}`);
     document.getElementById('my-lv-rate').textContent = `${st.rate}%`;
-    document.getElementById('my-lv-bar').style.width = `${Math.min(100, st.rate)}%`;
+    document.getElementById('my-lv-bar').style.width = `${Math.min(100, Math.max(0, st.rate))}%`;
     document.getElementById('my-lv-mark').style.left = `${Math.min(99, c.targetRate)}%`;
     document.getElementById('my-lv-left').textContent = `${fmtDays(st.used)} / ${fmtDays(st.totalDays)}${u}`;
     document.getElementById('my-lv-right').textContent = `${L('goal')} ${c.targetRate}%`;
     document.getElementById('my-lv-note').innerHTML = L('tenureNote', { y: st.completedYears, ny: st.nextAddYear }) + (st.needed>0 ? L('needGoal', { d: fmtDays(st.needed) }) : '');
   } else {
+    const gaugeCard = document.getElementById('my-lv-rate')?.closest('.card');
+    if (gaugeCard) gaugeCard.style.display = '';
+    const detBtn = document.getElementById('lv-detail-toggle');
+    if (detBtn) detBtn.style.display = '';
     const hireYr = Number(String(st.hireDate || '').slice(0, 4)) || curYr;
     const prevEnt = hireYr > prevYr ? { totalDays: 0, completedYears: 0 } : calcEntitlement(st.hireDate, prevYr);
-    const prevUsed = Math.round((reqDaysTargetYr + recLeaveDaysSum) * 100) / 100;
+    const prevUsed = st.used25 > 0 ? st.used25 : (Math.round((reqDaysTargetYr + recLeaveDaysSum) * 100) / 100);
     const prevRemain = Math.max(0, Math.round((prevEnt.totalDays - prevUsed) * 100) / 100);
     const prevRate = prevEnt.totalDays > 0 ? Number(((prevUsed / prevEnt.totalDays) * 100).toFixed(1)) : 0;
     document.getElementById('my-lv-kpis').innerHTML = `
@@ -10858,7 +11026,9 @@ function renderMealsModalBody_() {
         </div>
       </div>
     `;
-  }).join('');
+  }).join('') + (app.data.mealMeta && app.data.mealMeta.origin
+    ? `<div style="margin-top:10px; padding:9px 12px; border-radius:11px; background:var(--bg); border:1px solid var(--line); font-size:11.5px; color:var(--ink-3); font-weight:600; line-height:1.5;">🌾 <b>원산지 표시:</b> ${esc(app.data.mealMeta.origin)}</div>`
+    : '');
   if (window.lucide) lucide.createIcons();
 }
 
@@ -11220,6 +11390,205 @@ async function cancelMeal30(id) {
   renderMeal30UI();
   await postToServer({ action: 'DELETE_MEAL30', id });
   showToast('식사 30분 신청이 취소되었습니다.');
+}
+
+
+// ==================== v7.8: REINSTATE APPLICATION ENGINE (복직원 TLF33) ====================
+let _rstPhotoData = '';
+let _rstSigCtx = null, _rstSigDrawing = false, _rstSigHasStroke = false;
+
+function initRstSigPad_() {
+  const cv = document.getElementById('rst-sig-canvas');
+  if (!cv) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = cv.getBoundingClientRect();
+  cv.width = Math.max(280, Math.round((rect.width || 320) * dpr));
+  cv.height = Math.max(130, Math.round((rect.height || 150) * dpr));
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#141922';
+  _rstSigCtx = ctx;
+  _rstSigHasStroke = false;
+  const ph = document.getElementById('rst-sig-ph');
+  if (ph) ph.style.display = 'flex';
+
+  if (!cv.dataset.bound) {
+    cv.dataset.bound = '1';
+    const pos = e => {
+      const r = cv.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+    cv.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      cv.setPointerCapture(e.pointerId);
+      _rstSigDrawing = true;
+      _rstSigHasStroke = true;
+      const ph2 = document.getElementById('rst-sig-ph');
+      if (ph2) ph2.style.display = 'none';
+      const p = pos(e);
+      _rstSigCtx.beginPath();
+      _rstSigCtx.moveTo(p.x, p.y);
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!_rstSigDrawing) return;
+      e.preventDefault();
+      const p = pos(e);
+      _rstSigCtx.lineTo(p.x, p.y);
+      _rstSigCtx.stroke();
+    });
+    const end = () => { _rstSigDrawing = false; };
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
+  }
+}
+
+function clearRstSigPad_() {
+  const cv = document.getElementById('rst-sig-canvas');
+  if (!cv || !_rstSigCtx) return;
+  _rstSigCtx.save();
+  _rstSigCtx.setTransform(1, 0, 0, 1, 0, 0);
+  _rstSigCtx.clearRect(0, 0, cv.width, cv.height);
+  _rstSigCtx.restore();
+  _rstSigHasStroke = false;
+  const ph = document.getElementById('rst-sig-ph');
+  if (ph) ph.style.display = 'flex';
+}
+
+function openReinstateModal() {
+  _rstPhotoData = '';
+  const stEl = document.getElementById('rst-photo-status');
+  const pvEl = document.getElementById('rst-photo-preview');
+  if (stEl) stEl.textContent = '첨부된 사진 없음 (선택)';
+  if (pvEl) { pvEl.style.display = 'none'; pvEl.innerHTML = ''; }
+
+  const depts = [];
+  (app.data.employees || []).forEach(e => { if (e[2] && !depts.includes(e[2])) depts.push(e[2]); });
+  const dSel = document.getElementById('rst-dept');
+  if (dSel) {
+    dSel.innerHTML = depts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+    if (app.user) {
+      const me = (app.data.employees || []).find(e => e[1] === app.user);
+      if (me && me[2]) dSel.value = me[2];
+    }
+  }
+  onRstDeptChange_();
+  const dtEl = document.getElementById('rst-date');
+  if (dtEl && !dtEl.value) dtEl.value = todayIsoKst_(0);
+  openModal('modal-reinstate');
+  setTimeout(initRstSigPad_, 120);
+}
+
+function onRstDeptChange_() {
+  const dept = document.getElementById('rst-dept')?.value || '';
+  const nSel = document.getElementById('rst-name');
+  if (!nSel) return;
+  const list = (app.data.employees || []).filter(e => !dept || e[2] === dept);
+  nSel.innerHTML = list.map(e => `<option value="${esc(e[1])}">${esc(e[1])}${String(e[8]||'')==='휴직'?' (휴직)':''}</option>`).join('');
+  if (app.user && list.some(e => e[1] === app.user)) nSel.value = app.user;
+  onRstNameChange_();
+}
+
+function onRstNameChange_() {
+  const nm = document.getElementById('rst-name')?.value || '';
+  const emp = (app.data.employees || []).find(e => e[1] === nm);
+  if (!emp) return;
+  const posEl = document.getElementById('rst-pos');
+  const phEl = document.getElementById('rst-phone');
+  if (posEl) posEl.value = emp[3] || '';
+  if (phEl) phEl.value = emp[10] || '';
+}
+
+function handleRstPhotoFile_(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 720;
+      const scale = Math.min(1, maxW / img.width);
+      const cw = Math.round(img.width * scale);
+      const ch = Math.round(img.height * scale);
+      const c = document.createElement('canvas');
+      c.width = cw; c.height = ch;
+      c.getContext('2d').drawImage(img, 0, 0, cw, ch);
+      let dataUrl = c.toDataURL('image/jpeg', 0.62);
+      if (dataUrl.length > 46000) dataUrl = c.toDataURL('image/jpeg', 0.42);
+      _rstPhotoData = dataUrl;
+      const stEl = document.getElementById('rst-photo-status');
+      if (stEl) stEl.textContent = `✓ 사진 첨부 완료 (${Math.round(dataUrl.length/1024)}KB)`;
+      const pvEl = document.getElementById('rst-photo-preview');
+      if (pvEl) {
+        pvEl.style.display = 'block';
+        pvEl.innerHTML = `<img src="${dataUrl}" style="max-width:100%; max-height:140px; border-radius:10px; border:1px solid var(--line);">`;
+      }
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+
+function submitReinstateRequest_() {
+  const dept = document.getElementById('rst-dept')?.value || '';
+  const name = document.getElementById('rst-name')?.value || '';
+  const date = document.getElementById('rst-date')?.value || '';
+  const reason = (document.getElementById('rst-reason')?.value || '').trim();
+  if (!name || !date) { showToast('성명과 복직 예정일을 입력해 주세요.'); return; }
+  if (!reason) { showToast('복직 사유를 입력해 주세요.'); return; }
+  if (!_rstSigHasStroke) { showToast('하단 서명란에 자필 서명을 해 주세요.'); return; }
+  if (!lockSubmit('rst', 'btn-submit-rst')) return;
+
+  const emp = (app.data.employees || []).find(e => e[1] === name) || [];
+  const docs = [];
+  if (document.getElementById('rst-doc-med')?.checked) docs.push('의사소견서');
+  if (document.getElementById('rst-doc-etc')?.checked) docs.push('기타서류');
+  const etcDoc = (document.getElementById('rst-etc-doc')?.value || '').trim();
+  const docMeta = {
+    pos: (document.getElementById('rst-pos')?.value || '').trim(),
+    birth: emp[6] || '',
+    phone: (document.getElementById('rst-phone')?.value || '').trim(),
+    leavePeriod: (document.getElementById('rst-leave-period')?.value || '').trim(),
+    docs,
+    etcDoc,
+    handoverPerson: (document.getElementById('rst-handover-who')?.value || '').trim(),
+    handoverNote: (document.getElementById('rst-handover-note')?.value || '').trim()
+  };
+
+  const cv = document.getElementById('rst-sig-canvas');
+  const sig = cv ? cv.toDataURL('image/png') : '';
+  const at = nowStr();
+  const req = {
+    id: nextDocNo('RST', app.data.requests),
+    kind: 'REINSTATE',
+    createdAt: at,
+    dept: dept || emp[2] || '',
+    code: emp[0] || '',
+    name,
+    date,
+    leaveType: '복직원',
+    timeSlot: '',
+    days: 0,
+    reason,
+    sig,
+    hasSig: Boolean(sig),
+    leaderOk: false,
+    leaderAt: '',
+    leaderBy: '',
+    adminOk: false,
+    adminAt: '',
+    docMeta,
+    docPhoto: _rstPhotoData,
+    hasDocPhoto: Boolean(_rstPhotoData)
+  };
+  app.data.requests.unshift(req);
+  postToServer({ action: 'SUBMIT_REQUEST', request: req });
+  closeModal('modal-reinstate');
+  renderAll();
+  showToast('복직원이 정상 접수되었습니다! 반장님 확인 후 인사총무팀 승인이 진행됩니다.');
 }
 
 </script>
