@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림에프웰 HR 포털 v7.5 -->
+<!-- 태림에프웰 HR 포털 v7.9 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -3298,6 +3298,105 @@
   body.dark-mode .tr-gate-box { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.35); color: #FCD34D; }
   body.dark-mode .tr-gate-box.ok { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.35); color: #6EE7B7; }
 
+
+  /* ==================== v7.9: IN-APP A4 DOC PREVIEW, LOGOUT PILL, PDF ATTACH ==================== */
+  .btn-row-submit {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+    width: 100%;
+  }
+  .btn-row-submit .btn-submit-main { flex: 1; min-width: 0; }
+  .btn-preview-mini {
+    flex: 0 0 auto;
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    border-radius: 14px;
+    padding: 0 13px;
+    font-size: 13px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .btn-preview-mini svg { width: 15px; height: 15px; color: var(--primary); }
+  .btn-preview-mini:hover { background: var(--primary-soft); color: var(--primary); border-color: #93C5FD; }
+  body.dark-mode .btn-preview-mini { background: #1E293B; border-color: #334155; color: #E2E8F0; }
+
+  .glass-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .glass-logout-btn svg { width: 12.5px; height: 12.5px; }
+
+  .doc-pv-scroll {
+    background: #E2E8F0;
+    border-radius: 16px;
+    padding: 12px;
+    max-height: 64vh;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.dark-mode .doc-pv-scroll { background: #0B1220; }
+  .a4-sheet {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    border: 1.5px solid #1E293B;
+    border-radius: 4px;
+    padding: 18px 18px 22px;
+    max-width: 720px;
+    margin: 0 auto;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    font-family: 'Malgun Gothic', 'Pretendard Variable', sans-serif;
+    line-height: 1.45;
+  }
+  .a4-sheet * { color: #111827; box-sizing: border-box; }
+  .a4-sheet .a4-doc-no { font-size: 11px; color: #334155 !important; margin-bottom: 6px; font-weight: 600; }
+  .a4-sheet .a4-top-flex { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .a4-sheet .a4-title { font-size: 21px; font-weight: 900; letter-spacing: 6px; margin: 4px 0; text-align: center; }
+  .a4-sheet .a4-apr-tbl { border-collapse: collapse; margin-left: auto; font-size: 10.5px; min-width: 190px; }
+  .a4-sheet .a4-apr-tbl th, .a4-sheet .a4-apr-tbl td { border: 1px solid #334155; padding: 3px 6px; text-align: center; }
+  .a4-sheet .a4-apr-tbl th { background: #F1F5F9 !important; font-weight: 700; }
+  .a4-sheet .a4-apr-tbl td { height: 34px; font-weight: 700; }
+  .a4-sheet .a4-chk-strip {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+    border: 1.5px solid #1E293B; background: #F8FAFC !important; padding: 7px 10px;
+    font-size: 11.5px; font-weight: 800; margin-bottom: 8px;
+  }
+  .a4-sheet table.a4-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-bottom: 9px; }
+  .a4-sheet table.a4-tbl th, .a4-sheet table.a4-tbl td { border: 1px solid #334155; padding: 6px 8px; text-align: left; vertical-align: middle; }
+  .a4-sheet table.a4-tbl th { background: #F1F5F9 !important; font-weight: 800; text-align: center; white-space: nowrap; }
+  .a4-sheet .a4-pledge { text-align: center; font-size: 12px; font-weight: 700; margin: 14px 0 10px; line-height: 1.65; }
+  .a4-sheet .a4-date-line { text-align: center; font-size: 12.5px; font-weight: 700; letter-spacing: 2px; margin: 10px 0 8px; }
+  .a4-sheet .a4-sign-line { display: flex; align-items: center; justify-content: flex-end; gap: 10px; font-size: 12.5px; font-weight: 800; margin: 6px 6px 14px; }
+  .a4-sheet .a4-sign-img { height: 42px; max-width: 140px; object-fit: contain; vertical-align: middle; }
+  .a4-sheet .a4-sign-blank { display: inline-flex; align-items: center; justify-content: center; border: 1px dashed #94A3B8; padding: 6px 12px; font-size: 11px; color: #64748B !important; border-radius: 4px; }
+  .a4-sheet .a4-footer-co { text-align: center; font-size: 17px; font-weight: 900; letter-spacing: 7px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #CBD5E1; }
+  .a4-sheet .a4-badge-hi { color: #0168B7 !important; font-weight: 900; }
+  .a4-sheet .a4-stamp { display: inline-block; border: 1.5px solid #0168B7; color: #0168B7 !important; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 4px; }
+  .a4-sheet .a4-stamp.ok { border-color: #0A8754; color: #0A8754 !important; }
+  .a4-sheet .a4-stamp.wait { border-color: #94A3B8; color: #64748B !important; border-style: dashed; }
+  .a4-attach-card { margin-top: 12px; border: 1px dashed #94A3B8; border-radius: 8px; padding: 10px; text-align: center; background: #F8FAFC !important; }
+  .a4-attach-card img { max-width: 100%; max-height: 280px; border-radius: 6px; border: 1px solid #CBD5E1; margin-top: 6px; }
+  .a4-pv-draft-note { font-size: 12px; font-weight: 700; color: var(--primary-dark); background: var(--primary-soft); padding: 8px 12px; border-radius: 10px; margin-bottom: 10px; line-height: 1.5; }
+
 </style>
 </head>
 <body class="sync-booting">
@@ -3350,7 +3449,7 @@
     <button type="button" class="dr-item" data-dr="view-status" onclick="drawerGo('view-status')"><i data-lucide="clipboard-list"></i><span data-i18n="statusTitle">진행현황</span><span class="dr-badge" id="dr-status-cnt" style="display:none;">0</span></button>
     <button type="button" class="dr-item" data-dr="view-my" onclick="toggleDrawer(false); goMyAttendance()"><i data-lucide="calendar-clock"></i><span data-i18n="drMyHr">내 근태 · 연차</span></button>
     <button type="button" class="dr-item" data-dr="cert-modal" onclick="toggleDrawer(false); openCertFromMenu()"><i data-lucide="file-check-2"></i><span data-i18n="certBtn">증명서 · PDF</span></button>
-    <button type="button" class="dr-item" data-dr="reinstate-modal" onclick="toggleDrawer(false); openReinstateModal()"><i data-lucide="user-check"></i><span>복직원 신청 (TLF33)</span></button>
+    <button type="button" class="dr-item" data-dr="reinstate-modal" onclick="toggleDrawer(false); openReinstateModal()"><i data-lucide="user-check"></i><span data-i18n="rstMenuBtn">복직원 신청 (TLF33)</span></button>
 
     <div class="dr-grp" data-i18n="drGrpComm">소통 · 교육</div>
     <button type="button" class="dr-item" data-dr="view-notices" onclick="drawerSub('view-notices')"><i data-lucide="megaphone"></i><span data-i18n="noticeTitle">공지사항</span><span class="dr-badge" id="dr-noti-cnt">0</span></button>
@@ -3385,6 +3484,9 @@
   </div>
 
   <div class="dr-foot">
+    <button type="button" id="dr-logout-btn" class="dr-foot-btn tap tap-light" style="display:none; background:rgba(239,68,68,0.18); border-color:rgba(248,113,113,0.45); color:#FECACA;" onclick="toggleDrawer(false); confirmLogoutMy_();">
+      <i data-lucide="log-out"></i><span data-i18n="logoutAcctBtn">로그아웃 (계정 전환)</span>
+    </button>
     <a href="admin.html" class="dr-foot-btn tap tap-light" style="background:rgba(1,104,183,0.22); border-color:rgba(1,104,183,0.5);">
       <i data-lucide="shield-check"></i><span data-i18n="drAdminGo">관리자 콘솔 이동</span>
     </a>
@@ -3585,6 +3687,7 @@
         <button type="button" class="nf-chip tap" data-cat="안내" onclick="setNotiFilter('안내',this)" data-i18n="nfInfo">안내</button>
         <button type="button" class="nf-chip tap" data-cat="위생안전" onclick="setNotiFilter('위생안전',this)" data-i18n="nfSafe">안전</button>
         <button type="button" class="nf-chip tap" data-cat="인사·급여" onclick="setNotiFilter('인사·급여',this)" data-i18n="nfHr">인사</button>
+        <button type="button" class="nf-chip tap" data-cat="기타" onclick="setNotiFilter('기타',this)" data-i18n="nfEtc">기타</button>
       </div>
       <div id="home-notice-list"></div>
       <div id="home-notice-more"></div>
@@ -3600,8 +3703,8 @@
       <button type="button" class="seg-btn" id="seg-meal30" onclick="switchApplyMode('meal30')"><i data-lucide="timer"></i><span data-i18n="tabMeal30">식사 30분</span></button>
     </div>
     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin:-4px 0 12px; padding:9px 13px; border-radius:14px; background:var(--purple-soft); border:1px solid #DDD6FE;">
-      <span style="font-size:12.5px; font-weight:800; color:var(--purple);">📄 휴직 후 복직 신청이 필요하신가요?</span>
-      <button type="button" class="btn btn-sm tap" style="background:var(--purple); color:#fff; padding:6px 11px; font-size:12px;" onclick="openReinstateModal()">복직원 작성 (TLF33)</button>
+      <span style="font-size:12.5px; font-weight:800; color:var(--purple);" data-i18n="rstBannerTitle">📄 휴직 후 복직 신청이 필요하신가요?</span>
+      <button type="button" class="btn btn-sm tap" style="background:var(--purple); color:#fff; padding:6px 11px; font-size:12px;" onclick="openReinstateModal()" data-i18n="rstBannerBtn">복직원 작성 (TLF33)</button>
     </div>
 
     <!-- Leave Form -->
@@ -3695,7 +3798,10 @@
           <button type="button" class="sig-trigger tap" id="sig-trig-leave" onclick="openFsSig('leave')"></button>
         </div>
 
-        <button type="button" class="btn btn-primary btn-full tap tap-light" id="btn-submit-leave" onclick="submitLeave()" data-i18n="btnSubmitLeave">신청하기</button>
+        <div class="btn-row-submit">
+          <button type="button" class="btn-preview-mini tap" onclick="previewLeaveForm_()"><i data-lucide="file-search"></i><span data-i18n="previewBtn">미리보기</span></button>
+          <button type="button" class="btn btn-primary btn-submit-main tap tap-light" id="btn-submit-leave" onclick="submitLeave()" data-i18n="btnSubmitLeave">신청하기</button>
+        </div>
       </div>
     </div>
 
@@ -3753,7 +3859,10 @@
           <button type="button" class="sig-trigger tap" id="sig-trig-uniform" onclick="openFsSig('uniform')"></button>
         </div>
 
-        <button type="button" class="btn btn-primary btn-full tap tap-light" id="btn-submit-uni" onclick="submitUniform()" data-i18n="btnSubmitUni">위생복 신청하기</button>
+        <div class="btn-row-submit">
+          <button type="button" class="btn-preview-mini tap" onclick="previewUniformForm_()"><i data-lucide="file-search"></i><span data-i18n="previewBtn">미리보기</span></button>
+          <button type="button" class="btn btn-primary btn-submit-main tap tap-light" id="btn-submit-uni" onclick="submitUniform()" data-i18n="btnSubmitUni">위생복 신청하기</button>
+        </div>
       </div>
     </div>
 
@@ -3766,39 +3875,39 @@
 
         <!-- 1. Meal Type Toggle (Default: 점심30분, Click to switch to 저녁30분) -->
         <div class="field">
-          <label>식사 구분 (기본: 점심 30분 · 클릭해서 저녁 변경)</label>
+          <label data-i18n="m30TypeLbl">식사 구분 (기본: 점심 30분 · 클릭해서 저녁 변경)</label>
           <div class="m30-type-grid">
             <button type="button" class="m30-type-btn tap active" id="m30-btn-lunch" onclick="pickMeal30Type('점심30분')">
               <span class="ic">☀️</span>
-              <div class="t">점심 30분</div>
-              <div class="s">기본 선택 (점심공제 30분)</div>
+              <div class="t" data-i18n="m30Lunch">점심 30분</div>
+              <div class="s" data-i18n="m30LunchSub">기본 선택 (점심공제 30분)</div>
             </button>
             <button type="button" class="m30-type-btn tap" id="m30-btn-dinner" onclick="pickMeal30Type('저녁30분')">
               <span class="ic">🌙</span>
-              <div class="t">저녁 30분</div>
-              <div class="s">석식 단축 (저녁공제 30분)</div>
+              <div class="t" data-i18n="m30Dinner">저녁 30분</div>
+              <div class="s" data-i18n="m30DinnerSub">석식 단축 (저녁공제 30분)</div>
             </button>
           </div>
         </div>
 
         <!-- 2. Target Date (Free time, 2+ days past requires reason) -->
         <div class="field">
-          <label>대상 날짜 (시간 제한 없이 자유 신청)</label>
+          <label data-i18n="m30DateLbl">대상 날짜 (시간 제한 없이 자유 신청)</label>
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
-            <button type="button" class="nf-chip tap" data-m30off="-1" onclick="setMeal30QuickDate(-1)">어제</button>
-            <button type="button" class="nf-chip tap active" data-m30off="0" onclick="setMeal30QuickDate(0)">오늘</button>
-            <button type="button" class="nf-chip tap" data-m30off="1" onclick="setMeal30QuickDate(1)">내일</button>
+            <button type="button" class="nf-chip tap" data-m30off="-1" onclick="setMeal30QuickDate(-1)" data-i18n="qdYest">어제</button>
+            <button type="button" class="nf-chip tap active" data-m30off="0" onclick="setMeal30QuickDate(0)" data-i18n="qdToday">오늘</button>
+            <button type="button" class="nf-chip tap" data-m30off="1" onclick="setMeal30QuickDate(1)" data-i18n="qdTom">내일</button>
           </div>
           <input type="date" id="m30-date" onchange="onMeal30DateChange()">
         </div>
 
         <!-- 2+ Days Late Reason Box (auto shows when today - date >= 2 days) -->
         <div class="m30-late-box" id="m30-late-box">
-          <div style="font-size:12.5px; font-weight:800; color:#B45309;">⚠️ 이틀(2일) 이상 지난 날짜의 사후 신청입니다. 사유를 입력해 주세요.</div>
+          <div style="font-size:12.5px; font-weight:800; color:#B45309;"><span data-i18n="m30LateWarn">⚠️ 이틀(2일) 이상 지난 날짜의 사후 신청입니다. 사유를 입력해 주세요.</span></div>
           <div style="display:flex; gap:5px; flex-wrap:wrap;">
-            <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="document.getElementById('m30-reason').value='현장 작업 바쁨(사후 누락)'">현장 바쁨</button>
-            <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="document.getElementById('m30-reason').value='반장님 취합 전달 지연'">취합 지연</button>
-            <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="document.getElementById('m30-reason').value='근태 확인 중 누락 발견'">누락 발견</button>
+            <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="document.getElementById('m30-reason').value=L('m30LateRs1Val')" data-i18n="m30LateRs1">현장 바쁨</button>
+            <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="document.getElementById('m30-reason').value=L('m30LateRs2Val')" data-i18n="m30LateRs2">취합 지연</button>
+            <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="document.getElementById('m30-reason').value=L('m30LateRs3Val')" data-i18n="m30LateRs3">누락 발견</button>
           </div>
           <input type="text" id="m30-reason" placeholder="사후 신청 사유를 입력해 주세요 (필수)">
         </div>
@@ -3811,7 +3920,7 @@
           </div>
           <div id="m30-self-card" style="padding:13px 15px; border-radius:14px; background:var(--bg); border:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:8px;">
             <div>
-              <div style="font-size:12px; color:var(--ink-3); font-weight:700;">신청 대상 (본인)</div>
+              <div style="font-size:12px; color:var(--ink-3); font-weight:700;" data-i18n="m30SelfLbl">신청 대상 (본인)</div>
               <div style="font-size:15.5px; font-weight:800; color:var(--ink); margin-top:2px;" id="m30-self-label">-</div>
             </div>
             <span id="m30-self-status"></span>
@@ -3827,8 +3936,8 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
             <span style="font-size:13px; font-weight:800; color:var(--ink);" id="m30-team-title">팀원 클릭 선택 (0명 선택)</span>
             <div style="display:flex; gap:6px;">
-              <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="selectAllMeal30Team(true)">전체 선택</button>
-              <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="selectAllMeal30Team(false)">선택 해제</button>
+              <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="selectAllMeal30Team(true)" data-i18n="m30SelAll">전체 선택</button>
+              <button type="button" class="nf-chip tap" style="font-size:11.5px; padding:4px 9px;" onclick="selectAllMeal30Team(false)" data-i18n="m30SelNone">선택 해제</button>
             </div>
           </div>
           <div class="m30-member-grid" id="m30-member-grid"></div>
@@ -3842,7 +3951,7 @@
         <div style="margin-top:6px; padding-top:14px; border-top:1px dashed var(--line);">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
             <span style="font-size:13.5px; font-weight:800; color:var(--ink);" id="m30-hist-title">최근 식사 30분 신청 내역</span>
-            <span style="font-size:11.5px; color:var(--ink-3); font-weight:700;">엑셀 반영 전 취소 가능</span>
+            <span style="font-size:11.5px; color:var(--ink-3); font-weight:700;" data-i18n="m30HistCancelNote">엑셀 반영 전 취소 가능</span>
           </div>
           <div id="m30-hist-list"></div>
         </div>
@@ -3908,7 +4017,7 @@
             <i data-lucide="key-round" style="width:14px;height:14px;"></i>
             <span data-i18n="changePwBtn">비밀번호 변경</span>
           </button>
-          <button type="button" class="btn btn-ghost btn-sm tap" onclick="logoutMy()" data-i18n="switchUser">사원 변경</button>
+          <button type="button" class="btn btn-sm tap" style="background:var(--red-soft); color:var(--red);" onclick="confirmLogoutMy_()"><i data-lucide="log-out" style="width:14px;height:14px;"></i><span data-i18n="logoutBtn">로그아웃</span></button>
         </div>
       </div>
 
@@ -4247,9 +4356,12 @@
           <button type="button" class="chip tap" style="background:#fff;" onclick="setVal('cert-purpose','어린이집·유치원 제출용')">어린이집</button>
           <button type="button" class="chip tap" style="background:#fff;" onclick="setVal('cert-purpose','비자 연장 제출용')">비자 연장</button>
         </div>
-        <button type="button" class="btn btn-primary btn-full tap tap-light" id="btn-submit-cert" onclick="submitCertRequest()" style="padding:11px; font-size:14px;">
-          <i data-lucide="send"></i><span data-i18n="certSubmitBtn">재직증명서 발급 신청</span>
-        </button>
+        <div class="btn-row-submit">
+          <button type="button" class="btn-preview-mini tap" style="padding:0 11px; font-size:12.5px;" onclick="previewCertForm_()"><i data-lucide="file-search"></i><span data-i18n="previewBtn">미리보기</span></button>
+          <button type="button" class="btn btn-primary btn-submit-main tap tap-light" id="btn-submit-cert" onclick="submitCertRequest()" style="padding:11px; font-size:14px;">
+            <i data-lucide="send"></i><span data-i18n="certSubmitBtn">재직증명서 발급 신청</span>
+          </button>
+        </div>
         <div id="cert-my-list" style="margin-top:12px;"></div>
       </div>
 
@@ -4278,85 +4390,114 @@
   </div>
 </div>
 
-<!-- ==================== v7.8: REINSTATE APPLICATION MODAL (TLF33 복직원) ==================== -->
+<!-- ==================== v7.9: REINSTATE APPLICATION MODAL (TLF33 복직원 · 사진+PDF · 7개국어 · 미리보기) ==================== -->
 <div class="modal-mask" id="modal-reinstate" onclick="if(event.target===this) closeModal('modal-reinstate')">
   <div class="modal-sheet" style="max-width:560px;">
     <div class="sheet-handle"></div>
     <div class="modal-head">
       <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
         <i data-lucide="user-check" style="width:19px;height:19px;color:var(--purple);"></i>
-        <span>복직원 신청서 (TLF33)</span>
+        <span data-i18n="rstModalTitle">복직원 신청서 (TLF33)</span>
       </div>
       <button type="button" class="modal-x tap" onclick="closeModal('modal-reinstate')"><i data-lucide="x"></i></button>
     </div>
 
     <div class="form-stack" style="gap:12px;">
-      <div style="padding:10px 13px; border-radius:12px; background:var(--purple-soft); color:var(--purple); font-size:12.5px; font-weight:700; line-height:1.5;">
-        📋 <b>반장 확인 → 인사총무팀 최종 승인</b> 2단계로 처리됩니다. 승인 완료 시 재직 상태가 <b>[휴직 → 재직]</b>으로 자동 전환되며 공식 복직원(A4/PDF)으로 보관됩니다.
+      <div style="padding:10px 13px; border-radius:12px; background:var(--purple-soft); color:var(--purple); font-size:12.5px; font-weight:700; line-height:1.5;" id="rst-flow-note" data-i18n="rstFlowNote">
+        📋 반장 확인 → 인사총무팀 최종 승인 2단계로 처리됩니다. 승인 시 재직상태가 [휴직 → 재직]으로 자동 전환됩니다.
       </div>
 
       <div class="form-row-2">
-        <div class="field"><label>부서 / 반 *</label><select id="rst-dept" onchange="onRstDeptChange_()"></select></div>
-        <div class="field"><label>성명 *</label><select id="rst-name" onchange="onRstNameChange_()"></select></div>
+        <div class="field"><label data-i18n="lblDept">부서 / 반 *</label><select id="rst-dept" onchange="onRstDeptChange_()"></select></div>
+        <div class="field"><label data-i18n="lblName">성명 *</label><select id="rst-name" onchange="onRstNameChange_()"></select></div>
       </div>
 
       <div class="form-row-2">
-        <div class="field"><label>직위 / 구분</label><input type="text" id="rst-pos" placeholder="예: 사원 / 태림"></div>
-        <div class="field"><label>연락처 *</label><input type="text" id="rst-phone" placeholder="010-1234-5678"></div>
+        <div class="field"><label data-i18n="rstPosLbl">직위 / 구분</label><input type="text" id="rst-pos" placeholder="예: 사원 / 태림"></div>
+        <div class="field"><label data-i18n="rstPhoneLbl">연락처 *</label><input type="text" id="rst-phone" placeholder="010-1234-5678"></div>
       </div>
 
       <div class="form-row-2">
-        <div class="field"><label>복직 예정일 *</label><input type="date" id="rst-date"></div>
-        <div class="field"><label>이전 휴직기간 (선택)</label><input type="text" id="rst-leave-period" placeholder="예: 2026-09-01 ~ 2026-11-30"></div>
+        <div class="field"><label data-i18n="rstRetDateLbl">복직 예정일 *</label><input type="date" id="rst-date"></div>
+        <div class="field"><label data-i18n="rstLeavePeriodLbl">이전 휴직기간 (선택)</label><input type="text" id="rst-leave-period" placeholder="예: 2026-09-01 ~ 2026-11-30"></div>
       </div>
 
       <div class="field">
-        <label>복직 사유 *</label>
+        <label data-i18n="rstReasonLbl">복직 사유 *</label>
         <div class="chip-row" style="margin-bottom:4px;">
-          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='건강 회복으로 복직'">건강 회복</button>
-          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='육아휴직 종료 복직'">육아휴직</button>
-          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='출산휴가 종료 복직'">출산휴가</button>
-          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='개인사정 해소 복직'">개인사정</button>
-          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='기타 사유 복직'">기타</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='건강 회복으로 복직'" data-i18n="rstRs1">건강 회복</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='육아휴직 종료 복직'" data-i18n="rstRs2">육아휴직</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='출산휴가 종료 복직'" data-i18n="rstRs3">출산휴가</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='개인사정 해소 복직'" data-i18n="rstRs4">개인사정</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('rst-reason').value='기타 사유 복직'" data-i18n="rstRs5">기타</button>
         </div>
         <input type="text" id="rst-reason" value="건강 회복으로 복직" placeholder="복직 사유를 입력해 주세요">
       </div>
 
       <div class="field" style="background:var(--bg); border:1px solid var(--line); border-radius:13px; padding:11px 12px;">
-        <label style="margin-bottom:4px;">제출 서류 및 증빙 사진 첨부 (의사소견서 등)</label>
+        <label style="margin-bottom:4px;" data-i18n="rstDocsLbl">제출 서류 및 증빙 첨부 (사진 · PDF 가능)</label>
         <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:13px; font-weight:700; margin-bottom:8px;">
-          <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" id="rst-doc-med" checked style="width:16px;height:16px;accent-color:var(--purple);"> 의사소견서</label>
-          <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" id="rst-doc-etc" style="width:16px;height:16px;accent-color:var(--purple);"> 기타서류</label>
+          <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" id="rst-doc-med" checked style="width:16px;height:16px;accent-color:var(--purple);"> <span data-i18n="rstDocMed">의사소견서</span></label>
+          <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" id="rst-doc-etc" style="width:16px;height:16px;accent-color:var(--purple);"> <span data-i18n="rstDocEtc">기타서류</span></label>
         </div>
         <input type="text" id="rst-etc-doc" placeholder="기타서류명 (해당 시 입력)" style="margin-bottom:8px; font-size:13px;">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <label class="btn btn-soft btn-sm tap" style="cursor:pointer; margin:0;">
-            <i data-lucide="camera"></i><span>의사소견서 사진 촬영 · 첨부</span>
-            <input type="file" id="rst-photo-file" accept="image/*" style="display:none;" onchange="handleRstPhotoFile_(event)">
+            <i data-lucide="paperclip"></i><span data-i18n="rstUploadBtn">사진 · PDF 파일 첨부</span>
+            <input type="file" id="rst-photo-file" accept="image/*,application/pdf,.pdf" style="display:none;" onchange="handleRstPhotoFile_(event)">
           </label>
-          <span id="rst-photo-status" style="font-size:12px; color:var(--ink-3); font-weight:600;">첨부된 사진 없음 (선택)</span>
+          <button type="button" id="rst-file-clear-btn" class="btn btn-ghost btn-sm tap" style="display:none; padding:5px 9px; font-size:11.5px; color:var(--red);" onclick="clearRstAttachment_()" data-i18n="rstRemoveFile">삭제</button>
+          <span id="rst-photo-status" style="font-size:12px; color:var(--ink-3); font-weight:600;" data-i18n="rstNoFile">첨부된 파일 없음 (선택 · PDF 1.5MB 이하)</span>
         </div>
         <div id="rst-photo-preview" style="display:none; margin-top:8px;"></div>
       </div>
 
       <div class="form-row-2">
-        <div class="field"><label>업무 인수자 (선택)</label><input type="text" id="rst-handover-who" placeholder="해당 시 입력"></div>
-        <div class="field"><label>업무 인계사항 (선택)</label><input type="text" id="rst-handover-note" placeholder="해당 시 입력"></div>
+        <div class="field"><label data-i18n="rstHandoverWho">업무 인수자 (선택)</label><input type="text" id="rst-handover-who" placeholder="해당 시 입력"></div>
+        <div class="field"><label data-i18n="rstHandoverNote">업무 인계사항 (선택)</label><input type="text" id="rst-handover-note" placeholder="해당 시 입력"></div>
       </div>
 
       <div class="field">
         <div style="display:flex; align-items:center; justify-content:space-between;">
-          <label style="margin:0;">신청인 자필 서명 *</label>
-          <button type="button" class="btn btn-ghost btn-sm tap" style="padding:4px 9px; font-size:11.5px;" onclick="clearRstSigPad_()">지우기</button>
+          <label style="margin:0;" data-i18n="rstSignLbl">신청인 자필 서명 *</label>
+          <button type="button" class="btn btn-ghost btn-sm tap" style="padding:4px 9px; font-size:11.5px;" onclick="clearRstSigPad_()" data-i18n="clear">지우기</button>
         </div>
         <div style="position:relative; width:100%; height:150px; border-radius:14px; border:2px dashed var(--line-strong); background:#F8FAFC; overflow:hidden;">
-          <div id="rst-sig-ph" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--ink-4); font-size:13px; font-weight:700; pointer-events:none;">여기에 정자로 서명해 주세요</div>
+          <div id="rst-sig-ph" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--ink-4); font-size:13px; font-weight:700; pointer-events:none;" data-i18n="rstSignPh">여기에 정자로 서명해 주세요</div>
           <canvas id="rst-sig-canvas" style="width:100%; height:100%; display:block; touch-action:none;"></canvas>
         </div>
       </div>
 
-      <button type="button" class="btn btn-primary btn-full tap tap-light" id="btn-submit-rst" style="background:var(--purple);" onclick="submitReinstateRequest_()">
-        <i data-lucide="send"></i><span>복직원 제출하기</span>
+      <div class="btn-row-submit">
+        <button type="button" class="btn-preview-mini tap" onclick="previewReinstateForm_()"><i data-lucide="file-search"></i><span data-i18n="previewBtn">미리보기</span></button>
+        <button type="button" class="btn btn-primary btn-submit-main tap tap-light" id="btn-submit-rst" style="background:var(--purple);" onclick="submitReinstateRequest_()">
+          <i data-lucide="send"></i><span data-i18n="rstSubmitBtn">복직원 제출하기</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v7.9: IN-APP A4 DOCUMENT PREVIEW MODAL (OPTION A) ==================== -->
+<div class="modal-mask" id="modal-doc-preview" style="z-index:510;" onclick="if(event.target===this) closeModal('modal-doc-preview')">
+  <div class="modal-sheet" style="max-width:780px; width:100%;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+        <i data-lucide="file-text" style="width:18px;height:18px;color:var(--primary);"></i>
+        <span id="dpv-title" data-i18n="previewTitle">서식 미리보기</span>
+        <span class="badge b-blue" id="dpv-badge" style="display:none;"></span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-doc-preview')"><i data-lucide="x"></i></button>
+    </div>
+    <div id="dpv-note" class="a4-pv-draft-note" style="display:none;"></div>
+    <div class="doc-pv-scroll" id="dpv-scroll">
+      <div id="dpv-content"></div>
+    </div>
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button type="button" class="btn btn-ghost tap" style="flex:1;" onclick="closeModal('modal-doc-preview')" data-i18n="closeBtn">닫기</button>
+      <button type="button" class="btn btn-primary tap tap-light" style="flex:1.6;" onclick="printDocPreviewModal_()">
+        <i data-lucide="printer"></i><span data-i18n="printPdfBtn">인쇄 / PDF 저장</span>
       </button>
     </div>
   </div>
@@ -5530,6 +5671,12 @@ const T4 = {
   }
 };
 
+const _I18N_V79 = {"ko": {"nfEtc": "기타", "logoutBtn": "로그아웃", "logoutAcctBtn": "로그아웃 (계정 전환)", "previewBtn": "미리보기", "previewTitle": "서식 미리보기", "printPdfBtn": "인쇄 / PDF 저장", "closeBtn": "닫기", "m30TypeLbl": "식사 구분 (기본: 점심 30분 · 클릭해서 저녁 변경)", "m30Lunch": "점심 30분", "m30LunchSub": "기본 선택 (점심공제 30분)", "m30Dinner": "저녁 30분", "m30DinnerSub": "석식 단축 (저녁공제 30분)", "m30DateLbl": "대상 날짜 (시간 제한 없이 자유 신청)", "m30LateWarn": "⚠️ 이틀(2일) 이상 지난 날짜의 사후 신청입니다. 사유를 입력해 주세요.", "m30LateRs1": "현장 바쁨", "m30LateRs2": "취합 지연", "m30LateRs3": "누락 발견", "m30SelfLbl": "신청 대상 (본인)", "m30SelAll": "전체 선택", "m30SelNone": "선택 해제", "m30HistCancelNote": "엑셀 반영 전 취소 가능", "rstMenuBtn": "복직원 신청 (TLF33)", "rstBannerTitle": "📄 휴직 후 복직 신청이 필요하신가요?", "rstBannerBtn": "복직원 작성 (TLF33)", "rstModalTitle": "복직원 신청서 (TLF33)", "rstFlowNote": "📋 반장 확인 → 인사총무팀 최종 승인 2단계로 처리됩니다. 승인 시 재직상태가 [휴직 → 재직]으로 자동 전환됩니다.", "rstPosLbl": "직위 / 구분", "rstPhoneLbl": "연락처 *", "rstRetDateLbl": "복직 예정일 *", "rstLeavePeriodLbl": "이전 휴직기간 (선택)", "rstReasonLbl": "복직 사유 *", "rstRs1": "건강 회복", "rstRs2": "육아휴직", "rstRs3": "출산휴가", "rstRs4": "개인사정", "rstRs5": "기타", "rstDocsLbl": "제출 서류 및 증빙 첨부 (사진 · PDF 가능)", "rstDocMed": "의사소견서", "rstDocEtc": "기타서류", "rstUploadBtn": "사진 · PDF 파일 첨부", "rstNoFile": "첨부된 파일 없음 (선택 · PDF 1.5MB 이하)", "rstRemoveFile": "삭제", "rstHandoverWho": "업무 인수자 (선택)", "rstHandoverNote": "업무 인계사항 (선택)", "rstSignLbl": "신청인 자필 서명 *", "rstSignPh": "여기에 정자로 서명해 주세요", "rstSubmitBtn": "복직원 제출하기"}, "en": {"nfEtc": "Other", "logoutBtn": "Log Out", "logoutAcctBtn": "Log Out (Switch User)", "previewBtn": "Preview", "previewTitle": "Form Preview", "printPdfBtn": "Print / Save PDF", "closeBtn": "Close", "m30TypeLbl": "Meal Type (Default: 30m Lunch · Tap to switch)", "m30Lunch": "30m Lunch", "m30LunchSub": "Default (30m lunch break)", "m30Dinner": "30m Dinner", "m30DinnerSub": "Short dinner (30m break)", "m30DateLbl": "Target Date (Anytime)", "m30LateWarn": "⚠️ Retroactive request (2+ days ago). Please enter a reason.", "m30LateRs1": "Busy shift", "m30LateRs2": "Late report", "m30LateRs3": "Missed entry", "m30SelfLbl": "Applicant (Self)", "m30SelAll": "Select All", "m30SelNone": "Clear", "m30HistCancelNote": "Can cancel before Excel sync", "rstMenuBtn": "Reinstatement (TLF33)", "rstBannerTitle": "📄 Returning from leave?", "rstBannerBtn": "Reinstatement Form", "rstModalTitle": "Reinstatement Form (TLF33)", "rstFlowNote": "📋 2-step approval: Team Leader → HR Admin. Upon approval, status automatically changes [On Leave → Active].", "rstPosLbl": "Position", "rstPhoneLbl": "Phone *", "rstRetDateLbl": "Return Date *", "rstLeavePeriodLbl": "Previous Leave Period (Opt.)", "rstReasonLbl": "Reason for Return *", "rstRs1": "Health Recovery", "rstRs2": "Parental Leave", "rstRs3": "Maternity Leave", "rstRs4": "Personal", "rstRs5": "Other", "rstDocsLbl": "Documents & Attachment (Photo or PDF)", "rstDocMed": "Doctor's Note", "rstDocEtc": "Other Document", "rstUploadBtn": "Attach Photo / PDF", "rstNoFile": "No file attached (Optional · PDF ≤ 1.5MB)", "rstRemoveFile": "Remove", "rstHandoverWho": "Handover To (Opt.)", "rstHandoverNote": "Handover Notes (Opt.)", "rstSignLbl": "Applicant Signature *", "rstSignPh": "Please sign clearly here", "rstSubmitBtn": "Submit Reinstatement"}, "ne": {"nfEtc": "अन्य", "logoutBtn": "लगआउट", "logoutAcctBtn": "लगआउट (अर्को कर्मचारी)", "previewBtn": "पूर्वावलोकन", "previewTitle": "फारम पूर्वावलोकन", "printPdfBtn": "प्रिन्ट / PDF बचत", "closeBtn": "बन्द", "m30TypeLbl": "खानाको प्रकार (डिफल्ट: दिउँसो ३० मि.)", "m30Lunch": "दिउँसो ३० मि.", "m30LunchSub": "डिफल्ट छनोट (३० मि. ब्रेक)", "m30Dinner": "बेलुका ३० मि.", "m30DinnerSub": "साँझको खाना (३० मि. ब्रेक)", "m30DateLbl": "लक्षित मिति (जुनसुकै समयमा)", "m30LateWarn": "⚠️ २ दिनभन्दा पुरानो मिति हो। कृपया कारण लेख्नुहोस्।", "m30LateRs1": "काम व्यस्त", "m30LateRs2": "ढिला जानकारी", "m30LateRs3": "छुटेको थियो", "m30SelfLbl": "आवेदक (म)", "m30SelAll": "सबै छान्नुहोस्", "m30SelNone": "हटाउनुहोस्", "m30HistCancelNote": "एक्सेल अघि रद्द गर्न मिल्छ", "rstMenuBtn": "पुनर्बहाली फारम (TLF33)", "rstBannerTitle": "📄 बिदापछि काममा फर्कने निवेदन चाहिन्छ?", "rstBannerBtn": "पुनर्बहाली फारम", "rstModalTitle": "पुनर्बहाली निवेदन (TLF33)", "rstFlowNote": "📋 लिडर → HR स्वीकृति २ चरणमा हुन्छ। स्वीकृत भएपछि स्थिति स्वत: [बिदा → कार्यरत] हुन्छ।", "rstPosLbl": "पद / श्रेणी", "rstPhoneLbl": "फोन नम्बर *", "rstRetDateLbl": "फर्कने मिति *", "rstLeavePeriodLbl": "अघिल्लो बिदा अवधि (ऐच्छिक)", "rstReasonLbl": "फर्कने कारण *", "rstRs1": "स्वास्थ्य सुधार", "rstRs2": "अभिभावक बिदा", "rstRs3": "प्रसूति बिदा", "rstRs4": "व्यक्तिगत", "rstRs5": "अन्य", "rstDocsLbl": "कागजात तथा प्रमाण (फोटो / PDF)", "rstDocMed": "डाक्टरको सिफारिस", "rstDocEtc": "अन्य कागजात", "rstUploadBtn": "फोटो / PDF छान्नुहोस्", "rstNoFile": "फाइल संलग्न छैन (ऐच्छिक · PDF ≤ 1.5MB)", "rstRemoveFile": "हटाउनुहोस्", "rstHandoverWho": "जिम्मा लिने व्यक्ति (ऐच्छिक)", "rstHandoverNote": "कार्य विवरण (ऐच्छिक)", "rstSignLbl": "आवेदकको हस्ताक्षर *", "rstSignPh": "यहाँ स्पष्ट हस्ताक्षर गर्नुहोस्", "rstSubmitBtn": "निवेदन पठाउनुहोस्"}, "vi": {"nfEtc": "Khác", "logoutBtn": "Đăng xuất", "logoutAcctBtn": "Đăng xuất (Đổi người)", "previewBtn": "Xem trước", "previewTitle": "Xem trước biểu mẫu", "printPdfBtn": "In / Lưu PDF", "closeBtn": "Đóng", "m30TypeLbl": "Loại bữa ăn (Mặc định: Trưa 30 phút)", "m30Lunch": "Trưa 30 phút", "m30LunchSub": "Mặc định (trừ 30 phút)", "m30Dinner": "Tối 30 phút", "m30DinnerSub": "Ăn tối rút gọn (30 phút)", "m30DateLbl": "Ngày áp dụng (Không giới hạn giờ)", "m30LateWarn": "⚠️ Đơn bổ sung sau 2 ngày trở lên. Vui lòng nhập lý do.", "m30LateRs1": "Việc gấp", "m30LateRs2": "Báo muộn", "m30LateRs3": "Quên nhập", "m30SelfLbl": "Người đăng ký (Cá nhân)", "m30SelAll": "Chọn tất cả", "m30SelNone": "Bỏ chọn", "m30HistCancelNote": "Có thể hủy trước khi xuất Excel", "rstMenuBtn": "Đơn đi làm lại (TLF33)", "rstBannerTitle": "📄 Cần nộp đơn quay lại làm việc sau nghỉ dài?", "rstBannerBtn": "Viết đơn (TLF33)", "rstModalTitle": "Đơn quay lại làm việc (TLF33)", "rstFlowNote": "📋 Duyệt 2 bước: Tổ trưởng → HR. Sau khi duyệt trạng thái tự chuyển [Tạm nghỉ → Đang làm].", "rstPosLbl": "Chức vụ", "rstPhoneLbl": "Điện thoại *", "rstRetDateLbl": "Ngày trở lại làm *", "rstLeavePeriodLbl": "Thời gian nghỉ trước (Tùy chọn)", "rstReasonLbl": "Lý do trở lại *", "rstRs1": "Khỏi bệnh", "rstRs2": "Nghỉ nuôi con", "rstRs3": "Nghỉ thai sản", "rstRs4": "Việc riêng", "rstRs5": "Khác", "rstDocsLbl": "Giấy tờ đính kèm (Ảnh hoặc PDF)", "rstDocMed": "Giấy bác sĩ", "rstDocEtc": "Giấy tờ khác", "rstUploadBtn": "Đính kèm Ảnh / PDF", "rstNoFile": "Chưa đính kèm (Tùy chọn · PDF ≤ 1.5MB)", "rstRemoveFile": "Xóa", "rstHandoverWho": "Người bàn giao (Tùy chọn)", "rstHandoverNote": "Nội dung bàn giao (Tùy chọn)", "rstSignLbl": "Chữ ký người nộp *", "rstSignPh": "Vui lòng ký rõ tại đây", "rstSubmitBtn": "Gửi đơn đi làm lại"}, "th": {"nfEtc": "อื่นๆ", "logoutBtn": "ออกจากระบบ", "logoutAcctBtn": "ออกจากระบบ (เปลี่ยนคน)", "previewBtn": "ดูตัวอย่าง", "previewTitle": "ตัวอย่างเอกสาร", "printPdfBtn": "พิมพ์ / บันทึก PDF", "closeBtn": "ปิด", "m30TypeLbl": "ประเภทอาหาร (ค่าเริ่มต้น: กลางวัน 30 นาที)", "m30Lunch": "กลางวัน 30 นาที", "m30LunchSub": "ค่าเริ่มต้น (หัก 30 นาที)", "m30Dinner": "เย็น 30 นาที", "m30DinnerSub": "อาหารเย็น (หัก 30 นาที)", "m30DateLbl": "วันที่ต้องการ (ยื่นได้ตลอดเวลา)", "m30LateWarn": "⚠️ ยื่นย้อนหลังเกิน 2 วัน กรุณาระบุเหตุผล", "m30LateRs1": "งานยุ่ง", "m30LateRs2": "แจ้งช้า", "m30LateRs3": "ตกหล่น", "m30SelfLbl": "ผู้ยื่นคำขอ (ตนเอง)", "m30SelAll": "เลือกทั้งหมด", "m30SelNone": "ยกเลิกเลือก", "m30HistCancelNote": "ยกเลิกได้ก่อนนำลง Excel", "rstMenuBtn": "ใบกลับเข้าทำงาน (TLF33)", "rstBannerTitle": "📄 ต้องการยื่นใบกลับเข้าทำงานหลังลาพัก?", "rstBannerBtn": "เขียนใบกลับทำงาน", "rstModalTitle": "ใบขอกลับเข้าทำงาน (TLF33)", "rstFlowNote": "📋 อนุมัติ 2 ขั้นตอน: หัวหน้า → HR เมื่ออนุมัติสถานะจะเปลี่ยนเป็น [ทำงานปกติ] อัตโนมัติ", "rstPosLbl": "ตำแหน่ง", "rstPhoneLbl": "เบอร์โทร *", "rstRetDateLbl": "วันที่เริ่มกลับมาทำ *", "rstLeavePeriodLbl": "ช่วงที่ลาพักก่อนหน้า (ถ้ามี)", "rstReasonLbl": "เหตุผล *", "rstRs1": "หายป่วย", "rstRs2": "ลาเลี้ยงบุตร", "rstRs3": "ลาคลอด", "rstRs4": "ธุระส่วนตัว", "rstRs5": "อื่นๆ", "rstDocsLbl": "เอกสารแนบ (รูปภาพ หรือ PDF)", "rstDocMed": "ใบรับรองแพทย์", "rstDocEtc": "เอกสารอื่นๆ", "rstUploadBtn": "แนบรูป / ไฟล์ PDF", "rstNoFile": "ยังไม่มีไฟล์แนบ (PDF ≤ 1.5MB)", "rstRemoveFile": "ลบ", "rstHandoverWho": "ผู้รับมอบงาน (ถ้ามี)", "rstHandoverNote": "รายละเอียดส่งมอบ (ถ้ามี)", "rstSignLbl": "ลายมือชื่อผู้ยื่น *", "rstSignPh": "กรุณาเซ็นชื่อที่นี่", "rstSubmitBtn": "ส่งใบกลับเข้าทำงาน"}, "ru": {"nfEtc": "Другое", "logoutBtn": "Выйти", "logoutAcctBtn": "Выйти (сменить аккаунт)", "previewBtn": "Просмотр", "previewTitle": "Предпросмотр формы", "printPdfBtn": "Печать / PDF", "closeBtn": "Закрыть", "m30TypeLbl": "Приём пищи (по умолч.: Обед 30 мин)", "m30Lunch": "Обед 30 мин", "m30LunchSub": "По умолчанию (30 мин)", "m30Dinner": "Ужин 30 мин", "m30DinnerSub": "Сокращённый ужин (30 мин)", "m30DateLbl": "Дата (в любое время)", "m30LateWarn": "⚠️ Подача задним числом (прошло 2+ дн.). Укажите причину.", "m30LateRs1": "Загруженность", "m30LateRs2": "Задержка", "m30LateRs3": "Пропуск", "m30SelfLbl": "Заявитель (Я)", "m30SelAll": "Выбрать всех", "m30SelNone": "Снять выбор", "m30HistCancelNote": "Можно отменить до переноса в Excel", "rstMenuBtn": "Выход из отпуска (TLF33)", "rstBannerTitle": "📄 Выходите на работу после длительного отпуска?", "rstBannerBtn": "Заявление (TLF33)", "rstModalTitle": "Заявление о выходе (TLF33)", "rstFlowNote": "📋 2 этапа: Бригадир → HR. После одобрения статус изменится на [Работает].", "rstPosLbl": "Должность", "rstPhoneLbl": "Телефон *", "rstRetDateLbl": "Дата выхода *", "rstLeavePeriodLbl": "Период прошлого отпуска (необяз.)", "rstReasonLbl": "Причина *", "rstRs1": "Выздоровление", "rstRs2": "Отпуск по уходу", "rstRs3": "Декрет", "rstRs4": "Личные дела", "rstRs5": "Другое", "rstDocsLbl": "Документы (Фото или PDF)", "rstDocMed": "Справка врача", "rstDocEtc": "Другой документ", "rstUploadBtn": "Прикрепить фото / PDF", "rstNoFile": "Файл не выбран (необяз. · PDF ≤ 1.5MB)", "rstRemoveFile": "Удалить", "rstHandoverWho": "Передача дел кому (необяз.)", "rstHandoverNote": "Детали передачи (необяз.)", "rstSignLbl": "Подпись заявителя *", "rstSignPh": "Распишитесь здесь", "rstSubmitBtn": "Отправить заявление"}, "kk": {"nfEtc": "Басқа", "logoutBtn": "Шығу", "logoutAcctBtn": "Шығу (басқа қызметкер)", "previewBtn": "Алдын ала", "previewTitle": "Құжат үлгісі", "printPdfBtn": "Басып шығару / PDF", "closeBtn": "Жабу", "m30TypeLbl": "Тамақтану (әдепкі: Түскі ас 30 мин)", "m30Lunch": "Түскі ас 30 мин", "m30LunchSub": "Әдепкі (30 мин үзіліс)", "m30Dinner": "Кешкі ас 30 мин", "m30DinnerSub": "Қысқартылған кешкі ас", "m30DateLbl": "Күні (кез келген уақытта)", "m30LateWarn": "⚠️ 2 күннен асты. Себебін жазыңыз.", "m30LateRs1": "Қарбалас", "m30LateRs2": "Кеш хабар", "m30LateRs3": "Қалып кеткен", "m30SelfLbl": "Өтініш беруші (Өзім)", "m30SelAll": "Барлығын таңдау", "m30SelNone": "Алып тастау", "m30HistCancelNote": "Excel-ге дейін бас тартуға болады", "rstMenuBtn": "Жұмысқа оралу (TLF33)", "rstBannerTitle": "📄 Демалыстан кейін жұмысқа ораласыз ба?", "rstBannerBtn": "Өтініш (TLF33)", "rstModalTitle": "Жұмысқа оралу өтініші (TLF33)", "rstFlowNote": "📋 2 кезең: Бригадир → HR. Расталған соң күйі [Жұмыс істейді] болып ауысады.", "rstPosLbl": "Лауазым", "rstPhoneLbl": "Телефон *", "rstRetDateLbl": "Қайта шығу күні *", "rstLeavePeriodLbl": "Бұрынғы демалыс кезеңі (қаласаңыз)", "rstReasonLbl": "Себебі *", "rstRs1": "Сауығу", "rstRs2": "Бала күтімі", "rstRs3": "Жүктілік", "rstRs4": "Жеке шаруа", "rstRs5": "Басқа", "rstDocsLbl": "Құжаттар (Фото немесе PDF)", "rstDocMed": "Дәрігер анықтамасы", "rstDocEtc": "Басқа құжат", "rstUploadBtn": "Фото / PDF тіркеу", "rstNoFile": "Файл жоқ (PDF ≤ 1.5MB)", "rstRemoveFile": "Өшіру", "rstHandoverWho": "Қабылдаушы (қаласаңыз)", "rstHandoverNote": "Тапсыру жазбасы (қаласаңыз)", "rstSignLbl": "Қолтаңба *", "rstSignPh": "Осы жерге қол қойыңыз", "rstSubmitBtn": "Өтінішті жіберу"}};
+const _T4_V79 = {"ko": {"logoutConfirm": "현재 [{nm}] 계정에서 로그아웃할까요?\n(다른 직원이 로그인할 수 있도록 저장된 정보가 해제됩니다.)", "loggedOutToast": "로그아웃되었습니다.", "stOnLeave": "휴직 중", "stRetiring": "퇴사예정", "mgrGrantOnly": "발생 총 갯수 · 본사관리", "fixedTotLbl": "확정 총연차", "originLbl": "원산지 표시", "previewDraftBadge": "제출 전 미리보기", "previewDraftNote": "💡 제출 시 아래와 같은 공식 A4 양식으로 저장되며, 반장 확인·인사총무팀 승인 후 인쇄/PDF 출력할 수 있습니다.", "previewSavedBadge": "양식 미리보기", "previewSavedNote": "아래 양식과 동일한 형태로 인쇄 또는 PDF 저장됩니다.", "previewPdfSave": "PDF 저장", "previewPdfCopy": "PDF 사본", "m30HomePillHr": "총무 · 팀별 일괄신청", "m30HomePillLeader": "반장 · 우리반 일괄신청", "m30HomePillSelf": "서명 없음 · 3초 신청", "m30BannerHr": "🛡️ <b>인사총무팀(관리자) 모드:</b> 팀을 선택하면 팀원이 표시됩니다. 클릭해서 한 번에 일괄 신청하세요.", "m30BannerLeader": "👷 <b>반장 일괄 신청 ({depts}):</b> 팀원을 클릭해 서명 없이 <b>{mt}</b>으로 신청하세요.", "m30BannerSelf": "기본 식사시간 1시간 대신 <b>30분만 사용</b>할 때 신청하세요. 서명 없이 바로 접수됩니다.", "m30PickTeamPh": "-- 팀(부서)을 먼저 선택하세요 --", "m30PickTeamLbl": "신청할 팀(부서) 선택 *", "m30LeaderTeamLbl": "담당 반 선택", "m30NeedTeam": "팀을 선택하면 팀원 이름이 표시됩니다", "m30NeedTeamBody": "위에서 팀(부서)을 먼저 선택해 주세요.", "m30TeamTitle": "{team} 팀원 ({n}명) · {sel}명 선택됨", "m30NoMembers": "등록된 팀원이 없습니다.", "m30DoneChip": "신청완료", "m30SelChip": "선택됨", "m30NotYet": "미신청", "m30AlreadyDone": "✓ 신청 완료됨", "m30PickEmp": "직원을 선택해 주세요", "m30BtnPickMembers": "팀원을 클릭해 선택해 주세요", "m30BtnBulk": "{mt} · 선택한 {n}명 일괄 신청하기", "m30BtnBulkEmpty": "{mt} 일괄 신청하기", "m30BtnAlready": "{dt} {mt} 이미 신청됨", "m30BtnSelf": "{dt} {mt} 신청하기 (서명 없음)", "m30HistTeam": "{team} 최근 식사 30분 내역", "m30HistAll": "전체 최근 식사 30분 내역", "m30HistSelf": "내 최근 식사 30분 신청 내역", "m30HistEmpty": "신청 내역이 없습니다.", "m30LateRs1Val": "현장 작업 바쁨(사후 누락)", "m30LateRs2Val": "반장님 취합 전달 지연", "m30LateRs3Val": "근태 확인 중 누락 발견", "m30LatePh": "사후 신청 사유를 입력해 주세요 (필수)", "m30ErrLate": "이틀(2일) 이상 지난 날짜입니다. 사후 신청 사유를 입력해 주세요.", "m30ErrTeam": "팀(부서)을 먼저 선택해 주세요.", "m30ErrMembers": "신청할 팀원을 클릭해 선택해 주세요.", "m30ErrEmp": "직원 정보를 확인해 주세요.", "m30Cancelled": "식사 30분 신청이 취소되었습니다.", "m30ExcelDone": "엑셀반영됨", "m30AfterBadge": "사후", "rstPosPh": "예: 사원 / 태림", "rstLeavePeriodPh": "예: 2026-09-01 ~ 2026-11-30", "rstReasonPh": "복직 사유를 입력해 주세요", "rstEtcPh": "기타서류명 (해당 시 입력)", "rstHandoverWhoPh": "해당 시 입력", "rstHandoverNotePh": "해당 시 입력", "rstFileImgOk": "✓ 사진 첨부 완료 ({kb}KB)", "rstFilePdfOk": "✓ PDF 첨부 완료 · {name} ({kb}KB)", "rstPdfTooBig": "PDF 용량이 1.5MB를 초과했습니다. 휴대폰 사진으로 찍어 첨부하거나 용량을 줄여주세요.", "rstOpenPdf": "PDF 열기", "rstErrNameDate": "성명과 복직 예정일을 입력해 주세요.", "rstErrReason": "복직 사유를 입력해 주세요.", "rstErrSign": "하단 서명란에 자필 서명을 해 주세요.", "rstSubmitted": "복직원이 정상 접수되었습니다! 반장님 확인 후 인사총무팀 승인이 진행됩니다.", "rstCardBadge": "복직원 (TLF33)", "rstCardSub": "복직예정일 {dt} · {rs}", "rstApprovedAuto": "복직승인완료", "notiCats": {"필독": "필독", "안내": "안내", "위생안전": "위생안전", "인사·급여": "인사·급여", "기타": "기타"}}, "en": {"logoutConfirm": "Log out from [{nm}]?\n(Saved info on this phone will be cleared.)", "loggedOutToast": "Logged out.", "stOnLeave": "On Leave", "stRetiring": "Leaving Soon", "mgrGrantOnly": "Annual Grant · HQ Managed", "fixedTotLbl": "Fixed Total", "originLbl": "Origin", "previewDraftBadge": "Draft Preview", "previewDraftNote": "💡 This is how your official A4 form will look once submitted. After approval, you can print or save it as PDF.", "previewSavedBadge": "Form Preview", "previewSavedNote": "You can print or save this form as PDF below.", "previewPdfSave": "Save PDF", "previewPdfCopy": "PDF Copy", "m30HomePillHr": "HR · Team Batch", "m30HomePillLeader": "Leader · Team Batch", "m30HomePillSelf": "No Sign · Quick", "m30BannerHr": "🛡️ <b>HR Admin Mode:</b> Select a team and tap members to submit in batch.", "m30BannerLeader": "👷 <b>Leader Batch ({depts}):</b> Tap members to apply <b>{mt}</b> without signature.", "m30BannerSelf": "Apply when taking a <b>30-min meal break</b> instead of 1 hour. No signature required.", "m30PickTeamPh": "-- Select a team first --", "m30PickTeamLbl": "Select Team *", "m30LeaderTeamLbl": "Your Team", "m30NeedTeam": "Select a team to view members", "m30NeedTeamBody": "Please choose a team above first.", "m30TeamTitle": "{team} ({n}) · {sel} selected", "m30NoMembers": "No team members found.", "m30DoneChip": "Applied", "m30SelChip": "Selected", "m30NotYet": "Not applied", "m30AlreadyDone": "✓ Already applied", "m30PickEmp": "Select an employee", "m30BtnPickMembers": "Tap members to select", "m30BtnBulk": "Apply {mt} for {n} selected", "m30BtnBulkEmpty": "Apply {mt} in Batch", "m30BtnAlready": "{dt} {mt} already applied", "m30BtnSelf": "Apply {dt} {mt} (No Sign)", "m30HistTeam": "{team} Recent 30m Meals", "m30HistAll": "All Recent 30m Meals", "m30HistSelf": "My Recent 30m Meals", "m30HistEmpty": "No applications yet.", "m30LateRs1Val": "Busy shift", "m30LateRs2Val": "Late team report", "m30LateRs3Val": "Missed entry", "m30LatePh": "Enter reason (required)", "m30ErrLate": "Date is 2+ days ago. Please enter a reason.", "m30ErrTeam": "Select a team first.", "m30ErrMembers": "Tap at least one member.", "m30ErrEmp": "Please check employee info.", "m30Cancelled": "30-min meal request cancelled.", "m30ExcelDone": "Synced", "m30AfterBadge": "Late", "rstPosPh": "e.g. Staff", "rstLeavePeriodPh": "e.g. 2026-09-01 ~ 2026-11-30", "rstReasonPh": "Enter reason for return", "rstEtcPh": "Other doc name (if any)", "rstHandoverWhoPh": "Optional", "rstHandoverNotePh": "Optional", "rstFileImgOk": "✓ Photo attached ({kb}KB)", "rstFilePdfOk": "✓ PDF attached · {name} ({kb}KB)", "rstPdfTooBig": "PDF exceeds 1.5MB. Please take a photo instead or compress the PDF.", "rstOpenPdf": "Open PDF", "rstErrNameDate": "Please enter name and return date.", "rstErrReason": "Please enter reason.", "rstErrSign": "Please sign in the box below.", "rstSubmitted": "Reinstatement submitted! Pending Leader & HR approval.", "rstCardBadge": "Reinstatement (TLF33)", "rstCardSub": "Return {dt} · {rs}", "rstApprovedAuto": "Approved", "notiCats": {"필독": "Must Read", "안내": "Info", "위생안전": "Safety", "인사·급여": "HR/Pay", "기타": "Other"}}, "ne": {"logoutConfirm": "[{nm}] बाट लगआउट गर्ने हो?\n(यस फोनमा बचत भएको जानकारी हट्नेछ।)", "loggedOutToast": "लगआउट भयो।", "stOnLeave": "बिदामा", "stRetiring": "छोड्दै", "mgrGrantOnly": "जम्मा बिदा · मुख्यालय", "fixedTotLbl": "निश्चित जम्मा बिदा", "originLbl": "उत्पत्ति", "previewDraftBadge": "मस्यौदा पूर्वावलोकन", "previewDraftNote": "💡 पेश गरेपछि तलको आधिकारिक A4 फारम जस्तै बन्नेछ। स्वीकृत पछि PDF बचत गर्न सकिन्छ।", "previewSavedBadge": "फारम पूर्वावलोकन", "previewSavedNote": "तलको फारम जस्तै प्रिन्ट वा PDF बचत हुनेछ।", "previewPdfSave": "PDF बचत", "previewPdfCopy": "PDF प्रतिलिपि", "m30HomePillHr": "HR · टिम एकमुष्ट", "m30HomePillLeader": "लिडर · एकमुष्ट", "m30HomePillSelf": "हस्ताक्षर बिना", "m30BannerHr": "🛡️ <b>HR मोड:</b> टिम छानेर एकैपटक आवेदन दिनुहोस्।", "m30BannerLeader": "👷 <b>लिडर मोड ({depts}):</b> टिम सदस्य छानेर <b>{mt}</b> आवेदन दिनुहोस्।", "m30BannerSelf": "१ घण्टाको सट्टा <b>३० मिनेट खाना</b> लिँदा आवेदन दिनुहोस्। हस्ताक्षर पर्दैन।", "m30PickTeamPh": "-- पहिले टिम छान्नुहोस् --", "m30PickTeamLbl": "टिम छान्नुहोस् *", "m30LeaderTeamLbl": "आफ्नो टिम", "m30NeedTeam": "टिम छानेपछि नाम देखिनेछ", "m30NeedTeamBody": "पहिले माथिबाट टिम छान्नुहोस्।", "m30TeamTitle": "{team} ({n} जना) · {sel} छानियो", "m30NoMembers": "सदस्य भेटिएन।", "m30DoneChip": "दर्ता भयो", "m30SelChip": "छानियो", "m30NotYet": "दर्ता छैन", "m30AlreadyDone": "✓ दर्ता भइसक्यो", "m30PickEmp": "कर्मचारी छान्नुहोस्", "m30BtnPickMembers": "सदस्य छान्नुहोस्", "m30BtnBulk": "{mt} · {n} जना एकमुष्ट आवेदन", "m30BtnBulkEmpty": "{mt} एकमुष्ट आवेदन", "m30BtnAlready": "{dt} {mt} दर्ता भइसक्यो", "m30BtnSelf": "{dt} {mt} आवेदन दिनुहोस्", "m30HistTeam": "{team} हालैको विवरण", "m30HistAll": "सबै हालैको विवरण", "m30HistSelf": "मेरो हालैको विवरण", "m30HistEmpty": "कुनै आवेदन छैन।", "m30LateRs1Val": "काम व्यस्त", "m30LateRs2Val": "ढिला जानकारी", "m30LateRs3Val": "छुटेको थियो", "m30LatePh": "कारण लेख्नुहोस् (अनिवार्य)", "m30ErrLate": "२ दिनभन्दा पुरानो मिति हो। कारण लेख्नुहोस्।", "m30ErrTeam": "पहिले टिम छान्नुहोस्।", "m30ErrMembers": "कम्तिमा १ सदस्य छान्नुहोस्।", "m30ErrEmp": "कर्मचारी विवरण जाँच गर्नुहोस्।", "m30Cancelled": "आवेदन रद्द गरियो।", "m30ExcelDone": "दर्ता", "m30AfterBadge": "ढिला", "rstPosPh": "पद", "rstLeavePeriodPh": "उदा: 2026-09-01 ~ 2026-11-30", "rstReasonPh": "कारण लेख्नुहोस्", "rstEtcPh": "अन्य कागजातको नाम", "rstHandoverWhoPh": "ऐच्छिक", "rstHandoverNotePh": "ऐच्छिक", "rstFileImgOk": "✓ फोटो संलग्न ({kb}KB)", "rstFilePdfOk": "✓ PDF संलग्न · {name} ({kb}KB)", "rstPdfTooBig": "PDF 1.5MB भन्दा ठूलो छ। फोटो खिचेर हाल्नुहोस्।", "rstOpenPdf": "PDF खोल्नुहोस्", "rstErrNameDate": "नाम र मिति भर्नुहोस्।", "rstErrReason": "कारण लेख्नुहोस्।", "rstErrSign": "तल हस्ताक्षर गर्नुहोस्।", "rstSubmitted": "पुनर्बहाली निवेदन दर्ता भयो! लिडर र HR स्वीकृतिको पर्खाइमा छ।", "rstCardBadge": "पुनर्बहाली (TLF33)", "rstCardSub": "फर्कने मिति {dt} · {rs}", "rstApprovedAuto": "स्वीकृत", "notiCats": {"필독": "जरूरी", "안내": "जानकारी", "위생안전": "सुरक्षा", "인사·급여": "HR/तलब", "기타": "अन्य"}}, "vi": {"logoutConfirm": "Đăng xuất khỏi tài khoản [{nm}]?\n(Thông tin lưu trên máy này sẽ bị xóa.)", "loggedOutToast": "Đã đăng xuất.", "stOnLeave": "Tạm nghỉ", "stRetiring": "Sắp nghỉ", "mgrGrantOnly": "Tổng phép · Quản lý HQ", "fixedTotLbl": "Tổng phép cố định", "originLbl": "Xuất xứ", "previewDraftBadge": "Xem trước bản nháp", "previewDraftNote": "💡 Sau khi nộp, đơn sẽ hiển thị đúng mẫu A4 bên dưới. Có thể in/lưu PDF sau khi duyệt.", "previewSavedBadge": "Xem trước biểu mẫu", "previewSavedNote": "Bạn có thể in hoặc lưu PDF đúng theo mẫu này.", "previewPdfSave": "Lưu PDF", "previewPdfCopy": "Bản sao PDF", "m30HomePillHr": "HR · Cả tổ", "m30HomePillLeader": "Tổ trưởng · Cả tổ", "m30HomePillSelf": "Không ký · 3 giây", "m30BannerHr": "🛡️ <b>Chế độ HR:</b> Chọn tổ rồi chạm tên để đăng ký hàng loạt.", "m30BannerLeader": "👷 <b>Tổ trưởng ({depts}):</b> Chạm chọn thành viên để đăng ký <b>{mt}</b>.", "m30BannerSelf": "Đăng ký khi ăn <b>30 phút</b> thay vì 1 giờ. Không cần chữ ký.", "m30PickTeamPh": "-- Chọn bộ phận trước --", "m30PickTeamLbl": "Chọn bộ phận *", "m30LeaderTeamLbl": "Tổ phụ trách", "m30NeedTeam": "Chọn tổ để hiện danh sách", "m30NeedTeamBody": "Vui lòng chọn tổ ở trên trước.", "m30TeamTitle": "{team} ({n} người) · đã chọn {sel}", "m30NoMembers": "Chưa có thành viên.", "m30DoneChip": "Đã nộp", "m30SelChip": "Đã chọn", "m30NotYet": "Chưa nộp", "m30AlreadyDone": "✓ Đã đăng ký", "m30PickEmp": "Vui lòng chọn tên", "m30BtnPickMembers": "Chạm chọn thành viên", "m30BtnBulk": "Đăng ký {mt} cho {n} người", "m30BtnBulkEmpty": "Đăng ký hàng loạt {mt}", "m30BtnAlready": "{dt} {mt} đã đăng ký", "m30BtnSelf": "Đăng ký {dt} {mt} (Không ký)", "m30HistTeam": "Lịch sử 30p của {team}", "m30HistAll": "Tất cả lịch sử 30p", "m30HistSelf": "Lịch sử 30p của tôi", "m30HistEmpty": "Chưa có dữ liệu.", "m30LateRs1Val": "Việc gấp tại xưởng", "m30LateRs2Val": "Báo cáo muộn", "m30LateRs3Val": "Bỏ sót chấm công", "m30LatePh": "Nhập lý do bổ sung (bắt buộc)", "m30ErrLate": "Quá 2 ngày. Vui lòng nhập lý do.", "m30ErrTeam": "Hãy chọn bộ phận trước.", "m30ErrMembers": "Chạm chọn ít nhất 1 người.", "m30ErrEmp": "Kiểm tra thông tin nhân viên.", "m30Cancelled": "Đã hủy đăng ký ăn 30 phút.", "m30ExcelDone": "Đã vào Excel", "m30AfterBadge": "Bổ sung", "rstPosPh": "VD: Nhân viên", "rstLeavePeriodPh": "VD: 2026-09-01 ~ 2026-11-30", "rstReasonPh": "Nhập lý do quay lại", "rstEtcPh": "Tên giấy tờ khác", "rstHandoverWhoPh": "Tùy chọn", "rstHandoverNotePh": "Tùy chọn", "rstFileImgOk": "✓ Đã đính kèm ảnh ({kb}KB)", "rstFilePdfOk": "✓ Đã đính kèm PDF · {name} ({kb}KB)", "rstPdfTooBig": "Tệp PDF vượt quá 1.5MB. Hãy chụp ảnh hoặc nén nhỏ lại.", "rstOpenPdf": "Mở PDF", "rstErrNameDate": "Vui lòng chọn tên và ngày trở lại.", "rstErrReason": "Vui lòng nhập lý do.", "rstErrSign": "Vui lòng ký tên bên dưới.", "rstSubmitted": "Đã nộp đơn đi làm lại! Chờ tổ trưởng và HR duyệt.", "rstCardBadge": "Đi làm lại (TLF33)", "rstCardSub": "Ngày trở lại {dt} · {rs}", "rstApprovedAuto": "Đã duyệt", "notiCats": {"필독": "Quan trọng", "안내": "Thông báo", "위생안전": "An toàn", "인사·급여": "Nhân sự", "기타": "Khác"}}, "th": {"logoutConfirm": "ต้องการออกจากระบบบัญชี [{nm}] หรือไม่?\n(ข้อมูลที่จำไว้ในเครื่องนี้จะถูกลบ)", "loggedOutToast": "ออกจากระบบแล้ว", "stOnLeave": "พักงาน", "stRetiring": "เตรียมลาออก", "mgrGrantOnly": "วันลาทั้งหมด · สำนักงานใหญ่", "fixedTotLbl": "วันลาสุทธิ", "originLbl": "แหล่งที่มา", "previewDraftBadge": "ตัวอย่างก่อนส่ง", "previewDraftNote": "💡 เมื่อส่งคำขอแล้วเอกสาร A4 จะแสดงดังด้านล่าง หลังอนุมัติสามารถพิมพ์หรือบันทึก PDF ได้", "previewSavedBadge": "ตัวอย่างเอกสาร", "previewSavedNote": "สามารถพิมพ์หรือบันทึก PDF ตามรูปแบบด้านล่างได้", "previewPdfSave": "บันทึก PDF", "previewPdfCopy": "สำเนา PDF", "m30HomePillHr": "HR · เลือกทั้งทีม", "m30HomePillLeader": "หัวหน้า · ทั้งทีม", "m30HomePillSelf": "ไม่ต้องเซ็น", "m30BannerHr": "🛡️ <b>โหมด HR:</b> เลือกแผนกแล้วแตะชื่อเพื่อยื่นพร้อมกัน", "m30BannerLeader": "👷 <b>หัวหน้า ({depts}):</b> แตะเลือกพนักงานเพื่อขอ <b>{mt}</b>", "m30BannerSelf": "ยื่นเมื่อพักอาหาร <b>30 นาที</b> แทน 1 ชม. ไม่ต้องเซ็นชื่อ", "m30PickTeamPh": "-- เลือกแผนกก่อน --", "m30PickTeamLbl": "เลือกแผนก *", "m30LeaderTeamLbl": "แผนกที่ดูแล", "m30NeedTeam": "เลือกแผนกเพื่อดูรายชื่อ", "m30NeedTeamBody": "กรุณาเลือกแผนกด้านบนก่อน", "m30TeamTitle": "{team} ({n} คน) · เลือกแล้ว {sel}", "m30NoMembers": "ไม่พบรายชื่อ", "m30DoneChip": "ยื่นแล้ว", "m30SelChip": "เลือกแล้ว", "m30NotYet": "ยังไม่ยื่น", "m30AlreadyDone": "✓ ยื่นแล้ว", "m30PickEmp": "กรุณาเลือกพนักงาน", "m30BtnPickMembers": "แตะเพื่อเลือกสมาชิก", "m30BtnBulk": "ยื่น {mt} ({n} คน)", "m30BtnBulkEmpty": "ยื่นกลุ่ม {mt}", "m30BtnAlready": "{dt} {mt} ยื่นไปแล้ว", "m30BtnSelf": "ยื่น {dt} {mt} (ไม่ต้องเซ็น)", "m30HistTeam": "ประวัติ 30 นาทีของ {team}", "m30HistAll": "ประวัติทั้งหมด", "m30HistSelf": "ประวัติของฉัน", "m30HistEmpty": "ยังไม่มีรายการ", "m30LateRs1Val": "งานเร่ง", "m30LateRs2Val": "ส่งข้อมูลช้า", "m30LateRs3Val": "ตกหล่น", "m30LatePh": "ระบุเหตุผล (จำเป็น)", "m30ErrLate": "ย้อนหลังเกิน 2 วัน กรุณาระบุเหตุผล", "m30ErrTeam": "กรุณาเลือกแผนกก่อน", "m30ErrMembers": "เลือกอย่างน้อย 1 คน", "m30ErrEmp": "ตรวจสอบข้อมูลพนักงาน", "m30Cancelled": "ยกเลิกคำขอเรียบร้อยแล้ว", "m30ExcelDone": "ลง Excel แล้ว", "m30AfterBadge": "ย้อนหลัง", "rstPosPh": "เช่น พนักงาน", "rstLeavePeriodPh": "เช่น 2026-09-01 ~ 2026-11-30", "rstReasonPh": "ระบุเหตุผล", "rstEtcPh": "ชื่อเอกสารอื่น", "rstHandoverWhoPh": "ถ้ามี", "rstHandoverNotePh": "ถ้ามี", "rstFileImgOk": "✓ แนบรูปแล้ว ({kb}KB)", "rstFilePdfOk": "✓ แนบ PDF แล้ว · {name} ({kb}KB)", "rstPdfTooBig": "ไฟล์ PDF เกิน 1.5MB กรุณาถ่ายรูปแนบแทน", "rstOpenPdf": "เปิด PDF", "rstErrNameDate": "กรุณาเลือกชื่อและวันที่", "rstErrReason": "กรุณาระบุเหตุผล", "rstErrSign": "กรุณาเซ็นชื่อด้านล่าง", "rstSubmitted": "ส่งใบกลับเข้าทำงานแล้ว! รอหัวหน้าและ HR อนุมัติ", "rstCardBadge": "ใบกลับทำงาน (TLF33)", "rstCardSub": "กลับวันที่ {dt} · {rs}", "rstApprovedAuto": "อนุมัติแล้ว", "notiCats": {"필독": "สำคัญ", "안내": "ประกาศ", "위생안전": "ความปลอดภัย", "인사·급여": "บุคคล", "기타": "อื่นๆ"}}, "ru": {"logoutConfirm": "Выйти из профиля [{nm}]?\n(Сохранённые данные на этом телефоне будут удалены.)", "loggedOutToast": "Вы вышли из системы.", "stOnLeave": "В отпуске", "stRetiring": "Увольняется", "mgrGrantOnly": "Всего дней · Головной офис", "fixedTotLbl": "Итого дней", "originLbl": "Происхождение", "previewDraftBadge": "Черновик", "previewDraftNote": "💡 Так будет выглядеть официальный бланк A4 после отправки. После одобрения доступна печать/PDF.", "previewSavedBadge": "Предпросмотр", "previewSavedNote": "Ниже можно распечатать или сохранить документ в PDF.", "previewPdfSave": "Скачать PDF", "previewPdfCopy": "Копия PDF", "m30HomePillHr": "HR · Группой", "m30HomePillLeader": "Бригадир · Группой", "m30HomePillSelf": "Без подписи", "m30BannerHr": "🛡️ <b>Режим HR:</b> выберите отдел и отметьте сотрудников.", "m30BannerLeader": "👷 <b>Бригадир ({depts}):</b> отметьте сотрудников для <b>{mt}</b>.", "m30BannerSelf": "Если обед сокращён до <b>30 минут</b> вместо 1 часа. Подпись не нужна.", "m30PickTeamPh": "-- Сначала выберите отдел --", "m30PickTeamLbl": "Выберите отдел *", "m30LeaderTeamLbl": "Ваш отдел", "m30NeedTeam": "Выберите отдел для списка", "m30NeedTeamBody": "Сначала выберите отдел выше.", "m30TeamTitle": "{team} ({n} чел.) · выбрано {sel}", "m30NoMembers": "Нет сотрудников.", "m30DoneChip": "Подано", "m30SelChip": "Выбрано", "m30NotYet": "Не подано", "m30AlreadyDone": "✓ Уже подано", "m30PickEmp": "Выберите сотрудника", "m30BtnPickMembers": "Выберите сотрудников", "m30BtnBulk": "Подать {mt} ({n} чел.)", "m30BtnBulkEmpty": "Подать {mt} группой", "m30BtnAlready": "{dt} {mt} уже подано", "m30BtnSelf": "Подать {dt} {mt} (без подписи)", "m30HistTeam": "История {team}", "m30HistAll": "Вся история 30м", "m30HistSelf": "Моя история 30м", "m30HistEmpty": "Заявок нет.", "m30LateRs1Val": "Загруженность на линии", "m30LateRs2Val": "Поздний отчёт", "m30LateRs3Val": "Пропуск", "m30LatePh": "Укажите причину (обяз.)", "m30ErrLate": "Прошло 2+ дня. Укажите причину.", "m30ErrTeam": "Выберите отдел.", "m30ErrMembers": "Выберите хотя бы 1 человека.", "m30ErrEmp": "Проверьте данные.", "m30Cancelled": "Заявка отменена.", "m30ExcelDone": "В Excel", "m30AfterBadge": "Поздно", "rstPosPh": "Напр.: Сотрудник", "rstLeavePeriodPh": "Напр.: 2026-09-01 ~ 2026-11-30", "rstReasonPh": "Укажите причину", "rstEtcPh": "Название документа", "rstHandoverWhoPh": "Необязательно", "rstHandoverNotePh": "Необязательно", "rstFileImgOk": "✓ Фото прикреплено ({kb}KB)", "rstFilePdfOk": "✓ PDF прикреплён · {name} ({kb}KB)", "rstPdfTooBig": "PDF больше 1.5MB. Сделайте фото документа.", "rstOpenPdf": "Открыть PDF", "rstErrNameDate": "Выберите имя и дату.", "rstErrReason": "Укажите причину.", "rstErrSign": "Поставьте подпись ниже.", "rstSubmitted": "Заявление отправлено! Ожидает одобрения бригадира и HR.", "rstCardBadge": "Выход на работу (TLF33)", "rstCardSub": "Выход {dt} · {rs}", "rstApprovedAuto": "Одобрено", "notiCats": {"필독": "Важно", "안내": "Инфо", "위생안전": "ТБ", "인사·급여": "Кадры", "기타": "Другое"}}, "kk": {"logoutConfirm": "[{nm}] аккаунтынан шығасыз ба?\n(Осы телефондағы сақталған деректер өшеді.)", "loggedOutToast": "Жүйеден шықтыңыз.", "stOnLeave": "Демалыста", "stRetiring": "Кететін", "mgrGrantOnly": "Жалпы демалыс · Бас кеңсе", "fixedTotLbl": "Бекітілген демалыс", "originLbl": "Шығу тегі", "previewDraftBadge": "Алдын ала үлгі", "previewDraftNote": "💡 Жіберген соң төмендегідей ресми A4 бланк сақталады.", "previewSavedBadge": "Үлгі көрінісі", "previewSavedNote": "Төмендегі түрде басып шығаруға немесе PDF сақтауға болады.", "previewPdfSave": "PDF сақтау", "previewPdfCopy": "PDF көшірме", "m30HomePillHr": "HR · Топпен", "m30HomePillLeader": "Бригадир · Топпен", "m30HomePillSelf": "Қолсыз", "m30BannerHr": "🛡️ <b>HR режимі:</b> бөлімді таңдап белгілеңіз.", "m30BannerLeader": "👷 <b>Бригадир ({depts}):</b> мүшелерді белгілеп <b>{mt}</b> беріңіз.", "m30BannerSelf": "1 сағат орнына <b>30 минут</b> тамақтану үшін. Қолтаңба қажет емес.", "m30PickTeamPh": "-- Бөлімді таңдаңыз --", "m30PickTeamLbl": "Бөлім *", "m30LeaderTeamLbl": "Сіздің бөлім", "m30NeedTeam": "Тізім үшін бөлімді таңдаңыз", "m30NeedTeamBody": "Алдымен жоғарыдан бөлімді таңдаңыз.", "m30TeamTitle": "{team} ({n} адам) · {sel} таңдалды", "m30NoMembers": "Қызметкерлер жоқ.", "m30DoneChip": "Берілді", "m30SelChip": "Таңдалды", "m30NotYet": "Берілмеген", "m30AlreadyDone": "✓ Берілген", "m30PickEmp": "Қызметкерді таңдаңыз", "m30BtnPickMembers": "Мүшелерді таңдаңыз", "m30BtnBulk": "{mt} ({n} адам)", "m30BtnBulkEmpty": "{mt} топпен беру", "m30BtnAlready": "{dt} {mt} берілген", "m30BtnSelf": "{dt} {mt} беру", "m30HistTeam": "{team} тарихы", "m30HistAll": "Барлық тарих", "m30HistSelf": "Менің тарихым", "m30HistEmpty": "Өтінімдер жоқ.", "m30LateRs1Val": "Жұмыс қарбалас", "m30LateRs2Val": "Кеш хабарланды", "m30LateRs3Val": "Қалып қойған", "m30LatePh": "Себебін жазыңыз (міндетті)", "m30ErrLate": "2 күннен асты. Себебін жазыңыз.", "m30ErrTeam": "Бөлімді таңдаңыз.", "m30ErrMembers": "Кемінде 1 адам таңдаңыз.", "m30ErrEmp": "Деректерді тексеріңіз.", "m30Cancelled": "Өтінім жойылды.", "m30ExcelDone": "Excel-де", "m30AfterBadge": "Кеш", "rstPosPh": "Мыс: Қызметкер", "rstLeavePeriodPh": "Мыс: 2026-09-01 ~ 2026-11-30", "rstReasonPh": "Себебін жазыңыз", "rstEtcPh": "Құжат атауы", "rstHandoverWhoPh": "Қаласаңыз", "rstHandoverNotePh": "Қаласаңыз", "rstFileImgOk": "✓ Фото тіркелді ({kb}KB)", "rstFilePdfOk": "✓ PDF тіркелді · {name} ({kb}KB)", "rstPdfTooBig": "PDF 1.5MB-тан үлкен. Құжатты суретке түсіріп жіберіңіз.", "rstOpenPdf": "PDF ашу", "rstErrNameDate": "Аты-жөні мен күнін таңдаңыз.", "rstErrReason": "Себебін жазыңыз.", "rstErrSign": "Төменде қол қойыңыз.", "rstSubmitted": "Өтініш жіберілді! Бригадир мен HR растауын күтуде.", "rstCardBadge": "Жұмысқа оралу (TLF33)", "rstCardSub": "Шығу күні {dt} · {rs}", "rstApprovedAuto": "Расталды", "notiCats": {"필독": "Маңызды", "안내": "Ақпарат", "위생안전": "Қауіпсіздік", "인사·급여": "Кадр", "기타": "Басқа"}}};
+Object.keys(_I18N_V79).forEach(k => { if (I18N[k]) Object.assign(I18N[k], _I18N_V79[k]); });
+Object.keys(_T4_V79).forEach(k => { if (T4[k]) Object.assign(T4[k], _T4_V79[k]); });
+function trNotiCat_(cat) { const c = String(cat || '').trim(); const m = (T4[app.lang] && T4[app.lang].notiCats) || T4.ko.notiCats; return (m && m[c]) || c; }
+
 function L(key, vars) {
   const dict = T4[app.lang] || T4.ko;
   let str = dict[key] !== undefined ? dict[key] : (T4.ko[key] !== undefined ? T4.ko[key] : key);
@@ -5959,7 +6106,10 @@ function setLang(lang) {
   updateIdentityGuards();
   updateLeaveRangeUI();
   updateLastUniformHint();
+  if (typeof updateRstLangText_ === 'function') updateRstLangText_();
+  if (typeof renderMeal30UI === 'function') renderMeal30UI();
   renderAll();
+  if (typeof renderAllNoticesView === 'function') renderAllNoticesView();
   if (app.user) renderMyDash();
 }
 
@@ -6072,7 +6222,8 @@ async function ensureRequestSigs_(r) {
   if (!r || !app.apiUrl) return;
   const needSig = r.hasSig && !r.sig;
   const needRec = r.hasReceiptSig && !r.receiptSig;
-  if (!needSig && !needRec) return;
+  const needDoc = r.hasDocPhoto && !r.docPhoto;
+  if (!needSig && !needRec && !needDoc) return;
   try {
     const sep = app.apiUrl.includes('?') ? '&' : '?';
     const res = await fetch(`${app.apiUrl}${sep}action=GET_SIG&id=${encodeURIComponent(r.id)}`, { cache: 'no-store' });
@@ -6080,6 +6231,9 @@ async function ensureRequestSigs_(r) {
     if (j && j.ok) {
       if (j.sig) { r.sig = j.sig; r.hasSig = true; }
       if (j.receiptSig) { r.receiptSig = j.receiptSig; r.hasReceiptSig = true; }
+      if (j.docPhoto) { r.docPhoto = j.docPhoto; r.hasDocPhoto = true; }
+      if (j.docFileName) r.docFileName = j.docFileName;
+      if (j.docMime) r.docMime = j.docMime;
     }
   } catch (e) {}
 }
@@ -8034,7 +8188,7 @@ function onLeaveNameChange() {
   if (st.isMgrOnly) {
     remEl.textContent = `${fmtDays(st.totalDays)}${u}`;
     remEl.style.color = 'var(--primary)';
-    document.getElementById('lv-bal-sub').textContent = '(발생 총 갯수 · 본사관리)';
+    document.getElementById('lv-bal-sub').textContent = '(' + L('mgrGrantOnly') + ')';
   } else {
     remEl.textContent = fmtDays(st.remain) + u;
     remEl.style.color = st.remain < 0 ? 'var(--red)' : 'var(--primary)';
@@ -9079,13 +9233,16 @@ function updateBadges() {
   drTr.style.display = activeTr > 0 ? 'inline-block' : 'none'; drTr.textContent = activeTr;
 
   const dn = document.getElementById('dr-user-name'), ds = document.getElementById('dr-user-sub');
+  const drOut = document.getElementById('dr-logout-btn');
   if (app.user) {
     const st = getLeaveStats(app.user);
     dn.textContent = `${st.emp[1]} (${st.emp[2]})`;
-    ds.textContent = L('remLeaveSub', { d: fmtDays(st.remain) });
+    ds.textContent = st.isMgrOnly ? `${L('grant')} ${fmtDays(st.totalDays)}${L('unitD')} · ${L('mgrGrantOnly')}` : L('remLeaveSub', { d: fmtDays(st.remain) });
+    if (drOut) drOut.style.display = 'flex';
   } else {
     dn.textContent = L('signInLbl');
     ds.textContent = L('signInSub');
+    if (drOut) drOut.style.display = 'none';
   }
 }
 
@@ -9118,7 +9275,7 @@ function renderHomeNotices() {
         <div class="list-row-title">${esc(n.title)}</div>
         <div class="list-row-meta">
           ${n.pinned ? `<span class="badge b-blue">${L('pinned')}</span>` : ''}
-          <span>${esc(n.category)}</span>
+          <span>${esc(trNotiCat_(n.category))}</span>
           <span>·</span>
           <span>${esc((n.createdAt||'').slice(5,10))}</span>
         </div>
@@ -9146,7 +9303,7 @@ function renderAllNoticesView() {
         <div class="list-row-title">${esc(n.title)}</div>
         <div class="list-row-meta">
           ${n.pinned ? `<span class="badge b-blue">${L('pinned')}</span>` : ''}
-          <span>${esc(n.category)}</span><span>·</span><span>${esc(n.author||'HR')}</span><span>·</span><span>${esc((n.createdAt||'').slice(0,10))}</span>
+          <span>${esc(trNotiCat_(n.category))}</span><span>·</span><span>${esc(n.author||'HR')}</span><span>·</span><span>${esc((n.createdAt||'').slice(0,10))}</span>
         </div>
       </div>
       <i data-lucide="chevron-right" class="row-chev"></i>
@@ -9172,14 +9329,15 @@ function renderHome() {
   if (app.user) {
     const st = getLeaveStats(app.user), u = L('unitD');
     gr.textContent = app.lang==='ko' ? `${app.user}님, ${mood.ko}` : `${mood[app.lang]||mood.en}, ${app.user}`;
-    rp.innerHTML = `<button type="button" class="glass-pill-btn tap tap-light" onclick="goMyLeave()"><span>${L('leaveShort')} ${fmtDays(st.remain)}${u}</span><i data-lucide="chevron-right"></i></button>`;
+    const rpLeaveTxt = st.isMgrOnly ? `${L('grant')} ${fmtDays(st.totalDays)}${u}` : `${L('leaveShort')} ${fmtDays(st.remain)}${u}`;
+    rp.innerHTML = `<div style="display:inline-flex; align-items:center; gap:5px;"><button type="button" class="glass-pill-btn tap tap-light" onclick="goMyLeave()"><span>${rpLeaveTxt}</span><i data-lucide="chevron-right"></i></button><button type="button" class="glass-logout-btn tap tap-light" onclick="confirmLogoutMy_()" title="${esc(I18N[app.lang].logoutBtn)}"><i data-lucide="log-out"></i><span>${esc(I18N[app.lang].logoutBtn)}</span></button></div>`;
     const empSt = String(st.emp[8] || '재직').trim();
     const stTagHtml = empSt === '휴직'
-      ? `<span class="badge b-purple" style="margin-left:6px; vertical-align:middle;">휴직 중</span>`
-      : (empSt === '퇴사예정' ? `<span class="badge b-amber" style="margin-left:6px; vertical-align:middle;">퇴사예정</span>` : '');
+      ? `<span class="badge b-purple" style="margin-left:6px; vertical-align:middle;">${esc(L('stOnLeave'))}</span>`
+      : (empSt === '퇴사예정' ? `<span class="badge b-amber" style="margin-left:6px; vertical-align:middle;">${esc(L('stRetiring'))}</span>` : '');
     if (stTagHtml) gr.innerHTML = esc(gr.textContent) + stTagHtml;
-    if (String(st.emp[4] || '').trim() === '관리직') {
-      tw.innerHTML = `<div class="glass-inset" style="display:flex; align-items:center; justify-content:space-between; gap:10px;"><div><div style="font-size:13px; font-weight:800; color:#fff;">${esc(st.emp[2])} · ${esc(I18N[app.lang].mgrNoticeTitle)}</div><div style="font-size:11.5px; color:#E0F2FE; margin-top:2px;">${L('grant')} ${fmtDays(st.totalDays)}${u} · ${L('remain')} <b>${fmtDays(st.remain)}${u}</b></div></div><button type="button" class="glass-pill-btn tap tap-light" onclick="goMyLeave()"><span>${esc(I18N[app.lang].mgrGoLeaveBtn)}</span><i data-lucide="chevron-right"></i></button></div>`;
+    if (st.isMgrOnly) {
+      tw.innerHTML = `<div class="glass-inset" style="display:flex; align-items:center; justify-content:space-between; gap:10px;"><div><div style="font-size:13px; font-weight:800; color:#fff;">${esc(st.emp[2])} · ${esc(I18N[app.lang].mgrNoticeTitle)}</div><div style="font-size:11.5px; color:#E0F2FE; margin-top:2px;">${L('grant')} <b>${fmtDays(st.totalDays)}${u}</b> (${esc(L('mgrGrantOnly'))})</div></div><button type="button" class="glass-pill-btn tap tap-light" onclick="goMyLeave()"><span>${esc(I18N[app.lang].mgrGoLeaveBtn)}</span><i data-lucide="chevron-right"></i></button></div>`;
     } else {
       const tm = computeTeamMetrics(st.emp[2], app.user);
       tw.innerHTML = buildTeamCardHTML(tm, true);
@@ -9337,7 +9495,7 @@ function cleanNoticeText_(txt) {
 function openNotice(id) {
   const n = app.data.notices.find(x=>x.id===id); if (!n) return;
   document.getElementById('mn-title').textContent = n.title;
-  document.getElementById('mn-meta').innerHTML = `${n.pinned?`<span class="badge b-blue">${L('pinned')}</span>`:''}<span class="badge b-gray">${esc(n.category)}</span><span>${esc(n.author||'HR')}</span><span>·</span><span>${esc(n.createdAt)}</span>`;
+  document.getElementById('mn-meta').innerHTML = `${n.pinned?`<span class="badge b-blue">${L('pinned')}</span>`:''}<span class="badge b-gray">${esc(trNotiCat_(n.category))}</span><span>${esc(n.author||'HR')}</span><span>·</span><span>${esc(n.createdAt)}</span>`;
   const imgs = getNoticeImages_(n);
   const bodyText = imgs.length ? cleanNoticeText_(n.content) : (n.content || '');
   const imgsHtml = imgs.length
@@ -9434,12 +9592,12 @@ function renderStatusList() {
     const r = entry.item;
     const isLv = r.kind==='LEAVE', isCert = r.kind==='CERT', isRst = r.kind==='REINSTATE';
     const bdg = isRst
-      ? `<span class="badge b-purple">복직원 (TLF33)</span>`
+      ? `<span class="badge b-purple">${esc(L('rstCardBadge'))}</span>`
       : (isCert
         ? `<span class="badge b-teal">${esc(r.leaveType||'재직증명서')}</span>`
         : (isLv ? `<span class="badge ${r.leaveType==='반반차'?'b-teal':'b-blue'}">${esc(r.leaveType)}</span>` : `<span class="badge b-purple">${L('uniform')}</span>`));
     const sub = isRst
-      ? `복직예정일 ${esc(r.date||'-')} · ${esc(r.reason||'복직 신청')}`
+      ? L('rstCardSub', { dt: esc(r.date||'-'), rs: esc(r.reason||'-') })
       : (isCert
         ? `${esc(r.reason||'제출용')} · 신청일 ${esc(r.date||'')}`
         : (isLv
@@ -9478,8 +9636,8 @@ function renderStatusList() {
         <div class="step-track"><div class="st-pill done">${r.proxy && isLv ? L('stProxy') : L('stApplied')}</div><div class="st-pill ${s2Cls}">${s2Txt}</div><div class="st-pill ${s3Cls}">${s3Txt}</div></div>
         <div class="req-foot">
           ${(!isRej && ((isCert && !r.adminOk) || (!isCert && !r.leaderOk && !r.adminOk))) ? `<button type="button" class="btn btn-sm tap" style="background:var(--red-soft);color:var(--red);" onclick="cancelMyRequest('${esc(r.id)}')">${esc(I18N[app.lang].cancelBtn)}</button>` : ''}
-          ${isCert ? (r.adminOk && !isRej && isMine ? `<button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="printCertPdf('${esc(r.id)}')">PDF 저장</button>` : '') : (needPostSig ? `<button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openLeavePostSigModal('${esc(r.id)}')">${esc(I18N[app.lang].postSigBtn)}</button>` : sigBtnHtml)}
-          ${!isCert && isMine ? `<button type="button" class="btn btn-soft btn-sm tap" onclick="printMyReqCopyPdf('${esc(r.id)}')">PDF 사본</button>` : ''}
+          ${isCert ? (r.adminOk && !isRej && isMine ? `<button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="previewExistingRequest_('${esc(r.id)}')">${esc(L('previewPdfSave'))}</button>` : '') : (needPostSig ? `<button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openLeavePostSigModal('${esc(r.id)}')">${esc(I18N[app.lang].postSigBtn)}</button>` : sigBtnHtml)}
+          ${isMine ? `<button type="button" class="btn btn-soft btn-sm tap" onclick="previewExistingRequest_('${esc(r.id)}')"><i data-lucide="file-search" style="width:13px;height:13px;"></i><span>${esc(I18N[app.lang].previewBtn)}</span></button>` : ''}
           ${!isLv && !isCert && !isRej && !r.receiptOk ? `<button type="button" class="btn ${r.adminOk?'btn-green':'btn-soft'} btn-sm tap tap-light" onclick="openReceiptModal('${esc(r.id)}')">${esc(I18N[app.lang].recTitle)}</button>` : ''}
         </div>
       </div>
@@ -9620,15 +9778,25 @@ function verifyMyLogin() {
   if (window.lucide) lucide.createIcons();
 }
 
-function logoutMy() {
+async function confirmLogoutMy_() {
+  if (!app.user) return;
+  const ok = await appConfirm_(L('logoutConfirm', { nm: app.user }), { title: I18N[app.lang].logoutBtn || '로그아웃', danger: true, okText: I18N[app.lang].logoutBtn || '로그아웃' });
+  if (ok) logoutMy(true);
+}
+function logoutMy(notify = false) {
   app.user = null; app.selectedDay = null; app.statusFilter = 'ALL';
   localStorage.removeItem(KEY_REMEMBER);
   localStorage.removeItem(KEY_LIVE_CACHE);
+  const pwEl = document.getElementById('my-pw'); if (pwEl) pwEl.value = '';
+  const lvQ = document.getElementById('lv-emp-search'); if (lvQ) lvQ.value = '';
+  const unQ = document.getElementById('uni-emp-search'); if (unQ) unQ.value = '';
   document.getElementById('my-dash-content').style.display='none';
   document.getElementById('my-login-card').style.display='block';
   applyMyPageTheme('view-my');
-  updateDemoHint(); renderHome(); updateBadges();
+  updateDemoHint(); renderHome(); renderStatusList(); updateBadges(); updateIdentityGuards();
+  if (typeof renderMeal30UI === 'function') renderMeal30UI();
   if (window.lucide) lucide.createIcons();
+  if (notify) showToast(L('loggedOutToast'));
 }
 
 function openPwModal() {
@@ -11027,7 +11195,7 @@ function renderMealsModalBody_() {
       </div>
     `;
   }).join('') + (app.data.mealMeta && app.data.mealMeta.origin
-    ? `<div style="margin-top:10px; padding:9px 12px; border-radius:11px; background:var(--bg); border:1px solid var(--line); font-size:11.5px; color:var(--ink-3); font-weight:600; line-height:1.5;">🌾 <b>원산지 표시:</b> ${esc(app.data.mealMeta.origin)}</div>`
+    ? `<div style="margin-top:10px; padding:9px 12px; border-radius:11px; background:var(--bg); border:1px solid var(--line); font-size:11.5px; color:var(--ink-3); font-weight:600; line-height:1.5;">🌾 <b>${esc(L('originLbl'))}:</b> ${esc(app.data.mealMeta.origin)}</div>`
     : '');
   if (window.lucide) lucide.createIcons();
 }
@@ -11155,9 +11323,9 @@ function renderMeal30UI() {
   const roleInfo = getMeal30UserRole_();
   const homePill = document.getElementById('home-m30-role-pill');
   if (homePill) {
-    if (roleInfo.role === 'hr') homePill.textContent = '총무 · 팀별 일괄신청';
-    else if (roleInfo.role === 'leader') homePill.textContent = '반장 · 우리반 일괄신청';
-    else homePill.textContent = '서명 없음 · 3초 신청';
+    if (roleInfo.role === 'hr') homePill.textContent = L('m30HomePillHr');
+    else if (roleInfo.role === 'leader') homePill.textContent = L('m30HomePillLeader');
+    else homePill.textContent = L('m30HomePillSelf');
   }
 
   const form = document.getElementById('form-meal30');
@@ -11167,8 +11335,9 @@ function renderMeal30UI() {
     const inp = document.getElementById('m30-date');
     if (inp && !inp.value) inp.value = m30State.date;
   }
+  const rIn = document.getElementById('m30-reason');
+  if (rIn) rIn.placeholder = L('m30LatePh');
 
-  // Late check (2+ days passed -> show & require reason)
   const diffDays = getMeal30DateDiffDays_(m30State.date);
   const isLate = diffDays >= 2;
   const lateBox = document.getElementById('m30-late-box');
@@ -11184,7 +11353,7 @@ function renderMeal30UI() {
   const pWrap = document.getElementById('m30-personal-wrap');
   const tWrap = document.getElementById('m30-team-wrap');
   const submitBtn = document.getElementById('btn-submit-m30');
-  const mtLabel = m30State.mealType === '저녁30분' ? '🌙 저녁 30분' : '☀️ 점심 30분';
+  const mtLabel = m30State.mealType === '저녁30분' ? ('🌙 ' + I18N[app.lang].m30Dinner) : ('☀️ ' + I18N[app.lang].m30Lunch);
 
   if (roleInfo.role === 'leader' || roleInfo.role === 'hr') {
     pWrap.style.display = 'none';
@@ -11192,17 +11361,17 @@ function renderMeal30UI() {
     const selWrap = document.getElementById('m30-team-sel-wrap');
     const selEl = document.getElementById('m30-team-sel');
     if (roleInfo.role === 'hr') {
-      banner.innerHTML = '🛡️ <b>인사총무팀(관리자) 모드:</b> 아래에서 팀을 선택하면 팀원 이름이 모두 표시됩니다. 클릭해서 한 번에 일괄 신청하세요.';
+      banner.innerHTML = L('m30BannerHr');
       selWrap.style.display = 'flex';
-      document.getElementById('m30-team-sel-label').textContent = '신청할 팀(부서) 선택 *';
+      document.getElementById('m30-team-sel-label').textContent = L('m30PickTeamLbl');
       const curVal = m30State.selectedTeam;
-      selEl.innerHTML = '<option value="">-- 팀(부서)을 먼저 선택하세요 --</option>' + roleInfo.depts.map(d => `<option value="${esc(d)}" ${d===curVal?'selected':''}>${esc(d)}</option>`).join('');
+      selEl.innerHTML = `<option value="">${esc(L('m30PickTeamPh'))}</option>` + roleInfo.depts.map(d => `<option value="${esc(d)}" ${d===curVal?'selected':''}>${esc(d)}</option>`).join('');
     } else {
-      banner.innerHTML = `👷 <b>반장 일괄 신청 (${esc(roleInfo.depts.join(' · '))}):</b> 우리 반 팀원을 클릭해 서명 없이 한 번에 <b>${mtLabel}</b>으로 신청하세요.`;
+      banner.innerHTML = L('m30BannerLeader', { depts: esc(roleInfo.depts.join(' · ')), mt: mtLabel });
       if (!m30State.selectedTeam || !roleInfo.depts.includes(m30State.selectedTeam)) m30State.selectedTeam = roleInfo.depts[0] || '';
       if (roleInfo.depts.length > 1) {
         selWrap.style.display = 'flex';
-        document.getElementById('m30-team-sel-label').textContent = '담당 반 선택';
+        document.getElementById('m30-team-sel-label').textContent = L('m30LeaderTeamLbl');
         selEl.innerHTML = roleInfo.depts.map(d => `<option value="${esc(d)}" ${d===m30State.selectedTeam?'selected':''}>${esc(d)}</option>`).join('');
       } else {
         selWrap.style.display = 'none';
@@ -11213,16 +11382,15 @@ function renderMeal30UI() {
     const grid = document.getElementById('m30-member-grid');
     const titleEl = document.getElementById('m30-team-title');
     if (!team) {
-      titleEl.textContent = '팀을 선택하면 팀원 이름이 표시됩니다';
-      grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:26px 10px; font-size:13px; color:var(--ink-3); font-weight:700;">위에서 팀(부서)을 먼저 선택해 주세요.</div>';
-      submitBtn.textContent = `${mtLabel} 일괄 신청하기`;
+      titleEl.textContent = L('m30NeedTeam');
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:26px 10px; font-size:13px; color:var(--ink-3); font-weight:700;">${esc(L('m30NeedTeamBody'))}</div>`;
+      submitBtn.textContent = L('m30BtnBulkEmpty', { mt: mtLabel });
       submitBtn.disabled = true;
     } else {
       const members = (app.data.employees || []).filter(e => e[2] === team);
-      // Clean stale selections
       m30State.selectedNames.forEach(nm => { if (doneMap[nm] || !members.some(e => e[1] === nm)) m30State.selectedNames.delete(nm); });
       const selCnt = m30State.selectedNames.size;
-      titleEl.textContent = `${team} 팀원 (${members.length}명) · ${selCnt}명 선택됨`;
+      titleEl.textContent = L('m30TeamTitle', { team, n: members.length, sel: selCnt });
       grid.innerHTML = members.length ? members.map(e => {
         const nm = e[1];
         const isDone = Boolean(doneMap[nm]);
@@ -11230,18 +11398,17 @@ function renderMeal30UI() {
         return `
           <button type="button" class="m30-tile tap ${isDone ? 'done' : (isSel ? 'sel' : '')}" ${isDone ? 'disabled' : `onclick="toggleMeal30Member('${esc(nm)}')"`}>
             <span class="nm">${isDone ? '✓ ' : (isSel ? '● ' : '')}${esc(nm)}</span>
-            <span class="sub">${isDone ? '신청완료' : (isSel ? '선택됨' : esc(e[3] || team))}</span>
+            <span class="sub">${isDone ? esc(L('m30DoneChip')) : (isSel ? esc(L('m30SelChip')) : esc(e[3] || team))}</span>
           </button>
         `;
-      }).join('') : '<div style="grid-column:1/-1; text-align:center; padding:20px; color:var(--ink-3);">등록된 팀원이 없습니다.</div>';
+      }).join('') : `<div style="grid-column:1/-1; text-align:center; padding:20px; color:var(--ink-3);">${esc(L('m30NoMembers'))}</div>`;
       submitBtn.disabled = selCnt === 0;
-      submitBtn.textContent = selCnt > 0 ? `${mtLabel} · 선택한 ${selCnt}명 일괄 신청하기` : `팀원을 클릭해 선택해 주세요`;
+      submitBtn.textContent = selCnt > 0 ? L('m30BtnBulk', { mt: mtLabel, n: selCnt }) : L('m30BtnPickMembers');
     }
   } else {
-    // Personal or Guest
     tWrap.style.display = 'none';
     pWrap.style.display = 'block';
-    banner.innerHTML = `기본 식사시간 1시간 대신 <b>30분만 사용</b>할 때 신청하세요. 서명 없이 바로 접수됩니다.`;
+    banner.innerHTML = L('m30BannerSelf');
     const gPick = document.getElementById('m30-guest-pick');
     const sCard = document.getElementById('m30-self-card');
     let targetName = '', targetDept = '';
@@ -11263,47 +11430,44 @@ function renderMeal30UI() {
       targetDept = dSel?.value || '';
       targetName = nSel?.value || '';
     }
-    document.getElementById('m30-self-label').textContent = targetName ? `${targetDept} · ${targetName}` : '직원을 선택해 주세요';
+    document.getElementById('m30-self-label').textContent = targetName ? `${targetDept} · ${targetName}` : L('m30PickEmp');
     const already = targetName && doneMap[targetName];
     document.getElementById('m30-self-status').innerHTML = already
-      ? '<span class="badge b-green">✓ 신청 완료됨</span>'
-      : '<span class="badge b-gray">미신청</span>';
+      ? `<span class="badge b-green">${esc(L('m30AlreadyDone'))}</span>`
+      : `<span class="badge b-gray">${esc(L('m30NotYet'))}</span>`;
     submitBtn.disabled = Boolean(!targetName || already);
-    submitBtn.textContent = already ? `${m30State.date} ${mtLabel} 이미 신청됨` : `${m30State.date} ${mtLabel} 신청하기 (서명 없음)`;
+    submitBtn.textContent = already ? L('m30BtnAlready', { dt: m30State.date, mt: mtLabel }) : L('m30BtnSelf', { dt: m30State.date, mt: mtLabel });
   }
 
-  // Render Recent History
   const histEl = document.getElementById('m30-hist-list');
   const histTitle = document.getElementById('m30-hist-title');
   let hist = [];
   if (roleInfo.role === 'hr') {
     hist = m30State.selectedTeam ? listAll.filter(x => x.dept === m30State.selectedTeam) : listAll;
-    histTitle.textContent = m30State.selectedTeam ? `${m30State.selectedTeam} 최근 식사 30분 내역` : '전체 최근 식사 30분 내역';
+    histTitle.textContent = m30State.selectedTeam ? L('m30HistTeam', { team: m30State.selectedTeam }) : L('m30HistAll');
   } else if (roleInfo.role === 'leader') {
     hist = listAll.filter(x => roleInfo.depts.includes(x.dept));
-    histTitle.textContent = `${m30State.selectedTeam || '우리 반'} 최근 식사 30분 내역`;
+    histTitle.textContent = L('m30HistTeam', { team: m30State.selectedTeam || '-' });
   } else {
     const myNm = roleInfo.emp ? roleInfo.emp[1] : (document.getElementById('m30-name')?.value || '');
     hist = listAll.filter(x => x.name === myNm);
-    histTitle.textContent = '내 최근 식사 30분 신청 내역';
+    histTitle.textContent = L('m30HistSelf');
   }
   hist = hist.slice(0, 15);
   histEl.innerHTML = hist.length ? hist.map(x => `
     <div class="m30-hist-row">
       <div style="min-width:0;">
         <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-          <span class="badge ${x.mealType==='저녁30분'?'b-purple':'b-amber'}">${x.mealType==='저녁30분'?'🌙 저녁 30분':'☀️ 점심 30분'}</span>
+          <span class="badge ${x.mealType==='저녁30분'?'b-purple':'b-amber'}">${x.mealType==='저녁30분' ? esc('🌙 '+I18N[app.lang].m30Dinner) : esc('☀️ '+I18N[app.lang].m30Lunch)}</span>
           <b>${esc(x.date)}</b>
           <span>${esc(x.name)}</span>
-          ${x.excelDone ? '<span class="badge b-green">반영완료</span>' : ''}
+          ${x.excelDone ? `<span class="badge b-green">${esc(L('m30ExcelDone'))}</span>` : ''}
         </div>
-        <div style="font-size:11.5px; color:var(--ink-3); margin-top:2px;">
-          ${x.reason ? `사유: ${esc(x.reason)} · ` : ''}신청: ${esc(x.submittedBy || x.name)}
-        </div>
+        ${x.reason ? `<div style="font-size:11.5px; color:var(--amber); font-weight:700; margin-top:3px;">${esc(L('m30AfterBadge'))}: ${esc(x.reason)}</div>` : ''}
       </div>
-      ${!x.excelDone ? `<button type="button" class="nf-chip tap" style="color:var(--red); border-color:#FECACA; font-size:11.5px; padding:4px 9px; flex-shrink:0;" onclick="cancelMeal30('${esc(x.id)}')">취소</button>` : ''}
+      ${x.excelDone ? '' : `<button type="button" class="btn btn-ghost btn-sm tap" style="padding:5px 9px; font-size:11.5px; color:var(--red);" onclick="cancelMeal30('${esc(x.id)}')">${esc(I18N[app.lang].cancelBtn)}</button>`}
     </div>
-  `).join('') : '<div style="text-align:center; padding:18px 8px; font-size:12.5px; color:var(--ink-3);">신청 내역이 없습니다.</div>';
+  `).join('') : `<div style="text-align:center; padding:18px; color:var(--ink-3); font-size:12.5px;">${esc(L('m30HistEmpty'))}</div>`;
 }
 
 async function submitMeal30() {
@@ -11312,7 +11476,7 @@ async function submitMeal30() {
   const reasonEl = document.getElementById('m30-reason');
   const reason = (diffDays >= 2) ? String(reasonEl?.value || '').trim() : '';
   if (diffDays >= 2 && !reason) {
-    showToast('이틀(2일) 이상 지난 날짜입니다. 사후 신청 사유를 입력해 주세요.');
+    showToast(L('m30ErrLate'));
     if (reasonEl) reasonEl.focus();
     return;
   }
@@ -11322,15 +11486,15 @@ async function submitMeal30() {
   let submittedBy = '';
   if (roleInfo.role === 'leader' || roleInfo.role === 'hr') {
     const team = m30State.selectedTeam;
-    if (!team) { showToast('팀(부서)을 먼저 선택해 주세요.'); return; }
+    if (!team) { showToast(L('m30ErrTeam')); return; }
     targets = (app.data.employees || []).filter(e => e[2] === team && m30State.selectedNames.has(e[1]));
-    if (!targets.length) { showToast('신청할 팀원을 클릭해 선택해 주세요.'); return; }
+    if (!targets.length) { showToast(L('m30ErrMembers')); return; }
     const actorNm = roleInfo.emp ? roleInfo.emp[1] : String(app.user || '').trim();
     submittedBy = roleInfo.role === 'hr' ? `인사총무팀(${actorNm})` : `반장(${actorNm})`;
   } else {
     const nm = roleInfo.emp ? roleInfo.emp[1] : (document.getElementById('m30-name')?.value || '');
     const emp = (app.data.employees || []).find(e => e[1] === nm);
-    if (!emp) { showToast('직원 정보를 확인해 주세요.'); return; }
+    if (!emp) { showToast(L('m30ErrEmp')); return; }
     targets = [emp];
     submittedBy = emp[1];
   }
@@ -11346,42 +11510,28 @@ async function submitMeal30() {
     const exists = app.data.meal30s.some(x => x.date === date && x.name === emp[1] && x.mealType === m30State.mealType);
     if (exists) return;
     items.push({
-      id: `M30-${ymd}-${String(Date.now()).slice(-4)}${i}`,
-      createdAt,
-      date,
-      dept: emp[2] || '',
-      code: emp[0] || '',
-      name: emp[1],
-      mealType: m30State.mealType,
-      reason,
-      submittedBy,
-      excelDone: false,
-      excelAt: ''
+      id: `M30-${ymd}-${Date.now().toString().slice(-4)}${String(i).padStart(2, '0')}`,
+      createdAt, date,
+      dept: emp[2] || '', code: emp[0] || '', name: emp[1],
+      mealType: m30State.mealType, reason, submittedBy, excelDone: false, excelAt: ''
     });
   });
 
   if (!items.length) {
-    showToast('이미 신청된 인원입니다.');
     renderMeal30UI();
+    showToast(L('dupToast'));
     return;
   }
 
-  items.slice().reverse().forEach(it => app.data.meal30s.unshift(it));
-  m30State.selectedNames.clear();
-  if (reasonEl) reasonEl.value = '';
+  app.data.meal30s = items.concat(app.data.meal30s);
   saveMeal30Local_();
+  m30State.selectedNames.clear();
+  if (reasonEl && diffDays >= 2) reasonEl.value = '';
   renderMeal30UI();
 
-  const res = await postToServer({ action: 'SUBMIT_MEAL30_BATCH', items });
-  if (res && res.ok && Array.isArray(res.created)) {
-    res.created.forEach(c => {
-      const hit = app.data.meal30s.find(x => x.id === c.clientId);
-      if (hit && c.id) hit.id = c.id;
-    });
-    saveMeal30Local_();
-  }
-  const mtLabel = m30State.mealType === '저녁30분' ? '저녁 30분' : '점심 30분';
-  showToast(`${items.length}명 ${mtLabel} (${date}) 신청 완료!`);
+  const mtNm = m30State.mealType === '저녁30분' ? I18N[app.lang].m30Dinner : I18N[app.lang].m30Lunch;
+  showSuccessBurst_(mtNm, `${items.length}${L('unitPpl')}`);
+  await postToServer({ action: 'SUBMIT_MEAL30_BATCH', items });
 }
 
 async function cancelMeal30(id) {
@@ -11389,13 +11539,60 @@ async function cancelMeal30(id) {
   saveMeal30Local_();
   renderMeal30UI();
   await postToServer({ action: 'DELETE_MEAL30', id });
-  showToast('식사 30분 신청이 취소되었습니다.');
+  showToast(L('m30Cancelled'));
 }
 
-
-// ==================== v7.8: REINSTATE APPLICATION ENGINE (복직원 TLF33) ====================
+// ==================== v7.9: REINSTATE (사진+PDF · 7개국어) + IN-APP A4 PREVIEW ENGINE ====================
 let _rstPhotoData = '';
+let _rstFileName = '';
+let _rstFileMime = '';
 let _rstSigCtx = null, _rstSigDrawing = false, _rstSigHasStroke = false;
+let _dpvLastPrintTitle = 'TAELIM_HR_DOC';
+let _dpvLastPrintHtml = '';
+
+function dataUrlToBlobUrl_(dataUrl) {
+  try {
+    const arr = String(dataUrl || '').split(',');
+    const mimeMatch = arr[0].match(/:(.*?);/);
+    const mime = mimeMatch ? mimeMatch[1] : 'application/pdf';
+    const bstr = atob(arr[1] || '');
+    let n = bstr.length;
+    const u8arr = new Uint8Array(n);
+    while (n--) u8arr[n] = bstr.charCodeAt(n);
+    return URL.createObjectURL(new Blob([u8arr], { type: mime }));
+  } catch (e) {
+    return '';
+  }
+}
+
+function openPdfDataUrl_(dataUrl, fileName) {
+  if (!dataUrl) return;
+  const blobUrl = dataUrlToBlobUrl_(dataUrl);
+  if (!blobUrl) { showToast('PDF 열기 실패'); return; }
+  const w = window.open(blobUrl, '_blank');
+  if (!w) {
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = fileName || 'attachment.pdf';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => a.remove(), 300);
+  }
+}
+
+function updateRstLangText_() {
+  const m = [
+    ['rst-pos', 'rstPosPh'],
+    ['rst-leave-period', 'rstLeavePeriodPh'],
+    ['rst-reason', 'rstReasonPh'],
+    ['rst-etc-doc', 'rstEtcPh'],
+    ['rst-handover-who', 'rstHandoverWhoPh'],
+    ['rst-handover-note', 'rstHandoverNotePh']
+  ];
+  m.forEach(([id, k]) => { const el = document.getElementById(id); if (el) el.placeholder = L(k); });
+  const stEl = document.getElementById('rst-photo-status');
+  if (stEl && !_rstPhotoData) stEl.textContent = I18N[app.lang].rstNoFile;
+}
 
 function initRstSigPad_() {
   const cv = document.getElementById('rst-sig-canvas');
@@ -11457,13 +11654,21 @@ function clearRstSigPad_() {
   if (ph) ph.style.display = 'flex';
 }
 
-function openReinstateModal() {
+function clearRstAttachment_() {
   _rstPhotoData = '';
+  _rstFileName = '';
+  _rstFileMime = '';
   const stEl = document.getElementById('rst-photo-status');
   const pvEl = document.getElementById('rst-photo-preview');
-  if (stEl) stEl.textContent = '첨부된 사진 없음 (선택)';
+  const clrBtn = document.getElementById('rst-file-clear-btn');
+  if (stEl) stEl.textContent = I18N[app.lang].rstNoFile;
   if (pvEl) { pvEl.style.display = 'none'; pvEl.innerHTML = ''; }
+  if (clrBtn) clrBtn.style.display = 'none';
+}
 
+function openReinstateModal() {
+  clearRstAttachment_();
+  updateRstLangText_();
   const depts = [];
   (app.data.employees || []).forEach(e => { if (e[2] && !depts.includes(e[2])) depts.push(e[2]); });
   const dSel = document.getElementById('rst-dept');
@@ -11486,7 +11691,7 @@ function onRstDeptChange_() {
   const nSel = document.getElementById('rst-name');
   if (!nSel) return;
   const list = (app.data.employees || []).filter(e => !dept || e[2] === dept);
-  nSel.innerHTML = list.map(e => `<option value="${esc(e[1])}">${esc(e[1])}${String(e[8]||'')==='휴직'?' (휴직)':''}</option>`).join('');
+  nSel.innerHTML = list.map(e => `<option value="${esc(e[1])}">${esc(e[1])}${String(e[8]||'')==='휴직' ? ' ('+esc(L('stOnLeave'))+')' : ''}</option>`).join('');
   if (app.user && list.some(e => e[1] === app.user)) nSel.value = app.user;
   onRstNameChange_();
 }
@@ -11504,26 +11709,58 @@ function onRstNameChange_() {
 function handleRstPhotoFile_(e) {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
+  const isPdf = (file.type === 'application/pdf') || /\.pdf$/i.test(file.name || '');
+  const stEl = document.getElementById('rst-photo-status');
+  const pvEl = document.getElementById('rst-photo-preview');
+  const clrBtn = document.getElementById('rst-file-clear-btn');
+
+  if (isPdf) {
+    if (file.size > 1572864) {
+      showToast(L('rstPdfTooBig'));
+      e.target.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      _rstPhotoData = String(ev.target.result || '');
+      _rstFileName = file.name || 'document.pdf';
+      _rstFileMime = 'application/pdf';
+      const kb = Math.max(1, Math.round(file.size / 1024));
+      if (stEl) stEl.textContent = L('rstFilePdfOk', { name: _rstFileName, kb });
+      if (clrBtn) clrBtn.style.display = 'inline-flex';
+      if (pvEl) {
+        pvEl.style.display = 'flex';
+        pvEl.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; padding:9px 12px; border-radius:10px; background:var(--surface); border:1px solid var(--line);';
+        pvEl.innerHTML = `<span style="font-size:12.5px; font-weight:700; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📄 ${esc(_rstFileName)} (${kb}KB)</span><button type="button" class="btn btn-soft btn-sm tap" style="padding:4px 9px; font-size:11.5px;" onclick="openPdfDataUrl_(_rstPhotoData, _rstFileName)">${esc(L('rstOpenPdf'))}</button>`;
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+    return;
+  }
+
   const reader = new FileReader();
   reader.onload = ev => {
     const img = new Image();
     img.onload = () => {
-      const maxW = 720;
+      const maxW = 960;
       const scale = Math.min(1, maxW / img.width);
       const cw = Math.round(img.width * scale);
       const ch = Math.round(img.height * scale);
       const c = document.createElement('canvas');
       c.width = cw; c.height = ch;
       c.getContext('2d').drawImage(img, 0, 0, cw, ch);
-      let dataUrl = c.toDataURL('image/jpeg', 0.62);
-      if (dataUrl.length > 46000) dataUrl = c.toDataURL('image/jpeg', 0.42);
+      let dataUrl = c.toDataURL('image/jpeg', 0.72);
+      if (dataUrl.length > 90000) dataUrl = c.toDataURL('image/jpeg', 0.5);
       _rstPhotoData = dataUrl;
-      const stEl = document.getElementById('rst-photo-status');
-      if (stEl) stEl.textContent = `✓ 사진 첨부 완료 (${Math.round(dataUrl.length/1024)}KB)`;
-      const pvEl = document.getElementById('rst-photo-preview');
+      _rstFileName = file.name || 'photo.jpg';
+      _rstFileMime = 'image/jpeg';
+      const kb = Math.max(1, Math.round((dataUrl.length * 0.75) / 1024));
+      if (stEl) stEl.textContent = L('rstFileImgOk', { kb });
+      if (clrBtn) clrBtn.style.display = 'inline-flex';
       if (pvEl) {
-        pvEl.style.display = 'block';
-        pvEl.innerHTML = `<img src="${dataUrl}" style="max-width:100%; max-height:140px; border-radius:10px; border:1px solid var(--line);">`;
+        pvEl.style.cssText = 'display:block; margin-top:8px;';
+        pvEl.innerHTML = `<img src="${dataUrl}" style="max-width:100%; max-height:150px; border-radius:10px; border:1px solid var(--line);">`;
       }
     };
     img.src = ev.target.result;
@@ -11532,67 +11769,459 @@ function handleRstPhotoFile_(e) {
   e.target.value = '';
 }
 
-function submitReinstateRequest_() {
+function collectReinstateFormDraft_() {
   const dept = document.getElementById('rst-dept')?.value || '';
   const name = document.getElementById('rst-name')?.value || '';
-  const date = document.getElementById('rst-date')?.value || '';
+  const date = document.getElementById('rst-date')?.value || todayIsoKst_(0);
   const reason = (document.getElementById('rst-reason')?.value || '').trim();
-  if (!name || !date) { showToast('성명과 복직 예정일을 입력해 주세요.'); return; }
-  if (!reason) { showToast('복직 사유를 입력해 주세요.'); return; }
-  if (!_rstSigHasStroke) { showToast('하단 서명란에 자필 서명을 해 주세요.'); return; }
-  if (!lockSubmit('rst', 'btn-submit-rst')) return;
-
   const emp = (app.data.employees || []).find(e => e[1] === name) || [];
   const docs = [];
   if (document.getElementById('rst-doc-med')?.checked) docs.push('의사소견서');
   if (document.getElementById('rst-doc-etc')?.checked) docs.push('기타서류');
-  const etcDoc = (document.getElementById('rst-etc-doc')?.value || '').trim();
-  const docMeta = {
-    pos: (document.getElementById('rst-pos')?.value || '').trim(),
-    birth: emp[6] || '',
-    phone: (document.getElementById('rst-phone')?.value || '').trim(),
-    leavePeriod: (document.getElementById('rst-leave-period')?.value || '').trim(),
-    docs,
-    etcDoc,
-    handoverPerson: (document.getElementById('rst-handover-who')?.value || '').trim(),
-    handoverNote: (document.getElementById('rst-handover-note')?.value || '').trim()
-  };
-
   const cv = document.getElementById('rst-sig-canvas');
-  const sig = cv ? cv.toDataURL('image/png') : '';
-  const at = nowStr();
-  const req = {
-    id: nextDocNo('RST', app.data.requests),
+  const sig = (_rstSigHasStroke && cv) ? cv.toDataURL('image/png') : '';
+  return {
+    id: '(제출 시 자동발급)',
     kind: 'REINSTATE',
-    createdAt: at,
+    createdAt: nowStr(),
     dept: dept || emp[2] || '',
     code: emp[0] || '',
     name,
     date,
     leaveType: '복직원',
-    timeSlot: '',
-    days: 0,
     reason,
     sig,
     hasSig: Boolean(sig),
     leaderOk: false,
-    leaderAt: '',
-    leaderBy: '',
     adminOk: false,
-    adminAt: '',
-    docMeta,
+    docMeta: {
+      pos: (document.getElementById('rst-pos')?.value || emp[3] || '').trim(),
+      birth: emp[6] || '',
+      phone: (document.getElementById('rst-phone')?.value || emp[10] || '').trim(),
+      leavePeriod: (document.getElementById('rst-leave-period')?.value || '').trim(),
+      docs,
+      etcDoc: (document.getElementById('rst-etc-doc')?.value || '').trim(),
+      handoverPerson: (document.getElementById('rst-handover-who')?.value || '').trim(),
+      handoverNote: (document.getElementById('rst-handover-note')?.value || '').trim(),
+      fileName: _rstFileName,
+      fileMime: _rstFileMime
+    },
     docPhoto: _rstPhotoData,
+    docFileName: _rstFileName,
+    docMime: _rstFileMime,
     hasDocPhoto: Boolean(_rstPhotoData)
   };
+}
+
+function submitReinstateRequest_() {
+  const draft = collectReinstateFormDraft_();
+  if (!draft.name || !draft.date) { showToast(L('rstErrNameDate')); return; }
+  if (!draft.reason) { showToast(L('rstErrReason')); return; }
+  if (!_rstSigHasStroke) { showToast(L('rstErrSign')); return; }
+  if (!lockSubmit('rst', 'btn-submit-rst')) return;
+
+  const req = Object.assign({}, draft, { id: nextDocNo('RST', app.data.requests) });
   app.data.requests.unshift(req);
   postToServer({ action: 'SUBMIT_REQUEST', request: req });
   closeModal('modal-reinstate');
   renderAll();
-  showToast('복직원이 정상 접수되었습니다! 반장님 확인 후 인사총무팀 승인이 진행됩니다.');
+  showSuccessBurst_(L('rstCardBadge'), req.name);
+  showToast(L('rstSubmitted'));
+}
+
+// ==================== A4 TEMPLATE BUILDERS (OPTION A IN-APP PREVIEW) ====================
+function fmtKrDateLine_(iso) {
+  const p = String(iso || '').slice(0, 10).split('-');
+  if (p.length === 3) return `${p[0]}년 ${p[1]}월 ${p[2]}일`;
+  return iso || '20  년   월   일';
+}
+
+function buildDocApprovalTable_(r) {
+  const ldHtml = r.leaderOk
+    ? `<span class="a4-stamp ok">${esc(r.leaderBy || '확인완료')}</span><br><span style="font-size:9px;color:#475569;">${esc((r.leaderAt||'').slice(5,16))}</span>`
+    : `<span class="a4-stamp wait">대기</span>`;
+  const admHtml = r.adminOk
+    ? `<span class="a4-stamp ok">승인완료</span><br><span style="font-size:9px;color:#475569;">${esc((r.adminAt||'').slice(5,16))}</span>`
+    : `<span class="a4-stamp wait">대기</span>`;
+  return `<table class="a4-apr-tbl"><tr><th>신청자</th><th>반장 확인</th><th>인사총무팀</th></tr><tr><td>${esc(r.name || '-')}</td><td>${ldHtml}</td><td>${admHtml}</td></tr></table>`;
+}
+
+function buildDocAttachmentHtml_(r) {
+  const data = r.docPhoto || '';
+  const fName = r.docFileName || (r.docMeta && r.docMeta.fileName) || '';
+  const mime = r.docMime || (r.docMeta && r.docMeta.fileMime) || '';
+  if (!data && !r.hasDocPhoto) return '';
+  if (!data && r.hasDocPhoto) {
+    return `<div class="a4-attach-card"><b>📎 첨부 증빙서류:</b> ${esc(fName || '첨부파일')} <span style="font-size:11px;color:#64748B;">(서버 보관됨 · 새로고침 후 재확인)</span></div>`;
+  }
+  const isPdf = mime === 'application/pdf' || data.indexOf('data:application/pdf') === 0;
+  if (isPdf) {
+    window._lastPreviewPdfUrl = data;
+    window._lastPreviewPdfName = fName || 'evidence.pdf';
+    return `<div class="a4-attach-card">
+      <div style="font-size:12px;font-weight:800;margin-bottom:6px;">[첨부 PDF] ${esc(fName || '의사소견서.pdf')}</div>
+      <button type="button" onclick="openPdfDataUrl_(window._lastPreviewPdfUrl, window._lastPreviewPdfName)" style="padding:7px 14px;border:none;border-radius:8px;background:#0168B7;color:#fff;font-size:12px;font-weight:800;cursor:pointer;">PDF 원본 열기 / 다운로드</button>
+    </div>`;
+  }
+  return `<div class="a4-attach-card">
+    <div style="font-size:11.5px;font-weight:800;">[첨부 증빙 사진] ${esc(fName || '의사소견서')}</div>
+    <img src="${data}" alt="증빙서류">
+  </div>`;
+}
+
+// Exact layout matching @복직원양식.xlsx (TLF33-인사총무팀-)
+function buildReinstateA4Html_(r, emp) {
+  const m = r.docMeta || {};
+  const docs = Array.isArray(m.docs) ? m.docs : [];
+  const hasMed = docs.some(d => d.includes('의사소견서'));
+  const hasEtc = docs.some(d => d.includes('기타'));
+  const rs = String(r.reason || '');
+  const c = kw => rs.includes(kw) ? '<span class="a4-badge-hi">■</span>' : '□';
+  const b6 = String(m.birth || (emp && emp[6]) || '');
+  const dobFmt = b6.length === 6 ? `${Number(b6.slice(0,2))>30?'19':'20'}${b6.slice(0,2)}.${b6.slice(2,4)}.${b6.slice(4,6)}` : (b6 || '-');
+  const sigHtml = (r.sig && r.sig.startsWith('data:image/'))
+    ? `<img src="${r.sig}" class="a4-sign-img" alt="서명">`
+    : (r.hasSig ? '<span class="a4-stamp ok">전자서명 완료</span>' : '<span class="a4-sign-blank">(인 · 서명란)</span>');
+
+  return `<div class="a4-sheet">
+    <div class="a4-doc-no">문서번호 : TLF33-인사총무팀-${esc(r.id || '')}</div>
+    <div class="a4-top-flex">
+      <div style="flex:1; min-width:180px;"><div class="a4-title">신 &nbsp; 청 &nbsp; 서</div></div>
+      ${buildDocApprovalTable_(r)}
+    </div>
+    <div class="a4-chk-strip">
+      <span>□ 휴가 [ □ 반차 &nbsp; □ 연차 ]</span>
+      <span>□ 유급휴가</span>
+      <span>□ 휴직원</span>
+      <span class="a4-badge-hi">■ 복직원</span>
+    </div>
+    <table class="a4-tbl">
+      <tr>
+        <th style="width:17%;">소 &nbsp; 속</th><td style="width:33%;">㈜태림에프웰 파주공장 (${esc(r.dept || '-')})</td>
+        <th style="width:17%;">직 &nbsp; 위</th><td style="width:33%;">${esc(m.pos || (emp && emp[3]) || '-')}</td>
+      </tr>
+      <tr>
+        <th>성 &nbsp; 명</th><td><b>${esc(r.name || '-')}</b></td>
+        <th>생년월일</th><td>${esc(dobFmt)}</td>
+      </tr>
+      <tr>
+        <th>연 락 처</th><td colspan="3">${esc(m.phone || (emp && emp[10]) || '-')}</td>
+      </tr>
+      <tr>
+        <th rowspan="3">기 &nbsp; 간</th>
+        <td colspan="3" style="color:#64748B;">① 휴 &nbsp; 가 : 20 &nbsp; 년 &nbsp; 월 &nbsp; 일 ~ 20 &nbsp; 년 &nbsp; 월 &nbsp; 일 ( &nbsp;&nbsp; 일) □ 오전 □ 오후</td>
+      </tr>
+      <tr>
+        <td colspan="3">② 휴직기간 : ${esc(m.leavePeriod || '20   년   월   일 ~ 20   년   월   일 (   일)')}</td>
+      </tr>
+      <tr>
+        <td colspan="3" style="background:#EFF6FF;"><b>③ 복 직 일 : <span class="a4-badge-hi">${esc(fmtKrDateLine_(r.date))}</span></b></td>
+      </tr>
+      <tr>
+        <th>사 &nbsp; 유</th>
+        <td colspan="3">
+          <div style="margin-bottom:4px;">□ 재택근무 &nbsp; ${c('건강')} 건강 &nbsp; ${c('육아휴직')} 육아휴직 &nbsp; ${c('출산휴가')} 출산휴가 &nbsp; □ 훈련(향훈,민방,교육)</div>
+          <div>${c('개인사정')} 개인사정 &nbsp; ${c('기타')} 기타 ( <b>${esc(rs || '-')}</b> )</div>
+        </td>
+      </tr>
+    </table>
+    <table class="a4-tbl">
+      <tr><th style="width:20%;">구 &nbsp; 분</th><th>제 출 문 서</th><th style="width:20%;">확 인 란</th></tr>
+      <tr><td style="text-align:center;color:#64748B;">② 휴 직</td><td style="color:#64748B;">□ 진단서 &nbsp;&nbsp; □ 기타서류 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )</td><td></td></tr>
+      <tr><td style="text-align:center;font-weight:800;">③ 복 직</td><td>${hasMed?'<span class="a4-badge-hi">■</span>':'□'} 의사소견서 &nbsp;&nbsp; ${hasEtc?'<span class="a4-badge-hi">■</span>':'□'} 기타서류 (${esc(m.etcDoc || '')})</td><td style="text-align:center;font-weight:700;">${r.hasDocPhoto ? '첨부됨' : (r.adminOk ? '확인' : '')}</td></tr>
+      <tr><td style="text-align:center;color:#64748B;">◈ 훈 련</td><td style="color:#64748B;">□ 교육수료증 &nbsp;&nbsp; □ 기타서류 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )</td><td></td></tr>
+      <tr>
+        <th rowspan="2">인수인계</th>
+        <td colspan="2">업무 인수자 : <b>${esc(m.handoverPerson || '-')}</b></td>
+      </tr>
+      <tr>
+        <td colspan="2" style="min-height:42px;">업무 인계사항 : ${esc(m.handoverNote || '-')}</td>
+      </tr>
+    </table>
+    <div class="a4-pledge">※ 위 본인은 위와 같은 사유로 &nbsp; □ 휴가 &nbsp; □ 휴직 &nbsp; <span class="a4-badge-hi">■ 복직</span><br>하고자 하오니 승인하여 주시기 바랍니다.</div>
+    <div class="a4-date-line">${esc(fmtKrDateLine_((r.createdAt || nowStr()).slice(0,10)))}</div>
+    <div class="a4-sign-line"><span>성명 : <b>${esc(r.name || '-')}</b></span>${sigHtml}</div>
+    <div class="a4-footer-co">㈜ 태 림 에 프 웰</div>
+    ${buildDocAttachmentHtml_(r)}
+  </div>`;
+}
+
+function buildLeaveA4Html_(r, emp) {
+  const tp = String(r.leaveType || '연차');
+  const isHalf = tp.includes('반차') && !tp.includes('반반차');
+  const sigHtml = (r.sig && r.sig.startsWith('data:image/'))
+    ? `<img src="${r.sig}" class="a4-sign-img" alt="서명">`
+    : (r.hasSig ? '<span class="a4-stamp ok">전자서명 완료</span>' : '<span class="a4-sign-blank">(서명란)</span>');
+  const lvSum = r.name ? getLeaveStats(r.name) : null;
+  const balTxt = (lvSum && !lvSum.isMgrOnly) ? ` (잔여 ${fmtDays(lvSum.remain)}일)` : '';
+  return `<div class="a4-sheet">
+    <div class="a4-doc-no">문서번호 : TLF33-인사총무팀-${esc(r.id || '')}</div>
+    <div class="a4-top-flex">
+      <div style="flex:1; min-width:180px;"><div class="a4-title">연차(휴가) 신청서</div></div>
+      ${buildDocApprovalTable_(r)}
+    </div>
+    <div class="a4-chk-strip">
+      <span class="a4-badge-hi">■ 휴가 [ ${isHalf?'■':'□'} 반차 &nbsp; ${!isHalf?'■':'□'} 연차/반반차 ]</span>
+      <span>□ 유급휴가</span>
+      <span>□ 휴직원</span>
+      <span>□ 복직원</span>
+    </div>
+    <table class="a4-tbl">
+      <tr>
+        <th style="width:17%;">소 &nbsp; 속</th><td style="width:33%;">㈜태림에프웰 파주공장 (${esc(r.dept || '-')})</td>
+        <th style="width:17%;">직 &nbsp; 위</th><td style="width:33%;">${esc((emp && emp[3]) || '-')}</td>
+      </tr>
+      <tr>
+        <th>성 &nbsp; 명</th><td><b>${esc(r.name || '-')}</b></td>
+        <th>사 &nbsp; 번</th><td>${esc(r.code || (emp && emp[0]) || '-')}</td>
+      </tr>
+      <tr>
+        <th>휴가 구분</th><td><b>${esc(tp)}</b>${r.timeSlot ? ' (' + esc(r.timeSlot) + ')' : ''}</td>
+        <th>차감 일수</th><td><b>${fmtDays(r.days)}일</b>${esc(balTxt)}</td>
+      </tr>
+      <tr>
+        <th>사용 기간</th><td colspan="3"><b>${esc(r.date || '-')}</b></td>
+      </tr>
+      <tr>
+        <th>신청 사유</th><td colspan="3">${esc(r.reason || '-')}</td>
+      </tr>
+    </table>
+    <div class="a4-pledge">위와 같이 연차(휴가)를 사용하고자 신청하오니 승인하여 주시기 바랍니다.</div>
+    <div class="a4-date-line">${esc(fmtKrDateLine_((r.createdAt || nowStr()).slice(0,10)))}</div>
+    <div class="a4-sign-line"><span>신청인 성명 : <b>${esc(r.name || '-')}</b></span>${sigHtml}</div>
+    <div class="a4-footer-co">㈜ 태 림 에 프 웰</div>
+  </div>`;
+}
+
+function buildUniformA4Html_(r, emp) {
+  const items = Array.isArray(r.items) ? r.items : [];
+  const itemRows = items.length
+    ? items.map((it, idx) => `<tr><td style="text-align:center;">${idx+1}</td><td>${esc(it.item)}</td><td style="text-align:center;"><b>${esc(it.size)}</b></td><td style="text-align:center;">${it.qty}개</td></tr>`).join('')
+    : `<tr><td colspan="4" style="text-align:center;">${esc(r.itemSummary || '-')}</td></tr>`;
+  const reqSigHtml = (r.sig && r.sig.startsWith('data:image/')) ? `<img src="${r.sig}" class="a4-sign-img" alt="신청서명">` : (r.hasSig ? '<span class="a4-stamp ok">서명완료</span>' : '<span class="a4-sign-blank">(신청서명)</span>');
+  const recSigHtml = (r.receiptSig && r.receiptSig.startsWith('data:image/')) ? `<img src="${r.receiptSig}" class="a4-sign-img" alt="수령서명">` : (r.hasReceiptSig ? '<span class="a4-stamp ok">수령서명완료</span>' : '<span class="a4-sign-blank">(수령서명란)</span>');
+  return `<div class="a4-sheet">
+    <div class="a4-doc-no">문서번호 : ${esc(r.id || '')}</div>
+    <div class="a4-top-flex">
+      <div style="flex:1; min-width:180px;"><div class="a4-title" style="letter-spacing:3px;">개인위생복 지급·수령 확인서</div></div>
+      ${buildDocApprovalTable_(r)}
+    </div>
+    <table class="a4-tbl">
+      <tr><th style="width:17%;">소 &nbsp; 속</th><td style="width:33%;">㈜태림에프웰 파주공장 (${esc(r.dept || '-')})</td><th style="width:17%;">성 &nbsp; 명</th><td style="width:33%;"><b>${esc(r.name || '-')}</b></td></tr>
+      <tr><th>신청 사유</th><td><b>${esc(r.reason || '-')}</b></td><th>신청 방식</th><td>${r.proxy ? '반장 대리 신청' : '본인 신청'}</td></tr>
+    </table>
+    <table class="a4-tbl">
+      <tr><th style="width:10%;">No</th><th>품 목</th><th style="width:20%;">사이즈</th><th style="width:16%;">수량</th></tr>
+      ${itemRows}
+    </table>
+    <div class="a4-pledge">위와 같이 개인위생복 지급을 신청하며, 수령 시 이상 없음을 서명으로 확인합니다.</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;">
+      <div style="border:1px solid #334155; padding:10px; text-align:center;"><div style="font-size:11px;font-weight:800;margin-bottom:6px;">신청인 서명</div>${reqSigHtml}</div>
+      <div style="border:1px solid #334155; padding:10px; text-align:center;"><div style="font-size:11px;font-weight:800;margin-bottom:6px;">실물 수령 확인 서명</div>${recSigHtml}</div>
+    </div>
+    <div class="a4-footer-co">㈜ 태 림 에 프 웰</div>
+  </div>`;
+}
+
+function buildCertA4Html_(r, emp) {
+  const isEn = String(r.leaveType || '').includes('영문') || r.timeSlot === 'EN';
+  const issueDate = (r.adminAt || nowStr()).slice(0, 10);
+  const b6 = String((emp && emp[6]) || '').replace(/\D/g, '');
+  const dobFmt = b6.length === 6 ? `${Number(b6.slice(0,2))>30?'19':'20'}${b6.slice(0,2)}-${b6.slice(2,4)}-${b6.slice(4,6)}` : '-';
+  if (isEn) {
+    return `<div class="a4-sheet">
+      <div class="a4-title" style="letter-spacing:2px; border-bottom:2px solid #1E293B; padding-bottom:10px; margin-bottom:12px;">CERTIFICATE OF EMPLOYMENT</div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:10px;"><span>No: ${esc(r.id)}</span><span>Date: ${esc(issueDate)}</span></div>
+      <table class="a4-tbl">
+        <tr><th>Full Name</th><td><b>${esc((emp&&emp[1])||r.name||'-')}</b></td><th>Emp. No.</th><td>${esc((emp&&emp[0])||r.code||'-')}</td></tr>
+        <tr><th>Date of Birth</th><td>${esc(dobFmt)}</td><th>Department</th><td>${esc((emp&&emp[2])||r.dept||'-')}</td></tr>
+        <tr><th>Position</th><td>${esc((emp&&emp[3])||'Staff')}</td><th>Start Date</th><td>${esc((emp&&emp[5])||'-')}</td></tr>
+        <tr><th>Purpose</th><td colspan="3"><b>${esc(r.reason||'Official Submission')}</b></td></tr>
+      </table>
+      <div class="a4-pledge" style="margin:24px 0;">This is to certify that the above-mentioned person is currently employed by Taelim Fwell Co., Ltd.</div>
+      <div style="text-align:center;margin-top:16px;font-size:11.5px;font-weight:700;color:${r.adminOk?'#0A8754':'#94A3B8'};">${r.adminOk ? '✓ APPROVED · OFFICIAL SEAL' : '(Pending HR Approval)'}</div>
+      <div class="a4-footer-co" style="letter-spacing:2px;">TAELIM FWELL CO., LTD.</div>
+    </div>`;
+  }
+  return `<div class="a4-sheet">
+    <div class="a4-title" style="letter-spacing:10px; border-bottom:2px solid #1E293B; padding-bottom:10px; margin-bottom:12px;">재 직 증 명 서</div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:10px;"><span>문서번호: ${esc(r.id)}</span><span>발급일: ${esc(issueDate)}</span></div>
+    <table class="a4-tbl">
+      <tr><th style="width:18%;">성 &nbsp; 명</th><td><b>${esc((emp&&emp[1])||r.name||'-')}</b></td><th style="width:18%;">사 &nbsp; 번</th><td>${esc((emp&&emp[0])||r.code||'-')}</td></tr>
+      <tr><th>생년월일</th><td>${esc(dobFmt)}</td><th>소속 부서</th><td>${esc((emp&&emp[2])||r.dept||'-')}</td></tr>
+      <tr><th>직위 / 구분</th><td>${esc((emp&&emp[3])||'-')}</td><th>입사 일자</th><td>${esc((emp&&emp[5])||'-')}</td></tr>
+      <tr><th>발급 용도</th><td colspan="3"><b>${esc(r.reason||'제출용')}</b></td></tr>
+    </table>
+    <div class="a4-pledge" style="margin:24px 0;">상기와 같이 당사에 재직하고 있음을 증명합니다.</div>
+    <div class="a4-date-line">${esc(fmtKrDateLine_(issueDate))}</div>
+    <div style="text-align:center;margin-top:8px;"><span class="a4-stamp ${r.adminOk?'ok':'wait'}">${r.adminOk?'발급승인 완료 (직인생략/직인란)':'인사총무팀 발급 승인 대기'}</span></div>
+    <div class="a4-footer-co">㈜ 태 림 에 프 웰</div>
+  </div>`;
+}
+
+function openDocPreviewModal_(title, html, opts = {}) {
+  _dpvLastPrintTitle = opts.printTitle || title || 'TAELIM_HR';
+  _dpvLastPrintHtml = html || '';
+  document.getElementById('dpv-title').textContent = title || I18N[app.lang].previewTitle;
+  const bdg = document.getElementById('dpv-badge');
+  if (bdg) {
+    if (opts.badge) { bdg.textContent = opts.badge; bdg.style.display = 'inline-flex'; }
+    else bdg.style.display = 'none';
+  }
+  const note = document.getElementById('dpv-note');
+  if (note) {
+    if (opts.note) { note.textContent = opts.note; note.style.display = 'block'; }
+    else note.style.display = 'none';
+  }
+  document.getElementById('dpv-content').innerHTML = html;
+  openModal('modal-doc-preview');
+  const sc = document.getElementById('dpv-scroll');
+  if (sc) sc.scrollTop = 0;
+  if (window.lucide) lucide.createIcons();
+}
+
+function printDocPreviewModal_() {
+  const fullHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(_dpvLastPrintTitle)}</title>
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    body { margin: 0; padding: 10px; font-family: 'Malgun Gothic', sans-serif; color: #111827; background: #fff; }
+    .a4-sheet { max-width: 100%; border: 1.5px solid #1E293B; padding: 18px 20px 24px; }
+    .a4-doc-no { font-size: 11px; color: #334155; margin-bottom: 6px; font-weight: 600; }
+    .a4-top-flex { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .a4-title { font-size: 23px; font-weight: 900; letter-spacing: 6px; text-align: center; margin: 4px 0; }
+    .a4-apr-tbl { border-collapse: collapse; margin-left: auto; font-size: 11px; min-width: 210px; }
+    .a4-apr-tbl th, .a4-apr-tbl td { border: 1px solid #334155; padding: 4px 7px; text-align: center; }
+    .a4-apr-tbl th { background: #F1F5F9; font-weight: 700; }
+    .a4-apr-tbl td { height: 38px; }
+    .a4-chk-strip { display: flex; justify-content: space-between; border: 1.5px solid #1E293B; background: #F8FAFC; padding: 8px 12px; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+    table.a4-tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 10px; }
+    table.a4-tbl th, table.a4-tbl td { border: 1px solid #334155; padding: 7px 9px; text-align: left; }
+    table.a4-tbl th { background: #F1F5F9; font-weight: 800; text-align: center; }
+    .a4-pledge { text-align: center; font-size: 12.5px; font-weight: 700; margin: 16px 0 10px; line-height: 1.7; }
+    .a4-date-line { text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 2px; margin: 12px 0; }
+    .a4-sign-line { display: flex; align-items: center; justify-content: flex-end; gap: 10px; font-size: 13px; font-weight: 800; margin: 8px 6px 14px; }
+    .a4-sign-img { height: 46px; max-width: 150px; object-fit: contain; }
+    .a4-sign-blank { border: 1px dashed #94A3B8; padding: 6px 12px; font-size: 11px; color: #64748B; }
+    .a4-footer-co { text-align: center; font-size: 18px; font-weight: 900; letter-spacing: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid #CBD5E1; }
+    .a4-badge-hi { color: #0168B7; font-weight: 900; }
+    .a4-stamp { display: inline-block; border: 1.5px solid #0168B7; color: #0168B7; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 4px; }
+    .a4-stamp.ok { border-color: #0A8754; color: #0A8754; }
+    .a4-stamp.wait { border-color: #94A3B8; color: #64748B; border-style: dashed; }
+    .a4-attach-card { margin-top: 14px; padding: 10px; border: 1px dashed #94A3B8; text-align: center; page-break-inside: avoid; }
+    .a4-attach-card img { max-width: 100%; max-height: 620px; margin-top: 6px; }
+    .a4-attach-card button { display: none; }
+  </style></head><body>${_dpvLastPrintHtml}</body></html>`;
+
+  try {
+    let ifr = document.getElementById('dpv-print-iframe');
+    if (ifr) ifr.remove();
+    ifr = document.createElement('iframe');
+    ifr.id = 'dpv-print-iframe';
+    ifr.style.cssText = 'position:fixed; right:0; bottom:0; width:0; height:0; border:0;';
+    document.body.appendChild(ifr);
+    const d = ifr.contentWindow.document;
+    d.open(); d.write(fullHtml); d.close();
+    setTimeout(() => {
+      try { ifr.contentWindow.focus(); ifr.contentWindow.print(); }
+      catch (e) { const w = window.open('', '_blank'); if (w) { w.document.write(fullHtml); w.document.close(); setTimeout(() => w.print(), 250); } }
+    }, 260);
+  } catch (e) {
+    const w = window.open('', '_blank');
+    if (w) { w.document.write(fullHtml); w.document.close(); setTimeout(() => w.print(), 250); }
+  }
+}
+
+function previewLeaveForm_() {
+  const nm = document.getElementById('lv-name')?.value || app.user || '';
+  const emp = (app.data.employees || []).find(e => e[1] === nm) || [];
+  const dept = document.getElementById('lv-dept')?.value || emp[2] || '';
+  const tpBtn = document.querySelector('#lv-type-grid .opt-btn.selected');
+  const tp = tpBtn ? tpBtn.dataset.val : '연차';
+  const sDate = document.getElementById('lv-date')?.value || todayIsoKst_(0);
+  const eDate = document.getElementById('lv-date-end')?.value || sDate;
+  const dateStr = (tp === '연차' && eDate && eDate > sDate) ? `${sDate} ~ ${eDate}` : sDate;
+  const days = tp === '연차' ? (analyzeLeaveRange(sDate, eDate).workDates.length || 1) : leaveDaysFor(tp);
+  const draft = {
+    id: '(제출 시 자동발급)', kind: 'LEAVE', createdAt: nowStr(),
+    dept, code: emp[0] || '', name: nm || '(미선택)',
+    date: dateStr, leaveType: tp, timeSlot: tp === '반반차' ? (document.getElementById('lv-slot')?.value || '') : '',
+    days, reason: document.getElementById('lv-reason')?.value || '',
+    sig: app.sigs.leave || '', hasSig: Boolean(app.sigs.leave), leaderOk: false, adminOk: false
+  };
+  openDocPreviewModal_(I18N[app.lang].previewTitle, buildLeaveA4Html_(draft, emp), {
+    badge: L('previewDraftBadge'), note: L('previewDraftNote'), printTitle: '연차신청서_미리보기'
+  });
+}
+
+function previewUniformForm_() {
+  const nm = document.getElementById('uni-name')?.value || app.user || '';
+  const emp = (app.data.employees || []).find(e => e[1] === nm) || [];
+  const dept = document.getElementById('uni-dept')?.value || emp[2] || '';
+  const items = [];
+  document.querySelectorAll('#uni-rows-box .uni-row').forEach(row => {
+    const it = row.querySelector('.u-item')?.value || '';
+    const sz = row.querySelector('.u-size')?.value || '';
+    const qt = Number(row.querySelector('.u-qty')?.value || 1);
+    if (it) items.push({ item: it, size: sz, qty: qt });
+  });
+  const rsBtn = document.querySelector('#uni-reason-grid .opt-btn.selected');
+  const draft = {
+    id: '(제출 시 자동발급)', kind: 'UNIFORM', createdAt: nowStr(),
+    dept, code: emp[0] || '', name: nm || '(미선택)',
+    items, reason: rsBtn ? rsBtn.dataset.val : '',
+    proxy: Boolean(document.getElementById('uni-proxy')?.checked),
+    sig: app.sigs.uniform || '', hasSig: Boolean(app.sigs.uniform),
+    receiptSig: '', hasReceiptSig: false, leaderOk: false, adminOk: false
+  };
+  openDocPreviewModal_(I18N[app.lang].previewTitle, buildUniformA4Html_(draft, emp), {
+    badge: L('previewDraftBadge'), note: L('previewDraftNote'), printTitle: '위생복신청서_미리보기'
+  });
+}
+
+function previewCertForm_() {
+  const nm = app.user || '';
+  const emp = (app.data.employees || []).find(e => e[1] === nm) || ['', nm || '(로그인 필요)', '-', '-', '-', '-', '000000', 0, '재직'];
+  const lang = document.getElementById('cert-lang')?.value || 'KO';
+  const purpose = (document.getElementById('cert-purpose')?.value || '').trim() || '제출용';
+  const draft = {
+    id: '(승인 시 자동발급)', kind: 'CERT', createdAt: nowStr(),
+    dept: emp[2] || '-', code: emp[0] || '', name: emp[1],
+    leaveType: lang === 'EN' ? '재직증명서 (영문)' : '재직증명서 (국문)',
+    timeSlot: lang, reason: purpose, adminOk: false, adminAt: ''
+  };
+  openDocPreviewModal_(I18N[app.lang].previewTitle, buildCertA4Html_(draft, emp), {
+    badge: L('previewDraftBadge'), note: L('previewDraftNote'), printTitle: '재직증명서_미리보기'
+  });
+}
+
+function previewReinstateForm_() {
+  const draft = collectReinstateFormDraft_();
+  const emp = (app.data.employees || []).find(e => e[1] === draft.name) || [];
+  openDocPreviewModal_(I18N[app.lang].rstModalTitle, buildReinstateA4Html_(draft, emp), {
+    badge: L('previewDraftBadge'), note: L('previewDraftNote'), printTitle: '복직원_미리보기'
+  });
+}
+
+async function previewExistingRequest_(reqId) {
+  const r = (app.data.requests || []).find(x => x.id === reqId);
+  if (!r) return;
+  if (app.apiUrl && ((r.hasSig && !r.sig) || (r.hasReceiptSig && !r.receiptSig) || (r.hasDocPhoto && !r.docPhoto))) {
+    showToast(L('sending'));
+    await ensureRequestSigs_(r);
+  }
+  const emp = (app.data.employees || []).find(e => e[1] === r.name) || [];
+  let html = '';
+  if (r.kind === 'REINSTATE') html = buildReinstateA4Html_(r, emp);
+  else if (r.kind === 'CERT') html = buildCertA4Html_(r, emp);
+  else if (r.kind === 'UNIFORM') html = buildUniformA4Html_(r, emp);
+  else html = buildLeaveA4Html_(r, emp);
+  openDocPreviewModal_(I18N[app.lang].previewTitle, html, {
+    badge: L('previewSavedBadge'), note: L('previewSavedNote'), printTitle: `${r.name}_${r.id}`
+  });
 }
 
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v7.5-final -->
+<!-- taerim-hr-export-v7.9-final -->
