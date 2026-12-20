@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림에프웰 HR 관리자 콘솔 v7.9 -->
+<!-- 태림에프웰 HR 관리자 콘솔 v8.1 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -3267,6 +3267,60 @@
   .a4-attach-card { margin-top: 12px; border: 1px dashed #94A3B8; border-radius: 8px; padding: 10px; text-align: center; background: #F8FAFC !important; }
   .a4-attach-card img { max-width: 100%; max-height: 360px; border-radius: 6px; border: 1px solid #CBD5E1; margin-top: 6px; }
 
+
+  /* ==================== v8.0: CLICKABLE USED CELLS, MONTHLY LEAVE TIMELINE & RECONCILIATION ==================== */
+  .emp-used-link {
+    background: none;
+    border: none;
+    padding: 3px 6px;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: rgba(1, 104, 183, 0.32);
+    text-underline-offset: 2px;
+  }
+  .emp-used-link:hover { background: var(--primary-soft); color: var(--primary); text-decoration-color: var(--primary); }
+  .emp-used-link.blue { color: var(--primary); }
+  .eh-kpi.eh-kpi-click {
+    cursor: pointer;
+    border-color: #93C5FD;
+    background: var(--primary-soft);
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .eh-kpi.eh-kpi-click:hover { box-shadow: 0 4px 12px rgba(1, 104, 183, 0.16); transform: translateY(-1px); }
+  .eh-recon-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 13px; border-radius: 11px; background: var(--primary-soft); color: var(--primary-dark);
+    font-size: 12.5px; font-weight: 800; margin-bottom: 10px;
+  }
+  .eh-recon-warn {
+    padding: 8px 12px; border-radius: 10px; background: var(--amber-soft); color: var(--amber);
+    border: 1px solid #FDE68A; font-size: 12px; font-weight: 700; margin-bottom: 10px; line-height: 1.5;
+  }
+  .eh-month-grp {
+    border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: var(--surface); margin-bottom: 10px;
+  }
+  .eh-month-head {
+    display: flex; align-items: center; justify-content: space-between; padding: 8px 13px;
+    background: var(--surface-sub); border-bottom: 1px solid var(--line);
+    font-size: 12.5px; font-weight: 800; color: var(--ink-2);
+  }
+  .eh-month-body { padding: 2px 13px; }
+  .eh-prev-btn {
+    width: 100%; margin-top: 8px; padding: 9px 13px; border-radius: 11px;
+    border: 1px dashed #C4B5FD; background: var(--purple-soft); color: var(--purple);
+    font-family: inherit; font-size: 12.5px; font-weight: 800;
+    display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+  }
+  .eh-prev-box {
+    margin-top: 6px; border: 1px solid #DDD6FE; border-radius: 12px; padding: 6px 13px; background: var(--surface);
+  }
+  body.dark-mode .eh-month-grp, body.dark-mode .eh-prev-box { background: #111A2E; border-color: #2A3B58; }
+  body.dark-mode .eh-month-head { background: #17233B; border-bottom-color: #2A3B58; }
+
 </style>
 </head>
 <body class="adm-splash-active sync-booting">
@@ -3717,6 +3771,7 @@
         <div id="ov-noon-alarm-wrap" class="stagger-item" style="--st:1;"></div>
         <div id="ov-roster-audit-wrap" class="stagger-item" style="--st:1;"></div>
         <div id="ov-meal30-wrap" class="stagger-item" style="--st:1;"></div>
+        <div id="ov-choktak-wrap" class="stagger-item" style="--st:1;"></div>
         <div class="kpi-grid-4 stagger-item" id="ov-kpis" style="--st:1;"></div>
 
         <!-- Executive Operations Row: Factory Attendance + 52h Overtime Risk Monitor -->
@@ -4689,6 +4744,38 @@
       <button type="button" class="btn btn-outline tap" style="flex:1; min-width:90px;" onclick="closeModal('modal-doc-preview')">닫기</button>
       <button type="button" class="btn btn-primary tap tap-light" style="flex:1.6; min-width:150px;" onclick="printAdmDocPreview_()">
         <i data-lucide="printer"></i><span>인쇄 / PDF 저장</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 3-A. v8.1 Choktak 10-Month Rehire Split Modal (조태옥2 퇴사 + 조태옥 신규 9일) -->
+<div class="modal-mask" id="modal-rehire-choktak" onclick="if(event.target===this) closeModal('modal-rehire-choktak')">
+  <div class="modal-box" style="max-width:540px;">
+    <div class="modal-head">
+      <div class="modal-title" style="display:flex; align-items:center; gap:8px;">
+        <i data-lucide="user-round-plus" style="width:19px;height:19px;color:var(--purple);"></i>
+        <span>촉탁직 10개월 만료 · 재입사 분리 처리</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-rehire-choktak')"><i data-lucide="x"></i></button>
+    </div>
+    <input type="hidden" id="rh-orig-name">
+    <div id="rh-cur-info" style="padding:12px 14px; border-radius:12px; background:var(--purple-soft); color:var(--purple); font-size:13px; font-weight:700; margin-bottom:14px; line-height:1.55;"></div>
+    <div class="form-grid-2" style="margin-bottom:12px;">
+      <div class="field">
+        <label>기존 계약 퇴사자명 (엑셀 표기와 동일) *</label>
+        <input type="text" id="rh-archived-name" placeholder="예: 조태옥2" oninput="updateRehirePreview_()">
+      </div>
+      <div class="field">
+        <label>새 10개월 계약 재입사일 (3일 휴가 후) *</label>
+        <input type="date" id="rh-new-hire" onchange="updateRehirePreview_()">
+      </div>
+    </div>
+    <div id="rh-preview-box" style="padding:12px 14px; border-radius:12px; background:var(--surface-sub); border:1px solid var(--line); font-size:12.5px; color:var(--ink-2); margin-bottom:14px; line-height:1.6;"></div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn btn-outline tap" style="flex:1;" onclick="closeModal('modal-rehire-choktak')">취소</button>
+      <button type="button" class="btn btn-primary tap tap-light" id="btn-submit-rehire" style="flex:1.8; background:var(--purple);" onclick="submitRehireChoktak_()">
+        <i data-lucide="check-circle-2"></i><span>퇴사 분리 및 재입사 확정 (연차 9개)</span>
       </button>
     </div>
   </div>
@@ -6112,7 +6199,13 @@ function buildDemoData() {
     attFixes: [
       { id:'AF-261210-001', createdAt:'2026-12-10 09:25', dept:'냉동반', code:'10003', name:'최성호', date:'2026-11-26', fixType:'퇴근누락', reqIn:'07:40', reqOut:'19:00', reason:'단말기 태그 누락', channel:'직원앱', leaderOk:false, leaderAt:'', leaderBy:'', adminOk:false, adminAt:'', note:'' }
     ],
-    meal30s: []
+    meal30s: [],
+    leaveHistory: [
+      ['2026-03-10','','김민수','연차',1.0,0,'일반직26','개인사유'],
+      ['2026-07-20','2026-07-22','김민수','연차',3.0,0,'일반직26','하계휴가'],
+      ['2026-10-15','','김민수','반차',0.5,0,'일반직26','병원진료']
+    ],
+    leaveHistCompact: { '2026|김민수': '03-10(연1), 07-20~07-22(연3), 10-15(반0.5)', '2025|김민수': '04-02(연1), 08-04~08-06(연3)' }
   };
 }
 
@@ -6145,7 +6238,9 @@ function buildEmptyData() {
     completions: [],
     overtimeLogs: [],
     attFixes: [],
-    meal30s: []
+    meal30s: [],
+    leaveHistory: [],
+    leaveHistCompact: {}
   };
 }
 
@@ -6619,6 +6714,8 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       if (Array.isArray(j.opsTickets)) app.data.opsTickets = j.opsTickets;
       if (j.lifeData && typeof j.lifeData === 'object') app.data.lifeData = j.lifeData;
       if (Array.isArray(j.meal30s)) app.data.meal30s = j.meal30s;
+      if (Array.isArray(j.leaveHistory)) app.data.leaveHistory = j.leaveHistory;
+      if (j.leaveHistCompact && typeof j.leaveHistCompact === 'object') app.data.leaveHistCompact = j.leaveHistCompact;
       hydrateAdmMeal30Local_();
       hydrateAdmMealsFromLocal_();
       hydrateUniformNotes_();
@@ -7387,6 +7484,197 @@ function setEmpLeaveYearMode(mode) {
   renderEmployeesPanel();
 }
 
+
+// ==================== v8.1: CHOKTAK 10-MONTH CONTRACT (9 DAYS), REHIRE SPLIT & ARCHIVE PARSER ====================
+function isChoktakEmp_(empOrName) {
+  if (Array.isArray(empOrName)) {
+    return String(empOrName[4] || '').includes('촉탁') || String(empOrName[3] || '').includes('촉탁');
+  }
+  const nm = String(empOrName || '').trim();
+  if (!nm) return false;
+  const emp = (app.data.allEmployees || app.data.employees || []).find(e => e[1] === nm);
+  return Boolean(emp && (String(emp[4] || '').includes('촉탁') || String(emp[3] || '').includes('촉탁')));
+}
+
+function getChoktakContract_(hireStr) {
+  const s = String(hireStr || '').trim().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return { start: s, end: '', rehireSuggest: '', dDay: null, expired: false };
+  const [y, m, d] = s.split('-').map(Number);
+  const targetM0 = (m - 1) + 10;
+  const endY = y + Math.floor(targetM0 / 12);
+  const endM0 = targetM0 % 12;
+  const lastDay = new Date(endY, endM0 + 1, 0).getDate();
+  const plus10 = new Date(endY, endM0, Math.min(d, lastDay));
+  plus10.setDate(plus10.getDate() - 1);
+  const pad = n => String(n).padStart(2, '0');
+  const endIso = `${plus10.getFullYear()}-${pad(plus10.getMonth() + 1)}-${pad(plus10.getDate())}`;
+  // 3일 휴가 후 재입사일 = 만료일 + 4일
+  const rh = new Date(plus10.getTime());
+  rh.setDate(rh.getDate() + 4);
+  const rehireSuggest = `${rh.getFullYear()}-${pad(rh.getMonth() + 1)}-${pad(rh.getDate())}`;
+  const today = new Date();
+  const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const dDay = Math.round((plus10 - todayMid) / 86400000);
+  return { start: s, end: endIso, rehireSuggest, dDay, expired: dDay < 0 };
+}
+
+function parseCompactLeaveListAdm_(yr, listStr) {
+  const out = [];
+  const yStr = String(yr || '').trim();
+  const raw = String(listStr || '').trim();
+  if (!yStr || !raw) return out;
+  raw.split(',').forEach(tok => {
+    const t = tok.trim();
+    if (!t) return;
+    const m = t.match(/^(\d{2}-\d{2})(?:~(\d{2}-\d{2}))?\(([^0-9)]*)([0-9.]+)\)$/);
+    if (!m) return;
+    const sDt = `${yStr}-${m[1]}`;
+    const eDt = m[2] ? `${yStr}-${m[2]}` : '';
+    const tpCode = String(m[3] || '').trim();
+    const days = round2(Number(m[4]) || 0);
+    if (days <= 0) return;
+    const tp = tpCode.includes('반반') || tpCode.includes('2h') ? '반반차' : (tpCode.includes('반') ? '반차' : '연차');
+    const memo = (tp === '반차' && days >= 1) ? '확인필요:원본반차·1일' : '';
+    out.push({ start: sDt, end: (eDt && eDt !== sDt) ? eDt : '', type: tp, days, memo });
+  });
+  return out;
+}
+
+function suggestChoktakArchiveName_(origName) {
+  const names = new Set((app.data.allEmployees || app.data.employees || []).map(e => String(e[1] || '').trim()));
+  let n = 2;
+  while (names.has(origName + n)) n++;
+  return origName + n;
+}
+
+function openRehireChoktakModal_(empName) {
+  const all = app.data.allEmployees || app.data.employees || [];
+  const emp = all.find(e => e[1] === empName && String(e[8] || '재직').trim() !== '퇴사');
+  if (!emp) { showToast('재직 중인 촉탁직 직원을 찾을 수 없습니다.'); return; }
+  const ct = getChoktakContract_(emp[5]);
+  const s = getEmpLeaveSummary(emp);
+  document.getElementById('rh-orig-name').value = emp[1];
+  document.getElementById('rh-archived-name').value = suggestChoktakArchiveName_(emp[1]);
+  const todayIso = nowStr().slice(0, 10);
+  document.getElementById('rh-new-hire').value = (ct.rehireSuggest && ct.rehireSuggest >= todayIso) ? ct.rehireSuggest : (ct.rehireSuggest || todayIso);
+  document.getElementById('rh-cur-info').innerHTML = `
+    <b>${esc(emp[1])}</b> (${esc(emp[2])} · 촉탁직) · 현 계약: <b>${esc(ct.start || '-')} ~ ${esc(ct.end || '-')}</b><br>
+    현 계약 연차 사용: <b>${fmtDays(s.totalUsed)}일 / 9일</b> (잔여 ${fmtDays(s.remain)}일)
+  `;
+  updateRehirePreview_();
+  openModal('modal-rehire-choktak');
+}
+
+function updateRehirePreview_() {
+  const orig = document.getElementById('rh-orig-name')?.value || '';
+  const arch = (document.getElementById('rh-archived-name')?.value || '').trim() || (orig + '2');
+  const nh = document.getElementById('rh-new-hire')?.value || '';
+  const nct = getChoktakContract_(nh);
+  const box = document.getElementById('rh-preview-box');
+  if (!box) return;
+  box.innerHTML = `
+    <div>① <b>${esc(orig)}</b>의 <b>${esc(nh || '새 입사일')} 이전</b> 근태·연차 기록 → <span class="badge b-gray">${esc(arch)} (퇴사)</span>로 분리 보존</div>
+    <div style="margin-top:5px;">② 신규 <span class="badge b-green">${esc(orig)} (재직)</span> 생성 · 10개월 계약: <b>${esc(nct.start || '-')} ~ ${esc(nct.end || '-')}</b> · <b>연차 9일 / 사용 0일</b></div>
+    <div style="margin-top:5px; font-size:11.5px; color:var(--ink-3);">※ 퇴사하는 달 엑셀 근태일보의 <b>${esc(arch)}</b>와 <b>${esc(orig)}</b>이 1:1로 자동 매칭되어 1명으로 합쳐지지 않습니다.</div>
+  `;
+}
+
+async function submitRehireChoktak_() {
+  if (!lockAdmSubmit('rehire', 'btn-submit-rehire', 2000)) return;
+  const origName = document.getElementById('rh-orig-name').value.trim();
+  const archivedName = document.getElementById('rh-archived-name').value.trim();
+  const newHireDate = document.getElementById('rh-new-hire').value.trim();
+  if (!origName || !archivedName || !/^\d{4}-\d{2}-\d{2}$/.test(newHireDate)) {
+    showToast('퇴사자명과 새 재입사일을 입력해 주세요.'); return;
+  }
+  if (archivedName === origName) {
+    showToast('퇴사자명은 기존 성명과 달라야 합니다 (예: ' + origName + '2).'); return;
+  }
+  const all = app.data.allEmployees || app.data.employees || [];
+  const oldEmp = all.find(e => e[1] === origName && String(e[8] || '재직').trim() !== '퇴사');
+  if (!oldEmp) { showToast('대상 직원을 찾을 수 없습니다.'); return; }
+  if (all.some(e => e[1] === archivedName)) {
+    showToast(`이미 [${archivedName}] 이름이 존재합니다. 다른 번호(예: ${suggestChoktakArchiveName_(origName)})를 입력해 주세요.`); return;
+  }
+
+  const ok = await appConfirm_(
+    `[${origName}]님을 [${archivedName}(퇴사)]로 분리하고,\n${newHireDate} 기준 신규 [${origName}(재직 · 촉탁 10개월 · 연차 9개)]로 재입사 처리할까요?`,
+    { title: '촉탁직 재입사 분리 확정', okText: '재입사 확정' }
+  );
+  if (!ok) return;
+
+  // 1) Local optimistic update mirroring backend atomically
+  oldEmp[1] = archivedName;
+  oldEmp[8] = '퇴사';
+  const newEmp = [
+    oldEmp[0] || '', origName, oldEmp[2] || '', oldEmp[3] || '태림/촉탁', '촉탁직',
+    newHireDate, oldEmp[6] || '000000', 0, '재직', oldEmp[9] || '', oldEmp[10] || '', 9, 0, ''
+  ];
+  app.data.allEmployees.push(newEmp);
+  app.data.employees = app.data.allEmployees.filter(e => String(e[8] || '재직').trim() !== '퇴사');
+
+  // Migrate pre-rehire records locally so UI immediately separates them
+  (app.data.requests || []).forEach(r => {
+    if (r.name === origName && String(r.date || '').slice(0, 10) < newHireDate) r.name = archivedName;
+  });
+  (app.data.attFixes || []).forEach(f => {
+    if (f.name === origName && String(f.date || '').slice(0, 10) < newHireDate) f.name = archivedName;
+  });
+  (app.data.leaveHistory || []).forEach(lh => {
+    if (Array.isArray(lh) && lh[2] === origName && String(lh[0] || '').slice(0, 10) < newHireDate) lh[2] = archivedName;
+  });
+  Object.keys(app.data.recordsByMonth || {}).forEach(ym => {
+    const map = app.data.recordsByMonth[ym];
+    if (!map || !map[origName]) return;
+    const oldArr = [], newArr = [];
+    map[origName].forEach(rec => {
+      const iso = `${ym}-${String(Number(rec[0] || 0)).padStart(2, '0')}`;
+      if (iso < newHireDate) oldArr.push(rec);
+      else newArr.push(rec);
+    });
+    if (oldArr.length) map[archivedName] = (map[archivedName] || []).concat(oldArr);
+    if (newArr.length) map[origName] = newArr;
+    else delete map[origName];
+  });
+  const latestYm = (app.data.availableMonths || [])[0];
+  if (latestYm && app.data.recordsByMonth && app.data.recordsByMonth[latestYm]) {
+    app.data.records = app.data.recordsByMonth[latestYm];
+  }
+
+  invalidateAnalyticsCache_();
+  closeModal('modal-rehire-choktak');
+  renderCurrentShell();
+  showSuccessBurst_('촉탁직 재입사 처리 완료', `${archivedName}(퇴사) 분리 · ${origName}(9일) 시작`);
+
+  await postToServer({
+    action: 'REHIRE_CHOKTAK',
+    origName, archivedName, newHireDate,
+    dept: newEmp[2], code: newEmp[0], phone: newEmp[10]
+  });
+}
+
+function renderOverviewChoktakBanner_() {
+  const el = document.getElementById('ov-choktak-wrap');
+  if (!el) return;
+  const expiring = (app.data.employees || [])
+    .filter(e => isChoktakEmp_(e) && String(e[8] || '재직').trim() !== '퇴사')
+    .map(e => ({ emp: e, ct: getChoktakContract_(e[5]) }))
+    .filter(x => x.ct.dDay !== null && x.ct.dDay <= 30)
+    .sort((a, b) => a.ct.dDay - b.ct.dDay);
+  if (!expiring.length) { el.innerHTML = ''; return; }
+  const chips = expiring.map(x => {
+    const tag = x.ct.expired ? `만료(${x.ct.end.slice(5)})` : `D-${x.ct.dDay}(${x.ct.end.slice(5)})`;
+    return `<button type="button" class="btn btn-xs tap" style="background:#fff; color:var(--purple); border:1px solid #C4B5FD;" onclick="openRehireChoktakModal_('${esc(x.emp[1])}')">${esc(x.emp[1])} · ${tag} → 재입사</button>`;
+  }).join('');
+  el.innerHTML = `
+    <div style="padding:13px 16px; border-radius:16px; background:linear-gradient(135deg,#F5F3FF,#EFF6FF); border:1.5px solid #C4B5FD; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+      <div style="font-size:13px; font-weight:800; color:var(--purple);">
+        🔁 촉탁직 10개월 만료·예정 (${expiring.length}명) — 클릭하면 <b>퇴사(이름2) 분리 + 재입사(연차 9개)</b>가 바로 처리됩니다.
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">${chips}</div>
+    </div>`;
+}
+
 function getEmpLeaveSummary(emp, targetYearOverride = null) {
   const c = app.data.config;
   const curYr = Number(c.year) || 2026;
@@ -7398,10 +7686,60 @@ function getEmpLeaveSummary(emp, targetYearOverride = null) {
   if (isMgr) {
     const hireYrM = Number(String(emp[5] || '').slice(0, 4)) || curYr;
     if (isPrev && hireYrM > targetYr) {
-      return { totalDays: 0, completedYears: 0, nextAddYear: hireYrM + (c.stepYears || 3), baseUsed: 0, portalUsed: 0, totalUsed: 0, remain: null, rate: 0, notHiredYet: true, isMgrOnly: true, cutoffDt: '' };
+      return { totalDays: 0, completedYears: 0, nextAddYear: hireYrM + (c.stepYears || 3), baseUsed: 0, portalUsed: 0, totalUsed: 0, remain: null, rate: 0, notHiredYet: true, isMgrOnly: true, isChoktak: false, contract: null, cutoffDt: '' };
     }
     const entM = calcEntitlement(emp[5], targetYr);
-    return { ...entM, baseUsed: 0, portalUsed: 0, totalUsed: 0, remain: null, rate: 0, notHiredYet: false, isMgrOnly: true, cutoffDt: '' };
+    return { ...entM, baseUsed: 0, portalUsed: 0, totalUsed: 0, remain: null, rate: 0, notHiredYet: false, isMgrOnly: true, isChoktak: false, contract: null, cutoffDt: '' };
+  }
+
+  // 촉탁직: 입사일로부터 10개월 계약 · 연차 9개 고정 (연도 변경 무관 · 재입사 시 9개 리셋)
+  if (isChoktakEmp_(emp)) {
+    const hireDate = String(emp[5] || '').trim().slice(0, 10);
+    const contract = getChoktakContract_(hireDate);
+    const totalDays = 9;
+    const baseUsed = Number(emp[7] || 0);
+    const _rawCut = String(emp[13] || '').trim().slice(0, 10);
+    const cutoffDt = /^\d{4}-\d{2}-\d{2}$/.test(_rawCut) ? _rawCut : '';
+
+    const seenPost = new Set();
+    let portalUsed = 0;
+    (app.data.requests || []).forEach(r => {
+      if (r.kind !== 'LEAVE' || r.rejected || r.name !== emp[1]) return;
+      const dsList = expandAdminLeaveDates(r.date).filter(d => (!hireDate || d >= hireDate) && (!cutoffDt || d > cutoffDt));
+      if (!dsList.length) return;
+      const dVal = String(r.date || '').includes('~') ? dsList.length : Number(r.days || 0);
+      dsList.forEach(d => seenPost.add(d));
+      portalUsed = round2(portalUsed + dVal);
+    });
+    (app.data.leaveHistory || []).forEach(lh => {
+      if (!Array.isArray(lh) || lh.length < 5) return;
+      const sDt = String(lh[0] || '').trim().slice(0, 10);
+      if (String(lh[2] || '').trim() !== emp[1] || Number(lh[5] || 0)) return;
+      if ((hireDate && sDt < hireDate) || (cutoffDt && sDt <= cutoffDt) || seenPost.has(sDt)) return;
+      seenPost.add(sDt);
+      portalUsed = round2(portalUsed + Number(lh[4] || 0));
+    });
+    const byMo = app.data.recordsByMonth || {};
+    Object.keys(byMo).forEach(ymKey => {
+      const [rY, rM] = ymKey.split('-').map(Number);
+      ((byMo[ymKey] && byMo[ymKey][emp[1]]) || []).forEach(r => {
+        const lvH = Number(r[6] || 0);
+        if (lvH <= 0) return;
+        const iso = `${rY}-${String(rM).padStart(2, '0')}-${String(Number(r[0] || 0)).padStart(2, '0')}`;
+        if ((hireDate && iso < hireDate) || (cutoffDt && iso <= cutoffDt) || seenPost.has(iso)) return;
+        seenPost.add(iso);
+        portalUsed = round2(portalUsed + (lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25)));
+      });
+    });
+
+    const totalUsed = round2(baseUsed + portalUsed);
+    const remain = round2(totalDays - totalUsed);
+    const rate = Number(((totalUsed / totalDays) * 100).toFixed(1));
+    return {
+      totalDays, completedYears: 0, nextAddYear: curYr + 1,
+      baseUsed, portalUsed, totalUsed, remain, rate,
+      notHiredYet: false, isMgrOnly: false, isChoktak: true, contract, cutoffDt, hasFixedTot: false
+    };
   }
 
   if (!isPrev) {
@@ -7409,9 +7747,9 @@ function getEmpLeaveSummary(emp, targetYearOverride = null) {
     const fixedTot = Number(emp[11] || 0);
     const totalDays = fixedTot > 0 ? fixedTot : ent.totalDays;
     const baseUsed = Number(emp[7] || 0);
-    const cutoffDt = String(emp[13] || '').trim().slice(0, 10); // e.g. '2026-11-30'
+    const _rawCut = String(emp[13] || '').trim().slice(0, 10);
+    const cutoffDt = /^\d{4}-\d{2}-\d{2}$/.test(_rawCut) ? _rawCut : '';
 
-    // 12월 1일 이후(cutoffDt 초과) 대시보드 사용분 집계: 포털 신청 + 근태일보(중복일자 제외)
     const seenPostDates = new Set();
     let portalUsed = 0;
     (app.data.requests || []).forEach(r => {
@@ -7432,6 +7770,15 @@ function getEmpLeaveSummary(emp, targetYearOverride = null) {
     });
 
     if (cutoffDt) {
+      (app.data.leaveHistory || []).forEach(lh => {
+        if (!Array.isArray(lh) || lh.length < 5) return;
+        const sDt = String(lh[0] || '').trim().slice(0, 10);
+        if (String(lh[2] || '').trim() !== emp[1] || Number(lh[5] || 0)) return;
+        if (sDt.startsWith(String(targetYr)) && sDt > cutoffDt && !seenPostDates.has(sDt)) {
+          seenPostDates.add(sDt);
+          portalUsed = round2(portalUsed + Number(lh[4] || 0));
+        }
+      });
       const byMo = app.data.recordsByMonth || {};
       Object.keys(byMo).forEach(ymKey => {
         const [rY, rM] = ymKey.split('-').map(Number);
@@ -7450,23 +7797,23 @@ function getEmpLeaveSummary(emp, targetYearOverride = null) {
     }
 
     const totalUsed = round2(baseUsed + portalUsed);
-    const remain = round2(totalDays - totalUsed); // B안: 마이너스 잔여 허용
+    const remain = round2(totalDays - totalUsed);
     const rate = totalDays > 0 ? Number(((totalUsed / totalDays) * 100).toFixed(1)) : 0;
-    return { ...ent, totalDays, baseUsed, portalUsed, totalUsed, remain, rate, notHiredYet: false, isMgrOnly: false, cutoffDt, hasFixedTot: fixedTot > 0 };
+    return { ...ent, totalDays, baseUsed, portalUsed, totalUsed, remain, rate, notHiredYet: false, isMgrOnly: false, isChoktak: false, contract: null, cutoffDt, hasFixedTot: fixedTot > 0 };
   }
 
-  // 작년(2025년) 조회
+  // 작년 조회 (일반직)
   const hireYr = Number(String(emp[5] || '').slice(0, 4)) || curYr;
   if (hireYr > targetYr) {
-    return { totalDays: 0, completedYears: 0, nextAddYear: hireYr + (c.stepYears || 3), baseUsed: 0, portalUsed: 0, totalUsed: 0, remain: 0, rate: 0, notHiredYet: true, isMgrOnly: false, cutoffDt: '' };
+    return { totalDays: 0, completedYears: 0, nextAddYear: hireYr + (c.stepYears || 3), baseUsed: 0, portalUsed: 0, totalUsed: 0, remain: 0, rate: 0, notHiredYet: true, isMgrOnly: false, isChoktak: false, contract: null, cutoffDt: '' };
   }
 
   const ent = calcEntitlement(emp[5], targetYr);
-  const stored25 = Number(emp[12] || 0);
-  if (stored25 > 0) {
-    const remain = round2(ent.totalDays - stored25);
-    const rate = ent.totalDays > 0 ? Number(((stored25 / ent.totalDays) * 100).toFixed(1)) : 0;
-    return { ...ent, baseUsed: stored25, portalUsed: 0, totalUsed: stored25, remain, rate, notHiredYet: false, isMgrOnly: false, cutoffDt: '' };
+  const storedPrev = Number(emp[12] || 0);
+  if (storedPrev > 0) {
+    const remain = round2(ent.totalDays - storedPrev);
+    const rate = ent.totalDays > 0 ? Number(((storedPrev / ent.totalDays) * 100).toFixed(1)) : 0;
+    return { ...ent, baseUsed: storedPrev, portalUsed: 0, totalUsed: storedPrev, remain, rate, notHiredYet: false, isMgrOnly: false, isChoktak: false, contract: null, cutoffDt: '' };
   }
 
   const seenDates = new Set();
@@ -7501,7 +7848,7 @@ function getEmpLeaveSummary(emp, targetYearOverride = null) {
   const totalUsed = round2(recUsed + portalUsed);
   const remain = round2(ent.totalDays - totalUsed);
   const rate = ent.totalDays > 0 ? Number(((totalUsed / ent.totalDays) * 100).toFixed(1)) : 0;
-  return { ...ent, baseUsed: recUsed, portalUsed, totalUsed, remain, rate, notHiredYet: false, isMgrOnly: false, cutoffDt: '' };
+  return { ...ent, baseUsed: recUsed, portalUsed, totalUsed, remain, rate, notHiredYet: false, isMgrOnly: false, isChoktak: false, contract: null, cutoffDt: '' };
 }
 
 // ==================== 5. LEADER CONSOLE (MIDDLE APPROVAL ONLY) ====================
@@ -8993,7 +9340,7 @@ function getRecent3WorkdaysInfo(baseYm, targetDays = null) {
 function computeUnexcusedNoonCheck(scopeDept = 'ALL', daysOverride = null) {
   const ym = getAdminActiveYm();
   const wdInfo = getRecent3WorkdaysInfo(ym, daysOverride);
-  const allActive = (app.data.employees || []).filter(e => !isMgrEmp_(e) && String(e[8]||'재직').trim() !== '휴직' && (scopeDept === 'ALL' || e[2] === scopeDept));
+  const allActive = (app.data.employees || []).filter(e => !isMgrEmp_(e) && String(e[8]||'재직').trim() !== '휴직' && String(e[8]||'재직').trim() !== '퇴사' && (scopeDept === 'ALL' || e[2] === scopeDept));
 
   if (!wdInfo.hasData) {
     return {
@@ -9905,6 +10252,7 @@ function renderOverview() {
   const ovMood = applyAuroraMood('ov-aurora', 'ov-mood-ic', 'ov-today-date');
   const ovMt = document.getElementById('ov-mood-title');
   if (ovMt) ovMt.textContent = `인사총무팀님, ${ovMood.greet}`;
+  renderOverviewChoktakBanner_();
   const ovMs = document.getElementById('ov-mood-sub');
   if (ovMs) ovMs.textContent = `재직 ${an.totalActive}명 · 주 52시간 관리대상 ${riskTotal}명 · 결재 대기 ${waitAdm.length + waitFixAdm.length}건 · 미답변 건의 ${waitSug.length}건`;
 
@@ -11552,17 +11900,26 @@ function renderEmployeesPanel() {
   document.getElementById('emp-tbody').innerHTML = filtered.length ? filtered.map(e => {
     const s = getEmpLeaveSummary(e, targetYr);
     const st = e[8] || '재직';
-    const tenureTxt = s.notHiredYet ? '<span class="badge b-gray">입사전</span>' : `만 ${s.completedYears}년`;
+    const isChok = Boolean(s.isChoktak);
+    const ct = s.contract;
+    const chokPill = (isChok && st !== '퇴사' && ct && ct.end)
+      ? (ct.expired ? ` <span class="badge b-red" style="font-size:10px;padding:1px 5px;" title="10개월 만료(${esc(ct.end)})">만료</span>`
+        : (ct.dDay <= 30 ? ` <span class="badge b-amber" style="font-size:10px;padding:1px 5px;" title="10개월 만료(${esc(ct.end)})">D-${ct.dDay}</span>`
+        : ` <span class="badge b-purple" style="font-size:10px;padding:1px 5px;">촉탁</span>`))
+      : (isChok ? ' <span class="badge b-gray" style="font-size:10px;padding:1px 5px;">촉탁</span>' : '');
+    const tenureTxt = isChok && ct && ct.end
+      ? `<span style="font-size:11.5px;color:var(--purple);font-weight:700;">10개월(~${esc(ct.end.slice(2).replace(/-/g,'.'))})</span>`
+      : (s.notHiredYet ? '<span class="badge b-gray">입사전</span>' : `만 ${s.completedYears}년`);
     return `
       <tr class="${st==='퇴사'?'retired':''}">
         <td>${esc(e[2])}</td>
-        <td><button type="button" class="emp-name-link" onclick="openEmpHrDetailModal('${esc(e[1])}')" title="클릭하여 개인 근무 달력 · 연차 세부내역 보기">${esc(e[1])}</button>${isMgrEmp_(e) ? ' <span class="badge b-purple" style="font-size:10px;padding:1px 5px;">관리직</span>' : ''}${getLeaderDeptsForEmp(e[1]).length ? ' <span class="badge b-green" style="font-size:10px;padding:1px 5px;">반장</span>' : ''}</td>
+        <td><button type="button" class="emp-name-link" onclick="openEmpHrDetailModal('${esc(e[1])}')" title="클릭하여 개인 근무 달력 · 연차 세부내역 보기">${esc(e[1])}</button>${isMgrEmp_(e) ? ' <span class="badge b-purple" style="font-size:10px;padding:1px 5px;">관리직</span>' : ''}${chokPill}${getLeaderDeptsForEmp(e[1]).length ? ' <span class="badge b-green" style="font-size:10px;padding:1px 5px;">반장</span>' : ''}</td>
         <td>${esc(e[0] || '-')}</td>
         <td>${esc(e[5])}</td>
         <td>${tenureTxt}</td>
         <td><b>${s.notHiredYet ? '-' : fmtDays(s.totalDays)}</b>${s.hasFixedTot ? ' <span title="11월말 엑셀 확정 총연차(이월·선사용 반영)" style="font-size:10px;color:var(--primary);">●</span>' : ''}</td>
-        <td>${s.notHiredYet ? '-' : (s.isMgrOnly ? '<span style="color:var(--ink-4);font-size:11.5px;">본사관리</span>' : fmtDays(s.baseUsed))}</td>
-        <td style="color:var(--primary); font-weight:700;">${s.notHiredYet || s.isMgrOnly ? '-' : fmtDays(s.portalUsed)}</td>
+        <td>${s.notHiredYet ? '-' : (s.isMgrOnly ? '<span style="color:var(--ink-4);font-size:11.5px;">본사관리</span>' : `<button type="button" class="emp-used-link" onclick="openEmpHrDetailModal('${esc(e[1])}','leave')" title="클릭하여 1~12월 연차 사용 날짜 상세 보기">${fmtDays(s.baseUsed)}</button>`)}</td>
+        <td>${s.notHiredYet || s.isMgrOnly ? '-' : `<button type="button" class="emp-used-link blue" onclick="openEmpHrDetailModal('${esc(e[1])}','leave')" title="클릭하여 신청 근거 · 서명 · 사용 날짜 보기">${fmtDays(s.portalUsed)}</button>`}</td>
         <td style="color:${(!s.notHiredYet && !s.isMgrOnly && s.remain < 0) ? 'var(--red)' : 'var(--green)'}; font-weight:800;">${s.notHiredYet || s.isMgrOnly ? '-' : fmtDays(s.remain)}</td>
         <td>${s.notHiredYet || s.isMgrOnly ? '-' : (s.rate + '%')}</td>
         <td>
@@ -11577,6 +11934,7 @@ function renderEmployeesPanel() {
           <div style="display:inline-flex; gap:4px; align-items:center;">
             <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openEmpHrDetailModal('${esc(e[1])}')" title="개인 근무 달력 및 연차 세부내역 보기">근태·연차</button>
             <button type="button" class="btn btn-soft btn-xs tap" onclick="sendEmpLeaveSms('${esc(e[1])}')" title="${e[10] ? esc(formatPhoneDisplay_(e[10])) : '연락처 미등록'}">문자</button>
+            ${(isChok && st !== '퇴사') ? `<button type="button" class="btn btn-xs tap" style="background:var(--purple-soft); color:var(--purple);" onclick="openRehireChoktakModal_('${esc(e[1])}')" title="10개월 만료 후 기존 기록을 ${esc(e[1])}2(퇴사)로 분리하고 새 계약(9일) 시작">재입사</button>` : ''}
             <button type="button" class="btn btn-outline btn-xs tap" onclick="openEmpModal('${esc(e[1])}')">수정</button>
           </div>
         </td>
@@ -14951,6 +15309,7 @@ function getUnexcusedSetForDate_(iso) {
 
   const isLeader = (app.role === 'leader');
   (app.data.employees || []).forEach(emp => {
+    if (String(emp[8] || '재직').trim() === '퇴사') return;
     const nm = emp[1], dept = emp[2] || '', hireDate = String(emp[5] || '').slice(0, 10);
     if (isLeader && dept !== app.leaderDept) return;
     if (hireDate && /^\d{4}-\d{2}-\d{2}$/.test(hireDate) && iso < hireDate) return;
@@ -15551,6 +15910,7 @@ function renderEmpHrDetailModal_() {
   if (qa) {
     qa.innerHTML = `
       <button type="button" class="btn btn-soft btn-xs tap" onclick="closeModal('modal-emp-hr'); openProxyLeaveModal('${esc(emp[2])}','${esc(emp[1])}');"><i data-lucide="phone-call"></i>대리연차</button>
+      ${(app.role === 'admin' && isChoktakEmp_(emp) && st !== '퇴사') ? `<button type="button" class="btn btn-xs tap" style="background:var(--purple-soft); color:var(--purple);" onclick="closeModal('modal-emp-hr'); openRehireChoktakModal_('${esc(emp[1])}');"><i data-lucide="user-round-plus"></i>촉탁 재입사</button>` : ''}
       ${app.role === 'admin' ? `<button type="button" class="btn btn-outline btn-xs tap" onclick="closeModal('modal-emp-hr'); openEmpModal('${esc(emp[1])}');"><i data-lucide="edit-3"></i>정보 수정</button>` : ''}
     `;
   }
@@ -15804,112 +16164,239 @@ function renderEmpHrWorkPane_(emp, c, isMgr) {
   `;
 }
 
+function buildEmpLeaveTimelineAdm_(emp, targetYr) {
+  const nm = emp[1];
+  const c = app.data.config || {};
+  const isChok = isChoktakEmp_(emp);
+  const hireDate = String(emp[5] || '').trim().slice(0, 10);
+  const yrStr = String(targetYr);
+  const current = [];
+  const prevContract = [];
+  const seenDates = new Set();
+
+  // 1) Portal requests (`연차신청`)
+  (app.data.requests || []).forEach(r => {
+    if (r.kind !== 'LEAVE' || r.rejected || r.name !== nm) return;
+    const rawDt = String(r.date || '').trim();
+    const parts = rawDt.split('~').map(x => x.trim().slice(0, 10));
+    const sDt = parts[0] || '';
+    const eDt = (parts[1] && parts[1] !== sDt) ? parts[1] : '';
+    if (isChok) {
+      const validDates = expandAdminLeaveDates(rawDt).filter(ds => !hireDate || ds >= hireDate);
+      if (!validDates.length) return;
+      validDates.forEach(ds => seenDates.add(ds));
+      const daysVal = rawDt.includes('~') ? validDates.length : Number(r.days || 0);
+      const srcLbl = r.proxy ? `대리(${r.proxyBy || r.proxyChannel || '관리자'})` : '모바일 신청';
+      current.push({
+        id: r.id, start: sDt, end: eDt, ym: sDt.slice(0, 7),
+        type: r.leaveType || '연차', timeSlot: r.timeSlot || '', days: daysVal,
+        reason: String(r.reason || '').trim(), source: srcLbl,
+        sourceKind: r.proxy ? 'proxy' : 'portal',
+        state: r.adminOk ? '등록완료' : '승인대기', stateCls: r.adminOk ? 'b-green' : 'b-amber',
+        hasSig: hasReqSig_(r), leaderBy: r.leaderBy || '', fromRecord: false
+      });
+    } else {
+      const dInYr = countAdminLeaveDaysInYear(r, targetYr);
+      const reqYr = Number(sDt.slice(0, 4)) || Number(c.year) || 2026;
+      if (dInYr <= 0 && reqYr !== targetYr) return;
+      expandAdminLeaveDates(rawDt).forEach(ds => { if (ds.startsWith(yrStr)) seenDates.add(ds); });
+      const srcLbl = r.proxy ? `대리(${r.proxyBy || r.proxyChannel || '관리자'})` : '모바일 신청';
+      current.push({
+        id: r.id, start: sDt, end: eDt, ym: sDt.slice(0, 7) || (yrStr + '-00'),
+        type: r.leaveType || '연차', timeSlot: r.timeSlot || '',
+        days: dInYr > 0 ? dInYr : Number(r.days || 0),
+        reason: String(r.reason || '').trim(), source: srcLbl,
+        sourceKind: r.proxy ? 'proxy' : 'portal',
+        state: r.adminOk ? '등록완료' : '승인대기', stateCls: r.adminOk ? 'b-green' : 'b-amber',
+        hasSig: hasReqSig_(r), leaderBy: r.leaderBy || '', fromRecord: false
+      });
+    }
+  });
+
+  // 2) Archive DB (`태림에프웰_근태누적데이터_보관DB` -> `누적연차이력_25_26`)
+  const cmpMap = (app.data.leaveHistCompact && typeof app.data.leaveHistCompact === 'object') ? app.data.leaveHistCompact : {};
+  const yrsToScan = isChok ? ['2026', '2027'] : [yrStr];
+  yrsToScan.forEach(yKey => {
+    const rawList = cmpMap[yKey + '|' + nm];
+    if (!rawList) return;
+    parseCompactLeaveListAdm_(yKey, rawList).forEach(it => {
+      if (isChok && hireDate && it.start < hireDate) return;
+      if (seenDates.has(it.start)) return;
+      seenDates.add(it.start);
+      if (it.end && it.end > it.start) expandAdminLeaveDates(it.start + ' ~ ' + it.end).forEach(ds => seenDates.add(ds));
+      const srcLbl = `누적DB(${yKey.slice(-2)}년)`;
+      current.push({
+        id: '', start: it.start, end: it.end, ym: it.start.slice(0, 7),
+        type: it.type, timeSlot: '', days: it.days,
+        reason: it.memo, source: srcLbl, sourceKind: 'excel',
+        state: srcLbl, stateCls: 'b-blue', hasSig: false, fromRecord: true
+      });
+    });
+  });
+
+  // 3) Main DB `연차` tab (12월 엑셀 반영분 등)
+  (app.data.leaveHistory || []).forEach(lh => {
+    if (!Array.isArray(lh) || lh.length < 5) return;
+    const sDt = String(lh[0] || '').trim().slice(0, 10);
+    const eDt = String(lh[1] || '').trim().slice(0, 10);
+    const lNm = String(lh[2] || '').trim();
+    if (lNm !== nm || Number(lh[5] || 0)) return;
+    if (isChok) {
+      if (hireDate && sDt < hireDate) return;
+    } else if (!sDt.startsWith(yrStr)) return;
+    const tp = String(lh[3] || '연차').trim();
+    const dVal = round2(Number(lh[4]) || 0);
+    if (dVal <= 0 || seenDates.has(sDt)) return;
+    seenDates.add(sDt);
+    const rawSrc = String(lh[6] || '').trim();
+    const srcLbl = rawSrc.includes('12월') ? '엑셀 12월' : (rawSrc || '엑셀 반영');
+    current.push({
+      id: '', start: sDt, end: (eDt && eDt !== sDt) ? eDt : '', ym: sDt.slice(0, 7),
+      type: tp, timeSlot: '', days: dVal,
+      reason: String(lh[7] || '').trim(), source: srcLbl, sourceKind: 'excel',
+      state: srcLbl, stateCls: 'b-blue', hasSig: false, fromRecord: true
+    });
+  });
+
+  // 4) Fallback from `근태데이터`
+  const allMonthRecs = (app.data.recordsByMonth && Object.keys(app.data.recordsByMonth).length)
+    ? app.data.recordsByMonth
+    : { [`${c.workYear || targetYr}-${String(c.workMonth || 12).padStart(2, '0')}`]: (app.data.records || {}) };
+  Object.keys(allMonthRecs).sort().forEach(ymKey => {
+    const [rY, rM] = ymKey.split('-').map(Number);
+    if (!isChok && rY !== targetYr) return;
+    ((allMonthRecs[ymKey] && allMonthRecs[ymKey][nm]) || []).forEach(r => {
+      const lvH = Number(r[6] || 0);
+      if (lvH <= 0) return;
+      const iso = `${rY}-${String(rM).padStart(2, '0')}-${String(Number(r[0] || 0)).padStart(2, '0')}`;
+      if (isChok && hireDate && iso < hireDate) return;
+      if (seenDates.has(iso)) return;
+      seenDates.add(iso);
+      const dVal = lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25);
+      const tpStr = lvH >= 8 ? '연차' : (lvH >= 4 ? '반차' : '반반차');
+      current.push({
+        id: '', start: iso, end: '', ym: iso.slice(0, 7),
+        type: tpStr, timeSlot: '', days: dVal,
+        reason: String(r[10] || r[7] || '').trim(),
+        source: '근태일보', sourceKind: 'work',
+        state: '엑셀 근태반영', stateCls: 'b-gray',
+        hasSig: false, fromRecord: true
+      });
+    });
+  });
+
+  current.sort((a, b) => b.start.localeCompare(a.start));
+  const currentSum = round2(current.reduce((s, x) => s + x.days, 0));
+  const byMonth = {};
+  current.forEach(it => {
+    if (!byMonth[it.ym]) byMonth[it.ym] = [];
+    byMonth[it.ym].push(it);
+  });
+  return { current, prevContract, currentSum, prevSum: 0, byMonth };
+}
+
+function fmtLvRangeDotAdm_(it) {
+  const s = String(it.start || '').replace(/-/g, '.');
+  if (it.end && it.end !== it.start) return `${s} ~ ${it.end.slice(5).replace(/-/g, '.')}`;
+  return s;
+}
+
+function copyEmpLeaveTimeline_(empName, targetYr) {
+  const all = app.data.allEmployees || app.data.employees || [];
+  const emp = all.find(e => e[1] === empName);
+  if (!emp) return;
+  const s = getEmpLeaveSummary(emp, targetYr);
+  const tl = buildEmpLeaveTimelineAdm_(emp, targetYr);
+  const head = s.isChoktak && s.contract
+    ? `[${emp[1]} / ${emp[2]}] 촉탁 10개월 계약 (${s.contract.start}~${s.contract.end})`
+    : `[${emp[1]} / ${emp[2]}] ${targetYr}년 연차 사용 내역`;
+  const lines = [head, `발생 ${fmtDays(s.totalDays)}일 | 총 사용 ${fmtDays(s.totalUsed)}일 | 잔여 ${fmtDays(s.remain)}일`];
+  tl.current.forEach(e => {
+    lines.push(`- ${fmtLvRangeDotAdm_(e)} | ${e.type}${e.timeSlot?' '+e.timeSlot:''} | ${fmtDays(e.days)}일 | ${e.source}${e.reason?' ('+e.reason+')':''}`);
+  });
+  const txt = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(`${empName}님 연차 내역(${tl.current.length}건) 복사 완료`)).catch(() => showToast('복사 실패'));
+  }
+}
+
 function renderEmpHrLeavePane_(emp, c) {
   const nm = emp[1];
   const pane = document.getElementById('eh-leave-pane');
   const curYr = Number(c.year) || 2026;
   const prevYr = curYr - 1;
-  const isPrev = empHrState_.leaveYearMode === 'PREV';
+  const isChok = isChoktakEmp_(emp);
+  if (isChok && empHrState_.leaveYearMode === 'PREV') empHrState_.leaveYearMode = 'CUR';
+  const isPrev = !isChok && empHrState_.leaveYearMode === 'PREV';
   const targetYr = isPrev ? prevYr : curYr;
   const s = getEmpLeaveSummary(emp, targetYr);
   const targetRate = Number(c.targetRate || 80);
-
-  // Build detailed leave date list mirroring index.html (Portal requests + Excel records)
-  const entries = [];
-  const seenDates = new Set();
-  (app.data.requests || []).filter(r => r.kind === 'LEAVE' && !r.rejected && r.name === nm).forEach(r => {
-    const dInYr = countAdminLeaveDaysInYear(r, targetYr);
-    const reqYr = Number(String(r.date || '').slice(0, 4)) || curYr;
-    if (dInYr <= 0 && reqYr !== targetYr) return;
-    expandAdminLeaveDates(r.date).forEach(ds => {
-      if (ds.startsWith(String(targetYr))) seenDates.add(ds.replace(/-/g, '.'));
-    });
-    const dotDate = String(r.date || '').replace(/-/g, '.');
-    seenDates.add(dotDate);
-    entries.push({
-      id: r.id,
-      date: dotDate,
-      type: r.leaveType || '연차',
-      timeSlot: r.timeSlot || '',
-      days: dInYr > 0 ? dInYr : Number(r.days || 0),
-      reason: r.reason || '',
-      state: r.adminOk ? '등록완료' : '승인대기',
-      stateCls: r.adminOk ? 'b-green' : 'b-amber',
-      hasSig: hasReqSig_(r),
-      fromRecord: false
-    });
-  });
-
-  let recLeaveDaysSum = 0;
-  const allMonthRecs = (app.data.recordsByMonth && Object.keys(app.data.recordsByMonth).length)
-    ? app.data.recordsByMonth
-    : { [`${c.workYear || curYr}-${String(c.workMonth || 12).padStart(2, '0')}`]: (app.data.records || {}) };
-  Object.keys(allMonthRecs).sort().forEach(ymKey => {
-    const [rY, rM] = ymKey.split('-').map(Number);
-    if (rY !== targetYr) return;
-    ((allMonthRecs[ymKey] && allMonthRecs[ymKey][nm]) || []).forEach(r => {
-      const lvH = Number(r[6] || 0);
-      if (lvH <= 0) return;
-      const dn = Number(r[0] || 0);
-      const dotDate = `${rY}.${String(rM).padStart(2, '0')}.${String(dn).padStart(2, '0')}`;
-      const dVal = lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25);
-      const tpStr = lvH >= 8 ? '연차' : (lvH >= 4 ? '반차' : '반반차');
-      if (!seenDates.has(dotDate)) {
-        seenDates.add(dotDate);
-        recLeaveDaysSum = round2(recLeaveDaysSum + dVal);
-        entries.push({
-          id: '',
-          date: dotDate,
-          type: tpStr,
-          timeSlot: '',
-          days: dVal,
-          reason: String(r[10] || r[7] || '').trim(),
-          state: '엑셀 근태반영',
-          stateCls: 'b-gray',
-          hasSig: false,
-          fromRecord: true
-        });
-      }
-    });
-  });
-  entries.sort((a, b) => b.date.localeCompare(a.date));
-
-  const unlistedPrior = !isPrev ? round2(Math.max(0, s.baseUsed - recLeaveDaysSum)) : 0;
+  const tl = buildEmpLeaveTimelineAdm_(emp, targetYr);
   const needed = Math.max(0, round2((s.totalDays * targetRate / 100) - s.totalUsed));
+  const diff = round2(tl.currentSum - s.totalUsed);
 
-  const listHtml = entries.length ? entries.map(e => {
-    const tpCls = e.type.includes('반반차') ? 'b-teal' : (e.type.includes('반차') ? 'b-amber' : 'b-green');
-    return `
-      <div class="eh-lv-item">
-        <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
-          <b style="font-variant-numeric:tabular-nums; color:var(--ink);">${esc(e.date)}</b>
-          <span class="badge ${tpCls}">${esc(e.type)}${e.timeSlot ? ' ' + esc(e.timeSlot) : ''}</span>
-          ${e.reason ? `<span style="font-size:12px; color:var(--ink-3);">${esc(e.reason)}</span>` : ''}
-        </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <b style="font-size:13px; color:var(--ink-2);">${fmtDays(e.days)}일</b>
-          <span class="badge ${e.stateCls}">${esc(e.state)}</span>
-          ${!e.fromRecord ? (e.hasSig
-            ? `<button type="button" class="btn btn-outline btn-xs tap" onclick="viewSig('${esc(e.id)}')">서명</button>`
-            : `<button type="button" class="btn btn-amber-soft btn-xs tap" onclick="openAdminPostSigModal('${esc(e.id)}')">미서명</button>`) : ''}
-        </div>
-      </div>
-    `;
-  }).join('') : `<div style="text-align:center; padding:24px; color:var(--ink-3); font-size:13px;">${targetYr}년 등록된 연차 사용 일자가 없습니다.</div>`;
+  const months = Object.keys(tl.byMonth).sort().reverse();
+  let listHtml = '';
+  if (!months.length) {
+    listHtml = `<div style="text-align:center; padding:24px; color:var(--ink-3); font-size:13px; border:1px solid var(--line); border-radius:14px;">${isChok ? '현 계약 기간에 등록된 연차 사용 일자가 없습니다.' : `${targetYr}년 등록된 연차 사용 일자가 없습니다.`}</div>`;
+  } else {
+    months.forEach(ym => {
+      const items = tl.byMonth[ym];
+      const mSum = round2(items.reduce((acc, x) => acc + x.days, 0));
+      const rows = items.map(e => {
+        const tpCls = e.type.includes('반반차') ? 'b-teal' : (e.type.includes('반차') ? 'b-amber' : 'b-green');
+        const memoWarn = (e.reason && (e.reason.includes('확인필요') || e.reason.includes('오타')));
+        return `
+          <div class="eh-lv-item">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; flex:1; min-width:190px;">
+              <b style="font-variant-numeric:tabular-nums; color:var(--ink);">${esc(fmtLvRangeDotAdm_(e))}</b>
+              <span class="badge ${tpCls}">${esc(e.type)}${e.timeSlot ? ' ' + esc(e.timeSlot) : ''}</span>
+              <span class="badge ${e.stateCls}" style="font-size:10.5px;">${esc(e.source)}</span>
+              ${e.leaderBy && !e.fromRecord ? `<span style="font-size:11px;color:var(--ink-3);">${esc(e.leaderBy)}</span>` : ''}
+              ${e.reason ? `<span style="font-size:11.5px; color:${memoWarn?'var(--amber)':'var(--ink-3)'}; font-weight:${memoWarn?'800':'600'};">${esc(e.reason)}</span>` : ''}
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <b style="font-size:13px; color:var(--ink-2);">${fmtDays(e.days)}일</b>
+              ${!e.fromRecord ? `<span class="badge ${e.state==='등록완료'?'b-green':'b-amber'}" style="font-size:10px;">${esc(e.state)}</span>` : ''}
+              ${!e.fromRecord ? (e.hasSig
+                ? `<button type="button" class="btn btn-outline btn-xs tap" onclick="viewSig('${esc(e.id)}')">서명</button>`
+                : `<button type="button" class="btn btn-amber-soft btn-xs tap" onclick="openAdminPostSigModal('${esc(e.id)}')">미서명</button>`) : ''}
+            </div>
+          </div>`;
+      }).join('');
+      listHtml += `<div class="eh-month-grp"><div class="eh-month-head"><span>${ym.slice(0,4)}년 ${Number(ym.slice(5,7))}월</span><span>${items.length}건 · ${fmtDays(mSum)}일</span></div><div class="eh-month-body">${rows}</div></div>`;
+    });
+  }
+
+  const topLeftHtml = isChok && s.contract
+    ? `<span class="badge b-purple" style="font-size:12px; padding:5px 10px;">촉탁 10개월 계약: ${esc(s.contract.start)} ~ ${esc(s.contract.end)} (${s.contract.expired ? '만료' : 'D-' + s.contract.dDay})</span>`
+    : `<div class="chip-row">
+        <button type="button" class="chip tap ${!isPrev?'active':''}" onclick="setEmpHrLeaveYr_('CUR')">올해 (${curYr}년)</button>
+        <button type="button" class="chip tap ${isPrev?'active':''}" onclick="setEmpHrLeaveYr_('PREV')">작년 (${prevYr}년)</button>
+      </div>`;
+
+  const tenureLine = isChok && s.contract
+    ? `촉탁 10개월 계약 (<b>${esc(s.contract.start)} ~ ${esc(s.contract.end)}</b>) · 연도 무관 <b>연차 9일 고정</b> · 만료 후 3일 휴가 뒤 재입사 리셋`
+    : (s.notHiredYet
+      ? `${prevYr}년 이후 입사 (${esc(emp[5])})`
+      : `만 <b>${s.completedYears}년</b> 근속 · 차기 +1일 가산 <b>${s.nextAddYear}.01.01</b>${(!isPrev && needed > 0) ? ` · 목표 소진율까지 <b>${fmtDays(needed)}일</b> 남음` : ''}`);
 
   pane.innerHTML = `
     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-      <div class="chip-row">
-        <button type="button" class="chip tap ${!isPrev?'active':''}" onclick="setEmpHrLeaveYr_('CUR')">올해 (${curYr}년)</button>
-        <button type="button" class="chip tap ${isPrev?'active':''}" onclick="setEmpHrLeaveYr_('PREV')">작년 (${prevYr}년)</button>
+      ${topLeftHtml}
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:12px; color:var(--ink-3); font-weight:600;">상세 <b>${tl.current.length}건</b> (합 ${fmtDays(tl.currentSum)}일)</span>
+        <button type="button" class="btn btn-outline btn-xs tap" onclick="copyEmpLeaveTimeline_('${esc(nm)}', ${targetYr})"><i data-lucide="copy"></i>내역 복사</button>
       </div>
-      <span style="font-size:12px; color:var(--ink-3); font-weight:600;">세부 사용 내역 <b>${entries.length}건</b></span>
     </div>
 
     <div class="eh-kpi-4">
-      <div class="eh-kpi"><div class="eh-kpi-l">${targetYr}년 발생</div><div class="eh-kpi-v" style="color:var(--primary);">${s.notHiredYet ? '-' : fmtDays(s.totalDays) + '일'}</div></div>
-      <div class="eh-kpi"><div class="eh-kpi-l">총 사용</div><div class="eh-kpi-v">${s.notHiredYet ? '-' : fmtDays(s.totalUsed) + '일'}</div></div>
-      <div class="eh-kpi"><div class="eh-kpi-l">${isPrev ? '미사용' : '잔여'}</div><div class="eh-kpi-v" style="color:var(--green);">${s.notHiredYet ? '-' : fmtDays(s.remain) + '일'}</div></div>
+      <div class="eh-kpi"><div class="eh-kpi-l">${isChok ? '계약 연차(10개월)' : `${targetYr}년 ${s.hasFixedTot?'확정 총연차':'발생'}`}</div><div class="eh-kpi-v" style="color:var(--primary);">${s.notHiredYet ? '-' : fmtDays(s.totalDays) + '일'}</div></div>
+      <div class="eh-kpi eh-kpi-click" onclick="document.getElementById('eh-lv-scroll-target')?.scrollIntoView({behavior:'smooth',block:'start'})" title="클릭하여 아래 사용일자 상세 보기">
+        <div class="eh-kpi-l" style="color:var(--primary-dark);">총 사용 ▸</div>
+        <div class="eh-kpi-v">${s.notHiredYet ? '-' : fmtDays(s.totalUsed) + '일'}</div>
+      </div>
+      <div class="eh-kpi"><div class="eh-kpi-l">${isPrev ? '미사용' : '잔여'}</div><div class="eh-kpi-v" style="color:${(!s.notHiredYet && s.remain < 0)?'var(--red)':'var(--green)'};">${s.notHiredYet ? '-' : fmtDays(s.remain) + '일'}</div></div>
       <div class="eh-kpi"><div class="eh-kpi-l">소진율</div><div class="eh-kpi-v" style="color:${s.rate >= targetRate ? 'var(--green)' : 'var(--amber)'};">${s.notHiredYet ? '-' : s.rate + '%'}</div></div>
     </div>
 
@@ -15919,26 +16406,26 @@ function renderEmpHrLeavePane_(emp, c) {
         <span class="badge b-blue">${s.rate}% (목표 ${targetRate}%)</span>
       </div>
       <div class="eh-gauge-track">
-        <div class="eh-gauge-fill" style="width:${Math.min(100, s.rate)}%;"></div>
+        <div class="eh-gauge-fill" style="width:${Math.min(100, Math.max(0, s.rate))}%;"></div>
         <div class="eh-gauge-mark" style="left:${Math.min(99, targetRate)}%;"></div>
       </div>
-      <div style="font-size:12px; color:var(--ink-2); margin-top:6px;">
-        ${s.notHiredYet
-          ? `${prevYr}년 이후 입사 (${esc(emp[5])})`
-          : `만 <b>${s.completedYears}년</b> 근속 · 차기 +1일 가산 <b>${s.nextAddYear}.01.01</b>${(!isPrev && needed > 0) ? ` · 목표 소진율까지 <b>${fmtDays(needed)}일</b> 남음` : ''}`}
-      </div>
+      <div style="font-size:12px; color:var(--ink-2); margin-top:6px;">${tenureLine}</div>
     </div>
+
+    <div id="eh-lv-scroll-target" class="eh-recon-bar">
+      <span>발생 ${fmtDays(s.totalDays)}일 − 총 사용 ${fmtDays(s.totalUsed)}일 = 잔여 ${fmtDays(s.remain)}일</span>
+      <span style="font-size:11.5px; opacity:0.85;">기존 ${fmtDays(s.baseUsed)} + 포털/근태 ${fmtDays(s.portalUsed)}</span>
+    </div>
+    ${(tl.current.length > 0 && Math.abs(diff) > 0.01) ? `<div class="eh-recon-warn">⚠️ 요약(${fmtDays(s.totalUsed)}일)과 상세 날짜 합계(${fmtDays(tl.currentSum)}일)에 <b>${diff>0?'+':''}${fmtDays(diff)}일</b> 차이가 있습니다. (25·26년 구 엑셀 원본 오기입 참고)</div>` : ''}
 
     <div style="font-size:13.5px; font-weight:800; color:var(--ink); margin-bottom:8px;">
-      세부 연차 사용 일자 (모바일 신청 + 엑셀 근태반영)
+      ${isChok ? '현 10개월 계약 연차 사용 일자' : '월별 연차 사용 일자 (누적DB + 엑셀 + 모바일/대리 신청)'}
     </div>
-    <div class="eh-lv-list">
+    <div style="max-height:380px; overflow-y:auto; padding-right:2px;">
       ${listHtml}
     </div>
-    ${unlistedPrior > 0 ? `<div style="margin-top:8px; padding:9px 12px; border-radius:10px; background:var(--green-soft); color:var(--green); font-size:12px; font-weight:700;">※ 이전 기간 일괄 반영 연차 ${fmtDays(unlistedPrior)}일 포함 (총 사용 ${fmtDays(s.totalUsed)}일)</div>` : ''}
   `;
 }
-
 
 // ==================== v7.5: 4-STATE EMPLOYEE STATUS, ON-LEAVE ENGINE & EXCEL↔SHEET ROSTER AUDIT ====================
 function empStatusCls_(st) {
@@ -17536,4 +18023,4 @@ async function printReinstateDoc(id) {
 </body>
 </html>
 
-<!-- taerim-hr-export-v7.9-final -->
+<!-- taerim-hr-export-v8.1-final -->

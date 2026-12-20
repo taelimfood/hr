@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림에프웰 HR 포털 v7.9 -->
+<!-- 태림에프웰 HR 포털 v8.1 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -3397,6 +3397,114 @@
   .a4-attach-card img { max-width: 100%; max-height: 280px; border-radius: 6px; border: 1px solid #CBD5E1; margin-top: 6px; }
   .a4-pv-draft-note { font-size: 12px; font-weight: 700; color: var(--primary-dark); background: var(--primary-soft); padding: 8px 12px; border-radius: 10px; margin-bottom: 10px; line-height: 1.5; }
 
+
+  /* ==================== v8.0: FULL-YEAR RETROACTIVE LEAVE TIMELINE & CLICKABLE KPI ==================== */
+  .kpi-card.kpi-click {
+    cursor: pointer;
+    border: 1.5px solid #BFDBFE;
+    transition: transform 0.16s var(--spring), box-shadow 0.16s ease, border-color 0.16s ease;
+    text-align: left;
+    font-family: inherit;
+    position: relative;
+  }
+  .kpi-card.kpi-click:hover { border-color: var(--primary); box-shadow: 0 6px 16px rgba(1, 104, 183, 0.14); }
+  .kpi-card.kpi-click:active { transform: scale(0.97); }
+  .kpi-tap-hint {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .kpi-3-lv {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .kpi-3-lv .kpi-card { padding: 13px 10px; }
+  .kpi-3-lv .kpi-v { font-size: 19px; }
+  .lv-recon-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .lv-recon-warn {
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    color: var(--amber);
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+  .lv-month-grp {
+    margin-bottom: 10px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .lv-month-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--bg);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--line);
+  }
+  .lv-month-body { padding: 0 12px; }
+  .lv-month-body .lv-date-item { padding: 9px 0; flex-wrap: wrap; }
+  .lv-month-body .lv-date-item + .lv-date-item { border-top: 1px solid var(--bg); }
+  .lv-memo-line {
+    width: 100%;
+    font-size: 11px;
+    color: var(--ink-3);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .lv-prev-contract-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: 1px dashed #C4B5FD;
+    background: var(--purple-soft);
+    color: var(--purple);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .lv-prev-contract-box {
+    margin-top: 6px;
+    border: 1px solid #DDD6FE;
+    border-radius: 12px;
+    padding: 4px 12px;
+    background: var(--surface);
+  }
+  body.dark-mode .lv-month-grp, body.dark-mode .lv-prev-contract-box { background: #111A2E; border-color: #263449; }
+  body.dark-mode .lv-month-head { background: #162032; border-bottom-color: #263449; color: #CBD5E1; }
+  body.dark-mode .kpi-card.kpi-click { border-color: rgba(56, 189, 248, 0.45); }
+
 </style>
 </head>
 <body class="sync-booting">
@@ -4090,7 +4198,7 @@
           <button type="button" class="chip tap active" id="lv-yr-cur" onclick="setLeaveViewYear('CUR')">올해</button>
           <button type="button" class="chip tap" id="lv-yr-prev" onclick="setLeaveViewYear('PREV')">작년</button>
         </div>
-        <div class="kpi-2" id="my-lv-kpis"></div>
+        <div class="kpi-3-lv" id="my-lv-kpis"></div>
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span class="card-title" data-i18n="lvRate">소진율</span>
@@ -5187,7 +5295,9 @@ function buildEmptyData() {
     completions: [],
     attFixes: []
   ,
-    meal30s: []
+    meal30s: [],
+    leaveHistory: [],
+    leaveHistCompact: {}
   };
 }
 
@@ -6205,6 +6315,8 @@ function tryFastBootFromLiveCache() {
     app.data.trainings = Array.isArray(d.trainings) ? d.trainings : [];
     app.data.completions = Array.isArray(d.completions) ? d.completions : [];
     app.data.attFixes = Array.isArray(d.attFixes) ? d.attFixes : [];
+    app.data.leaveHistory = Array.isArray(d.leaveHistory) ? d.leaveHistory : [];
+    app.data.leaveHistCompact = (d.leaveHistCompact && typeof d.leaveHistCompact === 'object') ? d.leaveHistCompact : {};
     hydrateIdxRejects_();
     populateDepts();
     restoreRememberedUser();
@@ -6410,6 +6522,8 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       if (j.mealLikes && typeof j.mealLikes === 'object') app.data.mealLikes = j.mealLikes;
       if (j.mealDinners && typeof j.mealDinners === 'object') app.data.mealDinners = j.mealDinners;
       if (Array.isArray(j.meal30s)) app.data.meal30s = j.meal30s;
+      if (Array.isArray(j.leaveHistory)) app.data.leaveHistory = j.leaveHistory;
+      if (j.leaveHistCompact && typeof j.leaveHistCompact === 'object') app.data.leaveHistCompact = j.leaveHistCompact;
       hydrateMeal30Local_();
       hydrateMealsFromLocal_();
       hydrateIdxRejects_();
@@ -7613,91 +7727,22 @@ function openQuickLeaveHistModal() {
   }
 
   const st = getLeaveStats(nm);
-  const portalUsed = Math.round(app.data.requests.filter(r => r.kind === 'LEAVE' && !r.rejected && r.name === nm).reduce((s, r) => s + countLeaveDaysInYear(r, curYr), 0) * 100) / 100;
-  const entries = [];
-  const seenDates = new Set();
-
-  app.data.requests.filter(r => r.kind === 'LEAVE' && !r.rejected && r.name === nm).forEach(r => {
-    const dInYr = countLeaveDaysInYear(r, curYr);
-    const reqYr = Number(String(r.date || '').slice(0, 4)) || curYr;
-    if (dInYr <= 0 && reqYr !== curYr) return;
-    const dotDate = String(r.date || '').replace(/-/g, '.');
-    seenDates.add(dotDate);
-    entries.push({
-      date: dotDate,
-      type: r.leaveType || '연차',
-      timeSlot: r.timeSlot || '',
-      days: dInYr > 0 ? dInYr : Number(r.days || 0),
-      state: r.adminOk ? L('stApprovedShort') : L('stPending'),
-      stateCls: r.adminOk ? 'b-green' : 'b-amber'
-    });
-  });
-
-  let recLeaveDaysSum = 0;
-  const yrW = c.workYear || curYr, moW = c.workMonth || 11;
-  const allMonthRecs = (app.data.recordsByMonth && Object.keys(app.data.recordsByMonth).length)
-    ? app.data.recordsByMonth
-    : { [`${yrW}-${String(moW).padStart(2,'0')}`]: (app.data.records || {}) };
-  Object.keys(allMonthRecs).sort().forEach(ymKey => {
-    const [rY, rM] = ymKey.split('-').map(Number);
-    if (rY !== curYr) return;
-    ((allMonthRecs[ymKey] && allMonthRecs[ymKey][nm]) || []).forEach(r => {
-      const lvH = Number(r[6] || 0);
-      if (lvH <= 0) return;
-      const dn = Number(r[0] || 0);
-      const dotDate = `${rY}.${String(rM).padStart(2,'0')}.${String(dn).padStart(2,'0')}`;
-      const dVal = lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25);
-      const tpStr = lvH >= 8 ? '연차' : (lvH >= 4 ? '반차' : '반반차');
-      if (!seenDates.has(dotDate)) {
-        seenDates.add(dotDate);
-        recLeaveDaysSum = Math.round((recLeaveDaysSum + dVal) * 100) / 100;
-        entries.push({
-          date: dotDate,
-          type: tpStr,
-          timeSlot: '',
-          days: dVal,
-          state: L('stConfirmed'),
-          stateCls: 'b-gray'
-        });
-      }
-    });
-  });
-  entries.sort((a, b) => b.date.localeCompare(a.date));
-
-  const extraBase = Math.round(Math.max(0, st.baseUsed - recLeaveDaysSum) * 100) / 100;
-  const listHtml = entries.length
-    ? entries.map(e => {
-        const tCls = e.type.includes('반반차') ? 'b-teal' : (e.type.includes('반차') ? 'b-amber' : 'b-blue');
-        return `<div class="lv-date-item" style="padding:10px 0;">
-          <div class="lv-date-main">
-            <span class="lv-date-str" style="font-size:13.5px;">${esc(e.date)}</span>
-            <span class="badge ${tCls}">${esc(e.type)}${e.timeSlot ? ' ' + esc(e.timeSlot) : ''}</span>
-          </div>
-          <div class="lv-date-meta">
-            <span class="lv-date-days">${fmtDays(e.days)}${u}</span>
-            <span class="badge ${e.stateCls}">${esc(e.state)}</span>
-          </div>
-        </div>`;
-      }).join('')
-    : `<div style="text-align:center; padding:22px 8px; color:var(--ink-3); font-size:13px;">${esc(lbls.empty)}</div>`;
-
-  const priorNote = extraBase > 0
-    ? `<div class="lv-base-foot" style="margin:0 0 12px;">${L('priorFoot', { d: fmtDays(extraBase), u: fmtDays(st.used) })}</div>`
-    : '';
+  const tl = buildEmpLeaveTimeline_(nm, curYr);
 
   body.innerHTML = `
     <div class="lq-kpi-4">
       <div class="lq-kpi"><div class="lq-kpi-l">${esc(lbls.grant)}</div><div class="lq-kpi-v" style="color:var(--primary);">${fmtDays(st.totalDays)}${u}</div></div>
-      <div class="lq-kpi"><div class="lq-kpi-l">${esc(lbls.base)}</div><div class="lq-kpi-v">${fmtDays(st.baseUsed)}${u}</div></div>
-      <div class="lq-kpi"><div class="lq-kpi-l">${esc(lbls.portal)}</div><div class="lq-kpi-v">${fmtDays(portalUsed)}${u}</div></div>
-      <div class="lq-kpi" style="background:var(--green-soft);"><div class="lq-kpi-l" style="color:var(--green);">${esc(lbls.rem)}</div><div class="lq-kpi-v" style="color:var(--green);">${fmtDays(st.remain)}${u}</div></div>
+      <div class="lq-kpi"><div class="lq-kpi-l">${esc(L('totalUsedLbl'))}</div><div class="lq-kpi-v">${fmtDays(st.used)}${u}</div></div>
+      <div class="lq-kpi"><div class="lq-kpi-l">${esc(lbls.portal)}</div><div class="lq-kpi-v">${fmtDays(st.portalUsed)}${u}</div></div>
+      <div class="lq-kpi" style="background:${st.remain<0?'var(--red-soft)':'var(--green-soft)'};"><div class="lq-kpi-l" style="color:${st.remain<0?'var(--red)':'var(--green)'};">${esc(lbls.rem)}</div><div class="lq-kpi-v" style="color:${st.remain<0?'var(--red)':'var(--green)'};">${fmtDays(st.remain)}${u}</div></div>
     </div>
     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; font-size:12px; font-weight:700; color:var(--ink-3);">
       <span>${esc(lbls.rate)} <b style="color:var(--primary);">${st.rate}%</b> (${fmtDays(st.used)} / ${fmtDays(st.totalDays)}${u})</span>
-      <span>${entries.length}${L('unitCnt')}</span>
+      <span>${tl.current.length}${L('unitCnt')}</span>
     </div>
-    <div class="lq-list">${listHtml}</div>
-    ${priorNote}
+    <div style="max-height:48vh; overflow-y:auto; padding-right:2px; margin-bottom:12px;">
+      ${buildLeaveTimelineHTML_(tl, { grantDays: st.totalDays, expectedUsed: st.used, remainDays: st.remain, emptyText: lbls.empty, prevBoxId: 'lq-prev-c' })}
+    </div>
     <div style="display:flex; gap:8px;">
       <button type="button" class="btn btn-ghost tap" style="flex:1;" onclick="closeModal('modal-lv-quick')">${esc(lbls.close)}</button>
       <button type="button" class="btn btn-primary tap tap-light" style="flex:1.7;" onclick="closeModal('modal-lv-quick'); goMyLeave();">${esc(lbls.goMy)}</button>
@@ -7834,20 +7879,121 @@ function findDuplicateLeave(nm, sel) {
   return null;
 }
 
+
+// ==================== v8.1: CHOKTAK 10-MONTH CONTRACT (9 DAYS) & COMPACT ARCHIVE PARSER ====================
+function isChoktakEmp_(emp) {
+  if (!Array.isArray(emp)) return false;
+  return String(emp[4] || '').includes('촉탁') || String(emp[3] || '').includes('촉탁');
+}
+
+function getChoktakContract_(hireStr) {
+  const s = String(hireStr || '').trim().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return { start: s, end: '', dDay: null, expired: false };
+  const [y, m, d] = s.split('-').map(Number);
+  const targetM0 = (m - 1) + 10;
+  const endY = y + Math.floor(targetM0 / 12);
+  const endM0 = targetM0 % 12;
+  const lastDayOfEndM = new Date(endY, endM0 + 1, 0).getDate();
+  const plus10 = new Date(endY, endM0, Math.min(d, lastDayOfEndM));
+  plus10.setDate(plus10.getDate() - 1);
+  const pad = n => String(n).padStart(2, '0');
+  const endIso = `${plus10.getFullYear()}-${pad(plus10.getMonth() + 1)}-${pad(plus10.getDate())}`;
+  const today = new Date();
+  const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const dDay = Math.round((plus10 - todayMid) / 86400000);
+  return { start: s, end: endIso, dDay, expired: dDay < 0 };
+}
+
+function parseCompactLeaveList_(yr, listStr) {
+  const out = [];
+  const yStr = String(yr || '').trim();
+  const raw = String(listStr || '').trim();
+  if (!yStr || !raw) return out;
+  raw.split(',').forEach(tok => {
+    const t = tok.trim();
+    if (!t) return;
+    // Matches: 01-07(연1), 01-14~01-16(연3), 07-16(반0.5), 07-29(반1), 09-10(반반0.25)
+    const m = t.match(/^(\d{2}-\d{2})(?:~(\d{2}-\d{2}))?\(([^0-9)]*)([0-9.]+)\)$/);
+    if (!m) return;
+    const sDt = `${yStr}-${m[1]}`;
+    const eDt = m[2] ? `${yStr}-${m[2]}` : '';
+    const tpCode = String(m[3] || '').trim();
+    const days = Math.round((Number(m[4]) || 0) * 100) / 100;
+    if (days <= 0) return;
+    const tp = tpCode.includes('반반') || tpCode.includes('2h') ? '반반차' : (tpCode.includes('반') ? '반차' : '연차');
+    const memo = (tp === '반차' && days >= 1) ? '원본:반차·1일' : '';
+    out.push({ start: sDt, end: (eDt && eDt !== sDt) ? eDt : '', type: tp, days, memo });
+  });
+  return out;
+}
+
 function getLeaveStats(nm) {
   const emp = app.data.employees.find(e => e[1] === nm) || ['',nm,'','','','2026-01-01','000000',0,'재직'];
   const c = app.data.config, curYr = Number(c.year) || 2026;
   const ent = calcEntitlement(emp[5], curYr);
   const isMgrOnly = String(emp[4] || '').trim() === '관리직';
   if (isMgrOnly) {
-    return { emp, hireDate: emp[5], ...ent, baseUsed: 0, portalUsed: 0, used: 0, remain: null, rate: 0, targetDays: 0, needed: 0, isMgrOnly: true, cutoffDt: '', hasFixedTot: false, used25: 0 };
+    return { emp, hireDate: emp[5], ...ent, baseUsed: 0, portalUsed: 0, used: 0, remain: null, rate: 0, targetDays: 0, needed: 0, isMgrOnly: true, isChoktak: false, contract: null, cutoffDt: '', hasFixedTot: false, used25: 0 };
   }
-  const fixedTot = Number(emp[11] || 0);
-  const totalDays = fixedTot > 0 ? fixedTot : ent.totalDays;
+
+  const isChok = isChoktakEmp_(emp);
+  const hireDate = String(emp[5] || '').trim().slice(0, 10);
   const baseUsed = Number(emp[7] || 0);
   const used25 = Number(emp[12] || 0);
-  const cutoffDt = String(emp[13] || '').trim().slice(0, 10);
+  const _rawCut = String(emp[13] || '').trim().slice(0, 10);
+  const cutoffDt = /^\d{4}-\d{2}-\d{2}$/.test(_rawCut) ? _rawCut : '';
 
+  if (isChok) {
+    const totalDays = 9; // 촉탁직 10개월 계약 연차 9개 고정 (연도 변경 무관)
+    const contract = getChoktakContract_(hireDate);
+    const seenPost = new Set();
+    let portalUsed = 0;
+
+    (app.data.requests || []).forEach(r => {
+      if (r.kind !== 'LEAVE' || r.rejected || r.name !== nm) return;
+      const dsList = expandLeaveDates(r.date).filter(d => (!hireDate || d >= hireDate) && (!cutoffDt || d > cutoffDt));
+      if (!dsList.length) return;
+      const dVal = String(r.date || '').includes('~') ? dsList.length : Number(r.days || 0);
+      dsList.forEach(d => seenPost.add(d));
+      portalUsed = Math.round((portalUsed + dVal) * 100) / 100;
+    });
+
+    (app.data.leaveHistory || []).forEach(lh => {
+      if (!Array.isArray(lh) || lh.length < 5) return;
+      const sDt = String(lh[0] || '').trim().slice(0, 10);
+      if (String(lh[2] || '').trim() !== nm || Number(lh[5] || 0)) return;
+      if ((hireDate && sDt < hireDate) || (cutoffDt && sDt <= cutoffDt) || seenPost.has(sDt)) return;
+      seenPost.add(sDt);
+      portalUsed = Math.round((portalUsed + Number(lh[4] || 0)) * 100) / 100;
+    });
+
+    const byMo = app.data.recordsByMonth || {};
+    Object.keys(byMo).forEach(ymKey => {
+      const [rY, rM] = ymKey.split('-').map(Number);
+      ((byMo[ymKey] && byMo[ymKey][nm]) || []).forEach(r => {
+        const lvH = Number(r[6] || 0);
+        if (lvH <= 0) return;
+        const iso = `${rY}-${String(rM).padStart(2,'0')}-${String(Number(r[0]||0)).padStart(2,'0')}`;
+        if ((hireDate && iso < hireDate) || (cutoffDt && iso <= cutoffDt) || seenPost.has(iso)) return;
+        seenPost.add(iso);
+        portalUsed = Math.round((portalUsed + (lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25))) * 100) / 100;
+      });
+    });
+
+    const used = Math.round((baseUsed + portalUsed) * 100) / 100;
+    const remain = Math.round((totalDays - used) * 100) / 100;
+    const rate = Number(((used / totalDays) * 100).toFixed(1));
+    const targetDays = Math.round((totalDays * (c.targetRate || 80) / 100) * 100) / 100;
+    return {
+      emp, hireDate, completedYears: 0, nextAddYear: curYr + 1,
+      totalDays, baseUsed, portalUsed, used, remain, rate, targetDays,
+      needed: Math.max(0, Math.round((targetDays - used) * 100) / 100),
+      isMgrOnly: false, isChoktak: true, contract, cutoffDt, hasFixedTot: false, used25: 0
+    };
+  }
+
+  const fixedTot = Number(emp[11] || 0);
+  const totalDays = fixedTot > 0 ? fixedTot : ent.totalDays;
   const seenPost = new Set();
   let portalUsed = 0;
   (app.data.requests || []).forEach(r => {
@@ -7867,6 +8013,15 @@ function getLeaveStats(nm) {
     }
   });
   if (cutoffDt) {
+    (app.data.leaveHistory || []).forEach(lh => {
+      if (!Array.isArray(lh) || lh.length < 5) return;
+      const sDt = String(lh[0] || '').trim().slice(0, 10);
+      if (String(lh[2] || '').trim() !== nm || Number(lh[5] || 0)) return;
+      if (sDt.startsWith(String(curYr)) && sDt > cutoffDt && !seenPost.has(sDt)) {
+        seenPost.add(sDt);
+        portalUsed = Math.round((portalUsed + Number(lh[4] || 0)) * 100) / 100;
+      }
+    });
     const byMo = app.data.recordsByMonth || {};
     Object.keys(byMo).forEach(ymKey => {
       const [rY, rM] = ymKey.split('-').map(Number);
@@ -7888,9 +8043,8 @@ function getLeaveStats(nm) {
   const remain = Math.round((totalDays - used) * 100) / 100;
   const rate = totalDays > 0 ? Number(((used / totalDays) * 100).toFixed(1)) : 0;
   const targetDays = Math.round((totalDays * c.targetRate / 100) * 100) / 100;
-  return { emp, hireDate: emp[5], ...ent, totalDays, baseUsed, portalUsed, used, remain, rate, targetDays, needed: Math.round(Math.max(0, targetDays - used) * 100) / 100, isMgrOnly: false, cutoffDt, hasFixedTot: fixedTot > 0, used25 };
+  return { emp, hireDate: emp[5], ...ent, totalDays, baseUsed, portalUsed, used, remain, rate, targetDays, needed: Math.max(0, Math.round((targetDays - used) * 100) / 100), isMgrOnly: false, isChoktak: false, contract: null, cutoffDt, hasFixedTot: fixedTot > 0, used25 };
 }
-
 function expandLeaveDates(dateStr) {
   const s = String(dateStr || '').trim();
   if (!s) return [];
@@ -9879,6 +10033,258 @@ function toggleDailyTable() {
 
 function selectCalendarDay(dayNum) { app.selectedDay = dayNum; renderMyDash(); }
 
+
+// ==================== v8.0: FULL-YEAR RETROACTIVE LEAVE TIMELINE ENGINE ====================
+const _T4_V80 = {"ko": {"totalUsedLbl": "총 사용", "tapDatesHint": "날짜 보기", "prevUsedLbl": "사용", "reconFormula": "발생 {g}일 - 총 사용 {u}일 = 잔여 {r}일", "reconDiffWarn": "※ 엑셀 원본 오기입 등으로 요약 합계({exp}일)와 상세 합계({act}일)에 {diff}일 차이가 있습니다.", "monthSub": "{n}건 · {d}일", "prevContractBtn": "이전 계약 사용 이력 ({n}건 · {d}일)", "prevContractNote": "※ 재입사 전 이전 계약에서 사용한 연차로, 현행 잔여연차 계산에는 포함되지 않습니다.", "srcExcelHist": "엑셀 1~11월", "srcExcelDec": "엑셀 12월", "srcMobile": "모바일 신청", "srcProxy": "대리({by})", "srcWorkRec": "근태일보", "srcExcel": "엑셀 반영", "lvAllYrTitle": "{yr}년 전체 연차 사용 내역", "evSigned": "서명완료", "evWaitSig": "서명대기", "btnSeeAll": "전체 내역 보기"}, "en": {"totalUsedLbl": "Total Used", "tapDatesHint": "See dates", "prevUsedLbl": "Used", "reconFormula": "Grant {g}d - Used {u}d = Left {r}d", "reconDiffWarn": "※ Note: Detail sum ({act}d) differs by {diff}d from summary ({exp}d) due to legacy Excel entry.", "monthSub": "{n} · {d}d", "prevContractBtn": "Previous Contract History ({n} · {d}d)", "prevContractNote": "※ Used under a prior contract before rehire; excluded from current balance.", "srcExcelHist": "Excel Jan–Nov", "srcExcelDec": "Excel Dec", "srcMobile": "Mobile App", "srcProxy": "Proxy({by})", "srcWorkRec": "Attendance", "srcExcel": "Excel", "lvAllYrTitle": "{yr} Full Leave History", "evSigned": "Signed", "evWaitSig": "Sign Pending", "btnSeeAll": "View All"}, "ne": {"totalUsedLbl": "जम्मा प्रयोग", "tapDatesHint": "मिति हेर्नुहोस्", "prevUsedLbl": "प्रयोग", "reconFormula": "जम्मा {g} - प्रयोग {u} = बाँकी {r}", "reconDiffWarn": "※ पुरानो एक्सेल विवरण र सारांशमा {diff} दिन फरक छ ({exp} vs {act})।", "monthSub": "{n} वटा · {d} दिन", "prevContractBtn": "अघिल्लो सम्झौता इतिहास ({n} · {d} दिन)", "prevContractNote": "※ पुनः भर्ना अघिको सम्झौतामा प्रयोग भएको बिदा।", "srcExcelHist": "एक्सेल १-११", "srcExcelDec": "एक्सेल १२", "srcMobile": "मोबाइल एप", "srcProxy": "प्रतिनिधि({by})", "srcWorkRec": "हाजिरी", "srcExcel": "एक्सेल", "lvAllYrTitle": "{yr} को पूर्ण बिदा विवरण", "evSigned": "हस्ताक्षर पूरा", "evWaitSig": "हस्ताक्षर बाँकी", "btnSeeAll": "सबै हेर्नुहोस्"}, "vi": {"totalUsedLbl": "Đã dùng", "tapDatesHint": "Xem ngày", "prevUsedLbl": "Đã dùng", "reconFormula": "Phép {g} - Dùng {u} = Còn {r}", "reconDiffWarn": "※ Tổng chi tiết ({act}) lệch {diff} ngày so với bảng tổng ({exp}) do lỗi Excel cũ.", "monthSub": "{n} đơn · {d} ngày", "prevContractBtn": "Lịch sử hợp đồng trước ({n} · {d} ngày)", "prevContractNote": "※ Phép đã dùng ở hợp đồng trước khi tái ký, không tính vào số dư hiện tại.", "srcExcelHist": "Excel T1–11", "srcExcelDec": "Excel T12", "srcMobile": "Qua App", "srcProxy": "Hộ({by})", "srcWorkRec": "Bảng công", "srcExcel": "Excel", "lvAllYrTitle": "Chi tiết phép năm {yr}", "evSigned": "Đã ký", "evWaitSig": "Chờ ký", "btnSeeAll": "Xem tất cả"}, "th": {"totalUsedLbl": "ใช้ไปแล้ว", "tapDatesHint": "ดูวันที่", "prevUsedLbl": "ใช้แล้ว", "reconFormula": "สิทธิ์ {g} - ใช้ {u} = เหลือ {r}", "reconDiffWarn": "※ ยอดรวมรายละเอียด ({act}) ต่างจากยอดสรุป ({exp}) อยู่ {diff} วัน", "monthSub": "{n} รายการ · {d} วัน", "prevContractBtn": "ประวัติสัญญาก่อนหน้า ({n} · {d} วัน)", "prevContractNote": "※ วันลาที่ใช้ในสัญญาก่อนหน้า ไม่รวมในยอดคงเหลือปัจจุบัน", "srcExcelHist": "Excel 1-11", "srcExcelDec": "Excel 12", "srcMobile": "ผ่านแอป", "srcProxy": "ยื่นแทน({by})", "srcWorkRec": "บันทึกเวลา", "srcExcel": "Excel", "lvAllYrTitle": "ประวัติวันลาทั้งหมดปี {yr}", "evSigned": "เซ็นแล้ว", "evWaitSig": "รอเซ็น", "btnSeeAll": "ดูทั้งหมด"}, "ru": {"totalUsedLbl": "Использ.", "tapDatesHint": "Даты", "prevUsedLbl": "Исп.", "reconFormula": "Всего {g} - Исп. {u} = Ост. {r}", "reconDiffWarn": "※ Разница между деталями ({act}) и сводкой ({exp}): {diff} дн. (ошибка старого Excel).", "monthSub": "{n} шт. · {d} дн.", "prevContractBtn": "Прошлый контракт ({n} · {d} дн.)", "prevContractNote": "※ Использовано по прошлому контракту, не влияет на текущий остаток.", "srcExcelHist": "Excel 1–11", "srcExcelDec": "Excel 12", "srcMobile": "Приложение", "srcProxy": "Через({by})", "srcWorkRec": "Табель", "srcExcel": "Excel", "lvAllYrTitle": "Все дни отпуска за {yr}", "evSigned": "Подписано", "evWaitSig": "Ждёт подп.", "btnSeeAll": "Все записи"}, "kk": {"totalUsedLbl": "Жұмсалды", "tapDatesHint": "Күндері", "prevUsedLbl": "Жұмс.", "reconFormula": "Берілген {g} - Жұмс. {u} = Қалды {r}", "reconDiffWarn": "※ Тізім ({act}) мен қорытынды ({exp}) айырмасы: {diff} күн (ескі Excel).", "monthSub": "{n} дана · {d} күн", "prevContractBtn": "Бұрынғы келісімшарт ({n} · {d} күн)", "prevContractNote": "※ Қайта кіруге дейінгі келісімшарт бойынша, қазіргі қалдыққа әсер етпейді.", "srcExcelHist": "Excel 1–11", "srcExcelDec": "Excel 12", "srcMobile": "Қосымша", "srcProxy": "Өкіл({by})", "srcWorkRec": "Табель", "srcExcel": "Excel", "lvAllYrTitle": "{yr} ж. барлық демалыс күндері", "evSigned": "Қол қойылған", "evWaitSig": "Қол күтуде", "btnSeeAll": "Барлығы"}};
+Object.keys(_T4_V80).forEach(k => { if (T4[k]) Object.assign(T4[k], _T4_V80[k]); });
+
+const _T4_V81 = {"ko": {"chokGrantLbl": "계약 연차(10개월)", "chokContractNote": "촉탁 10개월 계약 (<b>{s} ~ {e}</b> · {dd}) · 연차 9일 고정", "chokExpired": "만료됨", "chokDday": "만료 D-{n}", "srcArchiveYr": "누적({yr})", "chokPopupTitle": "촉탁 10개월 계약 연차 내역"}, "en": {"chokGrantLbl": "Contract (10m)", "chokContractNote": "10-Month Contract (<b>{s} ~ {e}</b> · {dd}) · 9 Days", "chokExpired": "Expired", "chokDday": "D-{n}", "srcArchiveYr": "Archive({yr})", "chokPopupTitle": "10-Month Contract Leave"}, "ne": {"chokGrantLbl": "सम्झौता(१०महिना)", "chokContractNote": "१० महिनाको सम्झौता (<b>{s} ~ {e}</b> · {dd}) · ९ दिन", "chokExpired": "सकियो", "chokDday": "D-{n}", "srcArchiveYr": "अभिलेख({yr})", "chokPopupTitle": "१० महिनाको बिदा विवरण"}, "vi": {"chokGrantLbl": "HĐ 10 tháng", "chokContractNote": "Hợp đồng 10 tháng (<b>{s} ~ {e}</b> · {dd}) · 9 ngày", "chokExpired": "Hết hạn", "chokDday": "D-{n}", "srcArchiveYr": "Lưu trữ({yr})", "chokPopupTitle": "Chi tiết phép HĐ 10 tháng"}, "th": {"chokGrantLbl": "สัญญา 10 เดือน", "chokContractNote": "สัญญา 10 เดือน (<b>{s} ~ {e}</b> · {dd}) · 9 วัน", "chokExpired": "หมดอายุ", "chokDday": "D-{n}", "srcArchiveYr": "ประวัติ({yr})", "chokPopupTitle": "วันลาสัญญา 10 เดือน"}, "ru": {"chokGrantLbl": "Контракт 10м", "chokContractNote": "Контракт 10 мес. (<b>{s} ~ {e}</b> · {dd}) · 9 дн.", "chokExpired": "Истёк", "chokDday": "D-{n}", "srcArchiveYr": "Архив({yr})", "chokPopupTitle": "Отпуск по контракту 10м"}, "kk": {"chokGrantLbl": "10 ай келісім", "chokContractNote": "10 айлық келісім (<b>{s} ~ {e}</b> · {dd}) · 9 күн", "chokExpired": "Аяқталды", "chokDday": "D-{n}", "srcArchiveYr": "Мұрағат({yr})", "chokPopupTitle": "10 айлық демалыс тізімі"}};
+Object.keys(_T4_V81).forEach(k => { if (T4[k]) Object.assign(T4[k], _T4_V81[k]); });
+
+function buildEmpLeaveTimeline_(nm, targetYr) {
+  const c = app.data.config || {};
+  const emp = (app.data.employees || []).find(e => e[1] === nm) || [];
+  const isChok = isChoktakEmp_(emp);
+  const hireDate = String(emp[5] || '').trim().slice(0, 10);
+  const yrStr = String(targetYr);
+  const current = [];
+  const prevContract = [];
+  const seenDates = new Set();
+
+  // 1) Portal requests (`연차신청`)
+  (app.data.requests || []).forEach(r => {
+    if (r.kind !== 'LEAVE' || r.rejected || r.name !== nm) return;
+    const rawDt = String(r.date || '').trim();
+    const parts = rawDt.split('~').map(x => x.trim().slice(0, 10));
+    const sDt = parts[0] || '';
+    const eDt = (parts[1] && parts[1] !== sDt) ? parts[1] : '';
+    if (isChok) {
+      const validDates = expandLeaveDates(rawDt).filter(ds => !hireDate || ds >= hireDate);
+      if (!validDates.length) return;
+      validDates.forEach(ds => seenDates.add(ds));
+      const daysVal = rawDt.includes('~') ? validDates.length : Number(r.days || 0);
+      const srcLbl = r.proxy ? L('srcProxy', { by: r.proxyBy || r.proxyChannel || 'HR' }) : L('srcMobile');
+      current.push({
+        start: sDt, end: eDt, ym: sDt.slice(0, 7),
+        type: r.leaveType || '연차', timeSlot: r.timeSlot || '', days: daysVal,
+        source: srcLbl, sourceKind: r.proxy ? 'proxy' : 'portal',
+        state: r.adminOk ? L('stApprovedShort') : L('stPending'),
+        stateCls: r.adminOk ? 'b-green' : 'b-amber',
+        evLbl: hasReqSig_(r) ? L('evSigned') : L('evWaitSig'),
+        hasSig: hasReqSig_(r), memo: String(r.reason || '').trim(), reqId: r.id || ''
+      });
+    } else {
+      const dInYr = countLeaveDaysInYear(r, targetYr);
+      const reqYr = Number(sDt.slice(0, 4)) || Number(c.year) || 2026;
+      if (dInYr <= 0 && reqYr !== targetYr) return;
+      expandLeaveDates(rawDt).forEach(ds => { if (ds.startsWith(yrStr)) seenDates.add(ds); });
+      const daysVal = dInYr > 0 ? dInYr : Number(r.days || 0);
+      const srcLbl = r.proxy ? L('srcProxy', { by: r.proxyBy || r.proxyChannel || 'HR' }) : L('srcMobile');
+      current.push({
+        start: sDt, end: eDt, ym: sDt.slice(0, 7) || yrStr + '-00',
+        type: r.leaveType || '연차', timeSlot: r.timeSlot || '', days: daysVal,
+        source: srcLbl, sourceKind: r.proxy ? 'proxy' : 'portal',
+        state: r.adminOk ? L('stApprovedShort') : L('stPending'),
+        stateCls: r.adminOk ? 'b-green' : 'b-amber',
+        evLbl: hasReqSig_(r) ? L('evSigned') : L('evWaitSig'),
+        hasSig: hasReqSig_(r), memo: String(r.reason || '').trim(), reqId: r.id || ''
+      });
+    }
+  });
+
+  // 2) Archive DB (`태림에프웰_근태누적데이터_보관DB` -> `누적연차이력_25_26`)
+  const cmpMap = (app.data.leaveHistCompact && typeof app.data.leaveHistCompact === 'object') ? app.data.leaveHistCompact : {};
+  const yrsToScan = isChok ? ['2026', '2027'] : [yrStr];
+  yrsToScan.forEach(yKey => {
+    const rawList = cmpMap[yKey + '|' + nm];
+    if (!rawList) return;
+    parseCompactLeaveList_(yKey, rawList).forEach(it => {
+      if (isChok && hireDate && it.start < hireDate) return;
+      if (seenDates.has(it.start)) return;
+      seenDates.add(it.start);
+      if (it.end && it.end > it.start) expandLeaveDates(it.start + ' ~ ' + it.end).forEach(ds => seenDates.add(ds));
+      const srcLbl = L('srcArchiveYr', { yr: yKey.slice(-2) });
+      current.push({
+        start: it.start, end: it.end, ym: it.start.slice(0, 7),
+        type: it.type, timeSlot: '', days: it.days,
+        source: srcLbl, sourceKind: 'excel',
+        state: srcLbl, stateCls: 'b-blue',
+        evLbl: '', hasSig: false, memo: it.memo, reqId: ''
+      });
+    });
+  });
+
+  // 3) Main DB `연차` tab (12월 엑셀 반영분 등)
+  (app.data.leaveHistory || []).forEach(lh => {
+    if (!Array.isArray(lh) || lh.length < 5) return;
+    const sDt = String(lh[0] || '').trim().slice(0, 10);
+    const eDt = String(lh[1] || '').trim().slice(0, 10);
+    const lNm = String(lh[2] || '').trim();
+    if (lNm !== nm || Number(lh[5] || 0)) return;
+    if (isChok) {
+      if (hireDate && sDt < hireDate) return;
+    } else if (!sDt.startsWith(yrStr)) return;
+    const tp = String(lh[3] || '연차').trim();
+    const dVal = Math.round((Number(lh[4]) || 0) * 100) / 100;
+    if (dVal <= 0 || seenDates.has(sDt)) return;
+    seenDates.add(sDt);
+    const rawSrc = String(lh[6] || '').trim();
+    const srcLbl = rawSrc.includes('12월') ? L('srcExcelDec') : (rawSrc || L('srcExcel'));
+    current.push({
+      start: sDt, end: (eDt && eDt !== sDt) ? eDt : '', ym: sDt.slice(0, 7),
+      type: tp, timeSlot: '', days: dVal,
+      source: srcLbl, sourceKind: 'excel',
+      state: srcLbl, stateCls: 'b-blue',
+      evLbl: '', hasSig: false, memo: String(lh[7] || '').trim(), reqId: ''
+    });
+  });
+
+  // 4) Fallback from `근태데이터`
+  const yrW = c.workYear || targetYr, moW = c.workMonth || 12;
+  const allMonthRecs = (app.data.recordsByMonth && Object.keys(app.data.recordsByMonth).length)
+    ? app.data.recordsByMonth
+    : { [`${yrW}-${String(moW).padStart(2,'0')}`]: (app.data.records || {}) };
+  Object.keys(allMonthRecs).sort().forEach(ymKey => {
+    const [rY, rM] = ymKey.split('-').map(Number);
+    if (!isChok && rY !== targetYr) return;
+    ((allMonthRecs[ymKey] && allMonthRecs[ymKey][nm]) || []).forEach(r => {
+      const lvH = Number(r[6] || 0);
+      if (lvH <= 0) return;
+      const iso = `${rY}-${String(rM).padStart(2,'0')}-${String(Number(r[0]||0)).padStart(2,'0')}`;
+      if (isChok && hireDate && iso < hireDate) return;
+      if (seenDates.has(iso)) return;
+      seenDates.add(iso);
+      const dVal = lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25);
+      const tpStr = lvH >= 8 ? '연차' : (lvH >= 4 ? '반차' : '반반차');
+      current.push({
+        start: iso, end: '', ym: iso.slice(0, 7),
+        type: tpStr, timeSlot: '', days: dVal,
+        source: L('srcWorkRec'), sourceKind: 'work',
+        state: L('stConfirmed'), stateCls: 'b-gray',
+        evLbl: '', hasSig: false, memo: String(r[10] || '').trim(), reqId: ''
+      });
+    });
+  });
+
+  current.sort((a, b) => b.start.localeCompare(a.start));
+  const currentSum = Math.round(current.reduce((s, x) => s + x.days, 0) * 100) / 100;
+  const byMonth = {};
+  current.forEach(it => {
+    if (!byMonth[it.ym]) byMonth[it.ym] = [];
+    byMonth[it.ym].push(it);
+  });
+  return { current, prevContract, currentSum, prevSum: 0, byMonth };
+}
+
+function fmtLvRangeDot_(it) {
+  const s = String(it.start || '').replace(/-/g, '.');
+  if (it.end && it.end !== it.start) {
+    const eShort = it.end.slice(5).replace(/-/g, '.');
+    return `${s} ~ ${eShort}`;
+  }
+  return s;
+}
+
+function buildLeaveTimelineHTML_(tl, opts = {}) {
+  const u = L('unitD');
+  const boxId = opts.prevBoxId || ('lv-prev-c-' + Math.random().toString(36).slice(2, 7));
+  const grantVal = opts.grantDays;
+  const expectedUsed = opts.expectedUsed;
+  const remainVal = opts.remainDays;
+  let html = '';
+
+  if (grantVal !== undefined && expectedUsed !== undefined && remainVal !== undefined) {
+    html += `<div class="lv-recon-bar"><span>${esc(L('reconFormula', { g: fmtDays(grantVal), u: fmtDays(expectedUsed), r: fmtDays(remainVal) }))}</span></div>`;
+  }
+  if (expectedUsed !== undefined && tl.current.length > 0 && Math.abs(tl.currentSum - expectedUsed) > 0.01) {
+    const diff = Math.round((tl.currentSum - expectedUsed) * 100) / 100;
+    const diffStr = (diff > 0 ? '+' : '') + fmtDays(diff);
+    html += `<div class="lv-recon-warn">${esc(L('reconDiffWarn', { exp: fmtDays(expectedUsed), act: fmtDays(tl.currentSum), diff: diffStr }))}</div>`;
+  }
+
+  const months = Object.keys(tl.byMonth).sort().reverse();
+  if (!months.length) {
+    html += `<div style="text-align:center;padding:18px;color:var(--ink-3);font-size:13px;">${esc(opts.emptyText || L('noLvDates'))}</div>`;
+  } else {
+    months.forEach(ym => {
+      const items = tl.byMonth[ym];
+      const mSum = Math.round(items.reduce((s, x) => s + x.days, 0) * 100) / 100;
+      const mLbl = app.lang === 'ko' ? `${ym.slice(0,4)}년 ${Number(ym.slice(5,7))}월` : ym;
+      const rowsHtml = items.map(e => {
+        const tpCls = e.type.includes('반반차') ? 'b-teal' : (e.type.includes('반차') ? 'b-amber' : 'b-green');
+        const sigPill = e.sourceKind === 'portal' || e.sourceKind === 'proxy'
+          ? ` <span class="badge ${e.hasSig?'b-green':'b-red'}" style="font-size:10px;padding:1px 5px;">${esc(e.evLbl)}</span>`
+          : '';
+        return `<div class="lv-date-item">
+          <div class="lv-date-main" style="flex-wrap:wrap;gap:5px;">
+            <span class="lv-date-str" style="font-size:13.5px;">${esc(fmtLvRangeDot_(e))}</span>
+            <span class="badge ${tpCls}">${esc(e.type)}${e.timeSlot ? ' ' + esc(e.timeSlot) : ''}</span>
+            <span class="badge ${e.stateCls}" style="font-size:10.5px;">${esc(e.state)}</span>${sigPill}
+          </div>
+          <div class="lv-date-meta"><span class="lv-date-days">${fmtDays(e.days)}${u}</span></div>
+          ${e.memo ? `<div class="lv-memo-line">${esc(e.memo)}</div>` : ''}
+        </div>`;
+      }).join('');
+      html += `<div class="lv-month-grp"><div class="lv-month-head"><span>${esc(mLbl)}</span><span>${esc(L('monthSub', { n: items.length, d: fmtDays(mSum) }))}</span></div><div class="lv-month-body">${rowsHtml}</div></div>`;
+    });
+  }
+
+  if (tl.prevContract.length > 0) {
+    const pRows = tl.prevContract.map(e => {
+      const tpCls = e.type.includes('반차') ? 'b-amber' : 'b-purple';
+      return `<div class="lv-date-item" style="padding:8px 0;flex-wrap:wrap;">
+        <div class="lv-date-main" style="gap:5px;">
+          <span class="lv-date-str" style="font-size:13px;">${esc(fmtLvRangeDot_(e))}</span>
+          <span class="badge ${tpCls}">${esc(e.type)}</span>
+        </div>
+        <div class="lv-date-meta"><span class="lv-date-days">${fmtDays(e.days)}${u}</span></div>
+        ${e.memo ? `<div class="lv-memo-line">${esc(e.memo)}</div>` : ''}
+      </div>`;
+    }).join('');
+    html += `<button type="button" class="lv-prev-contract-btn tap" onclick="const bx=document.getElementById('${boxId}'); bx.style.display=bx.style.display==='none'?'block':'none';">
+      <span>${esc(L('prevContractBtn', { n: tl.prevContract.length, d: fmtDays(tl.prevSum) }))}</span><span>▾</span>
+    </button>
+    <div id="${boxId}" class="lv-prev-contract-box" style="display:none;">
+      <div style="font-size:11px;color:var(--purple);font-weight:700;padding:7px 0 4px;">${esc(L('prevContractNote'))}</div>
+      ${pRows}
+    </div>`;
+  }
+  return html;
+}
+
+function openMyLeaveUsagePopup_(targetYrOverride) {
+  const nm = app.user; if (!nm) return;
+  const c = app.data.config || {};
+  const curYr = Number(c.year) || 2026;
+  const targetYr = targetYrOverride || (app.leaveViewYear === 'PREV' ? curYr - 1 : curYr);
+  const st = getLeaveStats(nm);
+  const isPrev = !st.isChoktak && (targetYr < curYr);
+  const tl = buildEmpLeaveTimeline_(nm, targetYr);
+  const u = L('unitD');
+  const hireYr = Number(String(st.hireDate || '').slice(0, 4)) || curYr;
+  const entPrev = hireYr > targetYr ? { totalDays: 0 } : calcEntitlement(st.hireDate, targetYr);
+  const grantVal = isPrev ? entPrev.totalDays : st.totalDays;
+  const expectedUsed = isPrev ? (st.used25 > 0 ? st.used25 : tl.currentSum) : st.used;
+  const remainVal = isPrev ? Math.round((grantVal - expectedUsed) * 100) / 100 : st.remain;
+
+  document.getElementById('mlq-title').textContent = st.isChoktak
+    ? `${nm} · ${L('chokPopupTitle')}`
+    : `${nm} · ${L('lvAllYrTitle', { yr: targetYr })}`;
+  document.getElementById('mlq-body').innerHTML = `
+    <div class="lq-kpi-4">
+      <div class="lq-kpi"><div class="lq-kpi-l">${esc(L('grant'))}</div><div class="lq-kpi-v" style="color:var(--primary);">${fmtDays(grantVal)}${u}</div></div>
+      <div class="lq-kpi"><div class="lq-kpi-l">${esc(L('totalUsedLbl'))}</div><div class="lq-kpi-v">${fmtDays(expectedUsed)}${u}</div></div>
+      <div class="lq-kpi"><div class="lq-kpi-l">${esc(L('unitCnt')||'건수')}</div><div class="lq-kpi-v">${tl.current.length}</div></div>
+      <div class="lq-kpi" style="background:${remainVal<0?'var(--red-soft)':'var(--green-soft)'};"><div class="lq-kpi-l" style="color:${remainVal<0?'var(--red)':'var(--green)'};">${esc(L('remain'))}</div><div class="lq-kpi-v" style="color:${remainVal<0?'var(--red)':'var(--green)'};">${fmtDays(remainVal)}${u}</div></div>
+    </div>
+    <div style="max-height:54vh; overflow-y:auto; padding-right:2px; margin-bottom:12px;">
+      ${buildLeaveTimelineHTML_(tl, { grantDays: grantVal, expectedUsed, remainDays: remainVal, prevBoxId: 'mlq-prev-c' })}
+    </div>
+    <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="closeModal('modal-lv-quick')">${esc(I18N[app.lang].closeBtn || '닫기')}</button>
+  `;
+  openModal('modal-lv-quick');
+}
+
 function renderMyDash() {
   const nm = app.user; if (!nm) return;
   const st = getLeaveStats(nm), c = app.data.config, u = L('unitD');
@@ -9904,7 +10310,10 @@ function renderMyDash() {
 
   const curYr = Number(c.year) || 2026;
   const prevYr = curYr - 1;
-  const isPrevYr = app.leaveViewYear === 'PREV';
+  if (st.isChoktak && app.leaveViewYear === 'PREV') app.leaveViewYear = 'CUR';
+  const yrBar = document.getElementById('my-lv-year-bar');
+  if (yrBar) yrBar.style.display = st.isChoktak ? 'none' : 'flex';
+  const isPrevYr = !st.isChoktak && app.leaveViewYear === 'PREV';
   const targetYr = isPrevYr ? prevYr : curYr;
 
   const btnCur = document.getElementById('lv-yr-cur');
@@ -9993,8 +10402,10 @@ function renderMyDash() {
     const detBtn = document.getElementById('lv-detail-toggle');
     if (detBtn) detBtn.style.display = '';
     const lvKpiEl = document.getElementById('my-lv-kpis');
+    const grantTitle = st.isChoktak ? L('chokGrantLbl') : `${curYr} ${st.hasFixedTot ? L('fixedTotLbl') : L('grant')}`;
     lvKpiEl.innerHTML = `
-      <div class="kpi-card"><div class="kpi-l">${curYr} ${st.hasFixedTot ? '확정 총연차' : L('grant')}</div><div class="kpi-v" style="color:var(--primary);" data-count="${st.totalDays}" data-dec="${Number.isInteger(st.totalDays)?0:1}" data-suffix="${esc(u)}">${fmtDays(st.totalDays)}${u}</div></div>
+      <div class="kpi-card"><div class="kpi-l">${esc(grantTitle)}</div><div class="kpi-v" style="color:var(--primary);" data-count="${st.totalDays}" data-dec="${Number.isInteger(st.totalDays)?0:1}" data-suffix="${esc(u)}">${fmtDays(st.totalDays)}${u}</div></div>
+      <button type="button" class="kpi-card kpi-click tap" onclick="openMyLeaveUsagePopup_(${curYr})"><div class="kpi-l">${esc(L('totalUsedLbl'))}</div><div class="kpi-v" style="color:var(--ink);" data-count="${st.used}" data-dec="${Number.isInteger(st.used)?0:2}" data-suffix="${esc(u)}">${fmtDays(st.used)}${u}</div><span class="kpi-tap-hint">${esc(L('tapDatesHint'))} ▸</span></button>
       <div class="kpi-card"><div class="kpi-l">${L('remain')}</div><div class="kpi-v" style="color:${st.remain < 0 ? 'var(--red)' : 'var(--green)'};" data-count="${st.remain}" data-dec="${Number.isInteger(st.remain)?0:2}" data-suffix="${esc(u)}">${fmtDays(st.remain)}${u}</div></div>
     `;
     animateCountUps_(lvKpiEl, `lv|${nm}|${curYr}|${app.mySub}`);
@@ -10003,7 +10414,12 @@ function renderMyDash() {
     document.getElementById('my-lv-mark').style.left = `${Math.min(99, c.targetRate)}%`;
     document.getElementById('my-lv-left').textContent = `${fmtDays(st.used)} / ${fmtDays(st.totalDays)}${u}`;
     document.getElementById('my-lv-right').textContent = `${L('goal')} ${c.targetRate}%`;
-    document.getElementById('my-lv-note').innerHTML = L('tenureNote', { y: st.completedYears, ny: st.nextAddYear }) + (st.needed>0 ? L('needGoal', { d: fmtDays(st.needed) }) : '');
+    if (st.isChoktak && st.contract) {
+      const ddTxt = st.contract.expired ? L('chokExpired') : L('chokDday', { n: st.contract.dDay });
+      document.getElementById('my-lv-note').innerHTML = L('chokContractNote', { s: st.contract.start.replace(/-/g,'.'), e: st.contract.end.replace(/-/g,'.'), dd: ddTxt });
+    } else {
+      document.getElementById('my-lv-note').innerHTML = L('tenureNote', { y: st.completedYears, ny: st.nextAddYear }) + (st.needed>0 ? L('needGoal', { d: fmtDays(st.needed) }) : '');
+    }
   } else {
     const gaugeCard = document.getElementById('my-lv-rate')?.closest('.card');
     if (gaugeCard) gaugeCard.style.display = '';
@@ -10016,7 +10432,8 @@ function renderMyDash() {
     const prevRate = prevEnt.totalDays > 0 ? Number(((prevUsed / prevEnt.totalDays) * 100).toFixed(1)) : 0;
     document.getElementById('my-lv-kpis').innerHTML = `
       <div class="kpi-card"><div class="kpi-l">${prevYr} ${L('grant')}</div><div class="kpi-v" style="color:var(--primary);">${fmtDays(prevEnt.totalDays)}${u}</div></div>
-      <div class="kpi-card"><div class="kpi-l">${prevYr} 사용</div><div class="kpi-v" style="color:var(--ink);">${fmtDays(prevUsed)}${u}</div></div>
+      <button type="button" class="kpi-card kpi-click tap" onclick="openMyLeaveUsagePopup_(${prevYr})"><div class="kpi-l">${prevYr} ${esc(L('prevUsedLbl'))}</div><div class="kpi-v" style="color:var(--ink);">${fmtDays(prevUsed)}${u}</div><span class="kpi-tap-hint">${esc(L('tapDatesHint'))} ▸</span></button>
+      <div class="kpi-card"><div class="kpi-l">${esc(L('remain'))}</div><div class="kpi-v" style="color:var(--green);">${fmtDays(prevRemain)}${u}</div></div>
     `;
     document.getElementById('my-lv-rate').textContent = `${prevRate}%`;
     document.getElementById('my-lv-bar').style.width = `${Math.min(100, prevRate)}%`;
@@ -10028,33 +10445,22 @@ function renderMyDash() {
       : `<b>${prevYr}년(작년)</b> 연차 사용 이력 조회 중 · 아래 세부 일자에서 사용 날짜를 확인하세요.`;
   }
 
-  document.getElementById('lv-detail-cnt').textContent = `${entries.length}${app.lang==='ko'?'건':''}`;
+  const _tlDash = buildEmpLeaveTimeline_(nm, targetYr);
+  document.getElementById('lv-detail-cnt').textContent = `${_tlDash.current.length}${app.lang==='ko'?'건':''}`;
   document.getElementById('my-lv-detail-card').style.display = app.showLeaveDates ? 'block' : 'none';
   document.getElementById('lv-detail-chev').style.transform = app.showLeaveDates ? 'rotate(180deg)' : 'rotate(0deg)';
   document.getElementById('lv-detail-toggle-txt').textContent = app.showLeaveDates ? I18N[app.lang].hideLvDates : I18N[app.lang].showLvDates;
 
-  const unlistedPrior = !isPrevYr ? Math.round(Math.max(0, st.baseUsed - recLeaveDaysSum) * 100) / 100 : 0;
-  const listHtml = entries.map(e => {
-    const tpCls = e.type.includes('반반차') ? 'b-teal' : (e.type.includes('반차') ? 'b-amber' : 'b-green');
-    return `
-      <div class="lv-date-item">
-        <div class="lv-date-main">
-          <span class="lv-date-str">${esc(e.date)}</span>
-          <span class="badge ${tpCls}">${esc(e.type)}${e.timeSlot ? ' ' + esc(e.timeSlot) : ''}</span>
-        </div>
-        <div class="lv-date-meta">
-          <span class="lv-date-days">${fmtDays(e.days)}${u}</span>
-          <span class="badge ${e.stateCls}">${esc(e.state)}</span>
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  const footNote = unlistedPrior > 0
-    ? `<div class="lv-base-foot">${L('priorFoot', { d: fmtDays(unlistedPrior), u: fmtDays(st.used) })}</div>`
-    : '';
-
-  document.getElementById('my-lv-date-list').innerHTML = (listHtml || `<div style="text-align:center;padding:18px;color:var(--ink-3);font-size:13px;">${isPrevYr ? `${prevYr}년 등록된 연차 사용 기록이 없습니다.` : L('noLvDates')}</div>`) + footNote;
+  const _dashGrant = isPrevYr ? (Number(String(st.hireDate||'').slice(0,4))>prevYr ? 0 : calcEntitlement(st.hireDate, prevYr).totalDays) : st.totalDays;
+  const _dashExpUsed = isPrevYr ? (st.used25 > 0 ? st.used25 : _tlDash.currentSum) : st.used;
+  const _dashRem = isPrevYr ? Math.round((_dashGrant - _dashExpUsed)*100)/100 : st.remain;
+  document.getElementById('my-lv-date-list').innerHTML = buildLeaveTimelineHTML_(_tlDash, {
+    grantDays: _dashGrant,
+    expectedUsed: _dashExpUsed,
+    remainDays: _dashRem,
+    emptyText: isPrevYr ? `${prevYr}년 등록된 연차 사용 기록이 없습니다.` : L('noLvDates'),
+    prevBoxId: 'my-lv-prev-contract'
+  });
 
   const latestDataYm = getLatestDataYm();
   if (!app.viewYm) app.viewYm = latestDataYm;
@@ -12224,4 +12630,4 @@ async function previewExistingRequest_(reqId) {
 </body>
 </html>
 
-<!-- taerim-hr-export-v7.9-final -->
+<!-- taerim-hr-export-v8.1-final -->
