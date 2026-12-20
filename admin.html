@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림에프웰 HR 관리자 콘솔 v8.1 -->
+<!-- 태림에프웰 HR 관리자 콘솔 v8.2 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -4008,7 +4008,7 @@
                   <th>만근속</th>
                   <th>발생</th>
                   <th id="emp-th-base">기존사용</th>
-                  <th>포털사용</th>
+                  <th id="emp-th-portal">포털사용</th>
                   <th id="emp-th-rem">잔여</th>
                   <th>소진율</th>
                   <th>상태</th>
@@ -6010,6 +6010,7 @@ const KEY_MEALS = 'taerim_hr_v69_meals_state';
 const KEY_UNI_NOTES = 'taerim_hr_v70_uni_notes';
 const KEY_REJECTS = 'taerim_hr_v74_rejects';
 const KEY_ROSTER_SNAP = 'taerim_hr_v75_roster_snap';
+const KEY_ADM_LIVE_CACHE = 'taerim_hr_v82_adm_cache';
 const DEFAULT_KR_HOLIDAYS = {"2026-01-01": "신정", "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴", "2026-03-01": "삼일절", "2026-03-02": "삼일절 대체공휴일", "2026-05-01": "근로자의 날", "2026-05-05": "어린이날", "2026-05-24": "부처님오신날", "2026-05-25": "부처님오신날 대체공휴일", "2026-06-03": "지방선거일", "2026-06-06": "현충일", "2026-08-15": "광복절", "2026-08-17": "광복절 대체공휴일", "2026-09-24": "추석 연휴", "2026-09-25": "추석", "2026-09-26": "추석 연휴", "2026-10-03": "개천절", "2026-10-05": "개천절 대체공휴일", "2026-10-09": "한글날", "2026-12-25": "성탄절", "2027-01-01": "신정", "2027-02-06": "설날 연휴", "2027-02-07": "설날", "2027-02-08": "설날 연휴", "2027-02-09": "설날 대체공휴일", "2027-03-01": "삼일절", "2027-05-01": "근로자의 날", "2027-05-05": "어린이날", "2027-05-13": "부처님오신날", "2027-06-06": "현충일", "2027-08-15": "광복절", "2027-08-16": "광복절 대체공휴일", "2027-09-14": "추석 연휴", "2027-09-15": "추석", "2027-09-16": "추석 연휴", "2027-10-03": "개천절", "2027-10-04": "개천절 대체공휴일", "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일", "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"};
 
 function makeDemoSig(txt) {
@@ -6248,6 +6249,8 @@ const _initAdmApiUrl = localStorage.getItem(KEY_URL) || DEFAULT_API_URL;
 const app = {
   apiUrl: _initAdmApiUrl,
   isOnline: false,
+  heavyLoaded: !_initAdmApiUrl,
+  heavyLoading: false,
   data: _initAdmApiUrl ? buildEmptyData() : buildDemoData(),
   role: null, // 'leader' | 'admin'
   leaderDept: '',
@@ -6452,7 +6455,7 @@ document.addEventListener('pointermove', e => {
 // ==================== 2. GOOGLE SHEETS SYNC ====================
 function updateSyncUi() {
   const online = Boolean(app.apiUrl && app.isOnline);
-  const txt = online ? '구글 시트 연동됨' : (app.apiUrl ? '연결 확인 필요' : '샘플 모드');
+  const txt = online ? (app.heavyLoading ? '근태·이력 불러오는 중...' : '구글 시트 연동됨') : (app.apiUrl ? '연결 확인 필요' : '샘플 모드');
   ['gate-sync-dot','adm-sync-dot'].forEach(id => {
     const el = document.getElementById(id); if (el) el.classList.toggle('online', online);
   });
@@ -6662,6 +6665,128 @@ window.addEventListener('beforeunload', e => {
   }
 });
 
+function stripAdmForCache_(d, slimOnly = false) {
+  const c = Object.assign({}, d);
+  c.requests = (d.requests || []).map(r => Object.assign({}, r, {
+    hasSig: hasReqSig_(r), hasReceiptSig: hasRecSig_(r),
+    hasDocPhoto: Boolean(r.hasDocPhoto || r.docPhoto),
+    sig: '', receiptSig: '', docPhoto: ''
+  }));
+  c.completions = (d.completions || []).map(x => Object.assign({}, x, { hasSig: hasCompSig_(x), sig: '' }));
+  c.trainings = (d.trainings || []).map(t => Object.assign({}, t, { cardImages: [], eduPhotos: [] }));
+  if (slimOnly) {
+    c.records = {}; c.recordsByMonth = {}; c.leaveHistory = []; c.leaveHistCompact = {}; c.overtimeLogs = [];
+  }
+  return c;
+}
+
+function saveAdmLiveCache_() {
+  if (!app.apiUrl) return;
+  try {
+    localStorage.setItem(KEY_ADM_LIVE_CACHE, JSON.stringify({ savedAt: Date.now(), apiUrl: app.apiUrl, data: stripAdmForCache_(app.data, false) }));
+  } catch (e) {
+    try {
+      localStorage.setItem(KEY_ADM_LIVE_CACHE, JSON.stringify({ savedAt: Date.now(), apiUrl: app.apiUrl, data: stripAdmForCache_(app.data, true) }));
+    } catch (e2) {}
+  }
+}
+
+function tryFastBootAdmCache_() {
+  if (!app.apiUrl) return false;
+  try {
+    const raw = localStorage.getItem(KEY_ADM_LIVE_CACHE);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    if (!parsed || parsed.apiUrl !== app.apiUrl || !parsed.data) return false;
+    if (Date.now() - Number(parsed.savedAt || 0) > 7 * 86400000) return false;
+    const d = parsed.data;
+    if (!Array.isArray(d.employees) || !d.employees.length) return false;
+    app.data.config = parseCfg(d.config);
+    app.data.employees = d.employees.map(normalizeEmpTuple_);
+    app.data.allEmployees = Array.isArray(d.allEmployees) ? d.allEmployees.map(normalizeEmpTuple_) : app.data.employees;
+    app.data.requests = Array.isArray(d.requests) ? d.requests : [];
+    app.data.records = dedupRecordsMap_(d.records || {});
+    app.data.recordsByMonth = dedupRecordsByMonth_(d.recordsByMonth || {});
+    app.data.availableMonths = Array.isArray(d.availableMonths) ? d.availableMonths : [];
+    if (!app.viewYm && app.data.availableMonths.length) app.viewYm = app.data.availableMonths[0];
+    app.data.notices = Array.isArray(d.notices) ? d.notices : [];
+    app.data.suggestions = Array.isArray(d.suggestions) ? d.suggestions : [];
+    app.data.trainings = Array.isArray(d.trainings) ? d.trainings : [];
+    app.data.completions = Array.isArray(d.completions) ? d.completions : [];
+    app.data.overtimeLogs = Array.isArray(d.overtimeLogs) ? d.overtimeLogs : [];
+    app.data.attFixes = Array.isArray(d.attFixes) ? d.attFixes : [];
+    if (Array.isArray(d.meals) && d.meals.length) app.data.meals = d.meals;
+    if (d.mealMeta && typeof d.mealMeta === 'object') app.data.mealMeta = d.mealMeta;
+    if (d.mealLikes && typeof d.mealLikes === 'object') app.data.mealLikes = d.mealLikes;
+    if (d.mealDinners && typeof d.mealDinners === 'object') app.data.mealDinners = d.mealDinners;
+    if (Array.isArray(d.meal30s)) app.data.meal30s = d.meal30s;
+    app.data.leaveHistory = Array.isArray(d.leaveHistory) ? d.leaveHistory : [];
+    app.data.leaveHistCompact = (d.leaveHistCompact && typeof d.leaveHistCompact === 'object') ? d.leaveHistCompact : {};
+    app.heavyLoaded = Object.keys(app.data.recordsByMonth || {}).length > 0;
+    hydrateAdmMeal30Local_();
+    hydrateAdmMealsFromLocal_();
+    hydrateUniformNotes_();
+    hydrateRejects_();
+    hydrateLocalRosterSnap_();
+    populateGateDepts();
+    restoreAdminSession_();
+    renderCurrentShell();
+    return true;
+  } catch (e) { return false; }
+}
+
+function applyHeavyPayloadAdm_(j) {
+  if (!j) return;
+  if (j.workYear) app.data.config.workYear = Number(j.workYear);
+  if (j.workMonth) app.data.config.workMonth = Number(j.workMonth);
+  if (j.records) app.data.records = dedupRecordsMap_(j.records || {});
+  const defYm = `${app.data.config.workYear || 2026}-${String(app.data.config.workMonth || 12).padStart(2, '0')}`;
+  if (j.recordsByMonth && Object.keys(j.recordsByMonth).length) {
+    app.data.recordsByMonth = dedupRecordsByMonth_(j.recordsByMonth);
+  } else if (j.records && Object.keys(app.data.records).length) {
+    app.data.recordsByMonth = { [defYm]: app.data.records };
+  }
+  const rawYms = (Array.isArray(j.availableMonths) ? j.availableMonths : []).concat(Object.keys(app.data.recordsByMonth || {}));
+  const cleanYms = Array.from(new Set(rawYms.map(normalizeYmKey_).filter(Boolean))).sort().reverse();
+  app.data.availableMonths = cleanYms.length ? cleanYms : [defYm];
+  if (!app.viewYm || !app.data.availableMonths.includes(app.viewYm)) {
+    app.viewYm = app.data.availableMonths[0] || defYm;
+  }
+  if (Array.isArray(j.overtimeLogs)) app.data.overtimeLogs = j.overtimeLogs;
+  if (j.onboardConfig && typeof j.onboardConfig === 'object') app.data.onboardConfig = j.onboardConfig;
+  if (j.boardConfig && typeof j.boardConfig === 'object') app.data.boardConfig = j.boardConfig;
+  if (j.opsConfig && typeof j.opsConfig === 'object') app.data.opsConfig = j.opsConfig;
+  if (Array.isArray(j.opsTickets)) app.data.opsTickets = j.opsTickets;
+  if (j.lifeData && typeof j.lifeData === 'object') app.data.lifeData = j.lifeData;
+  if (Array.isArray(j.leaveHistory)) app.data.leaveHistory = j.leaveHistory;
+  if (j.leaveHistCompact && typeof j.leaveHistCompact === 'object') app.data.leaveHistCompact = j.leaveHistCompact;
+  app.heavyLoaded = true;
+  invalidateAnalyticsCache_();
+}
+
+async function loadHeavyStageAdm_(reqEpoch, notify, useNoCache) {
+  if (!app.apiUrl || app.heavyLoading) return;
+  app.heavyLoading = true;
+  updateSyncUi();
+  try {
+    const sep = app.apiUrl.includes('?') ? '&' : '?';
+    const heavyUrl = `${app.apiUrl}${sep}stage=heavy&lite=1&role=admin${useNoCache ? '&nocache=1' : ''}`;
+    const res = await fetch(heavyUrl, { cache: 'no-store' });
+    const j = await res.json();
+    if (j && j.ok) {
+      if (!notify && (reqEpoch !== _writeEpoch || _writeQueueCount > 0)) return;
+      applyHeavyPayloadAdm_(j);
+      saveAdmLiveCache_();
+      renderCurrentShell();
+      if (notify) showToast('구글 스프레드시트 최신 데이터를 불러왔습니다.');
+    }
+  } catch (e) {
+  } finally {
+    app.heavyLoading = false;
+    updateSyncUi();
+  }
+}
+
 async function syncFromServer(notify=false, forceNoCache=false) {
   if (!app.apiUrl) {
     app.isOnline = false;
@@ -6673,49 +6798,34 @@ async function syncFromServer(notify=false, forceNoCache=false) {
   const reqEpoch = _writeEpoch;
   try {
     const useNoCache = Boolean(notify || forceNoCache);
-    const syncUrl = app.apiUrl + (app.apiUrl.includes('?') ? '&' : '?') + 'lite=1&role=admin' + (useNoCache ? '&nocache=1' : '');
-    const res = await fetch(syncUrl, { cache: 'no-store' });
+    const sep = app.apiUrl.includes('?') ? '&' : '?';
+    const fastUrl = `${app.apiUrl}${sep}stage=fast&lite=1&role=admin${useNoCache ? '&nocache=1' : ''}`;
+    const res = await fetch(fastUrl, { cache: 'no-store' });
     const j = await res.json();
     if (j && j.ok) {
-      // 쓰기 작업이 진행 중이거나 그 사이에 새 쓰기가 시작되었으면 오래된 GET 응답으로 화면을 덮어쓰지 않음
-      if (!notify && (reqEpoch !== _writeEpoch || _writeQueueCount > 0)) {
-        return;
-      }
+      if (!notify && (reqEpoch !== _writeEpoch || _writeQueueCount > 0)) return;
       app.isOnline = true;
       app.data.config = parseCfg(j.config);
       if (Array.isArray(j.employees)) app.data.employees = j.employees.map(normalizeEmpTuple_);
       if (Array.isArray(j.allEmployees)) app.data.allEmployees = j.allEmployees.map(normalizeEmpTuple_);
       else app.data.allEmployees = app.data.employees;
       app.data.requests = Array.isArray(j.requests) ? j.requests : [];
-      app.data.records = dedupRecordsMap_(j.records || {});
-      const defYm = `${app.data.config.workYear || 2026}-${String(app.data.config.workMonth || 11).padStart(2, '0')}`;
-      app.data.recordsByMonth = (j.recordsByMonth && Object.keys(j.recordsByMonth).length)
-        ? dedupRecordsByMonth_(j.recordsByMonth)
-        : (Object.keys(app.data.records).length ? { [defYm]: app.data.records } : {});
-      const rawYms = (Array.isArray(j.availableMonths) ? j.availableMonths : []).concat(Object.keys(app.data.recordsByMonth || {}));
-      const cleanYms = Array.from(new Set(rawYms.map(normalizeYmKey_).filter(Boolean))).sort().reverse();
-      app.data.availableMonths = cleanYms.length ? cleanYms : [defYm];
-      if (!app.viewYm || !app.data.availableMonths.includes(app.viewYm)) {
-        app.viewYm = app.data.availableMonths[0] || defYm;
-      }
       app.data.notices = Array.isArray(j.notices) ? j.notices : [];
       app.data.suggestions = Array.isArray(j.suggestions) ? j.suggestions : [];
       app.data.trainings = Array.isArray(j.trainings) ? j.trainings : [];
       app.data.completions = Array.isArray(j.completions) ? j.completions : [];
-      app.data.overtimeLogs = Array.isArray(j.overtimeLogs) ? j.overtimeLogs : [];
       app.data.attFixes = Array.isArray(j.attFixes) ? j.attFixes : [];
       if (Array.isArray(j.meals) && j.meals.length) app.data.meals = j.meals;
       if (j.mealMeta && typeof j.mealMeta === 'object') app.data.mealMeta = j.mealMeta;
       if (j.mealLikes && typeof j.mealLikes === 'object') app.data.mealLikes = j.mealLikes;
       if (j.mealDinners && typeof j.mealDinners === 'object') app.data.mealDinners = j.mealDinners;
-      if (j.onboardConfig && typeof j.onboardConfig === 'object') app.data.onboardConfig = j.onboardConfig;
-      if (j.boardConfig && typeof j.boardConfig === 'object') app.data.boardConfig = j.boardConfig;
-      if (j.opsConfig && typeof j.opsConfig === 'object') app.data.opsConfig = j.opsConfig;
-      if (Array.isArray(j.opsTickets)) app.data.opsTickets = j.opsTickets;
-      if (j.lifeData && typeof j.lifeData === 'object') app.data.lifeData = j.lifeData;
       if (Array.isArray(j.meal30s)) app.data.meal30s = j.meal30s;
-      if (Array.isArray(j.leaveHistory)) app.data.leaveHistory = j.leaveHistory;
-      if (j.leaveHistCompact && typeof j.leaveHistCompact === 'object') app.data.leaveHistCompact = j.leaveHistCompact;
+
+      const isSplitFast = (j.stage === 'fast');
+      if (!isSplitFast) {
+        applyHeavyPayloadAdm_(j);
+      }
+
       hydrateAdmMeal30Local_();
       hydrateAdmMealsFromLocal_();
       hydrateUniformNotes_();
@@ -6724,10 +6834,16 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       populateGateDepts();
       restoreAdminSession_();
       renderCurrentShell();
+      saveAdmLiveCache_();
       updateSyncUi();
       _admDataReady = true;
       if (_admMinElapsed) finishAdminSplashNow();
-      if (notify) showToast('구글 스프레드시트 최신 데이터를 불러왔습니다.');
+
+      if (isSplitFast) {
+        loadHeavyStageAdm_(reqEpoch, notify, useNoCache);
+      } else if (notify) {
+        showToast('구글 스프레드시트 최신 데이터를 불러왔습니다.');
+      }
     } else if (!_admSplashDone) {
       showAdminBootRetry();
     }
@@ -7295,7 +7411,7 @@ function dismissAdminSplash() {
   setTimeout(() => {
     _admMinElapsed = true;
     if (_admDataReady) finishAdminSplashNow();
-  }, 950);
+  }, 320);
   clearTimeout(_admBootTimer);
   _admBootTimer = setTimeout(showAdminBootRetry, 15000);
 }
@@ -7769,32 +7885,31 @@ function getEmpLeaveSummary(emp, targetYearOverride = null) {
       }
     });
 
-    if (cutoffDt) {
-      (app.data.leaveHistory || []).forEach(lh => {
-        if (!Array.isArray(lh) || lh.length < 5) return;
-        const sDt = String(lh[0] || '').trim().slice(0, 10);
-        if (String(lh[2] || '').trim() !== emp[1] || Number(lh[5] || 0)) return;
-        if (sDt.startsWith(String(targetYr)) && sDt > cutoffDt && !seenPostDates.has(sDt)) {
-          seenPostDates.add(sDt);
-          portalUsed = round2(portalUsed + Number(lh[4] || 0));
+    // A안: 2027년+(cutoffDt 공백)에도 엑셀 [연차] · [근태데이터]의 수기 연차까지 중복 없이 100% 합산
+    (app.data.leaveHistory || []).forEach(lh => {
+      if (!Array.isArray(lh) || lh.length < 5) return;
+      const sDt = String(lh[0] || '').trim().slice(0, 10);
+      if (String(lh[2] || '').trim() !== emp[1] || Number(lh[5] || 0)) return;
+      if (sDt.startsWith(String(targetYr)) && (!cutoffDt || sDt > cutoffDt) && !seenPostDates.has(sDt)) {
+        seenPostDates.add(sDt);
+        portalUsed = round2(portalUsed + Number(lh[4] || 0));
+      }
+    });
+    const byMo = app.data.recordsByMonth || {};
+    Object.keys(byMo).forEach(ymKey => {
+      const [rY, rM] = ymKey.split('-').map(Number);
+      if (rY !== targetYr) return;
+      ((byMo[ymKey] && byMo[ymKey][emp[1]]) || []).forEach(r => {
+        const lvH = Number(r[6] || 0);
+        if (lvH <= 0) return;
+        const dn = Number(r[0] || 0);
+        const iso = `${rY}-${String(rM).padStart(2, '0')}-${String(dn).padStart(2, '0')}`;
+        if ((!cutoffDt || iso > cutoffDt) && !seenPostDates.has(iso)) {
+          seenPostDates.add(iso);
+          portalUsed = round2(portalUsed + (lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25)));
         }
       });
-      const byMo = app.data.recordsByMonth || {};
-      Object.keys(byMo).forEach(ymKey => {
-        const [rY, rM] = ymKey.split('-').map(Number);
-        if (rY !== targetYr) return;
-        ((byMo[ymKey] && byMo[ymKey][emp[1]]) || []).forEach(r => {
-          const lvH = Number(r[6] || 0);
-          if (lvH <= 0) return;
-          const dn = Number(r[0] || 0);
-          const iso = `${rY}-${String(rM).padStart(2, '0')}-${String(dn).padStart(2, '0')}`;
-          if (iso > cutoffDt && !seenPostDates.has(iso)) {
-            seenPostDates.add(iso);
-            portalUsed = round2(portalUsed + (lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25)));
-          }
-        });
-      });
-    }
+    });
 
     const totalUsed = round2(baseUsed + portalUsed);
     const remain = round2(totalDays - totalUsed);
@@ -11827,15 +11942,27 @@ function renderEmployeesPanel() {
   const btnPrev = document.getElementById('emp-yr-prev');
   if (btnCur) { btnCur.textContent = `올해 (${curYr}년)`; btnCur.classList.toggle('active', !isPrev); }
   if (btnPrev) { btnPrev.textContent = `작년 (${prevYr}년)`; btnPrev.classList.toggle('active', isPrev); }
+  const hideBaseCol = (!isPrev && curYr >= 2027);
+  const hidePortalCol = isPrev;
   const hintEl = document.getElementById('emp-yr-hint');
   if (hintEl) {
     hintEl.innerHTML = isPrev
-      ? `<span class="badge b-amber">${prevYr}년(작년) 조회 중</span> 포털 연차신청 + 근태데이터 기준 (${prevYr}년 이후 입사자는 입사전 표시)`
-      : `<span class="badge b-blue">${curYr}년 기준</span> ~11월 엑셀 누적(B안) + 12월~ 대시보드 합산 · 관리직은 발생 총 갯수만 표시`;
+      ? `<span class="badge b-amber">${prevYr}년(작년) 조회 중</span> 누적DB · 연차기록 기준 (${prevYr}년 이후 입사자는 입사전 표시)`
+      : (curYr >= 2027
+        ? `<span class="badge b-blue">${curYr}년 기준</span> 대시보드 신청 + 근태일보 자동 합산 · 촉탁직 10개월(9일) · 관리직은 발생 총 갯수만 표시`
+        : `<span class="badge b-blue">${curYr}년 기준</span> ~11월 엑셀 누적(B안) + 12월~ 대시보드 합산 · 촉탁직 10개월(9일) · 관리직은 발생 총 갯수만 표시`);
   }
   const thBase = document.getElementById('emp-th-base');
+  const thPortal = document.getElementById('emp-th-portal');
   const thRem = document.getElementById('emp-th-rem');
-  if (thBase) thBase.textContent = isPrev ? '25년사용' : '기존(~11월)';
+  if (thBase) {
+    thBase.style.display = hideBaseCol ? 'none' : '';
+    thBase.textContent = isPrev ? `${String(prevYr).slice(-2)}년사용` : '기존(~11월)';
+  }
+  if (thPortal) {
+    thPortal.style.display = hidePortalCol ? 'none' : '';
+    thPortal.textContent = hideBaseCol ? '사용(포털·근태)' : '포털사용';
+  }
   if (thRem) thRem.textContent = isPrev ? '미사용' : '잔여';
 
   const all = app.data.allEmployees || app.data.employees || [];
@@ -11918,8 +12045,8 @@ function renderEmployeesPanel() {
         <td>${esc(e[5])}</td>
         <td>${tenureTxt}</td>
         <td><b>${s.notHiredYet ? '-' : fmtDays(s.totalDays)}</b>${s.hasFixedTot ? ' <span title="11월말 엑셀 확정 총연차(이월·선사용 반영)" style="font-size:10px;color:var(--primary);">●</span>' : ''}</td>
-        <td>${s.notHiredYet ? '-' : (s.isMgrOnly ? '<span style="color:var(--ink-4);font-size:11.5px;">본사관리</span>' : `<button type="button" class="emp-used-link" onclick="openEmpHrDetailModal('${esc(e[1])}','leave')" title="클릭하여 1~12월 연차 사용 날짜 상세 보기">${fmtDays(s.baseUsed)}</button>`)}</td>
-        <td>${s.notHiredYet || s.isMgrOnly ? '-' : `<button type="button" class="emp-used-link blue" onclick="openEmpHrDetailModal('${esc(e[1])}','leave')" title="클릭하여 신청 근거 · 서명 · 사용 날짜 보기">${fmtDays(s.portalUsed)}</button>`}</td>
+        <td style="${hideBaseCol ? 'display:none;' : ''}">${s.notHiredYet ? '-' : (s.isMgrOnly ? '<span style="color:var(--ink-4);font-size:11.5px;">본사관리</span>' : `<button type="button" class="emp-used-link" onclick="openEmpHrDetailModal('${esc(e[1])}','leave')" title="클릭하여 연차 사용 날짜 상세 보기">${fmtDays(isPrev ? s.totalUsed : s.baseUsed)}</button>`)}</td>
+        <td style="${hidePortalCol ? 'display:none;' : ''}">${s.notHiredYet ? '-' : (s.isMgrOnly ? (hideBaseCol ? '<span style="color:var(--ink-4);font-size:11.5px;">본사관리</span>' : '-') : `<button type="button" class="emp-used-link blue" onclick="openEmpHrDetailModal('${esc(e[1])}','leave')" title="클릭하여 신청 근거 · 서명 · 사용 날짜 보기">${fmtDays(hideBaseCol ? s.totalUsed : s.portalUsed)}</button>`)}</td>
         <td style="color:${(!s.notHiredYet && !s.isMgrOnly && s.remain < 0) ? 'var(--red)' : 'var(--green)'}; font-weight:800;">${s.notHiredYet || s.isMgrOnly ? '-' : fmtDays(s.remain)}</td>
         <td>${s.notHiredYet || s.isMgrOnly ? '-' : (s.rate + '%')}</td>
         <td>
@@ -13526,10 +13653,18 @@ function exportRequestsCSV() {
 function exportLeaveRosterCSV() {
   const targetYr = getEmpTargetYear();
   const isPrev = app.empLeaveYearMode === 'PREV';
-  const rows = [['기준연도','부서/반','이름','사번','고용형태','입사일자','만근속(년)','발생', isPrev?'근태반영':'기존사용','포털사용','총사용', isPrev?'미사용':'잔여','소진율(%)','재직상태']];
+  const singleCol = (!isPrev && targetYr >= 2027);
+  const rows = singleCol
+    ? [['기준연도','부서/반','이름','사번','고용형태','입사일자','만근속(년)','발생','총사용(포털·근태)','잔여','소진율(%)','재직상태']]
+    : [['기준연도','부서/반','이름','사번','고용형태','입사일자','만근속(년)','발생', isPrev?`${String(targetYr).slice(-2)}년사용`:'기존(~11월)','포털사용','총사용', isPrev?'미사용':'잔여','소진율(%)','재직상태']];
   (app.data.allEmployees || app.data.employees).forEach(e => {
     const s = getEmpLeaveSummary(e, targetYr);
-    rows.push([targetYr, e[2], e[1], e[0], e[4], e[5], s.notHiredYet?'입사전':s.completedYears, s.totalDays, s.baseUsed, s.portalUsed, s.totalUsed, s.remain, s.rate, e[8]||'재직']);
+    const ten = s.isChoktak && s.contract ? `10개월(~${s.contract.end})` : (s.notHiredYet?'입사전':s.completedYears);
+    if (singleCol) {
+      rows.push([targetYr, e[2], e[1], e[0], e[4], e[5], ten, s.totalDays, s.isMgrOnly?'본사관리':s.totalUsed, s.isMgrOnly?'-':s.remain, s.isMgrOnly?'-':s.rate, e[8]||'재직']);
+    } else {
+      rows.push([targetYr, e[2], e[1], e[0], e[4], e[5], ten, s.totalDays, s.isMgrOnly?'본사관리':s.baseUsed, s.isMgrOnly?'-':s.portalUsed, s.isMgrOnly?'-':s.totalUsed, s.isMgrOnly?'-':s.remain, s.isMgrOnly?'-':s.rate, e[8]||'재직']);
+    }
   });
   downloadCSV(`태림에프웰_연차종합명부_${targetYr}.csv`, rows);
 }
@@ -14128,12 +14263,24 @@ function printQrPoster4Lang() {
 window.addEventListener('DOMContentLoaded', () => {
   applyDarkModeUI();
   loadDemoCache();
-  populateGateDepts();
+  const admFastBooted = tryFastBootAdmCache_();
+  if (!admFastBooted) populateGateDepts();
   updateSyncUi();
   if (window.lucide) lucide.createIcons();
-  if (app.apiUrl) syncFromServer(false);
-  else restoreAdminSession_();
-  dismissAdminSplash();
+  if (app.apiUrl) {
+    if (admFastBooted) {
+      _admDataReady = true;
+      _admMinElapsed = true;
+      setTimeout(finishAdminSplashNow, 160);
+      syncFromServer(false);
+    } else {
+      syncFromServer(false);
+      dismissAdminSplash();
+    }
+  } else {
+    restoreAdminSession_();
+    dismissAdminSplash();
+  }
 });
 
 // ==================== v6.9: ADMIN MEAL MENU MANAGEMENT & EXCEL PARSER ====================
@@ -16414,7 +16561,7 @@ function renderEmpHrLeavePane_(emp, c) {
 
     <div id="eh-lv-scroll-target" class="eh-recon-bar">
       <span>발생 ${fmtDays(s.totalDays)}일 − 총 사용 ${fmtDays(s.totalUsed)}일 = 잔여 ${fmtDays(s.remain)}일</span>
-      <span style="font-size:11.5px; opacity:0.85;">기존 ${fmtDays(s.baseUsed)} + 포털/근태 ${fmtDays(s.portalUsed)}</span>
+      <span style="font-size:11.5px; opacity:0.85;">${(targetYr >= 2027 && !s.baseUsed) ? `포털·근태 합산 ${fmtDays(s.totalUsed)}일` : `기존 ${fmtDays(s.baseUsed)} + 포털/근태 ${fmtDays(s.portalUsed)}`}</span>
     </div>
     ${(tl.current.length > 0 && Math.abs(diff) > 0.01) ? `<div class="eh-recon-warn">⚠️ 요약(${fmtDays(s.totalUsed)}일)과 상세 날짜 합계(${fmtDays(tl.currentSum)}일)에 <b>${diff>0?'+':''}${fmtDays(diff)}일</b> 차이가 있습니다. (25·26년 구 엑셀 원본 오기입 참고)</div>` : ''}
 
@@ -18023,4 +18170,4 @@ async function printReinstateDoc(id) {
 </body>
 </html>
 
-<!-- taerim-hr-export-v8.1-final -->
+<!-- taerim-hr-export-v8.2-final -->

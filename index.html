@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림에프웰 HR 포털 v8.1 -->
+<!-- 태림에프웰 HR 포털 v8.2 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -4139,6 +4139,7 @@
       </div>
 
       <div id="my-work-pane">
+        <div id="idx-heavy-loading-pill" style="display:none; margin-bottom:10px; padding:9px 13px; border-radius:12px; background:var(--primary-soft); color:var(--primary-dark); font-size:12.5px; font-weight:800; align-items:center; gap:8px;"><span class="save-spin" style="border-color:rgba(1,104,183,0.22); border-top-color:var(--primary);"></span><span>근태 달력 · 상세 연차 기록을 불러오는 중입니다...</span></div>
         <div class="kpi-3" id="my-wk-kpis"></div>
         <div id="my-meal-strip-wrap"></div>
         <div class="card">
@@ -5308,6 +5309,8 @@ const app = {
   darkMode: localStorage.getItem(KEY_DARK_MODE) === '1',
   apiUrl: _initIdxApiUrl,
   isOnline: false,
+  heavyLoaded: !_initIdxApiUrl,
+  heavyLoading: false,
   data: _initIdxApiUrl ? buildEmptyData() : buildDemoData(),
   statusFilter: 'ALL',
   notiFilter: 'ALL',
@@ -6266,18 +6269,26 @@ function hydrateIdxRejects_() {
 function hasRecSig_(r) { return Boolean(r && (r.receiptSig || r.hasReceiptSig)); }
 function hasCompSig_(c) { return Boolean(c && (c.sig || c.hasSig)); }
 
-function stripSigsForCache_(dataObj) {
+function stripSigsForCache_(dataObj, slimOnly = false) {
   const clone = Object.assign({}, dataObj);
   clone.requests = (dataObj.requests || []).map(r => Object.assign({}, r, {
     hasSig: hasReqSig_(r),
     hasReceiptSig: hasRecSig_(r),
+    hasDocPhoto: Boolean(r.hasDocPhoto || r.docPhoto),
     sig: '',
-    receiptSig: ''
+    receiptSig: '',
+    docPhoto: ''
   }));
   clone.completions = (dataObj.completions || []).map(c => Object.assign({}, c, {
     hasSig: hasCompSig_(c),
     sig: ''
   }));
+  if (slimOnly) {
+    clone.records = {};
+    clone.recordsByMonth = {};
+    clone.leaveHistory = [];
+    clone.leaveHistCompact = {};
+  }
   return clone;
 }
 
@@ -6287,15 +6298,23 @@ function saveLiveCache() {
     localStorage.setItem(KEY_LIVE_CACHE, JSON.stringify({
       savedAt: Date.now(),
       apiUrl: app.apiUrl,
-      data: stripSigsForCache_(app.data)
+      data: stripSigsForCache_(app.data, false)
     }));
-  } catch (e) {}
+  } catch (e) {
+    // 5MB 용량 초과 시 공지·식단·직원·신청만 경량 저장해 다음 방문 0.2초 부팅 보장
+    try {
+      localStorage.setItem(KEY_LIVE_CACHE, JSON.stringify({
+        savedAt: Date.now(),
+        apiUrl: app.apiUrl,
+        data: stripSigsForCache_(app.data, true)
+      }));
+    } catch (e2) {}
+  }
 }
 
 function tryFastBootFromLiveCache() {
   if (!app.apiUrl) return false;
   try {
-    if (!localStorage.getItem(KEY_REMEMBER)) return false;
     const raw = localStorage.getItem(KEY_LIVE_CACHE);
     if (!raw) return false;
     const parsed = JSON.parse(raw);
@@ -6315,15 +6334,19 @@ function tryFastBootFromLiveCache() {
     app.data.trainings = Array.isArray(d.trainings) ? d.trainings : [];
     app.data.completions = Array.isArray(d.completions) ? d.completions : [];
     app.data.attFixes = Array.isArray(d.attFixes) ? d.attFixes : [];
+    if (Array.isArray(d.meals) && d.meals.length) app.data.meals = d.meals;
+    if (d.mealMeta && typeof d.mealMeta === 'object') app.data.mealMeta = d.mealMeta;
+    if (d.mealLikes && typeof d.mealLikes === 'object') app.data.mealLikes = d.mealLikes;
+    if (d.mealDinners && typeof d.mealDinners === 'object') app.data.mealDinners = d.mealDinners;
+    if (Array.isArray(d.meal30s)) app.data.meal30s = d.meal30s;
     app.data.leaveHistory = Array.isArray(d.leaveHistory) ? d.leaveHistory : [];
     app.data.leaveHistCompact = (d.leaveHistCompact && typeof d.leaveHistCompact === 'object') ? d.leaveHistCompact : {};
+    app.heavyLoaded = Object.keys(app.data.recordsByMonth || {}).length > 0;
+    hydrateMeal30Local_();
+    hydrateMealsFromLocal_();
     hydrateIdxRejects_();
     populateDepts();
     restoreRememberedUser();
-    if (!app.user) {
-      app.data = buildEmptyData();
-      return false;
-    }
     return true;
   } catch (e) {
     return false;
@@ -6482,6 +6505,53 @@ window.addEventListener('beforeunload', e => {
   }
 });
 
+function applyHeavyPayloadIdx_(j) {
+  if (!j) return;
+  if (j.workYear) app.data.config.workYear = Number(j.workYear);
+  if (j.workMonth) app.data.config.workMonth = Number(j.workMonth);
+  if (j.records) app.data.records = dedupRecordsMap_(j.records || {});
+  const defYm = `${app.data.config.workYear || 2026}-${String(app.data.config.workMonth || 12).padStart(2, '0')}`;
+  if (j.recordsByMonth && Object.keys(j.recordsByMonth).length) {
+    app.data.recordsByMonth = dedupRecordsByMonth_(j.recordsByMonth);
+  } else if (j.records && Object.keys(app.data.records).length) {
+    app.data.recordsByMonth = { [defYm]: app.data.records };
+  }
+  const rawYms = (Array.isArray(j.availableMonths) ? j.availableMonths : []).concat(Object.keys(app.data.recordsByMonth || {}));
+  const cleanYms = Array.from(new Set(rawYms.map(normalizeYmKey_).filter(Boolean))).sort().reverse();
+  app.data.availableMonths = cleanYms.length ? cleanYms : [defYm];
+  if (!app.viewYm || !app.data.availableMonths.includes(app.viewYm)) {
+    app.viewYm = app.data.availableMonths[0] || defYm;
+  }
+  if (Array.isArray(j.leaveHistory)) app.data.leaveHistory = j.leaveHistory;
+  if (j.leaveHistCompact && typeof j.leaveHistCompact === 'object') app.data.leaveHistCompact = j.leaveHistCompact;
+  app.heavyLoaded = true;
+}
+
+async function loadHeavyStageIdx_(reqEpoch, notify, useNoCache) {
+  if (!app.apiUrl || app.heavyLoading) return;
+  app.heavyLoading = true;
+  try {
+    const sep = app.apiUrl.includes('?') ? '&' : '?';
+    const heavyUrl = `${app.apiUrl}${sep}stage=heavy&lite=1${useNoCache ? '&nocache=1' : ''}`;
+    const res = await fetch(heavyUrl, { cache: 'no-store' });
+    const j = await res.json();
+    if (j && j.ok) {
+      if (!notify && (reqEpoch !== _writeEpoch || _writeQueueCount > 0)) return;
+      applyHeavyPayloadIdx_(j);
+      renderHome();
+      if (app.user) renderMyDash();
+      saveLiveCache();
+      if (notify) showToast(L('synced'));
+    }
+  } catch (e) {
+    // 백그라운드 2단계 실패 시 기존 캐시 유지
+  } finally {
+    app.heavyLoading = false;
+    const ind = document.getElementById('idx-heavy-loading-pill');
+    if (ind) ind.style.display = 'none';
+  }
+}
+
 async function syncFromServer(notify=false, forceNoCache=false) {
   if (!app.apiUrl) {
     app.isOnline = false; updateSyncUi();
@@ -6492,8 +6562,9 @@ async function syncFromServer(notify=false, forceNoCache=false) {
   const reqEpoch = _writeEpoch;
   try {
     const useNoCache = Boolean(notify || forceNoCache);
-    const syncUrl = app.apiUrl + (app.apiUrl.includes('?') ? '&' : '?') + 'lite=1' + (useNoCache ? '&nocache=1' : '');
-    const res = await fetch(syncUrl, { cache: 'no-store' });
+    const sep = app.apiUrl.includes('?') ? '&' : '?';
+    const fastUrl = `${app.apiUrl}${sep}stage=fast&lite=1${useNoCache ? '&nocache=1' : ''}`;
+    const res = await fetch(fastUrl, { cache: 'no-store' });
     const j = await res.json();
     if (j && j.ok) {
       if (!notify && (reqEpoch !== _writeEpoch || _writeQueueCount > 0)) return;
@@ -6501,17 +6572,6 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       app.data.config = parseCfg(j.config);
       if (Array.isArray(j.employees) && j.employees.length) app.data.employees = j.employees.map(normalizeEmpTuple_);
       app.data.requests = Array.isArray(j.requests) ? j.requests : [];
-      app.data.records = dedupRecordsMap_(j.records || {});
-      const defYm = `${app.data.config.workYear || 2026}-${String(app.data.config.workMonth || 11).padStart(2, '0')}`;
-      app.data.recordsByMonth = (j.recordsByMonth && Object.keys(j.recordsByMonth).length)
-        ? dedupRecordsByMonth_(j.recordsByMonth)
-        : (Object.keys(app.data.records).length ? { [defYm]: app.data.records } : {});
-      const rawYms = (Array.isArray(j.availableMonths) ? j.availableMonths : []).concat(Object.keys(app.data.recordsByMonth || {}));
-      const cleanYms = Array.from(new Set(rawYms.map(normalizeYmKey_).filter(Boolean))).sort().reverse();
-      app.data.availableMonths = cleanYms.length ? cleanYms : [defYm];
-      if (!app.viewYm || !app.data.availableMonths.includes(app.viewYm)) {
-        app.viewYm = app.data.availableMonths[0] || defYm;
-      }
       app.data.notices = Array.isArray(j.notices) ? j.notices : [];
       app.data.suggestions = Array.isArray(j.suggestions) ? j.suggestions : [];
       app.data.trainings = Array.isArray(j.trainings) ? j.trainings : [];
@@ -6522,8 +6582,13 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       if (j.mealLikes && typeof j.mealLikes === 'object') app.data.mealLikes = j.mealLikes;
       if (j.mealDinners && typeof j.mealDinners === 'object') app.data.mealDinners = j.mealDinners;
       if (Array.isArray(j.meal30s)) app.data.meal30s = j.meal30s;
-      if (Array.isArray(j.leaveHistory)) app.data.leaveHistory = j.leaveHistory;
-      if (j.leaveHistCompact && typeof j.leaveHistCompact === 'object') app.data.leaveHistCompact = j.leaveHistCompact;
+
+      const isSplitFast = (j.stage === 'fast');
+      if (!isSplitFast) {
+        // 구버전 백엔드 호환: 전체 응답이 이미 내려온 경우 2단계 호출 생략
+        applyHeavyPayloadIdx_(j);
+      }
+
       hydrateMeal30Local_();
       hydrateMealsFromLocal_();
       hydrateIdxRejects_();
@@ -6535,8 +6600,14 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       updateSyncUi();
       _idxDataReady = true;
       if (_idxMinElapsed) finishSplashNow();
-      if (notify) showToast(L('synced'));
-      setTimeout(() => openBirthdayPopup(false), 450);
+      setTimeout(() => openBirthdayPopup(false), 380);
+
+      if (isSplitFast) {
+        // 1단계 공지·홈 화면을 먼저 보여준 뒤, 무거운 근태·누적연차이력은 백그라운드 로드
+        loadHeavyStageIdx_(reqEpoch, notify, useNoCache);
+      } else if (notify) {
+        showToast(L('synced'));
+      }
     } else if (!_idxSplashDone) {
       showIdxBootRetry();
     }
@@ -7299,7 +7370,7 @@ function dismissSplash() {
   setTimeout(() => {
     _idxMinElapsed = true;
     if (_idxDataReady) finishSplashNow();
-  }, 950);
+  }, 320);
   clearTimeout(_idxBootTimer);
   _idxBootTimer = setTimeout(showIdxBootRetry, 15000);
 }
@@ -7730,10 +7801,10 @@ function openQuickLeaveHistModal() {
   const tl = buildEmpLeaveTimeline_(nm, curYr);
 
   body.innerHTML = `
-    <div class="lq-kpi-4">
+    <div class="lq-kpi-4" style="${(curYr >= 2027 && !st.baseUsed) ? 'grid-template-columns:repeat(3,1fr);' : ''}">
       <div class="lq-kpi"><div class="lq-kpi-l">${esc(lbls.grant)}</div><div class="lq-kpi-v" style="color:var(--primary);">${fmtDays(st.totalDays)}${u}</div></div>
       <div class="lq-kpi"><div class="lq-kpi-l">${esc(L('totalUsedLbl'))}</div><div class="lq-kpi-v">${fmtDays(st.used)}${u}</div></div>
-      <div class="lq-kpi"><div class="lq-kpi-l">${esc(lbls.portal)}</div><div class="lq-kpi-v">${fmtDays(st.portalUsed)}${u}</div></div>
+      ${(curYr >= 2027 && !st.baseUsed) ? '' : `<div class="lq-kpi"><div class="lq-kpi-l">${esc(lbls.portal)}</div><div class="lq-kpi-v">${fmtDays(st.portalUsed)}${u}</div></div>`}
       <div class="lq-kpi" style="background:${st.remain<0?'var(--red-soft)':'var(--green-soft)'};"><div class="lq-kpi-l" style="color:${st.remain<0?'var(--red)':'var(--green)'};">${esc(lbls.rem)}</div><div class="lq-kpi-v" style="color:${st.remain<0?'var(--red)':'var(--green)'};">${fmtDays(st.remain)}${u}</div></div>
     </div>
     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; font-size:12px; font-weight:700; color:var(--ink-3);">
@@ -8012,32 +8083,31 @@ function getLeaveStats(nm) {
       portalUsed = Math.round((portalUsed + dInYr) * 100) / 100;
     }
   });
-  if (cutoffDt) {
-    (app.data.leaveHistory || []).forEach(lh => {
-      if (!Array.isArray(lh) || lh.length < 5) return;
-      const sDt = String(lh[0] || '').trim().slice(0, 10);
-      if (String(lh[2] || '').trim() !== nm || Number(lh[5] || 0)) return;
-      if (sDt.startsWith(String(curYr)) && sDt > cutoffDt && !seenPost.has(sDt)) {
-        seenPost.add(sDt);
-        portalUsed = Math.round((portalUsed + Number(lh[4] || 0)) * 100) / 100;
+  // A안: 2027년+(cutoffDt 공백)에도 엑셀 [연차] · [근태데이터]의 수기 연차까지 중복 없이 100% 합산
+  (app.data.leaveHistory || []).forEach(lh => {
+    if (!Array.isArray(lh) || lh.length < 5) return;
+    const sDt = String(lh[0] || '').trim().slice(0, 10);
+    if (String(lh[2] || '').trim() !== nm || Number(lh[5] || 0)) return;
+    if (sDt.startsWith(String(curYr)) && (!cutoffDt || sDt > cutoffDt) && !seenPost.has(sDt)) {
+      seenPost.add(sDt);
+      portalUsed = Math.round((portalUsed + Number(lh[4] || 0)) * 100) / 100;
+    }
+  });
+  const byMo = app.data.recordsByMonth || {};
+  Object.keys(byMo).forEach(ymKey => {
+    const [rY, rM] = ymKey.split('-').map(Number);
+    if (rY !== curYr) return;
+    ((byMo[ymKey] && byMo[ymKey][nm]) || []).forEach(r => {
+      const lvH = Number(r[6] || 0);
+      if (lvH <= 0) return;
+      const dn = Number(r[0] || 0);
+      const iso = `${rY}-${String(rM).padStart(2,'0')}-${String(dn).padStart(2,'0')}`;
+      if ((!cutoffDt || iso > cutoffDt) && !seenPost.has(iso)) {
+        seenPost.add(iso);
+        portalUsed = Math.round((portalUsed + (lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25))) * 100) / 100;
       }
     });
-    const byMo = app.data.recordsByMonth || {};
-    Object.keys(byMo).forEach(ymKey => {
-      const [rY, rM] = ymKey.split('-').map(Number);
-      if (rY !== curYr) return;
-      ((byMo[ymKey] && byMo[ymKey][nm]) || []).forEach(r => {
-        const lvH = Number(r[6] || 0);
-        if (lvH <= 0) return;
-        const dn = Number(r[0] || 0);
-        const iso = `${rY}-${String(rM).padStart(2,'0')}-${String(dn).padStart(2,'0')}`;
-        if (iso > cutoffDt && !seenPost.has(iso)) {
-          seenPost.add(iso);
-          portalUsed = Math.round((portalUsed + (lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25))) * 100) / 100;
-        }
-      });
-    });
-  }
+  });
 
   const used = Math.round((baseUsed + portalUsed) * 100) / 100;
   const remain = Math.round((totalDays - used) * 100) / 100;
@@ -10254,6 +10324,8 @@ function buildLeaveTimelineHTML_(tl, opts = {}) {
 
 function openMyLeaveUsagePopup_(targetYrOverride) {
   const nm = app.user; if (!nm) return;
+  const _hp = document.getElementById('idx-heavy-loading-pill');
+  if (_hp) _hp.style.display = (app.heavyLoading && !app.heavyLoaded) ? 'flex' : 'none';
   const c = app.data.config || {};
   const curYr = Number(c.year) || 2026;
   const targetYr = targetYrOverride || (app.leaveViewYear === 'PREV' ? curYr - 1 : curYr);
@@ -12630,4 +12702,4 @@ async function previewExistingRequest_(reqId) {
 </body>
 </html>
 
-<!-- taerim-hr-export-v8.1-final -->
+<!-- taerim-hr-export-v8.2-final -->
