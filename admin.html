@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 관리자 콘솔 v8.5 -->
+<!-- 태림인사총무HR 관리자 콘솔 v8.6 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -3505,7 +3505,7 @@
   body.dark-mode .eh-month-grp, body.dark-mode .eh-prev-box { background: #111A2E; border-color: #2A3B58; }
   body.dark-mode .eh-month-head { background: #17233B; border-bottom-color: #2A3B58; }
 
-  /* ==================== v8.5: BIGGER SPLASH + POPULAR MENU TOP 3 + INNER MASCOTS ==================== */
+  /* ==================== v8.6: BIGGER SPLASH + POPULAR MENU TOP 3 + INNER MASCOTS + MOBILE POLISH ==================== */
   .splash-char-img { width: 192px; height: 192px; }
   .splash-char-wrap::before { width: 176px; height: 176px; }
   .splash-bubble { padding: 16px 18px; animation: hrBubblePop 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
@@ -3567,7 +3567,10 @@
     50% { transform: translateY(-4px) rotate(1.5deg); }
   }
   @media (max-width: 680px) {
-    .adm-hero-mascot-img { width: 70px; height: 70px; }
+    .adm-hero-mascot-wrap { width: 100%; flex-wrap: wrap; gap: 10px; }
+    .adm-hero-mascot-img { width: 68px; height: 68px; }
+    .adm-hero-mascot-wrap .adm-aurora-actions { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .adm-hero-mascot-wrap .glass-action-btn { justify-content: center; padding: 8px 9px; font-size: 12px; }
   }
 
   /* Admin Panel Info / Meal Mascot Strip */
@@ -3685,7 +3688,7 @@
     </div>
     <div class="splash-hr-stage" id="splash-hr-stage">
       <div class="splash-char-wrap">
-        <img id="splash-char-img" class="splash-char-img" src="" alt="인사총무팀 캐릭터">
+        <img id="splash-char-img" class="splash-char-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="인사총무팀 캐릭터">
         <span class="splash-team-pill">인사총무팀</span>
       </div>
       <div class="splash-bubble" id="splash-bubble">
@@ -3738,7 +3741,7 @@
           <div class="adm-mascot-bubble" id="gate-mascot-bubble"></div>
         </div>
         <button type="button" class="adm-hero-mascot-btn tap tap-light" onclick="cycleAdmMascotBubble_('gate')" title="응원 한마디 보기">
-          <img class="adm-hero-mascot-img" data-inner-char="cheer" src="" alt="인사총무팀 응원 캐릭터">
+          <img class="adm-hero-mascot-img" data-inner-char="cheer" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="인사총무팀 응원 캐릭터">
         </button>
       </div>
     </div>
@@ -3870,7 +3873,7 @@
         </div>
         <div class="adm-hero-mascot-wrap">
         <button type="button" class="adm-hero-mascot-btn tap tap-light" onclick="cycleAdmMascotBubble_('ld')" title="응원 한마디 보기">
-          <img class="adm-hero-mascot-img" data-inner-char="cheer" src="" alt="인사총무팀 응원 캐릭터">
+          <img class="adm-hero-mascot-img" data-inner-char="cheer" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="인사총무팀 응원 캐릭터">
         </button>
         <div class="adm-aurora-actions">
           <button type="button" class="glass-action-btn tap" onclick="openBulkLeaveModal()" style="background:#FFFFFF; color:#01508E; border-color:#FFFFFF; box-shadow:0 6px 16px rgba(0,25,65,0.22); font-weight:800;">
@@ -4091,7 +4094,7 @@
             </div>
             <div class="adm-hero-mascot-wrap">
             <button type="button" class="adm-hero-mascot-btn tap tap-light" onclick="cycleAdmMascotBubble_('ov')" title="응원 한마디 보기">
-              <img class="adm-hero-mascot-img" data-inner-char="cheer" src="" alt="인사총무팀 응원 캐릭터">
+              <img class="adm-hero-mascot-img" data-inner-char="cheer" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="인사총무팀 응원 캐릭터">
             </button>
             <div class="adm-aurora-actions">
               <button type="button" class="glass-action-btn tap tap-light" onclick="openProxyLeaveModal()">
@@ -4467,7 +4470,7 @@
       <!-- ==================== PANEL 5: NOTICES ==================== -->
       <section id="panel-notices" class="panel">
         <div class="adm-mascot-strip">
-          <img data-inner-char="info" src="" alt="공지사항 안내 캐릭터">
+          <img data-inner-char="info" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="공지사항 안내 캐릭터">
           <div>
             <div class="adm-mascot-strip-t">공지사항 작성 · 첫 로딩 화면(스플래시) 공지 연동</div>
             <div class="adm-mascot-strip-s">중요 공지를 <b>[첫 로딩 화면 표시]</b>로 체크하면 직원들이 앱을 열자마자 캐릭터 말풍선으로 바로 확인할 수 있습니다.</div>
@@ -4492,7 +4495,7 @@
       <!-- ==================== PANEL 6: SUGGESTIONS ==================== -->
       <section id="panel-suggestions" class="panel">
         <div class="adm-mascot-strip">
-          <img data-inner-char="info" src="" alt="익명 건의함 안내 캐릭터">
+          <img data-inner-char="info" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="익명 건의함 안내 캐릭터">
           <div>
             <div class="adm-mascot-strip-t">직원 익명 건의함 · 빠른 답변 관리</div>
             <div class="adm-mascot-strip-s">답변을 저장하면 직원 포털 건의함에 즉시 공개되어 현장 소통 신뢰도가 높아집니다.</div>
@@ -4521,6 +4524,7 @@
 
       <!-- ==================== PANEL 7-B: MEAL MENU MANAGEMENT (v6.9) ==================== -->
       <section id="panel-meals" class="panel">
+        <div id="meal-adm-week-warn"></div>
         <div class="kpi-grid-4" id="meal-adm-kpis"></div>
 
         <div class="grid-2">
@@ -4548,13 +4552,13 @@
             <div id="meal-excel-res" style="display:none; margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--green-soft); color:var(--green); font-size:12.5px; font-weight:700;"></div>
           </div>
 
-          <!-- Right: 이달의 인기 메뉴 TOP 3 + 텍스트 빠른 붙여넣기 (v8.5: 원본 사진 제거) -->
+          <!-- Right: 이달의 인기 메뉴 TOP 3 + 텍스트 빠른 붙여넣기 (v8.6: 원본 사진 제거) -->
           <div class="card">
             <div class="card-head" style="margin-bottom:12px;">
               <div class="card-title"><i data-lucide="trophy"></i><span>이달의 인기 메뉴 TOP 3</span><span class="badge b-amber" id="meal-top3-scope">좋아요 집계</span></div>
             </div>
             <div class="adm-mascot-strip meal-theme" style="padding:9px 12px; margin-bottom:12px;">
-              <img data-inner-char="meal" src="" alt="식단 안내 캐릭터" style="width:60px; height:60px;">
+              <img data-inner-char="meal" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="식단 안내 캐릭터" style="width:60px; height:60px;">
               <div>
                 <div class="adm-mascot-strip-t" style="font-size:13.5px; color:#065F46;">직원들이 뽑은 구내식당 베스트 식단!</div>
                 <div class="adm-mascot-strip-s" style="font-size:12px;">직원 포털 식단 팝업의 <b>👍 맛있어요</b> 반응을 실시간 집계합니다.</div>
@@ -6048,7 +6052,7 @@
         <input type="text" id="qr-portal-url" placeholder="https://..." oninput="refreshQrPreview_()">
       </div>
       <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:16px; background:var(--surface-sub); border:1px solid var(--line); border-radius:14px;">
-        <img id="qr-preview-img" src="" alt="QR 미리보기" style="width:168px; height:168px; background:#fff; padding:8px; border-radius:12px; border:1px solid var(--line); object-fit:contain;">
+        <img id="qr-preview-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="QR 미리보기" style="width:168px; height:168px; background:#fff; padding:8px; border-radius:12px; border:1px solid var(--line); object-fit:contain;">
         <div id="qr-preview-url-txt" style="font-size:11.5px; color:var(--ink-3); font-weight:700; word-break:break-all; text-align:center;"></div>
       </div>
       <div style="display:flex; gap:8px;">
@@ -6373,7 +6377,7 @@
 <div class="success-burst" id="success-burst" onclick="hideSuccessBurst_()">
   <div class="success-burst-card">
     <div class="sb-mascot-wrap">
-      <img class="sb-mascot-img" data-inner-char="cheer" src="" alt="응원 캐릭터">
+      <img class="sb-mascot-img" data-inner-char="cheer" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="응원 캐릭터">
       <svg class="sb-svg" id="sb-svg" viewBox="0 0 64 64" aria-hidden="true">
         <circle class="sb-circle" cx="32" cy="32" r="28"></circle>
         <path class="sb-check" d="M20 33.5l8 8 16.5-17"></path>
@@ -7207,6 +7211,16 @@ async function syncFromServer(notify=false, forceNoCache=false) {
       if (j.mealMeta && typeof j.mealMeta === 'object') app.data.mealMeta = j.mealMeta;
       if (j.mealLikes && typeof j.mealLikes === 'object') app.data.mealLikes = j.mealLikes;
       if (j.mealDinners && typeof j.mealDinners === 'object') app.data.mealDinners = j.mealDinners;
+      if (Array.isArray(j.meals) && j.meals.length) {
+        try {
+          localStorage.setItem(KEY_MEALS, JSON.stringify({
+            meals: app.data.meals,
+            mealMeta: app.data.mealMeta || { photoUrl: '', updatedAt: '' },
+            mealLikes: app.data.mealLikes || {},
+            mealDinners: app.data.mealDinners || {}
+          }));
+        } catch (e) {}
+      }
       if (Array.isArray(j.meal30s)) app.data.meal30s = j.meal30s;
 
       const isSplitFast = (j.stage === 'fast');
@@ -7841,7 +7855,7 @@ function getSplashMealBriefAdm_() {
       dayPrefix = `${dt.getMonth()+1}/${dt.getDate()}(${dows[dt.getDay()]}) `;
     }
   }
-  if (!rec) return { hasMeal: false, label: '🍱 오늘의 식단', menu: '오늘의 식단을 불러오고 있어요!' };
+  if (!rec) return { hasMeal: false, label: '🍱 오늘의 식단', menu: _admDataReady ? '이번 주 식단표를 등록해 주세요! ([식단표 관리])' : '오늘의 식단을 불러오고 있어요!' };
   const isDin = (!dayPrefix && preferDinner && Boolean(rec.dinner)) || (!rec.lunch && Boolean(rec.dinner));
   const rawMenu = isDin ? (rec.dinner || '') : (rec.lunch || '');
   const cleanMenu = String(rawMenu).replace(/\s*\([^)]*산[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
@@ -7877,7 +7891,7 @@ function updateAdmSplashBubble_() {
     body.innerHTML = `
       <span class="sbub-tag meal">${esc(meal.label)}</span>
       <div class="sbub-meal-txt">${esc(meal.menu)}</div>
-      <div class="sbub-meal-sub">${meal.hasMeal ? '오늘도 순조로운 하루 되세요! (클릭 시 바로 입장)' : '잠시만 기다려 주세요!'}</div>
+      <div class="sbub-meal-sub">${meal.hasMeal ? '오늘도 순조로운 하루 되세요! (클릭 시 바로 입장)' : (_admDataReady ? '식단 엑셀을 업로드하면 직원·관리자 로딩 화면에 자동 표시됩니다 😊' : '잠시만 기다려 주세요!')}</div>
     `;
   }
 }
@@ -7899,7 +7913,7 @@ function cycleAdmMascotBubble_(slot) {
   const meal = getSplashMealBriefAdm_();
   const pool = [
     '오늘도 현장과 사무실 모두 화이팅! 인사총무팀이 함께합니다 💪',
-    meal && meal.hasMeal ? `${meal.label}: ${meal.menu}` : '식단표 관리에서 이달의 인기 메뉴 TOP 3를 확인해 보세요! 🏆',
+    (meal && meal.hasMeal) ? `${meal.label}: ${meal.menu}` : '식단표 관리에서 이달의 인기 메뉴 TOP 3를 확인해 보세요! 🏆',
     '대기 중인 결재 · 주 52시간 알림을 한눈에 깔끔하게 처리하세요 ✨',
     '오늘도 수고 많으십니다! 잠시 스트레칭하고 물 한 잔 어떠세요? 😊'
   ];
@@ -7930,7 +7944,7 @@ function scheduleAdmSplashFinish_(isFastBoot) {
   }
   clearTimeout(_admSplashCloseTimer);
   const elapsed = Date.now() - (_admSplashShownAt || Date.now());
-  // v8.5: 식단 표시 후 최소 2.2초 이상 읽기 시간 보장 (중요 공지 포함 시 3.0초)
+  // v8.6: 식단 표시 후 최소 2.2초 이상 읽기 시간 보장 (중요 공지 포함 시 3.0초)
   const targetTotal = _admSplashHasNotice ? 4200 : 2800;
   const minAfterReady = _admSplashHasNotice ? 3000 : 2200;
   const waitMs = Math.max(targetTotal - elapsed, minAfterReady);
@@ -8574,9 +8588,9 @@ function renderLeaderConsole() {
   }
   const list = app.data.requests.filter(r => r.dept === dept && r.kind !== 'CERT');
   const fixList = (app.data.attFixes || []).filter(f => f.dept === dept);
-  const waitLeader = list.filter(r => !r.leaderOk && !r.rejected).length + fixList.filter(f => !f.leaderOk && !f.rejected).length;
+  const waitLeader = list.filter(r => !r.leaderOk && !r.adminOk && !r.rejected).length + fixList.filter(f => !f.leaderOk && !f.adminOk && !f.rejected).length;
   const preDone = list.filter(r => r.adminOk && !r.leaderOk && !r.rejected).length;
-  const allDone = list.filter(r => r.leaderOk && r.adminOk && !r.rejected).length + fixList.filter(f => f.leaderOk && f.adminOk && !f.rejected).length;
+  const allDone = list.filter(r => r.adminOk && !r.rejected).length + fixList.filter(f => f.adminOk && !f.rejected).length;
   const ldFixChip = document.getElementById('ld-chip-attfix');
   if (ldFixChip) {
     const waitFixCnt = fixList.filter(f => !f.leaderOk && !f.rejected).length;
@@ -8727,12 +8741,12 @@ function approveAllLeader() {
   const ids = [];
   const fixIds = [];
   app.data.requests.forEach(r => {
-    if (r.dept === dept && !r.leaderOk && !r.rejected) {
+    if (r.dept === dept && r.kind !== 'CERT' && !r.leaderOk && !r.adminOk && !r.rejected) {
       r.leaderOk = true; r.leaderAt = at; r.leaderBy = leaderBy; ids.push(r.id);
     }
   });
   (app.data.attFixes || []).forEach(f => {
-    if (f.dept === dept && !f.leaderOk && !f.rejected) {
+    if (f.dept === dept && !f.leaderOk && !f.adminOk && !f.rejected) {
       f.leaderOk = true; f.leaderAt = at; f.leaderBy = leaderBy; fixIds.push(f.id);
     }
   });
@@ -11048,7 +11062,7 @@ function renderRequestsPanel() {
     admFixChip.textContent = wFix > 0 ? `출퇴근 정정 (${wFix})` : '출퇴근 정정';
   }
   const list = app.reqFilter === 'ATT_FIX' ? [] : app.data.requests.filter(r => {
-    const done = r.kind === 'CERT' ? Boolean(r.adminOk) : (r.kind === 'UNIFORM' ? (r.leaderOk && r.adminOk && r.receiptOk) : (r.leaderOk && r.adminOk && hasReqSig_(r)));
+    const done = (r.kind === 'CERT' || r.kind === 'REINSTATE') ? Boolean(r.adminOk) : (r.kind === 'UNIFORM' ? Boolean(r.adminOk && r.receiptOk) : Boolean(r.adminOk && hasReqSig_(r)));
     if (app.reqFilter === 'REJECTED') { if (!r.rejected) return false; }
     else if (r.rejected && app.reqFilter !== 'ALL') return false;
     if (app.reqFilter === 'WAIT' && (r.adminOk || r.rejected)) return false;
@@ -11191,10 +11205,11 @@ async function approveAllLeaderDoneAdmin() {
 function approveAdmin(id, adminNoteOverride = null) {
   const r = app.data.requests.find(x => x.id === id); if (!r) return;
   const at = nowStr();
-  const needAutoLeader = !r.leaderOk && !hasDeptLeader(r.dept);
+  const needAutoLeader = !r.leaderOk && r.kind !== 'CERT';
+  const autoLeaderBy = hasDeptLeader(r.dept) ? '인사총무팀(직접승인)' : '인사총무팀(반장대행)';
   r.adminOk = true; r.adminAt = at;
   if (needAutoLeader) {
-    r.leaderOk = true; r.leaderAt = at; r.leaderBy = '인사총무팀(반장대행)';
+    r.leaderOk = true; r.leaderAt = at; r.leaderBy = autoLeaderBy;
   }
   let finalNote = getUniformAdminNote_(r);
   if (r.kind === 'UNIFORM') {
@@ -11210,11 +11225,11 @@ function approveAdmin(id, adminNoteOverride = null) {
     id,
     adminNote: r.kind === 'UNIFORM' ? finalNote : undefined,
     autoLeaderIds: needAutoLeader ? [id] : [],
-    autoLeaderBy: '인사총무팀(반장대행)',
+    autoLeaderBy,
     at
   });
   renderAdminConsole();
-  const ldNote = needAutoLeader ? ' (총무 반장대행 확인 포함)' : '';
+  const ldNote = needAutoLeader ? ` (${autoLeaderBy})` : '';
   let autoReinstated = false;
   if (r.kind === 'REINSTATE') {
     const syncList = [app.data.employees || [], app.data.allEmployees || []];
@@ -14834,7 +14849,7 @@ function printQrPoster4Lang() {
 
 window.addEventListener('DOMContentLoaded', () => {
   applyDarkModeUI();
-  applyAdmInnerMascots_();
+  try { if (typeof applyAdmInnerMascots_ === 'function') applyAdmInnerMascots_(); } catch (e) {}
   loadDemoCache();
   const admFastBooted = tryFastBootAdmCache_();
   if (!admFastBooted) populateGateDepts();
@@ -14938,10 +14953,21 @@ function renderMealsPanel() {
   hydrateAdmMealsFromLocal_();
   applyAdmInnerMascots_();
   const meals = (app.data.meals || []).slice().sort((a, b) => a.date.localeCompare(b.date));
-  const todayIso = admIsoOffset_(new Date(), 0);
+  const nowDt = new Date();
+  const todayIso = admIsoOffset_(nowDt, 0);
   const thisYm = todayIso.slice(0, 7);
   const totalLikes = Object.values(app.data.mealLikes || {}).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
   const dows = ['일','월','화','수','목','금','토'];
+
+  const warnEl = document.getElementById('meal-adm-week-warn');
+  if (warnEl) {
+    const hasUpcoming = meals.some(m => m.date >= todayIso && (m.lunch || m.dinner));
+    if (!hasUpcoming) {
+      warnEl.innerHTML = `<div class="sec-warn-strip"><span>🍱 <b>이번 주(${todayIso} 이후) 구내식당 식단표가 아직 등록되지 않았습니다.</b> 아래에서 최신 식단 엑셀을 업로드하면 직원·관리자 로딩 화면에 즉시 반영됩니다.</span></div>`;
+    } else {
+      warnEl.innerHTML = '';
+    }
+  }
 
   const likedAll = meals.map(m => {
     const cnt = Array.isArray(app.data.mealLikes && app.data.mealLikes[m.date]) ? app.data.mealLikes[m.date].length : 0;
@@ -15337,35 +15363,7 @@ function applyMealBulkPaste() {
   showToast(`${cnt}일치 식단을 일괄 반영했습니다.`);
 }
 
-function handleMealPhotoFile(e) {
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const img = new Image();
-    img.onload = () => {
-      const maxW = 1000;
-      const sc = img.width > maxW ? (maxW / img.width) : 1;
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.width * sc);
-      c.height = Math.round(img.height * sc);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      const dataUrl = c.toDataURL('image/jpeg', 0.78);
-      document.getElementById('meal-photo-url').value = dataUrl;
-      saveMealPhotoUrl();
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-  e.target.value = '';
-}
-
-function saveMealPhotoUrl() {
-  hydrateAdmMealsFromLocal_();
-  app.data.mealMeta.photoUrl = (document.getElementById('meal-photo-url')?.value || '').trim();
-  persistAdmMeals_(true);
-  showToast('식단표 원본 이미지가 저장되었습니다.');
-}
+// (v8.6: 원본 식단 사진 업로드 기능 제거 — 이달의 인기 메뉴 TOP 3로 대체됨)
 
 function resetSampleMealsAdmin() {
   app.data.meals = buildDefault2WeekMealsAdm_();
