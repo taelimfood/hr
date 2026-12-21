@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 포털 v8.6 -->
+<!-- 태림인사총무HR 포털 v8.6.1 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -3798,7 +3798,23 @@
   .splash-char-img { width: 214px; height: 214px; }
   .splash-char-wrap::before { width: 194px; height: 194px; top: 10px; }
   .splash-team-pill { font-size: 12.5px; padding: 4px 16px; }
-  .splash-skip-btn { font-size: 12.8px; padding: 8px 18px; }
+  .splash-skip-btn {
+    font-size: 14px;
+    padding: 11px 24px;
+    margin-top: 4px;
+    border: none;
+    background: linear-gradient(135deg, #0284C7 0%, #0168B7 100%);
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px -4px rgba(1, 104, 183, 0.42);
+    letter-spacing: -0.02em;
+  }
+  .splash-skip-btn:active { transform: scale(0.96); }
+  body.dark-mode .splash-skip-btn {
+    background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+    color: #082F49;
+    border: none;
+    box-shadow: 0 8px 20px -4px rgba(56, 189, 248, 0.4);
+  }
   @media (max-height: 720px) {
     .splash-char-img { width: 184px; height: 184px; }
     .splash-char-wrap::before { width: 168px; height: 168px; }
@@ -8002,10 +8018,11 @@ function cycleHomeMascotBubble_(ev) {
   _homeMascotBubbleTimer = setTimeout(() => bub.classList.remove('show'), 4500);
 }
 
+let _idxSplashCountdownTimer = null;
+
 function onIdxSplashTap_(ev) {
-  if (ev && ev.target && ev.target.closest('.splash-retry-box')) return;
-  const elapsed = Date.now() - (_idxSplashShownAt || Date.now());
-  if (_idxDataReady && elapsed >= 1500) finishSplashNow();
+  // v8.6.1: 배경 실수 터치로 닫히지 않음 — [확인 · 바로 입장] 버튼 클릭 또는 8초 후 자동 입장
+  return;
 }
 
 function scheduleIdxSplashFinish_(isFastBoot) {
@@ -8013,20 +8030,31 @@ function scheduleIdxSplashFinish_(isFastBoot) {
   updateIdxSplashBubble_();
   const skipBtn = document.getElementById('splash-skip-btn');
   const loadLbl = document.getElementById('splash-loading-lbl');
+  clearTimeout(_idxSplashCloseTimer);
+  clearInterval(_idxSplashCountdownTimer);
+
+  const AUTO_SEC = 8;
+  let remain = AUTO_SEC;
+  const paintBtn_ = () => {
+    if (skipBtn) skipBtn.textContent = `확인 · 바로 입장 (${remain}초) →`;
+  };
   if (_idxDataReady) {
+    paintBtn_();
     if (skipBtn) skipBtn.classList.add('show');
     if (loadLbl) loadLbl.style.display = 'none';
   }
-  clearTimeout(_idxSplashCloseTimer);
-  const elapsed = Date.now() - (_idxSplashShownAt || Date.now());
-  // v8.6: 식단이 화면에 실제로 표시된 시점부터 최소 2.3초 이상 읽기 시간 보장 (중요 공지 포함 시 3.2초)
-  const targetTotal = _idxSplashHasNotice ? 4400 : 2800;
-  const minAfterReady = _idxSplashHasNotice ? 3200 : 2300;
-  const waitMs = Math.max(targetTotal - elapsed, minAfterReady);
+
+  _idxSplashCountdownTimer = setInterval(() => {
+    if (_idxSplashDone) { clearInterval(_idxSplashCountdownTimer); return; }
+    remain = Math.max(0, remain - 1);
+    if (remain > 0) paintBtn_();
+    else clearInterval(_idxSplashCountdownTimer);
+  }, 1000);
+
   _idxSplashCloseTimer = setTimeout(() => {
     _idxMinElapsed = true;
     if (_idxDataReady) finishSplashNow();
-  }, waitMs);
+  }, AUTO_SEC * 1000);
 }
 
 function finishSplashNow() {
@@ -8036,6 +8064,7 @@ function finishSplashNow() {
   clearTimeout(_idxQuoteFadeTimer);
   clearTimeout(_idxBootTimer);
   clearTimeout(_idxSplashCloseTimer);
+  clearInterval(_idxSplashCountdownTimer);
   document.body.classList.remove('sync-booting');
   const sp = document.getElementById('app-splash');
   if (!sp) { triggerHomeStagger(); return; }

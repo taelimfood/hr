@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 관리자 콘솔 v8.6 -->
+<!-- 태림인사총무HR 관리자 콘솔 v8.6.1 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -1498,16 +1498,20 @@
   .sbub-meal-sub { font-size: 11.5px; font-weight: 600; color: #94A3B8; margin-top: 3px; }
   .splash-skip-btn {
     display: none;
-    border: 1px solid rgba(125, 211, 252, 0.42);
-    background: rgba(56, 189, 248, 0.16);
-    color: #E0F2FE;
+    margin-top: 4px;
+    border: none;
+    background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+    color: #FFFFFF;
     font-family: inherit;
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 800;
-    padding: 7px 18px;
+    padding: 11px 24px;
     border-radius: 999px;
     cursor: pointer;
+    box-shadow: 0 8px 22px -4px rgba(56, 189, 248, 0.45);
+    letter-spacing: -0.02em;
   }
+  .splash-skip-btn:active { transform: scale(0.96); }
   .splash-skip-btn.show { display: inline-flex; align-items: center; gap: 4px; animation: hrBubblePop 0.3s ease both; }
   @keyframes hrCharZoomEntrance {
     0% { opacity: 0; transform: translateY(-10px) scale(1.44); }
@@ -7891,7 +7895,7 @@ function updateAdmSplashBubble_() {
     body.innerHTML = `
       <span class="sbub-tag meal">${esc(meal.label)}</span>
       <div class="sbub-meal-txt">${esc(meal.menu)}</div>
-      <div class="sbub-meal-sub">${meal.hasMeal ? '오늘도 순조로운 하루 되세요! (클릭 시 바로 입장)' : (_admDataReady ? '식단 엑셀을 업로드하면 직원·관리자 로딩 화면에 자동 표시됩니다 😊' : '잠시만 기다려 주세요!')}</div>
+      <div class="sbub-meal-sub">${meal.hasMeal ? '오늘도 순조로운 하루 되세요! 😊' : (_admDataReady ? '식단 엑셀을 업로드하면 직원·관리자 로딩 화면에 자동 표시됩니다 😊' : '잠시만 기다려 주세요!')}</div>
     `;
   }
 }
@@ -7927,10 +7931,11 @@ function cycleAdmMascotBubble_(slot) {
   _admMascotTimers[slot] = setTimeout(() => el.classList.remove('show'), 4500);
 }
 
+let _admSplashCountdownTimer = null;
+
 function onAdmSplashTap_(ev) {
-  if (ev && ev.target && ev.target.closest('.splash-retry-box')) return;
-  const elapsed = Date.now() - (_admSplashShownAt || Date.now());
-  if (_admDataReady && elapsed >= 1500) finishAdminSplashNow();
+  // v8.6.1: 배경 실수 클릭으로 닫히지 않음 — [확인 · 바로 입장] 버튼 클릭 또는 8초 후 자동 입장
+  return;
 }
 
 function scheduleAdmSplashFinish_(isFastBoot) {
@@ -7938,20 +7943,31 @@ function scheduleAdmSplashFinish_(isFastBoot) {
   updateAdmSplashBubble_();
   const skipBtn = document.getElementById('splash-skip-btn');
   const loadLbl = document.getElementById('splash-loading-lbl');
+  clearTimeout(_admSplashCloseTimer);
+  clearInterval(_admSplashCountdownTimer);
+
+  const AUTO_SEC = 8;
+  let remain = AUTO_SEC;
+  const paintBtn_ = () => {
+    if (skipBtn) skipBtn.textContent = `확인 · 바로 입장 (${remain}초) →`;
+  };
   if (_admDataReady) {
+    paintBtn_();
     if (skipBtn) skipBtn.classList.add('show');
     if (loadLbl) loadLbl.style.display = 'none';
   }
-  clearTimeout(_admSplashCloseTimer);
-  const elapsed = Date.now() - (_admSplashShownAt || Date.now());
-  // v8.6: 식단 표시 후 최소 2.2초 이상 읽기 시간 보장 (중요 공지 포함 시 3.0초)
-  const targetTotal = _admSplashHasNotice ? 4200 : 2800;
-  const minAfterReady = _admSplashHasNotice ? 3000 : 2200;
-  const waitMs = Math.max(targetTotal - elapsed, minAfterReady);
+
+  _admSplashCountdownTimer = setInterval(() => {
+    if (_admSplashDone) { clearInterval(_admSplashCountdownTimer); return; }
+    remain = Math.max(0, remain - 1);
+    if (remain > 0) paintBtn_();
+    else clearInterval(_admSplashCountdownTimer);
+  }, 1000);
+
   _admSplashCloseTimer = setTimeout(() => {
     _admMinElapsed = true;
     if (_admDataReady) finishAdminSplashNow();
-  }, waitMs);
+  }, AUTO_SEC * 1000);
 }
 
 function finishAdminSplashNow() {
@@ -7961,6 +7977,7 @@ function finishAdminSplashNow() {
   clearTimeout(_admQuoteFadeTimer);
   clearTimeout(_admBootTimer);
   clearTimeout(_admSplashCloseTimer);
+  clearInterval(_admSplashCountdownTimer);
   document.body.classList.remove('adm-splash-active', 'sync-booting');
   const sp = document.getElementById('app-splash');
   if (!sp) { playStagger('gate-stagger'); return; }
