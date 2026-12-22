@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 포털 v8.6.1 -->
+<!-- 태림인사총무HR 포털 v8.6.2 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -4004,6 +4004,51 @@
     margin: 0;
   }
 
+  /* ==================== v8.6.2: MOBILE HEADER NO-WRAP FIX & BENTO FIT ==================== */
+  .header-left, .header-right { flex-shrink: 0; }
+  .menu-btn, .brand-btn, .brand-tag, .status-dot,
+  .hdr-dark-btn, .hdr-large-btn, .lang-select-wrap, .admin-chip {
+    flex-shrink: 0;
+  }
+  .brand-tag, .admin-chip { white-space: nowrap; }
+
+  @media (max-width: 480px) {
+    .hdr-nav-grp { display: none; }
+    .header-inner { padding: 0 10px; gap: 4px; }
+    .header-left { gap: 4px; }
+    .header-right { gap: 4px; }
+    .menu-btn { width: 32px; height: 32px; border-radius: 10px; }
+    .menu-btn svg { width: 17px; height: 17px; }
+    .brand-btn { gap: 5px; padding: 2px; }
+    .brand-logo-img { height: 21px; }
+    .brand-tag { font-size: 12px; letter-spacing: -0.45px; }
+    .status-dot { width: 6px; height: 6px; }
+    .hdr-dark-btn { width: 28px; height: 28px; }
+    .hdr-dark-btn svg { width: 14px; height: 14px; }
+    .hdr-large-btn { height: 28px; padding: 0 7px; font-size: 11.5px; }
+    .lang-select {
+      height: 28px;
+      min-width: 58px;
+      padding: 0 18px 0 8px !important;
+      font-size: 11px !important;
+      background-position: right 5px center !important;
+    }
+    .admin-chip { height: 28px; padding: 0 9px; font-size: 11.5px; gap: 3px; }
+    .admin-chip svg { display: none; }
+    .ios-tile { padding: 13px 10px; gap: 8px; }
+    .ios-squircle { width: 40px; height: 40px; border-radius: 12px; }
+    .ios-squircle svg { width: 22px; height: 22px; }
+    .ios-tile-title { font-size: 14.5px; }
+    .ios-tile-sub { font-size: 11px; letter-spacing: -0.3px; }
+  }
+  @media (max-width: 375px) {
+    .brand-logo-img { height: 19px; }
+    .brand-tag { font-size: 11.5px; }
+    .admin-chip { padding: 0 7px; font-size: 11px; }
+    .lang-select { min-width: 54px; padding: 0 16px 0 6px !important; }
+  }
+  body.large-text .hdr-dark-btn { display: none; }
+
 </style>
 </head>
 <body class="sync-booting">
@@ -4271,7 +4316,7 @@
         </div>
         <div class="ios-tile-body">
           <div class="ios-tile-title" data-i18n="qTraining">안전 교육</div>
-          <div class="ios-tile-sub" data-i18n="qTrainingSub">위생 · HACCP 이수</div>
+          <div class="ios-tile-sub" data-i18n="qTrainingSub">위생 · HACCP</div>
         </div>
         <span class="ios-tile-tail">
           <span class="ios-cnt-pill" id="home-tr-cnt"></span>
@@ -5593,7 +5638,7 @@ function buildDemoData() {
 const I18N = {
   ko: {
     certModalTitle:'증명서 발급 · PDF 저장', certSec1:'1. 재직증명서 (총무 승인 후 PDF 발급)', certNeedAppr:'승인 필요', certLangLbl:'발급 언어', certLangKo:'국문 (재직증명서)', certLangEn:'영문 (Certificate of Employment)', certPurposeLbl:'제출 용도', certSubmitBtn:'재직증명서 발급 신청', certSec2:'2. 즉시 PDF 저장 (승인 불필요)', certInstant:'바로 출력', certWorkDoc:'월별 근태(출퇴근) 확인서', certLeaveDoc:'연간 연차 사용 확인서', certTrDoc:'안전 · 위생 교육 이수증', mealThisWk:'이번 주', mealNextWk:'다음 주', stRejected:'반려', mgrNoticeTitle:'관리직 연차 전용 안내', mgrNoticeDesc:'관리직은 출퇴근 카드 없이 별도 장표로 관리됩니다. [연차 현황] 탭에서 잔여 연차를 확인해 주세요.', mgrGoLeaveBtn:'연차 현황 보기',
-    admin:'관리자', qLeave:'연차 신청', qLeaveSub:'연차 · 반차 · 2h', qUniform:'위생복 신청', qUniformSub:'지급 · 교체 · 수령', qAttendance:'내 근태', qAttendanceSub:'달력 · 연장 · 연차', qTraining:'안전 교육', qTrainingSub:'위생 · HACCP 이수',
+    admin:'관리자', qLeave:'연차 신청', qLeaveSub:'연차 · 반차 · 2h', qUniform:'위생복 신청', qUniformSub:'지급 · 교체 · 수령', qAttendance:'내 근태', qAttendanceSub:'달력 · 연장 · 연차', qTraining:'안전 교육', qTrainingSub:'위생 · HACCP',
     qMeals:'주간 식단표', mealsModalTitle:'주간 구내식당 식단표', qSuggestion:'익명 건의', noticeTitle:'공지사항', tabLeave:'연차 · 반반차', tabUniform:'개인위생복', tabMeal30:'식사 30분', qMeal30:'점심 · 저녁 30분 신청', qMeal30Sub:'기본 1시간 → 30분 식사 단축 (개인 / 반장 일괄)',
     drGrpWork:'업무 메뉴', drGrpComm:'소통 · 교육', drMyHr:'내 근태 · 연차', drAdminGo:'관리자 콘솔 이동',
     largeTextLbl:'큰 글씨 모드', darkModeLbl:'다크 모드', sizeGuideBtn:'사이즈표', sizeGuideTitle:'위생복 · 장화 사이즈 가이드', sizeGuideTip:'💡 동절기 내복·기모 착용 시 상의·하의는 평소보다 1치수 크게 선택하면 편합니다.', sgTopTitle:'위생복 상의 · 관리직 상의 · 조끼', sgBotTitle:'위생복 하의 · 관리직 하의 (허리 인치)', sgBootsTitle:'작업용 장화 (mm) · 위생모자', pwaGuideTitle:'바탕화면에 태림 HR 앱 추가하기', confirmOk:'확인',
