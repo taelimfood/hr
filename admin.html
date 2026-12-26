@@ -3801,6 +3801,167 @@
   #modal-adj-reason { z-index: 1250; }
   #modal-adj-list { z-index: 1180; }
 
+  /* ==================== v9.1: DASHBOARD 52H RANKING & EXECUTIVE BRIEFING PRINT ==================== */
+  .ot-rank-toolbar {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    margin-bottom: 10px; padding: 8px 10px;
+    background: var(--surface-sub); border: 1px solid var(--line); border-radius: 12px;
+  }
+  .ot-rank-toolbar select {
+    width: auto !important; padding: 5px 9px !important; font-size: 12px !important;
+    font-weight: 700 !important; border-radius: 8px !important; min-width: 96px;
+  }
+  .ot-rank-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 34px; height: 22px; padding: 0 6px; border-radius: 7px;
+    font-size: 11px; font-weight: 900; flex-shrink: 0;
+    background: var(--bg); color: var(--ink-2); border: 1px solid var(--line-strong);
+  }
+  .ot-rank-badge.r1 { background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #92400E; border-color: #F59E0B; }
+  .ot-rank-badge.r2 { background: linear-gradient(135deg, #F1F5F9, #E2E8F0); color: #334155; border-color: #94A3B8; }
+  .ot-rank-badge.r3 { background: linear-gradient(135deg, #FFEDD5, #FED7AA); color: #9A3412; border-color: #FB923C; }
+  .ot-risk-row.lvl-norm { border-color: var(--line); background: var(--surface); }
+
+  /* Briefing Config & Print Modal */
+  #modal-dash-briefing { z-index: 1190; }
+  .db-scope-seg {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+    background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+  @media (max-width: 640px) { .db-scope-seg { grid-template-columns: 1fr; } }
+  .db-scope-btn {
+    border: none; background: transparent; color: var(--ink-2);
+    font-family: inherit; font-size: 12.5px; font-weight: 800;
+    padding: 8px 10px; border-radius: 9px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    transition: all 0.15s ease;
+  }
+  .db-scope-btn.active {
+    background: var(--surface); color: var(--primary);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.09);
+  }
+  .db-ctrl-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+    padding: 11px 12px; border-radius: 13px; background: var(--surface-sub);
+    border: 1px solid var(--line); margin-bottom: 10px;
+  }
+  @media (max-width: 820px) { .db-ctrl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .db-ctrl-grid label {
+    display: block; font-size: 11px; font-weight: 800; color: var(--ink-3); margin-bottom: 4px;
+  }
+  .db-ctrl-grid select {
+    padding: 6px 8px !important; font-size: 12px !important; font-weight: 700 !important; border-radius: 8px !important;
+  }
+  .db-opt-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .db-opt-row input[type="text"] {
+    flex: 1; min-width: 220px; padding: 7px 11px; font-size: 12.5px; border-radius: 9px;
+  }
+  .db-picker-box {
+    border: 1px solid var(--line); border-radius: 13px; background: var(--surface-sub);
+    padding: 10px 12px; margin-bottom: 12px;
+  }
+  .db-picker-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .db-picker-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    max-height: 158px; overflow-y: auto; padding-right: 2px;
+  }
+  @media (max-width: 720px) { .db-picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .db-pick-item {
+    display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+    border-radius: 9px; border: 1px solid var(--line); background: var(--surface);
+    font-size: 12px; cursor: pointer; user-select: none; min-width: 0;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .db-pick-item.checked { border-color: #93C5FD; background: #F0F7FF; }
+  .db-pick-item input { width: 15px; height: 15px; accent-color: var(--primary); flex-shrink: 0; cursor: pointer; }
+  .db-pick-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: var(--ink); }
+  .db-pick-sub { font-size: 10.5px; color: var(--ink-3); font-weight: 600; margin-left: auto; flex-shrink: 0; }
+
+  /* A4 Briefing Sheet Styles (Preview + Print) */
+  .db-a4-sheet {
+    background: #FFFFFF !important; color: #0F172A !important;
+    border: 1px solid #CBD5E1; border-radius: 6px;
+    padding: 20px 22px 22px; max-width: 790px; margin: 0 auto;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    font-family: 'Pretendard Variable', 'Malgun Gothic', sans-serif;
+    line-height: 1.42;
+  }
+  .db-a4-sheet * { box-sizing: border-box; }
+  .db-a4-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+    border-bottom: 2.5px solid #0F172A; padding-bottom: 10px; margin-bottom: 12px;
+  }
+  .db-a4-kicker { font-size: 11px; font-weight: 800; color: #0168B7; letter-spacing: 0.2px; }
+  .db-a4-title { font-size: 19px; font-weight: 900; color: #0F172A; letter-spacing: -0.5px; margin-top: 2px; }
+  .db-a4-meta { text-align: right; font-size: 11px; color: #475569; font-weight: 700; line-height: 1.5; }
+  .db-a4-notice {
+    padding: 7px 11px; border-radius: 8px; background: #EFF6FF; border: 1px solid #BFDBFE;
+    color: #1E40AF; font-size: 11px; font-weight: 700; margin-bottom: 12px;
+  }
+  .db-a4-kpis {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  .db-a4-kpi {
+    border: 1px solid #CBD5E1; border-top: 3px solid #0168B7; border-radius: 8px;
+    padding: 8px 10px; background: #F8FAFC;
+  }
+  .db-a4-kpi.red { border-top-color: #DC2626; }
+  .db-a4-kpi.amber { border-top-color: #D97706; }
+  .db-a4-kpi.green { border-top-color: #0A8754; }
+  .db-a4-kpi-l { font-size: 10.5px; font-weight: 700; color: #475569; }
+  .db-a4-kpi-v { font-size: 16px; font-weight: 900; color: #0F172A; margin-top: 2px; }
+  .db-a4-kpi-s { font-size: 10px; font-weight: 600; color: #64748B; margin-top: 2px; }
+  .db-a4-sec-h {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 13px; font-weight: 900; color: #0F172A;
+    border-left: 4px solid #0168B7; padding-left: 8px; margin: 14px 0 7px;
+  }
+  .db-a4-sec-sub { font-size: 10.5px; font-weight: 700; color: #64748B; }
+  .db-a4-tbl { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 8px; }
+  .db-a4-tbl th {
+    background: #1E293B !important; color: #FFFFFF !important;
+    font-weight: 800; padding: 6px 6px; border: 1px solid #334155; text-align: center;
+  }
+  .db-a4-tbl td {
+    padding: 5px 6px; border: 1px solid #CBD5E1; text-align: center;
+    color: #0F172A; font-weight: 600; vertical-align: middle;
+  }
+  .db-a4-tbl tr:nth-child(even) td { background: #F8FAFC; }
+  .db-a4-tbl tr.db-tot-row td { background: #EFF6FF !important; font-weight: 900; border-top: 1.5px solid #1E293B; }
+  .db-a4-bar {
+    display: inline-flex; align-items: center; gap: 5px; width: 100%; justify-content: center;
+  }
+  .db-a4-bar-tr {
+    width: 64px; height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden;
+    display: inline-block; vertical-align: middle; position: relative; flex-shrink: 0;
+  }
+  .db-a4-bar-fl { height: 100%; display: block; border-radius: 999px; }
+  .db-a4-pill {
+    display: inline-block; padding: 1.5px 6px; border-radius: 4px; font-size: 10px; font-weight: 800;
+  }
+  .db-a4-pill.over { background: #FEE2E2; color: #B91C1C; }
+  .db-a4-pill.danger { background: #FFEDD5; color: #C2410C; }
+  .db-a4-pill.warn { background: #FEF3C7; color: #B45309; }
+  .db-a4-pill.norm { background: #E0F2FE; color: #0369A1; }
+  .db-a4-memo {
+    margin-top: 10px; padding: 9px 12px; border-radius: 8px;
+    background: #FFFBEB; border: 1px solid #FDE68A;
+    font-size: 11.5px; color: #78350F; font-weight: 700; line-height: 1.5;
+  }
+  .db-a4-foot {
+    margin-top: 12px; padding-top: 7px; border-top: 1px solid #E2E8F0;
+    display: flex; justify-content: space-between; font-size: 10px; color: #64748B; font-weight: 600;
+  }
+  body.dark-mode .db-pick-item { background: #111A2E; border-color: #2A3B58; }
+  body.dark-mode .db-pick-item.checked { background: rgba(56, 189, 248, 0.16); border-color: #38BDF8; }
+
 </style>
 
 <style id="taerim-responsive-mobile-v88">
@@ -5076,6 +5237,9 @@
               <img class="adm-hero-mascot-img" data-inner-char="cheer" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="인사총무팀 응원 캐릭터">
             </button>
             <div class="adm-aurora-actions">
+              <button type="button" class="glass-action-btn tap tap-light" onclick="openDashBriefingModal('BOTH')" style="background:#FFFFFF; color:#01508E; border-color:#FFFFFF; font-weight:800;">
+                <i data-lucide="printer"></i><span>브리핑 출력</span>
+              </button>
               <button type="button" class="glass-action-btn tap tap-light" onclick="openProxyLeaveModal()">
                 <i data-lucide="phone-call"></i><span>연차 대리 등록</span>
               </button>
@@ -5133,9 +5297,12 @@
           <div class="card" id="ov-dept-att-card">
             <div class="card-head">
               <div class="card-title"><i data-lucide="factory"></i><span>공정별(부서별) 출퇴근 현황</span></div>
-              <div style="display:flex; align-items:center; gap:6px;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <span class="badge b-blue" id="ov-att-date-badge">-</span>
                 <button type="button" class="btn btn-soft btn-xs tap" onclick="openAllAttModal()">전사 명단</button>
+                <button type="button" class="btn btn-outline btn-xs tap" onclick="openDashBriefingModal('ATT')" title="공정별 출퇴근 현황 출력 / 통합 브리핑">
+                  <i data-lucide="printer"></i><span>출력</span>
+                </button>
               </div>
             </div>
             <div id="ov-dept-att-list"></div>
@@ -5143,19 +5310,50 @@
 
           <div class="card" id="ov-ot-risk-card">
             <div class="card-head">
-              <div class="card-title"><i data-lucide="alert-triangle"></i><span>주 52시간 연장근무 위험 · 초과 예정</span></div>
-              <div style="display:flex; align-items:center; gap:6px;">
+              <div class="card-title"><i data-lucide="alert-triangle"></i><span>주 52시간 연장근무 · 순위 현황</span></div>
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
                 <span class="badge b-amber" id="ov-ot-week-badge">-</span>
+                <button type="button" class="btn btn-outline btn-xs tap" onclick="copyDashOtSummary_()" title="현재 순위 카톡·문자 요약 복사">
+                  <i data-lucide="copy"></i><span>요약 복사</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openDashBriefingModal('OT')" title="주 52시간 순위표 · 통합 브리핑 출력">
+                  <i data-lucide="printer"></i><span>출력</span>
+                </button>
                 <button type="button" class="btn btn-soft btn-xs tap" onclick="openPanel('panel-overtime')">리스트 관리</button>
               </div>
             </div>
             <div class="chip-row" id="ov-ot-week-chips" style="margin-bottom:8px;"></div>
             <div id="ov-ot-summary"></div>
-            <div class="chip-row" id="ov-ot-filters" style="margin-bottom:10px;">
-              <button type="button" class="chip tap active" onclick="setOtRiskFilter('ALL',this)">전체</button>
-              <button type="button" class="chip tap" onclick="setOtRiskFilter('OVER',this)">초과 (&gt;52h)</button>
-              <button type="button" class="chip tap" onclick="setOtRiskFilter('DANGER',this)">위험 (50h+)</button>
-              <button type="button" class="chip tap" onclick="setOtRiskFilter('WARN',this)">주의 (46h+)</button>
+            <div class="chip-row" id="ov-ot-filters" style="margin-bottom:8px;">
+              <button type="button" class="chip tap active" data-rf="ALL" onclick="setOtRiskFilter('ALL',this)">위험·주의</button>
+              <button type="button" class="chip tap" data-rf="OVER" onclick="setOtRiskFilter('OVER',this)">초과 (&gt;52h)</button>
+              <button type="button" class="chip tap" data-rf="DANGER" onclick="setOtRiskFilter('DANGER',this)">위험 (50h+)</button>
+              <button type="button" class="chip tap" data-rf="WARN" onclick="setOtRiskFilter('WARN',this)">주의 (46h+)</button>
+              <button type="button" class="chip tap" data-rf="EVERYONE" onclick="setOtRiskFilter('EVERYONE',this)">전 직원 순위</button>
+            </div>
+            <div class="ot-rank-toolbar">
+              <select id="ov-ot-sort" onchange="onOvOtCtrlChange_()" title="순위 정렬 기준">
+                <option value="WK_TOT">주간 총근로순</option>
+                <option value="WK_OT">주간 연장순</option>
+                <option value="MO_OT">월 누적 연장순</option>
+              </select>
+              <select id="ov-ot-topn" onchange="onOvOtCtrlChange_()" title="표시 인원 수">
+                <option value="10">TOP 10</option>
+                <option value="15">TOP 15</option>
+                <option value="20">TOP 20</option>
+                <option value="ALL">전체 보기</option>
+              </select>
+              <select id="ov-ot-dept" onchange="onOvOtCtrlChange_()" title="부서 필터">
+                <option value="ALL">전사 부서</option>
+              </select>
+              <select id="ov-ot-min" onchange="onOvOtCtrlChange_()" title="최소 시간 필터">
+                <option value="NONE">기준: 기본</option>
+                <option value="TOT_40">주 40h 이상</option>
+                <option value="TOT_46">주 46h 이상</option>
+                <option value="TOT_50">주 50h 이상</option>
+                <option value="OT_8">주 연장 8h+</option>
+                <option value="OT_12">주 연장 12h+</option>
+              </select>
             </div>
             <div id="ov-ot-risk-list"></div>
           </div>
@@ -7009,6 +7207,114 @@
   </div>
 </div>
 
+<!-- 13-D. Executive Dashboard Briefing Print & Customization Modal (v9.1) -->
+<div class="modal-mask" id="modal-dash-briefing" onclick="if(event.target===this) closeModal('modal-dash-briefing')">
+  <div class="modal-box" style="max-width:900px; width:100%;">
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+        <i data-lucide="printer" style="width:18px;height:18px;color:var(--primary);"></i>
+        <span id="db-modal-title">공정별 · 주 52시간 보고용 브리핑 출력</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-dash-briefing')"><i data-lucide="x"></i></button>
+    </div>
+
+    <!-- 1. Scope 3-Way Toggle -->
+    <div class="db-scope-seg" id="db-scope-seg">
+      <button type="button" class="db-scope-btn active" data-sc="BOTH" onclick="setDbScope_('BOTH')">
+        <i data-lucide="layout-panel-top" style="width:14px;height:14px;"></i><span>통합 1장 브리핑 (공정+52h)</span>
+      </button>
+      <button type="button" class="db-scope-btn" data-sc="ATT" onclick="setDbScope_('ATT')">
+        <i data-lucide="factory" style="width:14px;height:14px;"></i><span>공정별 출퇴근 현황만</span>
+      </button>
+      <button type="button" class="db-scope-btn" data-sc="OT" onclick="setDbScope_('OT')">
+        <i data-lucide="trophy" style="width:14px;height:14px;"></i><span>주 52시간 순위표만</span>
+      </button>
+    </div>
+
+    <!-- 2. Filter & Sort Controls -->
+    <div class="db-ctrl-grid" id="db-ctrl-grid">
+      <div>
+        <label>기준 주차</label>
+        <select id="db-week-sel" onchange="onDbCtrlChange_(true)"></select>
+      </div>
+      <div class="db-ot-only">
+        <label>순위 정렬 기준</label>
+        <select id="db-sort-sel" onchange="onDbCtrlChange_(true)">
+          <option value="WK_TOT">주간 총근로순</option>
+          <option value="WK_OT">주간 연장순</option>
+          <option value="MO_OT">월 누적 연장순</option>
+        </select>
+      </div>
+      <div class="db-ot-only">
+        <label>기본 선택 인원</label>
+        <select id="db-topn-sel" onchange="onDbTopNChange_()">
+          <option value="10">TOP 10</option>
+          <option value="15">TOP 15</option>
+          <option value="20">TOP 20</option>
+          <option value="ALL">전체 선택</option>
+        </select>
+      </div>
+      <div class="db-ot-only">
+        <label>대상 범위</label>
+        <select id="db-level-sel" onchange="onDbCtrlChange_(true)">
+          <option value="ALL">위험·주의 전체</option>
+          <option value="EVERYONE">전 직원 순위</option>
+          <option value="OVER">초과만 (&gt;52h·연장12h+)</option>
+          <option value="DANGER_UP">위험 이상 (50h+)</option>
+          <option value="OT_8">주 연장 8h+</option>
+          <option value="OT_12">주 연장 12h+</option>
+        </select>
+      </div>
+      <div class="db-ot-only">
+        <label>부서 필터</label>
+        <select id="db-dept-sel" onchange="onDbCtrlChange_(true)"></select>
+      </div>
+    </div>
+
+    <!-- 3. Options & Memo -->
+    <div class="db-opt-row">
+      <label class="db-ot-only" style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--ink-2); cursor:pointer;">
+        <input type="checkbox" id="db-show-guide" checked onchange="renderDashBriefingPreview_()" style="width:15px;height:15px;accent-color:var(--primary);">
+        <span>안내여부 열 표시</span>
+      </label>
+      <input type="text" id="db-memo" placeholder="보고 메모 (선택 입력 — 예: 원료1·2반 물량 집중으로 주말 특근 조정 예정)" oninput="renderDashBriefingPreview_()">
+    </div>
+
+    <!-- 4. Individual Employee Checkbox Exclusion / Selection Panel -->
+    <div class="db-picker-box db-ot-only" id="db-picker-box">
+      <div class="db-picker-head">
+        <span style="font-size:12.5px; font-weight:800; color:var(--ink);" id="db-picker-stat">인원 선택 · 제외</span>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-xs tap" onclick="pickDbPresetCount_(10)">TOP 10</button>
+          <button type="button" class="btn btn-outline btn-xs tap" onclick="pickDbPresetCount_(15)">TOP 15</button>
+          <button type="button" class="btn btn-outline btn-xs tap" onclick="pickDbPresetCount_(20)">TOP 20</button>
+          <button type="button" class="btn btn-soft btn-xs tap" onclick="pickDbAll_(true)">전체선택</button>
+          <button type="button" class="btn btn-ghost btn-xs tap" onclick="pickDbAll_(false)">전체해제</button>
+          <button type="button" class="btn btn-ghost btn-xs tap" id="db-picker-toggle-btn" onclick="toggleDbPickerFold_()">접기</button>
+        </div>
+      </div>
+      <div class="db-picker-grid" id="db-picker-grid"></div>
+    </div>
+
+    <!-- 5. Real-time A4 Preview -->
+    <div class="doc-pv-scroll" id="db-preview-scroll" style="max-height:46vh;">
+      <div id="db-preview-body"></div>
+    </div>
+
+    <!-- 6. Action Buttons -->
+    <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-outline tap" style="flex:0.8; min-width:84px;" onclick="closeModal('modal-dash-briefing')">닫기</button>
+      <button type="button" class="btn btn-soft tap" style="flex:1.2; min-width:140px;" onclick="copyDbBriefingSummary_()">
+        <i data-lucide="copy"></i><span>카톡 · 문자 요약 복사</span>
+      </button>
+      <button type="button" class="btn btn-primary tap tap-light" style="flex:1.6; min-width:165px;" onclick="printDashBriefing_()">
+        <i data-lucide="printer"></i><span>A4 인쇄 / PDF 저장</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+
 
 
 <!-- 14. Birthday Celebration Popup Modal (v5.2: Post-Holiday First Workday Carryover) -->
@@ -7844,6 +8150,10 @@ const app = {
   leaveCalMonth: new Date().getMonth() + 1,
   leaveCalSelectedDate: '',
   otRiskFilter: 'ALL',
+  otSortMode: 'WK_TOT',
+  otTopN: '10',
+  otDeptFilter: 'ALL',
+  otMinFilter: 'NONE',
   otMgmtFilter: 'ALL',
   empRateFilter: 'ALL',
   empTypeFilter: 'ALL',
@@ -10838,31 +11148,52 @@ function computeFactoryAnalytics() {
   const actualLatestWeek = latestDay > 0 ? weekOf(latestDay) : (availableWeeks[availableWeeks.length - 1] || 0);
   const latestWeek = (selW > 0 && (availableWeeks.includes(selW) || selW <= maxWeekInMonth)) ? selW : actualLatestWeek;
 
+  const dowsKr = ['일','월','화','수','목','금','토'];
+  let weekStartDay = 0, weekEndDay = 0, weekDataMaxDay = 0;
+  if (latestWeek > 0) {
+    for (let dd = 1; dd <= maxDayInMonth; dd++) {
+      if (weekOf(dd) === latestWeek) {
+        if (!weekStartDay) weekStartDay = dd;
+        weekEndDay = dd;
+      }
+    }
+  }
+
   const deptMap = {};
   const riskList = [];
-  let totalPresent = 0, totalLeave = 0, totalMissing = 0, totalWeekOt = 0;
+  const allRankList = [];
+  let totalPresent = 0, totalLeave = 0, totalMissing = 0, totalWeekOt = 0, totalMonthOt = 0;
 
   activeEmps.forEach(emp => {
     const nm = emp[1], dept = emp[2] || '미지정';
     if (!deptMap[dept]) {
-      deptMap[dept] = { dept, total: 0, present: 0, leave: 0, absent: 0, weekOt: 0, members: [] };
+      deptMap[dept] = { dept, total: 0, present: 0, leave: 0, absent: 0, weekOt: 0, monthOt: 0, members: [] };
     }
     deptMap[dept].total++;
 
     const recs = records[nm] || [];
-    let dayRec = null, wkTot = 0, wkOt = 0;
+    let dayRec = null, wkTot = 0, wkOt = 0, monthTot = 0, monthOt = 0, wkDays = 0;
     recs.forEach(r => {
       const d = Number(r[0] || 0);
+      const hTot = Number(r[3] || 0);
+      const hOt = Math.max(0, Number(r[5] || 0));
       if (d === latestDay) dayRec = r;
+      if (hTot > 0) { monthTot += hTot; monthOt += hOt; }
       if (latestWeek > 0 && weekOf(d) === latestWeek) {
-        wkTot += Number(r[3] || 0);
-        wkOt += Math.max(0, Number(r[5] || 0));
+        wkTot += hTot;
+        wkOt += hOt;
+        if (hTot > 0) wkDays++;
+        if (d > weekDataMaxDay && (hTot > 0 || String(r[1] || '').trim())) weekDataMaxDay = d;
       }
     });
     wkTot = Math.round(wkTot * 10) / 10;
     wkOt = Math.round(wkOt * 10) / 10;
+    monthTot = Math.round(monthTot * 10) / 10;
+    monthOt = Math.round(monthOt * 10) / 10;
     deptMap[dept].weekOt = Math.round((deptMap[dept].weekOt + wkOt) * 10) / 10;
+    deptMap[dept].monthOt = Math.round((deptMap[dept].monthOt + monthOt) * 10) / 10;
     totalWeekOt = Math.round((totalWeekOt + wkOt) * 10) / 10;
+    totalMonthOt = Math.round((totalMonthOt + monthOt) * 10) / 10;
 
     let dayState = '기록없음', inS = '', outS = '', dayH = 0;
     if (dayRec) {
@@ -10882,7 +11213,7 @@ function computeFactoryAnalytics() {
       deptMap[dept].absent++; totalMissing++;
     }
 
-    deptMap[dept].members.push({ name: nm, code: emp[0] || '', dayState, inS, outS, dayH, wkTot, wkOt });
+    deptMap[dept].members.push({ name: nm, code: emp[0] || '', dayState, inS, outS, dayH, wkTot, wkOt, monthTot, monthOt });
 
     // 52h Risk Classification (Option 3 Default)
     // OVER: >52h or OT >12h | DANGER: >=50h or OT >=10h | WARN: >=46h or OT >=6h
@@ -10891,28 +11222,33 @@ function computeFactoryAnalytics() {
     else if (wkTot >= 50 || wkOt >= 10) level = 'DANGER';
     else if (wkTot >= 46 || wkOt >= 6) level = 'WARN';
 
-    if (level) {
-      const ymStr = `${yr}-${String(mo).padStart(2,'0')}`;
-      const wkStr = `${latestWeek}주차`;
-      const savedLog = (app.data.overtimeLogs || []).find(l => l.name === nm && l.ym === ymStr && l.week === wkStr)
-        || (app.data.overtimeLogs || []).find(l => l.name === nm);
-      riskList.push({
-        id: (savedLog && savedLog.id) || `OT-${yr}${String(mo).padStart(2,'0')}-${emp[0]||nm}`,
-        ym: ymStr,
-        week: wkStr,
-        dept,
-        code: emp[0] || '',
-        name: nm,
-        wkTot,
-        wkOt,
-        margin: Math.round((52 - wkTot) * 10) / 10,
-        level,
-        levelKo: level === 'OVER' ? '초과' : (level === 'DANGER' ? '위험' : '주의'),
-        guideStatus: (savedLog && savedLog.guideStatus) || '미안내',
-        guideAt: (savedLog && savedLog.guideAt) || '',
-        memo: (savedLog && savedLog.memo) || ''
-      });
-    }
+    const ymStr = `${yr}-${String(mo).padStart(2,'0')}`;
+    const wkStr = `${latestWeek}주차`;
+    const savedLog = (app.data.overtimeLogs || []).find(l => l.name === nm && l.ym === ymStr && l.week === wkStr)
+      || (app.data.overtimeLogs || []).find(l => l.name === nm);
+
+    const empRankObj = {
+      id: (savedLog && savedLog.id) || `OT-${yr}${String(mo).padStart(2,'0')}-${emp[0]||nm}`,
+      ym: ymStr,
+      week: wkStr,
+      dept,
+      code: emp[0] || '',
+      name: nm,
+      wkTot,
+      wkOt,
+      wkDays,
+      monthTot,
+      monthOt,
+      margin: Math.round((52 - wkTot) * 10) / 10,
+      level: level || 'NORM',
+      isRisk: Boolean(level),
+      levelKo: level === 'OVER' ? '초과' : (level === 'DANGER' ? '위험' : (level === 'WARN' ? '주의' : '정상')),
+      guideStatus: (savedLog && savedLog.guideStatus) || '미안내',
+      guideAt: (savedLog && savedLog.guideAt) || '',
+      memo: (savedLog && savedLog.memo) || ''
+    };
+    allRankList.push(empRankObj);
+    if (level) riskList.push(empRankObj);
   });
 
   const deptList = Object.values(deptMap).sort((a, b) => {
@@ -10921,16 +11257,27 @@ function computeFactoryAnalytics() {
     return b.total - a.total;
   });
 
-  const lvlOrd = { OVER: 0, DANGER: 1, WARN: 2 };
-  riskList.sort((a, b) => (lvlOrd[a.level] - lvlOrd[b.level]) || (b.wkTot - a.wkTot));
+  const lvlOrd = { OVER: 0, DANGER: 1, WARN: 2, NORM: 3 };
+  riskList.sort((a, b) => (lvlOrd[a.level] - lvlOrd[b.level]) || (b.wkTot - a.wkTot) || (b.wkOt - a.wkOt));
+  allRankList.sort((a, b) => (b.wkTot - a.wkTot) || (b.wkOt - a.wkOt) || (b.monthOt - a.monthOt));
 
   const topOtDept = [...deptList].sort((a, b) => b.weekOt - a.weekOt)[0] || null;
+  const topMonthOtEmp = [...allRankList].sort((a, b) => b.monthOt - a.monthOt || b.monthTot - a.monthTot)[0] || null;
+  const wsDow = weekStartDay ? dowsKr[new Date(yr, mo - 1, weekStartDay).getDay()] : '';
+  const weDow = weekEndDay ? dowsKr[new Date(yr, mo - 1, weekEndDay).getDay()] : '';
+  const wmDow = weekDataMaxDay ? dowsKr[new Date(yr, mo - 1, weekDataMaxDay).getDay()] : '';
+  const isMidWeek = Boolean(latestWeek > 0 && weekDataMaxDay > 0 && weekEndDay > 0 && weekDataMaxDay < weekEndDay);
+  const weekPeriodLabel = (weekStartDay && weekEndDay) ? `${mo}/${weekStartDay}(${wsDow})~${mo}/${weekEndDay}(${weDow})` : '';
+  const midWeekNote = isMidWeek
+    ? `${mo}월 ${latestWeek}주차 (${weekPeriodLabel}) 중 ${mo}/${weekDataMaxDay}(${wmDow}) 기준 중간 집계입니다. 주간 총근로가 52h 미만이어도 법정 주 연장한도(12h)를 초과한 경우 [초과]로 분류됩니다.`
+    : (weekPeriodLabel ? `${mo}월 ${latestWeek}주차 (${weekPeriodLabel}) 주간 집계 기준 · 법정 근로한도 52h (연장한도 12h)` : '');
 
   const _res = {
     yr, mo, latestDay, latestWeek, actualLatestWeek, availableWeeks, hasData: latestDay > 0,
+    weekStartDay, weekEndDay, weekDataMaxDay, isMidWeek, weekPeriodLabel, midWeekNote,
     totalActive: activeEmps.length, mgrCount, onLeaveCount, totalPresent, totalLeave, totalMissing,
     attRate: activeEmps.length ? Math.round((totalPresent / activeEmps.length) * 100) : 0,
-    totalWeekOt, topOtDept, deptList, deptMap, riskList,
+    totalWeekOt, totalMonthOt, topOtDept, topMonthOtEmp, deptList, deptMap, riskList, allRankList,
     overCnt: riskList.filter(x => x.level === 'OVER').length,
     dangerCnt: riskList.filter(x => x.level === 'DANGER').length,
     warnCnt: riskList.filter(x => x.level === 'WARN').length
@@ -11001,26 +11348,37 @@ function openDeptAttModal(dept) {
   openModal('modal-dept-att');
 }
 
-function buildOtRiskRowHTML(x) {
-  const cls = x.level === 'OVER' ? 'lvl-over' : (x.level === 'DANGER' ? 'lvl-danger' : 'lvl-warn');
+function buildOtRiskRowHTML(x, opts) {
+  const opt = (opts && typeof opts === 'object') ? opts : null;
+  const rankNum = opt && opt.rank ? Number(opt.rank) : 0;
+  const sortMode = (opt && opt.sortMode) || 'WK_TOT';
+  const cls = x.level === 'OVER' ? 'lvl-over' : (x.level === 'DANGER' ? 'lvl-danger' : (x.level === 'WARN' ? 'lvl-warn' : 'lvl-norm'));
   const bdg = x.level === 'OVER'
     ? '<span class="badge b-red">초과</span>'
-    : (x.level === 'DANGER' ? '<span class="badge b-amber" style="background:#FFEDD5;color:#C2410C;">위험(임박)</span>' : '<span class="badge b-amber">주의</span>');
+    : (x.level === 'DANGER' ? '<span class="badge b-amber" style="background:#FFEDD5;color:#C2410C;">위험(임박)</span>'
+      : (x.level === 'WARN' ? '<span class="badge b-amber">주의</span>' : '<span class="badge b-blue">정상</span>'));
   const gCls = (x.guideStatus === '안내완료' || x.guideStatus === '조정완료') ? 'b-green' : 'b-gray';
   const marginTxt = x.margin < 0
     ? `<span style="color:var(--red); font-weight:800;">초과 +${Math.abs(x.margin).toFixed(1)}h</span>`
     : `<span style="color:var(--ink-3);">잔여 ${x.margin.toFixed(1)}h</span>`;
+  const rCls = rankNum === 1 ? 'r1' : (rankNum === 2 ? 'r2' : (rankNum === 3 ? 'r3' : ''));
+  const rankBadge = rankNum > 0 ? `<span class="ot-rank-badge ${rCls}">${rankNum}위</span>` : '';
+  const moOtVal = Number(x.monthOt || 0);
+  const moOtTxt = sortMode === 'MO_OT'
+    ? ` · <b style="color:var(--primary);">월 연장 +${moOtVal.toFixed(1)}h</b>`
+    : (moOtVal > 0 ? ` · <span style="color:var(--ink-3);">월 연장 +${moOtVal.toFixed(1)}h</span>` : '');
   return `
     <div class="ot-risk-row ${cls}">
       <div style="min-width:0;">
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:3px;">
+          ${rankBadge}
           ${bdg}
-          <b style="font-size:14px;">${esc(x.name)}</b>
+          <button type="button" class="emp-name-link" style="font-size:14px;" onclick="openEmpHrDetailModal('${esc(x.name)}','work')" title="개인 근태달력 보기">${esc(x.name)}</button>
           <span style="font-size:12px; color:var(--ink-3);">${esc(x.dept)}</span>
-          <span class="badge ${gCls}">${esc(x.guideStatus || '미안내')}</span>
+          ${x.isRisk !== false ? `<span class="badge ${gCls}">${esc(x.guideStatus || '미안내')}</span>` : ''}
         </div>
         <div style="font-size:12.5px; color:var(--ink-2);">
-          금주 <b>${x.wkTot.toFixed(1)}h</b> (연장 <b>+${x.wkOt.toFixed(1)}h</b>) · ${marginTxt}
+          금주 <b style="${sortMode==='WK_TOT'?'color:var(--ink);':''}">${x.wkTot.toFixed(1)}h</b> (연장 <b style="${sortMode==='WK_OT'?'color:var(--primary);':''}">+${x.wkOt.toFixed(1)}h</b>) · ${marginTxt}${moOtTxt}
         </div>
       </div>
       <div style="display:flex; gap:5px; flex-wrap:wrap; flex-shrink:0;">
@@ -12301,10 +12659,38 @@ function renderOverview() {
     ? `<div class="ot-summary-strip"><span>금주 전사 연장 합계 <b style="color:var(--primary);">${an.totalWeekOt}h</b></span><span>최다 연장 부서: <b>${an.topOtDept ? esc(an.topOtDept.dept)+' ('+an.topOtDept.weekOt+'h)' : '-'}</b></span></div>`
     : '';
 
-  const filteredRisk = an.riskList.filter(x => app.otRiskFilter === 'ALL' || x.level === app.otRiskFilter);
-  document.getElementById('ov-ot-risk-list').innerHTML = filteredRisk.length
-    ? filteredRisk.slice(0, 8).map(buildOtRiskRowHTML).join('')
-    : '<div style="text-align:center; padding:26px; color:var(--green); font-size:13px; font-weight:700;">해당 구간 주 52시간 위험·초과 인원이 없습니다.</div>';
+  const ovOtDeptSel = document.getElementById('ov-ot-dept');
+  if (ovOtDeptSel) {
+    const depts = [...new Set((an.deptList || []).map(d => d.dept))].sort((a, b) => a.localeCompare(b, 'ko'));
+    const curD = app.otDeptFilter || 'ALL';
+    ovOtDeptSel.innerHTML = `<option value="ALL">전사 부서 (${depts.length})</option>` + depts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+    ovOtDeptSel.value = depts.includes(curD) ? curD : 'ALL';
+    if (ovOtDeptSel.value !== curD) app.otDeptFilter = 'ALL';
+  }
+  const ovSortEl = document.getElementById('ov-ot-sort');
+  if (ovSortEl) ovSortEl.value = app.otSortMode || 'WK_TOT';
+  const ovTopEl = document.getElementById('ov-ot-topn');
+  if (ovTopEl) ovTopEl.value = app.otTopN || '10';
+  const ovMinEl = document.getElementById('ov-ot-min');
+  if (ovMinEl) ovMinEl.value = app.otMinFilter || 'NONE';
+
+  const rankedList = typeof getRankedOtList_ === 'function'
+    ? getRankedOtList_(an, {
+        levelFilter: app.otRiskFilter || 'ALL',
+        sortMode: app.otSortMode || 'WK_TOT',
+        deptFilter: app.otDeptFilter || 'ALL',
+        minFilter: app.otMinFilter || 'NONE'
+      })
+    : an.riskList.filter(x => app.otRiskFilter === 'ALL' || x.level === app.otRiskFilter);
+
+  const topLimit = (app.otTopN === 'ALL') ? rankedList.length : Number(app.otTopN || 10);
+  const shownList = rankedList.slice(0, topLimit);
+  const moreHint = rankedList.length > shownList.length
+    ? `<div style="text-align:center; padding:8px 0 2px; font-size:12px; color:var(--ink-3); font-weight:700;">상위 ${shownList.length}명 표시 중 (전체 ${rankedList.length}명 · 위에서 TOP 인원 조정 또는 [출력] 가능)</div>`
+    : '';
+  document.getElementById('ov-ot-risk-list').innerHTML = shownList.length
+    ? shownList.map((x, idx) => buildOtRiskRowHTML(x, { rank: idx + 1, sortMode: app.otSortMode || 'WK_TOT' })).join('') + moreHint
+    : '<div style="text-align:center; padding:26px; color:var(--green); font-size:13px; font-weight:700;">해당 조건에 해당하는 인원이 없습니다.</div>';
 
   // 3) Pending Requests & Suggestions
   const ovPendingHtml = waitFixAdm.slice(0, 3).map(f => buildAttFixRowHTML(f, 'admin')).join('') + waitAdm.slice(0, Math.max(0, 5 - Math.min(3, waitFixAdm.length))).map(r => buildRequestRowHTML(r, 'admin')).join('');
@@ -21945,8 +22331,584 @@ function renderAdjTimeListModal_() {
   `).join('') : `<tr><td colspan="7" style="padding:28px; color:var(--ink-3);">${allRows.length ? '조건에 해당하는 수기 시간조정 내역이 없습니다.' : `${yr}년 ${mo}월에 등록된 수기 시간조정(L열) 내역이 없습니다.`}</td></tr>`;
 }
 
+
+// ==================== v9.1: DASHBOARD 52H RANKING & EXECUTIVE BRIEFING PRINT ENGINE ====================
+const _dbState = {
+  scope: 'BOTH',
+  week: 0,
+  sortMode: 'WK_TOT',
+  topN: '10',
+  levelFilter: 'ALL',
+  deptFilter: 'ALL',
+  minFilter: 'NONE',
+  selectedNames: new Set(),
+  pickerFolded: false,
+  lastCandidates: []
+};
+
+function onOvOtCtrlChange_() {
+  app.otSortMode = document.getElementById('ov-ot-sort')?.value || 'WK_TOT';
+  app.otTopN = document.getElementById('ov-ot-topn')?.value || '10';
+  app.otDeptFilter = document.getElementById('ov-ot-dept')?.value || 'ALL';
+  app.otMinFilter = document.getElementById('ov-ot-min')?.value || 'NONE';
+  renderOverview();
+}
+
+function getRankedOtList_(an, opts) {
+  if (!an || !an.hasData) return [];
+  const o = opts || {};
+  const levelFilter = o.levelFilter || 'ALL';
+  const sortMode = o.sortMode || 'WK_TOT';
+  const deptFilter = o.deptFilter || 'ALL';
+  const minFilter = o.minFilter || 'NONE';
+
+  const base = (levelFilter === 'EVERYONE' || levelFilter === 'OT_8' || levelFilter === 'OT_12' || minFilter !== 'NONE')
+    ? (an.allRankList || an.riskList || [])
+    : (an.riskList || []);
+
+  const filtered = base.filter(x => {
+    if (deptFilter !== 'ALL' && x.dept !== deptFilter) return false;
+    if (levelFilter === 'OVER' && x.level !== 'OVER') return false;
+    if (levelFilter === 'DANGER' && x.level !== 'DANGER') return false;
+    if (levelFilter === 'DANGER_UP' && !(x.level === 'OVER' || x.level === 'DANGER')) return false;
+    if (levelFilter === 'WARN' && x.level !== 'WARN') return false;
+    if (levelFilter === 'OT_8' && Number(x.wkOt || 0) < 8) return false;
+    if (levelFilter === 'OT_12' && Number(x.wkOt || 0) < 12) return false;
+    if (levelFilter === 'EVERYONE' && Number(x.wkTot || 0) <= 0 && Number(x.monthOt || 0) <= 0) return false;
+
+    if (minFilter === 'TOT_40' && Number(x.wkTot || 0) < 40) return false;
+    if (minFilter === 'TOT_46' && Number(x.wkTot || 0) < 46) return false;
+    if (minFilter === 'TOT_50' && Number(x.wkTot || 0) < 50) return false;
+    if (minFilter === 'OT_8' && Number(x.wkOt || 0) < 8) return false;
+    if (minFilter === 'OT_12' && Number(x.wkOt || 0) < 12) return false;
+    return true;
+  });
+
+  const sorted = filtered.slice();
+  if (sortMode === 'WK_OT') {
+    sorted.sort((a, b) => (b.wkOt - a.wkOt) || (b.wkTot - a.wkTot) || (b.monthOt - a.monthOt));
+  } else if (sortMode === 'MO_OT') {
+    sorted.sort((a, b) => (b.monthOt - a.monthOt) || (b.wkOt - a.wkOt) || (b.wkTot - a.wkTot));
+  } else {
+    sorted.sort((a, b) => (b.wkTot - a.wkTot) || (b.wkOt - a.wkOt) || (b.monthOt - a.monthOt));
+  }
+  return sorted;
+}
+
+function getAnalyticsForWeek_(weekVal) {
+  const prevW = app.otSelectedWeek;
+  const wantW = Number(weekVal || 0);
+  if (prevW === wantW) return computeFactoryAnalytics();
+  app.otSelectedWeek = wantW;
+  invalidateAnalyticsCache_();
+  const res = computeFactoryAnalytics();
+  app.otSelectedWeek = prevW;
+  invalidateAnalyticsCache_();
+  return res;
+}
+
+function _otSortLabel_(mode) {
+  return mode === 'WK_OT' ? '주간 연장시간순' : (mode === 'MO_OT' ? '월 누적 연장순' : '주간 총근로시간순');
+}
+
+function copyDashOtSummary_() {
+  const an = computeFactoryAnalytics();
+  if (!an.hasData) { showToast('업로드된 근태 데이터가 없습니다.'); return; }
+  const list = getRankedOtList_(an, {
+    levelFilter: app.otRiskFilter || 'ALL',
+    sortMode: app.otSortMode || 'WK_TOT',
+    deptFilter: app.otDeptFilter || 'ALL',
+    minFilter: app.otMinFilter || 'NONE'
+  });
+  const topLimit = app.otTopN === 'ALL' ? list.length : Number(app.otTopN || 10);
+  const shown = list.slice(0, topLimit);
+  const text = buildBriefingSummaryText_(an, shown, {
+    scope: 'OT',
+    sortMode: app.otSortMode || 'WK_TOT',
+    deptFilter: app.otDeptFilter || 'ALL',
+    memo: ''
+  });
+  copyTextToClipboard_(text, `주 52시간 순위 요약 (${shown.length}명) 복사 완료`);
+}
+
+function buildBriefingSummaryText_(an, selectedOtRows, opts) {
+  const o = opts || {};
+  const scope = o.scope || 'BOTH';
+  const sortMode = o.sortMode || 'WK_TOT';
+  const lines = [];
+  const dowsKr = ['일','월','화','수','목','금','토'];
+  const lDow = an.latestDay ? dowsKr[new Date(an.yr, an.mo - 1, an.latestDay).getDay()] : '';
+  const dateTag = `${an.yr}.${String(an.mo).padStart(2,'0')}.${String(an.latestDay).padStart(2,'0')}(${lDow})`;
+
+  lines.push(`[태림에프웰 인사총무팀 브리핑] ${an.mo}월 ${an.latestWeek}주차 (${dateTag} 기준)`);
+  if (an.isMidWeek) lines.push(`※ ${an.weekPeriodLabel} 중 ${an.mo}/${an.weekDataMaxDay} 중간 집계 (연장 12h 초과 포함)`);
+
+  if (scope === 'BOTH' || scope === 'ATT') {
+    lines.push('');
+    lines.push(`■ 공정별 출퇴근 현황 (전사 ${an.totalPresent}/${an.totalActive}명 · ${an.attRate}% · 연차 ${an.totalLeave} · 미출근 ${an.totalMissing})`);
+    (an.deptList || []).forEach(d => {
+      const pct = d.total ? Math.round((d.present / d.total) * 100) : 0;
+      const avgOt = d.total ? (Math.round((d.weekOt / d.total) * 10) / 10).toFixed(1) : '0.0';
+      lines.push(`- ${d.dept}: ${d.present}/${d.total}명 (${pct}%)${d.leave ? ' · 연차 ' + d.leave : ''} · 주 연장 ${d.weekOt.toFixed(1)}h (평균 ${avgOt}h)`);
+    });
+  }
+
+  if (scope === 'BOTH' || scope === 'OT') {
+    lines.push('');
+    lines.push(`■ 주 52시간 근무시간 순위 (${_otSortLabel_(sortMode)} · 전사 연장 합계 ${an.totalWeekOt.toFixed(1)}h)`);
+    if (selectedOtRows.length) {
+      selectedOtRows.forEach((x, i) => {
+        const mTxt = x.margin < 0 ? `초과 +${Math.abs(x.margin).toFixed(1)}h` : `잔여 ${x.margin.toFixed(1)}h`;
+        lines.push(`${i + 1}위 ${x.name}(${x.dept}) [${x.levelKo}] 주 ${x.wkTot.toFixed(1)}h (연장 +${x.wkOt.toFixed(1)}h · 월연장 +${Number(x.monthOt || 0).toFixed(1)}h · ${mTxt})`);
+      });
+    } else {
+      lines.push('- 해당 조건 인원 없음');
+    }
+  }
+  if (o.memo) {
+    lines.push('');
+    lines.push(`※ 보고 메모: ${o.memo}`);
+  }
+  return lines.join('\n');
+}
+
+function copyTextToClipboard_(text, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => {
+      prompt('아래 내용을 복사하세요 (Ctrl+C):', text);
+    });
+  } else {
+    prompt('아래 내용을 복사하세요 (Ctrl+C):', text);
+  }
+}
+
+function openDashBriefingModal(initialScope) {
+  const an = computeFactoryAnalytics();
+  if (!an.hasData) {
+    showToast('먼저 [근태 엑셀 업로드]에서 근태일지를 올려 주세요.');
+    return;
+  }
+  _dbState.scope = initialScope || 'BOTH';
+  _dbState.week = Number(app.otSelectedWeek || 0);
+  _dbState.sortMode = app.otSortMode || 'WK_TOT';
+  _dbState.topN = app.otTopN || '10';
+  _dbState.levelFilter = app.otRiskFilter || 'ALL';
+  _dbState.deptFilter = app.otDeptFilter || 'ALL';
+  _dbState.pickerFolded = false;
+
+  const wkSel = document.getElementById('db-week-sel');
+  if (wkSel) {
+    const opts = [`<option value="0">최신 (${an.actualLatestWeek}주차)</option>`];
+    (an.availableWeeks || []).forEach(w => opts.push(`<option value="${w}">${an.mo}월 ${w}주차</option>`));
+    wkSel.innerHTML = opts.join('');
+    wkSel.value = String(_dbState.week);
+  }
+
+  const deptSel = document.getElementById('db-dept-sel');
+  if (deptSel) {
+    const depts = [...new Set((an.deptList || []).map(d => d.dept))].sort((a, b) => a.localeCompare(b, 'ko'));
+    deptSel.innerHTML = `<option value="ALL">전사 (${depts.length}개 부서)</option>` + depts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+    deptSel.value = depts.includes(_dbState.deptFilter) ? _dbState.deptFilter : 'ALL';
+  }
+
+  const sortSel = document.getElementById('db-sort-sel');
+  if (sortSel) sortSel.value = _dbState.sortMode;
+  const topSel = document.getElementById('db-topn-sel');
+  if (topSel) topSel.value = _dbState.topN;
+  const lvlSel = document.getElementById('db-level-sel');
+  if (lvlSel) {
+    const validLvls = ['ALL', 'EVERYONE', 'OVER', 'DANGER_UP', 'OT_8', 'OT_12'];
+    lvlSel.value = validLvls.includes(_dbState.levelFilter) ? _dbState.levelFilter : (_dbState.levelFilter === 'DANGER' ? 'DANGER_UP' : 'ALL');
+  }
+
+  setDbScope_(_dbState.scope, true);
+  onDbCtrlChange_(true);
+  openModal('modal-dash-briefing');
+}
+
+function setDbScope_(sc, skipRender) {
+  _dbState.scope = sc || 'BOTH';
+  document.querySelectorAll('#db-scope-seg .db-scope-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.sc === _dbState.scope);
+  });
+  const showOt = _dbState.scope === 'BOTH' || _dbState.scope === 'OT';
+  document.querySelectorAll('#modal-dash-briefing .db-ot-only').forEach(el => {
+    el.style.display = showOt ? '' : 'none';
+  });
+  if (!skipRender) renderDashBriefingPreview_();
+}
+
+function onDbCtrlChange_(resetSelection) {
+  _dbState.week = Number(document.getElementById('db-week-sel')?.value || 0);
+  _dbState.sortMode = document.getElementById('db-sort-sel')?.value || 'WK_TOT';
+  _dbState.topN = document.getElementById('db-topn-sel')?.value || '10';
+  _dbState.levelFilter = document.getElementById('db-level-sel')?.value || 'ALL';
+  _dbState.deptFilter = document.getElementById('db-dept-sel')?.value || 'ALL';
+
+  const an = getAnalyticsForWeek_(_dbState.week);
+  const candidates = getRankedOtList_(an, {
+    levelFilter: _dbState.levelFilter,
+    sortMode: _dbState.sortMode,
+    deptFilter: _dbState.deptFilter,
+    minFilter: 'NONE'
+  });
+  _dbState.lastCandidates = candidates;
+
+  if (resetSelection) {
+    const lim = _dbState.topN === 'ALL' ? candidates.length : Number(_dbState.topN || 10);
+    _dbState.selectedNames = new Set(candidates.slice(0, lim).map(x => x.name));
+  }
+  renderDbPicker_();
+  renderDashBriefingPreview_();
+}
+
+function onDbTopNChange_() {
+  _dbState.topN = document.getElementById('db-topn-sel')?.value || '10';
+  const cands = _dbState.lastCandidates || [];
+  const lim = _dbState.topN === 'ALL' ? cands.length : Number(_dbState.topN || 10);
+  _dbState.selectedNames = new Set(cands.slice(0, lim).map(x => x.name));
+  renderDbPicker_();
+  renderDashBriefingPreview_();
+}
+
+function pickDbPresetCount_(n) {
+  const topSel = document.getElementById('db-topn-sel');
+  if (topSel) topSel.value = String(n);
+  _dbState.topN = String(n);
+  const cands = _dbState.lastCandidates || [];
+  _dbState.selectedNames = new Set(cands.slice(0, n).map(x => x.name));
+  renderDbPicker_();
+  renderDashBriefingPreview_();
+}
+
+function pickDbAll_(selectAll) {
+  const cands = _dbState.lastCandidates || [];
+  _dbState.selectedNames = selectAll ? new Set(cands.map(x => x.name)) : new Set();
+  const topSel = document.getElementById('db-topn-sel');
+  if (topSel && selectAll) topSel.value = 'ALL';
+  renderDbPicker_();
+  renderDashBriefingPreview_();
+}
+
+function toggleDbEmp_(nm) {
+  if (_dbState.selectedNames.has(nm)) _dbState.selectedNames.delete(nm);
+  else _dbState.selectedNames.add(nm);
+  renderDbPicker_();
+  renderDashBriefingPreview_();
+}
+
+function toggleDbPickerFold_() {
+  _dbState.pickerFolded = !_dbState.pickerFolded;
+  const g = document.getElementById('db-picker-grid');
+  const b = document.getElementById('db-picker-toggle-btn');
+  if (g) g.style.display = _dbState.pickerFolded ? 'none' : '';
+  if (b) b.textContent = _dbState.pickerFolded ? '펼치기' : '접기';
+}
+
+function renderDbPicker_() {
+  const cands = _dbState.lastCandidates || [];
+  const selCnt = cands.filter(x => _dbState.selectedNames.has(x.name)).length;
+  const statEl = document.getElementById('db-picker-stat');
+  if (statEl) statEl.innerHTML = `인원 선택 · 제외 <span class="badge b-blue" style="margin-left:4px;">${selCnt}명 출력 / 후보 ${cands.length}명</span>`;
+
+  const grid = document.getElementById('db-picker-grid');
+  if (!grid) return;
+  if (!cands.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:12px; font-size:12px; color:var(--ink-3);">해당 조건에 해당하는 직원이 없습니다.</div>';
+    return;
+  }
+  grid.innerHTML = cands.map((x, idx) => {
+    const chk = _dbState.selectedNames.has(x.name);
+    const valSub = _dbState.sortMode === 'MO_OT'
+      ? `월+${Number(x.monthOt || 0).toFixed(1)}h`
+      : (_dbState.sortMode === 'WK_OT' ? `+${x.wkOt.toFixed(1)}h` : `${x.wkTot.toFixed(1)}h`);
+    return `
+      <label class="db-pick-item ${chk ? 'checked' : ''}">
+        <input type="checkbox" data-nm="${esc(x.name)}" ${chk ? 'checked' : ''} onchange="toggleDbEmp_(this.dataset.nm)">
+        <span class="db-pick-txt">${idx + 1}. ${esc(x.name)} <span style="font-weight:600; color:var(--ink-3);">(${esc(x.dept)})</span></span>
+        <span class="db-pick-sub">${valSub}</span>
+      </label>
+    `;
+  }).join('');
+}
+
+function buildDashBriefingSheetHtml_(an, selectedRows, opts) {
+  const o = opts || {};
+  const scope = o.scope || 'BOTH';
+  const sortMode = o.sortMode || 'WK_TOT';
+  const showGuide = Boolean(o.showGuide);
+  const memo = String(o.memo || '').trim();
+  const dowsKr = ['일','월','화','수','목','금','토'];
+  const lDow = an.latestDay ? dowsKr[new Date(an.yr, an.mo - 1, an.latestDay).getDay()] : '';
+  const dateStr = `${an.yr}.${String(an.mo).padStart(2,'0')}.${String(an.latestDay).padStart(2,'0')} (${lDow})`;
+
+  const titleTxt = scope === 'ATT'
+    ? '공정별(부서별) 출퇴근 · 연장근무 현황 보고'
+    : (scope === 'OT' ? '주 52시간 근무시간 순위 현황 보고' : '공정별 출퇴근 · 주 52시간 근무현황 브리핑');
+
+  const topMoEmp = an.topMonthOtEmp;
+  const kpiHtml = `
+    <div class="db-a4-kpis">
+      <div class="db-a4-kpi green">
+        <div class="db-a4-kpi-l">전사 현장 출근율</div>
+        <div class="db-a4-kpi-v" style="color:#0A8754;">${an.attRate}% <span style="font-size:12px; color:#334155;">(${an.totalPresent}/${an.totalActive}명)</span></div>
+        <div class="db-a4-kpi-s">연차 ${an.totalLeave}명 · 미출근 ${an.totalMissing}명${an.onLeaveCount ? ' · 휴직 ' + an.onLeaveCount : ''}</div>
+      </div>
+      <div class="db-a4-kpi">
+        <div class="db-a4-kpi-l">${an.mo}월 ${an.latestWeek}주차 연장 합계</div>
+        <div class="db-a4-kpi-v" style="color:#0168B7;">${an.totalWeekOt.toFixed(1)}h</div>
+        <div class="db-a4-kpi-s">최다 부서: ${an.topOtDept ? esc(an.topOtDept.dept) + ' (' + an.topOtDept.weekOt.toFixed(1) + 'h)' : '-'}</div>
+      </div>
+      <div class="db-a4-kpi red">
+        <div class="db-a4-kpi-l">주 52h 초과 · 위험</div>
+        <div class="db-a4-kpi-v" style="color:#DC2626;">초과 ${an.overCnt}명 <span style="font-size:12px; color:#C2410C;">· 위험 ${an.dangerCnt}명</span></div>
+        <div class="db-a4-kpi-s">주의(46h+) ${an.warnCnt}명 · 관리대상 ${an.overCnt + an.dangerCnt + an.warnCnt}명</div>
+      </div>
+      <div class="db-a4-kpi amber">
+        <div class="db-a4-kpi-l">${an.mo}월 누적 연장 1위</div>
+        <div class="db-a4-kpi-v" style="color:#B45309;">${topMoEmp && topMoEmp.monthOt > 0 ? esc(topMoEmp.name) + ' +' + topMoEmp.monthOt.toFixed(1) + 'h' : '-'}</div>
+        <div class="db-a4-kpi-s">${topMoEmp && topMoEmp.monthOt > 0 ? esc(topMoEmp.dept) + ' · 월 전사 ' + Number(an.totalMonthOt || 0).toFixed(1) + 'h' : '월 연장 기록 없음'}</div>
+      </div>
+    </div>
+  `;
+
+  let attSecHtml = '';
+  if (scope === 'BOTH' || scope === 'ATT') {
+    const deptsForPrint = [...(an.deptList || [])].sort((a, b) => (b.weekOt - a.weekOt) || (b.total - a.total));
+    const avgAllOt = an.totalActive ? (an.totalWeekOt / an.totalActive).toFixed(1) : '0.0';
+    const attRows = deptsForPrint.map(d => {
+      const pct = d.total ? Math.round((d.present / d.total) * 100) : 0;
+      const barCol = pct >= 90 ? '#0168B7' : (pct >= 75 ? '#F59E0B' : '#DC2626');
+      const avgOt = d.total ? (d.weekOt / d.total).toFixed(1) : '0.0';
+      return `
+        <tr>
+          <td style="text-align:left; font-weight:800; padding-left:10px;">${esc(d.dept)}</td>
+          <td>${d.total}명</td>
+          <td style="font-weight:800;">${d.present}명</td>
+          <td>
+            <div class="db-a4-bar">
+              <span class="db-a4-bar-tr"><span class="db-a4-bar-fl" style="width:${pct}%; background:${barCol};"></span></span>
+              <span style="min-width:34px; text-align:right; font-weight:800; color:${barCol};">${pct}%</span>
+            </div>
+          </td>
+          <td style="color:${d.leave > 0 ? '#6344C6' : '#94A3B8'}; font-weight:${d.leave > 0 ? '800' : '600'};">${d.leave > 0 ? d.leave + '명' : '-'}</td>
+          <td style="color:${d.absent > 0 ? '#DC2626' : '#94A3B8'}; font-weight:${d.absent > 0 ? '800' : '600'};">${d.absent > 0 ? d.absent + '명' : '-'}</td>
+          <td style="font-weight:800; color:#0168B7;">${d.weekOt.toFixed(1)}h</td>
+          <td>${avgOt}h</td>
+        </tr>
+      `;
+    }).join('');
+    attSecHtml = `
+      <div class="db-a4-sec-h">
+        <span>1. 공정별(부서별) 출퇴근 및 주간 연장 현황</span>
+        <span class="db-a4-sec-sub">${dateStr} 기준 · 연장 합계순 정렬 (관리직 제외 현장직 ${an.totalActive}명)</span>
+      </div>
+      <table class="db-a4-tbl">
+        <thead>
+          <tr>
+            <th style="width:18%;">부서 / 반</th>
+            <th style="width:9%;">정원</th>
+            <th style="width:9%;">출근</th>
+            <th style="width:24%;">출근율</th>
+            <th style="width:9%;">연차</th>
+            <th style="width:9%;">미출근</th>
+            <th style="width:12%;">주간 연장합계</th>
+            <th style="width:10%;">1인 평균</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${attRows}
+          <tr class="db-tot-row">
+            <td style="text-align:left; padding-left:10px;">전사 합계</td>
+            <td>${an.totalActive}명</td>
+            <td>${an.totalPresent}명</td>
+            <td>${an.attRate}%</td>
+            <td>${an.totalLeave}명</td>
+            <td>${an.totalMissing}명</td>
+            <td style="color:#0168B7;">${an.totalWeekOt.toFixed(1)}h</td>
+            <td>${avgAllOt}h</td>
+          </tr>
+        </tbody>
+      </table>
+    `;
+  }
+
+  let otSecHtml = '';
+  if (scope === 'BOTH' || scope === 'OT') {
+    const secNo = scope === 'BOTH' ? '2. ' : '1. ';
+    const otRows = selectedRows.map((x, idx) => {
+      const rank = idx + 1;
+      const pct52 = Math.min(100, Math.round((x.wkTot / 52) * 100));
+      const barCol = x.level === 'OVER' ? '#DC2626' : (x.level === 'DANGER' ? '#EA580C' : (x.level === 'WARN' ? '#D97706' : '#0168B7'));
+      const pillCls = x.level === 'OVER' ? 'over' : (x.level === 'DANGER' ? 'danger' : (x.level === 'WARN' ? 'warn' : 'norm'));
+      const marginCell = x.margin < 0
+        ? `<span style="color:#DC2626; font-weight:900;">+${Math.abs(x.margin).toFixed(1)}h 초과</span>`
+        : `<span style="color:#475569;">잔여 ${x.margin.toFixed(1)}h</span>`;
+      const rkStyle = rank <= 3 ? 'background:#FEF3C7; color:#92400E; font-weight:900;' : 'font-weight:800;';
+      return `
+        <tr>
+          <td style="${rkStyle}">${rank}위</td>
+          <td>${esc(x.dept)}</td>
+          <td style="font-weight:800;">${esc(x.name)}</td>
+          <td>
+            <div class="db-a4-bar">
+              <span class="db-a4-bar-tr"><span class="db-a4-bar-fl" style="width:${pct52}%; background:${barCol};"></span></span>
+              <span style="min-width:38px; text-align:right; font-weight:900; color:${barCol};">${x.wkTot.toFixed(1)}h</span>
+            </div>
+          </td>
+          <td style="font-weight:800; color:${x.wkOt > 12 ? '#DC2626' : '#0F172A'};">+${x.wkOt.toFixed(1)}h</td>
+          <td style="font-weight:${sortMode==='MO_OT'?'900':'700'}; color:${sortMode==='MO_OT'?'#0168B7':'#334155'};">+${Number(x.monthOt || 0).toFixed(1)}h</td>
+          <td>${marginCell}</td>
+          <td><span class="db-a4-pill ${pillCls}">${esc(x.levelKo)}</span></td>
+          ${showGuide ? `<td style="color:${(x.guideStatus==='안내완료'||x.guideStatus==='조정완료')?'#0A8754':'#64748B'}; font-weight:700;">${esc(x.guideStatus || '미안내')}</td>` : ''}
+        </tr>
+      `;
+    }).join('');
+    otSecHtml = `
+      <div class="db-a4-sec-h">
+        <span>${secNo}주 52시간 근무시간 순위표 (${_otSortLabel_(sortMode)})</span>
+        <span class="db-a4-sec-sub">${an.mo}월 ${an.latestWeek}주차 · 선택 ${selectedRows.length}명 표시</span>
+      </div>
+      <table class="db-a4-tbl">
+        <thead>
+          <tr>
+            <th style="width:7%;">순위</th>
+            <th style="width:14%;">부서 / 반</th>
+            <th style="width:12%;">성명</th>
+            <th style="width:22%;">주간 총근로 (52h 기준)</th>
+            <th style="width:10%;">주간 연장</th>
+            <th style="width:11%;">월 누적연장</th>
+            <th style="width:12%;">52h 잔여</th>
+            <th style="width:6%;">상태</th>
+            ${showGuide ? '<th style="width:8%;">안내</th>' : ''}
+          </tr>
+        </thead>
+        <tbody>
+          ${otRows || `<tr><td colspan="${showGuide ? 9 : 8}" style="padding:18px; color:#64748B;">선택된 인원이 없습니다. 상단 체크박스에서 출력할 직원을 선택해 주세요.</td></tr>`}
+        </tbody>
+      </table>
+    `;
+  }
+
+  return `
+    <div class="db-a4-sheet">
+      <div class="db-a4-head">
+        <div>
+          <div class="db-a4-kicker">㈜태림에프웰 · 인사총무팀 근태 브리핑</div>
+          <div class="db-a4-title">${esc(titleTxt)}</div>
+        </div>
+        <div class="db-a4-meta">
+          <div>기준일: <b>${dateStr}</b> · <b>${an.mo}월 ${an.latestWeek}주차</b></div>
+          <div>출력일시: ${nowStr()}</div>
+        </div>
+      </div>
+      ${an.midWeekNote ? `<div class="db-a4-notice">※ ${esc(an.midWeekNote)}</div>` : ''}
+      ${kpiHtml}
+      ${attSecHtml}
+      ${otSecHtml}
+      ${memo ? `<div class="db-a4-memo">📌 보고 메모: ${esc(memo)}</div>` : ''}
+      <div class="db-a4-foot">
+        <span>태림인사총무HR 대시보드 자동 집계</span>
+        <span>법정 주간 근로한도 52시간 (소정 40h + 연장 12h) 기준</span>
+      </div>
+    </div>
+  `;
+}
+
+function getSelectedDbRows_() {
+  const cands = _dbState.lastCandidates || [];
+  return cands.filter(x => _dbState.selectedNames.has(x.name));
+}
+
+function renderDashBriefingPreview_() {
+  const an = getAnalyticsForWeek_(_dbState.week);
+  const selectedRows = getSelectedDbRows_();
+  const showGuide = Boolean(document.getElementById('db-show-guide')?.checked);
+  const memo = document.getElementById('db-memo')?.value || '';
+  const body = document.getElementById('db-preview-body');
+  if (!body) return;
+  body.innerHTML = buildDashBriefingSheetHtml_(an, selectedRows, {
+    scope: _dbState.scope,
+    sortMode: _dbState.sortMode,
+    showGuide,
+    memo
+  });
+}
+
+function copyDbBriefingSummary_() {
+  const an = getAnalyticsForWeek_(_dbState.week);
+  const selectedRows = getSelectedDbRows_();
+  const memo = document.getElementById('db-memo')?.value || '';
+  const txt = buildBriefingSummaryText_(an, selectedRows, {
+    scope: _dbState.scope,
+    sortMode: _dbState.sortMode,
+    deptFilter: _dbState.deptFilter,
+    memo
+  });
+  copyTextToClipboard_(txt, '브리핑 요약 문구가 복사되었습니다 (카톡·문자 붙여넣기)');
+}
+
+function printDashBriefing_() {
+  const an = getAnalyticsForWeek_(_dbState.week);
+  const selectedRows = getSelectedDbRows_();
+  const showGuide = Boolean(document.getElementById('db-show-guide')?.checked);
+  const memo = document.getElementById('db-memo')?.value || '';
+  const sheetHtml = buildDashBriefingSheetHtml_(an, selectedRows, {
+    scope: _dbState.scope,
+    sortMode: _dbState.sortMode,
+    showGuide,
+    memo
+  });
+  const scopeTag = _dbState.scope === 'ATT' ? '공정별출퇴근' : (_dbState.scope === 'OT' ? '주52시간순위' : '근태통합브리핑');
+  const docTitle = `${an.yr}-${String(an.mo).padStart(2,'0')}_${an.latestWeek}주차_${scopeTag}`;
+  const fullHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(docTitle)}</title>
+  <style>
+    @page { size: A4 portrait; margin: 10mm 11mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { margin: 0; padding: 0; font-family: 'Pretendard Variable', 'Malgun Gothic', sans-serif; color: #0F172A; background: #fff; }
+    .db-a4-sheet { max-width: 100%; border: none; padding: 0; box-shadow: none; line-height: 1.4; }
+    .db-a4-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; border-bottom: 2.5px solid #0F172A; padding-bottom: 9px; margin-bottom: 10px; }
+    .db-a4-kicker { font-size: 10.5px; font-weight: 800; color: #0168B7; }
+    .db-a4-title { font-size: 18px; font-weight: 900; color: #0F172A; margin-top: 2px; }
+    .db-a4-meta { text-align: right; font-size: 10.5px; color: #475569; font-weight: 700; line-height: 1.45; }
+    .db-a4-notice { padding: 6px 10px; border-radius: 6px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E40AF; font-size: 10.5px; font-weight: 700; margin-bottom: 10px; }
+    .db-a4-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
+    .db-a4-kpi { border: 1px solid #CBD5E1; border-top: 3px solid #0168B7; border-radius: 6px; padding: 7px 9px; background: #F8FAFC; }
+    .db-a4-kpi.red { border-top-color: #DC2626; }
+    .db-a4-kpi.amber { border-top-color: #D97706; }
+    .db-a4-kpi.green { border-top-color: #0A8754; }
+    .db-a4-kpi-l { font-size: 10px; font-weight: 700; color: #475569; }
+    .db-a4-kpi-v { font-size: 15px; font-weight: 900; color: #0F172A; margin-top: 2px; }
+    .db-a4-kpi-s { font-size: 9.5px; font-weight: 600; color: #64748B; margin-top: 2px; }
+    .db-a4-sec-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 900; color: #0F172A; border-left: 4px solid #0168B7; padding-left: 7px; margin: 12px 0 6px; }
+    .db-a4-sec-sub { font-size: 10px; font-weight: 700; color: #64748B; }
+    .db-a4-tbl { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-bottom: 6px; }
+    .db-a4-tbl thead { display: table-header-group; }
+    .db-a4-tbl tr { page-break-inside: avoid; }
+    .db-a4-tbl th { background: #1E293B; color: #FFFFFF; font-weight: 800; padding: 5px 5px; border: 1px solid #334155; text-align: center; }
+    .db-a4-tbl td { padding: 4.5px 5px; border: 1px solid #CBD5E1; text-align: center; color: #0F172A; font-weight: 600; }
+    .db-a4-tbl tr:nth-child(even) td { background: #F8FAFC; }
+    .db-a4-tbl tr.db-tot-row td { background: #EFF6FF; font-weight: 900; border-top: 1.5px solid #1E293B; }
+    .db-a4-bar { display: inline-flex; align-items: center; gap: 5px; width: 100%; justify-content: center; }
+    .db-a4-bar-tr { width: 60px; height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .db-a4-bar-fl { height: 100%; display: block; border-radius: 999px; }
+    .db-a4-pill { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 9.5px; font-weight: 800; }
+    .db-a4-pill.over { background: #FEE2E2; color: #B91C1C; }
+    .db-a4-pill.danger { background: #FFEDD5; color: #C2410C; }
+    .db-a4-pill.warn { background: #FEF3C7; color: #B45309; }
+    .db-a4-pill.norm { background: #E0F2FE; color: #0369A1; }
+    .db-a4-memo { margin-top: 8px; padding: 8px 11px; border-radius: 6px; background: #FFFBEB; border: 1px solid #FDE68A; font-size: 11px; color: #78350F; font-weight: 700; line-height: 1.45; }
+    .db-a4-foot { margin-top: 10px; padding-top: 6px; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-between; font-size: 9.5px; color: #64748B; font-weight: 600; }
+  </style></head><body>${sheetHtml}<script>window.onload=function(){setTimeout(function(){window.print();},260);};<\/script></body></html>`;
+  const w = window.open('', '_blank', 'width=900,height=1050');
+  if (!w) { showToast('팝업 차단을 해제해 주세요.'); return; }
+  w.document.open();
+  w.document.write(fullHtml);
+  w.document.close();
+}
+
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v9.0-manual-adj -->
+<!-- taerim-hr-export-v9.1-briefing-print -->
