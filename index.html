@@ -4049,6 +4049,47 @@
   }
   body.large-text .hdr-dark-btn { display: none; }
 
+  /* ==================== v9.0: MANUAL TIME ADJUSTMENT (수기 L·M열) ==================== */
+  .adj-pill {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 7px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; line-height: 1.3;
+    border: 1px solid transparent; cursor: pointer;
+    vertical-align: middle; white-space: nowrap;
+    transition: transform 0.12s ease, filter 0.14s ease;
+    font-family: inherit;
+  }
+  .adj-pill:active { transform: scale(0.95); }
+  .adj-pill.pos { background: #E0F2FE; color: #0369A1; border-color: #BAE6FD; }
+  .adj-pill.neg { background: #FEF3C7; color: #B45309; border-color: #FDE68A; }
+  .adj-pill-sm { padding: 1.5px 6px; font-size: 10.5px; }
+  .adj-pill-ic { font-size: 9.5px; opacity: 0.78; }
+  .cal-c { position: relative; }
+  .cal-adj-dot {
+    position: absolute; top: 4px; right: 4px;
+    width: 6px; height: 6px; border-radius: 50%;
+  }
+  .cal-adj-dot.pos { background: #0284C7; }
+  .cal-adj-dot.neg { background: #D97706; }
+  .adj-reason-box {
+    background: var(--bg); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px 16px; margin-top: 12px;
+  }
+  .adj-reason-lbl { font-size: 11.5px; font-weight: 800; color: var(--ink-3); margin-bottom: 6px; }
+  .adj-reason-txt { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.55; white-space: pre-wrap; word-break: keep-all; }
+  .adj-kv-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
+  }
+  .adj-kv {
+    background: var(--bg); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 12px;
+  }
+  .adj-kv-l { font-size: 11px; font-weight: 700; color: var(--ink-3); margin-bottom: 3px; }
+  .adj-kv-v { font-size: 14px; font-weight: 800; color: var(--ink); }
+  body.dark .adj-pill.pos { background: rgba(14, 165, 233, 0.22); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.4); }
+  body.dark .adj-pill.neg { background: rgba(245, 158, 11, 0.22); color: #FCD34D; border-color: rgba(251, 191, 36, 0.4); }
+  #modal-adj-reason { z-index: 1250; }
+
 </style>
 
 <style id="taerim-responsive-pc-v88">
@@ -4341,6 +4382,424 @@
     border-right: 1px solid rgba(148, 163, 184, 0.14);
   }
 </style>
+
+<style id="taerim-tooltip-v89">
+  /* ==================== v8.9: SIMPLIFIED 2-WAY VIEW MODE + PC HOVER & MOBILE LONG-PRESS TOOLTIPS ==================== */
+  .tr-tip-pop {
+    position: fixed;
+    z-index: 99999;
+    max-width: 268px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.96);
+    color: #F8FAFC;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.15px;
+    box-shadow: 0 10px 28px rgba(2, 6, 23, 0.34), 0 0 0 1px rgba(148, 163, 184, 0.24);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+    transition: opacity 0.14s ease, transform 0.14s ease;
+    word-break: keep-all;
+  }
+  .tr-tip-pop.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .tr-tip-pop .tr-tip-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    color: #7DD3FC;
+    background: rgba(56, 189, 248, 0.18);
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .tr-tip-pop .tr-tip-arrow {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: rgba(15, 23, 42, 0.96);
+    transform: rotate(45deg);
+    border-left: 1px solid rgba(148, 163, 184, 0.24);
+    border-top: 1px solid rgba(148, 163, 184, 0.24);
+  }
+  .tr-tip-pop.pos-bottom .tr-tip-arrow { top: -4px; }
+  .tr-tip-pop.pos-top .tr-tip-arrow { bottom: -4px; transform: rotate(225deg); }
+  [data-tip] {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .dr-sub-desc {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #94A3B8;
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+  .dr-tip-hint-strip, .sb-tip-hint-strip {
+    margin: 4px 12px 6px;
+    padding: 6px 9px;
+    border-radius: 9px;
+    background: rgba(56, 189, 248, 0.10);
+    border: 1px dashed rgba(56, 189, 248, 0.28);
+    color: #BAE6FD;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .sb-tip-hint-strip { margin: 2px 0 6px; }
+
+  .hdr-vmode-btn {
+    display: inline-flex !important;
+    white-space: nowrap;
+  }
+  @media (max-width: 400px) {
+    .hdr-vmode-btn { padding: 0 7px; font-size: 11px; gap: 3px; }
+  }
+  .dr-vmode-seg, .sb-vmode-seg {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .adm-vmode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+  }
+  .adm-vmode-btn svg { width: 14px; height: 14px; color: var(--primary); }
+  .adm-vmode-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+  body.dark-mode .adm-vmode-btn { background: #1E293B; border-color: #334155; color: #E2E8F0; }
+
+  #seg-my.seg-apply-3 {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  #seg-my.seg-apply-3 .seg-thumb {
+    width: calc((100% - 8px) / 3) !important;
+  }
+  #seg-my.seg-apply-3.pos-0 .seg-thumb { transform: translateX(0%) !important; }
+  #seg-my.seg-apply-3.pos-1 .seg-thumb { transform: translateX(100%) !important; }
+  #seg-my.seg-apply-3.pos-2 .seg-thumb { transform: translateX(200%) !important; }
+  #seg-my.seg-apply-3 #seg-my-report.active { color: #0168B7; }
+  body.dark-mode #seg-my.seg-apply-3 #seg-my-report.active { color: #7DD3FC; }
+</style>
+
+<style id="taerim-work-report-v89">
+  /* ==================== v8.9: EXCEL-STYLE INDIVIDUAL WORK REPORT DASHBOARD ==================== */
+  .tr-rpt-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface, #FFFFFF);
+    border: 1px solid var(--line, #E2E8F0);
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .tr-rpt-toolbar select,
+  .tr-rpt-toolbar input[type="text"] {
+    width: auto;
+    min-width: 112px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border-radius: 9px;
+    border: 1px solid var(--line, #CBD5E1);
+    background: var(--bg, #F8FAFC);
+    color: var(--ink, #0F172A);
+  }
+  .tr-rpt-toolbar .tr-rpt-grp {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .tr-rpt-bi-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2, #334155);
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: var(--bg, #F1F5F9);
+    cursor: pointer;
+    user-select: none;
+  }
+  .tr-rpt-bi-lbl input { width: 14px; height: 14px; accent-color: #0168B7; cursor: pointer; }
+  .tr-rpt-print-seg {
+    display: inline-flex;
+    background: var(--bg, #F1F5F9);
+    border: 1px solid var(--line, #E2E8F0);
+    border-radius: 9px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .tr-rpt-print-seg button {
+    border: none;
+    background: transparent;
+    color: var(--ink-3, #64748B);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tr-rpt-print-seg button.active {
+    background: #0168B7;
+    color: #FFFFFF;
+  }
+
+  .tr-rpt-sheet {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  }
+  body.dark-mode .tr-rpt-sheet {
+    background: #0F172A;
+    color: #F1F5F9;
+    border-color: #1E293B;
+  }
+
+  .tr-rpt-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #1E3A5F;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  body.dark-mode .tr-rpt-top { border-bottom-color: #38BDF8; }
+  .tr-rpt-asof { font-size: 11px; font-weight: 700; color: #64748B; margin-bottom: 4px; }
+  .tr-rpt-emp-name { font-size: 24px; font-weight: 900; color: #0F172A; letter-spacing: -0.5px; line-height: 1.15; }
+  body.dark-mode .tr-rpt-emp-name { color: #F8FAFC; }
+  .tr-rpt-emp-sub { font-size: 12.5px; font-weight: 700; color: #475569; margin-top: 3px; }
+  body.dark-mode .tr-rpt-emp-sub { color: #94A3B8; }
+  .tr-rpt-emp-meta { font-size: 11px; font-weight: 600; color: #64748B; margin-top: 2px; }
+  .tr-rpt-name-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 10px;
+    background: #FEF3C7;
+    border: 1.5px solid #F59E0B;
+    color: #78350F;
+    font-size: 15px;
+    font-weight: 900;
+  }
+
+  .tr-rpt-banner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    border: 1px solid transparent;
+  }
+  .tr-rpt-banner.tier-overload { background: #FEE2E2; border-color: #FCA5A5; color: #991B1B; }
+  .tr-rpt-banner.tier-busy     { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+  .tr-rpt-banner.tier-holiday  { background: #CCFBF1; border-color: #5EEAD4; color: #115E59; }
+  .tr-rpt-banner.tier-steady   { background: #DBEAFE; border-color: #93C5FD; color: #1E3A8A; }
+  .tr-rpt-banner.tier-rest     { background: #EDE9FE; border-color: #C4B5FD; color: #5B21B6; }
+  body.dark-mode .tr-rpt-banner.tier-overload { background: rgba(220,38,38,0.18); border-color: rgba(248,113,113,0.4); color: #FECACA; }
+  body.dark-mode .tr-rpt-banner.tier-busy     { background: rgba(217,119,6,0.18); border-color: rgba(251,191,36,0.4); color: #FDE68A; }
+  body.dark-mode .tr-rpt-banner.tier-holiday  { background: rgba(13,148,136,0.18); border-color: rgba(45,212,191,0.4); color: #99F6E4; }
+  body.dark-mode .tr-rpt-banner.tier-steady   { background: rgba(37,99,235,0.18); border-color: rgba(96,165,250,0.4); color: #BFDBFE; }
+  body.dark-mode .tr-rpt-banner.tier-rest     { background: rgba(124,58,237,0.18); border-color: rgba(167,139,250,0.4); color: #DDD6FE; }
+
+  .tr-rpt-banner-title { font-size: 16px; font-weight: 900; letter-spacing: -0.3px; margin-bottom: 4px; line-height: 1.3; }
+  .tr-rpt-banner-msg { font-size: 13px; font-weight: 700; line-height: 1.45; }
+  .tr-rpt-banner-fact { font-size: 11.5px; font-weight: 700; opacity: 0.88; margin-top: 4px; }
+  .tr-rpt-reroll-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    background: rgba(255, 255, 255, 0.58);
+    color: inherit;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.14s ease, background 0.14s ease;
+  }
+  .tr-rpt-reroll-btn:hover { background: rgba(255, 255, 255, 0.88); transform: translateY(-1px); }
+  body.dark-mode .tr-rpt-reroll-btn { background: rgba(15, 23, 42, 0.48); }
+
+  .tr-rpt-kpi-wrap {
+    border: 1px solid #CBD5E1;
+    border-top: 2.5px solid #1E3A5F;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  body.dark-mode .tr-rpt-kpi-wrap { border-color: #334155; border-top-color: #38BDF8; }
+  .tr-rpt-kpi-row1, .tr-rpt-kpi-row2 { display: grid; grid-template-columns: repeat(6, 1fr); }
+  .tr-rpt-kpi-row1 { background: #F1F5F9; border-bottom: 1px solid #CBD5E1; }
+  .tr-rpt-kpi-row2 { background: #FFFFFF; }
+  body.dark-mode .tr-rpt-kpi-row1 { background: #1E293B; border-bottom-color: #334155; }
+  body.dark-mode .tr-rpt-kpi-row2 { background: #0F172A; }
+
+  .tr-rpt-kpi-cell { padding: 10px 8px; text-align: center; border-right: 1px solid #E2E8F0; min-width: 0; }
+  .tr-rpt-kpi-cell:last-child { border-right: none; }
+  body.dark-mode .tr-rpt-kpi-cell { border-right-color: #334155; }
+  .tr-rpt-kpi-lbl { font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 4px; line-height: 1.25; }
+  body.dark-mode .tr-rpt-kpi-lbl { color: #94A3B8; }
+  .tr-rpt-kpi-val { font-size: 20px; font-weight: 900; color: #0F172A; line-height: 1.15; letter-spacing: -0.4px; }
+  .tr-rpt-kpi-row2 .tr-rpt-kpi-val { font-size: 16px; }
+  body.dark-mode .tr-rpt-kpi-val { color: #F8FAFC; }
+  .tr-rpt-kpi-val.warn { color: #DC2626 !important; }
+  .tr-rpt-kpi-val.ok   { color: #0F766E !important; }
+  .tr-rpt-kpi-sub { font-size: 10px; font-weight: 600; color: #64748B; margin-top: 4px; line-height: 1.25; }
+  body.dark-mode .tr-rpt-kpi-sub { color: #94A3B8; }
+
+  .tr-rpt-sec-h {
+    font-size: 13px;
+    font-weight: 900;
+    color: #1E3A5F;
+    border-bottom: 1.5px solid #1E3A5F;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tr-rpt-sec-h::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 12px;
+    border-radius: 2px;
+    background: #1E3A5F;
+    flex-shrink: 0;
+  }
+  body.dark-mode .tr-rpt-sec-h { color: #7DD3FC; border-bottom-color: #38BDF8; }
+  body.dark-mode .tr-rpt-sec-h::before { background: #38BDF8; }
+
+  .tr-rpt-grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .tr-rpt-grid-2eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .tr-rpt-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 16px; margin-bottom: 16px; }
+  .tr-rpt-box { min-width: 0; }
+
+  .tr-rpt-cal { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; }
+  .tr-rpt-cal th { background: #F1F5F9; color: #334155; font-weight: 800; padding: 5px 2px; border: 1px solid #CBD5E1; text-align: center; }
+  .tr-rpt-cal th.sat { color: #1D4ED8; }
+  .tr-rpt-cal th.sun { color: #DC2626; }
+  .tr-rpt-cal td { height: 44px; vertical-align: top; border: 1px solid #E2E8F0; padding: 3px 4px; position: relative; background: #FFFFFF; }
+  body.dark-mode .tr-rpt-cal th { background: #1E293B; color: #CBD5E1; border-color: #334155; }
+  body.dark-mode .tr-rpt-cal td { background: #0F172A; border-color: #1E293B; }
+  .tr-rpt-cal td.empty { background: #F8FAFC; }
+  body.dark-mode .tr-rpt-cal td.empty { background: #0B1120; }
+  .tr-rpt-cal td.st-normal   { background: #DBEAFE; color: #1E3A8A; }
+  .tr-rpt-cal td.st-overtime { background: #FDE68A; color: #92400E; }
+  .tr-rpt-cal td.st-holiday  { background: #A7F3D0; color: #065F46; }
+  .tr-rpt-cal td.st-leave    { background: #DDD6FE; color: #5B21B6; }
+  .tr-rpt-cal td.st-half     { background: #FBCFE8; color: #9D174D; }
+  .tr-rpt-cal td.st-quarter  { background: #FCE7F3; color: #9D174D; }
+  .tr-rpt-cal td.st-check    { background: #FECACA; color: #991B1B; }
+  .tr-rpt-cal td.st-off      { background: #E2E8F0; color: #64748B; }
+  .tr-rpt-cal td.st-pending  { background: #F8FAFC; color: #94A3B8; }
+  body.dark-mode .tr-rpt-cal td.st-normal   { background: rgba(37,99,235,0.28); color: #BFDBFE; }
+  body.dark-mode .tr-rpt-cal td.st-overtime { background: rgba(245,158,11,0.28); color: #FDE68A; }
+  body.dark-mode .tr-rpt-cal td.st-holiday  { background: rgba(16,185,129,0.28); color: #A7F3D0; }
+  body.dark-mode .tr-rpt-cal td.st-leave    { background: rgba(139,92,246,0.28); color: #DDD6FE; }
+  body.dark-mode .tr-rpt-cal td.st-half,
+  body.dark-mode .tr-rpt-cal td.st-quarter  { background: rgba(236,72,153,0.28); color: #FBCFE8; }
+  body.dark-mode .tr-rpt-cal td.st-check    { background: rgba(239,68,68,0.28); color: #FECACA; }
+  body.dark-mode .tr-rpt-cal td.st-off      { background: #1E293B; color: #64748B; }
+
+  .tr-rpt-cal-dn { font-size: 9.5px; font-weight: 700; opacity: 0.78; line-height: 1; }
+  .tr-rpt-cal-val { font-size: 11.5px; font-weight: 900; text-align: center; margin-top: 6px; line-height: 1.1; word-break: keep-all; }
+  .tr-rpt-cal-leg { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 6px; font-size: 10px; font-weight: 700; text-align: center; }
+  .tr-rpt-cal-leg span { padding: 3px 2px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tr-rpt-foot-note { font-size: 10px; color: #64748B; margin-top: 5px; line-height: 1.4; }
+
+  .tr-rpt-hl-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .tr-rpt-hl-tbl td { padding: 8px 6px; border-bottom: 1px solid #E2E8F0; }
+  body.dark-mode .tr-rpt-hl-tbl td { border-bottom-color: #1E293B; }
+  .tr-rpt-hl-tbl td:first-child { color: #475569; font-weight: 700; }
+  .tr-rpt-hl-tbl td:last-child { text-align: right; font-weight: 900; color: #0F172A; }
+  body.dark-mode .tr-rpt-hl-tbl td:first-child { color: #94A3B8; }
+  body.dark-mode .tr-rpt-hl-tbl td:last-child { color: #F8FAFC; }
+
+  .tr-rpt-dtbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tr-rpt-dtbl { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 680px; }
+  .tr-rpt-dtbl th { background: #1E3A5F; color: #FFFFFF; font-weight: 800; padding: 7px 6px; text-align: center; white-space: nowrap; }
+  .tr-rpt-dtbl td { padding: 5px 6px; border-bottom: 1px solid #E2E8F0; text-align: center; white-space: nowrap; font-weight: 600; }
+  body.dark-mode .tr-rpt-dtbl td { border-bottom-color: #1E293B; }
+  .tr-rpt-dtbl tr.row-off td { background: #F8FAFC; color: #64748B; }
+  body.dark-mode .tr-rpt-dtbl tr.row-off td { background: rgba(30,41,59,0.45); color: #94A3B8; }
+  .tr-rpt-databar {
+    position: relative;
+    display: inline-block;
+    width: 72px;
+    height: 18px;
+    line-height: 18px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: rgba(148, 163, 184, 0.12);
+  }
+  .tr-rpt-databar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: #93C5FD; opacity: 0.72; }
+  .tr-rpt-databar-txt { position: relative; z-index: 1; font-weight: 800; font-size: 11px; color: #0F172A; }
+  body.dark-mode .tr-rpt-databar-txt { color: #F8FAFC; }
+  .tr-rpt-st-pill { display: inline-block; min-width: 62px; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; font-weight: 800; }
+  .tr-rpt-st-pill.st-normal   { background: #DBEAFE; color: #1E3A8A; }
+  .tr-rpt-st-pill.st-overtime { background: #FDE68A; color: #92400E; }
+  .tr-rpt-st-pill.st-holiday  { background: #A7F3D0; color: #065F46; }
+  .tr-rpt-st-pill.st-leave    { background: #DDD6FE; color: #5B21B6; }
+  .tr-rpt-st-pill.st-half,
+  .tr-rpt-st-pill.st-quarter  { background: #FBCFE8; color: #9D174D; }
+  .tr-rpt-st-pill.st-check    { background: #FECACA; color: #991B1B; }
+  .tr-rpt-st-pill.st-off      { background: #E2E8F0; color: #64748B; }
+  .tr-rpt-st-pill.st-pending  { background: #F1F5F9; color: #94A3B8; }
+  .rpt-bi { font-size: 0.85em; font-weight: 600; opacity: 0.78; margin-left: 3px; }
+  .tr-rpt-svg-wrap { width: 100%; overflow: hidden; }
+  .tr-rpt-svg-wrap svg { width: 100%; height: auto; display: block; }
+
+  @media (max-width: 900px) {
+    .tr-rpt-kpi-row1, .tr-rpt-kpi-row2 { grid-template-columns: repeat(3, 1fr); }
+    .tr-rpt-kpi-cell { border-bottom: 1px solid #E2E8F0; }
+    .tr-rpt-grid-2, .tr-rpt-grid-2eq, .tr-rpt-grid-3 { grid-template-columns: 1fr; }
+    .tr-rpt-sheet { padding: 14px 12px; }
+    .tr-rpt-kpi-val { font-size: 17px; }
+  }
+  @media (max-width: 480px) {
+    .tr-rpt-kpi-row1, .tr-rpt-kpi-row2 { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+
 </head>
 <body class="sync-booting">
 
@@ -4404,6 +4863,7 @@
     <button type="button" class="dr-item" data-dr="apply-meal30" onclick="toggleDrawer(false); goApply('meal30')"><i data-lucide="utensils"></i><span data-i18n="qMeal30">점심·저녁 30분 신청</span></button>
     <button type="button" class="dr-item" data-dr="view-status" onclick="drawerGo('view-status')"><i data-lucide="clipboard-list"></i><span data-i18n="statusTitle">진행현황</span><span class="dr-badge" id="dr-status-cnt" style="display:none;">0</span></button>
     <button type="button" class="dr-item" data-dr="view-my" onclick="toggleDrawer(false); goMyAttendance()"><i data-lucide="calendar-clock"></i><span data-i18n="drMyHr">내 근태 · 연차</span></button>
+    <button type="button" class="dr-item" data-dr="view-my-report" onclick="toggleDrawer(false); goMyWorkReport()"><i data-lucide="bar-chart-3"></i><span>내 월간 통합 대시보드</span></button>
     <button type="button" class="dr-item" data-dr="cert-modal" onclick="toggleDrawer(false); openCertFromMenu()"><i data-lucide="file-check-2"></i><span data-i18n="certBtn">증명서 · PDF</span></button>
     <button type="button" class="dr-item" data-dr="reinstate-modal" onclick="toggleDrawer(false); openReinstateModal()"><i data-lucide="user-check"></i><span data-i18n="rstMenuBtn">복직원 신청 (TLF33)</span></button>
 
@@ -4426,15 +4886,21 @@
 
   <div class="dr-toggle-row tap tap-light" id="dr-large-toggle" onclick="toggleLargeText()">
     <span style="display:inline-flex; align-items:center; gap:8px;">
-      <i data-lucide="type" style="width:16px;height:16px;color:#60A5FA;"></i>
-      <span data-i18n="largeTextLbl">큰 글씨 모드</span>
+      <i data-lucide="type" style="width:16px;height:16px;color:#60A5FA;flex-shrink:0;"></i>
+      <span>
+        <span data-i18n="largeTextLbl" style="display:block;">큰 글씨 모드</span>
+        <small class="dr-sub-desc">글자와 버튼 크기를 크게 표시</small>
+      </span>
     </span>
     <span class="dr-toggle-pill"></span>
   </div>
   <div class="dr-toggle-row tap tap-light" id="dr-dark-toggle" onclick="toggleDarkMode()">
     <span style="display:inline-flex; align-items:center; gap:8px;">
-      <i data-lucide="moon" style="width:16px;height:16px;color:#FDE047;"></i>
-      <span data-i18n="darkModeLbl">다크 모드</span>
+      <i data-lucide="moon" style="width:16px;height:16px;color:#FDE047;flex-shrink:0;"></i>
+      <span>
+        <span data-i18n="darkModeLbl" style="display:block;">다크 모드</span>
+        <small class="dr-sub-desc">어두운 화면 · 야간 눈부심 방지</small>
+      </span>
     </span>
     <span class="dr-toggle-pill"></span>
   </div>
@@ -4443,14 +4909,14 @@
     <div class="dr-vmode-lbl">
       <i data-lucide="monitor-smartphone" style="width:14px;height:14px;color:#38BDF8;"></i>
       <span>화면 모드</span>
-      <span class="dr-vmode-cur" id="dr-vmode-cur">자동</span>
+      <span class="dr-vmode-cur" id="dr-vmode-cur">현재 모바일</span>
     </div>
     <div class="dr-vmode-seg" role="group" aria-label="화면 모드 선택">
-      <button type="button" class="dr-vmode-btn active" data-vmode="auto" onclick="setIdxViewMode('auto')">자동</button>
-      <button type="button" class="dr-vmode-btn" data-vmode="mobile" onclick="setIdxViewMode('mobile')">모바일</button>
-      <button type="button" class="dr-vmode-btn" data-vmode="pc" onclick="setIdxViewMode('pc')">PC</button>
+      <button type="button" class="dr-vmode-btn active" data-vmode="mobile" onclick="setIdxViewMode('mobile')">모바일 보기</button>
+      <button type="button" class="dr-vmode-btn" data-vmode="pc" onclick="setIdxViewMode('pc')">PC 보기</button>
     </div>
   </div>
+  <div class="dr-tip-hint-strip">💡 모바일에서는 상단 아이콘을 <b>길게 누르면</b> 기능 설명이 뜹니다.</div>
 
   <div class="dr-foot">
     <button type="button" id="dr-logout-btn" class="dr-foot-btn tap tap-light" style="display:none; background:rgba(239,68,68,0.18); border-color:rgba(248,113,113,0.45); color:#FECACA;" onclick="toggleDrawer(false); confirmLogoutMy_();">
@@ -4466,7 +4932,7 @@
 <header class="app-header">
   <div class="header-inner">
     <div class="header-left">
-      <button type="button" class="menu-btn tap" onclick="toggleDrawer(true)" aria-label="Menu">
+      <button type="button" class="menu-btn tap" onclick="toggleDrawer(true)" data-tip="전체 메뉴 · 언어·다크모드·화면전환 설정" aria-label="Menu">
         <i data-lucide="menu"></i>
       </button>
       <button type="button" class="brand-btn tap" onclick="switchNav('view-home')">
@@ -4475,18 +4941,18 @@
         <span class="status-dot" id="sync-dot" title="연동 상태"></span>
       </button>
       <div class="hdr-nav-grp">
-        <button type="button" class="hdr-nav-btn tap" id="hdr-nav-back" onclick="navIdxBack()" disabled title="뒤로" aria-label="Back"><i data-lucide="chevron-left"></i></button>
-        <button type="button" class="hdr-nav-btn tap" id="hdr-nav-fwd" onclick="navIdxFwd()" disabled title="앞으로" aria-label="Forward"><i data-lucide="chevron-right"></i></button>
+        <button type="button" class="hdr-nav-btn tap" id="hdr-nav-back" onclick="navIdxBack()" disabled data-tip="이전 화면으로 돌아가기" aria-label="Back"><i data-lucide="chevron-left"></i></button>
+        <button type="button" class="hdr-nav-btn tap" id="hdr-nav-fwd" onclick="navIdxFwd()" disabled data-tip="다음 화면으로 이동" aria-label="Forward"><i data-lucide="chevron-right"></i></button>
       </div>
     </div>
     <div class="header-right">
-      <button type="button" class="hdr-vmode-btn tap" id="hdr-vmode-btn" onclick="cycleIdxViewMode()" title="화면 모드 전환 (자동/모바일/PC)" aria-label="View Mode">
-        <i data-lucide="monitor-smartphone" id="hdr-vmode-ic"></i>
-        <span id="hdr-vmode-txt">PC</span>
+      <button type="button" class="hdr-vmode-btn tap" id="hdr-vmode-btn" onclick="toggleIdxViewMode()" data-tip="PC버전으로 전환 · 넓은 표와 통합 대시보드 보기" aria-label="View Mode">
+        <i data-lucide="monitor" id="hdr-vmode-ic"></i>
+        <span id="hdr-vmode-txt">PC버전</span>
       </button>
-      <button type="button" class="hdr-dark-btn tap" id="hdr-dark-btn" onclick="toggleDarkMode()" title="다크 모드" aria-label="Dark Mode"><i data-lucide="moon" id="hdr-dark-ic"></i></button>
-      <button type="button" class="hdr-large-btn tap" id="hdr-large-btn" onclick="toggleLargeText()" title="큰 글씨 모드">가+</button>
-      <div class="lang-select-wrap">
+      <button type="button" class="hdr-dark-btn tap" id="hdr-dark-btn" onclick="toggleDarkMode()" data-tip="다크 모드 전환 · 야간·실내 눈부심 방지" aria-label="Dark Mode"><i data-lucide="moon" id="hdr-dark-ic"></i></button>
+      <button type="button" class="hdr-large-btn tap" id="hdr-large-btn" onclick="toggleLargeText()" data-tip="큰 글씨 모드 · 글자와 버튼 크기 확대">가+</button>
+      <div class="lang-select-wrap" data-tip="언어 변경 · 7개국어 지원 (한·베·태·러·카·네·영)">
         <select class="lang-select" id="lang-select" onchange="setLang(this.value)" aria-label="Language">
           <option value="ko">🇰🇷 한</option>
           <option value="vi">🇻🇳 VI</option>
@@ -5012,9 +5478,10 @@
       <!-- Team Summary Inside My HR too -->
       <div id="my-team-summary-wrap"></div>
 
-      <div class="seg-wrap seg-my-themed" id="seg-my">
+      <div class="seg-wrap seg-my-themed seg-apply-3 pos-0" id="seg-my">
         <div class="seg-thumb"></div>
         <button type="button" class="seg-btn active" id="seg-my-work" onclick="switchMySub('work')"><i data-lucide="calendar-days"></i><span data-i18n="myWork">근무 달력</span></button>
+        <button type="button" class="seg-btn" id="seg-my-report" onclick="switchMySub('report')"><i data-lucide="bar-chart-3"></i><span id="seg-my-report-txt">통합 대시보드</span></button>
         <button type="button" class="seg-btn" id="seg-my-leave" onclick="switchMySub('leave')"><i data-lucide="leaf"></i><span data-i18n="myLeave">연차 현황</span></button>
       </div>
 
@@ -5074,6 +5541,29 @@
             </table>
           </div>
         </div>
+      </div>
+
+      <div id="my-report-pane" style="display:none;">
+        <div class="tr-rpt-toolbar">
+          <div class="tr-rpt-grp">
+            <button type="button" class="btn btn-soft btn-sm tap" onclick="shiftWorkMonth(-1)" data-tip="이전 달 근무 현황 보기" style="padding:6px 9px;">◀</button>
+            <select id="my-rpt-ym" onchange="selectWorkMonth(this.value)" style="min-width:124px;"></select>
+            <button type="button" class="btn btn-soft btn-sm tap" onclick="shiftWorkMonth(1)" data-tip="다음 달 근무 현황 보기" style="padding:6px 9px;">▶</button>
+          </div>
+          <label class="tr-rpt-bi-lbl" id="my-rpt-bi-wrap" style="display:none;" data-tip="한국어와 선택한 모국어를 나란히 함께 표시">
+            <input type="checkbox" id="my-rpt-bi" checked onchange="renderMyPersonalReport_()">
+            <span>한국어 병기</span>
+          </label>
+          <div class="tr-rpt-print-seg" role="group" aria-label="출력 페이지 구성">
+            <button type="button" id="my-rpt-ly-2p" class="active" onclick="setMyRptLayout_('2page')" data-tip="1장 요약·차트 / 2장 일별 상세표 (추천)">A4 2장</button>
+            <button type="button" id="my-rpt-ly-1p" onclick="setMyRptLayout_('1page')" data-tip="전체 내용을 A4 1장에 압축 출력">1장 압축</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="printMyPersonalReport_()" data-tip="내 월간 근무 리포트를 PDF로 저장하거나 인쇄" style="margin-left:auto;">
+            <i data-lucide="printer" style="width:14px;height:14px;"></i>
+            <span>PDF 저장 · 인쇄</span>
+          </button>
+        </div>
+        <div id="my-report-container"></div>
       </div>
 
       <div id="my-leave-pane" style="display:none;">
@@ -5237,6 +5727,20 @@
     <div id="mn-meta" style="display:flex; gap:6px; align-items:center; margin-bottom:12px; font-size:12px; color:var(--ink-3);"></div>
     <div id="mn-tr-wrap"></div>
     <div id="mn-body" style="font-size:14.5px; color:var(--ink); white-space:pre-wrap; line-height:1.7;"></div>
+  </div>
+</div>
+
+
+
+<!-- Manual Time Adjustment Reason Sheet Modal (v9.0: 수기 L·M열) -->
+<div class="modal-mask" id="modal-adj-reason" onclick="if(event.target===this) closeModal('modal-adj-reason')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title" id="idx-adj-title">수기 시간조정 상세</div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-adj-reason')"><i data-lucide="x"></i></button>
+    </div>
+    <div id="idx-adj-body"></div>
   </div>
 </div>
 
@@ -6712,6 +7216,17 @@ const _I18N_V86 = {"ko": {"mascotTip": "톡! 한마디", "stripNotiT": "인사�
 const _T4_V86 = {"ko": {"postSigNext": "서명 완료! 남은 서명 {n}건 이어서 진행합니다.", "stCertWait": "발급대기", "stCertReady": "PDF 발급", "mealPopTitle": "오늘도 든든하고 맛있게 드세요! 🍚", "mealPopTop1": "🏆 현재 인기 1위 ({dt} · 👍{cnt}): {menu}", "mealPopHint": "맛있었던 식단에 👍 좋아요를 눌러 인기 메뉴를 뽑아주세요!", "mealVoteBadge": "👍 인기 메뉴 투표 진행중", "mealWaitMsg": "이번 주 식단표가 곧 등록됩니다 🍽️", "mascotMsg1": "오늘도 안전하게 화이팅! 인사총무팀이 응원해요 💪", "mascotMsg2": "구내식당 주간 식단표를 확인해 보세요! 🍱", "mascotMsg3": "연차 · 위생복 · 식사30분 신청, 터치 몇 번이면 끝! ✨", "mascotMsg4": "궁금하거나 건의할 점은 언제든 익명 건의함에 남겨주세요 😊"}, "en": {"postSigNext": "Signed! Opening next ({n} left).", "stCertWait": "Pending", "stCertReady": "PDF Ready", "mealPopTitle": "Enjoy a hearty & tasty meal today! 🍚", "mealPopTop1": "🏆 Top Pick ({dt} · 👍{cnt}): {menu}", "mealPopHint": "Tap 👍 Like on your favorite meals to vote!", "mealVoteBadge": "👍 Menu Voting Open", "mealWaitMsg": "This week's menu will be posted soon 🍽️", "mascotMsg1": "Have a safe & great shift today! HR is cheering for you 💪", "mascotMsg2": "Check out this week's cafeteria menu! 🍱", "mascotMsg3": "Apply for Leave, Uniform, or 30m Meal in just a few taps! ✨", "mascotMsg4": "Have feedback? Leave an anonymous note anytime 😊"}, "vi": {"postSigNext": "Đã ký! Mở mục tiếp theo (còn {n}).", "stCertWait": "Chờ cấp", "stCertReady": "Tải PDF", "mealPopTitle": "Chúc bạn bữa ăn ngon miệng hôm nay! 🍚", "mealPopTop1": "🏆 Món hot nhất ({dt} · 👍{cnt}): {menu}", "mealPopHint": "Nhấn 👍 Thích để bình chọn thực đơn ngon nhất!", "mealVoteBadge": "👍 Đang bình chọn món ngon", "mealWaitMsg": "Thực đơn tuần này sẽ sớm được cập nhật 🍽️", "mascotMsg1": "Chúc bạn một ngày làm việc an toàn! Phòng Nhân sự luôn ủng hộ 💪", "mascotMsg2": "Xem thực đơn nhà ăn tuần này nhé! 🍱", "mascotMsg3": "Đăng ký phép · đồng phục · ăn 30p chỉ với vài chạm! ✨", "mascotMsg4": "Có góp ý gì cứ gửi vào Hòm thư ẩn danh bất cứ lúc nào 😊"}, "th": {"postSigNext": "เซ็นแล้ว! เปิดรายการถัดไป (เหลือ {n})", "stCertWait": "รอออกเอกสาร", "stCertReady": "รับ PDF", "mealPopTitle": "ขอให้อร่อยกับมื้ออาหารวันนี้นะคะ! 🍚", "mealPopTop1": "🏆 เมนูยอดนิยมอันดับ 1 ({dt} · 👍{cnt}): {menu}", "mealPopHint": "กด 👍 ถูกใจ เพื่อโหวตเมนูโปรดประจำเดือน!", "mealVoteBadge": "👍 กำลังโหวตเมนูยอดนิยม", "mealWaitMsg": "เมนูอาหารสัปดาห์นี้จะอัปเดตเร็วๆ นี้ 🍽️", "mascotMsg1": "วันนี้ขอให้ทำงานอย่างปลอดภัยนะคะ ฝ่ายบุคคลเป็นกำลังใจให้ 💪", "mascotMsg2": "เช็กเมนูอาหารโรงอาหารสัปดาห์นี้ได้เลย! 🍱", "mascotMsg3": "ขอลา · ชุดทำงาน · พัก 30 นาที ทำได้ง่ายๆ ในไม่กี่แตะ! ✨", "mascotMsg4": "มีข้อเสนอแนะ ส่งผ่านกล่องนิรนามได้ตลอดเวลา 😊"}, "ru": {"postSigNext": "Подписано! Осталось: {n}.", "stCertWait": "Ожидание", "stCertReady": "PDF готов", "mealPopTitle": "Приятного аппетита сегодня! 🍚", "mealPopTop1": "🏆 Лидер меню ({dt} · 👍{cnt}): {menu}", "mealPopHint": "Нажмите 👍 Лайк за понравившееся меню!", "mealVoteBadge": "👍 Голосование за меню", "mealWaitMsg": "Меню на эту неделю скоро появится 🍽️", "mascotMsg1": "Безопасной и хорошей смены! Отдел HR с вами 💪", "mascotMsg2": "Посмотрите меню столовой на эту неделю! 🍱", "mascotMsg3": "Отпуск, спецодежда, обед 30м — за пару нажатий! ✨", "mascotMsg4": "Есть идеи? Пишите в анонимные предложения 😊"}, "kk": {"postSigNext": "Қол қойылды! Қалғаны: {n}.", "stCertWait": "Күтілуде", "stCertReady": "PDF дайын", "mealPopTitle": "Бүгінгі асыңыз дәмді болсын! 🍚", "mealPopTop1": "🏆 Үздік мәзір ({dt} · 👍{cnt}): {menu}", "mealPopHint": "Ұнаған тағамға 👍 басып дауыс беріңіз!", "mealVoteBadge": "👍 Үздік мәзір дауыс беруі", "mealWaitMsg": "Осы аптаның мәзірі жақында шығады 🍽️", "mascotMsg1": "Бүгінгі ауысым қауіпсіз әрі сәтті өтсін! HR сізбен бірге 💪", "mascotMsg2": "Осы аптаның асхана мәзірін қарап шығыңыз! 🍱", "mascotMsg3": "Демалыс, киім, 30м ас — бірнеше басумен дайын! ✨", "mascotMsg4": "Ұсынысыңыз болса, жасырын жәшікке қалдырыңыз 😊"}, "ne": {"postSigNext": "हस्ताक्षर पूरा! अर्को खुल्दैछ ({n} बाँकी)।", "stCertWait": "बाँकी", "stCertReady": "PDF तयार", "mealPopTitle": "आजको खाना मिठो र पोषिलो होस्! 🍚", "mealPopTop1": "🏆 लोकप्रिय १ नम्बर ({dt} · 👍{cnt}): {menu}", "mealPopHint": "मन परेको खानामा 👍 लाइक थिचेर भोट दिनुहोस्!", "mealVoteBadge": "👍 लोकप्रिय मेनु भोटिङ", "mealWaitMsg": "यो हप्ताको मेनु चाँडै अपडेट हुनेछ 🍽️", "mascotMsg1": "आजको काम सुरक्षित र राम्रो होस्! HR टिम साथमा छ 💪", "mascotMsg2": "यो हप्ताको क्यान्टिन खाना मेनु हेर्नुहोस्! 🍱", "mascotMsg3": "बिदा · युनिफर्म · ३०मि खाना केहि ट्यापमै सजिलै! ✨", "mascotMsg4": "केही सुझाव भए गोप्य सुझाव बाकसमा लेख्नुहोस् 😊"}};
 Object.keys(_I18N_V86).forEach(k => { if (I18N[k]) Object.assign(I18N[k], _I18N_V86[k]); });
 Object.keys(_T4_V86).forEach(k => { if (T4[k]) Object.assign(T4[k], _T4_V86[k]); });
+const _T4_V90 = {
+  ko: { adjTag: '수기', adjModalTitle: '수기 시간조정 상세', adjAmountLbl: '조정 시간', adjWorkChangeLbl: '근로시간 반영', adjReasonLbl: '조정 사유', adjNoReason: '등록된 사유가 없습니다.', adjTapHint: '조정 배지를 누르면 사유를 확인할 수 있어요.' },
+  en: { adjTag: 'Adj', adjModalTitle: 'Time Adjustment Details', adjAmountLbl: 'Adjustment', adjWorkChangeLbl: 'Updated Hours', adjReasonLbl: 'Reason', adjNoReason: 'No reason registered.', adjTapHint: 'Tap the badge to view the reason.' },
+  ne: { adjTag: 'समायोजन', adjModalTitle: 'समय समायोजन विवरण', adjAmountLbl: 'समायोजन समय', adjWorkChangeLbl: 'कार्य घण्टा', adjReasonLbl: 'कारण', adjNoReason: 'कुनै कारण दर्ता गरिएको छैन।', adjTapHint: 'कारण हेर्न ब्याजमा ट्याप गर्नुहोस्।' },
+  vi: { adjTag: 'Đ/C', adjModalTitle: 'Chi tiết điều chỉnh giờ', adjAmountLbl: 'Thời gian Đ/C', adjWorkChangeLbl: 'Giờ làm sau Đ/C', adjReasonLbl: 'Lý do', adjNoReason: 'Chưa có lý do.', adjTapHint: 'Chạm vào thẻ để xem lý do.' },
+  th: { adjTag: 'ปรับเวลา', adjModalTitle: 'รายละเอียดปรับเวลาทำงาน', adjAmountLbl: 'เวลาที่ปรับ', adjWorkChangeLbl: 'ชั่วโมงทำงาน', adjReasonLbl: 'เหตุผล', adjNoReason: 'ไม่มีเหตุผลที่ระบุ', adjTapHint: 'แตะป้ายเพื่อดูเหตุผล' },
+  ru: { adjTag: 'Корр.', adjModalTitle: 'Корректировка времени', adjAmountLbl: 'Корректировка', adjWorkChangeLbl: 'Итого часов', adjReasonLbl: 'Причина', adjNoReason: 'Причина не указана.', adjTapHint: 'Нажмите на значок, чтобы увидеть причину.' },
+  kk: { adjTag: 'Түзету', adjModalTitle: 'Уақыт түзету мәліметі', adjAmountLbl: 'Түзету уақыты', adjWorkChangeLbl: 'Жұмыс сағаты', adjReasonLbl: 'Себебі', adjNoReason: 'Себеп көрсетілмеген.', adjTapHint: 'Себебін көру үшін белгіні басыңыз.' }
+};
+Object.keys(_T4_V90).forEach(k => { if (T4[k]) Object.assign(T4[k], _T4_V90[k]); });
+
 function trNotiCat_(cat) { const c = String(cat || '').trim(); const m = (T4[app.lang] && T4[app.lang].notiCats) || T4.ko.notiCats; return (m && m[c]) || c; }
 
 function L(key, vars) {
@@ -11185,15 +11700,24 @@ function submitChangePw() {
 }
 
 function switchMySub(sub) {
+  if (sub !== 'work' && sub !== 'report' && sub !== 'leave') sub = 'work';
   app.mySub = sub;
-  document.getElementById('seg-my').classList.toggle('right', sub==='leave');
-  document.getElementById('seg-my-work').classList.toggle('active', sub==='work');
-  document.getElementById('seg-my-leave').classList.toggle('active', sub==='leave');
+  const seg = document.getElementById('seg-my');
+  if (seg) {
+    seg.classList.remove('pos-0', 'pos-1', 'pos-2', 'right');
+    seg.classList.add(sub === 'work' ? 'pos-0' : (sub === 'report' ? 'pos-1' : 'pos-2'));
+    if (sub === 'leave') seg.classList.add('right');
+  }
+  document.getElementById('seg-my-work')?.classList.toggle('active', sub==='work');
+  document.getElementById('seg-my-report')?.classList.toggle('active', sub==='report');
+  document.getElementById('seg-my-leave')?.classList.toggle('active', sub==='leave');
   const wPane = document.getElementById('my-work-pane');
+  const rPane = document.getElementById('my-report-pane');
   const lPane = document.getElementById('my-leave-pane');
-  wPane.style.display = sub==='work'?'block':'none';
-  lPane.style.display = sub==='leave'?'block':'none';
-  pulsePanePop(sub === 'work' ? wPane : lPane);
+  if (wPane) wPane.style.display = sub==='work' ? 'block' : 'none';
+  if (rPane) rPane.style.display = sub==='report' ? 'block' : 'none';
+  if (lPane) lPane.style.display = sub==='leave' ? 'block' : 'none';
+  pulsePanePop(sub === 'work' ? wPane : (sub === 'report' ? rPane : lPane));
   if (document.getElementById('view-my').classList.contains('active')) {
     applyMyPageTheme('view-my');
     recordIdxNav_('view-my', app.applyMode, sub);
@@ -11689,8 +12213,8 @@ function renderMyDash() {
     const ds = `${yr}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const isHol = Boolean(c.holidays && c.holidays[ds]), isOff = dow===0||dow===6||isHol;
     const r = recMap[d];
-    let inS='',outS='',tot=0,ot=0,lv=0,stStr='';
-    if (r) { inS=r[1]||''; outS=r[2]||''; tot=Number(r[3]||0); ot=Number(r[5]||0); lv=Number(r[6]||0); stStr=r[7]||''; lunchCnt+=Number(r[8]||0); dinnerCnt+=Number(r[9]||0); }
+    let inS='',outS='',tot=0,ot=0,lv=0,stStr='',adjMin=0,adjReason='';
+    if (r) { inS=r[1]||''; outS=r[2]||''; tot=Number(r[3]||0); ot=Number(r[5]||0); lv=Number(r[6]||0); stStr=r[7]||''; adjMin=Number(r[11]||0); adjReason=String(r[12]||'').trim(); lunchCnt+=Number(r[8]||0); dinnerCnt+=Number(r[9]||0); }
     let tTxt='', tCls='';
     if (lv>=8){tTxt=L('lvFull');tCls='ct-l';}
     else if (lv>=4){tTxt=L('lvHalf');tCls='ct-l';}
@@ -11708,8 +12232,13 @@ function renderMyDash() {
     weeks[wk].n+=regP; weeks[wk].o+=otP; weeks[wk].h+=holP; weeks[wk].t+=tot;
 
     const col = (dow===0||isHol)?'color:var(--red);':(dow===6?'color:var(--primary);':'');
-    cells.push(`<div class="cal-c tap ${app.selectedDay===d?'selected':''}" onclick="selectCalendarDay(${d})"><div class="cal-d" style="${col}">${d}</div>${tTxt?`<div class="cal-t ${tCls}">${tTxt}</div>`:''}</div>`);
-    if (tot>0||lv>0) dRows.push(`<tr><td><b>${mo}/${d}</b></td><td>${esc(inS||'-')}</td><td>${esc(outS||'-')}</td><td><b>${tot>0?tot.toFixed(1)+'h':'-'}</b></td><td style="color:${ot>0?'var(--amber)':'var(--ink-3)'};">${ot>0?'+'+ot.toFixed(1):'-'}</td></tr>`);
+    const adjDot = adjMin !== 0 ? `<span class="cal-adj-dot ${adjMin > 0 ? 'pos' : 'neg'}"></span>` : '';
+    cells.push(`<div class="cal-c tap ${app.selectedDay===d?'selected':''}" onclick="selectCalendarDay(${d})">${adjDot}<div class="cal-d" style="${col}">${d}</div>${tTxt?`<div class="cal-t ${tCls}">${tTxt}</div>`:''}</div>`);
+    if (tot>0||lv>0||adjMin!==0) {
+      const rowDtLbl = app.lang==='ko' ? `${yr}년 ${mo}월 ${d}일 (${dows[dow]})` : `${yr}.${String(mo).padStart(2,'0')}.${String(d).padStart(2,'0')} (${dows[dow]})`;
+      const adjPill = adjMin !== 0 ? `<div style="margin-top:3px;">${_buildIdxAdjPillHtml_(adjMin, adjReason, rowDtLbl, tot, true)}</div>` : '';
+      dRows.push(`<tr><td><b>${mo}/${d}</b></td><td>${esc(inS||'-')}</td><td>${esc(outS||'-')}</td><td><b>${tot>0?tot.toFixed(1)+'h':'-'}</b>${adjPill}</td><td style="color:${ot>0?'var(--amber)':'var(--ink-3)'};">${ot>0?'+'+ot.toFixed(1):'-'}</td></tr>`);
+    }
   }
 
   const wkKpiEl = document.getElementById('my-wk-kpis');
@@ -11751,11 +12280,14 @@ function renderMyDash() {
     return `<div class="dd-fix-bar"><span style="font-size:11.5px; color:${isUrgent?'var(--amber)':'var(--ink-3)'}; font-weight:700;">${isUrgent ? (app.lang==='ko'?'출퇴근 기록이 누락되었나요?':'Missing clock record?') : ''}</span><button type="button" class="btn ${cls} btn-sm tap" style="padding:7px 12px; font-size:12px;" onclick="openAttFixModal('${sDs}')"><i data-lucide="clock-alert" style="width:13px;height:13px;"></i><span>${esc(lbl)}</span></button></div>`;
   };
   if (sRec) {
-    const [, sIn, sOut, sTot, , sOt, sLv, sSt, sL, sDn, sNote] = sRec;
+    const [, sIn, sOut, sTot, , sOt, sLv, sSt, sL, sDn, sNote, sAdjMinRaw, sAdjRsnRaw] = sRec;
+    const sAdjMin = Number(sAdjMinRaw || 0), sAdjRsn = String(sAdjRsnRaw || '').trim();
     const statusLabel = sNote || (sLv>=8?L('lvFull'):(sLv>=4?L('lvHalf'):(sLv>=2?L('lvQtr'):(sSt||L('normal')))));
     const meals = (Number(sL||0)?L('lunch'):'') + (Number(sDn||0)?(Number(sL||0)?'·'+L('dinner'):L('dinner')):'');
     const isMissingClock = (Number(sLv||0) < 8) && (String(sSt||'').includes('미태그') || !String(sIn||'').trim() || !String(sOut||'').trim());
-    ddEl.innerHTML = `<div class="day-detail-card"><div class="dd-top"><span class="dd-date">${dayDateTitle}${holName?' · '+esc(holName):''}</span><span class="badge ${sLv>0?'b-purple':(sOt>0?'b-amber':'b-blue')}">${esc(statusLabel)}</span></div><div class="dd-grid"><div class="dd-item"><div class="dd-l">${L('clockLbl')}</div><div class="dd-v">${sIn||sOut?esc(sIn||'-')+'~'+esc(sOut||'-'):'-'}</div></div><div class="dd-item"><div class="dd-l">${L('workOtLbl')}</div><div class="dd-v" style="color:var(--primary);">${Number(sTot||0).toFixed(1)}h${Number(sOt||0)>0?` <span style="color:var(--amber);font-size:12px;">+${Number(sOt).toFixed(1)}</span>`:''}</div></div><div class="dd-item"><div class="dd-l">${L('mealLbl')}</div><div class="dd-v">${meals||'-'}</div></div></div>${buildDayFixBar(isMissingClock)}</div>`;
+    const ddAdjPill = sAdjMin !== 0 ? `<div style="margin-top:4px;">${_buildIdxAdjPillHtml_(sAdjMin, sAdjRsn, `${yr}년 ${mo}월 ${sd}일 (${dows[sDow]})`, Number(sTot||0), false)}</div>` : '';
+    const ddAdjHint = sAdjMin !== 0 ? `<div style="margin-top:7px; font-size:11.5px; color:var(--ink-3); font-weight:600;">ⓘ ${esc(L('adjTapHint'))}</div>` : '';
+    ddEl.innerHTML = `<div class="day-detail-card"><div class="dd-top"><span class="dd-date">${dayDateTitle}${holName?' · '+esc(holName):''}</span><span class="badge ${sLv>0?'b-purple':(sOt>0?'b-amber':'b-blue')}">${esc(statusLabel)}</span></div><div class="dd-grid"><div class="dd-item"><div class="dd-l">${L('clockLbl')}</div><div class="dd-v">${sIn||sOut?esc(sIn||'-')+'~'+esc(sOut||'-'):'-'}</div></div><div class="dd-item"><div class="dd-l">${L('workOtLbl')}</div><div class="dd-v" style="color:var(--primary);">${Number(sTot||0).toFixed(1)}h${Number(sOt||0)>0?` <span style="color:var(--amber);font-size:12px;">+${Number(sOt).toFixed(1)}</span>`:''}${ddAdjPill}</div></div><div class="dd-item"><div class="dd-l">${L('mealLbl')}</div><div class="dd-v">${meals||'-'}</div></div></div>${ddAdjHint}${buildDayFixBar(isMissingClock)}</div>`;
   } else {
     const isPastOrTodayWorkday = !(holName || sDow === 0 || sDow === 6) && (sDs <= nowStr().slice(0, 10));
     ddEl.innerHTML = `<div class="day-detail-card"><div class="dd-top" style="margin-bottom:${isPastOrTodayWorkday?'6px':'0'};"><span class="dd-date">${dayDateTitle}${holName?' · '+esc(holName):''}</span><span class="badge b-gray">${holName?esc(holName):((sDow===0||sDow===6)?L('offLbl'):L('noRec'))}</span></div>${isPastOrTodayWorkday ? buildDayFixBar(true) : ''}</div>`;
@@ -11767,6 +12299,10 @@ function renderMyDash() {
   }).join('');
   document.getElementById('my-wk-tbody').innerHTML = dRows.join('') || `<tr><td colspan="5" style="padding:18px;color:var(--ink-3);">${L('noRec')}</td></tr>`;
   if (window.lucide) lucide.createIcons();
+
+  const rptTabTxt = document.getElementById('seg-my-report-txt');
+  if (rptTabTxt && typeof _trRptT === 'function') rptTabTxt.textContent = _trRptT(app.lang || 'ko', 'tabLabel');
+  if (app.mySub === 'report' && typeof renderMyPersonalReport_ === 'function') renderMyPersonalReport_();
 }
 
 
@@ -12223,7 +12759,13 @@ function printMyWorkPdf() {
   const recs = (getRecordsMapForYm(ym)[app.user] || []).slice().sort((a, b) => Number(a[0]) - Number(b[0]));
   let wDays = 0, totH = 0, otH = 0;
   recs.forEach(r => { if (Number(r[3]||0) > 0) { wDays++; totH += Number(r[3]||0); otH += Math.max(0, Number(r[5]||0)); } });
-  const rowsHtml = recs.map(r => `<tr><td>${mo}/${r[0]}</td><td>${esc(r[1]||'-')}</td><td>${esc(r[2]||'-')}</td><td>${Number(r[3]||0)>0?Number(r[3]).toFixed(1)+'h':'-'}</td><td>${Number(r[5]||0)>0?'+'+Number(r[5]).toFixed(1)+'h':'-'}</td><td>${esc(r[10]||r[7]||'-')}</td></tr>`).join('')
+  const rowsHtml = recs.map(r => {
+    const aMin = Number(r[11]||0), aRsn = String(r[12]||'').trim();
+    const baseNote = String(r[10]||r[7]||'').trim();
+    const adjTxt = aMin ? `수기 ${_fmtIdxAdjMin_(aMin, 'ko')}${aRsn ? ' (' + aRsn + ')' : ''}` : '';
+    const finalNote = [adjTxt, baseNote].filter(Boolean).join(' · ') || '-';
+    return `<tr><td>${mo}/${r[0]}</td><td>${esc(r[1]||'-')}</td><td>${esc(r[2]||'-')}</td><td>${Number(r[3]||0)>0?Number(r[3]).toFixed(1)+'h':'-'}</td><td>${Number(r[5]||0)>0?'+'+Number(r[5]).toFixed(1)+'h':'-'}</td><td>${esc(finalNote)}</td></tr>`;
+  }).join('')
     || '<tr><td colspan="6" style="padding:20px; color:#64748B;">해당 월 근태 기록이 없습니다.</td></tr>';
   const body = `
     <div class="doc-h" style="font-size:24px; letter-spacing:3px;">월별 근태(출퇴근) 확인서</div>
@@ -13870,14 +14412,14 @@ async function previewExistingRequest_(reqId) {
 }
 
 
-// ==================== DUAL-MODE RESPONSIVE CONTROLLER (MOBILE DEFAULT + PC AUTO/MANUAL) ====================
+// ==================== DUAL-MODE RESPONSIVE CONTROLLER (v8.9 SIMPLIFIED 2-WAY) ====================
 const KEY_IDX_VIEW_MODE = 'taerim_idx_view_mode_v1';
-const _IDX_ORIG_VIEWPORT = (document.querySelector('meta[name="viewport"]') || {}).content || 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
+const _IDX_ORIG_VIEWPORT = (document.querySelector('meta[name="viewport"]')?.getAttribute('content')) || 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
 let _idxLastWinW = window.innerWidth;
 
 function getIdxViewMode_() {
   const saved = localStorage.getItem(KEY_IDX_VIEW_MODE);
-  return (saved === 'pc' || saved === 'mobile' || saved === 'auto') ? saved : 'auto';
+  return (saved === 'pc' || saved === 'mobile') ? saved : 'auto';
 }
 
 function isIdxTouchPhone_() {
@@ -13900,7 +14442,7 @@ function applyIdxResponsiveLayout_() {
   document.body.classList.toggle('layout-mobile', !isPc);
   document.body.classList.toggle('layout-force-pc', mode === 'pc');
   document.body.classList.toggle('layout-force-mobile', mode === 'mobile');
-  document.body.dataset.viewMode = mode;
+  document.body.dataset.viewMode = isPc ? 'pc' : 'mobile';
 
   if (isPc) {
     const dr = document.getElementById('drawer');
@@ -13910,19 +14452,24 @@ function applyIdxResponsiveLayout_() {
   }
 
   document.querySelectorAll('#dr-vmode-box .dr-vmode-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.vmode === mode);
+    b.classList.toggle('active', b.dataset.vmode === (isPc ? 'pc' : 'mobile'));
   });
   const curEl = document.getElementById('dr-vmode-cur');
-  if (curEl) {
-    curEl.textContent = mode === 'auto' ? (isPc ? '자동(PC)' : '자동(모바일)') : (mode === 'pc' ? 'PC 고정' : '모바일 고정');
-  }
+  if (curEl) curEl.textContent = isPc ? '현재 PC' : '현재 모바일';
+
+  const hdrBtn = document.getElementById('hdr-vmode-btn');
   const hdrTxt = document.getElementById('hdr-vmode-txt');
   const hdrIc = document.getElementById('hdr-vmode-ic');
   if (hdrTxt) {
-    hdrTxt.textContent = mode === 'auto' ? (isPc ? 'PC 보기' : '모바일') : (mode === 'pc' ? 'PC 고정' : '모바일 고정');
+    hdrTxt.textContent = isPc ? '모바일버전' : (window.innerWidth <= 375 ? 'PC' : 'PC버전');
   }
   if (hdrIc) {
-    hdrIc.setAttribute('data-lucide', isPc ? 'monitor' : 'smartphone');
+    hdrIc.setAttribute('data-lucide', isPc ? 'smartphone' : 'monitor');
+  }
+  if (hdrBtn) {
+    hdrBtn.setAttribute('data-tip', isPc
+      ? '모바일버전으로 전환 · 스마트폰에 맞춘 1열 화면'
+      : 'PC버전으로 전환 · 넓은 표와 통합 대시보드 보기');
   }
   if (window.lucide) {
     try { lucide.createIcons(); } catch (e) {}
@@ -13930,22 +14477,24 @@ function applyIdxResponsiveLayout_() {
 }
 
 function setIdxViewMode(mode) {
-  if (mode !== 'auto' && mode !== 'mobile' && mode !== 'pc') mode = 'auto';
+  if (mode !== 'mobile' && mode !== 'pc') mode = 'auto';
   localStorage.setItem(KEY_IDX_VIEW_MODE, mode);
   applyIdxResponsiveLayout_();
   const fsOpen = document.getElementById('sig-fs-modal')?.classList.contains('open');
   if (fsOpen && typeof resizeFsSig === 'function') setTimeout(resizeFsSig, 60);
   if (typeof showToast === 'function') {
-    const label = mode === 'auto' ? '화면 모드: 자동 감지 (접속 기기 맞춤)' : (mode === 'pc' ? 'PC 화면 모드로 전환되었습니다.' : '모바일 화면 모드로 전환되었습니다.');
+    const label = mode === 'pc'
+      ? 'PC버전으로 전환되었습니다. 상단 [모바일버전]으로 언제든 돌아올 수 있어요.'
+      : '모바일버전으로 전환되었습니다. 상단 [PC버전]으로 언제든 바꿀 수 있어요.';
     showToast(label);
   }
 }
 
-function cycleIdxViewMode() {
-  const cur = getIdxViewMode_();
-  const next = cur === 'auto' ? (document.body.classList.contains('layout-pc') ? 'mobile' : 'pc') : (cur === 'mobile' ? 'pc' : 'auto');
-  setIdxViewMode(next);
+function toggleIdxViewMode() {
+  const isPcNow = document.body.classList.contains('layout-pc');
+  setIdxViewMode(isPcNow ? 'mobile' : 'pc');
 }
+function cycleIdxViewMode() { toggleIdxViewMode(); }
 
 let _idxResizeTm = null;
 window.addEventListener('resize', () => {
@@ -13963,8 +14512,1293 @@ window.addEventListener('resize', () => {
 try { if (document.body) applyIdxResponsiveLayout_(); } catch (e) {}
 // ==================== END DUAL-MODE RESPONSIVE CONTROLLER ====================
 
+// ==================== v8.9: PC HOVER + MOBILE LONG-PRESS TOOLTIP ENGINE ====================
+(function initTaerimTooltipEngine_() {
+  if (window._trTipEngineReady) return;
+  window._trTipEngineReady = true;
+
+  let tipEl = null;
+  let hoverTimer = null;
+  let lpTimer = null;
+  let hideTimer = null;
+  let touchStartX = 0, touchStartY = 0;
+  let suppressClickUntil = 0;
+
+  function ensureTipEl() {
+    if (!tipEl) {
+      tipEl = document.createElement('div');
+      tipEl.id = 'tr-tip-pop';
+      tipEl.className = 'tr-tip-pop';
+      tipEl.setAttribute('role', 'tooltip');
+      tipEl.innerHTML = '<div class="tr-tip-arrow"></div><div class="tr-tip-body"></div>';
+      document.body.appendChild(tipEl);
+    }
+    return tipEl;
+  }
+
+  function hideTip() {
+    clearTimeout(hoverTimer);
+    clearTimeout(hideTimer);
+    if (tipEl) tipEl.classList.remove('show');
+  }
+
+  function showTip(target, text, isMobileLongPress) {
+    if (!target || !text) return;
+    const el = ensureTipEl();
+    const body = el.querySelector('.tr-tip-body');
+    const arrow = el.querySelector('.tr-tip-arrow');
+    const safeTxt = String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    body.innerHTML = (isMobileLongPress ? '<div class="tr-tip-badge">길게 눌러 확인 · 기능 안내</div><br>' : '') + safeTxt;
+
+    el.classList.remove('show', 'pos-top', 'pos-bottom');
+    el.style.left = '8px';
+    el.style.top = '8px';
+    el.style.display = 'block';
+
+    const rect = target.getBoundingClientRect();
+    const tipRect = el.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const gap = 9;
+
+    let top = rect.bottom + gap;
+    let posCls = 'pos-bottom';
+    if (top + tipRect.height > vh - 12 && rect.top - gap - tipRect.height > 10) {
+      top = rect.top - gap - tipRect.height;
+      posCls = 'pos-top';
+    }
+    let left = rect.left + rect.width / 2 - tipRect.width / 2;
+    left = Math.max(10, Math.min(vw - tipRect.width - 10, left));
+
+    el.style.left = Math.round(left) + 'px';
+    el.style.top = Math.round(top) + 'px';
+    el.classList.add(posCls);
+
+    const anchorX = rect.left + rect.width / 2 - left;
+    const arrowLeft = Math.max(12, Math.min(tipRect.width - 20, anchorX - 4));
+    arrow.style.left = Math.round(arrowLeft) + 'px';
+
+    requestAnimationFrame(() => el.classList.add('show'));
+    clearTimeout(hideTimer);
+    if (isMobileLongPress) {
+      hideTimer = setTimeout(hideTip, 3400);
+    }
+  }
+
+  function findTipTarget(node) {
+    return node && node.closest ? node.closest('[data-tip]') : null;
+  }
+
+  document.addEventListener('pointerenter', function(e) {
+    if (e.pointerType !== 'mouse') return;
+    const t = findTipTarget(e.target);
+    if (!t) return;
+    const txt = t.getAttribute('data-tip');
+    if (!txt) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => showTip(t, txt, false), 120);
+  }, true);
+
+  document.addEventListener('pointerleave', function(e) {
+    if (e.pointerType !== 'mouse') return;
+    if (findTipTarget(e.target)) hideTip();
+  }, true);
+
+  document.addEventListener('touchstart', function(e) {
+    const t = findTipTarget(e.target);
+    if (!t) { hideTip(); return; }
+    const txt = t.getAttribute('data-tip');
+    if (!txt) return;
+    const pt = e.touches && e.touches[0];
+    if (!pt) return;
+    touchStartX = pt.clientX;
+    touchStartY = pt.clientY;
+    clearTimeout(lpTimer);
+    lpTimer = setTimeout(() => {
+      suppressClickUntil = Date.now() + 550;
+      try { if (typeof hapticTap_ === 'function') hapticTap_(14); else if (navigator.vibrate) navigator.vibrate(14); } catch (err) {}
+      showTip(t, txt, true);
+    }, 450);
+  }, { passive: true, capture: true });
+
+  document.addEventListener('touchmove', function(e) {
+    if (!lpTimer) return;
+    const pt = e.touches && e.touches[0];
+    if (!pt) return;
+    if (Math.hypot(pt.clientX - touchStartX, pt.clientY - touchStartY) > 10) {
+      clearTimeout(lpTimer);
+      lpTimer = null;
+    }
+  }, { passive: true, capture: true });
+
+  document.addEventListener('touchend', function() {
+    clearTimeout(lpTimer);
+    lpTimer = null;
+  }, { passive: true, capture: true });
+
+  document.addEventListener('touchcancel', function() {
+    clearTimeout(lpTimer);
+    lpTimer = null;
+  }, { passive: true, capture: true });
+
+  document.addEventListener('click', function(e) {
+    if (Date.now() < suppressClickUntil) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+    hideTip();
+  }, true);
+
+  document.addEventListener('contextmenu', function(e) {
+    if (findTipTarget(e.target)) e.preventDefault();
+  }, true);
+
+  window.addEventListener('scroll', hideTip, { passive: true, capture: true });
+  window.addEventListener('blur', hideTip);
+  window._hideTaerimTip = hideTip;
+})();
+
+// ==================== v8.9: EXCEL-STYLE PERSONAL WORK REPORT ENGINE ====================
+const TR_RPT_I18N = {"ko": {"langName": "🇰🇷 한국어", "tabLabel": "통합 대시보드", "statusTitle": "{y}년 {m}월 근무 현황 · 데이터 기준일 {m}월 {d}일", "empNo": "사번", "company": "태림", "workDays": "출근일수", "totalHours": "총 근로시간", "overtime": "연장근로", "avgIn": "평균 출근 시각", "avgOut": "평균 퇴근 시각", "leaveUsed": "연차·반차·반반차 사용", "holWork": "휴일 근무", "longestDay": "최장 근무일", "longestStreak": "최장 연속 근무", "meals": "식수 (중식 / 석식)", "over52": "주 52시간 초과", "checkNeeded": "확인 필요 (미태그 등)", "unitDay": "일", "unitTimes": "회", "unitWeek": "주", "unitCase": "건", "unitHr": "시간", "subWorkDays": "평일 {wd} · 휴일 {hd} / 만근 {fd}일", "subDailyAvg": "일평균 {avg}시간", "subOtBench": "부서 평균 {da}h · 전사 {ca}h", "subOtSelf": "월 누적 연장근로 합계", "subEarliest": "가장 이른 {t}", "subLatest": "가장 늦은 {t}", "subLeaveBreak": "연차 {a}회 · 반차 {h}회 · 반반차 {q}회", "secCal": "월간 캘린더", "secWeekly": "주간 근로시간 (주 52시간 기준)", "secDaily": "일별 근로시간 (정규 · 연장 · 휴일)", "secClock": "출 · 퇴근 시각 패턴", "secComp": "근무 구성 (일수)", "secOtCmp": "연장근로 비교 (월 합계)", "secHl": "이번 달 하이라이트", "secDetail": "일별 상세", "dows": ["월", "화", "수", "목", "금", "토", "일"], "stNormal": "정상", "stOvertime": "연장근무", "stHoliday": "휴일근무", "stLeave": "연차", "stHalf": "반차", "stQuarter": "반반차", "stCheck": "확인필요", "stOff": "휴무", "stPending": "집계전", "legReg": "정규근로", "legOt": "연장근로", "legHol": "휴일근로", "legLimit52": "주 상한(52h)", "legStd8": "소정근로(8h)", "legIn": "출근", "legOut": "퇴근", "legNormalWork": "정상근무", "legLeaveHalf": "연차·반차", "cmpSelf": "본인", "cmpDept": "부서 평균", "cmpComp": "전사 평균", "hlLongest": "가장 오래 일한 날", "hlLatest": "가장 늦은 퇴근", "hlEarliest": "가장 이른 출근", "hlStreak": "최장 연속 근무", "hlRank": "연장근로 순위", "hlOver52": "주 52시간 초과", "hlMeals": "이번 달 식수 합계", "hlRankVal": "전체 {tot}명 중 {rk}위 (상위 {pct}%)", "hlOver52Val": "{w}주 초과 (최대 주 {mx}시간)", "hlOver52Ok": "초과 없음 (최대 주 {mx}시간)", "hlStreakVal": "{n}일 연속", "thDate": "날짜", "thDow": "요일", "thType": "구분", "thIn": "출근", "thOut": "퇴근", "thTot": "총근로(h)", "thReg": "정규(h)", "thOt": "연장(h)", "thHol": "휴일(h)", "thMeal": "식수", "thState": "상태", "thNote": "비고", "tpWeekday": "평일", "tpSat": "토", "tpSun": "일", "tpHol": "공휴일", "mealL": "중", "mealD": "석", "mealLD": "중·석", "calFoot": "※ 숫자=총 근로시간(점심·저녁 공제 후) · 색=근무 유형", "wkFoot": "※ 월 경계 주는 해당 월 일수만 합산 · 점선 = 주 52시간", "tblFoot": "※ 근로시간은 근태일보 기준이며, 연장근로=총근로-소정근로 기준입니다.", "factLine": "연장근로 {ot}시간 · 휴일 출근 {hd}일 · 최장 연속 근무 {st}일", "rerollBtn": "새 한마디 ↻", "printBtn": "인쇄 / PDF 저장", "opt2p": "A4 2장 분할 (기본)", "opt1p": "A4 1장 압축", "biLabel": "한국어 병기", "tierTitle": {"overload": "🔥 일을 너무 많이 하셨어요... 힘내세요~!", "busy": "💪 바쁜 한 달, 정말 수고 많으셨어요!", "holiday": "🌟 휴일에도 현장을 지켜주셔서 감사합니다!", "steady": "✨ 안정적인 근무 리듬, 정말 멋집니다!", "rest": "🌿 충분한 휴식으로 에너지를 채우는 달이에요!"}, "tierMsgs": {"overload": ["정말 정말 고생 많으셨습니다. 이번 주말엔 꼭 푹 쉬세요 🙏", "몸이 먼저입니다! 퇴근 후엔 따뜻한 샤워와 충분한 수면으로 피로를 꼭 풀어주세요 🛁", "연속 근무로 피로가 쌓였을 시기예요. 작업 전 가벼운 스트레칭으로 안전 꼭 챙기세요 🤸", "열심히 달려오신 만큼 회복 시간도 중요합니다. 쉬는 날엔 아무 생각 말고 푹 쉬어가세요 ☕", "현장을 든든하게 지켜주셔서 감사합니다. 무리하지 마시고 물 자주 드시며 컨디션 챙기세요 💧", "이번 달 노고가 정말 큽니다! 어깨와 허리 틈틈이 풀어주시며 안전하게 근무하세요 💪", "피곤할수록 작은 부주의가 생기기 쉬워요. 잠깐씩 숨 고르며 안전 제일로 일해 주세요 🛡️", "주 52시간을 훌쩍 넘길 만큼 애써주셨네요. 다음 주엔 꼭 여유 있게 휴식 챙기시길 바랍니다 🌿", "수고 많으셨어요! 오늘 저녁엔 맛있는 식사 하시고 평소보다 조금 일찍 잠자리에 들어보세요 🍲", "바쁜 일정 속에서도 묵묵히 자리를 지켜주셔서 진심으로 감사드립니다. 건강이 최우선이에요 ❤️", "장시간 근무로 눈과 다리가 많이 뻐근하실 텐데, 쉬는 시간마다 잠깐씩 발목·손목 풀어주세요 🦶", "정말 대단한 집중력으로 버텨주셨어요! 다가오는 휴일엔 온전히 나만을 위한 휴식을 즐기세요 🛋️", "지치지 않도록 틈틈이 수분 보충하시고, 컨디션이 안 좋으면 언제든 반장님께 꼭 말씀해 주세요 📢", "이번 달 가장 바쁘게 움직이신 분 중 한 분이에요. 체력 회복을 위해 영양 챙겨 드세요 🥗", "고생하신 흔적이 기록에 고스란히 담겨 있습니다. 무리한 야근 후엔 꼭 충분한 수면 취하세요 🌙", "늘 최선을 다해주셔서 고맙습니다. 피로가 누적되면 감기 걸리기 쉬우니 체온 유지도 신경 써주세요 🧣", "하루하루 정말 애쓰셨어요. 휴무일엔 알람 끄고 늦잠도 주무시며 푹 충전하세요 🔋", "높은 업무량을 묵묵히 소화해 주셔서 감사합니다. 잠깐의 휴식이 내일의 안전을 지켜줍니다 ✨", "손발이 많이 피곤하실 시기예요. 퇴근 후 족욕이나 따뜻한 찜질로 긴장을 풀어보시면 좋아요 ♨️", "바쁜 현장 속에서도 끝까지 책임감 있게 해주셔서 든든합니다. 꼭 쉬어가며 페이스 조절하세요 ⏱️", "이만큼 애쓰신 만큼 본인의 건강도 꼭 챙기셔야 합니다! 무리한 동작은 피하고 안전하게 작업하세요 🦺", "정말 수고 많으셨습니다. 쉬는 시간엔 스마트폰 대신 잠시 눈을 감고 휴식을 취해보세요 😌", "열정이 넘치는 한 달이었네요! 그래도 건강이 제일 중요하니 휴일엔 푹 쉬면서 에너지 채우세요 🍎", "현장의 핵심 역할을 톡톡히 해주셨어요. 다가오는 휴일엔 가족·지인과 편안한 시간 보내세요 🏡"], "busy": ["바쁜 일정 속에서도 정말 잘 해내고 계세요! 틈틈이 휴식 챙기며 페이스 유지해 보세요 💪", "연장근무까지 성실히 소화해 주셔서 감사합니다. 퇴근 후엔 충분한 휴식으로 피로 풀어주세요 🌙", "꾸준한 노력이 돋보이는 한 달입니다! 물 자주 드시고 스트레칭으로 몸을 가볍게 유지하세요 💧", "바쁘게 움직이신 만큼 보람도 큰 한 달이네요. 주말엔 맛있는 음식으로 에너지 충전하세요 🍽️", "현장에서 든든하게 힘 보태주셔서 고맙습니다. 피로가 쌓이기 전에 수면 시간 꼭 확보하세요 😴", "적당히 바쁜 리듬을 잘 이끌어가고 계시네요! 안전 수칙 챙기며 오늘도 건강한 하루 보내세요 🦺", "성실하게 근무해 주셔서 감사합니다. 잠깐 쉬는 시간엔 먼 곳을 바라보며 눈의 피로도 풀어주세요 👀", "이번 달 정말 부지런히 움직이셨어요! 틈틈이 허리와 어깨를 펴주시면 컨디션 유지에 좋아요 🤸", "바쁜 날이 이어질수록 식사를 거르지 않는 게 중요해요. 든든히 챙겨 드시고 힘내세요 🍚", "열심히 일하시는 모습이 참 멋집니다. 쉬는 날엔 가벼운 산책이나 휴식으로 기분 전환해 보세요 🌳", "늘 책임감 있게 업무를 채워주셔서 감사합니다. 남은 일정도 무리 없이 안전하게 마무리하세요 ✨", "연장근무로 수고가 많으십니다! 귀가길 안전 운전·안전 보행 잊지 마시고 푹 쉬세요 🚶", "탄탄한 성실함이 기록에서 느껴집니다. 컨디션 조절 잘하시면서 이번 달도 건강하게 완주하세요 🏃", "현장의 흐름을 잘 받쳐주셔서 고맙습니다. 피곤할 땐 무리하지 말고 잠시 숨 고르고 진행하세요 🍃", "바쁜 가운데서도 흔들림 없이 잘해주고 계세요! 따뜻한 차 한 잔으로 여유도 챙겨보세요 🍵", "꾸준히 연장근무를 소화하고 계시네요. 손목·무릎 보호 스트레칭을 습관처럼 챙겨보시면 좋아요 🤲", "노고가 많은 한 달입니다. 다가오는 휴일엔 재충전 시간을 꼭 계획해 보세요 🔋", "바쁜 스케줄에도 묵묵히 힘써주셔서 감사합니다. 오늘 하루도 안전하고 기분 좋게 보내시길 바랍니다 ☀️", "충분히 잘 해내고 계십니다! 다만 무리하지 않는 선에서 본인 페이스를 꼭 지켜주세요 ⏱️", "성실한 근무 태도에 늘 감사드립니다. 퇴근 후 가벼운 반신욕이나 스트레칭으로 피로 덜어내세요 🛁", "조금 바쁜 달이지만 건강하게 잘 버텨주고 계시네요. 영양 균형 챙기며 끝까지 파이팅입니다 🥗", "연장근무가 꽤 쌓였어요. 휴무일엔 업무 걱정 내려놓고 온전히 푹 쉬다 오세요 🛋️", "매일매일 성실하게 채워주셔서 든든합니다. 작은 안전 습관이 큰 사고를 막아줍니다 🛡️", "바쁜 현장에서도 늘 애써주셔서 고마워요! 남은 날들도 웃으며 건강하게 근무하세요 😊"], "holiday": ["휴일에도 현장을 지켜주셔서 진심으로 감사합니다! 다음 쉬는 날엔 꼭 두 배로 푹 쉬세요 🌿", "쉬는 날까지 출근해 힘써주셔서 정말 고맙습니다. 평일 중 피로 풀 시간을 꼭 챙겨보세요 ☕", "휴일 특근으로 큰 힘이 되어주셨어요! 컨디션 무리 가지 않게 수면과 식사 잘 챙기세요 🍲", "남들 쉬는 날에도 성실히 출근해 주셔서 든든합니다. 안전한 작업이 무엇보다 우선이에요 🦺", "휴일 근무 정말 수고 많으셨습니다! 어깨·허리 가볍게 풀면서 여유 있게 컨디션 회복하세요 🤸", "귀한 휴일을 내어주셔서 감사드립니다. 다가오는 휴무일엔 알차게 휴식하며 재충전하세요 🔋", "휴일 출근으로 현장이 원활하게 돌아갈 수 있었어요. 오늘 퇴근 후엔 꼭 푹 쉬시길 바랍니다 🌙", "휴일에도 변함없이 성실한 모습 감사합니다. 물 자주 드시고 건강 관리에 신경 써주세요 💧", "특근 수고 많으셨어요! 맛있는 한 끼로 본인에게 작은 보상을 선물해 보시는 건 어떨까요 🍽️", "휴일 근무까지 맡아주셔서 큰 도움이 되었습니다. 연속 근무로 지치지 않게 페이스 조절하세요 ⏱️", "주말·공휴일에도 애써주셔서 고맙습니다. 쉬는 시간엔 잠깐이라도 눈을 붙이며 피로를 덜어보세요 😌", "현장을 향한 책임감에 깊이 감사드립니다. 다음 휴일엔 가족과 편안하고 행복한 시간 보내세요 🏡", "휴일 출근하느라 피곤하실 텐데, 작업 전 준비운동으로 부상 예방 꼭 챙겨주세요 💪", "소중한 휴일 근무 정말 감사합니다! 무리한 동작은 피하고 동료와 호흡 맞추며 안전하게 일해요 🤝", "휴일 특근으로 보람찬 기록을 남기셨네요. 컨디션이 처질 땐 따뜻한 차 한 잔 챙겨 드세요 🍵", "바쁜 휴일 현장을 든든히 채워주셔서 고맙습니다. 퇴근 후 족욕이나 스트레칭이 피로 해소에 좋아요 ♨️", "휴일 근무의 노고 잊지 않겠습니다. 다가올 휴일엔 아무 일정 없이 푹 쉬어보시는 것도 좋아요 🛋️", "휴일에도 활기차게 함께해 주셔서 감사합니다! 오늘도 안전사고 없는 건강한 하루 되세요 ✨", "쉬는 날 출근이 쉽지 않으셨을 텐데 정말 감사해요. 귀가길 조심히 들어가시고 푹 주무세요 😴", "휴일 특근까지 훌륭히 소화해 주셨어요! 남은 이번 달도 무리 없이 건강한 리듬 유지해 보세요 🍀", "주말 출근으로 큰 힘 보태주셔서 고맙습니다. 피곤할수록 안전장구 착용 한 번 더 확인해요 🛡️", "휴일에도 묵묵히 자리를 빛내주셔서 감사합니다. 다음 휴무엔 기분 좋은 힐링 시간 보내세요 🌳", "휴일 근무 수고 많으셨습니다! 충분한 수분 섭취와 휴식으로 활력을 금방 되찾으시길 바랍니다 🍎", "소중한 휴일에 함께해 주셔서 진심으로 고맙습니다. 늘 건강과 안전이 함께하길 응원합니다 ❤️"], "steady": ["안정적인 근무 리듬을 아주 멋지게 유지하고 계세요! 오늘도 건강하고 안전한 하루 보내세요 ✨", "규칙적인 출퇴근과 균형 잡힌 근무, 정말 이상적입니다! 이 좋은 페이스 계속 이어가세요 👍", "무리 없이 탄탄하게 하루하루를 채우고 계시네요. 작업 전 가벼운 스트레칭으로 활기차게 시작해요 🤸", "일과 휴식의 균형이 아주 좋아요! 여유로운 마음으로 오늘도 안전 제일 근무 파이팅입니다 🦺", "꾸준하고 성실한 출근 기록이 빛납니다. 환절기 건강 관리 잘하시고 물도 자주 챙겨 드세요 💧", "안정된 리듬 덕분에 컨디션도 좋아 보이네요! 동료들과 웃으며 활기찬 현장 만들어 가요 😊", "늘 한결같은 성실함에 감사드립니다. 퇴근 후엔 가벼운 운동이나 취미로 하루를 즐겁게 마무리해요 🌿", "규칙적인 생활 패턴이 건강의 가장 큰 비결이죠! 지금처럼 멋진 밸런스 오래 유지하시길 바랍니다 ⚖️", "차분하고 안정적으로 업무를 이어가고 계시네요. 오늘도 작은 안전 습관 하나씩 실천해 봐요 🛡️", "매일 정시에 맞춰 성실히 함께해 주셔서 고맙습니다. 점심 식사 맛있게 하시고 오후도 힘내세요 🍚", "과로 없이 깔끔한 근무 기록입니다! 남은 이번 달도 건강하고 즐겁게 완주해 보세요 🏃", "균형 잡힌 근무가 업무 효율도 높여줍니다. 잠깐씩 하늘 한 번 보며 눈의 피로도 풀어주세요 ☁️", "안정적인 페이스 덕분에 현장이 더욱 든든합니다. 오늘 하루도 기분 좋은 일 가득하시길 응원해요 ☀️", "성실함과 여유가 함께 느껴지는 기록이네요! 수면 리듬 잘 지키며 매일 상쾌하게 출발해 보세요 🌅", "꾸준한 출근, 안정된 근무 시간! 스스로의 페이스를 아주 잘 관리하고 계십니다 👏", "건강하게 오래 함께하는 것이 최고입니다. 지금처럼 무리 없는 좋은 리듬 이어가시길 바랍니다 ❤️", "하루하루 알차게 채워가고 계시네요! 퇴근 후엔 좋아하는 음악 들으며 기분 좋게 쉬어가세요 🎵", "규칙적인 출퇴근 패턴이 정말 훌륭합니다. 틈틈이 손목·어깨 스트레칭으로 컨디션도 챙겨보세요 💪", "편안하고 안정적인 한 달을 보내고 계시네요. 주변 동료들과 따뜻한 인사 나누며 오늘도 파이팅! 🤝", "무리하지 않으면서도 성실하게 역할을 다해주셔서 감사합니다. 오늘도 안전사고 제로 도전해요 🎯", "깔끔하고 모범적인 근무 흐름입니다! 다가오는 주말엔 가벼운 나들이로 기분 전환해 보세요 🌳", "늘 믿음직하게 자리를 지켜주셔서 고맙습니다. 따뜻한 차 한 잔과 함께 여유로운 하루 보내세요 🍵", "좋은 근무 리듬이 건강을 지켜줍니다. 오늘도 웃는 얼굴로 활기차게 하루를 열어보세요 😄", "안정감 있는 기록이 보기 참 좋습니다! 남은 날들도 안전하고 즐거운 근무 되시길 바랍니다 🍀"], "rest": ["충분한 휴식으로 에너지를 채우는 소중한 달이에요! 푹 쉬고 건강하게 다시 만나요 🌿", "재충전의 시간은 더 멀리 나아가기 위한 최고의 투자입니다. 마음 편히 휴식을 즐겨보세요 🔋", "연차와 휴식으로 몸과 마음을 돌보는 시기네요. 여유롭게 컨디션 끌어올리시길 바랍니다 ☕", "잘 쉬는 것도 아주 중요한 능력입니다! 푹 충전하시고 상쾌한 기분으로 함께해요 ✨", "편안한 휴식 보내고 계신가요? 맛있는 것도 드시고 가벼운 산책으로 활력을 채워보세요 🌳", "월초·집계 초기이거나 휴식이 넉넉한 한 달이네요! 차분하게 새 일정 준비해 보아요 📅", "충분히 쉬어야 다시 힘차게 달릴 수 있어요. 이번 휴식 시간이 큰 활력이 되길 응원합니다 💪", "마음의 여유를 되찾는 시간 보내시길 바랍니다. 출근하는 날엔 가볍고 안전하게 시작해요 🦺", "휴가를 알차게 활용하고 계시네요! 좋은 추억 많이 만드시고 밝은 모습으로 만나요 😊", "몸과 마음이 한결 가벼워지는 휴식의 달! 충분한 수면으로 피로를 말끔히 비워내세요 🌙", "여유가 있는 시기일수록 건강 습관 만들기 딱 좋아요. 스트레칭과 수분 섭취 챙겨보세요 💧", "푹 쉬며 에너지를 가득 채우시길 바랍니다. 언제든 현장에서 건강하게 뵐 날을 기다릴게요 🤝", "좋은 휴식은 최고의 보약이죠! 가족·소중한 분들과 따뜻하고 즐거운 시간 보내세요 🏡", "휴식과 재충전이 균형을 이루는 멋진 달입니다. 남은 일정도 기분 좋게 계획해 보세요 🗺️", "잠시 숨을 고르는 시간이 앞으로의 큰 힘이 됩니다. 편안하고 행복한 하루하루 보내세요 ☀️", "재충전 모드 가동 중! 좋아하는 취미나 독서로 마음까지 든든히 채워보시면 어떨까요 📖", "컨디션을 최상으로 끌어올리기 좋은 타이밍이에요. 무리 없이 천천히 리듬을 맞춰가세요 🎵", "여유롭게 쉬어가며 건강을 챙기는 한 달 되시길 바랍니다. 오늘도 좋은 하루 보내세요 🍀", "충분한 휴식 덕분에 다음 출근길이 훨씬 가벼워질 거예요! 늘 건강과 행복을 응원합니다 ❤️", "휴가를 잘 쓰는 직장인이 오래 건강하게 일합니다! 알차고 편안한 휴식 시간 보내세요 🛋️", "바빴던 일상을 잠시 내려놓고 나에게 집중하는 시간! 재충전 100% 채우고 돌아오세요 🌈", "가벼운 발걸음으로 시작하는 이번 달, 안전하고 즐거운 근무 리듬 만들어 가요 🎯", "몸의 피로를 완전히 털어낼 좋은 기회예요. 따뜻한 식사와 푹신한 휴식으로 충전하세요 🍲", "편안한 휴식이 내일의 활력이 됩니다. 언제나 건강하고 안전한 하루 되시길 바랍니다 🌸"]}}, "vi": {"langName": "🇻🇳 Tiếng Việt", "tabLabel": "Tổng quan", "statusTitle": "Tình hình làm việc {m}/{y} · Cập nhật {d}/{m}", "empNo": "Mã NV", "company": "Taelim", "workDays": "Ngày làm việc", "totalHours": "Tổng giờ làm", "overtime": "Tăng ca", "avgIn": "Giờ vào TB", "avgOut": "Giờ ra TB", "leaveUsed": "Phép năm đã dùng", "holWork": "Làm ngày lễ", "longestDay": "Ngày dài nhất", "longestStreak": "Làm liên tiếp", "meals": "Suất ăn (Trưa/Tối)", "over52": "Vượt 52h/tuần", "checkNeeded": "Cần kiểm tra", "unitDay": " ngày", "unitTimes": " lần", "unitWeek": " tuần", "unitCase": " mục", "unitHr": " giờ", "subWorkDays": "Ngày thường {wd} · Lễ {hd} / Đủ {fd}", "subDailyAvg": "TB {avg}h/ngày", "subOtBench": "TB bộ phận {da}h · Công ty {ca}h", "subOtSelf": "Tổng giờ tăng ca trong tháng", "subEarliest": "Sớm nhất {t}", "subLatest": "Muộn nhất {t}", "subLeaveBreak": "Phép {a} · Nửa ngày {h} · 2h {q}", "secCal": "Lịch tháng", "secWeekly": "Giờ làm theo tuần (Chuẩn 52h)", "secDaily": "Giờ làm theo ngày (Chính · Tăng ca · Lễ)", "secClock": "Biểu đồ giờ vào · ra", "secComp": "Cơ cấu ngày làm", "secOtCmp": "So sánh tăng ca (Tháng)", "secHl": "Điểm nổi bật tháng này", "secDetail": "Chi tiết từng ngày", "dows": ["T2", "T3", "T4", "T5", "T6", "T7", "CN"], "stNormal": "Bình thường", "stOvertime": "Tăng ca", "stHoliday": "Làm lễ", "stLeave": "Phép năm", "stHalf": "Nửa ngày", "stQuarter": "Phép 2h", "stCheck": "Kiểm tra", "stOff": "Nghỉ", "stPending": "Chưa tính", "legReg": "Giờ chính", "legOt": "Tăng ca", "legHol": "Ngày lễ", "legLimit52": "Giới hạn 52h", "legStd8": "Chuẩn 8h", "legIn": "Giờ vào", "legOut": "Giờ ra", "legNormalWork": "Bình thường", "legLeaveHalf": "Phép năm", "cmpSelf": "Bản thân", "cmpDept": "TB Bộ phận", "cmpComp": "TB Công ty", "hlLongest": "Ngày làm lâu nhất", "hlLatest": "Tan ca muộn nhất", "hlEarliest": "Vào ca sớm nhất", "hlStreak": "Làm liên tiếp dài nhất", "hlRank": "Xếp hạng tăng ca", "hlOver52": "Vượt 52h/tuần", "hlMeals": "Tổng suất ăn tháng này", "hlRankVal": "Hạng {rk}/{tot} (Top {pct}%)", "hlOver52Val": "Vượt {w} tuần (Tối đa {mx}h)", "hlOver52Ok": "Không vượt (Tối đa {mx}h)", "hlStreakVal": "{n} ngày liên tiếp", "thDate": "Ngày", "thDow": "Thứ", "thType": "Loại", "thIn": "Vào", "thOut": "Ra", "thTot": "Tổng(h)", "thReg": "Chính(h)", "thOt": "TC(h)", "thHol": "Lễ(h)", "thMeal": "Ăn", "thState": "Trạng thái", "thNote": "Ghi chú", "tpWeekday": "Thường", "tpSat": "T7", "tpSun": "CN", "tpHol": "Lễ", "mealL": "Trưa", "mealD": "Tối", "mealLD": "Trưa·Tối", "calFoot": "※ Số = Tổng giờ làm (đã trừ giờ nghỉ ăn) · Màu = Loại ca", "wkFoot": "※ Tuần giao tháng chỉ tính ngày trong tháng · Đường đứt = 52h", "tblFoot": "※ Dữ liệu theo bảng chấm công tháng. Vui lòng báo quản lý nếu có sai sót.", "factLine": "Tăng ca {ot}h · Làm ngày nghỉ {hd} ngày · Liên tiếp tối đa {st} ngày", "rerollBtn": "Lời nhắn mới ↻", "printBtn": "In / Lưu PDF", "opt2p": "A4 2 trang (Mặc định)", "opt1p": "A4 1 trang gọn", "biLabel": "Song ngữ Hàn", "tierTitle": {"overload": "🔥 Bạn đã làm việc rất vất vả... Cố lên nhé!", "busy": "💪 Một tháng bận rộn, bạn đã làm rất tốt!", "holiday": "🌟 Cảm ơn bạn đã làm việc cả ngày nghỉ!", "steady": "✨ Nhịp độ làm việc rất ổn định và tuyệt vời!", "rest": "🌿 Tháng nghỉ ngơi để nạp lại năng lượng!"}, "tierMsgs": {"overload": ["Cảm ơn sự cố gắng của bạn! Cuối tuần này hãy nghỉ ngơi thật tốt nhé 🙏", "Sức khỏe là quan trọng nhất! Hãy ngủ đủ giấc và uống nhiều nước nhé 💧", "Làm việc nhiều dễ mệt mỏi, nhớ giãn cơ nhẹ trước khi vào ca để đảm bảo an toàn 🦺", "Bạn đã nỗ lực rất nhiều trong tháng này. Hãy tự thưởng cho mình bữa ăn ngon và nghỉ ngơi nhé 🍲", "Đừng làm quá sức nhé! Nếu thấy mệt, hãy báo ngay cho tổ trưởng để được hỗ trợ ❤️", "Cảm ơn bạn luôn tận tâm! Ngày nghỉ tới hãy tắt báo thức và ngủ thật ngon nhé 🌙"], "busy": ["Bạn đang làm rất tốt trong tháng bận rộn này! Nhớ giữ gìn sức khỏe nhé 💪", "Cảm ơn bạn đã chăm chỉ tăng ca. Hãy ăn uống đầy đủ và nghỉ ngơi hợp lý 🍽️", "Nỗ lực của bạn thật đáng trân trọng! Chúc bạn mỗi ngày làm việc an toàn và vui vẻ ✨", "Nhớ uống nước thường xuyên và vận động nhẹ vai, lưng trong giờ giải lao nhé 🤸", "Cảm ơn sự đóng góp của bạn cho xưởng! Cuối tuần nhớ nạp lại năng lượng nhé 🔋"], "holiday": ["Cảm ơn bạn rất nhiều vì đã đi làm cả ngày nghỉ! Hãy nghỉ bù thật thoải mái nhé 🌿", "Sự trách nhiệm của bạn thật tuyệt vời! Nhớ chú ý an toàn lao động mỗi ngày 🦺", "Đi làm ngày lễ thật vất vả, tối nay nhớ ăn ngon và ngủ sớm nhé 🍲", "Cảm ơn bạn luôn đồng hành cùng công ty! Chúc bạn luôn khỏe mạnh và bình an ❤️"], "steady": ["Nhịp độ làm việc rất đều đặn và an toàn! Chúc bạn một ngày làm việc vui vẻ ✨", "Cân bằng giữa công việc và nghỉ ngơi rất tốt! Hãy duy trì phong độ này nhé 👍", "Cảm ơn sự chăm chỉ mỗi ngày của bạn. Chúc bạn luôn khỏe mạnh và an toàn 🦺", "Hôm nay cũng cố gắng làm việc an toàn cùng đồng nghiệp nhé 😊"], "rest": ["Nghỉ ngơi đầy đủ để nạp năng lượng mới nhé! Hẹn gặp bạn thật khỏe mạnh 🌿", "Thời gian nghỉ phép rất quý giá! Chúc bạn có những ngày thật thư giãn 🔋", "Đầu tháng nhẹ nhàng, chúc bạn một tháng mới thật suôn sẻ và an toàn ✨", "Chăm sóc sức khỏe thật tốt để luôn tràn đầy năng lượng nhé ❤️"]}}, "th": {"langName": "🇹🇭 ภาษาไทย", "tabLabel": "แดชบอร์ดรวม", "statusTitle": "สรุปการทำงาน {m}/{y} · ข้อมูล ณ วันที่ {d}/{m}", "empNo": "รหัส", "company": "Taelim", "workDays": "วันทำงาน", "totalHours": "ชั่วโมงรวม", "overtime": "ล่วงเวลา (OT)", "avgIn": "เวลาเข้าเฉลี่ย", "avgOut": "เวลาออกเฉลี่ย", "leaveUsed": "วันลาที่ใช้", "holWork": "ทำงานวันหยุด", "longestDay": "วันที่ทำนานสุด", "longestStreak": "ทำต่อเนื่องสูงสุด", "meals": "มื้ออาหาร (กลางวัน/เย็น)", "over52": "เกิน 52 ชม./สัปดาห์", "checkNeeded": "ต้องตรวจสอบ", "unitDay": " วัน", "unitTimes": " ครั้ง", "unitWeek": " สัปดาห์", "unitCase": " รายการ", "unitHr": " ชม.", "subWorkDays": "วันธรรมดา {wd} · วันหยุด {hd} / เต็ม {fd}", "subDailyAvg": "เฉลี่ย {avg} ชม./วัน", "subOtBench": "เฉลี่ยแผนก {da}h · บริษัท {ca}h", "subOtSelf": "รวมชั่วโมงล่วงเวลาเดือนนี้", "subEarliest": "เร็วสุด {t}", "subLatest": "ช้าสุด {t}", "subLeaveBreak": "เต็มวัน {a} · ครึ่งวัน {h} · 2ชม. {q}", "secCal": "ปฏิทินรายเดือน", "secWeekly": "ชั่วโมงรายสัปดาห์ (เกณฑ์ 52 ชม.)", "secDaily": "ชั่วโมงรายวัน (ปกติ · OT · วันหยุด)", "secClock": "รูปแบบเวลาเข้า-ออกงาน", "secComp": "สัดส่วนการทำงาน", "secOtCmp": "เปรียบเทียบ OT (รายเดือน)", "secHl": "ไฮไลต์เดือนนี้", "secDetail": "รายละเอียดรายวัน", "dows": ["จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.", "อา."], "stNormal": "ปกติ", "stOvertime": "OT", "stHoliday": "วันหยุด", "stLeave": "ลาพักร้อน", "stHalf": "ลาครึ่งวัน", "stQuarter": "ลา 2 ชม.", "stCheck": "ตรวจสอบ", "stOff": "หยุด", "stPending": "รอสรุป", "legReg": "ปกติ", "legOt": "ล่วงเวลา", "legHol": "วันหยุด", "legLimit52": "เกณฑ์ 52 ชม.", "legStd8": "ปกติ 8 ชม.", "legIn": "เข้างาน", "legOut": "เลิกงาน", "legNormalWork": "ทำงานปกติ", "legLeaveHalf": "วันลา", "cmpSelf": "ตนเอง", "cmpDept": "เฉลี่ยแผนก", "cmpComp": "เฉลี่ยบริษัท", "hlLongest": "วันที่ทำงานนานที่สุด", "hlLatest": "เลิกงานดึกที่สุด", "hlEarliest": "เข้างานเช้าที่สุด", "hlStreak": "ทำงานต่อเนื่องสูงสุด", "hlRank": "อันดับ OT", "hlOver52": "เกิน 52 ชม./สัปดาห์", "hlMeals": "รวมมื้ออาหารเดือนนี้", "hlRankVal": "อันดับ {rk}/{tot} (Top {pct}%)", "hlOver52Val": "เกิน {w} สัปดาห์ (สูงสุด {mx} ชม.)", "hlOver52Ok": "ไม่เกิน (สูงสุด {mx} ชม.)", "hlStreakVal": "{n} วันติดต่อกัน", "thDate": "วันที่", "thDow": "วัน", "thType": "ประเภท", "thIn": "เข้า", "thOut": "ออก", "thTot": "รวม(h)", "thReg": "ปกติ(h)", "thOt": "OT(h)", "thHol": "หยุด(h)", "thMeal": "อาหาร", "thState": "สถานะ", "thNote": "หมายเหตุ", "tpWeekday": "ธรรมดา", "tpSat": "เสาร์", "tpSun": "อาทิตย์", "tpHol": "นักขัตฤกษ์", "mealL": "กลางวัน", "mealD": "เย็น", "mealLD": "กลางวัน·เย็น", "calFoot": "※ ตัวเลข = ชั่วโมงทำงานรวม · สี = ประเภทการทำงาน", "wkFoot": "※ เส้นประสีแดง = เกณฑ์ 52 ชั่วโมง/สัปดาห์", "tblFoot": "※ ข้อมูลอ้างอิงจากตารางลงเวลาทำงานประจำเดือน", "factLine": "OT {ot} ชม. · ทำวันหยุด {hd} วัน · ต่อเนื่องสูงสุด {st} วัน", "rerollBtn": "เปลี่ยนข้อความ ↻", "printBtn": "พิมพ์ / บันทึก PDF", "opt2p": "A4 2 หน้า (ค่าเริ่มต้น)", "opt1p": "A4 1 หน้ากระชับ", "biLabel": "แสดงภาษาเกาหลีคู่", "tierTitle": {"overload": "🔥 ทำงานหนักมากเลยนะครับ... สู้ๆ นะ!", "busy": "💪 เดือนที่ยุ่งมาก ขอบคุณที่ทุ่มเทครับ!", "holiday": "🌟 ขอบคุณที่มาช่วยงานแม้ในวันหยุดครับ!", "steady": "✨ จังหวะการทำงานสมดุลและยอดเยี่ยมมาก!", "rest": "🌿 เดือนแห่งการพักผ่อนและเติมพลังครับ!"}, "tierMsgs": {"overload": ["ขอบคุณที่เหน็ดเหนื่อยมากนะครับ สุดสัปดาห์นี้พักผ่อนให้เต็มที่นะ 🙏", "สุขภาพสำคัญที่สุด อย่าลืมดื่มน้ำและพักผ่อนให้เพียงพอนะครับ 💧", "ยืดเส้นยืดสายก่อนทำงานเพื่อความปลอดภัยเสมอนะครับ 🦺", "เหนื่อยมามากแล้ว เย็นนี้ทานของอร่อยๆ แล้วเข้านอนเร็วนะครับ 🍲"], "busy": ["ทำได้ดีมากในเดือนที่งานเยอะ รักษาสุขภาพด้วยนะครับ 💪", "ขอบคุณที่ตั้งใจทำ OT อย่าลืมพักผ่อนให้เพียงพอหลังเลิกงานนะ 🌙", "ทำงานอย่างปลอดภัยและมีรอยยิ้มในทุกๆ วันนะครับ ✨"], "holiday": ["ขอบคุณที่มาทำงานในวันหยุด วันหยุดหน้าพักผ่อนให้เต็มที่นะครับ 🌿", "ความรับผิดชอบของคุณยอดเยี่ยมมาก ขอให้ปลอดภัยทุกวันครับ 🦺"], "steady": ["จังหวะการทำงานสม่ำเสมอดีมาก ขอให้วันนี้เป็นวันที่สดใสครับ ✨", "สมดุลระหว่างงานและการพักผ่อนดีเยี่ยม รักษาจังหวะนี้ไว้นะครับ 👍"], "rest": ["พักผ่อนให้เต็มที่เพื่อเติมพลังสำหรับวันข้างหน้านะครับ 🌿", "ขอให้มีวันหยุดที่ผ่อนคลายและมีความสุขครับ 🔋"]}}, "ru": {"langName": "🇷🇺 Русский", "tabLabel": "Сводка", "statusTitle": "Отчёт за {m}.{y} · По состоянию на {d}.{m}", "empNo": "Таб.№", "company": "Taelim", "workDays": "Рабочих дней", "totalHours": "Всего часов", "overtime": "Переработка", "avgIn": "Ср. приход", "avgOut": "Ср. уход", "leaveUsed": "Отпуск (дни)", "holWork": "В выходные", "longestDay": "Макс. смена", "longestStreak": "Подряд дней", "meals": "Питание (Обед/Ужин)", "over52": "Свыше 52ч/нед", "checkNeeded": "Проверить", "unitDay": " дн.", "unitTimes": " раз", "unitWeek": " нед.", "unitCase": " шт.", "unitHr": " ч", "subWorkDays": "Будни {wd} · Вых. {hd} / Норма {fd}", "subDailyAvg": "В ср. {avg}ч/день", "subOtBench": "Отдел {da}ч · Компания {ca}ч", "subOtSelf": "Сумма переработок за месяц", "subEarliest": "Самый ранний {t}", "subLatest": "Самый поздний {t}", "subLeaveBreak": "Отпуск {a} · Полдня {h} · 2ч {q}", "secCal": "Календарь месяца", "secWeekly": "Часы по неделям (лимит 52ч)", "secDaily": "Часы по дням (Осн · ОТ · Вых)", "secClock": "График прихода и ухода", "secComp": "Структура дней", "secOtCmp": "Сравнение переработок", "secHl": "Итоги месяца", "secDetail": "Детализация по дням", "dows": ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"], "stNormal": "Норма", "stOvertime": "Перераб.", "stHoliday": "Выходной", "stLeave": "Отпуск", "stHalf": "Полдня", "stQuarter": "2 часа", "stCheck": "Проверка", "stOff": "Вых.", "stPending": "Ожид.", "legReg": "Основное", "legOt": "Переработка", "legHol": "Выходные", "legLimit52": "Лимит 52ч", "legStd8": "Норма 8ч", "legIn": "Приход", "legOut": "Уход", "legNormalWork": "Норма", "legLeaveHalf": "Отпуск", "cmpSelf": "Вы", "cmpDept": "Ср. отдел", "cmpComp": "Ср. компания", "hlLongest": "Самый длинный день", "hlLatest": "Самый поздний уход", "hlEarliest": "Самый ранний приход", "hlStreak": "Макс. дней подряд", "hlRank": "Рейтинг переработок", "hlOver52": "Превышение 52ч", "hlMeals": "Всего приёмов пищи", "hlRankVal": "{rk} из {tot} (Топ {pct}%)", "hlOver52Val": "{w} нед. (макс. {mx}ч)", "hlOver52Ok": "В норме (макс. {mx}ч)", "hlStreakVal": "{n} дн. подряд", "thDate": "Дата", "thDow": "День", "thType": "Тип", "thIn": "Вход", "thOut": "Выход", "thTot": "Всего", "thReg": "Осн.", "thOt": "ОТ", "thHol": "Вых.", "thMeal": "Еда", "thState": "Статус", "thNote": "Прим.", "tpWeekday": "Будни", "tpSat": "Сб", "tpSun": "Вс", "tpHol": "Празд.", "mealL": "Обед", "mealD": "Ужин", "mealLD": "Об·Уж", "calFoot": "※ Число = всего часов · Цвет = тип смены", "wkFoot": "※ Красная пунктирная линия = лимит 52 ч/нед", "tblFoot": "※ Данные сформированы на основе табеля учёта рабочего времени.", "factLine": "Переработка {ot}ч · Выходные {hd} дн. · Подряд макс. {st} дн.", "rerollBtn": "Другая фраза ↻", "printBtn": "Печать / PDF", "opt2p": "A4 2 стр. (станд.)", "opt1p": "A4 1 стр. сжато", "biLabel": "С корейским", "tierTitle": {"overload": "🔥 Вы очень много трудились... Берегите себя!", "busy": "💪 Насыщенный месяц, отличная работа!", "holiday": "🌟 Спасибо за выход в праздничные дни!", "steady": "✨ Отличный и стабильный рабочий ритм!", "rest": "🌿 Время для полноценного отдыха и восстановления!"}, "tierMsgs": {"overload": ["Огромное спасибо за ваш труд! Обязательно хорошо отдохните в выходные 🙏", "Здоровье прежде всего! Пейте больше воды и высыпайтесь 💧", "Делайте лёгкую разминку перед сменой — безопасность на первом месте 🦺"], "busy": ["Вы отлично справляетесь! Не забывайте восстанавливать силы после смены 💪", "Спасибо за ответственность и усердие! Желаем безопасной и лёгкой работы ✨"], "holiday": ["Спасибо за работу в выходной день! Обязательно найдите время для отдыха 🌿", "Ваш вклад очень ценен для команды! Берегите здоровье ❤️"], "steady": ["Прекрасный баланс работы и отдыха! Так держать 👍", "Спасибо за пунктуальность и стабильность! Хорошего и безопасного дня ✨"], "rest": ["Набирайтесь сил и энергии! Хорошего вам отдыха 🌿", "Качественный отдых — залог здоровья и отличной работы 🔋"]}}, "kk": {"langName": "🇰🇿 Қазақша", "tabLabel": "Жалпы есеп", "statusTitle": "{y} ж. {m}-ай жұмыс есебі · {d}.{m} жағдайы", "empNo": "Таб.№", "company": "Taelim", "workDays": "Жұмыс күні", "totalHours": "Жалпы сағат", "overtime": "Үстеме жұмыс", "avgIn": "Орт. келу", "avgOut": "Орт. кету", "leaveUsed": "Демалыс (күн)", "holWork": "Мереке күні", "longestDay": "Ең ұзақ күн", "longestStreak": "Қатарынан күн", "meals": "Тамақ (Түс/Кеш)", "over52": "52 сағ. асуы", "checkNeeded": "Тексеру қажет", "unitDay": " күн", "unitTimes": " рет", "unitWeek": " апта", "unitCase": " дана", "unitHr": " сағ", "subWorkDays": "Жұмыс {wd} · Демалыс {hd} / Толық {fd}", "subDailyAvg": "Орт. {avg} сағ/күн", "subOtBench": "Бөлім {da}h · Зауыт {ca}h", "subOtSelf": "Айлық үстеме жұмыс жиынтығы", "subEarliest": "Ең ерте {t}", "subLatest": "Ең кеш {t}", "subLeaveBreak": "Толық {a} · Жарты {h} · 2сағ {q}", "secCal": "Айлық күнтізбе", "secWeekly": "Апталық сағат (52 сағ шегі)", "secDaily": "Күндік сағат (Негізгі · Үстеме · Мереке)", "secClock": "Келу · кету уақыты", "secComp": "Жұмыс құрамы", "secOtCmp": "Үстеме салыстыру", "secHl": "Осы айдың қорытындысы", "secDetail": "Күндік есеп", "dows": ["Дс", "Сс", "Ср", "Бс", "Жм", "Сб", "Жс"], "stNormal": "Қалыпты", "stOvertime": "Үстеме", "stHoliday": "Мереке", "stLeave": "Демалыс", "stHalf": "Жарты күн", "stQuarter": "2 сағ", "stCheck": "Тексеру", "stOff": "Дем.", "stPending": "Күтуде", "legReg": "Негізгі", "legOt": "Үстеме", "legHol": "Мереке", "legLimit52": "52 сағ шегі", "legStd8": "8 сағ", "legIn": "Келу", "legOut": "Кету", "legNormalWork": "Қалыпты", "legLeaveHalf": "Демалыс", "cmpSelf": "Өзіңіз", "cmpDept": "Бөлім орт.", "cmpComp": "Зауыт орт.", "hlLongest": "Ең ұзақ жұмыс күні", "hlLatest": "Ең кеш кету", "hlEarliest": "Ең ерте келу", "hlStreak": "Ең ұзақ қатарынан", "hlRank": "Үстеме рейтингі", "hlOver52": "52 сағ асуы", "hlMeals": "Айлық тамақ саны", "hlRankVal": "{tot} ішінен {rk}-орын (Топ {pct}%)", "hlOver52Val": "{w} апта асты (макс. {mx} сағ)", "hlOver52Ok": "Қалыпты (макс. {mx} сағ)", "hlStreakVal": "{n} күн қатарынан", "thDate": "Күні", "thDow": "Апта", "thType": "Түрі", "thIn": "Келу", "thOut": "Кету", "thTot": "Жалпы", "thReg": "Нег.", "thOt": "Үст.", "thHol": "Мер.", "thMeal": "Тамақ", "thState": "Күйі", "thNote": "Ескертпе", "tpWeekday": "Жұмыс", "tpSat": "Сб", "tpSun": "Жс", "tpHol": "Мереке", "mealL": "Түс", "mealD": "Кеш", "mealLD": "Түс·Кеш", "calFoot": "※ Сан = жалпы сағат · Түс = жұмыс түрі", "wkFoot": "※ Қызыл үзік сызық = аптасына 52 сағат шегі", "tblFoot": "※ Айлық жұмыс уақыты табелі бойынша есептелген.", "factLine": "Үстеме {ot} сағ · Мереке {hd} күн · Қатарынан {st} күн", "rerollBtn": "Жаңа тілек ↻", "printBtn": "Басып шығару / PDF", "opt2p": "A4 2 бет (негізгі)", "opt1p": "A4 1 бет ықшам", "biLabel": "Корейшемен бірге", "tierTitle": {"overload": "🔥 Өте көп еңбек еттіңіз... Денсаулығыңызды күтіңіз!", "busy": "💪 Қарбалас айда тамаша жұмыс істедіңіз!", "holiday": "🌟 Демалыс күні де еңбек еткеніңізге рахмет!", "steady": "✨ Тұрақты және тамаша жұмыс ырғағы!", "rest": "🌿 Жақсы демалып, күш жинайтын ай!"}, "tierMsgs": {"overload": ["Еңбегіңізге үлкен рахмет! Осы демалыста міндетті түрде жақсылап тынығыңыз 🙏", "Денсаулық бәрінен маңызды! Су көп ішіп, жеткілікті ұйықтаңыз 💧"], "busy": ["Еңбекқорлығыңызға рахмет! Қауіпсіздікті сақтап, күш жинап жүріңіз 💪", "Жұмыстан кейін міндетті түрде жақсылап тынығыңыз 🌙"], "holiday": ["Демалыс күні көмектескеніңізге көп рахмет! Келесі демалыста жақсы тынығыңыз 🌿"], "steady": ["Жұмыс пен демалыс тепе-теңдігі керемет! Бүгінгі күніңіз сәтті өтсін ✨"], "rest": ["Жақсылап тынығып, жаңа күш-қуат жинаңыз! 🌿"]}}, "ne": {"langName": "🇳🇵 नेपाली", "tabLabel": "सारांश", "statusTitle": "{y}/{m} कार्य विवरण · अद्यावधिक {m}/{d}", "empNo": "कर्मचारी नं.", "company": "Taelim", "workDays": "काम गरेको दिन", "totalHours": "कुल घण्टा", "overtime": "ओभरटाइम", "avgIn": "औसत आगमन", "avgOut": "औसत प्रस्थान", "leaveUsed": "बिदा प्रयोग", "holWork": "बिदाको काम", "longestDay": "सबैभन्दा लामो दिन", "longestStreak": "लगातार काम", "meals": "खाना (दिउँसो/बेलुका)", "over52": "५२ घण्टा नाघेको", "checkNeeded": "जाँच आवश्यक", "unitDay": " दिन", "unitTimes": " पटक", "unitWeek": " हप्ता", "unitCase": " वटा", "unitHr": " घण्टा", "subWorkDays": "सामान्य {wd} · बिदा {hd} / पूरा {fd}", "subDailyAvg": "दैनिक औसत {avg} घण्टा", "subOtBench": "विभाग {da}h · कम्पनी {ca}h", "subOtSelf": "मासिक कुल ओभरटाइम", "subEarliest": "सबैभन्दा छिटो {t}", "subLatest": "सबैभन्दा ढिलो {t}", "subLeaveBreak": "पूरा {a} · आधा {h} · २घण्टा {q}", "secCal": "मासिक पात्रो", "secWeekly": "साप्ताहिक घण्टा (५२ घण्टा सीमा)", "secDaily": "दैनिक घण्टा (नियमित · OT · बिदा)", "secClock": "आगमन र प्रस्थान समय", "secComp": "कार्य संरचना", "secOtCmp": "ओभरटाइम तुलना", "secHl": "यस महिनाको मुख्य विवरण", "secDetail": "दैनिक विवरण", "dows": ["सोम", "मंगल", "बुध", "बिहि", "शुक्र", "शनि", "आइत"], "stNormal": "नियमित", "stOvertime": "ओभरटाइम", "stHoliday": "बिदा काम", "stLeave": "बिदा", "stHalf": "आधा दिन", "stQuarter": "२ घण्टा", "stCheck": "जाँच", "stOff": "बिदा", "stPending": "बाँकी", "legReg": "नियमित", "legOt": "ओभरटाइम", "legHol": "बिदा", "legLimit52": "५२ घण्टा सीमा", "legStd8": "नियमित ८ घण्टा", "legIn": "आगमन", "legOut": "प्रस्थान", "legNormalWork": "नियमित", "legLeaveHalf": "बिदा", "cmpSelf": "आफू", "cmpDept": "विभाग औसत", "cmpComp": "कम्पनी औसत", "hlLongest": "सबैभन्दा लामो काम दिन", "hlLatest": "सबैभन्दा ढिलो प्रस्थान", "hlEarliest": "सबैभन्दा छिटो आगमन", "hlStreak": "लगातार काम गरेको दिन", "hlRank": "ओभरटाइम क्रम", "hlOver52": "५२ घण्टा नाघेको", "hlMeals": "यस महिनाको कुल खाना", "hlRankVal": "{tot} मध्ये {rk}औँ (Top {pct}%)", "hlOver52Val": "{w} हप्ता नाघ्यो (अधिकतम {mx}h)", "hlOver52Ok": "सीमाभित्र (अधिकतम {mx}h)", "hlStreakVal": "{n} दिन लगातार", "thDate": "मिति", "thDow": "बार", "thType": "प्रकार", "thIn": "आगमन", "thOut": "प्रस्थान", "thTot": "कुल(h)", "thReg": "निय.(h)", "thOt": "OT(h)", "thHol": "बिदा(h)", "thMeal": "खाना", "thState": "अवस्था", "thNote": "कैफियत", "tpWeekday": "सामान्य", "tpSat": "शनि", "tpSun": "आइत", "tpHol": "बिदा", "mealL": "दिउँसो", "mealD": "बेलुका", "mealLD": "दुवै", "calFoot": "※ संख्या = कुल काम घण्टा · रङ = कामको प्रकार", "wkFoot": "※ रातो रेखा = साप्ताहिक ५२ घण्टा सीमा", "tblFoot": "※ मासिक हाजिरी विवरण अनुसार तयार पारिएको।", "factLine": "ओभरटाइम {ot}h · बिदाको काम {hd} दिन · लगातार {st} दिन", "rerollBtn": "नयाँ सन्देश ↻", "printBtn": "प्रिन्ट / PDF", "opt2p": "A4 २ पृष्ठ (मुख्य)", "opt1p": "A4 १ पृष्ठ छोटो", "biLabel": "कोरियन सहित", "tierTitle": {"overload": "🔥 धेरै मिहिनेत गर्नुभयो... आराम गर्नुहोला!", "busy": "💪 व्यस्त महिनामा उत्कृष्ट काम गर्नुभयो!", "holiday": "🌟 बिदाको दिन पनि काम गर्नुभएकोमा धन्यवाद!", "steady": "✨ सन्तुलित र उत्कृष्ट कामको गति!", "rest": "🌿 आराम गरेर ऊर्जा भर्ने महिना!"}, "tierMsgs": {"overload": ["तपाईंको मिहिनेतको लागि धेरै धन्यवाद! यो सप्ताहन्तमा राम्ररी आराम गर्नुहोला 🙏", "स्वास्थ्य सबैभन्दा महत्त्वपूर्ण छ! प्रशस्त पानी पिउनुहोस् र राम्ररी सुत्नुहोस् 💧"], "busy": ["धेरै राम्रो काम गर्नुभएको छ! कामको बीचमा सुरक्षा र स्वास्थ्यको ख्याल राख्नुहोला 💪"], "holiday": ["बिदाको दिन पनि साथ दिनुभएकोमा हार्दिक धन्यवाद! अर्को बिदामा मज्जाले आराम गर्नुहोला 🌿"], "steady": ["नियमित र सन्तुलित कामको लागि धन्यवाद! आजको दिन सुरक्षित र शुभ रहोस् ✨"], "rest": ["राम्ररी आराम गरेर नयाँ ऊर्जा भर्नुहोला! 🌿"]}}, "en": {"langName": "🇺🇸 English", "tabLabel": "Dashboard", "statusTitle": "{y}-{m} Attendance Summary · Data as of {m}/{d}", "empNo": "ID", "company": "Taelim", "workDays": "Work Days", "totalHours": "Total Hours", "overtime": "Overtime", "avgIn": "Avg Clock-In", "avgOut": "Avg Clock-Out", "leaveUsed": "Leave Used", "holWork": "Holiday Work", "longestDay": "Longest Day", "longestStreak": "Max Streak", "meals": "Meals (Lunch / Dinner)", "over52": "Over 52h Weeks", "checkNeeded": "Needs Review", "unitDay": "d", "unitTimes": "", "unitWeek": "w", "unitCase": "", "unitHr": "h", "subWorkDays": "Weekday {wd} · Hol {hd} / Full {fd}d", "subDailyAvg": "Avg {avg}h/day", "subOtBench": "Dept Avg {da}h · Co. Avg {ca}h", "subOtSelf": "Monthly cumulative overtime", "subEarliest": "Earliest {t}", "subLatest": "Latest {t}", "subLeaveBreak": "Full {a} · Half {h} · 2h {q}", "secCal": "Monthly Calendar", "secWeekly": "Weekly Hours (52h Limit)", "secDaily": "Daily Hours (Regular · OT · Holiday)", "secClock": "Clock-In / Out Pattern", "secComp": "Work Composition (Days)", "secOtCmp": "Overtime Comparison (Monthly)", "secHl": "Monthly Highlights", "secDetail": "Daily Detail Log", "dows": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "stNormal": "Regular", "stOvertime": "Overtime", "stHoliday": "Holiday", "stLeave": "Leave", "stHalf": "Half", "stQuarter": "2h Leave", "stCheck": "Review", "stOff": "Off", "stPending": "Pending", "legReg": "Regular", "legOt": "Overtime", "legHol": "Holiday", "legLimit52": "52h Cap", "legStd8": "Std 8h", "legIn": "Clock-In", "legOut": "Clock-Out", "legNormalWork": "Regular", "legLeaveHalf": "Leave", "cmpSelf": "You", "cmpDept": "Dept Avg", "cmpComp": "Company Avg", "hlLongest": "Longest Workday", "hlLatest": "Latest Clock-Out", "hlEarliest": "Earliest Clock-In", "hlStreak": "Longest Work Streak", "hlRank": "Overtime Rank", "hlOver52": "Weeks Over 52h", "hlMeals": "Total Meals This Month", "hlRankVal": "#{rk} of {tot} (Top {pct}%)", "hlOver52Val": "{w}w exceeded (Max {mx}h)", "hlOver52Ok": "Within limit (Max {mx}h)", "hlStreakVal": "{n} days in a row", "thDate": "Date", "thDow": "Day", "thType": "Type", "thIn": "In", "thOut": "Out", "thTot": "Total(h)", "thReg": "Reg(h)", "thOt": "OT(h)", "thHol": "Hol(h)", "thMeal": "Meal", "thState": "Status", "thNote": "Note", "tpWeekday": "Weekday", "tpSat": "Sat", "tpSun": "Sun", "tpHol": "Holiday", "mealL": "L", "mealD": "D", "mealLD": "L·D", "calFoot": "* Numbers = total hours after meal break · Colors = shift type", "wkFoot": "* Dashed red line = 52h weekly legal cap", "tblFoot": "* Calculated from monthly attendance log.", "factLine": "Overtime {ot}h · Holiday work {hd}d · Max streak {st}d", "rerollBtn": "New Tip ↻", "printBtn": "Print / Save PDF", "opt2p": "A4 2-Page (Default)", "opt1p": "A4 1-Page Compact", "biLabel": "Bilingual (KR)", "tierTitle": {"overload": "🔥 You've been working super hard... Take good care!", "busy": "💪 Busy month — thank you for your great effort!", "holiday": "🌟 Thank you for stepping up on holidays!", "steady": "✨ Great steady work rhythm this month!", "rest": "🌿 Recharging month — enjoy your well-earned rest!"}, "tierMsgs": {"overload": ["Thank you for your hard work! Please get plenty of rest this weekend 🙏", "Your health comes first — stay hydrated and get extra sleep tonight 💧", "Fatigue can cause small slips. Stretch before your shift and stay safe 🦺", "Amazing dedication this month! Treat yourself to a good meal and unwind 🍲"], "busy": ["You're handling a busy schedule wonderfully! Pace yourself and stay safe 💪", "Thanks for the extra hours — remember to recharge after work 🌙", "Keep up the great work and don't skip breaks or hydration ✨"], "holiday": ["We truly appreciate your holiday shift! Be sure to rest well on your next day off 🌿", "Thank you for supporting the team on a holiday — stay safe and healthy 🦺"], "steady": ["Balanced work and rest keeps you at your best! Have a safe and pleasant day ✨", "Awesome consistency this month — keep that healthy rhythm going 👍"], "rest": ["Enjoy your time off and recharge your batteries fully! 🌿", "Well-deserved rest makes every workday brighter — take care 🔋"]}}};
+
+window._trRptLastMsgIdx = window._trRptLastMsgIdx || {};
+
+function _trRptEsc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function _trRptFmt(tpl, vars) {
+  let out = String(tpl || '');
+  if (vars) {
+    Object.keys(vars).forEach(k => {
+      out = out.split('{' + k + '}').join(String(vars[k] == null ? '' : vars[k]));
+    });
+  }
+  return out;
+}
+
+function _trRptT(lang, key, vars) {
+  const dict = TR_RPT_I18N[lang] || TR_RPT_I18N.ko;
+  const val = (dict[key] !== undefined) ? dict[key] : TR_RPT_I18N.ko[key];
+  if (typeof val === 'string') return _trRptFmt(val, vars);
+  return val;
+}
+
+function _trRptBi(lang, bi, key, vars) {
+  const txt = _trRptT(lang, key, vars);
+  if (!bi || lang === 'ko') return _trRptEsc(txt);
+  const koTxt = _trRptT('ko', key, vars);
+  if (koTxt === txt) return _trRptEsc(txt);
+  return `${_trRptEsc(koTxt)}<span class="rpt-bi">/ ${_trRptEsc(txt)}</span>`;
+}
+
+function _trRptExpandDates(dateStr) {
+  const s = String(dateStr || '').trim();
+  if (!s) return [];
+  if (s.includes('~')) {
+    const [a, b] = s.split('~').map(x => x.trim());
+    const d1 = new Date(a), d2 = new Date(b);
+    if (!isNaN(d1) && !isNaN(d2) && d1 <= d2) {
+      const res = [];
+      const cur = new Date(d1);
+      for (let i = 0; i < 40 && cur <= d2; i++) {
+        res.push(`${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`);
+        cur.setDate(cur.getDate() + 1);
+      }
+      return res;
+    }
+  }
+  if (s.includes(',')) return s.split(',').map(x => x.trim()).filter(Boolean);
+  return [s];
+}
+
+function _trRptParseMin(hm) {
+  const m = String(hm || '').trim().match(/^(\d{1,2}):(\d{2})/);
+  if (!m) return null;
+  return Number(m[1]) * 60 + Number(m[2]);
+}
+
+function _trRptFmtMin(min) {
+  if (min == null || isNaN(min)) return '-';
+  let m = Math.round(min) % 1440;
+  if (m < 0) m += 1440;
+  return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+}
+
+function _trRptPickMsg(tier, lang, bi) {
+  const koPool = (TR_RPT_I18N.ko.tierMsgs && TR_RPT_I18N.ko.tierMsgs[tier]) || TR_RPT_I18N.ko.tierMsgs.steady;
+  const lgPool = (TR_RPT_I18N[lang] && TR_RPT_I18N[lang].tierMsgs && TR_RPT_I18N[lang].tierMsgs[tier]) || koPool;
+  const key = `${tier}|${lang}`;
+  let prev = window._trRptLastMsgIdx[key];
+  if (prev == null) {
+    try { const sv = sessionStorage.getItem('tr_rpt_msg_' + key); if (sv !== null) prev = Number(sv); } catch (e) {}
+  }
+  const poolLen = lang === 'ko' ? koPool.length : lgPool.length;
+  let pick = Math.floor(Math.random() * poolLen);
+  if (poolLen > 1 && pick === prev) {
+    pick = (pick + 1 + Math.floor(Math.random() * (poolLen - 1))) % poolLen;
+  }
+  window._trRptLastMsgIdx[key] = pick;
+  try { sessionStorage.setItem('tr_rpt_msg_' + key, String(pick)); } catch (e) {}
+
+  if (lang === 'ko') return _trRptEsc(koPool[pick]);
+  const foreignMsg = lgPool[pick % lgPool.length];
+  if (!bi) return _trRptEsc(foreignMsg);
+  const koPick = (pick + Math.floor(Math.random() * koPool.length)) % koPool.length;
+  return `${_trRptEsc(koPool[koPick])}<br><span style="opacity:0.86; font-size:0.93em;">${_trRptEsc(foreignMsg)}</span>`;
+}
+
+function computePersonalWorkReport_(emp, ym, opts) {
+  opts = opts || {};
+  const includeBenchmarks = Boolean(opts.includeBenchmarks);
+  const allEmps = opts.allEmployees || [];
+  const monthRecsMap = opts.monthRecsMap || {};
+  const holidays = opts.holidays || {};
+  const requests = opts.requests || [];
+
+  const nm = emp[1] || '';
+  const dept = emp[2] || '';
+  const empCode = emp[0] || '-';
+  const empType = emp[4] || '현장직';
+  const [yr, mo] = String(ym || '2026-12').split('-').map(Number);
+  const daysInMo = new Date(yr, mo, 0).getDate();
+  const ymPrefix = `${yr}-${String(mo).padStart(2, '0')}-`;
+
+  let dataAsOfDay = 0;
+  Object.keys(monthRecsMap).forEach(k => {
+    const arr = monthRecsMap[k] || [];
+    for (let i = 0; i < arr.length; i++) {
+      const dn = Number(arr[i][0] || 0);
+      const hasWork = Number(arr[i][3] || 0) > 0 || Boolean(arr[i][1]) || Boolean(arr[i][2]);
+      if (hasWork && dn > dataAsOfDay) dataAsOfDay = dn;
+    }
+  });
+  const rawRecs = monthRecsMap[nm] || [];
+  const recMap = {};
+  rawRecs.forEach(r => {
+    const dn = Number(r[0] || 0);
+    if (dn >= 1 && dn <= daysInMo) {
+      recMap[dn] = r;
+      if (dn > dataAsOfDay && (Number(r[3] || 0) > 0 || r[1] || r[2])) dataAsOfDay = dn;
+    }
+  });
+  if (dataAsOfDay === 0) {
+    const now = new Date();
+    dataAsOfDay = (yr === now.getFullYear() && mo === now.getMonth() + 1) ? now.getDate() : daysInMo;
+  }
+
+  const portalLvByDay = {};
+  requests.forEach(r => {
+    if (r.kind !== 'LEAVE' || r.rejected || r.name !== nm) return;
+    _trRptExpandDates(r.date).forEach(ds => {
+      if (ds.startsWith(ymPrefix)) {
+        const dn = Number(ds.slice(8, 10));
+        if (dn >= 1 && dn <= daysInMo) portalLvByDay[dn] = r;
+      }
+    });
+  });
+
+  let fullWorkDays = 0;
+  let workDays = 0, weekdayWorkDays = 0, holWorkDays = 0;
+  let totalH = 0, otH = 0, regTotalH = 0, holTotalH = 0;
+  let inMinSum = 0, inCnt = 0, earliestInMin = null, earliestInDay = null;
+  let outMinSum = 0, outCnt = 0, latestOutMin = null, latestOutDay = null;
+  let cntAnnual = 0, cntHalf = 0, cntQuarter = 0;
+  let maxWorkH = 0, maxWorkDay = null;
+  let curStreak = 0, maxStreak = 0;
+  let lunchCnt = 0, dinnerCnt = 0, checkNeededCnt = 0;
+  const comp = { normal: 0, overtime: 0, holiday: 0, leave: 0, check: 0 };
+
+  const days = [];
+  const weeksMap = {};
+  const firstDowMon = (new Date(yr, mo - 1, 1).getDay() + 6) % 7;
+
+  for (let d = 1; d <= daysInMo; d++) {
+    const dt = new Date(yr, mo - 1, d);
+    const dowSun = dt.getDay();
+    const dowMon = (dowSun + 6) % 7;
+    const ds = `${ymPrefix}${String(d).padStart(2, '0')}`;
+    const holName = holidays[ds] || '';
+    const isHol = Boolean(holName);
+    const isOff = (dowSun === 0 || dowSun === 6 || isHol);
+    if (!isOff) fullWorkDays++;
+
+    const r = recMap[d];
+    const pLv = portalLvByDay[d];
+    let inS = '', outS = '', tot = 0, ot = 0, lv = 0, stStr = '', lM = 0, dM = 0, note = '', adjMin = 0, adjReason = '';
+    if (r) {
+      inS = String(r[1] || '').trim();
+      outS = String(r[2] || '').trim();
+      tot = Math.round(Number(r[3] || 0) * 100) / 100;
+      ot = Math.round(Number(r[5] || 0) * 100) / 100;
+      lv = Number(r[6] || 0);
+      stStr = String(r[7] || '').trim();
+      lM = Number(r[8] || 0);
+      dM = Number(r[9] || 0);
+      note = String(r[10] || '').trim();
+      adjMin = Number(r[11] || 0);
+      adjReason = String(r[12] || '').trim();
+    }
+
+    let lvType = '';
+    if (lv >= 8) { lvType = 'leave'; cntAnnual++; }
+    else if (lv >= 4) { lvType = 'half'; cntHalf++; }
+    else if (lv >= 2) { lvType = 'quarter'; cntQuarter++; }
+    else if (pLv && !tot) {
+      const ptp = String(pLv.leaveType || '연차');
+      if (ptp.includes('반반차')) { lvType = 'quarter'; cntQuarter++; }
+      else if (ptp.includes('반차')) { lvType = 'half'; cntHalf++; }
+      else { lvType = 'leave'; cntAnnual++; }
+    }
+
+    let reg = 0, otDay = 0, holDay = 0;
+    let statusCode = 'off';
+    const isMissingTag = stStr.includes('미태그') || stStr.includes('확인');
+
+    if (tot > 0) {
+      workDays++;
+      totalH += tot;
+      curStreak++;
+      if (curStreak > maxStreak) maxStreak = curStreak;
+      if (tot > maxWorkH) { maxWorkH = tot; maxWorkDay = d; }
+
+      if (isOff) {
+        holWorkDays++;
+        otDay = Math.max(0, ot);
+        holDay = Math.max(0, Math.round((tot - otDay) * 100) / 100);
+        if (holDay === 0 && tot > 0) { holDay = tot; otDay = 0; }
+        otH += otDay;
+        holTotalH += holDay;
+        statusCode = 'holiday';
+        comp.holiday++;
+      } else {
+        weekdayWorkDays++;
+        otDay = Math.max(0, ot);
+        reg = Math.max(0, Math.round((tot - otDay) * 100) / 100);
+        otH += otDay;
+        regTotalH += reg;
+        if (otDay > 0) { statusCode = 'overtime'; comp.overtime++; }
+        else { statusCode = 'normal'; comp.normal++; }
+      }
+
+      const inM = _trRptParseMin(inS);
+      const outM = _trRptParseMin(outS);
+      if (inM != null) {
+        inMinSum += inM; inCnt++;
+        if (earliestInMin == null || inM < earliestInMin) { earliestInMin = inM; earliestInDay = d; }
+      }
+      if (outM != null) {
+        const adjOut = (inM != null && outM < inM) ? outM + 1440 : outM;
+        outMinSum += adjOut; outCnt++;
+        if (latestOutMin == null || adjOut > latestOutMin) { latestOutMin = adjOut; latestOutDay = d; }
+      }
+      lunchCnt += lM;
+      dinnerCnt += dM;
+      if (lvType === 'half' || lvType === 'quarter') {
+        comp.leave++;
+      }
+    } else {
+      curStreak = 0;
+      if (lvType) {
+        statusCode = lvType;
+        comp.leave++;
+      } else if (isMissingTag) {
+        statusCode = 'check';
+        checkNeededCnt++;
+        comp.check++;
+      } else if (isOff) {
+        statusCode = 'off';
+      } else if (d > dataAsOfDay) {
+        statusCode = 'pending';
+      } else {
+        statusCode = 'off';
+      }
+    }
+
+    const wkIdx = Math.floor((d - 1 + firstDowMon) / 7);
+    if (!weeksMap[wkIdx]) {
+      weeksMap[wkIdx] = { idx: wkIdx, startD: d, endD: d, reg: 0, ot: 0, hol: 0, tot: 0 };
+    }
+    const wk = weeksMap[wkIdx];
+    wk.endD = d;
+    wk.reg += reg;
+    wk.ot += otDay;
+    wk.hol += holDay;
+    wk.tot += tot;
+
+    const dayTypeKey = isHol ? 'tpHol' : (dowSun === 6 ? 'tpSat' : (dowSun === 0 ? 'tpSun' : 'tpWeekday'));
+    days.push({
+      d, dowMon, dowSun, ds, holName, isHol, isOff, dayTypeKey,
+      inS, outS, tot, reg, ot: otDay, hol: holDay, lv, lvType,
+      lunch: lM, dinner: dM, statusCode, note: note || (isHol ? holName : ''),
+      adjMin, adjReason
+    });
+  }
+
+  const weeks = Object.keys(weeksMap).sort((a, b) => Number(a) - Number(b)).map(k => {
+    const w = weeksMap[k];
+    return {
+      label: `${mo}/${w.startD}~${mo}/${w.endD}`,
+      reg: Math.round(w.reg * 10) / 10,
+      ot: Math.round(w.ot * 10) / 10,
+      hol: Math.round(w.hol * 10) / 10,
+      tot: Math.round(w.tot * 10) / 10,
+      over52: w.tot > 52
+    };
+  });
+
+  const over52Weeks = weeks.filter(w => w.over52).length;
+  const maxWeekH = weeks.reduce((mx, w) => Math.max(mx, w.tot), 0);
+  const leaveDaysTotal = Math.round((cntAnnual * 1 + cntHalf * 0.5 + cntQuarter * 0.25) * 100) / 100;
+  totalH = Math.round(totalH * 10) / 10;
+  otH = Math.round(otH * 10) / 10;
+  const avgDailyH = workDays > 0 ? Math.round((totalH / workDays) * 10) / 10 : 0;
+
+  let bench = null;
+  if (includeBenchmarks) {
+    const empDeptByName = {};
+    const mgrSet = new Set();
+    allEmps.forEach(e => {
+      empDeptByName[e[1]] = e[2] || '';
+      if (String(e[4] || '').trim() === '관리직') mgrSet.add(e[1]);
+    });
+    const otList = [];
+    const deptOtList = [];
+    Object.keys(monthRecsMap).forEach(k => {
+      if (mgrSet.has(k)) return;
+      const arr = monthRecsMap[k] || [];
+      let sumOt = 0, worked = 0;
+      for (let i = 0; i < arr.length; i++) {
+        if (Number(arr[i][3] || 0) > 0) worked++;
+        sumOt += Math.max(0, Number(arr[i][5] || 0));
+      }
+      if (worked > 0 || k === nm) {
+        const val = Math.round(sumOt * 10) / 10;
+        otList.push({ name: k, ot: val });
+        if ((empDeptByName[k] || '') === dept) deptOtList.push(val);
+      }
+    });
+    if (!otList.some(x => x.name === nm)) {
+      otList.push({ name: nm, ot: otH });
+      deptOtList.push(otH);
+    }
+    otList.sort((a, b) => b.ot - a.ot);
+    const rkIdx = otList.findIndex(x => x.name === nm);
+    const otRank = rkIdx >= 0 ? rkIdx + 1 : otList.length;
+    const otTotalEmps = otList.length;
+    const otTopPct = otTotalEmps > 0 ? Math.max(1, Math.round((otRank / otTotalEmps) * 100)) : 100;
+    const compAvgOt = otList.length ? Math.round((otList.reduce((s, x) => s + x.ot, 0) / otList.length) * 10) / 10 : 0;
+    const deptAvgOt = deptOtList.length ? Math.round((deptOtList.reduce((s, x) => s + x.ot, 0) / deptOtList.length) * 10) / 10 : 0;
+    bench = { deptAvgOt, compAvgOt, otRank, otTotalEmps, otTopPct };
+  }
+
+  let tier = 'steady';
+  if (over52Weeks >= 1 || otH >= 35 || (maxStreak >= 6 && otH >= 25)) tier = 'overload';
+  else if (otH >= 18 || holWorkDays >= 2) tier = 'busy';
+  else if (holWorkDays >= 1) tier = 'holiday';
+  else if (workDays < 5 || leaveDaysTotal >= 4) tier = 'rest';
+  else tier = 'steady';
+
+  return {
+    yr, mo, daysInMo, dataAsOfDay,
+    emp: { code: empCode, name: nm, dept, type: empType },
+    workDays, weekdayWorkDays, holWorkDays, fullWorkDays,
+    totalH, avgDailyH, otH,
+    avgInStr: inCnt ? _trRptFmtMin(inMinSum / inCnt) : '-',
+    earliestInStr: earliestInMin != null ? _trRptFmtMin(earliestInMin) : '-',
+    earliestInDay,
+    avgOutStr: outCnt ? _trRptFmtMin(outMinSum / outCnt) : '-',
+    latestOutStr: latestOutMin != null ? _trRptFmtMin(latestOutMin) : '-',
+    latestOutDay,
+    leaveDaysTotal, cntAnnual, cntHalf, cntQuarter,
+    maxWorkH, maxWorkDay, maxStreak,
+    lunchCnt, dinnerCnt,
+    over52Weeks, maxWeekH, checkNeededCnt,
+    weeks, days, comp, bench, tier
+  };
+}
+
+function _trRptWeeklySvg(rpt, lang) {
+  const W = 430, H = 225, padL = 34, padR = 14, padT = 18, padB = 46;
+  const chartW = W - padL - padR, chartH = H - padT - padB;
+  const maxVal = Math.max(70, Math.ceil((rpt.maxWeekH + 10) / 10) * 10);
+  const yOf = v => padT + chartH - (Math.min(maxVal, Math.max(0, v)) / maxVal) * chartH;
+
+  let grid = '';
+  const step = maxVal > 80 ? 20 : 10;
+  for (let v = 0; v <= maxVal; v += step) {
+    const y = yOf(v);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#E2E8F0" stroke-width="1"/>`;
+    grid += `<text x="${padL-5}" y="${y+3.5}" text-anchor="end" font-size="9.5" fill="#64748B" font-weight="600">${v}h</text>`;
+  }
+  const n = Math.max(1, rpt.weeks.length);
+  const slotW = chartW / n;
+  const barW = Math.min(34, slotW * 0.56);
+  let bars = '';
+  rpt.weeks.forEach((w, i) => {
+    const cx = padL + slotW * i + slotW / 2;
+    const x = cx - barW / 2;
+    const baseY = yOf(0);
+    const regY = yOf(w.reg);
+    const otTopY = yOf(w.reg + w.ot);
+    const holTopY = yOf(w.reg + w.ot + w.hol);
+    if (w.reg > 0) bars += `<rect x="${x}" y="${regY}" width="${barW}" height="${Math.max(1, baseY - regY)}" fill="#1E3A5F"/>`;
+    if (w.ot > 0)  bars += `<rect x="${x}" y="${otTopY}" width="${barW}" height="${Math.max(1, regY - otTopY)}" fill="#F59E0B"/>`;
+    if (w.hol > 0) bars += `<rect x="${x}" y="${holTopY}" width="${barW}" height="${Math.max(1, otTopY - holTopY)}" fill="#0D9488"/>`;
+    if (w.tot > 0) {
+      bars += `<text x="${cx}" y="${holTopY - 4}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${w.over52 ? '#DC2626' : '#334155'}">${w.tot.toFixed(1)}</text>`;
+    }
+    bars += `<text x="${cx}" y="${H - 27}" text-anchor="middle" font-size="9.5" fill="#475569" font-weight="700">${_trRptEsc(w.label)}</text>`;
+  });
+  const y52 = yOf(52);
+  const capLine = `<line x1="${padL}" y1="${y52}" x2="${W-padR}" y2="${y52}" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+  const legReg = _trRptEsc(_trRptT(lang, 'legReg'));
+  const legOt = _trRptEsc(_trRptT(lang, 'legOt'));
+  const legCap = _trRptEsc(_trRptT(lang, 'legLimit52'));
+  const legend = `
+    <g transform="translate(${padL + 20}, ${H - 12})">
+      <rect x="0" y="-7" width="12" height="7" fill="#1E3A5F"/><text x="16" y="0" font-size="9.5" fill="#475569" font-weight="700">${legReg}</text>
+      <rect x="92" y="-7" width="12" height="7" fill="#F59E0B"/><text x="108" y="0" font-size="9.5" fill="#475569" font-weight="700">${legOt}</text>
+      <line x1="188" y1="-3.5" x2="206" y2="-3.5" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4 3"/><text x="211" y="0" font-size="9.5" fill="#DC2626" font-weight="700">${legCap}</text>
+    </g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${grid}${bars}${capLine}${legend}</svg>`;
+}
+
+function _trRptDailySvg(rpt, lang) {
+  const W = 480, H = 200, padL = 30, padR = 10, padT = 14, padB = 42;
+  const chartW = W - padL - padR, chartH = H - padT - padB;
+  const maxH = Math.max(14, Math.ceil((rpt.maxWorkH + 2) / 2) * 2);
+  const yOf = v => padT + chartH - (Math.min(maxH, Math.max(0, v)) / maxH) * chartH;
+
+  let grid = '';
+  for (let v = 0; v <= maxH; v += 2) {
+    const y = yOf(v);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#E2E8F0" stroke-width="0.9"/>`;
+    grid += `<text x="${padL-4}" y="${y+3}" text-anchor="end" font-size="9" fill="#64748B" font-weight="600">${v}h</text>`;
+  }
+  const n = rpt.daysInMo;
+  const slotW = chartW / n;
+  const barW = Math.max(5, slotW * 0.66);
+  let bars = '';
+  rpt.days.forEach((day, idx) => {
+    const cx = padL + slotW * idx + slotW / 2;
+    const x = cx - barW / 2;
+    const baseY = yOf(0);
+    if (day.tot > 0) {
+      const y1 = yOf(day.reg);
+      const y2 = yOf(day.reg + day.ot);
+      const y3 = yOf(day.reg + day.ot + day.hol);
+      if (day.reg > 0) bars += `<rect x="${x}" y="${y1}" width="${barW}" height="${Math.max(1, baseY - y1)}" fill="#1E3A5F"/>`;
+      if (day.ot > 0)  bars += `<rect x="${x}" y="${y2}" width="${barW}" height="${Math.max(1, y1 - y2)}" fill="#F59E0B"/>`;
+      if (day.hol > 0) bars += `<rect x="${x}" y="${y3}" width="${barW}" height="${Math.max(1, y2 - y3)}" fill="#0D9488"/>`;
+    }
+    bars += `<text x="${cx}" y="${H - 25}" text-anchor="middle" font-size="8.2" fill="#475569" font-weight="600">${day.d}</text>`;
+  });
+  const y8 = yOf(8);
+  const stdLine = `<line x1="${padL}" y1="${y8}" x2="${W-padR}" y2="${y8}" stroke="#64748B" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+  const leg = `
+    <g transform="translate(${padL + 34}, ${H - 9})">
+      <rect x="0" y="-7" width="11" height="7" fill="#1E3A5F"/><text x="15" y="0" font-size="9" fill="#475569" font-weight="700">${_trRptEsc(_trRptT(lang,'legReg'))}</text>
+      <rect x="85" y="-7" width="11" height="7" fill="#F59E0B"/><text x="100" y="0" font-size="9" fill="#475569" font-weight="700">${_trRptEsc(_trRptT(lang,'legOt'))}</text>
+      <rect x="172" y="-7" width="11" height="7" fill="#0D9488"/><text x="187" y="0" font-size="9" fill="#475569" font-weight="700">${_trRptEsc(_trRptT(lang,'legHol'))}</text>
+      <line x1="262" y1="-3.5" x2="278" y2="-3.5" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/><text x="283" y="0" font-size="9" fill="#64748B" font-weight="700">${_trRptEsc(_trRptT(lang,'legStd8'))}</text>
+    </g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${grid}${bars}${stdLine}${leg}</svg>`;
+}
+
+function _trRptClockSvg(rpt, lang) {
+  const W = 440, H = 200, padL = 38, padR = 10, padT = 14, padB = 42;
+  const chartW = W - padL - padR, chartH = H - padT - padB;
+  const maxMin = 24 * 60;
+  const yOf = m => padT + chartH - (Math.min(maxMin, Math.max(0, m)) / maxMin) * chartH;
+
+  let grid = '';
+  for (let h = 0; h <= 24; h += 3) {
+    const y = yOf(h * 60);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#E2E8F0" stroke-width="0.9"/>`;
+    grid += `<text x="${padL-5}" y="${y+3}" text-anchor="end" font-size="8.8" fill="#64748B" font-weight="600">${String(h).padStart(2,'0')}:00</text>`;
+  }
+  const n = rpt.daysInMo;
+  const slotW = chartW / n;
+  let inSegs = '', outSegs = '', dots = '', xLbls = '';
+  let curIn = [], curOut = [];
+
+  const flush = (pts, color) => {
+    if (pts.length >= 2) {
+      return `<polyline fill="none" stroke="${color}" stroke-width="2" points="${pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}"/>`;
+    }
+    return '';
+  };
+
+  rpt.days.forEach((day, idx) => {
+    const cx = padL + slotW * idx + slotW / 2;
+    xLbls += `<text x="${cx}" y="${H - 25}" text-anchor="middle" font-size="8" fill="#475569" font-weight="600">${day.d}</text>`;
+    const inM = _trRptParseMin(day.inS);
+    const outM = _trRptParseMin(day.outS);
+    if (inM != null) {
+      const py = yOf(inM);
+      curIn.push([cx, py]);
+      dots += `<circle cx="${cx}" cy="${py}" r="2.8" fill="#2563EB"/>`;
+    } else {
+      inSegs += flush(curIn, '#2563EB'); curIn = [];
+    }
+    if (outM != null) {
+      const py = yOf(outM);
+      curOut.push([cx, py]);
+      dots += `<circle cx="${cx}" cy="${py}" r="2.8" fill="#EA580C"/>`;
+    } else {
+      outSegs += flush(curOut, '#EA580C'); curOut = [];
+    }
+  });
+  inSegs += flush(curIn, '#2563EB');
+  outSegs += flush(curOut, '#EA580C');
+
+  const leg = `
+    <g transform="translate(${W/2 - 65}, ${H - 9})">
+      <circle cx="6" cy="-3.5" r="3" fill="#2563EB"/><line x1="0" y1="-3.5" x2="12" y2="-3.5" stroke="#2563EB" stroke-width="2"/>
+      <text x="17" y="0" font-size="9.5" fill="#475569" font-weight="700">${_trRptEsc(_trRptT(lang,'legIn'))}</text>
+      <circle cx="82" cy="-3.5" r="3" fill="#EA580C"/><line x1="76" y1="-3.5" x2="88" y2="-3.5" stroke="#EA580C" stroke-width="2"/>
+      <text x="93" y="0" font-size="9.5" fill="#475569" font-weight="700">${_trRptEsc(_trRptT(lang,'legOut'))}</text>
+    </g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${grid}${inSegs}${outSegs}${dots}${xLbls}${leg}</svg>`;
+}
+
+function _trRptDonutSvg(rpt, lang) {
+  const W = 280, H = 186, cx = 92, cy = 92, r = 56, sw = 26;
+  const items = [
+    { key: 'normal',   val: rpt.comp.normal,   color: '#60A5FA', lbl: _trRptT(lang, 'legNormalWork') },
+    { key: 'overtime', val: rpt.comp.overtime, color: '#F59E0B', lbl: _trRptT(lang, 'stOvertime') },
+    { key: 'holiday',  val: rpt.comp.holiday,  color: '#10B981', lbl: _trRptT(lang, 'stHoliday') },
+    { key: 'leave',    val: rpt.comp.leave,    color: '#A78BFA', lbl: _trRptT(lang, 'legLeaveHalf') },
+    { key: 'check',    val: rpt.comp.check,    color: '#EF4444', lbl: _trRptT(lang, 'stCheck') }
+  ];
+  const total = items.reduce((s, x) => s + x.val, 0);
+  const circ = 2 * Math.PI * r;
+  let arcs = '', labels = '';
+  if (total === 0) {
+    arcs = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="${sw}"/>`;
+    labels = `<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" fill="#94A3B8" font-weight="700">0</text>`;
+  } else {
+    let offset = 0;
+    const unitD = _trRptT(lang, 'unitDay');
+    items.forEach(it => {
+      if (it.val <= 0) return;
+      const frac = it.val / total;
+      const len = frac * circ;
+      arcs += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${it.color}" stroke-width="${sw}" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"/>`;
+      if (frac >= 0.06) {
+        const midAng = ((offset + len / 2) / circ) * 2 * Math.PI - Math.PI / 2;
+        const lx = cx + Math.cos(midAng) * r;
+        const ly = cy + Math.sin(midAng) * r + 3.5;
+        labels += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFFFFF">${it.val}${_trRptEsc(unitD)}</text>`;
+      }
+      offset += len;
+    });
+    labels += `<text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="15" font-weight="900" fill="#1E3A5F">${total}</text>`;
+    labels += `<text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">${_trRptEsc(unitD)}</text>`;
+  }
+  let leg = '';
+  items.forEach((it, idx) => {
+    const y = 44 + idx * 24;
+    leg += `<rect x="176" y="${y-8}" width="9" height="9" rx="2" fill="${it.color}"/>`;
+    leg += `<text x="190" y="${y}" font-size="10.5" fill="#334155" font-weight="700">${_trRptEsc(it.lbl)} (${it.val})</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${arcs}${labels}${leg}</svg>`;
+}
+
+function _trRptOtCompareSvg(rpt, lang) {
+  if (!rpt.bench) return '';
+  const W = 310, H = 186, padL = 74, padR = 42, padT = 20, padB = 18;
+  const chartW = W - padL - padR, chartH = H - padT - padB;
+  const rows = [
+    { lbl: _trRptT(lang, 'cmpSelf'), val: rpt.otH, color: '#F59E0B' },
+    { lbl: _trRptT(lang, 'cmpDept'), val: rpt.bench.deptAvgOt, color: '#7C93B0' },
+    { lbl: _trRptT(lang, 'cmpComp'), val: rpt.bench.compAvgOt, color: '#B0C2D6' }
+  ];
+  const maxVal = Math.max(20, Math.ceil((Math.max(...rows.map(r => r.val)) + 8) / 10) * 10);
+  const xOf = v => padL + (Math.min(maxVal, Math.max(0, v)) / maxVal) * chartW;
+  let grid = '';
+  const step = maxVal > 60 ? 20 : 10;
+  for (let v = 0; v <= maxVal; v += step) {
+    const x = xOf(v);
+    grid += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H-padB}" stroke="#E2E8F0" stroke-width="0.9"/>`;
+    grid += `<text x="${x}" y="${padT - 5}" text-anchor="middle" font-size="9" fill="#64748B" font-weight="600">${v}h</text>`;
+  }
+  const slotH = chartH / 3;
+  const barH = 26;
+  let bars = '';
+  rows.forEach((r, idx) => {
+    const cy = padT + slotH * idx + slotH / 2;
+    const y = cy - barH / 2;
+    const bw = Math.max(2, xOf(r.val) - padL);
+    bars += `<text x="${padL - 8}" y="${cy + 4}" text-anchor="end" font-size="10.5" fill="#334155" font-weight="800">${_trRptEsc(r.lbl)}</text>`;
+    bars += `<rect x="${padL}" y="${y}" width="${bw}" height="${barH}" rx="4" fill="${r.color}"/>`;
+    bars += `<text x="${padL + bw + 6}" y="${cy + 4}" font-size="10.5" fill="#0F172A" font-weight="900">${r.val.toFixed(1)}h</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${grid}${bars}</svg>`;
+}
+
+function buildPersonalWorkReportHtml_(rpt, opts) {
+  opts = opts || {};
+  const lang = opts.lang || 'ko';
+  const bi = Boolean(opts.bilingual && lang !== 'ko');
+  const includeBenchmarks = Boolean(opts.includeBenchmarks && rpt.bench);
+  const allowReroll = Boolean(opts.allowReroll);
+  const rerollAction = opts.rerollAction || '';
+  const dows = _trRptT(lang, 'dows');
+
+  const stKeyMap = {
+    normal: 'stNormal', overtime: 'stOvertime', holiday: 'stHoliday',
+    leave: 'stLeave', half: 'stHalf', quarter: 'stQuarter',
+    check: 'stCheck', off: 'stOff', pending: 'stPending'
+  };
+  const stLabel = (code) => _trRptT(lang, stKeyMap[code] || 'stOff');
+
+  const asOfTxt = _trRptBi(lang, bi, 'statusTitle', { y: rpt.yr, m: rpt.mo, d: rpt.dataAsOfDay });
+  const tierTitles = _trRptT(lang, 'tierTitle');
+  const koTierTitles = TR_RPT_I18N.ko.tierTitle;
+  const bannerTitleHtml = (!bi || lang === 'ko')
+    ? _trRptEsc(tierTitles[rpt.tier] || tierTitles.steady)
+    : `${_trRptEsc(koTierTitles[rpt.tier])}<span class="rpt-bi">/ ${_trRptEsc(tierTitles[rpt.tier])}</span>`;
+  const bannerMsgHtml = _trRptPickMsg(rpt.tier, lang, bi);
+  const factVars = { ot: rpt.otH.toFixed(1), hd: rpt.holWorkDays, st: rpt.maxStreak };
+  const bannerFactHtml = _trRptBi(lang, bi, 'factLine', factVars);
+
+  const uD = _trRptT(lang, 'unitDay');
+  const uT = _trRptT(lang, 'unitTimes');
+  const uW = _trRptT(lang, 'unitWeek');
+  const uC = _trRptT(lang, 'unitCase');
+  const otSubHtml = includeBenchmarks
+    ? _trRptBi(lang, bi, 'subOtBench', { da: rpt.bench.deptAvgOt.toFixed(1), ca: rpt.bench.compAvgOt.toFixed(1) })
+    : _trRptBi(lang, bi, 'subOtSelf');
+
+  const firstDowMon = (new Date(rpt.yr, rpt.mo - 1, 1).getDay() + 6) % 7;
+  let calCells = [];
+  for (let i = 0; i < firstDowMon; i++) calCells.push('<td class="empty"></td>');
+  rpt.days.forEach(day => {
+    let valTxt = '';
+    if (day.tot > 0) valTxt = day.tot.toFixed(1);
+    else if (day.statusCode === 'leave' || day.statusCode === 'half' || day.statusCode === 'quarter' || day.statusCode === 'check') {
+      valTxt = stLabel(day.statusCode);
+    }
+    calCells.push(`<td class="st-${day.statusCode}"><div class="tr-rpt-cal-dn">${day.d}</div><div class="tr-rpt-cal-val">${_trRptEsc(valTxt)}</div></td>`);
+  });
+  while (calCells.length % 7 !== 0) calCells.push('<td class="empty"></td>');
+  let calRows = '';
+  for (let i = 0; i < calCells.length; i += 7) {
+    calRows += `<tr>${calCells.slice(i, i + 7).join('')}</tr>`;
+  }
+
+  const fmtDayDow = (dNum) => {
+    if (!dNum) return '-';
+    const dayObj = rpt.days[dNum - 1];
+    const dw = dayObj ? dows[dayObj.dowMon] : '';
+    return `${rpt.mo}/${dNum}(${dw})`;
+  };
+  const hlLongestVal = rpt.maxWorkDay ? `${fmtDayDow(rpt.maxWorkDay)} · ${rpt.maxWorkH.toFixed(1)}${_trRptT(lang,'unitHr')}` : '-';
+  const hlLatestVal = rpt.latestOutDay ? `${fmtDayDow(rpt.latestOutDay)} · ${rpt.latestOutStr}` : '-';
+  const hlEarliestVal = rpt.earliestInDay ? `${fmtDayDow(rpt.earliestInDay)} · ${rpt.earliestInStr}` : '-';
+  const hlStreakVal = rpt.maxStreak > 0 ? _trRptT(lang, 'hlStreakVal', { n: rpt.maxStreak }) : '-';
+  const hlOver52Val = rpt.over52Weeks > 0
+    ? _trRptT(lang, 'hlOver52Val', { w: rpt.over52Weeks, mx: rpt.maxWeekH.toFixed(1) })
+    : _trRptT(lang, 'hlOver52Ok', { mx: rpt.maxWeekH.toFixed(1) });
+
+  let hlExtraRow = '';
+  if (includeBenchmarks) {
+    const rkVal = _trRptT(lang, 'hlRankVal', { tot: rpt.bench.otTotalEmps, rk: rpt.bench.otRank, pct: rpt.bench.otTopPct });
+    hlExtraRow = `<tr><td>${_trRptBi(lang, bi, 'hlRank')}</td><td>${_trRptEsc(rkVal)}</td></tr>`;
+  } else {
+    hlExtraRow = `<tr><td>${_trRptBi(lang, bi, 'hlMeals')}</td><td>${rpt.lunchCnt} / ${rpt.dinnerCnt}${_trRptEsc(uT)}</td></tr>`;
+  }
+
+  const maxBarH = Math.max(12, rpt.maxWorkH || 12);
+  const detailRowsHtml = rpt.days.map(day => {
+    const dw = dows[day.dowMon];
+    const dowStyle = day.dowSun === 0 || day.isHol ? 'color:#DC2626;font-weight:800;' : (day.dowSun === 6 ? 'color:#1D4ED8;font-weight:800;' : '');
+    const pct = day.tot > 0 ? Math.min(100, Math.round((day.tot / maxBarH) * 100)) : 0;
+    const totCell = day.tot > 0
+      ? `<span class="tr-rpt-databar"><span class="tr-rpt-databar-fill" style="width:${pct}%;"></span><span class="tr-rpt-databar-txt">${day.tot.toFixed(1)}</span></span>`
+      : '';
+    const mealTxt = (day.lunch && day.dinner) ? _trRptT(lang, 'mealLD') : (day.lunch ? _trRptT(lang, 'mealL') : (day.dinner ? _trRptT(lang, 'mealD') : ''));
+    const stText = (bi && lang !== 'ko')
+      ? `${_trRptT('ko', stKeyMap[day.statusCode] || 'stOff')} / ${stLabel(day.statusCode)}`
+      : stLabel(day.statusCode);
+    const isOffRow = (day.statusCode === 'off' || day.statusCode === 'pending');
+    return `
+      <tr class="${isOffRow ? 'row-off' : ''}">
+        <td>${rpt.mo}/${day.d}</td>
+        <td style="${dowStyle}">${_trRptEsc(dw)}</td>
+        <td style="${day.isHol ? 'color:#DC2626;font-weight:800;' : ''}">${_trRptEsc(_trRptT(lang, day.dayTypeKey))}</td>
+        <td>${_trRptEsc(day.inS)}</td>
+        <td>${_trRptEsc(day.outS)}</td>
+        <td>${totCell}</td>
+        <td>${day.reg > 0 ? day.reg.toFixed(1) : ''}</td>
+        <td style="${day.ot > 0 ? 'color:#B45309;font-weight:800;' : ''}">${day.ot > 0 ? day.ot.toFixed(1) : ''}</td>
+        <td style="${day.hol > 0 ? 'color:#0F766E;font-weight:800;' : ''}">${day.hol > 0 ? day.hol.toFixed(1) : ''}</td>
+        <td>${_trRptEsc(mealTxt)}</td>
+        <td><span class="tr-rpt-st-pill st-${day.statusCode}">${_trRptEsc(stText)}</span></td>
+        <td style="text-align:left; font-size:10.5px; color:#64748B; max-width:150px; overflow:hidden; text-overflow:ellipsis;">${day.adjMin ? (allowReroll ? _buildIdxAdjPillHtml_(day.adjMin, day.adjReason, `${rpt.yr}.${String(rpt.mo).padStart(2,'0')}.${String(day.d).padStart(2,'0')} (${dw})`, day.tot, true) + (day.note ? ' ' + _trRptEsc(day.note) : '') : _trRptEsc(`[${L('adjTag')} ${_fmtIdxAdjMin_(day.adjMin, lang)}]${day.adjReason ? ' ' + day.adjReason : ''}${day.note ? ' · ' + day.note : ''}`)) : _trRptEsc(day.note)}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const page1Html = `
+    <div class="tr-rpt-page1">
+      <div class="tr-rpt-top">
+        <div>
+          <div class="tr-rpt-asof">${asOfTxt}</div>
+          <div class="tr-rpt-emp-name">${_trRptEsc(rpt.emp.name)}</div>
+          <div class="tr-rpt-emp-sub">${_trRptEsc(rpt.emp.dept)} · ${_trRptEsc(_trRptT(lang, 'company'))}</div>
+          <div class="tr-rpt-emp-meta">${_trRptBi(lang, bi, 'empNo')} ${_trRptEsc(rpt.emp.code)} · ${_trRptEsc(rpt.emp.type)}</div>
+        </div>
+        <div class="tr-rpt-name-badge">${_trRptEsc(rpt.emp.name)}</div>
+      </div>
+
+      <div class="tr-rpt-banner tier-${rpt.tier}">
+        <div style="min-width:0; flex:1;">
+          <div class="tr-rpt-banner-title">${bannerTitleHtml}</div>
+          <div class="tr-rpt-banner-msg">${bannerMsgHtml}</div>
+          <div class="tr-rpt-banner-fact">${bannerFactHtml}</div>
+        </div>
+        ${allowReroll && rerollAction ? `<button type="button" class="tr-rpt-reroll-btn no-print tap" onclick="${rerollAction}">${_trRptEsc(_trRptT(lang, 'rerollBtn'))}</button>` : ''}
+      </div>
+
+      <div class="tr-rpt-kpi-wrap">
+        <div class="tr-rpt-kpi-row1">
+          <div class="tr-rpt-kpi-cell">
+            <div class="tr-rpt-kpi-lbl">${_trRptBi(lang, bi, 'workDays')}</div>
+            <div class="tr-rpt-kpi-val">${rpt.workDays}${_trRptEsc(uD)}</div>
+            <div class="tr-rpt-kpi-sub">${_trRptEsc(_trRptT(lang, 'subWorkDays', { wd: rpt.weekdayWorkDays, hd: rpt.holWorkDays, fd: rpt.fullWorkDays }))}</div>
+          </div>
+          <div class="tr-rpt-kpi-cell">
+            <div class="tr-rpt-kpi-lbl">${_trRptBi(lang, bi, 'totalHours')}</div>
+            <div class="tr-rpt-kpi-val">${rpt.totalH.toFixed(1)}h</div>
+            <div class="tr-rpt-kpi-sub">${_trRptEsc(_trRptT(lang, 'subDailyAvg', { avg: rpt.avgDailyH.toFixed(1) }))}</div>
+          </div>
+          <div class="tr-rpt-kpi-cell">
+            <div class="tr-rpt-kpi-lbl">${_trRptBi(lang, bi, 'overtime')}</div>
+            <div class="tr-rpt-kpi-val">${rpt.otH.toFixed(1)}h</div>
+            <div class="tr-rpt-kpi-sub">${otSubHtml}</div>
+          </div>
+          <div class="tr-rpt-kpi-cell">
+            <div class="tr-rpt-kpi-lbl">${_trRptBi(lang, bi, 'avgIn')}</div>
+            <div class="tr-rpt-kpi-val">${_trRptEsc(rpt.avgInStr)}</div>
+            <div class="tr-rpt-kpi-sub">${_trRptEsc(_trRptT(lang, 'subEarliest', { t: rpt.earliestInStr }))}</div>
+          </div>
+          <div class="tr-rpt-kpi-cell">
+            <div class="tr-rpt-kpi-lbl">${_trRptBi(lang, bi, 'avgOut')}</div>
+            <div class="tr-rpt-kpi-val">${_trRptEsc(rpt.avgOutStr)}</div>
+            <div class="tr-rpt-kpi-sub">${_trRptEsc(_trRptT(lang, 'subLatest', { t: rpt.latestOutStr }))}</div>
+          </div>
+          <div class="tr-rpt-kpi-cell">
+            <div class="tr-rpt-kpi-lbl">${_trRptBi(lang, bi, 'leaveUsed')}</div>
+            <div class="tr-rpt-kpi-val">${rpt.leaveDaysTotal.toFixed(1)}${_trRptEsc(uD)}</div>
+            <div class="tr-rpt-kpi-sub">${_trRptEsc(_trRptT(lang, 'subLeaveBreak', { a: rpt.cntAnnual, h: rpt.cntHalf, q: rpt.cntQuarter }))}</div>
+          </div>
+        </div>
+        <div class="tr-rpt-kpi-row2">
+          <div class="tr-rpt-kpi-cell">
+            <div class="tr-rpt-kpi-lbl">${_trRptBi(lang, bi, 'holWork')}</div>
+            <div class="tr-rpt-kpi-val">${rpt.holWorkDays}${_trRptEsc(uD)}</div>
+          </div>
+          <div class="tr-rpt-kpi-cell">
+            <div class="tr-rpt-kpi-lbl">${_trRptBi(lang, bi, 'longestDay')}</div>
+            <div class="tr-rpt-kpi-val">${rpt.maxWorkH.toFixed(1)}h</div>
+          </div>
+          <div class="tr-rpt-kpi-cell">
+            <div class="tr-rpt-kpi-lbl">${_trRptBi(lang, bi, 'longestStreak')}</div>
+            <div class="tr-rpt-kpi-val">${rpt.maxStreak}${_trRptEsc(uD)}</div>
+          </div>
+          <div class="tr-rpt-kpi-cell">
+            <div class="tr-rpt-kpi-lbl">${_trRptBi(lang, bi, 'meals')}</div>
+            <div class="tr-rpt-kpi-val">${rpt.lunchCnt} / ${rpt.dinnerCnt}${_trRptEsc(uT)}</div>
+          </div>
+          <div class="tr-rpt-kpi-cell">
+            <div class="tr-rpt-kpi-lbl">${_trRptBi(lang, bi, 'over52')}</div>
+            <div class="tr-rpt-kpi-val ${rpt.over52Weeks > 0 ? 'warn' : 'ok'}">${rpt.over52Weeks}${_trRptEsc(uW)}</div>
+          </div>
+          <div class="tr-rpt-kpi-cell">
+            <div class="tr-rpt-kpi-lbl">${_trRptBi(lang, bi, 'checkNeeded')}</div>
+            <div class="tr-rpt-kpi-val ${rpt.checkNeededCnt > 0 ? 'warn' : ''}">${rpt.checkNeededCnt}${_trRptEsc(uC)}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tr-rpt-grid-2">
+        <div class="tr-rpt-box">
+          <div class="tr-rpt-sec-h">${_trRptBi(lang, bi, 'secCal')}</div>
+          <table class="tr-rpt-cal">
+            <thead>
+              <tr>
+                ${dows.map((dw, i) => `<th class="${i===5?'sat':(i===6?'sun':'')}">${_trRptEsc(dw)}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>${calRows}</tbody>
+          </table>
+          <div class="tr-rpt-cal-leg">
+            <span style="background:#DBEAFE;color:#1E3A8A;">${_trRptEsc(_trRptT(lang,'stNormal'))}</span>
+            <span style="background:#FDE68A;color:#92400E;">${_trRptEsc(_trRptT(lang,'stOvertime'))}</span>
+            <span style="background:#A7F3D0;color:#065F46;">${_trRptEsc(_trRptT(lang,'stHoliday'))}</span>
+            <span style="background:#DDD6FE;color:#5B21B6;">${_trRptEsc(_trRptT(lang,'stLeave'))}</span>
+            <span style="background:#FBCFE8;color:#9D174D;">${_trRptEsc(_trRptT(lang,'stHalf'))}</span>
+            <span style="background:#FECACA;color:#991B1B;">${_trRptEsc(_trRptT(lang,'stCheck'))}</span>
+            <span style="background:#E2E8F0;color:#64748B;">${_trRptEsc(_trRptT(lang,'stOff'))}</span>
+          </div>
+          <div class="tr-rpt-foot-note">${_trRptEsc(_trRptT(lang, 'calFoot'))}</div>
+        </div>
+        <div class="tr-rpt-box">
+          <div class="tr-rpt-sec-h">${_trRptBi(lang, bi, 'secWeekly')}</div>
+          <div class="tr-rpt-svg-wrap">${_trRptWeeklySvg(rpt, lang)}</div>
+          <div class="tr-rpt-foot-note">${_trRptEsc(_trRptT(lang, 'wkFoot'))}</div>
+        </div>
+      </div>
+
+      <div class="tr-rpt-grid-2eq">
+        <div class="tr-rpt-box">
+          <div class="tr-rpt-sec-h">${_trRptBi(lang, bi, 'secDaily')}</div>
+          <div class="tr-rpt-svg-wrap">${_trRptDailySvg(rpt, lang)}</div>
+        </div>
+        <div class="tr-rpt-box">
+          <div class="tr-rpt-sec-h">${_trRptBi(lang, bi, 'secClock')}</div>
+          <div class="tr-rpt-svg-wrap">${_trRptClockSvg(rpt, lang)}</div>
+        </div>
+      </div>
+
+      <div class="${includeBenchmarks ? 'tr-rpt-grid-3' : 'tr-rpt-grid-2eq'}">
+        <div class="tr-rpt-box">
+          <div class="tr-rpt-sec-h">${_trRptBi(lang, bi, 'secComp')}</div>
+          <div class="tr-rpt-svg-wrap">${_trRptDonutSvg(rpt, lang)}</div>
+        </div>
+        ${includeBenchmarks ? `
+        <div class="tr-rpt-box">
+          <div class="tr-rpt-sec-h">${_trRptBi(lang, bi, 'secOtCmp')}</div>
+          <div class="tr-rpt-svg-wrap">${_trRptOtCompareSvg(rpt, lang)}</div>
+        </div>` : ''}
+        <div class="tr-rpt-box">
+          <div class="tr-rpt-sec-h">${_trRptBi(lang, bi, 'secHl')}</div>
+          <table class="tr-rpt-hl-tbl">
+            <tr><td>${_trRptBi(lang, bi, 'hlLongest')}</td><td>${_trRptEsc(hlLongestVal)}</td></tr>
+            <tr><td>${_trRptBi(lang, bi, 'hlLatest')}</td><td>${_trRptEsc(hlLatestVal)}</td></tr>
+            <tr><td>${_trRptBi(lang, bi, 'hlEarliest')}</td><td>${_trRptEsc(hlEarliestVal)}</td></tr>
+            <tr><td>${_trRptBi(lang, bi, 'hlStreak')}</td><td>${_trRptEsc(hlStreakVal)}</td></tr>
+            ${hlExtraRow}
+            <tr><td>${_trRptBi(lang, bi, 'hlOver52')}</td><td style="${rpt.over52Weeks>0?'color:#DC2626;':''}">${_trRptEsc(hlOver52Val)}</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const page2Html = `
+    <div class="tr-rpt-page2">
+      <div class="tr-rpt-sec-h">${_trRptBi(lang, bi, 'secDetail')} <span style="margin-left:auto; font-size:11px; font-weight:700; color:#64748B;">${_trRptEsc(rpt.emp.name)} · ${rpt.yr}.${String(rpt.mo).padStart(2,'0')}</span></div>
+      <div class="tr-rpt-dtbl-wrap">
+        <table class="tr-rpt-dtbl">
+          <thead>
+            <tr>
+              <th>${_trRptEsc(_trRptT(lang,'thDate'))}</th>
+              <th>${_trRptEsc(_trRptT(lang,'thDow'))}</th>
+              <th>${_trRptEsc(_trRptT(lang,'thType'))}</th>
+              <th>${_trRptEsc(_trRptT(lang,'thIn'))}</th>
+              <th>${_trRptEsc(_trRptT(lang,'thOut'))}</th>
+              <th>${_trRptEsc(_trRptT(lang,'thTot'))}</th>
+              <th>${_trRptEsc(_trRptT(lang,'thReg'))}</th>
+              <th>${_trRptEsc(_trRptT(lang,'thOt'))}</th>
+              <th>${_trRptEsc(_trRptT(lang,'thHol'))}</th>
+              <th>${_trRptEsc(_trRptT(lang,'thMeal'))}</th>
+              <th>${_trRptEsc(_trRptT(lang,'thState'))}</th>
+              <th>${_trRptEsc(_trRptT(lang,'thNote'))}</th>
+            </tr>
+          </thead>
+          <tbody>${detailRowsHtml}</tbody>
+        </table>
+      </div>
+      <div class="tr-rpt-foot-note">${_trRptEsc(_trRptT(lang, 'tblFoot'))}</div>
+    </div>
+  `;
+
+  return `<div class="tr-rpt-sheet">${page1Html}${page2Html}</div>`;
+}
+
+function printPersonalWorkReport_(rpt, opts) {
+  opts = opts || {};
+  const lang = opts.lang || 'ko';
+  const layout = opts.layout === '1page' ? '1page' : '2page';
+  const sheetHtml = buildPersonalWorkReportHtml_(rpt, Object.assign({}, opts, { allowReroll: false }));
+  const docTitle = `${rpt.yr}-${String(rpt.mo).padStart(2,'0')}_${rpt.emp.name}_근무현황`;
+  const styleTag = document.getElementById('taerim-work-report-v89');
+  const baseCss = styleTag ? styleTag.innerHTML : '';
+
+  const html = `<!DOCTYPE html><html lang="${_trRptEsc(lang)}"><head><meta charset="UTF-8"><title>${_trRptEsc(docTitle)}</title>
+  <style>
+    @page { size: A4 portrait; margin: 7mm 8mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { margin: 0; padding: 14px; background: #E2E8F0; font-family: 'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif; color: #0F172A; }
+    .pr-bar { max-width: 960px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #0F172A; color: #fff; padding: 10px 16px; border-radius: 12px; }
+    .pr-bar-grp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pr-btn { border: none; border-radius: 8px; padding: 7px 14px; font-weight: 800; font-size: 12.5px; cursor: pointer; font-family: inherit; }
+    .pr-btn-p { background: #0168B7; color: #fff; }
+    .pr-btn-s { background: #334155; color: #CBD5E1; }
+    .pr-btn-s.active { background: #38BDF8; color: #0F172A; }
+    .pr-wrap { max-width: 960px; margin: 0 auto; }
+    ${baseCss}
+    .tr-rpt-sheet { border-radius: 8px; padding: 14px 16px; box-shadow: 0 8px 28px rgba(15,23,42,0.12); }
+    .tr-rpt-dtbl { min-width: 0 !important; }
+    .tr-rpt-kpi-row1, .tr-rpt-kpi-row2 { grid-template-columns: repeat(6, 1fr) !important; }
+    .tr-rpt-grid-2 { grid-template-columns: 1.15fr 1fr !important; }
+    .tr-rpt-grid-2eq { grid-template-columns: 1fr 1fr !important; }
+    .tr-rpt-grid-3 { grid-template-columns: 1fr 1fr 1.15fr !important; }
+
+    body.mode-2page .tr-rpt-page2 { page-break-before: always; break-before: page; padding-top: 4mm; }
+
+    body.mode-1page .tr-rpt-sheet { padding: 8px 10px; }
+    body.mode-1page .tr-rpt-top { padding-bottom: 5px; margin-bottom: 6px; }
+    body.mode-1page .tr-rpt-emp-name { font-size: 17px; }
+    body.mode-1page .tr-rpt-name-badge { padding: 4px 12px; font-size: 12.5px; }
+    body.mode-1page .tr-rpt-banner { padding: 6px 10px; margin-bottom: 6px; }
+    body.mode-1page .tr-rpt-banner-title { font-size: 12.5px; margin-bottom: 2px; }
+    body.mode-1page .tr-rpt-banner-msg { font-size: 10px; line-height: 1.3; }
+    body.mode-1page .tr-rpt-banner-fact { font-size: 9.5px; margin-top: 2px; }
+    body.mode-1page .tr-rpt-kpi-wrap { margin-bottom: 7px; }
+    body.mode-1page .tr-rpt-kpi-cell { padding: 4px 4px; }
+    body.mode-1page .tr-rpt-kpi-lbl { font-size: 9px; margin-bottom: 2px; }
+    body.mode-1page .tr-rpt-kpi-val { font-size: 13.5px; }
+    body.mode-1page .tr-rpt-kpi-row2 .tr-rpt-kpi-val { font-size: 11.5px; }
+    body.mode-1page .tr-rpt-kpi-sub { font-size: 8px; margin-top: 2px; }
+    body.mode-1page .tr-rpt-sec-h { font-size: 10.5px; padding-bottom: 2px; margin-bottom: 4px; }
+    body.mode-1page .tr-rpt-grid-2,
+    body.mode-1page .tr-rpt-grid-2eq,
+    body.mode-1page .tr-rpt-grid-3 { gap: 8px; margin-bottom: 6px; }
+    body.mode-1page .tr-rpt-cal td { height: 24px; padding: 1px 2px; }
+    body.mode-1page .tr-rpt-cal-dn { font-size: 7.5px; }
+    body.mode-1page .tr-rpt-cal-val { font-size: 8.5px; margin-top: 2px; }
+    body.mode-1page .tr-rpt-cal-leg { font-size: 8px; margin-top: 3px; }
+    body.mode-1page .tr-rpt-foot-note { font-size: 8px; margin-top: 2px; }
+    body.mode-1page .tr-rpt-hl-tbl { font-size: 9.5px; }
+    body.mode-1page .tr-rpt-hl-tbl td { padding: 3px 4px; }
+    body.mode-1page .tr-rpt-svg-wrap svg { max-height: 112px; }
+    body.mode-1page .tr-rpt-dtbl { font-size: 8.5px; }
+    body.mode-1page .tr-rpt-dtbl th { padding: 3px 3px; }
+    body.mode-1page .tr-rpt-dtbl td { padding: 1.5px 3px; line-height: 1.15; }
+    body.mode-1page .tr-rpt-databar { width: 48px; height: 12px; line-height: 12px; }
+    body.mode-1page .tr-rpt-databar-txt { font-size: 8px; }
+    body.mode-1page .tr-rpt-st-pill { min-width: 44px; padding: 1px 4px; font-size: 8px; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .pr-bar, .no-print { display: none !important; }
+      .pr-wrap { max-width: none; margin: 0; }
+      .tr-rpt-sheet { border: none; box-shadow: none; padding: 0; }
+      body.mode-1page .tr-rpt-sheet { zoom: 0.86; }
+    }
+  </style></head>
+  <body class="mode-${layout}">
+    <div class="pr-bar">
+      <div style="font-size:13px;font-weight:800;">📊 ${_trRptEsc(docTitle)}</div>
+      <div class="pr-bar-grp">
+        <button type="button" id="pb-2p" class="pr-btn pr-btn-s ${layout==='2page'?'active':''}" onclick="setPrMode('2page')">${_trRptEsc(_trRptT(lang,'opt2p'))}</button>
+        <button type="button" id="pb-1p" class="pr-btn pr-btn-s ${layout==='1page'?'active':''}" onclick="setPrMode('1page')">${_trRptEsc(_trRptT(lang,'opt1p'))}</button>
+        <button type="button" class="pr-btn pr-btn-p" onclick="window.print()">🖨️ ${_trRptEsc(_trRptT(lang,'printBtn'))}</button>
+        <button type="button" class="pr-btn pr-btn-s" onclick="window.close()">✕</button>
+      </div>
+    </div>
+    <div class="pr-wrap">${sheetHtml}</div>
+    <script>
+      function setPrMode(m) {
+        document.body.className = 'mode-' + m;
+        document.getElementById('pb-2p').classList.toggle('active', m === '2page');
+        document.getElementById('pb-1p').classList.toggle('active', m === '1page');
+      }
+    <\/script>
+  </body></html>`;
+
+  const w = window.open('', '_blank', 'width=1020,height=920');
+  if (!w) {
+    if (typeof showToast === 'function') showToast('팝업이 차단되어 있습니다. 팝업 허용 후 다시 눌러주세요.');
+    return;
+  }
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
+}
+
+// ==================== v8.9: EMPLOYEE PERSONAL REPORT CONTROLLER (PERSONAL RECORDS ONLY) ====================
+window._myRptLayout = '2page';
+
+function goMyWorkReport() {
+  if (typeof runWithCardPopBeat === 'function') {
+    runWithCardPopBeat(() => {
+      app.pendingTabAfterLogin = 'report';
+      app.mySub = 'report';
+      switchNav('view-my');
+      if (app.user) switchMySub('report');
+    });
+  } else {
+    app.pendingTabAfterLogin = 'report';
+    app.mySub = 'report';
+    switchNav('view-my');
+    if (app.user) switchMySub('report');
+  }
+}
+
+function setMyRptLayout_(mode) {
+  window._myRptLayout = (mode === '1page') ? '1page' : '2page';
+  document.getElementById('my-rpt-ly-2p')?.classList.toggle('active', window._myRptLayout === '2page');
+  document.getElementById('my-rpt-ly-1p')?.classList.toggle('active', window._myRptLayout === '1page');
+  if (typeof showToast === 'function') {
+    showToast(window._myRptLayout === '1page' ? '인쇄 설정: A4 1장 압축으로 변경되었습니다.' : '인쇄 설정: A4 2장 분할(기본)로 변경되었습니다.');
+  }
+}
+
+function _buildMyReportObj_() {
+  const nm = app.user;
+  if (!nm) return null;
+  const emps = app.data.employees || [];
+  const emp = emps.find(e => e[1] === nm);
+  if (!emp) return null;
+  const ym = app.viewYm || (typeof getLatestDataYm === 'function' ? getLatestDataYm() : '2026-12');
+  const monthRecsMap = (typeof getRecordsMapForYm === 'function') ? getRecordsMapForYm(ym) : (app.data.records || {});
+  const hols = (app.data.config && app.data.config.holidays) || {};
+  return computePersonalWorkReport_(emp, ym, {
+    includeBenchmarks: false,
+    monthRecsMap: { [nm]: monthRecsMap[nm] || [] },
+    holidays: hols,
+    requests: app.data.requests || []
+  });
+}
+
+function renderMyPersonalReport_() {
+  const box = document.getElementById('my-report-container');
+  if (!box || !app.user) return;
+  const ym = app.viewYm || (typeof getLatestDataYm === 'function' ? getLatestDataYm() : '2026-12');
+  const ymSel = document.getElementById('my-rpt-ym');
+  if (ymSel && typeof getAvailableMonths === 'function') {
+    const avail = getAvailableMonths().slice();
+    if (!avail.includes(ym)) avail.push(ym);
+    avail.sort().reverse();
+    ymSel.innerHTML = avail.map(y => {
+      const [yy, mm] = y.split('-').map(Number);
+      return `<option value="${y}" ${y === ym ? 'selected' : ''}>${yy}년 ${mm}월</option>`;
+    }).join('');
+  }
+  const lang = app.lang || 'ko';
+  const biWrap = document.getElementById('my-rpt-bi-wrap');
+  if (biWrap) biWrap.style.display = (lang !== 'ko') ? 'inline-flex' : 'none';
+  const bi = (lang !== 'ko') && Boolean(document.getElementById('my-rpt-bi')?.checked);
+
+  const rpt = _buildMyReportObj_();
+  if (!rpt) {
+    box.innerHTML = '<div class="card" style="text-align:center; padding:32px; color:var(--ink-3);">근태 기록을 불러올 수 없습니다.</div>';
+    return;
+  }
+  box.innerHTML = buildPersonalWorkReportHtml_(rpt, {
+    lang,
+    bilingual: bi,
+    includeBenchmarks: false,
+    allowReroll: true,
+    rerollAction: 'rerollMyReportBanner_()'
+  });
+  if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
+}
+
+function rerollMyReportBanner_() {
+  const rpt = _buildMyReportObj_();
+  if (!rpt) return;
+  const lang = app.lang || 'ko';
+  const bi = (lang !== 'ko') && Boolean(document.getElementById('my-rpt-bi')?.checked);
+  const msgEl = document.querySelector('#my-report-container .tr-rpt-banner-msg');
+  if (msgEl) {
+    msgEl.style.opacity = '0.2';
+    setTimeout(() => {
+      msgEl.innerHTML = _trRptPickMsg(rpt.tier, lang, bi);
+      msgEl.style.transition = 'opacity 0.22s ease';
+      msgEl.style.opacity = '1';
+    }, 90);
+  }
+  try { if (typeof hapticTap_ === 'function') hapticTap_(10); } catch (e) {}
+}
+
+function printMyPersonalReport_() {
+  const rpt = _buildMyReportObj_();
+  if (!rpt) return;
+  const lang = app.lang || 'ko';
+  const bi = (lang !== 'ko') && Boolean(document.getElementById('my-rpt-bi')?.checked);
+  printPersonalWorkReport_(rpt, {
+    lang,
+    bilingual: bi,
+    includeBenchmarks: false,
+    layout: window._myRptLayout || '2page'
+  });
+}
+
+
+
+// ==================== v9.0: MANUAL TIME ADJUSTMENT REASON VIEWER (수기 L·M열) ====================
+function _fmtIdxAdjMin_(min, langOpt) {
+  const n = Number(min || 0);
+  if (!n) return '';
+  const lg = langOpt || app.lang || 'ko';
+  const sign = n > 0 ? '+' : '-';
+  const abs = Math.abs(n);
+  if (abs < 60) return lg === 'ko' ? `${sign}${abs}분` : `${sign}${abs}m`;
+  const hrs = abs / 60;
+  const hTxt = Number.isInteger(hrs) ? String(hrs) : String(Math.round(hrs * 100) / 100);
+  return lg === 'ko' ? `${sign}${hTxt}시간` : `${sign}${hTxt}h`;
+}
+
+function _buildIdxAdjPillHtml_(adjMin, adjReason, dateLabel, totH, small) {
+  const n = Number(adjMin || 0);
+  if (!n) return '';
+  const cls = n > 0 ? 'pos' : 'neg';
+  const sz = small ? ' adj-pill-sm' : '';
+  const lbl = `${L('adjTag')} ${_fmtIdxAdjMin_(n)}`;
+  return `<button type="button" class="adj-pill ${cls}${sz}" data-adj="${n}" data-rsn="${esc(adjReason || '')}" data-dt="${esc(dateLabel || '')}" data-tot="${Number(totH || 0)}" onclick="event.stopPropagation(); openIdxAdjReasonFromEl_(this);"><span>${esc(lbl)}</span><span class="adj-pill-ic">ⓘ</span></button>`;
+}
+
+function openIdxAdjReasonFromEl_(el) {
+  if (!el) return;
+  const adjMin = Number(el.dataset.adj || 0);
+  const rsn = String(el.dataset.rsn || '').trim();
+  const dt = String(el.dataset.dt || '').trim();
+  const totH = Number(el.dataset.tot || 0);
+  const beforeH = Math.max(0, Math.round((totH - adjMin / 60) * 100) / 100);
+  const cls = adjMin > 0 ? 'pos' : 'neg';
+  const signMin = (app.lang || 'ko') === 'ko' ? `${adjMin > 0 ? '+' : ''}${adjMin}분` : `${adjMin > 0 ? '+' : ''}${adjMin}m`;
+
+  const titleEl = document.getElementById('idx-adj-title');
+  if (titleEl) titleEl.textContent = L('adjModalTitle');
+  const bodyEl = document.getElementById('idx-adj-body');
+  if (bodyEl) {
+    bodyEl.innerHTML = `
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <span style="font-size:14px; font-weight:800; color:var(--ink);">${esc(dt || '-')}</span>
+        <span class="adj-pill ${cls}" style="cursor:default; pointer-events:none;">${esc(L('adjTag'))} ${esc(_fmtIdxAdjMin_(adjMin))} (${esc(signMin)})</span>
+      </div>
+      <div class="adj-kv-grid">
+        <div class="adj-kv">
+          <div class="adj-kv-l">${esc(L('adjAmountLbl'))}</div>
+          <div class="adj-kv-v" style="color:${adjMin > 0 ? '#0369A1' : '#B45309'};">${esc(_fmtIdxAdjMin_(adjMin))} <span style="font-size:11.5px; font-weight:700; color:var(--ink-3);">(${esc(signMin)})</span></div>
+        </div>
+        <div class="adj-kv">
+          <div class="adj-kv-l">${esc(L('adjWorkChangeLbl'))}</div>
+          <div class="adj-kv-v">${beforeH.toFixed(1)}h → <span style="color:var(--primary);">${totH.toFixed(1)}h</span></div>
+        </div>
+      </div>
+      <div class="adj-reason-box">
+        <div class="adj-reason-lbl">${esc(L('adjReasonLbl'))}</div>
+        <div class="adj-reason-txt" style="${rsn ? '' : 'color:var(--ink-3); font-weight:600;'}">${rsn ? esc(rsn) : esc(L('adjNoReason'))}</div>
+      </div>
+    `;
+  }
+  try { if (typeof hapticTap_ === 'function') hapticTap_(10); } catch (e) {}
+  openModal('modal-adj-reason');
+}
+
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v8.4-final -->
+<!-- taerim-hr-export-v9.0-manual-adj -->
