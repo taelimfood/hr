@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 관리자 콘솔 v8.6.1 -->
+<!-- 태림인사총무HR 관리자 콘솔 v8.7 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
 <link rel="icon" type="image/png" href="icon.png">
 <title>태림인사총무HR — 관리자 콘솔</title>
@@ -3671,6 +3671,474 @@
     margin: 0;
   }
 
+
+  /* ==================== v8.7: REQUESTS DATE FILTER BAR & TRAINING DATE VISIBILITY SWITCHES ==================== */
+  .req-date-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 13px;
+    margin: -4px 0 12px;
+    border-radius: 13px;
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+  }
+  .req-date-left, .req-date-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .req-dmode-seg {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 9px;
+    background: var(--line);
+    gap: 2px;
+  }
+  .req-dmode-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .req-dmode-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+  }
+  .req-date-inp {
+    width: 132px !important;
+    padding: 5px 8px !important;
+    font-size: 12px !important;
+    border-radius: 9px !important;
+  }
+  .trv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 8px;
+  }
+  .trv-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .trv-row:hover { border-color: #93C5FD; }
+  .trv-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+</style>
+
+<style id="taerim-responsive-mobile-v88">
+  /* ==================== DUAL-MODE RESPONSIVE: ADMIN (PC DEFAULT + MOBILE AUTO/MANUAL) ==================== */
+  .adm-mob-dock,
+  .adm-pc-return-pill {
+    display: none;
+  }
+
+  /* Sidebar View-Mode Switcher */
+  .sb-vmode-box {
+    padding: 8px 9px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    margin-bottom: 4px;
+  }
+  .sb-vmode-lbl {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #CBD5E1;
+    margin-bottom: 6px;
+  }
+  .sb-vmode-cur {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 800;
+    color: #7DD3FC;
+    background: rgba(56, 189, 248, 0.16);
+    padding: 2px 6px;
+    border-radius: 999px;
+  }
+  .sb-vmode-seg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    background: rgba(15, 23, 42, 0.55);
+    padding: 3px;
+    border-radius: 8px;
+  }
+  .sb-vmode-btn {
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 3px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .sb-vmode-btn:hover { color: #F8FAFC; }
+  .sb-vmode-btn.active {
+    background: #0168B7;
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(1, 104, 183, 0.45);
+  }
+
+  /* Explicit PC-Force Override (ensures PC mode works even in narrow desktop windows <= 960px) */
+  body.adm-force-pc .sidebar { transform: none !important; }
+  body.adm-force-pc .sb-backdrop { display: none !important; }
+  body.adm-force-pc .main-area { margin-left: var(--sidebar-w) !important; }
+  body.adm-force-pc .menu-toggle { display: none !important; }
+  body.adm-force-pc .kpi-grid-4 { grid-template-columns: repeat(4, 1fr) !important; }
+  body.adm-force-pc .grid-2 { grid-template-columns: 1fr 1fr !important; }
+  body.adm-force-pc .adm-mob-dock { display: none !important; }
+
+  /* Floating Return Pill (only visible when phone forces PC mode) */
+  body.adm-force-pc-on-phone .adm-pc-return-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 320;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(15, 23, 42, 0.92);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+    cursor: pointer;
+  }
+  body.adm-force-pc-on-phone .adm-pc-return-pill svg { width: 18px; height: 18px; color: #38BDF8; }
+
+  /* ===== COMPACT SIDEBAR MODE (<= 960px auto OR forced mobile) ===== */
+  body.adm-layout-compact .sidebar { transform: translateX(-100%); }
+  body.adm-layout-compact .sidebar.open { transform: translateX(0); }
+  body.adm-layout-compact .sb-backdrop.open { display: block; }
+  body.adm-layout-compact .main-area { margin-left: 0; }
+  body.adm-layout-compact .menu-toggle { display: inline-flex; }
+  body.adm-layout-compact .grid-2 { grid-template-columns: 1fr; }
+
+  /* ===== MOBILE OPTIMIZED MODE (<= 768px auto OR forced mobile) ===== */
+  body.adm-layout-mobile .topbar {
+    height: auto;
+    min-height: 54px;
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  body.adm-layout-mobile .topbar-left {
+    width: 100%;
+    gap: 8px;
+    min-width: 0;
+  }
+  body.adm-layout-mobile .page-heading {
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+  }
+  body.adm-layout-mobile .topbar-right {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    gap: 6px;
+  }
+  body.adm-layout-mobile .topbar-right::-webkit-scrollbar { display: none; }
+  body.adm-layout-mobile .topbar-right > * { flex-shrink: 0; }
+
+  /* Leader Topbar Mobile Clean 2-Row */
+  body.adm-layout-mobile .leader-topbar {
+    height: auto;
+    padding: 8px 0;
+  }
+  body.adm-layout-mobile .leader-topbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  body.adm-layout-mobile .leader-topbar-inner > div:last-child {
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  body.adm-layout-mobile .leader-topbar-inner > div:last-child::-webkit-scrollbar { display: none; }
+  body.adm-layout-mobile .leader-topbar-inner > div:last-child > * { flex-shrink: 0; }
+
+  /* Content padding with bottom dock clearance */
+  body.adm-layout-mobile .content-pad {
+    padding: 14px 12px calc(92px + env(safe-area-inset-bottom));
+  }
+  body.adm-layout-mobile .leader-main {
+    padding: 14px 12px calc(92px + env(safe-area-inset-bottom));
+  }
+
+  /* Gate Screen Mobile Polish */
+  body.adm-layout-mobile .gate-screen {
+    padding: 18px 14px 36px;
+  }
+  body.adm-layout-mobile .gate-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  body.adm-layout-mobile .gate-card {
+    padding: 18px 16px;
+  }
+
+  /* KPI & Card Wrapping */
+  body.adm-layout-mobile .kpi-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  body.adm-layout-mobile .card {
+    padding: 15px 14px;
+    border-radius: 16px;
+  }
+  body.adm-layout-mobile .card-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Inline Fixed Grid & Width Overrides (Static HTML + Dynamic JS-Rendered HTML) */
+  body.adm-layout-mobile #ov-leave-recon-body > div[style*="grid-template-columns"],
+  body.adm-layout-mobile #panel-settings [style*="grid-template-columns"],
+  body.adm-layout-mobile #panel-labs [style*="grid-template-columns"],
+  body.adm-layout-mobile .modal-box [style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+  body.adm-layout-mobile .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  body.adm-layout-mobile .filter-bar input[type="text"],
+  body.adm-layout-mobile .filter-bar input[type="search"],
+  body.adm-layout-mobile .filter-bar select,
+  body.adm-layout-mobile #panel-settings .field[style*="width:240px"],
+  body.adm-layout-mobile #panel-settings .field[style*="min-width:240px"],
+  body.adm-layout-mobile #ps-queue-section select[style*="width:145px"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Swipeable Filter Chips & Segmented Tabs */
+  body.adm-layout-mobile .chip-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: 100%;
+    padding-bottom: 2px;
+  }
+  body.adm-layout-mobile .chip-row::-webkit-scrollbar { display: none; }
+  body.adm-layout-mobile .chip { flex-shrink: 0; white-space: nowrap; }
+  body.adm-layout-mobile .seg-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  body.adm-layout-mobile .seg-wrap::-webkit-scrollbar { display: none; }
+  body.adm-layout-mobile .seg-btn { flex-shrink: 0; white-space: nowrap; }
+
+  /* Touch-Friendly Buttons & Inputs */
+  body.adm-layout-mobile .btn-xs {
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  body.adm-layout-mobile .btn-sm {
+    min-height: 36px;
+  }
+  body.adm-layout-mobile input[type="text"],
+  body.adm-layout-mobile input[type="password"],
+  body.adm-layout-mobile input[type="number"],
+  body.adm-layout-mobile input[type="date"],
+  body.adm-layout-mobile select,
+  body.adm-layout-mobile textarea {
+    font-size: 15px;
+  }
+
+  /* Tables & Monthly Leave Calendar on Narrow Phones */
+  body.adm-layout-mobile .tbl-wrap {
+    -webkit-overflow-scrolling: touch;
+    position: relative;
+  }
+  body.adm-layout-mobile .tbl-wrap table {
+    font-size: 12px;
+  }
+  body.adm-layout-mobile .tbl-wrap th,
+  body.adm-layout-mobile .tbl-wrap td {
+    padding: 8px 7px;
+  }
+  body.adm-layout-mobile .lc-grid {
+    gap: 3px;
+  }
+  body.adm-layout-mobile .lc-cell {
+    min-height: 62px;
+    padding: 4px 3px;
+    border-radius: 9px;
+  }
+  body.adm-layout-mobile .lc-dow {
+    font-size: 11px;
+    padding: 4px 0;
+  }
+
+  /* Bottom-Sheet Modals on Mobile */
+  body.adm-layout-mobile .modal-mask {
+    align-items: flex-end;
+    padding: 0;
+  }
+  body.adm-layout-mobile .modal-box {
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: 92dvh;
+    border-radius: 22px 22px 0 0;
+    padding: 18px 15px calc(22px + env(safe-area-inset-bottom));
+  }
+  body.adm-layout-mobile .toast {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+
+  /* Mobile Fixed Bottom Navigation Dock */
+  body.adm-layout-mobile #admin-shell .adm-mob-dock,
+  body.adm-layout-mobile #leader-shell .adm-mob-dock {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 105;
+    height: calc(64px + env(safe-area-inset-bottom));
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  }
+  .adm-mob-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--ink-3);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    position: relative;
+  }
+  .adm-mob-btn svg { width: 20px; height: 20px; stroke-width: 2.1; }
+  .adm-mob-btn.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 800;
+  }
+  .adm-mob-ic-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .adm-mob-badge {
+    position: absolute;
+    top: -6px;
+    right: -11px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #DC2626;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.4);
+  }
+
+  /* Forced Mobile Preview when viewing Admin on a Wide PC Monitor */
+  body.adm-force-mobile-on-pc {
+    background-color: #E2E8F0;
+  }
+  body.adm-force-mobile-on-pc #admin-shell,
+  body.adm-force-mobile-on-pc #leader-shell {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--bg);
+    box-shadow: 0 0 44px rgba(15, 23, 42, 0.16);
+    position: relative;
+  }
+  body.adm-force-mobile-on-pc .adm-mob-dock {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* Dark Mode Compatibility for Mobile Admin UI */
+  body.dark-mode.adm-layout-mobile #admin-shell .adm-mob-dock,
+  body.dark-mode.adm-layout-mobile #leader-shell .adm-mob-dock {
+    background: rgba(15, 23, 42, 0.94);
+    border-top-color: rgba(148, 163, 184, 0.18);
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.4);
+  }
+  body.dark-mode .adm-mob-btn { color: #94A3B8; }
+  body.dark-mode .adm-mob-btn.active {
+    color: #38BDF8;
+    background: rgba(56, 189, 248, 0.14);
+  }
+  body.dark-mode.adm-force-mobile-on-pc {
+    background-color: #020617;
+  }
 </style>
 </head>
 <body class="adm-splash-active sync-booting">
@@ -3843,6 +4311,7 @@
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <button type="button" class="bday-mini-pill tap" id="ld-bday-pill" style="display:none;" onclick="openBirthdayPopup(true)"></button>
         <select id="ld-ym-select" onchange="selectAdminMonth(this.value)" style="width:auto; padding:6px 10px; font-size:12.5px; font-weight:700; border-radius:8px; background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.25);"></select>
+        <button type="button" class="btn btn-sm tap tap-light" id="ld-vmode-btn" style="background:rgba(255,255,255,0.12); color:#fff;" onclick="cycleAdmViewMode()" title="화면 모드 전환 (자동/PC/모바일)"><i data-lucide="monitor-smartphone"></i><span id="ld-vmode-txt">자동</span></button>
         <button type="button" class="btn btn-sm tap tap-light" data-dark-btn="1" style="background:rgba(255,255,255,0.1); color:#fff;" onclick="toggleDarkMode()" title="다크 모드">
           <i data-lucide="moon"></i>
         </button>
@@ -3962,6 +4431,21 @@
       <div id="ld-edu-list" style="display:none;"></div>
     </div>
   </main>
+
+  <nav class="adm-mob-dock" id="ld-mobile-dock" aria-label="반장님 모바일 하단 메뉴">
+    <button type="button" class="adm-mob-btn active" data-ldview="req" onclick="switchLeaderView('req')">
+      <i data-lucide="clipboard-check"></i><span>신청확인</span>
+    </button>
+    <button type="button" class="adm-mob-btn" data-ldview="emp" onclick="switchLeaderView('emp')">
+      <i data-lucide="users"></i><span>명단·연차</span>
+    </button>
+    <button type="button" class="adm-mob-btn" data-ldview="cal" onclick="switchLeaderView('cal')">
+      <i data-lucide="calendar-days"></i><span>휴가달력</span>
+    </button>
+    <button type="button" class="adm-mob-btn" data-ldview="edu" onclick="switchLeaderView('edu')">
+      <i data-lucide="graduation-cap"></i><span>교육이수</span>
+    </button>
+  </nav>
 </div>
 
 <!-- ==================== 3. HR ADMIN CONSOLE (DARK NAVY SIDEBAR) ==================== -->
@@ -4030,6 +4514,18 @@
     </nav>
 
     <div class="sb-footer">
+      <div class="sb-vmode-box" id="sb-vmode-box">
+        <div class="sb-vmode-lbl">
+          <i data-lucide="monitor-smartphone" style="width:13px;height:13px;color:#38BDF8;"></i>
+          <span>화면 모드</span>
+          <span class="sb-vmode-cur" id="sb-vmode-cur">자동</span>
+        </div>
+        <div class="sb-vmode-seg" role="group" aria-label="관리자 화면 모드">
+          <button type="button" class="sb-vmode-btn active" data-vmode="auto" onclick="setAdmViewMode('auto')">자동</button>
+          <button type="button" class="sb-vmode-btn" data-vmode="pc" onclick="setAdmViewMode('pc')">PC</button>
+          <button type="button" class="sb-vmode-btn" data-vmode="mobile" onclick="setAdmViewMode('mobile')">모바일</button>
+        </div>
+      </div>
       <button type="button" class="sb-foot-btn tap tap-light" onclick="openAdminHelp()" style="background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.42); color:#BAE6FD;">
         <i data-lucide="book-open-text"></i><span>관리자 사용 도움말</span>
       </button>
@@ -4284,6 +4780,28 @@
               <button type="button" class="btn btn-outline btn-sm tap" onclick="exportRequestsCSV()">
                 <i data-lucide="download"></i><span>CSV 저장</span>
               </button>
+            </div>
+          </div>
+          <div class="req-date-bar" id="adm-req-date-bar">
+            <div class="req-date-left">
+              <div class="req-dmode-seg" title="날짜 필터 기준 전환">
+                <button type="button" class="req-dmode-btn active" id="req-dm-target" onclick="setReqDateMode('TARGET')">대상일 기준</button>
+                <button type="button" class="req-dmode-btn" id="req-dm-created" onclick="setReqDateMode('CREATED')">접수일 기준</button>
+              </div>
+              <div class="chip-row" id="adm-req-dpresets" style="gap:4px;">
+                <button type="button" class="chip tap active" data-dp="ALL" onclick="setReqDatePreset('ALL')" style="padding:5px 9px; font-size:11.5px;">전체</button>
+                <button type="button" class="chip tap" data-dp="TODAY" onclick="setReqDatePreset('TODAY')" style="padding:5px 9px; font-size:11.5px;">오늘</button>
+                <button type="button" class="chip tap" data-dp="YEST" onclick="setReqDatePreset('YEST')" style="padding:5px 9px; font-size:11.5px;">어제</button>
+                <button type="button" class="chip tap" data-dp="WEEK" onclick="setReqDatePreset('WEEK')" style="padding:5px 9px; font-size:11.5px;">최근 7일</button>
+                <button type="button" class="chip tap" data-dp="MONTH" onclick="setReqDatePreset('MONTH')" style="padding:5px 9px; font-size:11.5px;">이번 달</button>
+              </div>
+            </div>
+            <div class="req-date-right">
+              <input type="date" id="adm-req-dstart" class="req-date-inp" onchange="onReqDateInputChange()" aria-label="시작일">
+              <span style="font-size:12px; font-weight:800; color:var(--ink-3);">~</span>
+              <input type="date" id="adm-req-dend" class="req-date-inp" onchange="onReqDateInputChange()" aria-label="종료일">
+              <button type="button" class="btn btn-ghost btn-xs tap" id="adm-req-dclear" onclick="setReqDatePreset('ALL')" style="display:none;">초기화</button>
+              <span class="badge b-blue" id="adm-req-count-badge" style="font-size:11.5px;">조회 0건</span>
             </div>
           </div>
           <div id="uni-ready-copy-bar" style="display:none; margin-bottom:12px; padding:12px 15px; border-radius:13px; background:var(--green-soft); border:1px solid #A7F3D0; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;"></div>
@@ -4885,6 +5403,56 @@
           <div id="set-hol-list" style="display:flex; flex-wrap:wrap; gap:7px; max-height:240px; overflow-y:auto; padding:4px 2px;"></div>
         </div>
 
+        <!-- v8.7: Safety Training Signature Date/Time Display Control -->
+        <div class="card" id="set-tr-datevis-card">
+          <div class="card-head" style="margin-bottom:8px;">
+            <div class="card-title"><i data-lucide="eye-off"></i><span>안전·위생 교육 서명 날짜·시간 표시 설정</span><span class="badge b-amber" id="set-trv-summary">전체 숨김</span></div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-xs tap" onclick="setAllTrDateVis_(false)">전체 숨김 (기본)</button>
+              <button type="button" class="btn btn-soft btn-xs tap" onclick="setAllTrDateVis_(true)">전체 표시</button>
+            </div>
+          </div>
+          <p style="font-size:12.5px; color:var(--ink-3); margin-bottom:12px; line-height:1.55;">
+            구글 스프레드시트 <b>[교육이수]</b> 탭에는 실제 서명 날짜·시간이 항상 그대로 기록됩니다. 아래 스위치로 <b>화면 및 출력물(PDF)</b>에서의 서명 일시 표시 여부를 항목별로 켜고 끌 수 있습니다.
+          </p>
+          <div class="trv-grid">
+            <label class="trv-row">
+              <div>
+                <div style="font-size:13px; font-weight:800; color:var(--ink);">어드민 이수 현황 목록</div>
+                <div style="font-size:11.5px; color:var(--ink-3);">[이수현황] 팝업의 이수일시 열 표시</div>
+              </div>
+              <input type="checkbox" id="set-trv-admList" onchange="saveTrDateVisFromUI_()">
+            </label>
+            <label class="trv-row">
+              <div>
+                <div style="font-size:13px; font-weight:800; color:var(--ink);">어드민 서명 보기 팝업</div>
+                <div style="font-size:11.5px; color:var(--ink-3);">개별 서명 확인 창의 서명일시 문구 표시</div>
+              </div>
+              <input type="checkbox" id="set-trv-admSigModal" onchange="saveTrDateVisFromUI_()">
+            </label>
+            <label class="trv-row">
+              <div>
+                <div style="font-size:13px; font-weight:800; color:var(--ink);">공식 교육일지 PDF 출력</div>
+                <div style="font-size:11.5px; color:var(--ink-3);">서명부 [서명 일시] 열 및 하단 출력일시 표시</div>
+              </div>
+              <input type="checkbox" id="set-trv-admPdf" onchange="saveTrDateVisFromUI_()">
+            </label>
+            <label class="trv-row">
+              <div>
+                <div style="font-size:13px; font-weight:800; color:var(--ink);">직원 모바일 교육 화면</div>
+                <div style="font-size:11.5px; color:var(--ink-3);">직원 앱 이수 완료 배너의 날짜·시간 표시</div>
+              </div>
+              <input type="checkbox" id="set-trv-empScreen" onchange="saveTrDateVisFromUI_()">
+            </label>
+            <label class="trv-row">
+              <div>
+                <div style="font-size:13px; font-weight:800; color:var(--ink);">직원 개인 교육 이수증 PDF</div>
+                <div style="font-size:11.5px; color:var(--ink-3);">이수증의 [이수일자] 열 및 출력일시 표시</div>
+              </div>
+              <input type="checkbox" id="set-trv-empPdf" onchange="saveTrDateVisFromUI_()">
+            </label>
+          </div>
+        </div>
 
       </section>
 
@@ -5070,7 +5638,33 @@
 
     </div>
   </div>
+
+  <nav class="adm-mob-dock" id="adm-mobile-dock" aria-label="관리자 모바일 하단 메뉴">
+    <button type="button" class="adm-mob-btn active" data-panel="panel-overview" onclick="openPanel('panel-overview', this)">
+      <i data-lucide="layout-dashboard"></i><span>대시보드</span>
+    </button>
+    <button type="button" class="adm-mob-btn" data-panel="panel-requests" onclick="openPanel('panel-requests', this)">
+      <span class="adm-mob-ic-wrap">
+        <i data-lucide="check-square"></i>
+        <span class="adm-mob-badge" id="mob-req-badge" style="display:none;">0</span>
+      </span>
+      <span>결재</span>
+    </button>
+    <button type="button" class="adm-mob-btn" data-panel="panel-leave-cal" onclick="openPanel('panel-leave-cal', this)">
+      <i data-lucide="calendar-days"></i><span>휴가달력</span>
+    </button>
+    <button type="button" class="adm-mob-btn" data-panel="panel-employees" onclick="openPanel('panel-employees', this)">
+      <i data-lucide="users"></i><span>직원·연차</span>
+    </button>
+    <button type="button" class="adm-mob-btn" data-panel="__menu__" onclick="toggleSidebar(true)">
+      <i data-lucide="menu"></i><span>전체메뉴</span>
+    </button>
+  </nav>
 </div>
+
+<button type="button" id="adm-pc-return-pill" class="adm-pc-return-pill" onclick="setAdmViewMode('auto')">
+  <i data-lucide="smartphone"></i><span>모바일 화면으로 복귀</span>
+</button>
 
 <!-- ==================== MODALS ==================== -->
 <!-- 1. Google Sheet API URL Modal -->
@@ -6407,6 +7001,18 @@ const KEY_UNI_NOTES = 'taerim_hr_v70_uni_notes';
 const KEY_REJECTS = 'taerim_hr_v74_rejects';
 const KEY_ROSTER_SNAP = 'taerim_hr_v75_roster_snap';
 const KEY_ADM_LIVE_CACHE = 'taerim_hr_v82_adm_cache';
+const KEY_PORTAL_HANDOFF = 'taerim_hr_v87_portal_handoff';
+const DEFAULT_TR_DATE_VIS = { admList: false, admSigModal: false, admPdf: false, empScreen: false, empPdf: false };
+function getTrDateVis_() {
+  const raw = (app.data && app.data.config && app.data.config.trDateVis) || {};
+  return {
+    admList: Boolean(raw.admList),
+    admSigModal: Boolean(raw.admSigModal),
+    admPdf: Boolean(raw.admPdf),
+    empScreen: Boolean(raw.empScreen),
+    empPdf: Boolean(raw.empPdf)
+  };
+}
 const DEFAULT_KR_HOLIDAYS = {"2026-01-01": "신정", "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴", "2026-03-01": "삼일절", "2026-03-02": "삼일절 대체공휴일", "2026-05-01": "근로자의 날", "2026-05-05": "어린이날", "2026-05-24": "부처님오신날", "2026-05-25": "부처님오신날 대체공휴일", "2026-06-03": "지방선거일", "2026-06-06": "현충일", "2026-08-15": "광복절", "2026-08-17": "광복절 대체공휴일", "2026-09-24": "추석 연휴", "2026-09-25": "추석", "2026-09-26": "추석 연휴", "2026-10-03": "개천절", "2026-10-05": "개천절 대체공휴일", "2026-10-09": "한글날", "2026-12-25": "성탄절", "2027-01-01": "신정", "2027-02-06": "설날 연휴", "2027-02-07": "설날", "2027-02-08": "설날 연휴", "2027-02-09": "설날 대체공휴일", "2027-03-01": "삼일절", "2027-05-01": "근로자의 날", "2027-05-05": "어린이날", "2027-05-13": "부처님오신날", "2027-06-06": "현충일", "2027-08-15": "광복절", "2027-08-16": "광복절 대체공휴일", "2027-09-14": "추석 연휴", "2027-09-15": "추석", "2027-09-16": "추석 연휴", "2027-10-03": "개천절", "2027-10-04": "개천절 대체공휴일", "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일", "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"};
 
 function makeDemoSig(txt) {
@@ -6654,6 +7260,10 @@ const app = {
   leaderView: 'req',
   leaderReqFilter: 'ALL',
   reqFilter: 'ALL',
+  reqDateMode: 'TARGET',
+  reqDateStart: '',
+  reqDateEnd: '',
+  reqDatePreset: 'ALL',
   leaveCalYear: new Date().getFullYear(),
   leaveCalMonth: new Date().getMonth() + 1,
   leaveCalSelectedDate: '',
@@ -6921,7 +7531,8 @@ async function ensureCompSig_(c) {
 async function viewCompSig(compId) {
   const c = (app.data.completions || []).find(x => x.id === compId);
   if (!c) return;
-  document.getElementById('ms-info').textContent = `교육 이수 서명 · ${c.dept} · ${c.name} · ${c.completedAt}`;
+  const showDt = getTrDateVis_().admSigModal;
+  document.getElementById('ms-info').textContent = `교육 이수 서명 · ${c.dept} · ${c.name}${showDt && c.completedAt ? ' · ' + c.completedAt : ''}`;
   const b = document.getElementById('ms-body');
   if (app.apiUrl && c.hasSig && !c.sig) {
     b.innerHTML = '<div style="padding:36px 12px; text-align:center; color:var(--ink-3); font-size:13px; font-weight:700;">서명 이미지를 불러오는 중...</div>';
@@ -6930,7 +7541,7 @@ async function viewCompSig(compId) {
   } else {
     openModal('modal-sig');
   }
-  b.innerHTML = `<div style="background:var(--bg);border-radius:14px;padding:16px;text-align:center;">${isSigImg_(c.sig) ? `<img src="${esc(c.sig)}" style="max-width:100%;max-height:190px;"><div style="font-size:12px;color:var(--primary-dark);margin-top:8px;font-weight:700;">이수서명일시: ${esc(c.completedAt || '-')}</div>` : (isSigArchived_(c.sig) ? `<div style="padding:18px 0; color:var(--primary); font-weight:700;">이수 서명 완료 · 보관용 시트 [서명대장_교육] 이관됨<div style="font-size:11.5px;color:var(--ink-3);margin-top:4px;">이수일시: ${esc(c.completedAt || '-')}</div></div>` : '<div style="padding:18px 0; color:var(--ink-3);">서명 이미지가 없습니다.</div>')}</div>`;
+  b.innerHTML = `<div style="background:var(--bg);border-radius:14px;padding:16px;text-align:center;">${isSigImg_(c.sig) ? `<img src="${esc(c.sig)}" style="max-width:100%;max-height:190px;">${showDt ? `<div style="font-size:12px;color:var(--primary-dark);margin-top:8px;font-weight:700;">이수서명일시: ${esc(c.completedAt || '-')}</div>` : ''}` : (isSigArchived_(c.sig) ? `<div style="padding:18px 0; color:var(--primary); font-weight:700;">이수 서명 완료 · 보관용 시트 [서명대장_교육] 이관됨${showDt ? `<div style="font-size:11.5px;color:var(--ink-3);margin-top:4px;">이수일시: ${esc(c.completedAt || '-')}</div>` : ''}</div>` : '<div style="padding:18px 0; color:var(--ink-3);">서명 이미지가 없습니다.</div>')}</div>`;
 }
 
 function parseCfg(raw) {
@@ -6951,6 +7562,14 @@ function parseCfg(raw) {
     } catch(e) { c.holidays = Object.assign({}, DEFAULT_KR_HOLIDAYS); }
   } else {
     c.holidays = Object.assign({}, DEFAULT_KR_HOLIDAYS);
+  }
+  if (raw.trDateVis !== undefined && raw.trDateVis !== '') {
+    try {
+      const pv = typeof raw.trDateVis === 'string' ? JSON.parse(raw.trDateVis) : raw.trDateVis;
+      c.trDateVis = Object.assign({}, DEFAULT_TR_DATE_VIS, pv || {});
+    } catch (e) { c.trDateVis = Object.assign({}, DEFAULT_TR_DATE_VIS); }
+  } else {
+    c.trDateVis = Object.assign({}, DEFAULT_TR_DATE_VIS);
   }
   ['excelRoster', 'excelOnLeave', 'rosterIgnored', 'splashNoticeIds'].forEach(k => {
     if (raw[k] !== undefined && raw[k] !== '') {
@@ -8018,7 +8637,65 @@ function clearAdminSession_() {
   try { sessionStorage.removeItem(KEY_ADMIN_SESS); } catch (e) {}
 }
 
+function tryPortalHandoff_() {
+  let entryParam = '';
+  try { entryParam = new URLSearchParams(location.search).get('entry') || ''; } catch (e) {}
+  let handoff = null;
+  try {
+    const raw = localStorage.getItem(KEY_PORTAL_HANDOFF);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && (Date.now() - Number(parsed.ts || 0) < 180000)) handoff = parsed;
+      else localStorage.removeItem(KEY_PORTAL_HANDOFF);
+    }
+  } catch (e) {}
+
+  if (entryParam === 'hr' || (handoff && handoff.role === 'hr')) {
+    try { localStorage.removeItem(KEY_PORTAL_HANDOFF); } catch (e) {}
+    clearAdminSession_();
+    app.role = null;
+    try { if (entryParam) history.replaceState(null, '', location.pathname); } catch (e) {}
+    document.getElementById('leader-shell').style.display = 'none';
+    document.getElementById('admin-shell').style.display = 'none';
+    document.getElementById('gate-screen').style.display = 'flex';
+    _sessionRestored = true;
+    return true;
+  }
+
+  if (entryParam === 'leader' || (handoff && handoff.role === 'leader')) {
+    if (!handoff || !handoff.name) return false;
+    if (!app.data.employees || !app.data.employees.length) return false;
+    const depts = getLeaderDeptsForEmp(handoff.name);
+    if (!depts.length) {
+      if (app.apiUrl && !app.isOnline) return false;
+      try { localStorage.removeItem(KEY_PORTAL_HANDOFF); } catch (e) {}
+      try { if (entryParam) history.replaceState(null, '', location.pathname); } catch (e) {}
+      return false;
+    }
+    const targetDept = (handoff.dept && depts.includes(handoff.dept)) ? handoff.dept : depts[0];
+    try { localStorage.removeItem(KEY_PORTAL_HANDOFF); } catch (e) {}
+    try { if (entryParam) history.replaceState(null, '', location.pathname); } catch (e) {}
+    app.role = 'leader';
+    app.leaderDept = targetDept;
+    app.leaderName = handoff.name;
+    saveAdminSession_();
+    _sessionRestored = true;
+    document.getElementById('gate-screen').style.display = 'none';
+    document.getElementById('admin-shell').style.display = 'none';
+    document.getElementById('leader-shell').style.display = 'block';
+    document.getElementById('ld-dept-title').textContent = `${targetDept} · ${formatLeaderTag(handoff.name)} 확인함`;
+    _ldNavHist = ['req']; _ldNavPtr = 0; updateLdNavBtns_();
+    try { history.replaceState({ taelimLd: 'req' }, ''); } catch (e) {}
+    renderLeaderConsole();
+    playStagger('leader-stagger');
+    setTimeout(() => openBirthdayPopup(false), 420);
+    return true;
+  }
+  return false;
+}
+
 function restoreAdminSession_() {
+  if (tryPortalHandoff_()) return;
   if (_sessionRestored || app.role) return;
   _sessionRestored = true;
   try {
@@ -8577,6 +9254,7 @@ function switchLeaderView(v, skipHist = false) {
   document.getElementById('ld-cal-box').style.display = v === 'cal' ? 'block' : 'none';
   document.getElementById('ld-edu-list').style.display = v === 'edu' ? 'block' : 'none';
   document.getElementById('ld-bulk-btn').style.display = v === 'req' ? 'inline-flex' : 'none';
+  document.querySelectorAll('#ld-mobile-dock .adm-mob-btn').forEach(b => b.classList.toggle('active', b.dataset.ldview === v));
   renderLeaderConsole();
 }
 
@@ -8995,6 +9673,8 @@ function openPanel(panelId, btnEl, skipHist = false) {
   void pnl.offsetWidth;
   pnl.classList.add('active');
   document.querySelectorAll('.sb-item').forEach(b => b.classList.toggle('active', b.dataset.panel === panelId));
+  document.querySelectorAll('#adm-mobile-dock .adm-mob-btn').forEach(b => b.classList.toggle('active', b.dataset.panel === panelId));
+  if (document.body.classList.contains('adm-layout-mobile')) window.scrollTo({ top: 0, behavior: 'instant' });
   document.getElementById('admin-page-title').textContent = PANEL_TITLES[panelId] || '관리자';
   toggleSidebar(false);
   renderAdminConsole();
@@ -9029,6 +9709,8 @@ function updateAdminBadges() {
   const rb = document.getElementById('sb-req-badge');
   rb.style.display = waitReq > 0 ? 'inline-block' : 'none';
   rb.textContent = waitReq;
+  const mrb = document.getElementById('mob-req-badge');
+  if (mrb) { mrb.style.display = waitReq > 0 ? 'inline-flex' : 'none'; mrb.textContent = waitReq > 99 ? '99+' : waitReq; }
 
   const waitSug = app.data.suggestions.filter(s => !s.reply).length;
   const sb = document.getElementById('sb-sug-badge');
@@ -11070,14 +11752,96 @@ function setReqFilter(f, btn) {
   renderRequestsPanel();
 }
 
-function renderRequestsPanel() {
+function reqIsoDate_(d) {
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+function setReqDateMode(mode) {
+  app.reqDateMode = (mode === 'CREATED') ? 'CREATED' : 'TARGET';
+  _admReqRenderLimit = 40;
+  document.getElementById('req-dm-target')?.classList.toggle('active', app.reqDateMode === 'TARGET');
+  document.getElementById('req-dm-created')?.classList.toggle('active', app.reqDateMode === 'CREATED');
+  renderRequestsPanel();
+}
+
+function setReqDatePreset(preset) {
+  app.reqDatePreset = preset || 'ALL';
+  const now = new Date();
+  let s = '', e = '';
+  if (preset === 'TODAY') {
+    s = e = reqIsoDate_(now);
+  } else if (preset === 'YEST') {
+    const y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+    s = e = reqIsoDate_(y);
+  } else if (preset === 'WEEK') {
+    const w = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+    s = reqIsoDate_(w); e = reqIsoDate_(now);
+  } else if (preset === 'MONTH') {
+    const m1 = new Date(now.getFullYear(), now.getMonth(), 1);
+    const m2 = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    s = reqIsoDate_(m1); e = reqIsoDate_(m2);
+  }
+  app.reqDateStart = s;
+  app.reqDateEnd = e;
+  const sEl = document.getElementById('adm-req-dstart');
+  const eEl = document.getElementById('adm-req-dend');
+  if (sEl) sEl.value = s;
+  if (eEl) eEl.value = e;
+  document.querySelectorAll('#adm-req-dpresets .chip').forEach(c => c.classList.toggle('active', c.dataset.dp === app.reqDatePreset));
+  _admReqRenderLimit = 40;
+  renderRequestsPanel();
+}
+
+function onReqDateInputChange() {
+  let s = (document.getElementById('adm-req-dstart')?.value || '').trim();
+  let e = (document.getElementById('adm-req-dend')?.value || '').trim();
+  if (s && e && s > e) {
+    e = s;
+    const eEl = document.getElementById('adm-req-dend');
+    if (eEl) eEl.value = e;
+  }
+  app.reqDateStart = s;
+  app.reqDateEnd = e;
+  app.reqDatePreset = (!s && !e) ? 'ALL' : 'CUSTOM';
+  document.querySelectorAll('#adm-req-dpresets .chip').forEach(c => c.classList.toggle('active', c.dataset.dp === app.reqDatePreset));
+  _admReqRenderLimit = 40;
+  renderRequestsPanel();
+}
+
+function matchAdmReqDate_(item, isFix) {
+  const s = app.reqDateStart || '';
+  const e = app.reqDateEnd || '';
+  if (!s && !e) return true;
+  let d1 = '', d2 = '';
+  if (app.reqDateMode === 'CREATED') {
+    d1 = String(item.createdAt || '').slice(0, 10);
+    d2 = d1;
+  } else {
+    if (isFix) {
+      d1 = String(item.date || item.createdAt || '').slice(0, 10);
+      d2 = d1;
+    } else if (item.kind === 'LEAVE') {
+      d1 = String(item.date || item.createdAt || '').slice(0, 10);
+      d2 = String(item.endDate || d1).slice(0, 10);
+      if (d2 < d1) d2 = d1;
+    } else if (item.kind === 'REINSTATE') {
+      d1 = String(item.date || item.createdAt || '').slice(0, 10);
+      d2 = d1;
+    } else {
+      d1 = String(item.createdAt || item.date || '').slice(0, 10);
+      d2 = d1;
+    }
+  }
+  if (!d1) return false;
+  if (s && d2 < s) return false;
+  if (e && d1 > e) return false;
+  return true;
+}
+
+function getFilteredAdminRequests_() {
   const q = (document.getElementById('adm-req-search')?.value || '').trim().toLowerCase();
   const allFixes = app.data.attFixes || [];
-  const admFixChip = document.getElementById('adm-chip-attfix');
-  if (admFixChip) {
-    const wFix = allFixes.filter(f => !f.adminOk && !f.rejected).length;
-    admFixChip.textContent = wFix > 0 ? `출퇴근 정정 (${wFix})` : '출퇴근 정정';
-  }
   const list = app.reqFilter === 'ATT_FIX' ? [] : app.data.requests.filter(r => {
     const done = (r.kind === 'CERT' || r.kind === 'REINSTATE') ? Boolean(r.adminOk) : (r.kind === 'UNIFORM' ? Boolean(r.adminOk && r.receiptOk) : Boolean(r.adminOk && hasReqSig_(r)));
     if (app.reqFilter === 'REJECTED') { if (!r.rejected) return false; }
@@ -11090,6 +11854,7 @@ function renderRequestsPanel() {
     if (app.reqFilter === 'POST_SIG_WAIT' && !(r.kind === 'LEAVE' && !hasReqSig_(r) && !r.rejected)) return false;
     if (app.reqFilter === 'REC_WAIT' && !(r.kind === 'UNIFORM' && r.adminOk && !r.receiptOk && !r.rejected)) return false;
     if (app.reqFilter === 'DONE' && (!done || r.rejected)) return false;
+    if (!matchAdmReqDate_(r, false)) return false;
     if (q && !(String(r.name||'').toLowerCase().includes(q) || String(r.dept||'').toLowerCase().includes(q) || String(r.id||'').toLowerCase().includes(q) || getUniformAdminNote_(r).toLowerCase().includes(q))) return false;
     return true;
   });
@@ -11099,10 +11864,30 @@ function renderRequestsPanel() {
         else if (f.rejected && app.reqFilter !== 'ALL') return false;
         if (app.reqFilter === 'WAIT' && (f.adminOk || f.rejected)) return false;
         if (app.reqFilter === 'DONE' && (!f.adminOk || f.rejected)) return false;
+        if (!matchAdmReqDate_(f, true)) return false;
         if (q && !(String(f.name||'').toLowerCase().includes(q) || String(f.dept||'').toLowerCase().includes(q) || String(f.id||'').toLowerCase().includes(q))) return false;
         return true;
       })
     : [];
+  return { list, fixList, q };
+}
+
+function renderRequestsPanel() {
+  const allFixes = app.data.attFixes || [];
+  const admFixChip = document.getElementById('adm-chip-attfix');
+  if (admFixChip) {
+    const wFix = allFixes.filter(f => !f.adminOk && !f.rejected).length;
+    admFixChip.textContent = wFix > 0 ? `출퇴근 정정 (${wFix})` : '출퇴근 정정';
+  }
+  const { list, fixList, q } = getFilteredAdminRequests_();
+  const dClear = document.getElementById('adm-req-dclear');
+  if (dClear) dClear.style.display = (app.reqDateStart || app.reqDateEnd) ? 'inline-flex' : 'none';
+  const cntBadge = document.getElementById('adm-req-count-badge');
+  if (cntBadge) {
+    const tot = list.length + fixList.length;
+    const modeTag = (app.reqDateStart || app.reqDateEnd) ? (app.reqDateMode === 'CREATED' ? '접수일 · ' : '대상일 · ') : '';
+    cntBadge.textContent = `${modeTag}조회 ${tot}건`;
+  }
   const copyBar = document.getElementById('uni-ready-copy-bar');
   if (copyBar) {
     const justPaid = app.lastPaidUniId ? app.data.requests.find(x => x.id === app.lastPaidUniId && x.kind === 'UNIFORM' && x.adminOk && !x.receiptOk) : null;
@@ -13643,11 +14428,11 @@ function openTrainingDetail(trId) {
     <div style="font-size:13px; font-weight:800; margin-bottom:6px;">이수 완료 서명 목록</div>
     <div class="tbl-wrap" style="max-height:260px;">
       <table>
-        <thead><tr><th>이수일시</th><th>부서/반</th><th>이름</th><th>서명경로</th><th>언어</th><th>시청</th><th>서명</th></tr></thead>
+        <thead><tr>${getTrDateVis_().admList ? '<th>이수일시</th>' : ''}<th>부서/반</th><th>이름</th><th>서명경로</th><th>언어</th><th>시청</th><th>서명</th></tr></thead>
         <tbody>
           ${comps.length ? comps.map(c => `
             <tr>
-              <td style="font-size:11.5px;">${esc(c.completedAt)}</td>
+              ${getTrDateVis_().admList ? `<td style="font-size:11.5px;">${esc(c.completedAt)}</td>` : ''}
               <td>${esc(c.dept)}</td>
               <td><b>${esc(c.name)}</b></td>
               <td><span class="badge ${String(c.signChannel||'본인기기').includes('지원')?'b-amber':'b-gray'}" style="font-size:10.5px;">${esc(c.signChannel || '본인기기')}</span></td>
@@ -13655,7 +14440,7 @@ function openTrainingDetail(trId) {
               <td style="font-size:11.5px;">${Number(c.watchSec||0) > 0 ? c.watchSec + '초' : '-'}</td>
               <td>${hasCompSig_(c) ? `<button type="button" class="badge b-blue tap" style="border:none; cursor:pointer;" onclick="viewCompSig('${esc(c.id)}')">보기</button>` : '-'}</td>
             </tr>
-          `).join('') : '<tr><td colspan="7" style="padding:18px; color:var(--ink-3);">아직 이수자가 없습니다.</td></tr>'}
+          `).join('') : `<tr><td colspan="${getTrDateVis_().admList ? 7 : 6}" style="padding:18px; color:var(--ink-3);">아직 이수자가 없습니다.</td></tr>`}
         </tbody>
       </table>
     </div>
@@ -13897,6 +14682,7 @@ async function printTrainingLogDoc(trId) {
     tr.mediaUrl ? `참고링크: ${tr.mediaUrl}` : ''
   ].filter(Boolean).join(' / ');
 
+  const showPdfDt = getTrDateVis_().admPdf;
   const rowsHtml = comps.length ? comps.map((c, idx) => {
     const sigHtml = isSigImg_(c.sig)
       ? `<img src="${esc(c.sig)}" class="sig-mini" alt="서명">`
@@ -13907,13 +14693,13 @@ async function printTrainingLogDoc(trId) {
         <td>${esc(c.dept)}</td>
         <td>${esc(c.code || '-')}</td>
         <td><b>${esc(c.name)}</b></td>
-        <td style="font-size:10.5px;">${esc(c.completedAt)}</td>
+        ${showPdfDt ? `<td style="font-size:10.5px;">${esc(c.completedAt)}</td>` : ''}
         <td style="font-size:10.5px;">${esc(c.signChannel || '본인기기')}</td>
         <td style="font-size:10.5px;">${esc(langMap[c.lang] || c.lang || '한국어')}</td>
         <td class="sig-td">${sigHtml}</td>
       </tr>
     `;
-  }).join('') : '<tr><td colspan="8" style="padding:20px; color:#64748B;">이수 완료된 참석자가 아직 없습니다.</td></tr>';
+  }).join('') : `<tr><td colspan="${showPdfDt ? 8 : 7}" style="padding:20px; color:#64748B;">이수 완료된 참석자가 아직 없습니다.</td></tr>`;
 
   const html = `<!DOCTYPE html>
 <html lang="ko">
@@ -14016,7 +14802,7 @@ async function printTrainingLogDoc(trId) {
           <th style="width:88px;">부서/반</th>
           <th style="width:68px;">사번</th>
           <th style="width:78px;">성명</th>
-          <th style="width:126px;">서명 일시</th>
+          ${showPdfDt ? '<th style="width:126px;">서명 일시</th>' : ''}
           <th style="width:94px;">확인 경로</th>
           <th style="width:62px;">언어</th>
           <th style="width:110px;">본인 자필 서명</th>
@@ -14026,8 +14812,8 @@ async function printTrainingLogDoc(trId) {
     </table>
 
     <div class="audit-foot">
-      • 본 교육일지의 전자서명은 「전자문서 및 전자거래 기본법」 및 「전자서명법」에 따라 본인 확인 절차와 서명 시각(타임스탬프)을 기록하여 저장된 원본 증빙 자료입니다.<br>
-      • 산업안전보건법 및 HACCP 사후관리 기준에 따라 본 교육 기록은 최소 3~5년간 보관합니다. · 출력일시: ${nowStrSec()}
+      • 본 교육일지의 전자서명은 「전자문서 및 전자거래 기본법」 및 「전자서명법」에 따라 본인 확인 절차를 거쳐 저장된 원본 증빙 자료입니다.<br>
+      • 산업안전보건법 및 HACCP 사후관리 기준에 따라 본 교육 기록은 최소 3~5년간 보관합니다.${showPdfDt ? ` · 출력일시: ${nowStrSec()}` : ''}
     </div>
   </div>
   <script>setTimeout(() => { try { window.print(); } catch(e) {} }, 500);<\/script>
@@ -14042,8 +14828,49 @@ async function printTrainingLogDoc(trId) {
 }
 
 // ==================== 11. SYSTEM SETTINGS & CSV EXPORTS ====================
+function renderTrDateVisSettings_() {
+  const v = getTrDateVis_();
+  const keys = ['admList', 'admSigModal', 'admPdf', 'empScreen', 'empPdf'];
+  let onCnt = 0;
+  keys.forEach(k => {
+    const el = document.getElementById('set-trv-' + k);
+    if (el) el.checked = Boolean(v[k]);
+    if (v[k]) onCnt++;
+  });
+  const badge = document.getElementById('set-trv-summary');
+  if (badge) {
+    badge.textContent = onCnt === 0 ? '전체 숨김' : (onCnt === keys.length ? '전체 표시' : `${onCnt}/${keys.length} 항목 표시`);
+    badge.className = 'badge ' + (onCnt === 0 ? 'b-amber' : 'b-blue');
+  }
+}
+
+function saveTrDateVisFromUI_() {
+  const next = {
+    admList: Boolean(document.getElementById('set-trv-admList')?.checked),
+    admSigModal: Boolean(document.getElementById('set-trv-admSigModal')?.checked),
+    admPdf: Boolean(document.getElementById('set-trv-admPdf')?.checked),
+    empScreen: Boolean(document.getElementById('set-trv-empScreen')?.checked),
+    empPdf: Boolean(document.getElementById('set-trv-empPdf')?.checked)
+  };
+  app.data.config.trDateVis = next;
+  renderTrDateVisSettings_();
+  postToServer({ action: 'SAVE_CONFIG', config: { trDateVis: next } });
+  saveAdmLiveCache_();
+  showToast('안전교육 서명 일시 표시 설정이 저장되었습니다.');
+}
+
+function setAllTrDateVis_(showAll) {
+  const next = { admList: !!showAll, admSigModal: !!showAll, admPdf: !!showAll, empScreen: !!showAll, empPdf: !!showAll };
+  app.data.config.trDateVis = next;
+  renderTrDateVisSettings_();
+  postToServer({ action: 'SAVE_CONFIG', config: { trDateVis: next } });
+  saveAdmLiveCache_();
+  showToast(showAll ? '모든 안전교육 서명 일시를 표시로 변경했습니다.' : '모든 안전교육 서명 일시를 숨김으로 변경했습니다.');
+}
+
 function renderSettingsPanel() {
   const c = app.data.config;
+  renderTrDateVisSettings_();
   document.getElementById('set-api-url').value = app.apiUrl || '';
   document.getElementById('set-admin-pin').value = c.adminPin || '0000';
   document.getElementById('set-year').value = c.year;
@@ -14244,14 +15071,19 @@ function downloadCSV(filename, rows) {
 }
 
 function exportRequestsCSV() {
+  const filtered = (typeof getFilteredAdminRequests_ === 'function') ? getFilteredAdminRequests_().list : app.data.requests;
   const rows = [['신청번호','접수일시','유형','부서/반','사번','이름','상세내용','사유','대리등록','접수경로','대리신청자','반장확인','반장확인자','총무처리','본인서명/수령','관리자비고']];
-  app.data.requests.forEach(r => {
+  filtered.forEach(r => {
     const isLv = r.kind === 'LEAVE';
-    const detail = isLv ? `${r.date} ${r.leaveType} ${r.timeSlot||''} (${r.days}일)` : (r.items||[]).map(i=>`${i.item}[${i.size}]x${i.qty}`).join(' / ');
-    const sigSt = isLv ? (hasReqSig_(r) ? (r.postSignAt ? '사후서명완료('+r.postSignAt+')' : '서명완료') : '본인서명대기') : (r.receiptOk?'수령완료':'수령대기');
-    rows.push([r.id, r.createdAt, isLv?'연차':'위생복', r.dept, r.code, r.name, detail, r.reason, r.proxy?'Y':'N', r.proxyChannel||(r.proxy?'전화':'본인앱'), r.proxyBy||(r.proxy?'대리':'본인'), r.leaderOk?'확인완료':'대기', r.leaderBy||'', r.adminOk?'처리완료':'대기', sigSt, isLv?'':getUniformAdminNote_(r)]);
+    const kindLbl = isLv ? '연차' : (r.kind === 'REINSTATE' ? '복직원' : (r.kind === 'CERT' ? '재직증명서' : '위생복'));
+    const detail = isLv
+      ? `${r.date}${r.endDate && r.endDate !== r.date ? '~' + r.endDate : ''} ${r.leaveType} ${r.timeSlot||''} (${r.days}일)`
+      : (r.kind === 'REINSTATE' ? `복직예정일 ${r.date || '-'}` : (r.kind === 'CERT' ? (r.reason || '재직증명서') : (r.items||[]).map(i=>`${i.item}[${i.size}]x${i.qty}`).join(' / ')));
+    const sigSt = isLv ? (hasReqSig_(r) ? (r.postSignAt ? '사후서명완료('+r.postSignAt+')' : '서명완료') : '본인서명대기') : (r.kind === 'UNIFORM' ? (r.receiptOk?'수령완료':'수령대기') : (r.adminOk?'완료':'대기'));
+    rows.push([r.id, r.createdAt, kindLbl, r.dept, r.code, r.name, detail, r.reason, r.proxy?'Y':'N', r.proxyChannel||(r.proxy?'전화':'본인앱'), r.proxyBy||(r.proxy?'대리':'본인'), r.leaderOk?'확인완료':'대기', r.leaderBy||'', r.adminOk?'처리완료':'대기', sigSt, r.kind==='UNIFORM'?getUniformAdminNote_(r):'']);
   });
-  downloadCSV(`태림에프웰_결재내역_${nowStr().slice(0,10)}.csv`, rows);
+  const rangeTag = (app.reqDateStart || app.reqDateEnd) ? `_${app.reqDateStart||'전체'}~${app.reqDateEnd||'전체'}` : `_${nowStr().slice(0,10)}`;
+  downloadCSV(`태림에프웰_결재내역${rangeTag}.csv`, rows);
 }
 
 function exportLeaveRosterCSV() {
@@ -14866,6 +15698,7 @@ function printQrPoster4Lang() {
 
 window.addEventListener('DOMContentLoaded', () => {
   applyDarkModeUI();
+  try { applyAdmResponsiveLayout_(); } catch (e) {}
   try { if (typeof applyAdmInnerMascots_ === 'function') applyAdmInnerMascots_(); } catch (e) {}
   loadDemoCache();
   const admFastBooted = tryFastBootAdmCache_();
@@ -18799,6 +19632,104 @@ async function printReinstateDoc(id) {
   await openAdmDocPreview_(id, false);
 }
 
+
+
+// ==================== DUAL-MODE RESPONSIVE CONTROLLER (PC DEFAULT + MOBILE AUTO/MANUAL) ====================
+const KEY_ADM_VIEW_MODE = 'taerim_adm_view_mode_v1';
+const _ADM_ORIG_VIEWPORT = 'width=device-width, initial-scale=1.0, viewport-fit=cover';
+let _admLastWinW = window.innerWidth;
+
+function getAdmViewMode_() {
+  const saved = localStorage.getItem(KEY_ADM_VIEW_MODE);
+  return (saved === 'pc' || saved === 'mobile' || saved === 'auto') ? saved : 'auto';
+}
+
+function isAdmTouchPhone_() {
+  const ua = navigator.userAgent || '';
+  return /Android|iPhone|iPod|Mobile/i.test(ua) || Math.min(screen.width || 9999, screen.height || 9999) < 768;
+}
+
+function applyAdmResponsiveLayout_() {
+  const mode = getAdmViewMode_();
+  const phone = isAdmTouchPhone_();
+  const vpMeta = document.querySelector('meta[name="viewport"]');
+  if (vpMeta) {
+    if (mode === 'pc' && phone) {
+      vpMeta.setAttribute('content', 'width=1280, initial-scale=0.32, user-scalable=yes, viewport-fit=cover');
+    } else if (vpMeta.getAttribute('content') !== _ADM_ORIG_VIEWPORT) {
+      vpMeta.setAttribute('content', _ADM_ORIG_VIEWPORT);
+    }
+  }
+
+  const isMobile = mode === 'mobile' ? true : (mode === 'pc' ? false : window.innerWidth <= 768);
+  const isCompact = mode === 'mobile' ? true : (mode === 'pc' ? false : window.innerWidth <= 960);
+  const forceMobileOnPc = (mode === 'mobile' && !phone && window.innerWidth > 960);
+  const forcePcOnPhone = (mode === 'pc' && phone);
+
+  document.body.classList.toggle('adm-layout-mobile', isMobile);
+  document.body.classList.toggle('adm-layout-compact', isCompact);
+  document.body.classList.toggle('adm-force-pc', mode === 'pc');
+  document.body.classList.toggle('adm-force-mobile-on-pc', forceMobileOnPc);
+  document.body.classList.toggle('adm-force-pc-on-phone', forcePcOnPhone);
+  document.body.dataset.viewMode = mode;
+
+  if (!isCompact) {
+    const sb = document.getElementById('sidebar');
+    const bd = document.getElementById('sb-backdrop');
+    if (sb) sb.classList.remove('open');
+    if (bd) bd.classList.remove('open');
+  }
+
+  document.querySelectorAll('#sb-vmode-box .sb-vmode-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.vmode === mode);
+  });
+  const curEl = document.getElementById('sb-vmode-cur');
+  if (curEl) {
+    curEl.textContent = mode === 'auto' ? (isMobile ? '자동(모바일)' : '자동(PC)') : (mode === 'pc' ? 'PC 고정' : '모바일 고정');
+  }
+  const ldTxt = document.getElementById('ld-vmode-txt');
+  if (ldTxt) {
+    ldTxt.textContent = mode === 'auto' ? (isMobile ? '모바일' : 'PC') : (mode === 'pc' ? 'PC 고정' : '모바일 고정');
+  }
+  if (window.lucide) {
+    try { lucide.createIcons(); } catch (e) {}
+  }
+}
+
+function setAdmViewMode(mode) {
+  if (mode !== 'auto' && mode !== 'pc' && mode !== 'mobile') mode = 'auto';
+  localStorage.setItem(KEY_ADM_VIEW_MODE, mode);
+  applyAdmResponsiveLayout_();
+  if (document.getElementById('modal-post-sig')?.classList.contains('open') && typeof resizeAdminSigPad === 'function') {
+    setTimeout(resizeAdminSigPad, 80);
+  }
+  if (typeof showToast === 'function') {
+    const msg = mode === 'auto' ? '화면 모드: 자동 감지 (접속 기기 맞춤)' : (mode === 'pc' ? 'PC 화면 모드로 전환되었습니다.' : '모바일 화면 모드로 전환되었습니다.');
+    showToast(msg);
+  }
+}
+
+function cycleAdmViewMode() {
+  const cur = getAdmViewMode_();
+  const next = cur === 'auto' ? (document.body.classList.contains('adm-layout-mobile') ? 'pc' : 'mobile') : (cur === 'mobile' ? 'pc' : 'auto');
+  setAdmViewMode(next);
+}
+
+let _admResizeTm = null;
+window.addEventListener('resize', () => {
+  clearTimeout(_admResizeTm);
+  _admResizeTm = setTimeout(() => {
+    const w = window.innerWidth;
+    const widthChanged = Math.abs(w - _admLastWinW) > 12;
+    _admLastWinW = w;
+    applyAdmResponsiveLayout_();
+    if (widthChanged && document.getElementById('modal-post-sig')?.classList.contains('open') && typeof resizeAdminSigPad === 'function') {
+      resizeAdminSigPad();
+    }
+  }, 120);
+});
+try { if (document.body) applyAdmResponsiveLayout_(); } catch (e) {}
+// ==================== END DUAL-MODE RESPONSIVE CONTROLLER ====================
 
 </script>
 </body>
