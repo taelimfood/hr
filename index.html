@@ -4800,6 +4800,582 @@
   }
 </style>
 
+<style id="taerim-liquid-glass-v92">
+
+  /* ==================== v9.2: LIQUID GLASS BUTTONS + CLEAN LINEAR SVG SYSTEM ==================== */
+  .lg-svg {
+    display: inline-block;
+    vertical-align: -0.18em;
+    flex-shrink: 0;
+    transition: transform 0.2s cubic-bezier(.22, 1.35, .36, 1), opacity 0.2s ease, filter 0.2s ease;
+  }
+
+  @keyframes lgLiquidFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes lgGlassShimmer {
+    0%   { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+    18%  { opacity: 0.85; }
+    42%  { transform: translateX(170%) skewX(-24deg); opacity: 0; }
+    100% { transform: translateX(170%) skewX(-24deg); opacity: 0; }
+  }
+  @keyframes lgRippleDrift {
+    0%, 100% { transform: translate(-18%, -14%) scale(1); }
+    50%      { transform: translate(16%, 12%) scale(1.16); }
+  }
+
+  /* 로고 리퀴드 글래스 스퀘어 / 배지 */
+  .lg-brand-logo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    display: inline-grid;
+    place-items: center;
+    font-weight: 900;
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(224,242,254,0.92) 52%, rgba(209,250,229,0.9) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+      0 6px 18px rgba(1, 104, 183, 0.24),
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.82),
+      inset 0 -2px 5px rgba(1, 80, 142, 0.16);
+    background-size: 220% 220%;
+    animation: lgLiquidFlow 7s ease-in-out infinite;
+  }
+  .lg-brand-logo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.06) 48%, transparent 62%);
+    pointer-events: none;
+  }
+  .lg-brand-logo img { position: relative; z-index: 2; }
+
+  /* 리퀴드 글래스 버튼 (어두운 배경/사이드바·헤더용) */
+  .lg-glass-btn {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.24), inset 0 1px 1.5px rgba(255,255,255,0.35), inset 0 -2px 5px rgba(0,0,0,0.3);
+    transition: transform .22s cubic-bezier(.22, 1.35, .36, 1), box-shadow .22s ease, border-color .22s ease;
+  }
+  .lg-glass-btn.is-light {
+    background: rgba(241, 245, 249, 0.92);
+    color: #334155;
+    border: 1.5px solid rgba(15, 23, 42, 0.08);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.85), 0 2px 6px rgba(15,23,42,0.06);
+  }
+  .lg-glass-btn::before {
+    content: '';
+    position: absolute;
+    inset: -35%;
+    background:
+      radial-gradient(circle at 30% 25%, var(--g-c1, rgba(59,130,246,0.55)), transparent 55%),
+      radial-gradient(circle at 75% 80%, var(--g-c2, rgba(16,185,129,0.45)), transparent 58%);
+    opacity: 0.4;
+    filter: blur(8px);
+    animation: lgRippleDrift 6.5s ease-in-out infinite;
+    pointer-events: none;
+    transition: opacity .25s ease;
+  }
+  .lg-glass-btn::after {
+    content: '';
+    position: absolute;
+    top: -15%; bottom: -15%; left: 0; width: 52%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.48) 50%, transparent 100%);
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .lg-glass-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    border-color: rgba(255,255,255,0.55);
+    box-shadow: 0 10px 22px -4px var(--g-glow, rgba(37,99,235,0.45)), inset 0 1.5px 2px rgba(255,255,255,0.62), inset 0 -2px 6px rgba(0,0,0,0.25);
+  }
+  .lg-glass-btn:hover::before { opacity: 0.9; }
+  .lg-glass-btn:hover::after { animation: lgGlassShimmer 1.35s cubic-bezier(.22,1,.36,1) 1; }
+  .lg-glass-btn:active {
+    transform: translateY(1.5px) scale(0.93) !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.35), inset 0 4px 10px rgba(0,0,0,0.42), inset 0 -1px 2px rgba(255,255,255,0.25) !important;
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .lg-glass-btn.is-active {
+    background: linear-gradient(135deg, #2563EB, #0EA5E9, #10B981);
+    background-size: 220% 220%;
+    animation: lgLiquidFlow 6s ease-in-out infinite;
+    color: #fff;
+    border-color: rgba(147,197,253,0.78);
+    box-shadow: 0 8px 20px rgba(37,99,235,0.42), inset 0 1.5px 2px rgba(255,255,255,0.65), inset 0 -2px 6px rgba(15,23,42,0.3);
+  }
+  .lg-glass-btn.is-active::after { animation: lgGlassShimmer 4.8s ease-in-out infinite; }
+
+  /* Unified Linear SVG Stroke Crispness */
+  .lucide, .dr-item svg, .sb-item svg, .tab-btn svg, .adm-mob-btn svg,
+  .btn svg, .hdr-vmode-btn svg, .adm-vmode-btn svg, .menu-btn svg, .hdr-nav-btn svg, .adm-nav-btn svg {
+    stroke-width: 1.9 !important;
+    transition: transform 0.2s cubic-bezier(.22, 1.35, .36, 1), opacity 0.2s ease, filter 0.2s ease;
+  }
+
+
+  /* ---- 1. Header Brand & Utility Liquid Glass Buttons ---- */
+  .brand-btn {
+    border-radius: 13px;
+    padding: 4px 9px 4px 6px;
+    transition: transform .22s cubic-bezier(.22,1.35,.36,1), background .2s ease;
+  }
+  .brand-btn:hover { background: rgba(1, 104, 183, 0.07); transform: translateY(-1px); }
+  .brand-btn:active { transform: translateY(1px) scale(0.95); }
+
+  .menu-btn, .hdr-nav-btn, .hdr-vmode-btn, .hdr-dark-btn, .hdr-large-btn, .admin-chip {
+    position: relative;
+    overflow: hidden;
+    background: rgba(241, 245, 249, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    box-shadow: inset 0 1px 1.2px rgba(255,255,255,0.9), 0 2px 6px rgba(15,23,42,0.06);
+    transition: transform .22s cubic-bezier(.22, 1.35, .36, 1), box-shadow .22s ease, border-color .2s ease, background .2s ease;
+  }
+  .menu-btn::after, .hdr-vmode-btn::after, .admin-chip::after, .hdr-large-btn::after, .hdr-dark-btn::after {
+    content: '';
+    position: absolute; top: -15%; bottom: -15%; left: 0; width: 55%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.62) 50%, transparent 100%);
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0; pointer-events: none;
+  }
+  .menu-btn:hover, .hdr-nav-btn:hover, .hdr-vmode-btn:hover, .hdr-dark-btn:hover, .hdr-large-btn:hover, .admin-chip:hover {
+    transform: translateY(-2.5px) scale(1.04);
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 8px 18px -4px rgba(1, 104, 183, 0.25), inset 0 1.5px 2px rgba(255,255,255,0.95);
+  }
+  .menu-btn:hover::after, .hdr-vmode-btn:hover::after, .admin-chip:hover::after, .hdr-large-btn:hover::after, .hdr-dark-btn:hover::after {
+    animation: lgGlassShimmer 1.3s cubic-bezier(.22,1,.36,1) 1;
+  }
+  .menu-btn:active, .hdr-nav-btn:active, .hdr-vmode-btn:active, .hdr-dark-btn:active, .hdr-large-btn:active, .admin-chip:active {
+    transform: translateY(1.5px) scale(0.93) !important;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.18), inset 0 3px 8px rgba(15,23,42,0.22), inset 0 -1px 2px rgba(255,255,255,0.5) !important;
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+
+  /* ---- 2. Left Slide-Out Drawer (Dark Liquid Glass Blocks + Per-Feature Color Points) ---- */
+  .dr-item {
+    --g-c1: rgba(59, 130, 246, 0.52);
+    --g-c2: rgba(14, 165, 233, 0.42);
+    --g-glow: rgba(37, 99, 235, 0.42);
+    position: relative;
+    overflow: hidden;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.055);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 3px 9px rgba(0,0,0,0.2), inset 0 1px 1px rgba(255,255,255,0.22), inset 0 -1.5px 4px rgba(0,0,0,0.24);
+    margin-bottom: 4px;
+    transition: transform .22s cubic-bezier(.22, 1.35, .36, 1), box-shadow .22s ease, border-color .22s ease, color .2s ease;
+  }
+  .dr-item[data-dr="apply-leave"] { --g-c1: rgba(59,130,246,0.58); --g-c2: rgba(56,189,248,0.46); --g-glow: rgba(37,99,235,0.45); }
+  .dr-item[data-dr="apply-uniform"] { --g-c1: rgba(20,184,166,0.58); --g-c2: rgba(6,182,212,0.46); --g-glow: rgba(13,148,136,0.45); }
+  .dr-item[data-dr="apply-meal30"], .dr-item[data-dr="meal-modal"] { --g-c1: rgba(245,158,11,0.56); --g-c2: rgba(249,115,22,0.46); --g-glow: rgba(234,88,12,0.42); }
+  .dr-item[data-dr="view-training"] { --g-c1: rgba(16,185,129,0.58); --g-c2: rgba(52,211,153,0.46); --g-glow: rgba(10,135,84,0.45); }
+  .dr-item[data-dr="view-my"], .dr-item[data-dr="view-my-report"] { --g-c1: rgba(99,102,241,0.56); --g-c2: rgba(59,130,246,0.46); --g-glow: rgba(79,70,229,0.44); }
+  .dr-item[data-dr="reinstate-modal"], .dr-item[data-dr="view-suggestion"] { --g-c1: rgba(139,92,246,0.55); --g-c2: rgba(56,189,248,0.42); --g-glow: rgba(124,58,237,0.42); }
+
+  .dr-item::before {
+    content: '';
+    position: absolute; inset: -35%;
+    background:
+      radial-gradient(circle at 24% 25%, var(--g-c1), transparent 56%),
+      radial-gradient(circle at 80% 80%, var(--g-c2), transparent 58%);
+    opacity: 0.26;
+    filter: blur(9px);
+    animation: lgRippleDrift 6.5s ease-in-out infinite;
+    pointer-events: none;
+    transition: opacity .25s ease;
+  }
+  .dr-item::after {
+    content: '';
+    position: absolute; top: -15%; bottom: -15%; left: 0; width: 48%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.42) 50%, transparent 100%);
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0; pointer-events: none;
+  }
+  .dr-item > * { position: relative; z-index: 2; }
+  .dr-item:hover {
+    transform: translateY(-2px) scale(1.022);
+    border-color: rgba(255,255,255,0.44);
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 9px 20px -4px var(--g-glow), inset 0 1.5px 2px rgba(255,255,255,0.5), inset 0 -2px 5px rgba(0,0,0,0.25);
+  }
+  .dr-item:hover::before { opacity: 0.78; }
+  .dr-item:hover::after { animation: lgGlassShimmer 1.3s cubic-bezier(.22,1,.36,1) 1; }
+  .dr-item:hover svg { opacity: 1; transform: scale(1.08); }
+  .dr-item:active {
+    transform: translateY(1.5px) scale(0.95) !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.35), inset 0 4px 10px rgba(0,0,0,0.42), inset 0 -1px 2px rgba(255,255,255,0.22) !important;
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .dr-item.active {
+    background: linear-gradient(135deg, #2563EB, #0EA5E9, #10B981);
+    background-size: 220% 220%;
+    animation: lgLiquidFlow 6s ease-in-out infinite;
+    color: #fff;
+    border-color: rgba(147, 197, 253, 0.78);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.42), inset 0 1.5px 2px rgba(255,255,255,0.62), inset 0 -2px 6px rgba(15,23,42,0.3);
+  }
+  .dr-item.active::after { animation: lgGlassShimmer 4.8s ease-in-out infinite; }
+  .dr-item.active svg { opacity: 1; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.22)); }
+
+  .dr-foot-btn, .dr-vmode-btn, .dr-lang-btn {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform .2s cubic-bezier(.22,1.35,.36,1), box-shadow .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .dr-foot-btn:hover, .dr-lang-btn:hover {
+    transform: translateY(-2px) scale(1.025);
+    border-color: rgba(255,255,255,0.42);
+    box-shadow: 0 8px 18px -4px rgba(14,165,233,0.34), inset 0 1px 1.5px rgba(255,255,255,0.45);
+  }
+  .dr-foot-btn:active, .dr-vmode-btn:active, .dr-lang-btn:active {
+    transform: translateY(1.5px) scale(0.93) !important;
+    box-shadow: inset 0 3px 8px rgba(0,0,0,0.42) !important;
+  }
+  .dr-vmode-btn.active, .dr-lang-btn.active {
+    background: linear-gradient(135deg, #2563EB, #0EA5E9, #10B981);
+    background-size: 220% 220%;
+    animation: lgLiquidFlow 6s ease-in-out infinite;
+    border-color: rgba(147,197,253,0.72);
+    box-shadow: 0 4px 12px rgba(37,99,235,0.38), inset 0 1px 1.5px rgba(255,255,255,0.55);
+  }
+
+  /* ---- 3. Home 2x2 Bento Tiles & Meal30 Bar (Color-Coded Liquid Glass) ---- */
+  .ios-bento-grid .ios-tile:nth-child(1) { --g-c1: rgba(59,130,246,0.34); --g-c2: rgba(14,165,233,0.28); --g-glow: rgba(37,99,235,0.34); }
+  .ios-bento-grid .ios-tile:nth-child(2) { --g-c1: rgba(20,184,166,0.34); --g-c2: rgba(6,182,212,0.28); --g-glow: rgba(13,148,136,0.34); }
+  .ios-bento-grid .ios-tile:nth-child(3) { --g-c1: rgba(99,102,241,0.34); --g-c2: rgba(59,130,246,0.28); --g-glow: rgba(79,70,229,0.34); }
+  .ios-bento-grid .ios-tile:nth-child(4) { --g-c1: rgba(16,185,129,0.34); --g-c2: rgba(52,211,153,0.28); --g-glow: rgba(10,135,84,0.34); }
+
+  .ios-tile {
+    transition: transform .22s cubic-bezier(.22, 1.35, .36, 1), box-shadow .22s ease, border-color .22s ease;
+  }
+  .ios-tile::before {
+    inset: -35%;
+    background:
+      radial-gradient(circle at 26% 24%, var(--g-c1, rgba(59,130,246,0.34)), transparent 55%),
+      radial-gradient(circle at 78% 82%, var(--g-c2, rgba(16,185,129,0.28)), transparent 58%);
+    opacity: 0.42;
+    filter: blur(10px);
+    animation: lgRippleDrift 6.5s ease-in-out infinite;
+  }
+  .ios-tile::after {
+    top: -15%; bottom: -15%; left: 0; width: 52%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.62) 50%, transparent 100%);
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  .ios-tile:hover {
+    transform: translateY(-3px) scale(1.03);
+    border-color: rgba(147, 197, 253, 0.85);
+    box-shadow: 0 14px 28px -6px var(--g-glow, rgba(37,99,235,0.32)), inset 0 1.5px 2px rgba(255,255,255,0.98), inset 0 -2px 5px rgba(15,23,42,0.08);
+  }
+  .ios-tile:hover::before { opacity: 0.88; }
+  .ios-tile:hover::after { animation: lgGlassShimmer 1.35s cubic-bezier(.22,1,.36,1) 1; }
+  .ios-tile:active {
+    transform: translateY(1.5px) scale(0.935) !important;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.18), inset 0 4px 10px rgba(15,23,42,0.18), inset 0 -1px 2px rgba(255,255,255,0.6) !important;
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+
+  .m30-home-bar {
+    --g-c1: rgba(245, 158, 11, 0.36);
+    --g-c2: rgba(249, 115, 22, 0.3);
+    --g-glow: rgba(234, 88, 12, 0.32);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    box-shadow: 0 8px 22px -8px rgba(234, 88, 12, 0.24), inset 0 1.5px 2px rgba(255,255,255,0.92), inset 0 -2px 5px rgba(234,88,12,0.08);
+    transition: transform .22s cubic-bezier(.22, 1.35, .36, 1), box-shadow .22s ease, border-color .22s ease;
+  }
+  .m30-home-bar::before {
+    content: '';
+    position: absolute; inset: -35%;
+    background:
+      radial-gradient(circle at 22% 30%, var(--g-c1), transparent 55%),
+      radial-gradient(circle at 82% 75%, var(--g-c2), transparent 58%);
+    opacity: 0.42;
+    filter: blur(10px);
+    animation: lgRippleDrift 6.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .m30-home-bar::after {
+    content: '';
+    position: absolute; top: -15%; bottom: -15%; left: 0; width: 48%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.58) 50%, transparent 100%);
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0; pointer-events: none;
+  }
+  .m30-home-bar > * { position: relative; z-index: 2; }
+  .m30-home-bar:hover {
+    transform: translateY(-3px) scale(1.018);
+    border-color: rgba(251, 146, 60, 0.78);
+    box-shadow: 0 14px 26px -6px var(--g-glow), inset 0 1.5px 2px rgba(255,255,255,0.95);
+  }
+  .m30-home-bar:hover::after { animation: lgGlassShimmer 1.35s cubic-bezier(.22,1,.36,1) 1; }
+  .m30-home-bar:active {
+    transform: translateY(1.5px) scale(0.95) !important;
+    box-shadow: 0 2px 6px rgba(154,52,18,0.22), inset 0 4px 10px rgba(154,52,18,0.2) !important;
+  }
+  .m30-home-ic {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 14px -4px rgba(234, 88, 12, 0.42), inset 0 1.2px 1.2px rgba(255,255,255,0.58), inset 0 -1.5px 2px rgba(124,45,18,0.22);
+  }
+  .m30-home-ic::before {
+    content: '';
+    position: absolute; top: -10px; left: -8px; right: -8px; height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0.04) 100%);
+    pointer-events: none;
+  }
+
+  /* ---- 4. Floating Mobile Bottom Dock (Crystal-Key Liquid Glass) ---- */
+  .bottom-dock .tab-btn {
+    --g-c1: rgba(59, 130, 246, 0.42);
+    --g-c2: rgba(14, 165, 233, 0.36);
+    --g-glow: rgba(37, 99, 235, 0.42);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+    transition: transform .22s cubic-bezier(.22, 1.35, .36, 1), box-shadow .22s ease, border-color .22s ease, color .2s ease;
+  }
+  #nav-apply { --g-c1: rgba(20,184,166,0.46); --g-c2: rgba(14,165,233,0.38); --g-glow: rgba(13,148,136,0.42); }
+  #nav-status { --g-c1: rgba(245,158,11,0.46); --g-c2: rgba(16,185,129,0.36); --g-glow: rgba(217,119,6,0.4); }
+  #nav-my { --g-c1: rgba(99,102,241,0.46); --g-c2: rgba(59,130,246,0.38); --g-glow: rgba(79,70,229,0.42); }
+
+  .bottom-dock .tab-btn::after {
+    content: '';
+    position: absolute; top: -15%; bottom: -15%; left: 0; width: 55%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.48) 50%, transparent 100%);
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0; pointer-events: none;
+  }
+  .bottom-dock .tab-btn:active {
+    transform: translateY(1.5px) scale(0.92) !important;
+    box-shadow: 0 2px 5px rgba(15,23,42,0.25), inset 0 4px 10px rgba(15,23,42,0.32), inset 0 -1px 2px rgba(255,255,255,0.3) !important;
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .bottom-dock .tab-btn.active {
+    background: linear-gradient(135deg, #2563EB, #0EA5E9, #10B981);
+    background-size: 220% 220%;
+    animation: lgLiquidFlow 6s ease-in-out infinite;
+    color: #FFFFFF;
+    border-color: rgba(147, 197, 253, 0.78);
+    box-shadow: 0 8px 20px -2px var(--g-glow), inset 0 1.5px 2px rgba(255,255,255,0.65), inset 0 -2px 6px rgba(15,23,42,0.28);
+  }
+  .bottom-dock .tab-btn.active::after { animation: lgGlassShimmer 4.8s ease-in-out infinite; }
+
+  /* ---- 5. Primary Action Buttons, Chips & Type Cards ---- */
+  .btn-primary, .btn-green, .btn-soft, .btn-dark {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 5px 14px -3px rgba(1, 104, 183, 0.28), inset 0 1.2px 1.5px rgba(255,255,255,0.46), inset 0 -2px 5px rgba(15,23,42,0.2);
+    transition: transform .22s cubic-bezier(.22, 1.35, .36, 1), box-shadow .22s ease, filter .2s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #1D72E8 0%, #0168B7 55%, #0284C7 100%);
+    background-size: 200% 200%;
+    border: 1px solid rgba(147, 197, 253, 0.45);
+  }
+  .btn-green {
+    background: linear-gradient(135deg, #10B981 0%, #0A8754 100%);
+    border: 1px solid rgba(110, 231, 183, 0.45);
+    box-shadow: 0 5px 14px -3px rgba(10, 135, 84, 0.32), inset 0 1.2px 1.5px rgba(255,255,255,0.46), inset 0 -2px 5px rgba(6,78,59,0.22);
+  }
+  .btn-primary::after, .btn-green::after {
+    content: '';
+    position: absolute; top: -15%; bottom: -15%; left: 0; width: 48%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.46) 50%, transparent 100%);
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0; pointer-events: none;
+  }
+  .btn-primary:hover, .btn-green:hover {
+    transform: translateY(-2.5px) scale(1.02);
+    box-shadow: 0 10px 22px -4px rgba(1, 104, 183, 0.42), inset 0 1.5px 2px rgba(255,255,255,0.62), inset 0 -2px 6px rgba(0,0,0,0.22);
+  }
+  .btn-primary:hover::after, .btn-green:hover::after { animation: lgGlassShimmer 1.35s cubic-bezier(.22,1,.36,1) 1; }
+  .btn:active, .chip:active, .nf-chip:active, .m30-type-btn:active, .opt-btn:active {
+    transform: translateY(1.5px) scale(0.94) !important;
+    box-shadow: 0 2px 5px rgba(15,23,42,0.22), inset 0 4px 10px rgba(15,23,42,0.28), inset 0 -1px 2px rgba(255,255,255,0.28) !important;
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .chip.active, .nf-chip.active {
+    background: linear-gradient(135deg, #2563EB, #0EA5E9, #10B981);
+    background-size: 220% 220%;
+    animation: lgLiquidFlow 6s ease-in-out infinite;
+    color: #fff;
+    box-shadow: 0 5px 14px -2px rgba(37, 99, 235, 0.36), inset 0 1px 1.5px rgba(255,255,255,0.55);
+  }
+  .m30-type-btn .ic {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; border-radius: 12px; margin: 0 auto 6px;
+    background: rgba(245, 158, 11, 0.14); color: #D97706;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+  }
+  #m30-btn-dinner .ic { background: rgba(99, 102, 241, 0.12); color: #4F46E5; border-color: rgba(129, 140, 248, 0.32); }
+  .m30-type-btn.active .ic { background: linear-gradient(135deg, #F59E0B, #EA580C); color: #fff; border-color: rgba(255,255,255,0.45); }
+  #m30-btn-dinner.active .ic { background: linear-gradient(135deg, #4F46E5, #2563EB); color: #fff; }
+
+  /* Dark Mode Harmony */
+  body.dark-mode .menu-btn, body.dark-mode .hdr-nav-btn, body.dark-mode .hdr-vmode-btn,
+  body.dark-mode .hdr-dark-btn, body.dark-mode .hdr-large-btn, body.dark-mode .admin-chip {
+    background: rgba(30, 41, 59, 0.86);
+    border-color: rgba(148, 163, 184, 0.24);
+    color: #E2E8F0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3), inset 0 1px 1px rgba(255,255,255,0.16);
+  }
+  body.dark-mode .lg-glass-btn.is-light {
+    background: rgba(30, 41, 59, 0.88);
+    color: #E2E8F0;
+    border-color: rgba(148, 163, 184, 0.24);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-brand-logo, .lg-glass-btn::before, .lg-glass-btn::after, .lg-glass-btn.is-active,
+    .dr-item::before, .dr-item.active, .dr-item.active::after,
+    .ios-tile::before, .m30-home-bar::before,
+    .bottom-dock .tab-btn.active, .bottom-dock .tab-btn.active::after,
+    .chip.active, .nf-chip.active {
+      animation: none !important;
+    }
+  }
+</style>
+
+<style id="taerim-opposite-mode-fix-v93">
+  /* ==================== v9.3: OPPOSITE-MODE LAYOUT REINFORCEMENT (INDEX) ==================== */
+
+  /* 1) PC 모니터에서 [모바일버전] 보기 (body.layout-mobile / body.layout-force-mobile) */
+  body.layout-mobile .tr-rpt-kpi-row1,
+  body.layout-mobile .tr-rpt-kpi-row2 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  body.layout-mobile .tr-rpt-kpi-cell {
+    border-bottom: 1px solid #E2E8F0;
+  }
+  body.layout-mobile .tr-rpt-grid-2,
+  body.layout-mobile .tr-rpt-grid-2eq,
+  body.layout-mobile .tr-rpt-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  body.layout-mobile .tr-rpt-sheet {
+    padding: 14px 12px;
+  }
+  body.layout-mobile .tr-rpt-kpi-val {
+    font-size: 17px;
+  }
+  body.layout-mobile .tr-rpt-toolbar {
+    gap: 6px;
+    padding: 10px;
+  }
+  body.layout-mobile .tr-rpt-toolbar select,
+  body.layout-mobile .tr-rpt-toolbar input[type="text"] {
+    min-width: 0;
+  }
+  body.layout-mobile .tr-rpt-cal-leg {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+  }
+
+  /* 넓은 PC 화면에서 모바일버전 강제 선택 시 중앙 프레임·드로어 정돈 */
+  @media (min-width: 660px) {
+    body.layout-force-mobile .app-header {
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    body.layout-force-mobile #drawer.drawer {
+      left: max(0px, calc(50vw - 290px));
+      transform: translateX(-18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.24s var(--spring), opacity 0.2s ease;
+    }
+    body.layout-force-mobile #drawer.drawer.open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  /* 초소형 스마트폰(<= 420px) 헤더 버튼 한 줄 맞춤 보강 */
+  @media (max-width: 420px) {
+    body.layout-mobile .hdr-vmode-btn {
+      height: 28px;
+      padding: 0 7px;
+      font-size: 11px;
+      gap: 3px;
+      border-radius: 9px;
+    }
+    body.layout-mobile .hdr-vmode-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+    body.layout-mobile .header-inner {
+      overflow: hidden;
+    }
+  }
+
+  /* 2) 스마트폰/좁은 창에서 [PC버전] 강제 보기 (body.layout-pc / body.layout-force-pc) */
+  body.layout-force-pc {
+    position: relative;
+    min-width: 1140px;
+    overflow-x: auto;
+  }
+  body.layout-pc .hdr-nav-grp { display: inline-flex !important; }
+  body.layout-pc .brand-logo-img { height: 26px !important; }
+  body.layout-pc .brand-tag { font-size: 13.5px !important; }
+  body.layout-pc .hdr-vmode-btn { height: 32px !important; padding: 0 10px !important; font-size: 11.5px !important; }
+  body.layout-pc .hdr-dark-btn { width: 30px !important; height: 30px !important; }
+  body.layout-pc .hdr-large-btn { height: 30px !important; padding: 0 9px !important; font-size: 12px !important; }
+  body.layout-pc .admin-chip { height: 30px !important; padding: 0 10px !important; font-size: 12px !important; }
+  body.layout-pc .admin-chip svg { display: inline-block !important; }
+  body.layout-pc .ios-tile { padding: 18px 16px !important; gap: 11px !important; }
+  body.layout-pc .ios-squircle { width: 44px !important; height: 44px !important; border-radius: 13.5px !important; }
+  body.layout-pc .ios-squircle svg { width: 24px !important; height: 24px !important; }
+  body.layout-pc .ios-tile-title { font-size: 15px !important; }
+  body.layout-pc .ios-tile-sub { font-size: 11.5px !important; }
+  body.layout-pc .meal-grid-2 { grid-template-columns: 1fr 1fr !important; }
+  body.layout-pc .sig-pair { grid-template-columns: 1fr 1fr !important; }
+  body.layout-pc .m30-member-grid { grid-template-columns: repeat(4, 1fr) !important; }
+  body.layout-pc .tr-rpt-kpi-row1,
+  body.layout-pc .tr-rpt-kpi-row2 { grid-template-columns: repeat(6, 1fr) !important; }
+  body.layout-pc .tr-rpt-grid-2 { grid-template-columns: 1.15fr 1fr !important; }
+  body.layout-pc .tr-rpt-grid-2eq { grid-template-columns: 1fr 1fr !important; }
+  body.layout-pc .tr-rpt-grid-3 { grid-template-columns: 1fr 1fr 1.15fr !important; }
+  body.layout-pc .tr-rpt-sheet { padding: 18px 20px !important; }
+  body.layout-pc .tr-rpt-kpi-val { font-size: 20px !important; }
+  body.layout-pc .tr-rpt-cal-leg { grid-template-columns: repeat(7, 1fr) !important; }
+
+  /* 터치 스마트폰에서 PC버전 확대/스크롤 시 고정 사이드바가 본문을 가리지 않도록 보강 */
+  @media (pointer: coarse) {
+    body.layout-force-pc #drawer.drawer {
+      position: absolute !important;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      min-height: 100vh;
+    }
+  }
+</style>
+
 </head>
 <body class="sync-booting">
 
@@ -4841,7 +5417,7 @@
 <aside class="drawer" id="drawer">
   <div class="dr-head">
     <div style="display:flex; align-items:center; gap:9px;">
-      <span class="dr-logo-pill"><img src="data:image/png;base64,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" alt="TAELIM"></span>
+      <span class="dr-logo-pill lg-brand-logo"><img src="data:image/png;base64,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" alt="TAELIM"></span>
       <span style="font-size:13.5px; font-weight:800; color:#fff;">태림인사총무HR</span>
     </div>
     <button type="button" class="dr-close tap tap-light" onclick="toggleDrawer(false)"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
@@ -5104,7 +5680,7 @@
     <!-- v7.7: Quick Bar for Lunch/Dinner 30-min Short Meal Application -->
     <button type="button" class="m30-home-bar tap stagger-item" id="home-m30-bar" style="--st:3;" onclick="goApply('meal30')">
       <div style="display:flex; align-items:center; gap:12px; min-width:0;">
-        <div class="m30-home-ic">⏱️</div>
+        <div class="m30-home-ic"><svg class="lg-svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/><path d="M12 2v3"/></svg></div>
         <div style="min-width:0;">
           <div style="font-size:14.5px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <span data-i18n="qMeal30">점심 · 저녁 30분 신청</span>
@@ -5332,12 +5908,12 @@
           <label data-i18n="m30TypeLbl">식사 구분 (기본: 점심 30분 · 클릭해서 저녁 변경)</label>
           <div class="m30-type-grid">
             <button type="button" class="m30-type-btn tap active" id="m30-btn-lunch" onclick="pickMeal30Type('점심30분')">
-              <span class="ic">☀️</span>
+              <span class="ic"><svg class="lg-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
               <div class="t" data-i18n="m30Lunch">점심 30분</div>
               <div class="s" data-i18n="m30LunchSub">기본 선택 (점심공제 30분)</div>
             </button>
             <button type="button" class="m30-type-btn tap" id="m30-btn-dinner" onclick="pickMeal30Type('저녁30분')">
-              <span class="ic">🌙</span>
+              <span class="ic"><svg class="lg-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
               <div class="t" data-i18n="m30Dinner">저녁 30분</div>
               <div class="s" data-i18n="m30DinnerSub">석식 단축 (저녁공제 30분)</div>
             </button>
@@ -6101,17 +6677,17 @@
     <div style="font-size:12.5px; color:var(--ink-2); margin-bottom:10px; background:var(--amber-soft); color:var(--amber); padding:9px 12px; border-radius:11px; font-weight:700;" data-i18n="sizeGuideTip">
       💡 동절기 내복·기모 착용 시 상의·하의는 평소보다 1치수 크게 선택하면 편합니다.
     </div>
-    <div class="sg-sec-title">👕 <span data-i18n="sgTopTitle">위생복 상의 · 관리직 상의 · 조끼</span></div>
+    <div class="sg-sec-title"><svg class="lg-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg> <span data-i18n="sgTopTitle">위생복 상의 · 관리직 상의 · 조끼</span></div>
     <table class="sg-tbl">
       <thead><tr><th>표기</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th><th>4XL</th></tr></thead>
       <tbody><tr><td><b>호수</b></td><td>90</td><td>95</td><td>100</td><td>105</td><td>110</td><td>115</td><td>120</td></tr></tbody>
     </table>
-    <div class="sg-sec-title">👖 <span data-i18n="sgBotTitle">위생복 하의 · 관리직 하의 (허리 인치)</span></div>
+    <div class="sg-sec-title"><svg class="lg-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg> <span data-i18n="sgBotTitle">위생복 하의 · 관리직 하의 (허리 인치)</span></div>
     <table class="sg-tbl">
       <thead><tr><th>사이즈</th><th>26~28</th><th>30~32</th><th>34~36</th><th>38~40</th><th>42~46</th></tr></thead>
       <tbody><tr><td><b>허리(cm)</b></td><td>66~71</td><td>76~81</td><td>86~91</td><td>96~102</td><td>107~117</td></tr></tbody>
     </table>
-    <div class="sg-sec-title">🥾 <span data-i18n="sgBootsTitle">작업용 장화 (mm) · 위생모자</span></div>
+    <div class="sg-sec-title"><svg class="lg-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> <span data-i18n="sgBootsTitle">작업용 장화 (mm) · 위생모자</span></div>
     <table class="sg-tbl">
       <thead><tr><th>장화</th><td colspan="3">230 ~ 290mm (10mm 단위 · 두꺼운 양말 착용 시 +10mm 권장)</td></tr></thead>
       <tbody><tr><th>위생모자</th><td colspan="3"><b>FREE</b> (일반 표준) / <b>大</b> (여유 핏)</td></tr></tbody>
@@ -6149,7 +6725,7 @@
     <div class="sheet-handle"></div>
     <div class="modal-head" style="margin-bottom:10px;">
       <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
-        <span>🍱</span><span id="mm-title" data-i18n="mealsModalTitle">주간 구내식당 식단표</span>
+        <span style="color:var(--primary);display:inline-flex;"><svg class="lg-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><span id="mm-title" data-i18n="mealsModalTitle">주간 구내식당 식단표</span>
       </div>
       <button type="button" class="modal-x tap" onclick="closeModal('modal-meals')"><i data-lucide="x"></i></button>
     </div>
@@ -15801,4 +16377,4 @@ function openIdxAdjReasonFromEl_(el) {
 </body>
 </html>
 
-<!-- taerim-hr-export-v9.0-manual-adj -->
+<!-- taerim-hr-export-v9.3-dual-mode-fix -->
