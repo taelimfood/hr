@@ -5447,6 +5447,192 @@
   body.adm-force-pc .req-btns { width: auto !important; }
 </style>
 
+<style id="taerim-v94-reject-workflow">
+  /* ==================== v9.4: REJECTION ALERT BANNER, SMART RESUBMIT & FOLLOW-UP ==================== */
+  .ld-rej-banner {
+    width: 100%;
+    border-radius: 18px;
+    padding: 15px 18px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    border: 2px solid #F87171;
+    background: linear-gradient(135deg, #FEF2F2 0%, #FFF1F2 100%);
+    box-shadow: 0 10px 24px -8px rgba(220, 38, 38, 0.24);
+    transition: transform 0.2s var(--spring), box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .ld-rej-banner:hover {
+    transform: translateY(-2px);
+    border-color: #DC2626;
+    box-shadow: 0 14px 28px -8px rgba(220, 38, 38, 0.32);
+  }
+  .ld-rej-banner-ic {
+    width: 42px; height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #EF4444, #B91C1C);
+    color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(220, 38, 38, 0.34);
+  }
+  .ld-rej-banner-cta {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 8px 13px; border-radius: 10px;
+    background: linear-gradient(135deg, #EF4444, #DC2626);
+    color: #FFFFFF; font-size: 12.5px; font-weight: 800;
+    flex-shrink: 0; white-space: nowrap;
+  }
+  body.dark-mode .ld-rej-banner {
+    background: linear-gradient(135deg, #2E1319 0%, #1F121A 100%);
+    border-color: rgba(248, 113, 113, 0.65);
+  }
+  body.adm-layout-mobile .ld-rej-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  body.adm-layout-mobile .ld-rej-banner-cta {
+    justify-content: center;
+  }
+  body.adm-force-pc .ld-rej-banner {
+    flex-direction: row !important;
+    align-items: center !important;
+  }
+
+  .b-resub {
+    background: linear-gradient(135deg, #EDE9FE 0%, #DBEAFE 100%);
+    color: #4338CA;
+    border: 1px solid #C4B5FD;
+    font-weight: 800;
+  }
+  body.dark-mode .b-resub {
+    background: rgba(99, 102, 241, 0.24);
+    color: #C7D2FE;
+    border-color: rgba(165, 180, 252, 0.4);
+  }
+  .resub-prev-note {
+    margin-top: 6px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: #F5F3FF;
+    border: 1px dashed #C4B5FD;
+    color: #5B21B6;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  body.dark-mode .resub-prev-note {
+    background: rgba(139, 92, 246, 0.15);
+    border-color: rgba(167, 139, 250, 0.36);
+    color: #DDD6FE;
+  }
+
+  .chip.rej-has {
+    border: 1.5px solid #FCA5A5 !important;
+    background: #FEF2F2 !important;
+    color: #B91C1C !important;
+  }
+  .chip.rej-has.active {
+    background: linear-gradient(135deg, #EF4444, #DC2626) !important;
+    color: #FFFFFF !important;
+    border-color: #DC2626 !important;
+  }
+  body.dark-mode .chip.rej-has:not(.active) {
+    background: rgba(239, 68, 68, 0.2) !important;
+    border-color: rgba(248, 113, 113, 0.5) !important;
+    color: #FCA5A5 !important;
+  }
+
+  .rej-alert-item {
+    border: 1.5px solid #FECACA;
+    background: linear-gradient(160deg, #FFF5F5 0%, #FFFFFF 100%);
+    border-radius: 15px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+  }
+  .rej-alert-reason {
+    margin: 7px 0 10px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: #FEE2E2;
+    color: #991B1B;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+  body.dark-mode .rej-alert-item {
+    background: linear-gradient(160deg, #2B151B 0%, #111A2E 100%);
+    border-color: rgba(248, 113, 113, 0.45);
+  }
+  body.dark-mode .rej-alert-reason {
+    background: rgba(220, 38, 38, 0.22);
+    color: #FECACA;
+  }
+
+  .rej-callout {
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: #FEF2F2;
+    border: 1.5px solid #FCA5A5;
+    color: #991B1B;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  body.dark-mode .rej-callout {
+    background: rgba(220, 38, 38, 0.18);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #FECACA;
+  }
+
+  .rej-focus-hl {
+    padding: 11px 12px;
+    border-radius: 13px;
+    background: #FFFBEB !important;
+    border: 2px solid #F59E0B !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+  }
+  .rej-focus-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #FEF3C7;
+    color: #B45309;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  body.dark-mode .rej-focus-hl {
+    background: rgba(245, 158, 11, 0.14) !important;
+    border-color: #FBBF24 !important;
+  }
+  body.dark-mode .rej-focus-tag {
+    background: rgba(245, 158, 11, 0.24);
+    color: #FDE68A;
+  }
+
+  .adm-uni-row {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 0.72fr 34px;
+    gap: 7px;
+    align-items: center;
+    margin-bottom: 7px;
+  }
+  .adm-uni-row select, .adm-uni-row input {
+    padding: 7px 9px;
+    font-size: 13px;
+    border-radius: 9px;
+  }
+</style>
+
 </head>
 <body class="adm-splash-active sync-booting">
 
@@ -5673,6 +5859,7 @@
       </div>
     </div>
 
+    <div id="ld-rej-alarm-wrap" class="stagger-item" style="--st:0;"></div>
     <div id="ld-noon-alarm-wrap" class="stagger-item" style="--st:1;"></div>
     <div class="kpi-grid-4 stagger-item" id="ld-kpis" style="--st:1;"></div>
 
@@ -5728,7 +5915,7 @@
           <button type="button" class="chip tap" id="ld-chip-attfix" onclick="setLeaderReqFilter('ATT_FIX',this)">출퇴근 정정</button>
           <button type="button" class="chip tap" id="ld-chip-rst" onclick="setLeaderReqFilter('REINSTATE',this)">복직원</button>
           <button type="button" class="chip tap" onclick="setLeaderReqFilter('POST_SIG',this)">본인서명 대기</button>
-          <button type="button" class="chip tap" onclick="setLeaderReqFilter('REJECTED',this)">반려</button>
+          <button type="button" class="chip tap" id="ld-chip-rej" onclick="setLeaderReqFilter('REJECTED',this)">반려</button>
         </div>
         <input type="text" id="ld-req-search" placeholder="이름 · 문서번호 검색" oninput="_debounceAdm('ld', renderLeaderConsole, 180)" style="width:185px; padding:7px 12px; font-size:13px;">
       </div>
@@ -6102,7 +6289,7 @@
               <button type="button" class="chip tap" onclick="setReqFilter('POST_SIG_WAIT',this)">본인서명 대기</button>
               <button type="button" class="chip tap" onclick="setReqFilter('REC_WAIT',this)">수령서명 대기</button>
               <button type="button" class="chip tap" onclick="setReqFilter('DONE',this)">완료</button>
-              <button type="button" class="chip tap" onclick="setReqFilter('REJECTED',this)">반려</button>
+              <button type="button" class="chip tap" id="adm-chip-rej" onclick="setReqFilter('REJECTED',this)">반려</button>
             </div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <input type="text" id="adm-req-search" placeholder="이름 · 부서 · 문서번호 · 비고" oninput="_debounceAdm('req', () => { _admReqRenderLimit = 40; renderRequestsPanel(); }, 180)" style="width:165px; padding:7px 12px; font-size:13px;">
@@ -8277,6 +8464,48 @@
   </div>
 </div>
 
+
+<!-- ==================== v9.4: LEADER FIRST-LOGIN REJECTION ALERT MODAL ==================== -->
+<div class="modal-mask" id="modal-ld-rej-alert" style="z-index:520;" onclick="if(event.target===this) closeModal('modal-ld-rej-alert')">
+  <div class="modal-box" style="max-width:600px;">
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:8px; color:var(--red);">
+        <i data-lucide="alert-octagon" style="width:20px;height:20px;"></i>
+        <span id="ld-ra-title">우리 반 반려 건 확인 필요</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-ld-rej-alert')"><i data-lucide="x"></i></button>
+    </div>
+    <div style="font-size:12.5px; color:var(--ink-2); margin-bottom:12px; line-height:1.55;">
+      인사총무팀에서 반려된 신청 건입니다. 사유를 확인한 뒤 <b>[수정 후 재신청]</b>(증빙 첨부 포함)으로 바로 재인증하거나 <b>[직원 보완안내 문자]</b>·<b>[삭제]</b>를 진행해 주세요.
+    </div>
+    <div id="ld-ra-list" style="max-height:54vh; overflow-y:auto;"></div>
+    <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-outline tap" style="flex:1;" onclick="closeModal('modal-ld-rej-alert')">나중에 확인</button>
+      <button type="button" class="btn btn-primary tap tap-light" style="flex:1.5;" onclick="closeModal('modal-ld-rej-alert'); goLeaderRejectedTab_();">반려 탭에서 전체 보기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v9.4: ADMIN/LEADER REJECTED ITEM SMART EDIT & RESUBMIT MODAL ==================== -->
+<div class="modal-mask" id="modal-adm-rej-edit" style="z-index:525;" onclick="if(event.target===this) closeModal('modal-adm-rej-edit')">
+  <div class="modal-box" style="max-width:600px;">
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:8px;">
+        <i data-lucide="edit-3" style="width:19px;height:19px;color:var(--primary);"></i>
+        <span id="adm-re-title">반려 건 수정 후 재신청</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-adm-rej-edit')"><i data-lucide="x"></i></button>
+    </div>
+    <div id="adm-re-callout" class="rej-callout"></div>
+    <div id="adm-re-form" style="display:flex; flex-direction:column; gap:12px;"></div>
+    <div style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-danger-soft tap" style="flex:0.8;" onclick="deleteFromAdmRejEdit_()"><i data-lucide="trash-2"></i><span>삭제</span></button>
+      <button type="button" class="btn btn-soft tap" style="flex:1;" onclick="sendRejSmsFromEdit_()"><i data-lucide="message-circle"></i><span>직원 보완문자</span></button>
+      <button type="button" class="btn btn-primary tap tap-light" id="adm-re-submit-btn" style="flex:1.6;" onclick="submitAdmRejEdit_()"><i data-lucide="send"></i><span>수정 후 재신청</span></button>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== v7.4: REQUEST REJECTION MODAL ==================== -->
 <div class="modal-mask" id="modal-reject" style="z-index:530;" onclick="if(event.target===this) closeModal('modal-reject')">
   <div class="modal-box" style="max-width:460px;">
@@ -10162,7 +10391,10 @@ function finishAdminSplashNow() {
   if (!sp) { playStagger('gate-stagger'); return; }
   sp.classList.add('hide');
   playStagger('gate-stagger');
-  setTimeout(() => { sp.style.display = 'none'; }, 580);
+  setTimeout(() => {
+    sp.style.display = 'none';
+    if (app.role === 'leader') setTimeout(() => maybeShowLeaderRejAlertOnLogin_(), 220);
+  }, 580);
 }
 
 function dismissAdminSplash() {
@@ -10248,7 +10480,9 @@ function tryPortalHandoff_() {
     try { history.replaceState({ taelimLd: 'req' }, ''); } catch (e) {}
     renderLeaderConsole();
     playStagger('leader-stagger');
-    setTimeout(() => openBirthdayPopup(false), 420);
+    setTimeout(() => {
+      if (!maybeShowLeaderRejAlertOnLogin_()) openBirthdayPopup(false);
+    }, 420);
     return true;
   }
   return false;
@@ -10279,6 +10513,7 @@ function restoreAdminSession_() {
       document.getElementById('leader-shell').style.display = 'block';
       document.getElementById('ld-dept-title').textContent = `${app.leaderDept} · ${formatLeaderTag(app.leaderName)} 확인함`;
       renderLeaderConsole();
+      setTimeout(() => maybeShowLeaderRejAlertOnLogin_(), 420);
     }
   } catch (e) { clearAdminSession_(); }
 }
@@ -10316,7 +10551,9 @@ function loginAsLeader() {
   try { history.replaceState({ taelimLd: 'req' }, ''); } catch (e) {}
   renderLeaderConsole();
   playStagger('leader-stagger');
-  setTimeout(() => openBirthdayPopup(false), 420);
+  setTimeout(() => {
+    if (!maybeShowLeaderRejAlertOnLogin_()) openBirthdayPopup(false);
+  }, 420);
 }
 
 function loginAsAdmin() {
@@ -10343,6 +10580,7 @@ function logoutAll() {
   app.role = null;
   app.leaderDept = '';
   app.leaderName = '';
+  _ldRejAlertShownKey = '';
   clearAdminSession_();
   document.getElementById('leader-shell').style.display = 'none';
   document.getElementById('admin-shell').style.display = 'none';
@@ -10797,6 +11035,7 @@ function switchLeaderDept_(newDept) {
   document.getElementById('ld-dept-title').textContent = `${newDept} · ${formatLeaderTag(app.leaderName)} 확인함`;
   renderLeaderConsole();
   showToast(`[${newDept}] 화면으로 전환했습니다.`);
+  setTimeout(() => maybeShowLeaderRejAlertOnLogin_(), 220);
 }
 
 function switchLeaderView(v, skipHist = false) {
@@ -10865,6 +11104,37 @@ function renderLeaderConsole() {
   const ldMs = document.getElementById('ld-mood-sub');
   if (ldMs) ldMs.textContent = `확인 대기 ${waitLeader}건 · 총무 선처리 ${preDone}건 · 완료 ${allDone}건`;
 
+  const ldRejItems = getLeaderDeptRejectedItems_(dept);
+  const ldRejEl = document.getElementById('ld-rej-alarm-wrap');
+  if (ldRejEl) {
+    if (ldRejItems.length > 0) {
+      const firstNames = ldRejItems.slice(0, 3).map(x => x.item.name).join(', ') + (ldRejItems.length > 3 ? ` 외 ${ldRejItems.length - 3}건` : '');
+      ldRejEl.innerHTML = `
+        <button type="button" class="ld-rej-banner tap" onclick="openLeaderRejAlertModal_(true)">
+          <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+            <div class="ld-rej-banner-ic"><i data-lucide="alert-octagon" style="width:22px;height:22px;"></i></div>
+            <div style="min-width:0;">
+              <div style="font-size:15.5px; font-weight:900; color:#991B1B; display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                <span>🚨 반려 ${ldRejItems.length}건 확인 · 수정 필요</span>
+                <span class="badge b-red">최우선 처리</span>
+              </div>
+              <div style="font-size:12.5px; font-weight:700; color:var(--ink-2); margin-top:3px;">
+                대상: <b>${esc(firstNames)}</b> — 눌러서 반려 사유 확인 후 바로 수정·증빙첨부 또는 삭제하세요
+              </div>
+            </div>
+          </div>
+          <span class="ld-rej-banner-cta">바로 확인·수정 <i data-lucide="chevron-right" style="width:14px;height:14px;"></i></span>
+        </button>
+      `;
+    } else {
+      ldRejEl.innerHTML = '';
+    }
+  }
+  const ldRejChip = document.getElementById('ld-chip-rej');
+  if (ldRejChip) {
+    ldRejChip.textContent = ldRejItems.length > 0 ? `반려 (${ldRejItems.length})` : '반려';
+    ldRejChip.classList.toggle('rej-has', ldRejItems.length > 0);
+  }
   const ldNoonEl = document.getElementById('ld-noon-alarm-wrap');
   if (ldNoonEl) ldNoonEl.innerHTML = buildNoonAlarmBannerHTML(computeUnexcusedNoonCheck(dept, 3), true);
   const ldKpiEl = document.getElementById('ld-kpis');
@@ -11336,11 +11606,16 @@ function buildAttFixRowHTML(f, mode) {
     : (noDeptLeader ? `<span class="badge b-purple">반장 없음 · 총무대행</span>` : `<span class="badge b-gray">반장: 대기</span>`);
   const timeTxt = [f.reqIn ? `출근 ${f.reqIn}` : '', f.reqOut ? `퇴근 ${f.reqOut}` : ''].filter(Boolean).join(' · ') || '출근 확인';
   const isRejAf = Boolean(f.rejected);
+  const rm = parseResubmitMetaAdm_(f.reason);
   let btns = '';
   if (mode === 'leader') {
     if (!f.leaderOk && !isRejAf) {
       btns += `<button type="button" class="btn btn-green btn-xs tap tap-light" onclick="approveAttFixLeader('${esc(f.id)}')"><i data-lucide="check"></i>${esc(formatLeaderTag(app.leaderName))} 확인</button>`;
       btns += `<button type="button" class="btn btn-danger-soft btn-xs tap" onclick="openRejectModal('${esc(f.id)}','ATT_FIX')"><i data-lucide="x-circle"></i>반려</button>`;
+    } else if (isRejAf) {
+      btns += `<button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openAdmRejEditModal_('${esc(f.id)}','ATT_FIX')"><i data-lucide="edit-3"></i>수정 후 재신청</button>`;
+      btns += `<button type="button" class="btn btn-soft btn-xs tap" onclick="sendRejFollowupSms_('${esc(f.id)}','ATT_FIX')"><i data-lucide="message-circle"></i>직원 보완문자</button>`;
+      btns += `<button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteRejectedItemAdm_('${esc(f.id)}','ATT_FIX')"><i data-lucide="trash-2"></i>삭제</button>`;
     }
   } else {
     if (!isRejAf) {
@@ -11354,21 +11629,25 @@ function buildAttFixRowHTML(f, mode) {
         btns += `<button type="button" class="btn btn-amber-soft btn-xs tap" onclick="revertAttFix('${esc(f.id)}')"><i data-lucide="rotate-ccw"></i>승인 취소</button>`;
       }
     } else {
+      btns += `<button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openAdmRejEditModal_('${esc(f.id)}','ATT_FIX')"><i data-lucide="edit-3"></i>수정 후 재신청</button>`;
+      btns += `<button type="button" class="btn btn-soft btn-xs tap" onclick="sendRejFollowupSms_('${esc(f.id)}','ATT_FIX')"><i data-lucide="message-circle"></i>직원 보완문자</button>`;
       btns += `<button type="button" class="btn btn-amber-soft btn-xs tap" onclick="revertAttFix('${esc(f.id)}')"><i data-lucide="rotate-ccw"></i>반려 취소</button>`;
     }
     btns += `<button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteAttFix('${esc(f.id)}')" title="삭제"><i data-lucide="trash-2"></i></button>`;
   }
   return `
-    <div class="req-row" style="border-left:4px solid var(--green);">
+    <div class="req-row" style="border-left:4px solid ${isRejAf ? 'var(--red)' : 'var(--green)'};">
       <div class="req-info">
         <div class="req-meta">
           <span class="badge b-green">${esc(f.fixType || '출퇴근정정')}</span>
+          ${rm.isResub && !isRejAf ? `<span class="badge b-resub">보완재신청</span>` : ''}
           <span class="req-who">${esc(f.dept)} · ${esc(f.name)}</span>
           ${f.channel ? `<span class="badge b-gray">${esc(f.channel)}</span>` : ''}
           ${leaderBadge}
           ${isRejAf ? `<span class="badge b-red">반려${f.rejectedBy ? ' · '+esc(f.rejectedBy) : ''}</span>` : `<span class="badge ${f.adminOk?'b-green':'b-amber'}">총무: ${f.adminOk?'근태반영 완료':'대기'}</span>`}
         </div>
-        <div class="req-desc"><b>${esc(f.date)}</b> · ${esc(timeTxt)} — ${esc(f.reason || '카드 미태그')}</div>
+        <div class="req-desc"><b>${esc(f.date)}</b> · ${esc(timeTxt)} — ${esc(rm.clean || '카드 미태그')}</div>
+        ${rm.isResub && rm.prevReason ? `<div class="resub-prev-note">이전 반려사유 보완: ${esc(rm.prevReason)}</div>` : ''}
         ${isRejAf && f.rejectReason ? `<div style="margin-top:5px;"><span class="badge b-red">반려사유: ${esc(f.rejectReason)}</span></div>` : ''}
         <div class="req-sub"><span style="font-weight:700; color:var(--ink-2);">${esc(f.id)}</span> · 접수 ${esc(f.createdAt)}${f.leaderAt ? ' · 확인 '+esc(f.leaderAt) : ''}${f.adminAt ? ' · 반영 '+esc(f.adminAt) : ''}</div>
       </div>
@@ -11549,9 +11828,10 @@ async function deleteAttFix(id) {
 function buildRequestRowHTML(r, mode) {
   if (r.kind === 'REINSTATE') {
     const m = r.docMeta || {};
+    const rmRst = parseResubmitMetaAdm_(r.reason);
     const docList = Array.isArray(m.docs) && m.docs.length ? m.docs.join(', ') : (m.docsText || '-');
     const rstStateBadge = r.rejected
-      ? `<span class="badge b-red">반려${r.rejectReason ? ': ' + esc(r.rejectReason) : ''}</span>`
+      ? `<span class="badge b-red">반려${r.rejectedBy ? ' · ' + esc(r.rejectedBy) : ''}</span>`
       : (r.adminOk
         ? `<span class="badge b-green">복직 승인완료 (재직 전환)</span>`
         : (r.leaderOk ? `<span class="badge b-blue">반장확인 완료 · 총무대기</span>` : `<span class="badge b-amber">반장 확인대기</span>`));
@@ -11560,9 +11840,9 @@ function buildRequestRowHTML(r, mode) {
       <button type="button" class="btn btn-pv-xs btn-xs tap" onclick="openAdmDocPreview_('${esc(r.id)}')" title="양식 및 승인 예상 미리보기"><i data-lucide="file-search"></i>미리보기</button>
       ${r.hasDocPhoto || r.docPhoto ? `<button type="button" class="btn btn-soft btn-xs tap" onclick="viewReinstateDocPhoto('${esc(r.id)}')"><i data-lucide="${isPdfDoc?'file-text':'image'}"></i>${isPdfDoc?'소견서 PDF':'소견서 사진'}</button>` : ''}
       ${hasReqSig_(r) ? `<button type="button" class="btn btn-outline btn-xs tap" onclick="viewSig('${esc(r.id)}')"><i data-lucide="pen-tool"></i>서명</button>` : ''}
-      <button type="button" class="btn btn-outline btn-xs tap" onclick="printReinstateDoc('${esc(r.id)}')"><i data-lucide="printer"></i>복직원 A4/PDF</button>
+      ${!r.rejected ? `<button type="button" class="btn btn-outline btn-xs tap" onclick="printReinstateDoc('${esc(r.id)}')"><i data-lucide="printer"></i>복직원 A4/PDF</button>` : ''}
       ${r.rejected
-        ? (mode === 'admin' ? `<button type="button" class="btn btn-amber-soft btn-xs tap" onclick="revertRequest('${esc(r.id)}')"><i data-lucide="rotate-ccw"></i>반려 취소</button>` : '')
+        ? `<button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openAdmRejEditModal_('${esc(r.id)}','REQ')"><i data-lucide="edit-3"></i>수정 후 재신청</button><button type="button" class="btn btn-soft btn-xs tap" onclick="sendRejFollowupSms_('${esc(r.id)}','REQ')"><i data-lucide="message-circle"></i>직원 보완문자</button>${mode === 'admin' ? `<button type="button" class="btn btn-amber-soft btn-xs tap" onclick="revertRequest('${esc(r.id)}')"><i data-lucide="rotate-ccw"></i>반려 취소</button>` : `<button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteRejectedItemAdm_('${esc(r.id)}','REQ')"><i data-lucide="trash-2"></i>삭제</button>`}`
         : (mode === 'leader'
           ? (!r.leaderOk ? `<button type="button" class="btn btn-green btn-xs tap tap-light" onclick="approveLeader('${esc(r.id)}')"><i data-lucide="check"></i>반장 확인</button><button type="button" class="btn btn-danger-soft btn-xs tap" onclick="openRejectModal('${esc(r.id)}','REQ')"><i data-lucide="x-circle"></i>반려</button>` : '')
           : (!r.adminOk
@@ -11571,18 +11851,21 @@ function buildRequestRowHTML(r, mode) {
       ${mode === 'admin' ? `<button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteRequest('${esc(r.id)}')"><i data-lucide="trash-2"></i>삭제</button>` : ''}
     `;
     return `
-      <div class="req-row" style="border-left:4px solid var(--purple);">
+      <div class="req-row" style="border-left:4px solid ${r.rejected ? 'var(--red)' : 'var(--purple)'};">
         <div class="req-info">
           <div class="req-meta">
             <span class="badge b-purple">복직원 (TLF33)</span>
+            ${rmRst.isResub && !r.rejected ? `<span class="badge b-resub">보완재신청</span>` : ''}
             ${rstStateBadge}
             <span class="req-who">${esc(r.name)}</span>
             <span style="font-size:12.5px; color:var(--ink-3); font-weight:600;">${esc(r.dept)}${r.code ? ' · ' + esc(r.code) : ''}</span>
             <span style="font-size:11.5px; color:var(--ink-4);">${esc(r.id)}</span>
           </div>
           <div class="req-desc">
-            <b>복직예정일: ${esc(r.date || '-')}</b>${m.leavePeriod ? ` · 이전 휴직기간: ${esc(m.leavePeriod)}` : ''} · 사유: ${esc(r.reason || '-')}
+            <b>복직예정일: ${esc(r.date || '-')}</b>${m.leavePeriod ? ` · 이전 휴직기간: ${esc(m.leavePeriod)}` : ''} · 사유: ${esc(rmRst.clean || '-')}
           </div>
+          ${rmRst.isResub && rmRst.prevReason ? `<div class="resub-prev-note">이전 반려사유 보완: ${esc(rmRst.prevReason)}</div>` : ''}
+          ${r.rejected && r.rejectReason ? `<div style="margin-top:6px;"><span class="badge b-red">반려사유: ${esc(r.rejectReason)}</span></div>` : ''}
           <div class="req-sub">
             제출서류: <b>${esc(docList)}</b>${m.handoverPerson ? ` · 인수자: ${esc(m.handoverPerson)}` : ''}${m.handoverNote ? ` · 인계: ${esc(m.handoverNote)}` : ''} · 접수: ${esc(r.createdAt || '')}
           </div>
@@ -11618,32 +11901,43 @@ function buildRequestRowHTML(r, mode) {
     `;
   }
   const isLv = r.kind === 'LEAVE';
+  const isRej = Boolean(r.rejected);
+  const rm = parseResubmitMetaAdm_(r.reason);
   const kindBadge = isLv
     ? `<span class="badge ${r.leaveType==='반반차'?'b-teal':'b-blue'}">${esc(r.leaveType)}</span>`
     : `<span class="badge b-purple">위생복</span>`;
   const detail = isLv
-    ? `${esc(r.date)}${r.timeSlot ? ' ['+esc(r.timeSlot)+']' : ''} · ${fmtDays(r.days)}일 — ${esc(r.reason)}`
+    ? `${esc(r.date)}${r.timeSlot ? ' ['+esc(r.timeSlot)+']' : ''} · ${fmtDays(r.days)}일 — ${esc(rm.clean)}`
     : ((r.items && r.items.length)
         ? r.items.map(i => `${esc(i.item)}[${esc(i.size)}] ×${i.qty}`).join(', ')
-        : esc(r.itemSummary || '')) + ` — ${esc(r.reason)}`;
+        : esc(r.itemSummary || '')) + ` — ${esc(rm.clean)}`;
 
-  let btns = `<button type="button" class="btn btn-pv-xs btn-xs tap" onclick="openAdmDocPreview_('${esc(r.id)}')" title="신청서 양식 및 승인 예상 미리보기"><i data-lucide="file-search"></i>미리보기</button><button type="button" class="btn btn-outline btn-xs tap" onclick="viewSig('${esc(r.id)}')"><i data-lucide="pen-tool"></i>서명</button><button type="button" class="btn btn-outline btn-xs tap" onclick="printRequestDoc('${esc(r.id)}')" title="A4 출력 / PDF 저장"><i data-lucide="printer"></i>A4 출력</button>`;
+  let btns = `<button type="button" class="btn btn-pv-xs btn-xs tap" onclick="openAdmDocPreview_('${esc(r.id)}')" title="신청서 양식 및 승인 예상 미리보기"><i data-lucide="file-search"></i>미리보기</button>`;
+  if (r.hasDocPhoto || r.docPhoto) {
+    btns += `<button type="button" class="btn btn-soft btn-xs tap" onclick="viewRequestEvidenceAdm_('${esc(r.id)}')"><i data-lucide="paperclip"></i>증빙 보기</button>`;
+  }
+  if (!isRej) {
+    btns += `<button type="button" class="btn btn-outline btn-xs tap" onclick="viewSig('${esc(r.id)}')"><i data-lucide="pen-tool"></i>서명</button><button type="button" class="btn btn-outline btn-xs tap" onclick="printRequestDoc('${esc(r.id)}')" title="A4 출력 / PDF 저장"><i data-lucide="printer"></i>A4 출력</button>`;
+  }
 
-  if (isLv && !hasReqSig_(r)) {
+  if (isLv && !isRej && !hasReqSig_(r)) {
     btns += `<button type="button" class="btn btn-green btn-xs tap tap-light" onclick="openAdminPostSigModal('${esc(r.id)}')"><i data-lucide="pen-tool"></i>본인 서명 받기</button>`;
     btns += `<button type="button" class="btn btn-soft btn-xs tap" onclick="sendPostSigSms('${esc(r.id)}')"><i data-lucide="message-circle"></i>서명안내 문자</button>`;
     btns += `<button type="button" class="btn btn-outline btn-xs tap" onclick="copyPostSigGuide('${esc(r.id)}')"><i data-lucide="copy"></i>복사</button>`;
   }
-  if (!isLv && r.adminOk && !r.receiptOk) {
+  if (!isLv && !isRej && r.adminOk && !r.receiptOk) {
     btns += `<button type="button" class="btn btn-soft btn-xs tap" onclick="sendUniformReadySms('${esc(r.id)}')"><i data-lucide="message-circle"></i>수령안내 문자</button>`;
     btns += `<button type="button" class="btn btn-outline btn-xs tap" onclick="copyUniformReadyMsg('${esc(r.id)}')"><i data-lucide="copy"></i>복사</button>`;
   }
-  const isRej = Boolean(r.rejected);
   const noDeptLeader = !hasDeptLeader(r.dept);
   if (mode === 'leader') {
     if (!r.leaderOk && !isRej) {
       btns += `<button type="button" class="btn btn-green btn-xs tap tap-light" onclick="approveLeader('${esc(r.id)}')"><i data-lucide="check"></i>${esc(formatLeaderTag(app.leaderName))} 확인</button>`;
       btns += `<button type="button" class="btn btn-danger-soft btn-xs tap" onclick="openRejectModal('${esc(r.id)}','REQ')"><i data-lucide="x-circle"></i>반려</button>`;
+    } else if (isRej) {
+      btns += `<button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openAdmRejEditModal_('${esc(r.id)}','REQ')"><i data-lucide="edit-3"></i>수정 후 재신청</button>`;
+      btns += `<button type="button" class="btn btn-soft btn-xs tap" onclick="sendRejFollowupSms_('${esc(r.id)}','REQ')"><i data-lucide="message-circle"></i>직원 보완문자</button>`;
+      btns += `<button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteRejectedItemAdm_('${esc(r.id)}','REQ')"><i data-lucide="trash-2"></i>삭제</button>`;
     }
   } else {
     if (!isRej) {
@@ -11666,6 +11960,8 @@ function buildRequestRowHTML(r, mode) {
         btns += `<button type="button" class="btn btn-amber-soft btn-xs tap" onclick="revertRequest('${esc(r.id)}')"><i data-lucide="rotate-ccw"></i>승인 취소</button>`;
       }
     } else {
+      btns += `<button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openAdmRejEditModal_('${esc(r.id)}','REQ')"><i data-lucide="edit-3"></i>수정 후 재신청</button>`;
+      btns += `<button type="button" class="btn btn-soft btn-xs tap" onclick="sendRejFollowupSms_('${esc(r.id)}','REQ')"><i data-lucide="message-circle"></i>직원 보완문자</button>`;
       btns += `<button type="button" class="btn btn-amber-soft btn-xs tap" onclick="revertRequest('${esc(r.id)}')"><i data-lucide="rotate-ccw"></i>반려 취소</button>`;
     }
     btns += `<button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteRequest('${esc(r.id)}')" title="삭제"><i data-lucide="trash-2"></i></button>`;
@@ -11684,12 +11980,15 @@ function buildRequestRowHTML(r, mode) {
   const postSigBadge = (isLv && (r.proxy || !hasReqSig_(r)))
     ? `<span class="badge ${hasReqSig_(r)?'b-green':'b-red'}">본인서명: ${hasReqSig_(r)?'완료':'대기'}</span>`
     : '';
+  const docBadge = (r.hasDocPhoto || r.docPhoto) ? `<span class="badge b-teal">증빙첨부</span>` : '';
 
   return `
-    <div class="req-row">
+    <div class="req-row" ${isRej ? 'style="border-left:4px solid var(--red);"' : ''}>
       <div class="req-info">
         <div class="req-meta">
           ${kindBadge}
+          ${rm.isResub && !isRej ? `<span class="badge b-resub">보완재신청</span>` : ''}
+          ${docBadge}
           <span class="req-who">${esc(r.dept)} · ${esc(r.name)}</span>
           ${proxyBadge}
           ${leaderBadge}
@@ -11698,9 +11997,10 @@ function buildRequestRowHTML(r, mode) {
           ${(!isLv && !isRej) ? `<span class="badge ${r.receiptOk?'b-green':'b-gray'}">수령: ${r.receiptOk?'서명완료':'대기'}</span>` : ''}
         </div>
         <div class="req-desc">${detail}</div>
+        ${rm.isResub && rm.prevReason ? `<div class="resub-prev-note">이전 반려사유 보완: ${esc(rm.prevReason)}</div>` : ''}
         ${isRej && r.rejectReason ? `<div style="margin-top:6px;"><span class="badge b-red">반려사유: ${esc(r.rejectReason)}</span></div>` : ''}
         ${(!isLv && mode === 'admin' && getUniformAdminNote_(r)) ? `<div style="margin-top:6px;"><span class="badge" style="background:#EEF2FF; color:#3730A3; border:1px solid #C7D2FE; font-size:12px;">📝 지급비고: ${esc(getUniformAdminNote_(r))}</span></div>` : ''}
-        ${isLv ? buildOverlapAlertHTML_(r.dept, r.date, r.id, r.name) : ''}
+        ${(isLv && !isRej) ? buildOverlapAlertHTML_(r.dept, r.date, r.id, r.name) : ''}
         <div class="req-sub"><span style="font-weight:700; color:var(--ink-2); font-variant-numeric:tabular-nums;">${esc(r.id)}</span> · 접수 ${esc(r.createdAt)}${r.proxyBy ? ' · 대리신청자: '+esc(r.proxyBy) : ''}${r.leaderOk && r.leaderBy ? ' · 확인자: '+esc(r.leaderBy) : ''}${r.adminAt ? ' · 총무처리 '+esc(r.adminAt) : ''}${r.postSignAt ? ' · 사후서명 '+esc(r.postSignAt) : ''}</div>
       </div>
       <div class="req-btns">${btns}</div>
@@ -13517,6 +13817,12 @@ function renderRequestsPanel() {
   if (admFixChip) {
     const wFix = allFixes.filter(f => !f.adminOk && !f.rejected).length;
     admFixChip.textContent = wFix > 0 ? `출퇴근 정정 (${wFix})` : '출퇴근 정정';
+  }
+  const admRejChip = document.getElementById('adm-chip-rej');
+  if (admRejChip) {
+    const totRej = (app.data.requests || []).filter(r => r.rejected).length + allFixes.filter(f => f.rejected).length;
+    admRejChip.textContent = totRej > 0 ? `반려 (${totRej})` : '반려';
+    admRejChip.classList.toggle('rej-has', totRej > 0);
   }
   const { list, fixList, q } = getFilteredAdminRequests_();
   const dClear = document.getElementById('adm-req-dclear');
@@ -23580,8 +23886,716 @@ function printDashBriefing_() {
   w.document.close();
 }
 
+// ==================== v9.4: LEADER REJECTION ALERT, SMART EDIT & RESUBMIT, FOLLOW-UP SMS ====================
+const ADM_UNIFORM_ITEMS_ = ['위생복 상의','위생복 하의','관리직 상의','관리직 하의','조끼','장화','위생모자'];
+let _ldRejAlertShownKey = '';
+let _admRejEditState = {
+  id: '',
+  kind: 'REQ',
+  reqKind: 'LEAVE',
+  orig: null,
+  docPhoto: '',
+  docFileName: '',
+  docMime: ''
+};
+
+function parseResubmitMetaAdm_(rawReason) {
+  let s = String(rawReason || '').trim();
+  const isResub = /^\[보완재신청\]/.test(s);
+  if (!isResub) return { isResub: false, clean: s, prevReason: '' };
+  s = s.replace(/^\[보완재신청\]\s*/, '');
+  let prevReason = '';
+  const m = s.match(/\s*\(이전반려:\s*([^)]+)\)\s*$/);
+  if (m) {
+    prevReason = m[1].trim();
+    s = s.slice(0, m.index).trim();
+  }
+  return { isResub: true, clean: s, prevReason };
+}
+
+function buildResubmitReasonAdm_(cleanReason, prevRejectReason) {
+  const cr = String(cleanReason || '').trim() || '보완 재신청';
+  const pr = String(prevRejectReason || '').trim().replace(/[()]/g, '').slice(0, 42);
+  return pr ? `[보완재신청] ${cr} (이전반려: ${pr})` : `[보완재신청] ${cr}`;
+}
+
+function detectRejFocusAreasAdm_(reason) {
+  const s = String(reason || '');
+  return {
+    doc: /증빙|서류|소견|진단|사진|첨부|파일|확인서|영수증/.test(s),
+    date: /날짜|일자|기간|구분|반차|반반차|중복|인원|시간|오류|오기입|출근|퇴근/.test(s),
+    reason: /사유|내용|보완|설명/.test(s),
+    items: /사이즈|품목|수량|장화|모자|위생복|치수/.test(s)
+  };
+}
+
+function parseAdmDateRangeParts_(dateStr) {
+  const raw = String(dateStr || '').trim();
+  if (raw.includes('~')) {
+    const parts = raw.split('~').map(x => x.trim());
+    return { start: parts[0] || '', end: parts[1] || parts[0] || '' };
+  }
+  return { start: raw.slice(0, 10), end: raw.slice(0, 10) };
+}
+
+function getLeaderDeptRejectedItems_(dept) {
+  const d = dept || app.leaderDept;
+  if (!d) return [];
+  const reqs = (app.data.requests || [])
+    .filter(r => r.dept === d && r.kind !== 'CERT' && r.rejected)
+    .map(r => ({ _isFix: false, item: r }));
+  const fixes = (app.data.attFixes || [])
+    .filter(f => f.dept === d && f.rejected)
+    .map(f => ({ _isFix: true, item: f }));
+  return fixes.concat(reqs);
+}
+
+function maybeShowLeaderRejAlertOnLogin_() {
+  if (app.role !== 'leader' || !app.leaderDept) return false;
+  const sp = document.getElementById('app-splash');
+  if (sp && !sp.classList.contains('hide') && sp.style.display !== 'none') return false;
+  const items = getLeaderDeptRejectedItems_(app.leaderDept);
+  if (!items.length) return false;
+  const key = app.leaderDept + '|' + items.map(x => x.item.id).sort().join(',');
+  if (_ldRejAlertShownKey === key) return false;
+  _ldRejAlertShownKey = key;
+  openLeaderRejAlertModal_(false);
+  return true;
+}
+
+function goLeaderRejectedTab_() {
+  switchLeaderView('req');
+  const chip = document.getElementById('ld-chip-rej');
+  if (chip) setLeaderReqFilter('REJECTED', chip);
+  const tbl = document.getElementById('ld-req-toolbar');
+  if (tbl) tbl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function openLeaderRejAlertModal_(manual = false) {
+  const items = getLeaderDeptRejectedItems_(app.leaderDept);
+  if (!items.length) {
+    if (manual) showToast('확인할 반려 건이 없습니다.');
+    return;
+  }
+  const titleEl = document.getElementById('ld-ra-title');
+  if (titleEl) titleEl.textContent = `[${app.leaderDept}] 반려 ${items.length}건 확인 필요`;
+  const listEl = document.getElementById('ld-ra-list');
+  if (listEl) {
+    listEl.innerHTML = items.map(entry => {
+      const it = entry.item;
+      const kType = entry._isFix ? 'ATT_FIX' : 'REQ';
+      const badgeTxt = entry._isFix
+        ? (it.fixType || '출퇴근 정정')
+        : (it.kind === 'REINSTATE' ? '복직원' : (it.kind === 'UNIFORM' ? '위생복' : (it.leaveType || '연차')));
+      const detailTxt = entry._isFix
+        ? `${it.date || ''} · ${[it.reqIn ? '출근 '+it.reqIn : '', it.reqOut ? '퇴근 '+it.reqOut : ''].filter(Boolean).join(' / ') || '출근확인'}`
+        : (it.kind === 'UNIFORM'
+            ? ((it.items && it.items.length) ? it.items.map(i => `${i.item}[${i.size}]×${i.qty}`).join(', ') : (it.itemSummary || '위생복'))
+            : `${it.date || ''}${it.days ? ' · ' + fmtDays(it.days) + '일' : ''}`);
+      return `
+        <div class="rej-alert-item">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span class="badge b-red">${esc(badgeTxt)}</span>
+              <span style="font-size:14px; font-weight:800; color:var(--ink);">${esc(it.name)}</span>
+              <span style="font-size:12.5px; color:var(--ink-2); font-weight:600;">${esc(detailTxt)}</span>
+            </div>
+            <span style="font-size:11px; color:var(--ink-3);">${esc(it.id)}</span>
+          </div>
+          <div class="rej-alert-reason">
+            반려사유${it.rejectedBy ? ' (' + esc(it.rejectedBy) + ')' : ''}: ${esc(it.rejectReason || '내용 확인 및 보완 필요')}
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="closeModal('modal-ld-rej-alert'); openAdmRejEditModal_('${esc(it.id)}','${kType}');"><i data-lucide="edit-3"></i>수정 후 재신청</button>
+            <button type="button" class="btn btn-soft btn-xs tap" onclick="sendRejFollowupSms_('${esc(it.id)}','${kType}')"><i data-lucide="message-circle"></i>직원 보완문자</button>
+            <button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteRejectedItemAdm_('${esc(it.id)}','${kType}', true)"><i data-lucide="trash-2"></i>삭제</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  openModal('modal-ld-rej-alert');
+  if (window.lucide) lucide.createIcons();
+}
+
+function admSizesFor_(it) {
+  const c = (app.data && app.data.config) || {};
+  if (it === '위생복 상의' || it === '관리직 상의' || it === '조끼') return c.sizesTop || ['S','M','L','XL','2XL','3XL','4XL'];
+  if (it === '위생복 하의') return c.sizesBot || ['26','28','30','32','34','36','38','40','42','44','46'];
+  if (it === '관리직 하의') return c.sizesMbot || ['28','30','32','34','36','38','40','42','44'];
+  if (it === '장화') return c.sizesBoots || ['230','240','250','260','270','280','290'];
+  if (it === '위생모자') return c.sizesCap || ['FREE','大'];
+  return c.sizesTop || ['S','M','L','XL','2XL'];
+}
+
+function addAdmRejUniRow_(defItem = '위생복 상의', defSize = '', defQty = 1) {
+  const box = document.getElementById('adm-re-uni-rows');
+  if (!box) return;
+  const row = document.createElement('div');
+  row.className = 'adm-uni-row';
+  row.innerHTML = `
+    <select class="u-item" onchange="syncAdmRejUniSizes_(this)">${ADM_UNIFORM_ITEMS_.map(it => `<option value="${it}" ${it===defItem?'selected':''}>${esc(it)}</option>`).join('')}</select>
+    <select class="u-size"></select>
+    <input type="number" class="u-qty" value="${Number(defQty)||1}" min="1" max="20">
+    <button type="button" class="btn btn-ghost btn-xs tap" onclick="this.parentElement.remove()" style="padding:6px;"><i data-lucide="x"></i></button>
+  `;
+  box.appendChild(row);
+  syncAdmRejUniSizes_(row.querySelector('.u-item'));
+  if (defSize) {
+    const szSel = row.querySelector('.u-size');
+    if (szSel && Array.from(szSel.options).some(o => o.value === defSize)) szSel.value = defSize;
+  }
+  if (window.lucide) lucide.createIcons();
+}
+
+function syncAdmRejUniSizes_(sel) {
+  const szSel = sel && sel.parentElement && sel.parentElement.querySelector('.u-size');
+  if (!szSel) return;
+  szSel.innerHTML = admSizesFor_(sel.value).map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+}
+
+async function openAdmRejEditModal_(id, kind = 'REQ') {
+  const item = kind === 'ATT_FIX'
+    ? (app.data.attFixes || []).find(x => x.id === id)
+    : (app.data.requests || []).find(x => x.id === id);
+  if (!item) return;
+
+  if (kind === 'REQ' && app.apiUrl && ((item.hasSig && !item.sig) || (item.hasDocPhoto && !item.docPhoto))) {
+    showToast('기존 신청 내용과 서명·증빙을 불러오는 중...');
+    await ensureRequestSigs_(item);
+  }
+
+  _admRejEditState = {
+    id,
+    kind,
+    reqKind: kind === 'ATT_FIX' ? 'ATT_FIX' : (item.kind || 'LEAVE'),
+    orig: item,
+    docPhoto: item.docPhoto || '',
+    docFileName: item.docFileName || (item.docMeta && item.docMeta.fileName) || '',
+    docMime: item.docMime || ''
+  };
+
+  const rm = parseResubmitMetaAdm_(item.reason);
+  const focus = detectRejFocusAreasAdm_(item.rejectReason);
+  const calloutEl = document.getElementById('adm-re-callout');
+  if (calloutEl) {
+    calloutEl.innerHTML = `
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px; flex-wrap:wrap;">
+        <span>🚨 반려 사유 (${esc(item.rejectedBy || '인사총무팀')})</span>
+        <span style="font-size:11.5px; opacity:0.85;">${esc(item.dept)} · <b>${esc(item.name)}</b> (${esc(item.id)})</span>
+      </div>
+      <div style="font-size:13.5px; font-weight:800;">${esc(item.rejectReason || '내용 보완 후 재신청해 주세요.')}</div>
+    `;
+  }
+
+  const titleMap = { LEAVE: '연차 · 반차 수정 후 재신청', UNIFORM: '위생복 수정 후 재신청', REINSTATE: '복직원 수정 후 재신청', ATT_FIX: '출퇴근 정정 수정 후 재신청' };
+  document.getElementById('adm-re-title').textContent = titleMap[_admRejEditState.reqKind] || '반려 건 수정 후 재신청';
+
+  const docSectionHtml = () => {
+    const hasDoc = Boolean(_admRejEditState.docPhoto);
+    return `
+      <div class="field ${focus.doc ? 'rej-focus-hl' : ''}" style="background:var(--surface-sub); border:1px solid var(--line); border-radius:12px; padding:11px 12px;">
+        ${focus.doc ? '<span class="rej-focus-tag">👆 반려 사유에 맞춰 증빙서류를 추가·교체해 주세요</span>' : ''}
+        <label style="margin-bottom:4px;">증빙서류 첨부 · 보완 (사진 · PDF 가능 · 선택)</label>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <label class="btn btn-soft btn-xs tap" style="cursor:pointer; margin:0;">
+            <i data-lucide="paperclip"></i><span>${hasDoc ? '증빙 교체하기' : '사진 · PDF 첨부'}</span>
+            <input type="file" id="adm-re-doc-file" accept="image/*,application/pdf,.pdf" style="display:none;" onchange="handleAdmRejDocFile_(event)">
+          </label>
+          <button type="button" id="adm-re-doc-clr" class="btn btn-danger-soft btn-xs tap" style="display:${hasDoc?'inline-flex':'none'};" onclick="clearAdmRejDoc_()">삭제</button>
+          <span id="adm-re-doc-st" style="font-size:12px; color:var(--ink-3); font-weight:600;">${hasDoc ? '첨부됨: ' + esc(_admRejEditState.docFileName || '증빙파일') : '첨부된 파일 없음 (진단서·소견서·확인서 등)'}</span>
+        </div>
+        <div id="adm-re-doc-pv" style="margin-top:8px;"></div>
+      </div>
+    `;
+  };
+
+  const formEl = document.getElementById('adm-re-form');
+  if (_admRejEditState.reqKind === 'LEAVE') {
+    const dp = parseAdmDateRangeParts_(item.date);
+    const curType = item.leaveType || '연차';
+    const hasSig = Boolean(item.sig);
+    formEl.innerHTML = `
+      <div style="display:flex; flex-direction:column; gap:10px;" class="${focus.date ? 'rej-focus-hl' : ''}">
+        ${focus.date ? '<span class="rej-focus-tag">👆 날짜 또는 휴가 구분을 수정해 주세요</span>' : ''}
+        <div class="field">
+          <label>휴가 구분</label>
+          <select id="adm-re-lv-type" onchange="onAdmRejLvChange_()">
+            <option value="연차" ${curType==='연차'?'selected':''}>연차 (1.0일)</option>
+            <option value="오전 반차" ${curType==='오전 반차'?'selected':''}>오전 반차 (0.5일)</option>
+            <option value="오후 반차" ${curType==='오후 반차'?'selected':''}>오후 반차 (0.5일)</option>
+            <option value="반반차" ${curType==='반반차'?'selected':''}>반반차 (0.25일 · 2시간)</option>
+          </select>
+        </div>
+        <div class="form-grid-2">
+          <div class="field"><label>시작 일자</label><input type="date" id="adm-re-lv-start" value="${esc(dp.start)}" onchange="onAdmRejLvChange_()"></div>
+          <div class="field" id="adm-re-lv-end-wrap" style="display:${curType==='연차'?'flex':'none'};"><label>종료 일자</label><input type="date" id="adm-re-lv-end" value="${esc(dp.end)}" onchange="onAdmRejLvChange_()"></div>
+        </div>
+        <div class="field" id="adm-re-lv-slot-wrap" style="display:${curType==='반반차'?'flex':'none'};">
+          <label>반반차 시간대 (2시간)</label>
+          <input type="text" id="adm-re-lv-slot" value="${esc(item.timeSlot || '15:00~17:00')}">
+        </div>
+        <div id="adm-re-lv-summary" style="font-size:12.5px; font-weight:700; color:var(--primary);"></div>
+      </div>
+      <div class="field ${focus.reason ? 'rej-focus-hl' : ''}">
+        ${focus.reason ? '<span class="rej-focus-tag">👆 사유 또는 보완 설명을 입력해 주세요</span>' : ''}
+        <label>신청 사유 · 보완 내용</label>
+        <input type="text" id="adm-re-reason" value="${esc(rm.clean || '개인사유')}" placeholder="사유 및 보완 내용을 입력하세요">
+      </div>
+      ${docSectionHtml()}
+      <div style="padding:10px 12px; border-radius:11px; background:var(--surface-sub); border:1px solid var(--line); font-size:12px; font-weight:700; color:var(--ink-2);">
+        ${hasSig ? '✅ 기존 직원 본인 자필서명이 그대로 유지되며, 수정 저장 시 [보완재신청]으로 즉시 재인증(총무 대기함) 올라갑니다.' : 'ℹ️ 대리등록 건(본인서명 대기)으로 [보완재신청] 재제출되며, 총무 승인 전후로 현장 서명을 받으실 수 있습니다.'}
+      </div>
+    `;
+    onAdmRejLvChange_();
+  } else if (_admRejEditState.reqKind === 'UNIFORM') {
+    const curItems = (item.items && item.items.length) ? item.items : [{ item: '위생복 상의', size: 'L', qty: 1 }];
+    formEl.innerHTML = `
+      <div class="field ${focus.items ? 'rej-focus-hl' : ''}">
+        ${focus.items ? '<span class="rej-focus-tag">👆 품목 · 사이즈 · 수량을 수정해 주세요</span>' : ''}
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <label>품목 · 사이즈 · 수량</label>
+          <button type="button" class="btn btn-soft btn-xs tap" onclick="addAdmRejUniRow_()">+ 품목 추가</button>
+        </div>
+        <div id="adm-re-uni-rows"></div>
+      </div>
+      <div class="field ${focus.reason ? 'rej-focus-hl' : ''}">
+        ${focus.reason ? '<span class="rej-focus-tag">👆 신청 사유를 보완해 주세요</span>' : ''}
+        <label>신청 사유 · 보완 내용</label>
+        <input type="text" id="adm-re-reason" value="${esc(rm.clean || '노후·훼손 교체')}">
+      </div>
+      ${docSectionHtml()}
+    `;
+    curItems.forEach(it => addAdmRejUniRow_(it.item, it.size, it.qty));
+  } else if (_admRejEditState.reqKind === 'REINSTATE') {
+    const m = item.docMeta || {};
+    const docs = Array.isArray(m.docs) ? m.docs : [];
+    formEl.innerHTML = `
+      <div class="form-grid-2 ${focus.date ? 'rej-focus-hl' : ''}">
+        <div class="field"><label>복직 예정일 *</label><input type="date" id="adm-re-rst-date" value="${esc(String(item.date||'').slice(0,10))}"></div>
+        <div class="field"><label>이전 휴직기간</label><input type="text" id="adm-re-rst-period" value="${esc(m.leavePeriod||'')}" placeholder="예: 2026-09-01 ~ 2026-11-30"></div>
+      </div>
+      <div class="field ${focus.reason ? 'rej-focus-hl' : ''}">
+        ${focus.reason ? '<span class="rej-focus-tag">👆 복직 사유를 보완해 주세요</span>' : ''}
+        <label>복직 사유 *</label>
+        <input type="text" id="adm-re-reason" value="${esc(rm.clean || '건강 회복으로 복직')}">
+      </div>
+      <div class="form-grid-2">
+        <div class="field"><label>연락처</label><input type="text" id="adm-re-rst-phone" value="${esc(m.phone || '')}"></div>
+        <div class="field"><label>제출 서류 체크</label>
+          <div style="display:flex; gap:12px; align-items:center; padding-top:8px; font-size:13px; font-weight:700;">
+            <label style="display:inline-flex; gap:5px; align-items:center;"><input type="checkbox" id="adm-re-doc-med" ${docs.includes('의사소견서')||!docs.length?'checked':''} style="width:16px;height:16px;"> 의사소견서</label>
+            <label style="display:inline-flex; gap:5px; align-items:center;"><input type="checkbox" id="adm-re-doc-etc" ${docs.includes('기타서류')?'checked':''} style="width:16px;height:16px;"> 기타서류</label>
+          </div>
+        </div>
+      </div>
+      ${docSectionHtml()}
+    `;
+  } else {
+    const curFt = item.fixType || '출근누락';
+    formEl.innerHTML = `
+      <div style="display:flex; flex-direction:column; gap:10px;" class="${focus.date ? 'rej-focus-hl' : ''}">
+        ${focus.date ? '<span class="rej-focus-tag">👆 날짜 및 실제 출퇴근 시각을 수정해 주세요</span>' : ''}
+        <div class="form-grid-2">
+          <div class="field"><label>대상 일자 *</label><input type="date" id="adm-re-af-date" value="${esc(String(item.date||'').slice(0,10))}"></div>
+          <div class="field"><label>정정 유형</label>
+            <select id="adm-re-af-type">
+              <option value="출근누락" ${curFt==='출근누락'?'selected':''}>출근 미태그 (출근 누락)</option>
+              <option value="퇴근누락" ${curFt==='퇴근누락'?'selected':''}>퇴근 미태그 (퇴근 누락)</option>
+              <option value="출퇴근정정" ${curFt==='출퇴근정정'?'selected':''}>출근 · 퇴근 모두 정정</option>
+              <option value="출근확인(미태그)" ${curFt==='출근확인(미태그)'?'selected':''}>정상 출근 (카드 미지참)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field"><label>실제 출근 시각</label><input type="text" id="adm-re-af-in" value="${esc(item.reqIn||'')}" placeholder="08:00" maxlength="5"></div>
+          <div class="field"><label>실제 퇴근 시각</label><input type="text" id="adm-re-af-out" value="${esc(item.reqOut||'')}" placeholder="17:00" maxlength="5"></div>
+        </div>
+      </div>
+      <div class="field ${focus.reason ? 'rej-focus-hl' : ''}">
+        ${focus.reason ? '<span class="rej-focus-tag">👆 정정 사유를 보완해 주세요</span>' : ''}
+        <label>사유 · 보완 내용</label>
+        <input type="text" id="adm-re-reason" value="${esc(rm.clean || '카드 미지참')}">
+      </div>
+    `;
+  }
+
+  renderAdmRejDocPreview_();
+  openModal('modal-adm-rej-edit');
+  if (window.lucide) lucide.createIcons();
+}
+
+function onAdmRejLvChange_() {
+  const tp = document.getElementById('adm-re-lv-type')?.value || '연차';
+  const sEl = document.getElementById('adm-re-lv-start');
+  const eEl = document.getElementById('adm-re-lv-end');
+  const endWrap = document.getElementById('adm-re-lv-end-wrap');
+  const slotWrap = document.getElementById('adm-re-lv-slot-wrap');
+  const sumEl = document.getElementById('adm-re-lv-summary');
+  if (endWrap) endWrap.style.display = (tp === '연차') ? 'flex' : 'none';
+  if (slotWrap) slotWrap.style.display = (tp === '반반차') ? 'flex' : 'none';
+  if (sEl && eEl && (!eEl.value || eEl.value < sEl.value || tp !== '연차')) eEl.value = sEl.value;
+  if (!sumEl || !sEl || !sEl.value) return;
+  if (tp === '연차') {
+    const info = analyzeAdminLeaveRange(sEl.value, eEl ? eEl.value : sEl.value);
+    sumEl.textContent = info.workDates.length > 0 ? `차감 예정: ${info.workDates.length}일` : '선택한 기간에 근무일이 없습니다 (주말/공휴일)';
+  } else {
+    const d = tp.includes('반반차') ? 0.25 : 0.5;
+    sumEl.textContent = `차감 예정: ${d}일 (${tp})`;
+  }
+}
+
+function renderAdmRejDocPreview_() {
+  const pv = document.getElementById('adm-re-doc-pv');
+  const st = document.getElementById('adm-re-doc-st');
+  const clr = document.getElementById('adm-re-doc-clr');
+  if (!pv) return;
+  const data = _admRejEditState.docPhoto;
+  if (!data) {
+    pv.innerHTML = '';
+    if (clr) clr.style.display = 'none';
+    if (st) st.textContent = '첨부된 파일 없음 (진단서·소견서·확인서 등)';
+    return;
+  }
+  if (clr) clr.style.display = 'inline-flex';
+  const fName = _admRejEditState.docFileName || '증빙서류';
+  const isPdf = (_admRejEditState.docMime === 'application/pdf') || data.indexOf('data:application/pdf') === 0 || /\.pdf$/i.test(fName);
+  const kb = Math.max(1, Math.round((data.length * 0.75) / 1024));
+  if (st) st.textContent = `첨부 완료: ${fName} (${kb}KB)`;
+  if (isPdf) {
+    const blobUrl = dataUrlToBlobUrlAdm_(data);
+    pv.innerHTML = `<div style="display:flex; align-items:center; justify-content:space-between; padding:8px 11px; border-radius:10px; background:var(--surface); border:1px solid var(--line);"><span style="font-size:12.5px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📄 ${esc(fName)}</span>${blobUrl ? `<a href="${blobUrl}" target="_blank" rel="noopener" class="btn btn-soft btn-xs tap">열기</a>` : ''}</div>`;
+  } else {
+    pv.innerHTML = `<img src="${data}" alt="증빙" style="max-width:100%; max-height:170px; border-radius:10px; border:1px solid var(--line); display:block;">`;
+  }
+}
+
+function clearAdmRejDoc_() {
+  _admRejEditState.docPhoto = '';
+  _admRejEditState.docFileName = '';
+  _admRejEditState.docMime = '';
+  renderAdmRejDocPreview_();
+}
+
+function handleAdmRejDocFile_(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const isPdf = (file.type === 'application/pdf') || /\.pdf$/i.test(file.name || '');
+  if (isPdf) {
+    if (file.size > 1572864) { showToast('PDF 파일은 1.5MB 이하만 첨부할 수 있습니다.'); e.target.value = ''; return; }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      _admRejEditState.docPhoto = String(ev.target.result || '');
+      _admRejEditState.docFileName = file.name || 'document.pdf';
+      _admRejEditState.docMime = 'application/pdf';
+      renderAdmRejDocPreview_();
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 960;
+      const scale = Math.min(1, maxW / img.width);
+      const cw = Math.round(img.width * scale);
+      const ch = Math.round(img.height * scale);
+      const c = document.createElement('canvas');
+      c.width = cw; c.height = ch;
+      c.getContext('2d').drawImage(img, 0, 0, cw, ch);
+      let dataUrl = c.toDataURL('image/jpeg', 0.72);
+      if (dataUrl.length > 90000) dataUrl = c.toDataURL('image/jpeg', 0.5);
+      _admRejEditState.docPhoto = dataUrl;
+      _admRejEditState.docFileName = file.name || 'evidence.jpg';
+      _admRejEditState.docMime = 'image/jpeg';
+      renderAdmRejDocPreview_();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+
+async function viewRequestEvidenceAdm_(reqId) {
+  const r = (app.data.requests || []).find(x => x.id === reqId);
+  if (!r) return;
+  if (r.kind === 'REINSTATE') { viewReinstateDocPhoto(reqId); return; }
+  document.getElementById('ms-info').textContent = `첨부 증빙서류 · ${r.dept} · ${r.name} · ${r.id}`;
+  const b = document.getElementById('ms-body');
+  if (app.apiUrl && r.hasDocPhoto && !r.docPhoto) {
+    b.innerHTML = '<div style="padding:36px 12px; text-align:center; color:var(--ink-3); font-size:13px; font-weight:700;">첨부 증빙을 불러오는 중...</div>';
+    openModal('modal-sig');
+    await ensureRequestSigs_(r);
+  } else {
+    openModal('modal-sig');
+  }
+  if (!r.docPhoto) {
+    b.innerHTML = '<div style="padding:28px; text-align:center; color:var(--ink-3);">첨부된 증빙 파일이 없습니다.</div>';
+    return;
+  }
+  const fName = r.docFileName || (r.docMeta && r.docMeta.fileName) || '증빙서류';
+  const isPdf = (r.docMime === 'application/pdf') || r.docPhoto.indexOf('data:application/pdf') === 0 || /\.pdf$/i.test(fName);
+  if (isPdf) {
+    const kb = Math.max(1, Math.round((r.docPhoto.length * 0.75) / 1024));
+    const blobUrl = dataUrlToBlobUrlAdm_(r.docPhoto);
+    b.innerHTML = `
+      <div style="background:var(--bg); border-radius:14px; padding:16px; border:1px solid var(--line); display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:14.5px; font-weight:800; color:var(--ink);">📄 ${esc(fName)}</div>
+            <div style="font-size:12px; color:var(--ink-3); margin-top:2px;">PDF 증빙서류 · 약 ${kb}KB</div>
+          </div>
+          ${blobUrl ? `<a href="${blobUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm tap tap-light"><i data-lucide="external-link"></i>새 탭에서 열기</a>` : ''}
+        </div>
+        ${blobUrl ? `<iframe src="${blobUrl}" style="width:100%; height:440px; border:1px solid var(--line); border-radius:10px; background:#fff;"></iframe>` : ''}
+      </div>
+    `;
+  } else {
+    b.innerHTML = `<div style="text-align:center;"><img src="${r.docPhoto}" alt="증빙" style="max-width:100%; max-height:62vh; border-radius:12px; border:1px solid var(--line);"></div>`;
+  }
+  if (window.lucide) lucide.createIcons();
+}
+
+async function submitAdmRejEdit_() {
+  const st = _admRejEditState;
+  const orig = st.orig;
+  if (!orig) return;
+  const cleanReason = (document.getElementById('adm-re-reason')?.value || '').trim();
+  const fullReason = buildResubmitReasonAdm_(cleanReason, orig.rejectReason);
+  const at = nowStr();
+  const isLeader = (app.role === 'leader');
+  const leaderTag = isLeader ? formatLeaderTag(app.leaderName) : (hasDeptLeader(orig.dept) ? '인사총무팀(보완접수)' : '인사총무팀(반장대행)');
+
+  if (st.kind === 'ATT_FIX') {
+    const date = document.getElementById('adm-re-af-date')?.value || '';
+    const fixType = document.getElementById('adm-re-af-type')?.value || '출근누락';
+    const reqIn = (document.getElementById('adm-re-af-in')?.value || '').trim();
+    const reqOut = (document.getElementById('adm-re-af-out')?.value || '').trim();
+    if (!date) { showToast('대상 일자를 선택해 주세요.'); return; }
+    if (!lockAdmSubmit('rejEdit', 'adm-re-submit-btn')) return;
+
+    const newFix = {
+      id: nextDocNo('AF', app.data.attFixes),
+      createdAt: at,
+      dept: orig.dept,
+      code: orig.code || '',
+      name: orig.name,
+      date, fixType, reqIn, reqOut,
+      reason: fullReason,
+      channel: isLeader ? '반장보완재신청' : '총무보완재신청',
+      leaderOk: true,
+      leaderAt: at,
+      leaderBy: leaderTag,
+      adminOk: false,
+      adminAt: '',
+      note: ''
+    };
+    app.data.attFixes = (app.data.attFixes || []).filter(x => x.id !== orig.id);
+    app.data.attFixes.unshift(newFix);
+    setLocalReject_(orig.id, null);
+    await postToServer({ action: 'DELETE_ATT_FIX', id: orig.id });
+    await postToServer({ action: 'SUBMIT_ATT_FIX', attFix: newFix, applyToWork: false });
+    closeModal('modal-adm-rej-edit');
+    renderCurrentShell();
+    showSuccessBurst_('수정 및 재인증 완료!', `${orig.name} · 인사총무팀 결재 대기함으로 다시 올렸습니다`);
+    return;
+  }
+
+  let newReq = null;
+  if (st.reqKind === 'LEAVE') {
+    const leaveType = document.getElementById('adm-re-lv-type')?.value || '연차';
+    const start = document.getElementById('adm-re-lv-start')?.value || '';
+    const end = (leaveType === '연차') ? (document.getElementById('adm-re-lv-end')?.value || start) : start;
+    const timeSlot = (leaveType === '반반차') ? (document.getElementById('adm-re-lv-slot')?.value || '15:00~17:00').trim() : '';
+    if (!start) { showToast('날짜를 선택해 주세요.'); return; }
+    let days = leaveType.includes('반반차') ? 0.25 : (leaveType.includes('반차') ? 0.5 : 1.0);
+    let dateLabel = start;
+    if (leaveType === '연차') {
+      if (end < start) { showToast('종료 일자가 시작 일자보다 빠릅니다.'); return; }
+      const info = analyzeAdminLeaveRange(start, end);
+      if (!info.workDates.length) { showToast('근무일이 포함된 올바른 기간을 선택해 주세요.'); return; }
+      days = info.workDates.length;
+      dateLabel = (end === start) ? start : `${start} ~ ${end}`;
+    }
+    if (!lockAdmSubmit('rejEdit', 'adm-re-submit-btn')) return;
+
+    const keepSig = orig.sig || '';
+    newReq = {
+      id: nextDocNo(orig.proxy && !keepSig ? 'PRX' : 'LV', app.data.requests),
+      kind: 'LEAVE',
+      createdAt: at,
+      dept: orig.dept,
+      code: orig.code || '',
+      name: orig.name,
+      date: dateLabel,
+      leaveType,
+      timeSlot,
+      days,
+      reason: fullReason,
+      sig: keepSig,
+      hasSig: Boolean(keepSig),
+      docPhoto: st.docPhoto || '',
+      docFileName: st.docFileName || '',
+      docMime: st.docMime || '',
+      hasDocPhoto: Boolean(st.docPhoto),
+      leaderOk: true,
+      leaderAt: at,
+      leaderBy: leaderTag,
+      adminOk: false,
+      adminAt: '',
+      proxy: Boolean(orig.proxy),
+      proxyChannel: orig.proxyChannel || '전화',
+      proxyBy: orig.proxyBy || (isLeader ? leaderTag : ''),
+      postSignAt: keepSig ? (orig.postSignAt || '') : ''
+    };
+  } else if (st.reqKind === 'UNIFORM') {
+    const items = [];
+    document.querySelectorAll('#adm-re-uni-rows .adm-uni-row').forEach(r => {
+      const it = r.querySelector('.u-item')?.value;
+      const sz = r.querySelector('.u-size')?.value;
+      const qt = Math.max(1, Number(r.querySelector('.u-qty')?.value) || 1);
+      if (it && sz) items.push({ item: it, size: sz, qty: qt });
+    });
+    if (!items.length) { showToast('품목을 1개 이상 선택해 주세요.'); return; }
+    if (!lockAdmSubmit('rejEdit', 'adm-re-submit-btn')) return;
+
+    const keepSig = orig.sig || '';
+    newReq = {
+      id: nextDocNo('UN', app.data.requests),
+      kind: 'UNIFORM',
+      createdAt: at,
+      dept: orig.dept,
+      code: orig.code || '',
+      name: orig.name,
+      items,
+      reason: fullReason,
+      proxy: Boolean(orig.proxy),
+      proxyBy: orig.proxyBy || '',
+      sig: keepSig,
+      hasSig: Boolean(keepSig),
+      docPhoto: st.docPhoto || '',
+      docFileName: st.docFileName || '',
+      docMime: st.docMime || '',
+      hasDocPhoto: Boolean(st.docPhoto),
+      leaderOk: true,
+      leaderAt: at,
+      leaderBy: leaderTag,
+      adminOk: false,
+      adminAt: '',
+      receiptOk: false,
+      receiptAt: '',
+      receiptSig: ''
+    };
+  } else if (st.reqKind === 'REINSTATE') {
+    const rDate = document.getElementById('adm-re-rst-date')?.value || '';
+    const rPeriod = (document.getElementById('adm-re-rst-period')?.value || '').trim();
+    const rPhone = (document.getElementById('adm-re-rst-phone')?.value || '').trim();
+    if (!rDate) { showToast('복직 예정일을 선택해 주세요.'); return; }
+    const docs = [];
+    if (document.getElementById('adm-re-doc-med')?.checked) docs.push('의사소견서');
+    if (document.getElementById('adm-re-doc-etc')?.checked) docs.push('기타서류');
+    if (!lockAdmSubmit('rejEdit', 'adm-re-submit-btn')) return;
+
+    const keepSig = orig.sig || '';
+    const prevMeta = orig.docMeta || {};
+    newReq = {
+      id: nextDocNo('RST', app.data.requests),
+      kind: 'REINSTATE',
+      createdAt: at,
+      dept: orig.dept,
+      code: orig.code || '',
+      name: orig.name,
+      date: rDate,
+      leaveType: '복직원',
+      timeSlot: '',
+      days: 0,
+      reason: fullReason,
+      sig: keepSig,
+      hasSig: Boolean(keepSig),
+      docMeta: Object.assign({}, prevMeta, {
+        leavePeriod: rPeriod,
+        phone: rPhone,
+        docs,
+        docsText: docs.join(', '),
+        fileName: st.docFileName || ''
+      }),
+      docPhoto: st.docPhoto || '',
+      docFileName: st.docFileName || '',
+      docMime: st.docMime || '',
+      hasDocPhoto: Boolean(st.docPhoto),
+      leaderOk: true,
+      leaderAt: at,
+      leaderBy: leaderTag,
+      adminOk: false,
+      adminAt: ''
+    };
+  }
+
+  if (!newReq) return;
+  app.data.requests = (app.data.requests || []).filter(x => x.id !== orig.id);
+  app.data.requests.unshift(newReq);
+  setLocalReject_(orig.id, null);
+  await postToServer({ action: 'DELETE_REQUEST', id: orig.id });
+  await postToServer({ action: 'SUBMIT_REQUEST', request: newReq });
+  closeModal('modal-adm-rej-edit');
+  renderCurrentShell();
+  showSuccessBurst_('보완 재신청 완료!', `${newReq.name} · [보완재신청]으로 인사총무팀 대기함에 제출되었습니다`);
+}
+
+async function deleteRejectedItemAdm_(id, kind = 'REQ', refreshAlert = false) {
+  const item = kind === 'ATT_FIX'
+    ? (app.data.attFixes || []).find(x => x.id === id)
+    : (app.data.requests || []).find(x => x.id === id);
+  if (!item) return;
+  const ok = await appConfirm_(`[${item.dept} ${item.name}] 반려된 신청 건(${item.date || item.id})을 삭제할까요?\n(시트에서도 함께 삭제됩니다)`, { title: '반려 건 삭제', danger: true, okText: '삭제' });
+  if (!ok) return;
+  if (kind === 'ATT_FIX') {
+    app.data.attFixes = (app.data.attFixes || []).filter(x => x.id !== id);
+    setLocalReject_(id, null);
+    postToServer({ action: 'DELETE_ATT_FIX', id });
+  } else {
+    app.data.requests = (app.data.requests || []).filter(x => x.id !== id);
+    setLocalReject_(id, null);
+    postToServer({ action: 'DELETE_REQUEST', id });
+  }
+  renderCurrentShell();
+  showToast('반려 건이 삭제되었습니다.');
+  if (refreshAlert) {
+    if (getLeaderDeptRejectedItems_(app.leaderDept).length) openLeaderRejAlertModal_(false);
+    else closeModal('modal-ld-rej-alert');
+  }
+}
+
+async function deleteFromAdmRejEdit_() {
+  const st = _admRejEditState;
+  if (!st || !st.id) return;
+  closeModal('modal-adm-rej-edit');
+  await deleteRejectedItemAdm_(st.id, st.kind, false);
+}
+
+function sendRejFollowupSms_(id, kind = 'REQ') {
+  const item = kind === 'ATT_FIX'
+    ? (app.data.attFixes || []).find(x => x.id === id)
+    : (app.data.requests || []).find(x => x.id === id);
+  if (!item) return;
+  const kindTxt = kind === 'ATT_FIX'
+    ? (item.fixType || '출퇴근 정정')
+    : (item.kind === 'REINSTATE' ? '복직원' : (item.kind === 'UNIFORM' ? '위생복' : (item.leaveType || '연차')));
+  const portalUrl = location.href.replace(/admin\.html(?:[?#].*)?$/i, 'index.html');
+  const msg = `[태림인사총무HR 보완 요청]\n${item.name}님, 신청하신 ${kindTxt}(${item.date || item.id}) 건이 반려되었습니다.\n• 반려사유: ${item.rejectReason || '내용 및 증빙 보완 필요'}\n모바일 포털 로그인 후 상단 [반려 알림]을 눌러 수정·증빙 첨부 후 재신청해 주세요.\n${portalUrl}`;
+  openSmsComposer_(item.name, msg);
+}
+
+function sendRejSmsFromEdit_() {
+  const st = _admRejEditState;
+  if (!st || !st.id) return;
+  sendRejFollowupSms_(st.id, st.kind);
+}
+
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v9.3-dual-mode-fix -->
+<!-- taerim-hr-export-v9.4-ux-reject-fix -->

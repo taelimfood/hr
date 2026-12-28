@@ -5376,6 +5376,182 @@
   }
 </style>
 
+<style id="taerim-v94-ux-reject-fix">
+  /* ==================== v9.4: MOBILE ADMIN-CHIP FIT + STATUS PRIVACY + REJECTION WORKFLOW ==================== */
+
+  /* 1) 모바일 상단 [관리자] 버튼 짤림 방지 (관리자/반장 로그인 시 body.has-admin-chip) */
+  @media (max-width: 480px) {
+    body.has-admin-chip .brand-tag { display: none !important; }
+    body.has-admin-chip .header-inner { padding: 0 8px; gap: 3px; }
+    body.has-admin-chip .header-left { gap: 3px; }
+    body.has-admin-chip .header-right { gap: 3px; }
+    body.has-admin-chip .menu-btn { width: 30px; height: 30px; border-radius: 9px; }
+    body.has-admin-chip .menu-btn svg { width: 16px; height: 16px; }
+    body.has-admin-chip .brand-btn { padding: 2px 3px; gap: 4px; }
+    body.has-admin-chip .brand-logo-img { height: 20px; }
+    body.has-admin-chip .hdr-vmode-btn { height: 27px; padding: 0 6px; font-size: 11px; gap: 2px; border-radius: 8px; }
+    body.has-admin-chip .hdr-vmode-btn svg { width: 12px; height: 12px; }
+    body.has-admin-chip .hdr-dark-btn { width: 27px; height: 27px; }
+    body.has-admin-chip .hdr-dark-btn svg { width: 13px; height: 13px; }
+    body.has-admin-chip .hdr-large-btn { height: 27px; padding: 0 6px; font-size: 11px; }
+    body.has-admin-chip .lang-select {
+      height: 27px;
+      min-width: 50px;
+      padding: 0 15px 0 6px !important;
+      font-size: 10.5px !important;
+      background-position: right 4px center !important;
+    }
+    body.has-admin-chip .admin-chip { height: 27px; padding: 0 8px; font-size: 11px; border-radius: 999px; }
+  }
+  @media (max-width: 375px) {
+    body.has-admin-chip .header-inner { padding: 0 6px; gap: 2px; }
+    body.has-admin-chip .brand-logo-img { height: 18px; }
+    body.has-admin-chip .lang-select { min-width: 46px; padding: 0 13px 0 5px !important; }
+    body.has-admin-chip .admin-chip { padding: 0 7px; font-size: 10.5px; }
+  }
+
+  /* 2) 진행현황 로그인 보호 게이트 카드 */
+  .st-lock-card {
+    text-align: center;
+    padding: 34px 22px 30px;
+    border-radius: 22px;
+    background: linear-gradient(165deg, rgba(255,255,255,0.96) 0%, rgba(239,246,255,0.88) 100%);
+    border: 1.5px solid #BFDBFE;
+    box-shadow: 0 10px 28px -12px rgba(1, 104, 183, 0.16);
+  }
+  .st-lock-ic {
+    width: 56px; height: 56px;
+    margin: 0 auto 14px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #3B82F6, #0168B7);
+    color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 22px -6px rgba(1, 104, 183, 0.38);
+  }
+  .st-lock-ic svg { width: 26px; height: 26px; }
+  .st-lock-title { font-size: 17px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+  .st-lock-desc { font-size: 13px; color: var(--ink-2); line-height: 1.55; margin-bottom: 18px; word-break: keep-all; }
+  body.dark-mode .st-lock-card {
+    background: linear-gradient(165deg, #162032 0%, #0F172A 100%);
+    border-color: #29466B;
+  }
+
+  /* 3) 반려 알림 모달 · 스마트 수정 모달 · 보완재신청 태그 */
+  .b-resub {
+    background: linear-gradient(135deg, #EDE9FE 0%, #DBEAFE 100%);
+    color: #4338CA;
+    border: 1px solid #C4B5FD;
+    font-weight: 800;
+  }
+  body.dark-mode .b-resub {
+    background: rgba(99, 102, 241, 0.24);
+    color: #C7D2FE;
+    border-color: rgba(165, 180, 252, 0.4);
+  }
+  .resub-prev-note {
+    margin-top: 6px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: #F5F3FF;
+    border: 1px dashed #C4B5FD;
+    color: #5B21B6;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  body.dark-mode .resub-prev-note {
+    background: rgba(139, 92, 246, 0.14);
+    border-color: rgba(167, 139, 250, 0.36);
+    color: #DDD6FE;
+  }
+  .chip.rej-has {
+    border: 1.5px solid #FCA5A5;
+    background: #FEF2F2;
+    color: #B91C1C;
+  }
+  .chip.rej-has.active {
+    background: linear-gradient(135deg, #EF4444, #DC2626);
+    color: #FFFFFF;
+    border-color: #DC2626;
+  }
+  body.dark-mode .chip.rej-has:not(.active) {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #FCA5A5;
+  }
+
+  .rej-alert-item {
+    border: 1.5px solid #FECACA;
+    background: linear-gradient(160deg, #FFF5F5 0%, #FFFFFF 100%);
+    border-radius: 16px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+  }
+  .rej-alert-reason {
+    margin: 7px 0 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #FEE2E2;
+    color: #991B1B;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+  body.dark-mode .rej-alert-item {
+    background: linear-gradient(160deg, #2B151B 0%, #111A2E 100%);
+    border-color: rgba(248, 113, 113, 0.4);
+  }
+  body.dark-mode .rej-alert-reason {
+    background: rgba(220, 38, 38, 0.22);
+    color: #FECACA;
+  }
+
+  /* 반려 사유 기반 자동 강조 입력칸 */
+  .rej-focus-hl {
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: #FFFBEB !important;
+    border: 2px solid #F59E0B !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+  }
+  .rej-focus-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #FEF3C7;
+    color: #B45309;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  body.dark-mode .rej-focus-hl {
+    background: rgba(245, 158, 11, 0.14) !important;
+    border-color: #FBBF24 !important;
+  }
+  body.dark-mode .rej-focus-tag {
+    background: rgba(245, 158, 11, 0.24);
+    color: #FDE68A;
+  }
+  .rej-callout {
+    padding: 11px 13px;
+    border-radius: 13px;
+    background: #FEF2F2;
+    border: 1.5px solid #FCA5A5;
+    color: #991B1B;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  body.dark-mode .rej-callout {
+    background: rgba(220, 38, 38, 0.18);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #FECACA;
+  }
+</style>
+
 </head>
 <body class="sync-booting">
 
@@ -5992,8 +6168,11 @@
   <!-- ==================== 3. STATUS ==================== -->
   <section id="view-status" class="view-section">
     <div class="card" style="padding:16px;">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-        <div class="card-title" data-i18n="statusTitle">진행현황</div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+          <div class="card-title" data-i18n="statusTitle">진행현황</div>
+          <span class="badge b-gray" id="status-scope-pill" style="display:none;"></span>
+        </div>
         <button type="button" class="icon-btn tap" onclick="syncFromServer(true)"><i data-lucide="refresh-cw"></i></button>
       </div>
       <div class="chip-row" id="status-filters" style="margin-bottom:10px;">
@@ -6004,6 +6183,7 @@
         <button type="button" class="chip tap" id="chip-st-attfix" data-sf="ATT_FIX" onclick="setStatusFilter('ATT_FIX',this)" data-i18n="fAttFix">출퇴근 정정</button>
         <button type="button" class="chip tap" onclick="setStatusFilter('PENDING',this)" data-i18n="fPending">진행중</button>
         <button type="button" class="chip tap" onclick="setStatusFilter('DONE',this)" data-i18n="fDone">완료</button>
+        <button type="button" class="chip tap" id="chip-st-rej" data-sf="REJECTED" onclick="setStatusFilter('REJECTED',this)" data-i18n="stRejected">반려</button>
       </div>
       <input type="text" id="status-search" placeholder="이름 · 부서 검색" oninput="_debounceIdx('st', () => { _statusRenderLimit = 30; renderStatusList(); }, 180)" style="padding:10px 13px; font-size:13.5px;">
     </div>
@@ -6753,6 +6933,49 @@
   </div>
 </div>
 
+
+<!-- ==================== v9.4: FIRST-LOGIN REJECTION ALERT MODAL ==================== -->
+<div class="modal-mask" id="modal-idx-rej-alert" style="z-index:515;" onclick="if(event.target===this) closeModal('modal-idx-rej-alert')">
+  <div class="modal-sheet" style="max-width:520px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px; color:var(--red);">
+        <i data-lucide="alert-octagon" style="width:20px;height:20px;"></i>
+        <span id="idx-ra-title">반려된 신청 확인 필요</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-idx-rej-alert')"><i data-lucide="x"></i></button>
+    </div>
+    <div style="font-size:12.5px; color:var(--ink-2); margin-bottom:12px; line-height:1.5;">
+      반려 사유를 확인한 뒤 <b>[수정 후 재신청]</b>으로 바로 보완(증빙 첨부 포함)하거나 불필요한 건은 <b>[삭제]</b>할 수 있습니다.
+    </div>
+    <div id="idx-ra-list" style="max-height:56vh; overflow-y:auto;"></div>
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button type="button" class="btn btn-ghost tap" style="flex:1;" onclick="closeModal('modal-idx-rej-alert')">나중에 확인</button>
+      <button type="button" class="btn btn-primary tap tap-light" style="flex:1.4;" onclick="closeModal('modal-idx-rej-alert'); goStatusRejected_();">반려 목록 전체 보기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v9.4: REJECTED ITEM SMART EDIT & RESUBMIT MODAL ==================== -->
+<div class="modal-mask" id="modal-idx-rej-edit" style="z-index:518;" onclick="if(event.target===this) closeModal('modal-idx-rej-edit')">
+  <div class="modal-sheet" style="max-width:560px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
+        <i data-lucide="edit-3" style="width:19px;height:19px;color:var(--primary);"></i>
+        <span id="idx-re-title">반려 건 수정 후 재신청</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-idx-rej-edit')"><i data-lucide="x"></i></button>
+    </div>
+    <div id="idx-re-callout" class="rej-callout"></div>
+    <div id="idx-re-form" class="form-stack" style="gap:12px;"></div>
+    <div style="display:flex; gap:8px; margin-top:16px;">
+      <button type="button" class="btn tap" id="idx-re-del-btn" style="background:var(--red-soft); color:var(--red); flex:0.8;" onclick="deleteFromIdxRejEdit_()">삭제</button>
+      <button type="button" class="btn btn-primary tap tap-light" id="idx-re-submit-btn" style="flex:1.8;" onclick="submitIdxRejEdit_()">수정 후 재신청하기</button>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== v6.6: CUSTOM CONFIRM BOTTOM SHEET ==================== -->
 <div class="modal-mask" id="modal-confirm" style="z-index:520;" onclick="if(event.target===this) resolveAppConfirm_(false)">
   <div class="modal-sheet" style="max-width:420px;">
@@ -7323,7 +7546,7 @@ const app = {
   showTable: false,
   showLeaveDates: false,
   leaveViewYear: 'CUR',
-  sigs: { leave: '', uniform: '', receipt: '', training: '', leavePost: '' },
+  sigs: { leave: '', uniform: '', receipt: '', training: '', leavePost: '', rejEdit: '' },
   activeSigTarget: null,
   pendingTabAfterLogin: 'work'
 };
@@ -9553,6 +9776,7 @@ function finishSplashNow() {
   setTimeout(() => {
     sp.style.display = 'none';
     if (!app.apiUrl) openBirthdayPopup(false);
+    setTimeout(() => maybeShowIdxRejAlertOnLogin_(), 280);
   }, 640);
 }
 
@@ -9693,7 +9917,8 @@ function openFsSig(target) {
     uniform: L('sigUni'),
     receipt: L('sigRec'),
     training: L('sigTr'),
-    leavePost: I18N[app.lang].postSigTitle || L('sigLeave')
+    leavePost: I18N[app.lang].postSigTitle || L('sigLeave'),
+    rejEdit: '보완 재신청 자필 서명'
   };
   document.getElementById('sig-fs-title').textContent = titles[target] || '서명';
   document.getElementById('sig-fs-modal').classList.add('open');
@@ -11641,13 +11866,18 @@ function isIdxReqDone_(r) {
 }
 
 function updateBadges() {
-  const visibleReqs = app.data.requests.filter(r => {
-    if ((r.kind === 'CERT' || r.kind === 'REINSTATE') && (!app.user || r.name !== app.user)) return false;
-    return !app.user || r.name === app.user;
-  });
-  const myFixes = app.user ? (app.data.attFixes || []).filter(f => f.name === app.user) : (app.data.attFixes || []);
-  const pend = visibleReqs.filter(r => !r.rejected && !isIdxReqDone_(r)).length
-    + myFixes.filter(f => !f.adminOk && !f.rejected).length;
+  const visibleReqs = app.user
+    ? app.data.requests.filter(r => r.name === app.user)
+    : [];
+  const myFixes = app.user
+    ? (app.data.attFixes || []).filter(f => f.name === app.user)
+    : [];
+  const myRejCnt = visibleReqs.filter(r => r.rejected).length + myFixes.filter(f => f.rejected).length;
+  const pend = !app.user ? 0 : (
+    visibleReqs.filter(r => !r.rejected && !isIdxReqDone_(r)).length
+    + myFixes.filter(f => !f.adminOk && !f.rejected).length
+    + myRejCnt
+  );
   const b = document.getElementById('nav-badge');
   b.style.display = pend > 0 ? 'flex' : 'none'; b.textContent = pend > 99 ? '99+' : pend;
   const drSt = document.getElementById('dr-status-cnt');
@@ -11788,7 +12018,8 @@ function renderHome() {
     `;
   }
 
-  const scopedReqs = app.user ? app.data.requests.filter(r => r.name === app.user) : app.data.requests;
+  const scopedReqs = app.user ? app.data.requests.filter(r => r.name === app.user) : [];
+  const myRejItems = app.user ? getIdxMyRejectedItems_() : [];
   const waitRec = scopedReqs.filter(r => r.kind==='UNIFORM' && !r.rejected && r.adminOk && !r.receiptOk);
   const waitPostSig = scopedReqs.filter(r => r.kind==='LEAVE' && !r.rejected && !hasReqSig_(r));
   const missingTags = app.user ? getMyMissingTagDates_(app.user) : [];
@@ -11798,6 +12029,24 @@ function renderHome() {
   const aw = document.getElementById('home-alert-wrap');
   const alertHtml = [];
   const whoPrefix = app.user ? (app.lang === 'ko' ? `${esc(app.user)}님, ` : `${esc(app.user)}: `) : '';
+
+  if (myRejItems.length) {
+    const rjTxt = {
+      ko: `${whoPrefix}반려된 신청 ${myRejItems.length}건 — 눌러서 사유 확인 · 바로 수정/재신청`,
+      en: `${whoPrefix}${myRejItems.length} rejected request(s) — Tap to edit & resubmit`,
+      ne: `${whoPrefix}अस्वीकृत निवेदन ${myRejItems.length} वटा — सच्याएर पुन: पठाउनुहोस्`,
+      vi: `${whoPrefix}Có ${myRejItems.length} đơn bị từ chối — Chạm để sửa và gửi lại`,
+      th: `${whoPrefix}คำขอที่ไม่อนุมัติ ${myRejItems.length} รายการ — แตะเพื่อแก้ไขส่งใหม่`,
+      ru: `${whoPrefix}Отклонённых заявок: ${myRejItems.length} — Нажмите для правки`,
+      kk: `${whoPrefix}Қабылданбаған өтінімдер: ${myRejItems.length} — Түзетіп қайта жіберу`
+    }[app.lang] || `${whoPrefix}반려된 신청 ${myRejItems.length}건 — 사유 확인 · 바로 수정/재신청`;
+    alertHtml.push(`
+      <button type="button" class="alert-row tap tap-light" style="background:linear-gradient(135deg,#EF4444,#B91C1C); box-shadow:0 8px 20px rgba(220,38,38,0.28); margin-bottom:8px;" onclick="openIdxRejAlertModal_(true)">
+        <span class="alert-row-left"><span class="alert-dot" style="background:#FECACA;"></span><span>${rjTxt}</span></span>
+        <i data-lucide="chevron-right" style="width:16px;height:16px;opacity:0.9;"></i>
+      </button>
+    `);
+  }
 
   if (waitRec.length) {
     const rcTxt = {
@@ -11957,9 +12206,60 @@ function setStatusFilter(f, btn) {
   renderStatusList();
 }
 
+function getIdxStatusScope_() {
+  if (!app.user) return { allowed: false, role: 'guest', depts: [] };
+  const acc = getPortalAdminAccess_();
+  if (acc.role === 'hr') return { allowed: true, role: 'hr', depts: [] };
+  if (acc.role === 'leader') return { allowed: true, role: 'leader', depts: acc.depts || [] };
+  return { allowed: true, role: 'self', depts: [] };
+}
+
+function goLoginForStatus_() {
+  app.returnToViewAfterLogin = 'view-status';
+  switchNav('view-my');
+}
+
+function goStatusRejected_() {
+  app.statusFilter = 'REJECTED';
+  _statusRenderLimit = 30;
+  switchNav('view-status');
+}
+
+function canIdxSeeReq_(r, scope) {
+  if (!scope || !scope.allowed) return false;
+  if (r.kind === 'CERT') return r.name === app.user;
+  if (scope.role === 'hr') return true;
+  if (scope.role === 'leader') return r.name === app.user || (scope.depts || []).includes(r.dept);
+  return r.name === app.user;
+}
+
+function canIdxSeeFix_(f, scope) {
+  if (!scope || !scope.allowed) return false;
+  if (scope.role === 'hr') return true;
+  if (scope.role === 'leader') return f.name === app.user || (scope.depts || []).includes(f.dept);
+  return f.name === app.user;
+}
+
+function parseResubmitMeta_(rawReason) {
+  let s = String(rawReason || '').trim();
+  const isResub = /^\[보완재신청\]/.test(s);
+  if (!isResub) return { isResub: false, clean: s, prevReason: '' };
+  s = s.replace(/^\[보완재신청\]\s*/, '');
+  let prevReason = '';
+  const m = s.match(/\s*\(이전반려:\s*([^)]+)\)\s*$/);
+  if (m) {
+    prevReason = m[1].trim();
+    s = s.slice(0, m.index).trim();
+  }
+  return { isResub: true, clean: s, prevReason };
+}
+
 function buildIdxAttFixCardHTML_(f) {
+  const scope = getIdxStatusScope_();
   const isMine = (app.user && app.user === f.name);
+  const canManageRej = Boolean(isMine || (scope.role === 'leader' && (scope.depts || []).includes(f.dept)) || scope.role === 'hr');
   const isRej = Boolean(f.rejected);
+  const rm = parseResubmitMeta_(f.reason);
   const timeTxt = [f.reqIn ? `${L('thIn')} ${f.reqIn}` : '', f.reqOut ? `${L('thOut')} ${f.reqOut}` : ''].filter(Boolean).join(' · ');
   const s2Cls = isRej ? 'warn' : (f.leaderOk ? 'done' : 'now');
   const s2Txt = isRej ? (I18N[app.lang].stRejected || '반려') : (f.leaderOk ? (f.leaderBy ? `${f.leaderBy}✓` : L('stLeaderOk')) : L('stPending'));
@@ -11970,46 +12270,132 @@ function buildIdxAttFixCardHTML_(f) {
       <div class="req-head">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <span class="badge ${isRej ? 'b-red' : 'b-green'}">${isRej ? esc(I18N[app.lang].stRejected || '반려') : esc(f.fixType || '출퇴근정정')}</span>
+          ${rm.isResub && !isRej ? `<span class="badge b-resub">보완재신청</span>` : ''}
           <span class="req-who">${esc(f.name)}</span>
           <span style="font-size:12px;color:var(--ink-3);">${esc(f.dept)}</span>
         </div>
         <span style="font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;">${esc(f.id)} · ${esc((f.createdAt||'').slice(5,16))}</span>
       </div>
-      <div class="req-sub"><b>${esc(f.date)}</b>${timeTxt ? ' · ' + esc(timeTxt) : ''}${isMine && f.reason ? ' — ' + esc(f.reason) : ''}${isRej && f.rejectReason ? `<div style="margin-top:6px;"><span class="badge b-red">${esc(I18N[app.lang].stRejected || '반려')}: ${esc(f.rejectReason)}</span></div>` : ''}</div>
+      <div class="req-sub">
+        <b>${esc(f.date)}</b>${timeTxt ? ' · ' + esc(timeTxt) : ''}${(isMine || scope.role !== 'self') && rm.clean ? ' — ' + esc(rm.clean) : ''}
+        ${rm.isResub && rm.prevReason ? `<div class="resub-prev-note">이전 반려사유 보완: ${esc(rm.prevReason)}</div>` : ''}
+        ${isRej && f.rejectReason ? `<div style="margin-top:6px;"><span class="badge b-red">${esc(I18N[app.lang].stRejected || '반려')}${f.rejectedBy ? ' ('+esc(f.rejectedBy)+')' : ''}: ${esc(f.rejectReason)}</span></div>` : ''}
+      </div>
       <div class="step-track">
         <div class="st-pill done">${L('stApplied')}</div>
         <div class="st-pill ${s2Cls}">${esc(s2Txt)}</div>
         <div class="st-pill ${s3Cls}">${esc(s3Txt)}</div>
       </div>
-      ${(isMine && !isRej && !f.leaderOk && !f.adminOk) ? `<div class="req-foot"><button type="button" class="btn btn-sm tap" style="background:var(--red-soft);color:var(--red);" onclick="cancelMyAttFix('${esc(f.id)}')">${esc(I18N[app.lang].cancelBtn)}</button></div>` : ''}
+      <div class="req-foot" style="flex-wrap:wrap;">
+        ${(isMine && !isRej && !f.leaderOk && !f.adminOk) ? `<button type="button" class="btn btn-sm tap" style="background:var(--red-soft);color:var(--red);" onclick="cancelMyAttFix('${esc(f.id)}')">${esc(I18N[app.lang].cancelBtn)}</button>` : ''}
+        ${(isRej && canManageRej) ? `
+          <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openIdxRejEditModal_('${esc(f.id)}','ATT_FIX')"><i data-lucide="edit-3" style="width:13px;height:13px;"></i><span>수정 후 재신청</span></button>
+          <button type="button" class="btn btn-sm tap" style="background:var(--red-soft);color:var(--red);" onclick="deleteIdxRejectedItem_('${esc(f.id)}','ATT_FIX')"><i data-lucide="trash-2" style="width:13px;height:13px;"></i><span>삭제</span></button>
+        ` : ''}
+      </div>
     </div>
   `;
 }
 
 function renderStatusList() {
+  const scope = getIdxStatusScope_();
+  const fltEl = document.getElementById('status-filters');
+  const schEl = document.getElementById('status-search');
+  const scpEl = document.getElementById('status-scope-pill');
+  const myChip = document.getElementById('chip-st-my');
+  const rejChip = document.getElementById('chip-st-rej');
+  const el = document.getElementById('status-list');
+
+  // v9.4 Privacy Protection: Unauthenticated users cannot view other people's status list
+  if (!scope.allowed) {
+    if (fltEl) fltEl.style.display = 'none';
+    if (schEl) schEl.style.display = 'none';
+    if (scpEl) scpEl.style.display = 'none';
+    const lockTitle = {
+      ko: '본인 확인 후 진행현황을 확인할 수 있어요',
+      en: 'Sign in to view your request status',
+      ne: 'प्रगति अवस्था हेर्न पहिले लगइन गर्नुहोस्',
+      vi: 'Đăng nhập để xem trạng thái đơn của bạn',
+      th: 'กรุณาเข้าสู่ระบบเพื่อดูสถานะคำขอของคุณ',
+      ru: 'Войдите, чтобы увидеть статус ваших заявок',
+      kk: 'Өтінім күйін көру үшін жүйеге кіріңіз'
+    }[app.lang] || '본인 확인 후 진행현황을 확인할 수 있어요';
+    const lockDesc = {
+      ko: '개인정보 보호를 위해 로그인 전에는 신청 내역이 공개되지 않습니다.\n본인 확인 로그인 후 내 연차·위생복·반려 내역을 바로 확인하세요.',
+      en: 'For privacy protection, request records are hidden before login.\nVerify your identity once to check or resubmit your requests.',
+      ne: 'गोपनीयता सुरक्षाका लागि लगइन अघि निवेदन विवरण देखाइँदैन।',
+      vi: 'Để bảo vệ quyền riêng tư, danh sách đơn chỉ hiển thị sau khi đăng nhập.',
+      th: 'เพื่อความปลอดภัยของข้อมูลส่วนตัว กรุณายืนยันตัวตนก่อนดูสถานะคำขอ',
+      ru: 'Для защиты личных данных заявки скрыты до входа в профиль.',
+      kk: 'Жеке деректерді қорғау үшін өтінімдер жүйеге кіргеннен кейін ғана көрсетіледі.'
+    }[app.lang] || '개인정보 보호를 위해 로그인 전에는 신청 내역이 공개되지 않습니다.';
+    const lockBtn = {
+      ko: '본인 확인 로그인하기',
+      en: 'Sign In Now',
+      ne: 'लगइन गर्नुहोस्',
+      vi: 'Đăng nhập ngay',
+      th: 'เข้าสู่ระบบเลย',
+      ru: 'Войти в профиль',
+      kk: 'Жүйеге кіру'
+    }[app.lang] || '본인 확인 로그인하기';
+    el.innerHTML = `
+      <div class="st-lock-card">
+        <div class="st-lock-ic"><i data-lucide="shield-check"></i></div>
+        <div class="st-lock-title">${esc(lockTitle)}</div>
+        <div class="st-lock-desc">${esc(lockDesc).replace(/\n/g, '<br>')}</div>
+        <button type="button" class="btn btn-primary tap tap-light" style="padding:12px 24px;" onclick="goLoginForStatus_()">
+          <i data-lucide="log-in"></i><span>${esc(lockBtn)}</span>
+        </button>
+      </div>
+    `;
+    if (window.lucide) lucide.createIcons();
+    return;
+  }
+
+  if (fltEl) fltEl.style.display = 'flex';
+  if (schEl) schEl.style.display = (scope.role === 'self') ? 'none' : 'block';
+  if (myChip) myChip.style.display = (scope.role === 'self') ? 'none' : 'inline-flex';
+  if (scope.role === 'self' && app.statusFilter === 'MY') app.statusFilter = 'ALL';
+  if (scpEl) {
+    scpEl.style.display = 'inline-flex';
+    scpEl.textContent = scope.role === 'hr'
+      ? '전사 조회'
+      : (scope.role === 'leader' ? `${(scope.depts || []).slice(0, 2).join('·')} + 본인` : '내 신청 전용');
+  }
+
+  const scopedAllReqs = (app.data.requests || []).filter(r => canIdxSeeReq_(r, scope));
+  const scopedAllFixes = (app.data.attFixes || []).filter(f => canIdxSeeFix_(f, scope));
+  const rejTotCnt = scopedAllReqs.filter(r => r.rejected).length + scopedAllFixes.filter(f => f.rejected).length;
+  if (rejChip) {
+    const baseRejLbl = (I18N[app.lang] && I18N[app.lang].stRejected) || '반려';
+    rejChip.textContent = rejTotCnt > 0 ? `${baseRejLbl} (${rejTotCnt})` : baseRejLbl;
+    rejChip.classList.toggle('rej-has', rejTotCnt > 0);
+  }
+
   syncStatusChipActive();
-  const q = (document.getElementById('status-search')?.value||'').trim().toLowerCase();
-  const list = app.statusFilter === 'ATT_FIX' ? [] : app.data.requests.filter(r => {
-    if ((r.kind==='CERT' || r.kind==='REINSTATE') && (!app.user || r.name !== app.user)) return false;
+  const q = (scope.role === 'self') ? '' : (schEl?.value || '').trim().toLowerCase();
+  const list = app.statusFilter === 'ATT_FIX' ? [] : scopedAllReqs.filter(r => {
     const done = isIdxReqDone_(r);
-    if (app.statusFilter==='MY' && (!app.user || r.name !== app.user)) return false;
-    if (app.statusFilter==='LEAVE' && r.kind!=='LEAVE') return false;
-    if (app.statusFilter==='UNIFORM' && r.kind!=='UNIFORM') return false;
-    if (app.statusFilter==='PENDING' && (done || r.rejected)) return false;
-    if (app.statusFilter==='DONE' && (!done || r.rejected)) return false;
+    if (app.statusFilter === 'MY' && r.name !== app.user) return false;
+    if (app.statusFilter === 'REJECTED' && !r.rejected) return false;
+    if (app.statusFilter === 'LEAVE' && r.kind !== 'LEAVE') return false;
+    if (app.statusFilter === 'UNIFORM' && r.kind !== 'UNIFORM') return false;
+    if (app.statusFilter === 'PENDING' && (done || r.rejected)) return false;
+    if (app.statusFilter === 'DONE' && (!done || r.rejected)) return false;
     if (q && !(String(r.name||'').toLowerCase().includes(q) || String(r.dept||'').toLowerCase().includes(q) || String(r.id||'').toLowerCase().includes(q))) return false;
     return true;
   });
-  const fixList = ['MY', 'ALL', 'ATT_FIX', 'PENDING', 'DONE'].includes(app.statusFilter)
-    ? (app.data.attFixes || []).filter(f => {
-        if (app.statusFilter==='MY' && (!app.user || f.name !== app.user)) return false;
-        if (app.statusFilter==='PENDING' && (f.adminOk || f.rejected)) return false;
-        if (app.statusFilter==='DONE' && (!f.adminOk || f.rejected)) return false;
+  const fixList = ['MY', 'ALL', 'ATT_FIX', 'PENDING', 'DONE', 'REJECTED'].includes(app.statusFilter)
+    ? scopedAllFixes.filter(f => {
+        if (app.statusFilter === 'MY' && f.name !== app.user) return false;
+        if (app.statusFilter === 'REJECTED' && !f.rejected) return false;
+        if (app.statusFilter === 'PENDING' && (f.adminOk || f.rejected)) return false;
+        if (app.statusFilter === 'DONE' && (!f.adminOk || f.rejected)) return false;
         if (q && !(String(f.name||'').toLowerCase().includes(q) || String(f.dept||'').toLowerCase().includes(q) || String(f.id||'').toLowerCase().includes(q))) return false;
         return true;
       })
     : [];
-  const el = document.getElementById('status-list');
+
   if (!list.length && !fixList.length) { el.innerHTML = `<div class="card" style="text-align:center;padding:30px;color:var(--ink-3);font-size:13.5px;">${L('noItems')}</div>`; return; }
   const u = L('unitD');
   const combinedItems = fixList.map(f => ({ _isFix: true, item: f })).concat(list.map(r => ({ _isFix: false, item: r })));
@@ -12020,19 +12406,20 @@ function renderStatusList() {
     if (entry._isFix) return buildIdxAttFixCardHTML_(entry.item);
     const r = entry.item;
     const isLv = r.kind==='LEAVE', isCert = r.kind==='CERT', isRst = r.kind==='REINSTATE';
+    const isRej = Boolean(r.rejected);
+    const rm = parseResubmitMeta_(r.reason);
     const bdg = isRst
       ? `<span class="badge b-purple">${esc(L('rstCardBadge'))}</span>`
       : (isCert
         ? `<span class="badge b-teal">${esc(r.leaveType||'재직증명서')}</span>`
         : (isLv ? `<span class="badge ${r.leaveType==='반반차'?'b-teal':'b-blue'}">${esc(r.leaveType)}</span>` : `<span class="badge b-purple">${L('uniform')}</span>`));
     const sub = isRst
-      ? L('rstCardSub', { dt: esc(r.date||'-'), rs: esc(r.reason||'-') })
+      ? L('rstCardSub', { dt: esc(r.date||'-'), rs: esc(rm.clean||'-') })
       : (isCert
-        ? `${esc(r.reason||'제출용')} · 신청일 ${esc(r.date||'')}`
+        ? `${esc(rm.clean||'제출용')} · 신청일 ${esc(r.date||'')}`
         : (isLv
-          ? `${esc(r.date)}${r.timeSlot?' '+esc(r.timeSlot):''} · ${fmtDays(r.days)}${u}`
-          : (r.items&&r.items.length ? r.items.map(i=>`${esc(trUniItem(i.item))}[${esc(i.size)}]×${i.qty}`).join(', ') : esc(r.itemSummary||''))));
-    const isRej = Boolean(r.rejected);
+          ? `${esc(r.date)}${r.timeSlot?' '+esc(r.timeSlot):''} · ${fmtDays(r.days)}${u}${rm.clean ? ' — ' + esc(rm.clean) : ''}`
+          : (r.items&&r.items.length ? r.items.map(i=>`${esc(trUniItem(i.item))}[${esc(i.size)}]×${i.qty}`).join(', ') : esc(r.itemSummary||'')) + (rm.clean ? ' — ' + esc(rm.clean) : '')));
     const midDone = !isRej && Boolean(r.adminOk);
     const s2Cls = isRej ? 'warn' : (midDone ? 'done' : (r.leaderOk ? 'now' : ''));
     const ldShort = (r.leaderOk && r.leaderBy) ? r.leaderBy : L('stLeaderOk');
@@ -12056,7 +12443,10 @@ function renderStatusList() {
           : `<span class="badge b-amber">${esc(r.proxyBy || L('stProxy'))}</span>`)
       : '';
     const rejBdg = isRej ? `<span class="badge b-red">${esc(I18N[app.lang].stRejected || '반려')}</span>` : '';
+    const resubBdg = (rm.isResub && !isRej) ? `<span class="badge b-resub">보완재신청</span>` : '';
+    const docBdg = (r.hasDocPhoto || r.docPhoto) ? `<span class="badge b-teal">증빙첨부</span>` : '';
     const isMine = (app.user && app.user === r.name);
+    const canManageRej = Boolean(isMine || (scope.role === 'leader' && (scope.depts || []).includes(r.dept)) || scope.role === 'hr');
     const sigBtnHtml = isMine
       ? `<button type="button" class="btn btn-ghost btn-sm tap" onclick="viewSig('${esc(r.id)}')">${esc(I18N[app.lang].lblSign)}</button>`
       : `<button type="button" class="btn btn-ghost btn-sm tap" onclick="viewSig('${esc(r.id)}')" style="color:var(--ink-3);"><i data-lucide="lock" style="width:13px;height:13px;"></i><span>${L('lockedSig')}</span></button>`;
@@ -12064,14 +12454,24 @@ function renderStatusList() {
     return `
       <div class="req-card" ${isRej ? 'style="border-left:4px solid var(--red);"' : ''}>
         <div class="req-head">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${bdg}${rejBdg}${pBdg}<span class="req-who">${esc(r.name)}</span><span style="font-size:12px;color:var(--ink-3);">${esc(r.dept)}</span></div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${bdg}${rejBdg}${resubBdg}${docBdg}${pBdg}<span class="req-who">${esc(r.name)}</span><span style="font-size:12px;color:var(--ink-3);">${esc(r.dept)}</span></div>
           <span style="font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;">${esc(r.id)} · ${esc((r.createdAt||'').slice(5,16))}</span>
         </div>
-        <div class="req-sub">${sub}${isRej && r.rejectReason ? `<div style="margin-top:6px;"><span class="badge b-red">${esc(I18N[app.lang].stRejected || '반려')}: ${esc(r.rejectReason)}</span></div>` : ''}</div>
+        <div class="req-sub">
+          ${sub}
+          ${rm.isResub && rm.prevReason ? `<div class="resub-prev-note">이전 반려사유 보완: ${esc(rm.prevReason)}</div>` : ''}
+          ${isRej && r.rejectReason ? `<div style="margin-top:6px;"><span class="badge b-red">${esc(I18N[app.lang].stRejected || '반려')}${r.rejectedBy ? ' ('+esc(r.rejectedBy)+')' : ''}: ${esc(r.rejectReason)}</span></div>` : ''}
+        </div>
         <div class="step-track"><div class="st-pill done">${r.proxy && isLv ? L('stProxy') : L('stApplied')}</div><div class="st-pill ${s2Cls}">${s2Txt}</div><div class="st-pill ${s3Cls}">${s3Txt}</div></div>
-        <div class="req-foot">
+        <div class="req-foot" style="flex-wrap:wrap;">
+          ${(isRej && canManageRej && !isCert) ? `
+            <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openIdxRejEditModal_('${esc(r.id)}','REQ')"><i data-lucide="edit-3" style="width:13px;height:13px;"></i><span>수정 후 재신청</span></button>
+            <button type="button" class="btn btn-sm tap" style="background:var(--red-soft);color:var(--red);" onclick="deleteIdxRejectedItem_('${esc(r.id)}','REQ')"><i data-lucide="trash-2" style="width:13px;height:13px;"></i><span>삭제</span></button>
+          ` : ''}
+          ${(isRej && canManageRej && isCert) ? `<button type="button" class="btn btn-sm tap" style="background:var(--red-soft);color:var(--red);" onclick="deleteIdxRejectedItem_('${esc(r.id)}','REQ')"><i data-lucide="trash-2" style="width:13px;height:13px;"></i><span>삭제</span></button>` : ''}
           ${(!isRej && ((isCert && !r.adminOk) || (!isCert && !r.leaderOk && !r.adminOk))) ? `<button type="button" class="btn btn-sm tap" style="background:var(--red-soft);color:var(--red);" onclick="cancelMyRequest('${esc(r.id)}')">${esc(I18N[app.lang].cancelBtn)}</button>` : ''}
-          ${isCert ? (r.adminOk && !isRej && isMine ? `<button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="previewExistingRequest_('${esc(r.id)}')">${esc(L('previewPdfSave'))}</button>` : '') : (needPostSig ? `<button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openLeavePostSigModal('${esc(r.id)}')">${esc(I18N[app.lang].postSigBtn)}</button>` : sigBtnHtml)}
+          ${!isRej && (isCert ? (r.adminOk && isMine ? `<button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="previewExistingRequest_('${esc(r.id)}')">${esc(L('previewPdfSave'))}</button>` : '') : (needPostSig ? `<button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openLeavePostSigModal('${esc(r.id)}')">${esc(I18N[app.lang].postSigBtn)}</button>` : sigBtnHtml))}
+          ${(isMine && (r.hasDocPhoto || r.docPhoto)) ? `<button type="button" class="btn btn-ghost btn-sm tap" onclick="viewIdxDocPhoto_('${esc(r.id)}')"><i data-lucide="paperclip" style="width:13px;height:13px;"></i><span>증빙 보기</span></button>` : ''}
           ${(isMine && !(isCert && r.adminOk && !isRej)) ? `<button type="button" class="btn btn-soft btn-sm tap" onclick="previewExistingRequest_('${esc(r.id)}')"><i data-lucide="file-search" style="width:13px;height:13px;"></i><span>${esc(I18N[app.lang].previewBtn)}</span></button>` : ''}
           ${r.kind === 'UNIFORM' && !isRej && !r.receiptOk ? `<button type="button" class="btn ${r.adminOk?'btn-green':'btn-soft'} btn-sm tap tap-light" onclick="openReceiptModal('${esc(r.id)}')">${esc(I18N[app.lang].recTitle)}</button>` : ''}
         </div>
@@ -12209,8 +12609,14 @@ function verifyMyLogin() {
     const tid = app.pendingTrainingId;
     app.pendingTrainingId = '';
     setTimeout(() => { openSubView('view-training'); openTrainingModal(tid); }, 240);
-  } updateBadges(); updateIdentityGuards();
+  } else if (app.returnToViewAfterLogin) {
+    const retView = app.returnToViewAfterLogin;
+    app.returnToViewAfterLogin = '';
+    setTimeout(() => switchNav(retView), 120);
+  }
+  updateBadges(); updateIdentityGuards();
   if (window.lucide) lucide.createIcons();
+  setTimeout(() => maybeShowIdxRejAlertOnLogin_(), 320);
 }
 
 async function confirmLogoutMy_() {
@@ -12219,7 +12625,8 @@ async function confirmLogoutMy_() {
   if (ok) logoutMy(true);
 }
 function logoutMy(notify = false) {
-  app.user = null; app.selectedDay = null; app.statusFilter = 'ALL';
+  app.user = null; app.selectedDay = null; app.statusFilter = 'ALL'; app.returnToViewAfterLogin = '';
+  _idxRejAlertShownKey = '';
   localStorage.removeItem(KEY_REMEMBER);
   localStorage.removeItem(KEY_LIVE_CACHE);
   const pwEl = document.getElementById('my-pw'); if (pwEl) pwEl.value = '';
@@ -13999,6 +14406,7 @@ function getPortalAdminAccess_() {
 
 function updateAdminLinkVisibility_() {
   const acc = getPortalAdminAccess_();
+  document.body.classList.toggle('has-admin-chip', Boolean(acc.allowed));
   const hdrEl = document.getElementById('hdr-admin-link');
   const drEl = document.getElementById('dr-admin-link');
   const drTxt = document.getElementById('dr-admin-link-txt');
@@ -15037,7 +15445,7 @@ function applyIdxResponsiveLayout_() {
   const hdrTxt = document.getElementById('hdr-vmode-txt');
   const hdrIc = document.getElementById('hdr-vmode-ic');
   if (hdrTxt) {
-    hdrTxt.textContent = isPc ? '모바일버전' : (window.innerWidth <= 375 ? 'PC' : 'PC버전');
+    hdrTxt.textContent = isPc ? '모바일버전' : (window.innerWidth <= 480 ? 'PC' : 'PC버전');
   }
   if (hdrIc) {
     hdrIc.setAttribute('data-lucide', isPc ? 'smartphone' : 'monitor');
@@ -16373,8 +16781,661 @@ function openIdxAdjReasonFromEl_(el) {
   openModal('modal-adj-reason');
 }
 
+// ==================== v9.4: REJECTION ALERT, SMART EDIT & RESUBMIT, EVIDENCE VIEWER (INDEX) ====================
+function setLocalReject_(id, info) {
+  try {
+    const map = JSON.parse(localStorage.getItem(KEY_REJECTS) || '{}') || {};
+    if (info) map[id] = info;
+    else delete map[id];
+    localStorage.setItem(KEY_REJECTS, JSON.stringify(map));
+  } catch (e) {}
+}
+
+let _idxRejAlertShownKey = '';
+let _idxRejEditState = {
+  id: '',
+  kind: 'REQ',
+  reqKind: 'LEAVE',
+  orig: null,
+  docPhoto: '',
+  docFileName: '',
+  docMime: '',
+  keepSig: true
+};
+
+function getIdxMyRejectedItems_() {
+  if (!app.user) return [];
+  const reqs = (app.data.requests || [])
+    .filter(r => r.rejected && r.name === app.user)
+    .map(r => ({ _isFix: false, item: r }));
+  const fixes = (app.data.attFixes || [])
+    .filter(f => f.rejected && f.name === app.user)
+    .map(f => ({ _isFix: true, item: f }));
+  return fixes.concat(reqs);
+}
+
+function maybeShowIdxRejAlertOnLogin_() {
+  if (!app.user) return;
+  const sp = document.getElementById('app-splash');
+  if (sp && !sp.classList.contains('hide') && sp.style.display !== 'none') return;
+  const items = getIdxMyRejectedItems_();
+  if (!items.length) return;
+  const key = app.user + '|' + items.map(x => x.item.id).sort().join(',');
+  if (_idxRejAlertShownKey === key) return;
+  _idxRejAlertShownKey = key;
+  openIdxRejAlertModal_(false);
+}
+
+function openIdxRejAlertModal_(manual = false) {
+  const items = getIdxMyRejectedItems_();
+  if (!items.length) {
+    if (manual) showToast('확인할 반려 건이 없습니다.');
+    return;
+  }
+  const titleEl = document.getElementById('idx-ra-title');
+  if (titleEl) titleEl.textContent = `반려된 신청 ${items.length}건 확인 필요`;
+  const listEl = document.getElementById('idx-ra-list');
+  if (listEl) {
+    listEl.innerHTML = items.map(entry => {
+      const it = entry.item;
+      const kType = entry._isFix ? 'ATT_FIX' : 'REQ';
+      const badgeTxt = entry._isFix
+        ? (it.fixType || '출퇴근 정정')
+        : (it.kind === 'REINSTATE' ? '복직원' : (it.kind === 'UNIFORM' ? '위생복' : (it.kind === 'CERT' ? '재직증명서' : (it.leaveType || '연차'))));
+      const detailTxt = entry._isFix
+        ? `${it.date || ''} · ${[it.reqIn ? '출근 '+it.reqIn : '', it.reqOut ? '퇴근 '+it.reqOut : ''].filter(Boolean).join(' / ') || '출근확인'}`
+        : (it.kind === 'UNIFORM'
+            ? ((it.items && it.items.length) ? it.items.map(i => `${trUniItem(i.item)}[${i.size}]×${i.qty}`).join(', ') : (it.itemSummary || '위생복'))
+            : `${it.date || ''}${it.days ? ' · ' + fmtDays(it.days) + '일' : ''}`);
+      const canEdit = entry._isFix || it.kind !== 'CERT';
+      return `
+        <div class="rej-alert-item">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span class="badge b-red">${esc(badgeTxt)}</span>
+              <span style="font-size:13.5px; font-weight:800; color:var(--ink);">${esc(detailTxt)}</span>
+            </div>
+            <span style="font-size:11px; color:var(--ink-3);">${esc(it.id)}</span>
+          </div>
+          <div class="rej-alert-reason">
+            반려사유${it.rejectedBy ? ' (' + esc(it.rejectedBy) + ')' : ''}: ${esc(it.rejectReason || '내용 확인 및 보완 필요')}
+          </div>
+          <div style="display:flex; gap:7px; flex-wrap:wrap;">
+            ${canEdit ? `<button type="button" class="btn btn-primary btn-sm tap tap-light" style="flex:1.5;" onclick="closeModal('modal-idx-rej-alert'); openIdxRejEditModal_('${esc(it.id)}','${kType}');"><i data-lucide="edit-3" style="width:14px;height:14px;"></i><span>수정 후 재신청</span></button>` : ''}
+            <button type="button" class="btn btn-sm tap" style="flex:0.8; background:var(--red-soft); color:var(--red);" onclick="deleteIdxRejectedItem_('${esc(it.id)}','${kType}', true)"><i data-lucide="trash-2" style="width:14px;height:14px;"></i><span>삭제</span></button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  openModal('modal-idx-rej-alert');
+  if (window.lucide) lucide.createIcons();
+}
+
+function detectRejFocusAreas_(reason) {
+  const s = String(reason || '');
+  return {
+    doc: /증빙|서류|소견|진단|사진|첨부|파일|확인서|영수증/.test(s),
+    date: /날짜|일자|기간|구분|반차|반반차|중복|인원|시간|오류|오기입|출근|퇴근/.test(s),
+    reason: /사유|내용|보완|설명/.test(s),
+    items: /사이즈|품목|수량|장화|모자|위생복|치수/.test(s)
+  };
+}
+
+function parseDateRangeParts_(dateStr) {
+  const raw = String(dateStr || '').trim();
+  if (raw.includes('~')) {
+    const parts = raw.split('~').map(x => x.trim());
+    return { start: parts[0] || '', end: parts[1] || parts[0] || '' };
+  }
+  return { start: raw.slice(0, 10), end: raw.slice(0, 10) };
+}
+
+async function openIdxRejEditModal_(id, kind = 'REQ') {
+  const item = kind === 'ATT_FIX'
+    ? (app.data.attFixes || []).find(x => x.id === id)
+    : (app.data.requests || []).find(x => x.id === id);
+  if (!item) return;
+
+  if (kind === 'REQ' && app.apiUrl && ((item.hasSig && !item.sig) || (item.hasDocPhoto && !item.docPhoto))) {
+    showToast('기존 신청 내용과 서명을 불러오는 중...');
+    await ensureRequestSigs_(item);
+  }
+
+  _idxRejEditState = {
+    id,
+    kind,
+    reqKind: kind === 'ATT_FIX' ? 'ATT_FIX' : (item.kind || 'LEAVE'),
+    orig: item,
+    docPhoto: item.docPhoto || '',
+    docFileName: item.docFileName || (item.docMeta && item.docMeta.fileName) || '',
+    docMime: item.docMime || '',
+    keepSig: Boolean(item.sig)
+  };
+  app.sigs.rejEdit = '';
+
+  const rm = parseResubmitMeta_(item.reason);
+  const focus = detectRejFocusAreas_(item.rejectReason);
+  const calloutEl = document.getElementById('idx-re-callout');
+  if (calloutEl) {
+    calloutEl.innerHTML = `
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px;">
+        <span>🚨 반려 사유 (${esc(item.rejectedBy || '관리자')})</span>
+        <span style="font-size:11px; opacity:0.8;">${esc(item.dept)} · ${esc(item.name)}</span>
+      </div>
+      <div style="font-size:13.5px; font-weight:800;">${esc(item.rejectReason || '내용 보완 후 재신청해 주세요.')}</div>
+    `;
+  }
+
+  const titleMap = { LEAVE: '연차 · 반차 수정 후 재신청', UNIFORM: '위생복 수정 후 재신청', REINSTATE: '복직원 수정 후 재신청', ATT_FIX: '출퇴근 정정 수정 후 재신청' };
+  document.getElementById('idx-re-title').textContent = titleMap[_idxRejEditState.reqKind] || '반려 건 수정 후 재신청';
+
+  const formEl = document.getElementById('idx-re-form');
+  const docSectionHtml = () => {
+    const hasDoc = Boolean(_idxRejEditState.docPhoto);
+    return `
+      <div class="field ${focus.doc ? 'rej-focus-hl' : ''}" style="background:var(--bg); border:1px solid var(--line); border-radius:13px; padding:11px 12px;">
+        ${focus.doc ? '<span class="rej-focus-tag">👆 반려 사유에 맞춰 증빙서류를 첨부해 주세요</span>' : ''}
+        <label style="margin-bottom:4px;">증빙서류 첨부 · 보완 (사진 · PDF 가능 · 선택)</label>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <label class="btn btn-soft btn-sm tap" style="cursor:pointer; margin:0;">
+            <i data-lucide="paperclip" style="width:14px;height:14px;"></i><span>${hasDoc ? '증빙 교체하기' : '사진 · PDF 첨부'}</span>
+            <input type="file" id="idx-re-doc-file" accept="image/*,application/pdf,.pdf" style="display:none;" onchange="handleIdxRejDocFile_(event)">
+          </label>
+          <button type="button" id="idx-re-doc-clr" class="btn btn-ghost btn-sm tap" style="display:${hasDoc?'inline-flex':'none'}; color:var(--red); padding:5px 9px;" onclick="clearIdxRejDoc_()">삭제</button>
+          <span id="idx-re-doc-st" style="font-size:12px; color:var(--ink-3); font-weight:600;">${hasDoc ? '첨부됨: ' + esc(_idxRejEditState.docFileName || '증빙파일') : '첨부된 파일 없음 (진단서·확인서·사진 등)'}</span>
+        </div>
+        <div id="idx-re-doc-pv" style="margin-top:8px;"></div>
+      </div>
+    `;
+  };
+
+  const sigSectionHtml = () => {
+    const hasOrigSig = Boolean(item.sig);
+    return `
+      <div class="field" style="background:var(--bg); border:1px solid var(--line); border-radius:13px; padding:11px 12px;">
+        <label style="margin-bottom:4px;">본인 자필 서명</label>
+        ${hasOrigSig ? `
+          <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--green); cursor:pointer; margin-bottom:6px;">
+            <input type="checkbox" id="idx-re-keep-sig" checked onchange="toggleIdxRejKeepSig_(this.checked)" style="width:17px;height:17px;accent-color:var(--green);">
+            <span>기존 본인 자필서명 그대로 유지 (재서명 불필요)</span>
+          </label>
+        ` : `<div style="font-size:12px; color:var(--ink-3); margin-bottom:6px;">서명이 없는 대리등록 건입니다. 지금 서명하면 본인서명까지 한 번에 완료됩니다.</div>`}
+        <div id="idx-re-sig-wrap" style="display:${hasOrigSig ? 'none' : 'block'};">
+          <button type="button" class="sig-trigger tap" id="sig-trig-rejEdit" onclick="openFsSig('rejEdit')"></button>
+        </div>
+      </div>
+    `;
+  };
+
+  if (_idxRejEditState.reqKind === 'LEAVE') {
+    const dp = parseDateRangeParts_(item.date);
+    const curType = item.leaveType || '연차';
+    formEl.innerHTML = `
+      <div class="form-stack ${focus.date ? 'rej-focus-hl' : ''}" style="gap:10px;">
+        ${focus.date ? '<span class="rej-focus-tag">👆 날짜 또는 휴가 구분을 수정해 주세요</span>' : ''}
+        <div class="field">
+          <label>휴가 구분</label>
+          <select id="idx-re-lv-type" onchange="onIdxRejLvChange_()">
+            <option value="연차" ${curType==='연차'?'selected':''}>연차 (1.0일)</option>
+            <option value="오전 반차" ${curType==='오전 반차'?'selected':''}>오전 반차 (0.5일)</option>
+            <option value="오후 반차" ${curType==='오후 반차'?'selected':''}>오후 반차 (0.5일)</option>
+            <option value="반반차" ${curType==='반반차'?'selected':''}>반반차 (0.25일 · 2시간)</option>
+          </select>
+        </div>
+        <div class="form-row-2">
+          <div class="field"><label>시작 일자</label><input type="date" id="idx-re-lv-start" value="${esc(dp.start)}" onchange="onIdxRejLvChange_()"></div>
+          <div class="field" id="idx-re-lv-end-wrap" style="display:${curType==='연차'?'flex':'none'};"><label>종료 일자</label><input type="date" id="idx-re-lv-end" value="${esc(dp.end)}" onchange="onIdxRejLvChange_()"></div>
+        </div>
+        <div class="field" id="idx-re-lv-slot-wrap" style="display:${curType==='반반차'?'flex':'none'};">
+          <label>반반차 시간대 (2시간)</label>
+          <input type="text" id="idx-re-lv-slot" value="${esc(item.timeSlot || '15:00~17:00')}">
+        </div>
+        <div id="idx-re-lv-summary" style="font-size:12.5px; font-weight:700; color:var(--primary);"></div>
+      </div>
+      <div class="field ${focus.reason ? 'rej-focus-hl' : ''}">
+        ${focus.reason ? '<span class="rej-focus-tag">👆 사유 또는 보완 설명을 입력해 주세요</span>' : ''}
+        <label>신청 사유 · 보완 내용</label>
+        <input type="text" id="idx-re-reason" value="${esc(rm.clean || '개인사유')}" placeholder="사유 및 보완 내용을 입력하세요">
+      </div>
+      ${docSectionHtml()}
+      ${sigSectionHtml()}
+    `;
+    onIdxRejLvChange_();
+  } else if (_idxRejEditState.reqKind === 'UNIFORM') {
+    const curItems = (item.items && item.items.length) ? item.items : [{ item: '위생복 상의', size: 'L', qty: 1 }];
+    formEl.innerHTML = `
+      <div class="field ${focus.items ? 'rej-focus-hl' : ''}">
+        ${focus.items ? '<span class="rej-focus-tag">👆 품목 · 사이즈 · 수량을 확인해 주세요</span>' : ''}
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <label>품목 · 사이즈 · 수량</label>
+          <button type="button" class="btn btn-soft btn-sm tap" style="padding:4px 9px; font-size:11.5px;" onclick="addIdxRejUniRow_()">+ 추가</button>
+        </div>
+        <div id="idx-re-uni-rows"></div>
+      </div>
+      <div class="field ${focus.reason ? 'rej-focus-hl' : ''}">
+        ${focus.reason ? '<span class="rej-focus-tag">👆 사유를 보완해 주세요</span>' : ''}
+        <label>신청 사유</label>
+        <input type="text" id="idx-re-reason" value="${esc(rm.clean || '노후·훼손 교체')}">
+      </div>
+      ${docSectionHtml()}
+      ${sigSectionHtml()}
+    `;
+    curItems.forEach(it => addIdxRejUniRow_(it.item, it.size, it.qty));
+  } else if (_idxRejEditState.reqKind === 'REINSTATE') {
+    const m = item.docMeta || {};
+    const docs = Array.isArray(m.docs) ? m.docs : [];
+    formEl.innerHTML = `
+      <div class="form-row-2 ${focus.date ? 'rej-focus-hl' : ''}">
+        <div class="field"><label>복직 예정일 *</label><input type="date" id="idx-re-rst-date" value="${esc(String(item.date||'').slice(0,10))}"></div>
+        <div class="field"><label>이전 휴직기간</label><input type="text" id="idx-re-rst-period" value="${esc(m.leavePeriod||'')}" placeholder="예: 2026-09-01 ~ 2026-11-30"></div>
+      </div>
+      <div class="field ${focus.reason ? 'rej-focus-hl' : ''}">
+        ${focus.reason ? '<span class="rej-focus-tag">👆 복직 사유를 보완해 주세요</span>' : ''}
+        <label>복직 사유 *</label>
+        <input type="text" id="idx-re-reason" value="${esc(rm.clean || '건강 회복으로 복직')}">
+      </div>
+      <div class="form-row-2">
+        <div class="field"><label>연락처</label><input type="text" id="idx-re-rst-phone" value="${esc(m.phone || '')}"></div>
+        <div class="field"><label>제출 서류</label>
+          <div style="display:flex; gap:10px; align-items:center; padding-top:8px; font-size:13px; font-weight:700;">
+            <label style="display:inline-flex; gap:4px; align-items:center;"><input type="checkbox" id="idx-re-doc-med" ${docs.includes('의사소견서')||!docs.length?'checked':''} style="width:16px;height:16px;"> 의사소견서</label>
+            <label style="display:inline-flex; gap:4px; align-items:center;"><input type="checkbox" id="idx-re-doc-etc" ${docs.includes('기타서류')?'checked':''} style="width:16px;height:16px;"> 기타서류</label>
+          </div>
+        </div>
+      </div>
+      ${docSectionHtml()}
+      ${sigSectionHtml()}
+    `;
+  } else {
+    // ATT_FIX
+    const curFt = item.fixType || '출근누락';
+    formEl.innerHTML = `
+      <div class="form-stack ${focus.date ? 'rej-focus-hl' : ''}" style="gap:10px;">
+        ${focus.date ? '<span class="rej-focus-tag">👆 날짜 및 실제 출퇴근 시각을 확인해 주세요</span>' : ''}
+        <div class="form-row-2">
+          <div class="field"><label>대상 일자 *</label><input type="date" id="idx-re-af-date" value="${esc(String(item.date||'').slice(0,10))}"></div>
+          <div class="field"><label>정정 유형</label>
+            <select id="idx-re-af-type">
+              <option value="출근누락" ${curFt==='출근누락'?'selected':''}>출근 미태그 (출근 누락)</option>
+              <option value="퇴근누락" ${curFt==='퇴근누락'?'selected':''}>퇴근 미태그 (퇴근 누락)</option>
+              <option value="출퇴근정정" ${curFt==='출퇴근정정'?'selected':''}>출근 · 퇴근 모두 정정</option>
+              <option value="출근확인(미태그)" ${curFt==='출근확인(미태그)'?'selected':''}>정상 출근 (카드 미지참)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field"><label>실제 출근 시각</label><input type="text" id="idx-re-af-in" value="${esc(item.reqIn||'')}" placeholder="08:00" maxlength="5"></div>
+          <div class="field"><label>실제 퇴근 시각</label><input type="text" id="idx-re-af-out" value="${esc(item.reqOut||'')}" placeholder="17:00" maxlength="5"></div>
+        </div>
+      </div>
+      <div class="field ${focus.reason ? 'rej-focus-hl' : ''}">
+        ${focus.reason ? '<span class="rej-focus-tag">👆 정정 사유를 보완해 주세요</span>' : ''}
+        <label>사유 · 보완 내용</label>
+        <input type="text" id="idx-re-reason" value="${esc(rm.clean || '카드 미지참')}">
+      </div>
+    `;
+  }
+
+  renderIdxRejDocPreview_();
+  renderSigTrigger('rejEdit');
+  openModal('modal-idx-rej-edit');
+  if (window.lucide) lucide.createIcons();
+}
+
+function toggleIdxRejKeepSig_(checked) {
+  _idxRejEditState.keepSig = Boolean(checked);
+  const w = document.getElementById('idx-re-sig-wrap');
+  if (w) w.style.display = checked ? 'none' : 'block';
+  if (!checked) renderSigTrigger('rejEdit');
+}
+
+function onIdxRejLvChange_() {
+  const tp = document.getElementById('idx-re-lv-type')?.value || '연차';
+  const sEl = document.getElementById('idx-re-lv-start');
+  const eEl = document.getElementById('idx-re-lv-end');
+  const endWrap = document.getElementById('idx-re-lv-end-wrap');
+  const slotWrap = document.getElementById('idx-re-lv-slot-wrap');
+  const sumEl = document.getElementById('idx-re-lv-summary');
+  if (endWrap) endWrap.style.display = (tp === '연차') ? 'flex' : 'none';
+  if (slotWrap) slotWrap.style.display = (tp === '반반차') ? 'flex' : 'none';
+  if (sEl && eEl && (!eEl.value || eEl.value < sEl.value || tp !== '연차')) eEl.value = sEl.value;
+  if (!sumEl || !sEl || !sEl.value) return;
+  if (tp === '연차') {
+    const info = analyzeLeaveRange(sEl.value, eEl ? eEl.value : sEl.value);
+    sumEl.textContent = info.workDates.length > 0 ? `차감 예정: ${info.workDates.length}일` : '선택한 날짜에 근무일이 없습니다 (주말/공휴일)';
+  } else {
+    sumEl.textContent = `차감 예정: ${leaveDaysFor(tp)}일 (${tp})`;
+  }
+}
+
+function addIdxRejUniRow_(defItem = '위생복 상의', defSize = '', defQty = 1) {
+  const box = document.getElementById('idx-re-uni-rows');
+  if (!box) return;
+  const row = document.createElement('div');
+  row.className = 'uni-row';
+  row.innerHTML = `
+    <select class="u-item" onchange="syncUniSizes(this)">${UNIFORM_ITEMS.map(it=>`<option value="${it}" ${it===defItem?'selected':''}>${trUniItem(it)}</option>`).join('')}</select>
+    <select class="u-size"></select>
+    <input type="number" class="u-qty" value="${Number(defQty)||1}" min="1" max="20">
+    <button type="button" class="icon-btn tap" onclick="this.parentElement.remove()"><i data-lucide="x"></i></button>
+  `;
+  box.appendChild(row);
+  syncUniSizes(row.querySelector('.u-item'));
+  if (defSize) {
+    const szSel = row.querySelector('.u-size');
+    if (szSel && Array.from(szSel.options).some(o => o.value === defSize)) szSel.value = defSize;
+  }
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderIdxRejDocPreview_() {
+  const pv = document.getElementById('idx-re-doc-pv');
+  const st = document.getElementById('idx-re-doc-st');
+  const clr = document.getElementById('idx-re-doc-clr');
+  if (!pv) return;
+  const data = _idxRejEditState.docPhoto;
+  if (!data) {
+    pv.innerHTML = '';
+    if (clr) clr.style.display = 'none';
+    if (st) st.textContent = '첨부된 파일 없음 (진단서·확인서·사진 등)';
+    return;
+  }
+  if (clr) clr.style.display = 'inline-flex';
+  const fName = _idxRejEditState.docFileName || '증빙서류';
+  const isPdf = (_idxRejEditState.docMime === 'application/pdf') || data.indexOf('data:application/pdf') === 0 || /\.pdf$/i.test(fName);
+  const kb = Math.max(1, Math.round((data.length * 0.75) / 1024));
+  if (st) st.textContent = `첨부 완료: ${fName} (${kb}KB)`;
+  if (isPdf) {
+    pv.innerHTML = `<div style="display:flex; align-items:center; justify-content:space-between; padding:8px 11px; border-radius:10px; background:var(--surface); border:1px solid var(--line);"><span style="font-size:12.5px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📄 ${esc(fName)}</span><button type="button" class="btn btn-soft btn-sm tap" style="padding:4px 9px; font-size:11.5px;" onclick="openPdfDataUrl_(_idxRejEditState.docPhoto, _idxRejEditState.docFileName)">열기</button></div>`;
+  } else {
+    pv.innerHTML = `<img src="${data}" alt="증빙" style="max-width:100%; max-height:170px; border-radius:10px; border:1px solid var(--line); display:block;">`;
+  }
+}
+
+function clearIdxRejDoc_() {
+  _idxRejEditState.docPhoto = '';
+  _idxRejEditState.docFileName = '';
+  _idxRejEditState.docMime = '';
+  renderIdxRejDocPreview_();
+}
+
+function handleIdxRejDocFile_(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const isPdf = (file.type === 'application/pdf') || /\.pdf$/i.test(file.name || '');
+  if (isPdf) {
+    if (file.size > 1572864) { showToast('PDF 파일은 1.5MB 이하만 첨부할 수 있습니다.'); e.target.value = ''; return; }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      _idxRejEditState.docPhoto = String(ev.target.result || '');
+      _idxRejEditState.docFileName = file.name || 'document.pdf';
+      _idxRejEditState.docMime = 'application/pdf';
+      renderIdxRejDocPreview_();
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 960;
+      const scale = Math.min(1, maxW / img.width);
+      const cw = Math.round(img.width * scale);
+      const ch = Math.round(img.height * scale);
+      const c = document.createElement('canvas');
+      c.width = cw; c.height = ch;
+      c.getContext('2d').drawImage(img, 0, 0, cw, ch);
+      let dataUrl = c.toDataURL('image/jpeg', 0.72);
+      if (dataUrl.length > 90000) dataUrl = c.toDataURL('image/jpeg', 0.5);
+      _idxRejEditState.docPhoto = dataUrl;
+      _idxRejEditState.docFileName = file.name || 'evidence.jpg';
+      _idxRejEditState.docMime = 'image/jpeg';
+      renderIdxRejDocPreview_();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+
+async function viewIdxDocPhoto_(reqId) {
+  const r = (app.data.requests || []).find(x => x.id === reqId);
+  if (!r) return;
+  if (app.apiUrl && r.hasDocPhoto && !r.docPhoto) {
+    showToast('증빙서류를 불러오는 중...');
+    await ensureRequestSigs_(r);
+  }
+  if (!r.docPhoto) { showToast('첨부된 증빙 파일이 없습니다.'); return; }
+  const fName = r.docFileName || (r.docMeta && r.docMeta.fileName) || '증빙서류';
+  const isPdf = (r.docMime === 'application/pdf') || r.docPhoto.indexOf('data:application/pdf') === 0 || /\.pdf$/i.test(fName);
+  if (isPdf) {
+    openPdfDataUrl_(r.docPhoto, fName);
+    return;
+  }
+  document.getElementById('ms-info').textContent = `${r.id} · ${r.name} · 첨부 증빙 (${fName})`;
+  document.getElementById('ms-body').innerHTML = `<div style="text-align:center;"><img src="${r.docPhoto}" alt="증빙" style="max-width:100%; max-height:60vh; border-radius:12px; border:1px solid var(--line);"></div>`;
+  openModal('modal-sig');
+}
+
+function buildResubmitReason_(cleanReason, prevRejectReason) {
+  const cr = String(cleanReason || '').trim() || '보완 재신청';
+  const pr = String(prevRejectReason || '').trim().replace(/[()]/g, '').slice(0, 42);
+  return pr ? `[보완재신청] ${cr} (이전반려: ${pr})` : `[보완재신청] ${cr}`;
+}
+
+async function submitIdxRejEdit_() {
+  const st = _idxRejEditState;
+  const orig = st.orig;
+  if (!orig) return;
+  const cleanReason = (document.getElementById('idx-re-reason')?.value || '').trim();
+  const fullReason = buildResubmitReason_(cleanReason, orig.rejectReason);
+  const at = nowStr();
+
+  if (st.kind === 'ATT_FIX') {
+    const date = document.getElementById('idx-re-af-date')?.value || '';
+    const fixType = document.getElementById('idx-re-af-type')?.value || '출근누락';
+    const reqIn = (document.getElementById('idx-re-af-in')?.value || '').trim();
+    const reqOut = (document.getElementById('idx-re-af-out')?.value || '').trim();
+    if (!date) { showToast('대상 일자를 선택해 주세요.'); return; }
+    if (!lockSubmit('rejEdit', 'idx-re-submit-btn')) return;
+
+    const newFix = {
+      id: nextDocNo('AF', app.data.attFixes),
+      createdAt: at,
+      dept: orig.dept,
+      code: orig.code || '',
+      name: orig.name,
+      date, fixType, reqIn, reqOut,
+      reason: fullReason,
+      channel: '보완재신청',
+      leaderOk: false, leaderAt: '', leaderBy: '',
+      adminOk: false, adminAt: '',
+      note: ''
+    };
+    app.data.attFixes = (app.data.attFixes || []).filter(x => x.id !== orig.id);
+    app.data.attFixes.unshift(newFix);
+    setLocalReject_(orig.id, null);
+    await postToServer({ action: 'DELETE_ATT_FIX', id: orig.id });
+    await postToServer({ action: 'SUBMIT_ATT_FIX', attFix: newFix, applyToWork: false });
+    closeModal('modal-idx-rej-edit');
+    renderAll();
+    if (app.user) renderMyDash();
+    showSuccessBurst_('수정 및 재신청 완료!', `${date} · 반장님 확인 대기로 전달되었습니다`);
+    return;
+  }
+
+  // REQ: LEAVE / UNIFORM / REINSTATE
+  const useSig = st.keepSig && orig.sig ? orig.sig : (app.sigs.rejEdit || '');
+  if (!useSig && st.reqKind !== 'LEAVE') {
+    showToast('자필 서명을 입력해 주세요.');
+    return;
+  }
+
+  let newReq = null;
+  if (st.reqKind === 'LEAVE') {
+    const leaveType = document.getElementById('idx-re-lv-type')?.value || '연차';
+    const start = document.getElementById('idx-re-lv-start')?.value || '';
+    const end = (leaveType === '연차') ? (document.getElementById('idx-re-lv-end')?.value || start) : start;
+    const timeSlot = (leaveType === '반반차') ? (document.getElementById('idx-re-lv-slot')?.value || '15:00~17:00').trim() : '';
+    if (!start) { showToast('날짜를 선택해 주세요.'); return; }
+    let days = leaveDaysFor(leaveType);
+    let dateLabel = start;
+    if (leaveType === '연차') {
+      if (end < start) { showToast(L('endBeforeStart')); return; }
+      const info = analyzeLeaveRange(start, end);
+      if (!info.workDates.length) { showToast(L('invalidRange')); return; }
+      days = info.workDates.length;
+      dateLabel = (end === start) ? start : `${start} ~ ${end}`;
+    }
+    if (!useSig && !orig.proxy) { showToast(L('drawSigFirst')); return; }
+    if (!lockSubmit('rejEdit', 'idx-re-submit-btn')) return;
+
+    newReq = {
+      id: nextDocNo(orig.proxy && !useSig ? 'PRX' : 'LV', app.data.requests),
+      kind: 'LEAVE',
+      createdAt: at,
+      dept: orig.dept,
+      code: orig.code || '',
+      name: orig.name,
+      date: dateLabel,
+      leaveType,
+      timeSlot,
+      days,
+      reason: fullReason,
+      sig: useSig,
+      hasSig: Boolean(useSig),
+      docPhoto: st.docPhoto || '',
+      docFileName: st.docFileName || '',
+      docMime: st.docMime || '',
+      hasDocPhoto: Boolean(st.docPhoto),
+      proxy: Boolean(orig.proxy && !useSig),
+      proxyChannel: orig.proxyChannel || '',
+      proxyBy: orig.proxyBy || '',
+      leaderOk: false, leaderAt: '', leaderBy: '',
+      adminOk: false, adminAt: ''
+    };
+  } else if (st.reqKind === 'UNIFORM') {
+    const items = [];
+    document.querySelectorAll('#idx-re-uni-rows .uni-row').forEach(r => {
+      const it = r.querySelector('.u-item')?.value;
+      const sz = r.querySelector('.u-size')?.value;
+      const qt = Math.max(1, Number(r.querySelector('.u-qty')?.value) || 1);
+      if (it && sz) items.push({ item: it, size: sz, qty: qt });
+    });
+    if (!items.length) { showToast(L('addItem')); return; }
+    if (!lockSubmit('rejEdit', 'idx-re-submit-btn')) return;
+
+    newReq = {
+      id: nextDocNo('UN', app.data.requests),
+      kind: 'UNIFORM',
+      createdAt: at,
+      dept: orig.dept,
+      code: orig.code || '',
+      name: orig.name,
+      items,
+      reason: fullReason,
+      proxy: Boolean(orig.proxy),
+      proxyBy: orig.proxyBy || '',
+      sig: useSig,
+      hasSig: Boolean(useSig),
+      docPhoto: st.docPhoto || '',
+      docFileName: st.docFileName || '',
+      docMime: st.docMime || '',
+      hasDocPhoto: Boolean(st.docPhoto),
+      leaderOk: false, leaderAt: '', leaderBy: '',
+      adminOk: false, adminAt: '',
+      receiptOk: false, receiptAt: '', receiptSig: ''
+    };
+  } else if (st.reqKind === 'REINSTATE') {
+    const rDate = document.getElementById('idx-re-rst-date')?.value || '';
+    const rPeriod = (document.getElementById('idx-re-rst-period')?.value || '').trim();
+    const rPhone = (document.getElementById('idx-re-rst-phone')?.value || '').trim();
+    if (!rDate) { showToast('복직 예정일을 선택해 주세요.'); return; }
+    const docs = [];
+    if (document.getElementById('idx-re-doc-med')?.checked) docs.push('의사소견서');
+    if (document.getElementById('idx-re-doc-etc')?.checked) docs.push('기타서류');
+    if (!lockSubmit('rejEdit', 'idx-re-submit-btn')) return;
+
+    const prevMeta = orig.docMeta || {};
+    newReq = {
+      id: nextDocNo('RST', app.data.requests),
+      kind: 'REINSTATE',
+      createdAt: at,
+      dept: orig.dept,
+      code: orig.code || '',
+      name: orig.name,
+      date: rDate,
+      leaveType: '복직원',
+      timeSlot: '',
+      days: 0,
+      reason: fullReason,
+      sig: useSig,
+      hasSig: Boolean(useSig),
+      docMeta: Object.assign({}, prevMeta, {
+        leavePeriod: rPeriod,
+        phone: rPhone,
+        docs,
+        docsText: docs.join(', '),
+        fileName: st.docFileName || ''
+      }),
+      docPhoto: st.docPhoto || '',
+      docFileName: st.docFileName || '',
+      docMime: st.docMime || '',
+      hasDocPhoto: Boolean(st.docPhoto),
+      leaderOk: false, leaderAt: '', leaderBy: '',
+      adminOk: false, adminAt: ''
+    };
+  }
+
+  if (!newReq) return;
+  app.data.requests = (app.data.requests || []).filter(x => x.id !== orig.id);
+  app.data.requests.unshift(newReq);
+  setLocalReject_(orig.id, null);
+  await postToServer({ action: 'CANCEL_REQUEST', id: orig.id, name: orig.name });
+  await postToServer({ action: 'SUBMIT_REQUEST', request: newReq });
+  closeModal('modal-idx-rej-edit');
+  renderAll();
+  if (app.user) renderMyDash();
+  showSuccessBurst_('보완 재신청 완료!', `${newReq.name} · 결재 대기함으로 다시 제출되었습니다`);
+}
+
+async function deleteIdxRejectedItem_(id, kind = 'REQ', refreshAlert = false) {
+  const item = kind === 'ATT_FIX'
+    ? (app.data.attFixes || []).find(x => x.id === id)
+    : (app.data.requests || []).find(x => x.id === id);
+  if (!item) return;
+  const ok = await appConfirm_(`[${item.name}] 반려된 신청 건(${item.date || item.id})을 삭제할까요?`, { title: '반려 건 삭제', danger: true, okText: '삭제' });
+  if (!ok) return;
+  if (kind === 'ATT_FIX') {
+    app.data.attFixes = (app.data.attFixes || []).filter(x => x.id !== id);
+    setLocalReject_(id, null);
+    postToServer({ action: 'DELETE_ATT_FIX', id });
+  } else {
+    app.data.requests = (app.data.requests || []).filter(x => x.id !== id);
+    setLocalReject_(id, null);
+    postToServer({ action: 'CANCEL_REQUEST', id, name: item.name });
+  }
+  renderAll();
+  if (app.user) renderMyDash();
+  showToast('반려 건이 삭제되었습니다.');
+  if (refreshAlert) {
+    if (getIdxMyRejectedItems_().length) openIdxRejAlertModal_(false);
+    else closeModal('modal-idx-rej-alert');
+  }
+}
+
+async function deleteFromIdxRejEdit_() {
+  const st = _idxRejEditState;
+  if (!st || !st.id) return;
+  closeModal('modal-idx-rej-edit');
+  await deleteIdxRejectedItem_(st.id, st.kind, false);
+}
+
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v9.3-dual-mode-fix -->
+<!-- taerim-hr-export-v9.4-ux-reject-fix -->
