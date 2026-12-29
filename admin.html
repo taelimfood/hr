@@ -5633,6 +5633,194 @@
   }
 </style>
 
+<style id="taerim-v95-mobile-urgent-push">
+  /* ==================== v9.5: MOBILE HEADER OVERFLOW FIX + URGENT UNIFORM + PUSH ==================== */
+
+  /* 1) 모바일 반장님/관리자 상단 헤더 버튼 벗어남(가로 넘침) 완벽 차단 */
+  body.adm-layout-mobile,
+  body.adm-layout-mobile #leader-shell,
+  body.adm-layout-mobile #admin-shell {
+    max-width: 100%;
+    overflow-x: hidden !important;
+  }
+  body.adm-layout-mobile .leader-topbar,
+  body.adm-layout-mobile .topbar {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  body.adm-layout-mobile .leader-topbar-inner {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 10px !important;
+    gap: 7px !important;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body.adm-layout-mobile .leader-topbar-inner > div:first-child {
+    width: 100%;
+    min-width: 0;
+    justify-content: space-between;
+    gap: 6px !important;
+  }
+  body.adm-layout-mobile .leader-topbar-inner > div:first-child > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+  body.adm-layout-mobile #ld-dept-title {
+    font-size: 13.5px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body.adm-layout-mobile .leader-topbar-inner > div:last-child {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    align-items: center;
+    gap: 5px !important;
+    width: 100%;
+    max-width: 100%;
+    padding-bottom: 0 !important;
+  }
+  body.adm-layout-mobile .leader-topbar-inner > div:last-child > * {
+    flex-shrink: 1;
+  }
+  body.adm-layout-mobile .leader-topbar-inner #ld-ym-select {
+    font-size: 11.5px !important;
+    padding: 5px 7px !important;
+    height: 30px;
+    width: auto !important;
+  }
+  body.adm-layout-mobile .leader-topbar-inner .btn-sm {
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 0 8px !important;
+    font-size: 11.5px !important;
+    gap: 4px !important;
+    border-radius: 8px !important;
+  }
+  body.adm-layout-mobile .leader-topbar-inner .btn-sm svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+  /* 관리자(HR) 모바일 상단 바도 깔끔한 줄바꿈 처리 */
+  body.adm-layout-mobile .topbar-right {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    gap: 5px !important;
+    width: 100%;
+  }
+  body.adm-layout-mobile .topbar-right .btn-sm,
+  body.adm-layout-mobile .topbar-right .adm-vmode-btn,
+  body.adm-layout-mobile .topbar-right .sync-pill,
+  body.adm-layout-mobile .topbar-right .ym-topbar-sel {
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 0 8px !important;
+    font-size: 11.5px !important;
+  }
+  body.adm-layout-mobile .topbar-right .adm-dark-btn {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  /* 모바일 히어로 4개 버튼 글자 줄바꿈 깨짐 방지 */
+  body.adm-layout-mobile .adm-hero-mascot-wrap .adm-aurora-actions {
+    min-width: 0 !important;
+    width: 100%;
+  }
+  body.adm-layout-mobile .adm-hero-mascot-wrap .glass-action-btn {
+    padding: 8px 6px !important;
+    font-size: 11.5px !important;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
+    gap: 4px !important;
+  }
+  body.adm-layout-mobile .adm-hero-mascot-wrap .glass-action-btn svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  /* 2) 긴급 위생복 지급 알림 배너 & 배지 */
+  .urg-adm-banner {
+    width: 100%;
+    border-radius: 18px;
+    padding: 15px 18px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    border: 2px solid #DC2626;
+    background: linear-gradient(135deg, #FEF2F2 0%, #FFE4E6 100%);
+    box-shadow: 0 12px 26px -8px rgba(220, 38, 38, 0.34);
+    animation: urgPulseBorder 2.2s ease-in-out infinite;
+  }
+  @keyframes urgPulseBorder {
+    0%, 100% { box-shadow: 0 10px 24px -8px rgba(220, 38, 38, 0.3); }
+    50% { box-shadow: 0 12px 30px -4px rgba(220, 38, 38, 0.52); }
+  }
+  .urg-adm-ic {
+    width: 44px; height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #EF4444, #B91C1C);
+    color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+  }
+  .urg-adm-cta {
+    padding: 9px 14px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #EF4444, #B91C1C);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .b-urgent {
+    background: linear-gradient(135deg, #EF4444, #DC2626);
+    color: #FFFFFF;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+  }
+  .req-row.is-urgent-row {
+    border: 1.5px solid #FCA5A5 !important;
+    border-left: 5px solid #DC2626 !important;
+    background: linear-gradient(160deg, #FFF5F5 0%, #FFFFFF 100%) !important;
+  }
+  body.dark-mode .urg-adm-banner {
+    background: linear-gradient(135deg, #3B1219 0%, #241019 100%);
+    border-color: #EF4444;
+  }
+  body.dark-mode .req-row.is-urgent-row {
+    background: linear-gradient(160deg, #2D151B 0%, #17233B 100%) !important;
+    border-color: rgba(248, 113, 113, 0.55) !important;
+  }
+  body.adm-layout-mobile .urg-adm-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  body.adm-layout-mobile .urg-adm-cta { text-align: center; }
+  body.adm-force-pc .urg-adm-banner {
+    flex-direction: row !important;
+    align-items: center !important;
+  }
+
+  /* 3) 푸시 알림 구독 버튼 상태 */
+  .adm-push-pill-on {
+    background: var(--green-soft) !important;
+    color: var(--green) !important;
+    border-color: #6EE7B7 !important;
+  }
+</style>
+
 </head>
 <body class="adm-splash-active sync-booting">
 
@@ -5808,6 +5996,9 @@
         <button type="button" class="btn btn-sm tap tap-light" data-dark-btn="1" style="background:rgba(255,255,255,0.1); color:#fff;" onclick="toggleDarkMode()" data-tip="다크 모드 전환 · 야간·실내 눈부심 방지">
           <i data-lucide="moon"></i>
         </button>
+        <button type="button" class="btn btn-sm tap tap-light" id="ld-push-btn" style="background:rgba(99,102,241,0.34); color:#fff; border:1px solid rgba(165,180,252,0.45);" onclick="toggleAdmPushSubscribe_()" data-tip="긴급 위생복·반려 푸시 알림 수신 설정">
+          <i data-lucide="bell-ring"></i><span id="ld-push-txt">알림 받기</span>
+        </button>
         <button type="button" class="btn btn-sm tap tap-light" style="background:rgba(255,255,255,0.1); color:#fff;" onclick="syncFromServer(true)">
           <i data-lucide="refresh-cw"></i><span>새로고침</span>
         </button>
@@ -5859,6 +6050,7 @@
       </div>
     </div>
 
+    <div id="ld-urgent-uni-wrap" class="stagger-item" style="--st:0;"></div>
     <div id="ld-rej-alarm-wrap" class="stagger-item" style="--st:0;"></div>
     <div id="ld-noon-alarm-wrap" class="stagger-item" style="--st:1;"></div>
     <div class="kpi-grid-4 stagger-item" id="ld-kpis" style="--st:1;"></div>
@@ -6053,6 +6245,9 @@
         <button type="button" class="adm-vmode-btn tap" id="adm-vmode-btn" onclick="toggleAdmViewMode()" data-tip="모바일버전으로 전환 · 스마트폰 화면 최적화" aria-label="View Mode">
           <i data-lucide="smartphone" id="adm-vmode-ic"></i><span id="adm-vmode-txt">모바일버전</span>
         </button>
+        <button type="button" class="adm-vmode-btn tap" id="adm-push-btn" onclick="toggleAdmPushSubscribe_()" data-tip="이 기기에서 긴급 위생복·공지 푸시 알림 받기">
+          <i data-lucide="bell-ring" id="adm-push-ic"></i><span id="adm-push-txt">알림 받기</span>
+        </button>
         <button type="button" class="adm-dark-btn tap" data-dark-btn="1" onclick="toggleDarkMode()" data-tip="다크 모드 전환 · 야간·실내 눈부심 방지" aria-label="Dark Mode"><i data-lucide="moon"></i></button>
         <button type="button" class="bday-mini-pill tap" id="adm-bday-pill" style="display:none;" onclick="openBirthdayPopup(true)" data-tip="이번 달 생일자 명단 보기"></button>
         <select id="adm-ym-select" class="ym-topbar-sel" onchange="selectAdminMonth(this.value)" data-tip="조회 기준월 변경 · 이전 달 근태 기록 확인"></select>
@@ -6146,6 +6341,7 @@
         </div>
 
         <div id="ov-sec-warn"></div>
+        <div id="ov-urgent-uni-wrap" class="stagger-item" style="--st:1;"></div>
         <div id="ov-noon-alarm-wrap" class="stagger-item" style="--st:1;"></div>
         <div id="ov-roster-audit-wrap" class="stagger-item" style="--st:1;"></div>
         <div id="ov-meal30-wrap" class="stagger-item" style="--st:1;"></div>
@@ -6281,6 +6477,7 @@
             <div class="chip-row" id="adm-req-filters">
               <button type="button" class="chip tap active" onclick="setReqFilter('ALL',this)">전체</button>
               <button type="button" class="chip tap" onclick="setReqFilter('WAIT',this)">총무 대기</button>
+              <button type="button" class="chip tap" id="adm-chip-urgent" onclick="setReqFilter('URGENT',this)">🚨 긴급</button>
               <button type="button" class="chip tap" onclick="setReqFilter('LEAVE',this)">연차·반반차</button>
               <button type="button" class="chip tap" onclick="setReqFilter('UNIFORM',this)">위생복</button>
               <button type="button" class="chip tap" onclick="setReqFilter('ATT_FIX',this)" id="adm-chip-attfix">출퇴근 정정</button>
@@ -6984,6 +7181,69 @@
             <button type="button" class="chip tap" onclick="setHolYearFilter('2027',this)">2027년</button>
           </div>
           <div id="set-hol-list" style="display:flex; flex-wrap:wrap; gap:7px; max-height:240px; overflow-y:auto; padding:4px 2px;"></div>
+        </div>
+
+
+        <!-- v9.5: Urgent Uniform Multi-Email & PWA Push (OneSignal) Settings -->
+        <div class="card" id="set-alert-card" style="border:1.5px solid #FCA5A5; background:linear-gradient(155deg, rgba(255,245,245,0.95) 0%, rgba(255,255,255,0.97) 100%);">
+          <div class="card-head" style="margin-bottom:10px;">
+            <div class="card-title"><i data-lucide="bell-ring" style="color:var(--red);"></i><span>🚨 긴급 위생복 · 공지 알림 설정 (다중 이메일 + 웹앱 푸시)</span><span class="badge b-red" id="set-push-status-badge">미연결</span></div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-xs tap tap-light" id="set-push-sub-btn" onclick="toggleAdmPushSubscribe_()">
+                <i data-lucide="bell-ring"></i><span id="set-push-sub-txt">이 기기 푸시 알림 켜기</span>
+              </button>
+              <button type="button" class="btn btn-soft btn-xs tap" onclick="testUrgentAlerts_()">
+                <i data-lucide="send"></i><span>테스트 알림 발송</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-xs tap" onclick="copyAppsScriptAlertSnippet_()">
+                <i data-lucide="code-2"></i><span>Apps Script 코드 복사</span>
+              </button>
+            </div>
+          </div>
+          <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:14px; line-height:1.55;">
+            직원이 위생복 신청 시 <b>[🚨 긴급 지급 요청]</b>을 켜고 제출하면 아래 등록된 <b>여러 이메일(네이버·지메일 동시 수신)</b>과 <b>관리자 휴대폰 웹앱 푸시(OneSignal 무료 연동)</b>로 1~3초 내 즉시 알림이 발송됩니다.
+          </p>
+
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div style="background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px;">
+              <div style="font-size:13px; font-weight:800; color:var(--ink);">① 다중 이메일 · 긴급 문자 수신 설정</div>
+              <div class="field">
+                <label>알림 받을 이메일 (쉼표로 여러 명 등록 가능 · 네이버/지메일)</label>
+                <input type="text" id="set-urgent-emails" placeholder="예: hr1@naver.com, hr2@gmail.com">
+              </div>
+              <div class="field">
+                <label>인사총무팀 긴급 문자(SMS) 수신 연락처 (선택)</label>
+                <input type="text" id="set-urgent-phone" placeholder="예: 010-1234-5678 (직원 긴급신청 후 1탭 문자 연동)">
+              </div>
+              <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--ink-2); cursor:pointer;">
+                <input type="checkbox" id="set-email-on-urgent" checked style="width:16px; height:16px; accent-color:var(--red);">
+                <span>🚨 긴급 위생복 접수 시 즉시 이메일 발송</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--ink-2); cursor:pointer;">
+                <input type="checkbox" id="set-email-on-all-uni" style="width:16px; height:16px; accent-color:var(--primary);">
+                <span>일반 위생복 접수 시에도 이메일 발송</span>
+              </label>
+            </div>
+
+            <div style="background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px;">
+              <div style="font-size:13px; font-weight:800; color:var(--ink);">② 웹앱 자체 푸시 알림 (OneSignal 무료 연동)</div>
+              <div class="field">
+                <label>OneSignal App ID (직원·관리자 기기 알림 구독용)</label>
+                <input type="text" id="set-os-appid" placeholder="예: 12345678-abcd-efgh-ijkl-1234567890ab">
+              </div>
+              <div class="field">
+                <label>OneSignal REST API Key (Apps Script 서버 자동 발송용)</label>
+                <input type="password" id="set-os-restkey" placeholder="os_v2_app_... (시트 설정 탭에 안전 저장)">
+              </div>
+              <div style="font-size:11.5px; color:var(--ink-3); line-height:1.5;">
+                ※ GitHub 저장소 루트에 함께 드린 <code>OneSignalSDKWorker.js</code> 파일을 올리고 App ID를 저장하면, <b>[이 기기 푸시 알림 켜기]</b> 클릭 한 번으로 휴대폰 상단바 푸시가 자동 연결됩니다.
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="saveUrgentAlertSettings_()">
+            <i data-lucide="save"></i><span>긴급 이메일 · 푸시 알림 설정 저장</span>
+          </button>
         </div>
 
         <!-- v8.7: Safety Training Signature Date/Time Display Control -->
@@ -9342,6 +9602,12 @@ function parseCfg(raw) {
   if (raw.deptLeaders) { try { c.deptLeaders = typeof raw.deptLeaders === 'string' ? JSON.parse(raw.deptLeaders) : raw.deptLeaders; } catch(e){} }
   if (raw.adminPin) c.adminPin = String(raw.adminPin).trim();
   if (raw.archiveSheetUrl !== undefined) c.archiveSheetUrl = String(raw.archiveSheetUrl || '').trim();
+  if (raw.urgentAlertEmails !== undefined) c.urgentAlertEmails = String(raw.urgentAlertEmails || '').trim();
+  if (raw.urgentAlertPhone !== undefined) c.urgentAlertPhone = String(raw.urgentAlertPhone || '').trim();
+  if (raw.emailOnUrgent !== undefined) c.emailOnUrgent = String(raw.emailOnUrgent) !== 'false' && raw.emailOnUrgent !== false;
+  if (raw.emailOnAllUni !== undefined) c.emailOnAllUni = String(raw.emailOnAllUni) === 'true' || raw.emailOnAllUni === true;
+  if (raw.oneSignalAppId !== undefined) c.oneSignalAppId = String(raw.oneSignalAppId || '').trim();
+  if (raw.oneSignalRestKey !== undefined) c.oneSignalRestKey = String(raw.oneSignalRestKey || '').trim();
   if (raw.holidays) {
     try {
       const parsed = typeof raw.holidays === 'string' ? JSON.parse(raw.holidays) : raw.holidays;
@@ -11104,6 +11370,8 @@ function renderLeaderConsole() {
   const ldMs = document.getElementById('ld-mood-sub');
   if (ldMs) ldMs.textContent = `확인 대기 ${waitLeader}건 · 총무 선처리 ${preDone}건 · 완료 ${allDone}건`;
 
+  renderUrgentUniformBanners_();
+  updateAdmPushUi_();
   const ldRejItems = getLeaderDeptRejectedItems_(dept);
   const ldRejEl = document.getElementById('ld-rej-alarm-wrap');
   if (ldRejEl) {
@@ -11902,6 +12170,7 @@ function buildRequestRowHTML(r, mode) {
   }
   const isLv = r.kind === 'LEAVE';
   const isRej = Boolean(r.rejected);
+  const isUrg = isUrgentReqAdm_(r);
   const rm = parseResubmitMetaAdm_(r.reason);
   const kindBadge = isLv
     ? `<span class="badge ${r.leaveType==='반반차'?'b-teal':'b-blue'}">${esc(r.leaveType)}</span>`
@@ -11983,9 +12252,10 @@ function buildRequestRowHTML(r, mode) {
   const docBadge = (r.hasDocPhoto || r.docPhoto) ? `<span class="badge b-teal">증빙첨부</span>` : '';
 
   return `
-    <div class="req-row" ${isRej ? 'style="border-left:4px solid var(--red);"' : ''}>
+    <div class="req-row ${isUrg && !r.adminOk && !isRej ? 'is-urgent-row' : ''}" ${isRej ? 'style="border-left:4px solid var(--red);"' : ''}>
       <div class="req-info">
         <div class="req-meta">
+          ${isUrg ? '<span class="badge b-urgent">🚨 긴급 지급</span>' : ''}
           ${kindBadge}
           ${rm.isResub && !isRej ? `<span class="badge b-resub">보완재신청</span>` : ''}
           ${docBadge}
@@ -13557,6 +13827,8 @@ function renderOverview() {
       ? `<div class="sec-warn-strip"><span>🔒 현재 초기 관리자 비밀번호(0000)를 사용 중입니다. 정식 오픈 전 비밀번호를 변경해 주세요.</span><div style="display:flex; gap:6px;"><button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openPanel('panel-settings')">비밀번호 변경</button><button type="button" class="btn btn-outline btn-xs tap" onclick="app._hidePinWarn=true; renderOverview();">닫기</button></div></div>`
       : '';
   }
+  renderUrgentUniformBanners_();
+  updateAdmPushUi_();
   const ovNoonEl = document.getElementById('ov-noon-alarm-wrap');
   if (ovNoonEl) ovNoonEl.innerHTML = buildNoonAlarmBannerHTML(computeUnexcusedNoonCheck('ALL', 3), false);
   const ovRaEl = document.getElementById('ov-roster-audit-wrap');
@@ -13786,6 +14058,7 @@ function getFilteredAdminRequests_() {
     if (app.reqFilter === 'REJECTED') { if (!r.rejected) return false; }
     else if (r.rejected && app.reqFilter !== 'ALL') return false;
     if (app.reqFilter === 'WAIT' && (r.adminOk || r.rejected)) return false;
+    if (app.reqFilter === 'URGENT' && (!isUrgentReqAdm_(r) || r.rejected)) return false;
     if (app.reqFilter === 'LEAVE' && r.kind !== 'LEAVE') return false;
     if (app.reqFilter === 'UNIFORM' && r.kind !== 'UNIFORM') return false;
     if (app.reqFilter === 'REINSTATE' && r.kind !== 'REINSTATE') return false;
@@ -13817,6 +14090,12 @@ function renderRequestsPanel() {
   if (admFixChip) {
     const wFix = allFixes.filter(f => !f.adminOk && !f.rejected).length;
     admFixChip.textContent = wFix > 0 ? `출퇴근 정정 (${wFix})` : '출퇴근 정정';
+  }
+  const admUrgChip = document.getElementById('adm-chip-urgent');
+  if (admUrgChip) {
+    const urgCnt = (app.data.requests || []).filter(r => isUrgentReqAdm_(r) && !r.adminOk && !r.rejected).length;
+    admUrgChip.textContent = urgCnt > 0 ? `🚨 긴급 (${urgCnt})` : '🚨 긴급';
+    admUrgChip.classList.toggle('rej-has', urgCnt > 0);
   }
   const admRejChip = document.getElementById('adm-chip-rej');
   if (admRejChip) {
@@ -13918,7 +14197,14 @@ function renderRequestsPanel() {
       noteSumBar.style.display = 'none';
     }
   }
-  const _combinedAdm = fixList.map(f => ({ _isFix: true, item: f })).concat(list.map(r => ({ _isFix: false, item: r })));
+  const _sortedList = list.slice().sort((a, b) => {
+    const ua = (isUrgentReqAdm_(a) && !a.adminOk && !a.rejected) ? 1 : 0;
+    const ub = (isUrgentReqAdm_(b) && !b.adminOk && !b.rejected) ? 1 : 0;
+    return ub - ua;
+  });
+  const _combinedAdm = _sortedList.filter(r => isUrgentReqAdm_(r) && !r.adminOk && !r.rejected).map(r => ({ _isFix: false, item: r }))
+    .concat(fixList.map(f => ({ _isFix: true, item: f })))
+    .concat(_sortedList.filter(r => !(isUrgentReqAdm_(r) && !r.adminOk && !r.rejected)).map(r => ({ _isFix: false, item: r })));
   const _visAdm = _combinedAdm.slice(0, _admReqRenderLimit);
   const _remAdm = _combinedAdm.length - _visAdm.length;
   document.getElementById('adm-req-list').innerHTML = _combinedAdm.length
@@ -16885,6 +17171,7 @@ function setAllTrDateVis_(showAll) {
 function renderSettingsPanel() {
   const c = app.data.config;
   renderTrDateVisSettings_();
+  renderUrgentAlertSettings_();
   document.getElementById('set-api-url').value = app.apiUrl || '';
   document.getElementById('set-admin-pin').value = c.adminPin || '0000';
   document.getElementById('set-year').value = c.year;
@@ -24594,8 +24881,358 @@ function sendRejSmsFromEdit_() {
   sendRejFollowupSms_(st.id, st.kind);
 }
 
+// ==================== v9.5: URGENT UNIFORM BANNERS + MULTI-EMAIL & ONESIGNAL PUSH SETTINGS ====================
+let _admOsLoaded = false;
+let _admOsReady = false;
+let _admOsInitAppId = '';
+let _admPushBusy = false;
+
+function isUrgentReqAdm_(r) {
+  return Boolean(r && (r.urgent || String(r.reason || '').includes('[긴급]')));
+}
+
+function goUrgentRequestsAdm_() {
+  openPanel('panel-requests');
+  const chip = document.getElementById('adm-chip-urgent');
+  if (chip) setReqFilter('URGENT', chip);
+}
+
+function renderUrgentUniformBanners_() {
+  const pendingUrgAll = (app.data.requests || []).filter(r => r.kind === 'UNIFORM' && !r.adminOk && !r.rejected && isUrgentReqAdm_(r));
+  const ovWrap = document.getElementById('ov-urgent-uni-wrap');
+  if (ovWrap) {
+    if (pendingUrgAll.length) {
+      const preview = pendingUrgAll.slice(0, 3).map(r => {
+        const itStr = (r.items && r.items.length) ? `${r.items[0].item}[${r.items[0].size}]` : '위생복';
+        return `${r.dept} ${r.name}(${itStr})`;
+      }).join(', ') + (pendingUrgAll.length > 3 ? ` 외 ${pendingUrgAll.length - 3}건` : '');
+      ovWrap.innerHTML = `
+        <button type="button" class="urg-adm-banner tap" onclick="goUrgentRequestsAdm_()">
+          <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+            <div class="urg-adm-ic">🚨</div>
+            <div style="min-width:0;">
+              <div style="font-size:15.5px; font-weight:900; color:#991B1B; display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                <span>긴급 위생복 지급 요청 ${pendingUrgAll.length}건 — 즉시 확인 필요</span>
+                <span class="badge b-urgent">현장 당일 지급</span>
+              </div>
+              <div style="font-size:12.5px; font-weight:700; color:var(--ink-2); margin-top:3px;">
+                대상: <b>${esc(preview)}</b>
+              </div>
+            </div>
+          </div>
+          <span class="urg-adm-cta">바로 지급 처리 →</span>
+        </button>
+      `;
+    } else {
+      ovWrap.innerHTML = '';
+    }
+  }
+
+  const ldWrap = document.getElementById('ld-urgent-uni-wrap');
+  if (ldWrap && app.role === 'leader' && app.leaderDept) {
+    const ldUrg = pendingUrgAll.filter(r => r.dept === app.leaderDept);
+    if (ldUrg.length) {
+      const preview = ldUrg.slice(0, 3).map(r => `${r.name}`).join(', ');
+      ldWrap.innerHTML = `
+        <button type="button" class="urg-adm-banner tap" onclick="switchLeaderView('req'); setLeaderReqFilter('UNIFORM', document.querySelector('#ld-req-filters .chip:nth-child(4)') || document.querySelector('#ld-req-filters .chip'));">
+          <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+            <div class="urg-adm-ic">🚨</div>
+            <div style="min-width:0;">
+              <div style="font-size:15px; font-weight:900; color:#991B1B;">우리 반 긴급 위생복 요청 ${ldUrg.length}건</div>
+              <div style="font-size:12.5px; font-weight:700; color:var(--ink-2); margin-top:2px;">대상: <b>${esc(preview)}</b> — 반장 확인 후 총무팀 즉시 지급 연계</div>
+            </div>
+          </div>
+          <span class="urg-adm-cta">바로 확인 →</span>
+        </button>
+      `;
+    } else {
+      ldWrap.innerHTML = '';
+    }
+  }
+}
+
+function renderUrgentAlertSettings_() {
+  const c = (app.data && app.data.config) || {};
+  const em = document.getElementById('set-urgent-emails');
+  const ph = document.getElementById('set-urgent-phone');
+  const eu = document.getElementById('set-email-on-urgent');
+  const ea = document.getElementById('set-email-on-all-uni');
+  const oa = document.getElementById('set-os-appid');
+  const ok = document.getElementById('set-os-restkey');
+  if (em) em.value = c.urgentAlertEmails || '';
+  if (ph) ph.value = c.urgentAlertPhone || '';
+  if (eu) eu.checked = (c.emailOnUrgent !== false);
+  if (ea) ea.checked = Boolean(c.emailOnAllUni);
+  if (oa) oa.value = c.oneSignalAppId || '';
+  if (ok) ok.value = c.oneSignalRestKey || '';
+  updateAdmPushUi_();
+}
+
+function saveUrgentAlertSettings_() {
+  const emails = (document.getElementById('set-urgent-emails')?.value || '').trim();
+  const phone = (document.getElementById('set-urgent-phone')?.value || '').trim();
+  const emailOnUrgent = Boolean(document.getElementById('set-email-on-urgent')?.checked);
+  const emailOnAllUni = Boolean(document.getElementById('set-email-on-all-uni')?.checked);
+  const osAppId = (document.getElementById('set-os-appid')?.value || '').trim();
+  const osRestKey = (document.getElementById('set-os-restkey')?.value || '').trim();
+
+  if (emails) {
+    const list = emails.split(',').map(s => s.trim()).filter(Boolean);
+    const bad = list.find(e => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));
+    if (bad) { showToast(`올바르지 않은 이메일 형식입니다: ${bad}`); return; }
+  }
+
+  Object.assign(app.data.config, {
+    urgentAlertEmails: emails,
+    urgentAlertPhone: phone,
+    emailOnUrgent,
+    emailOnAllUni,
+    oneSignalAppId: osAppId,
+    oneSignalRestKey: osRestKey
+  });
+  postToServer({
+    action: 'SAVE_CONFIG',
+    config: {
+      urgentAlertEmails: emails,
+      urgentAlertPhone: phone,
+      emailOnUrgent: String(emailOnUrgent),
+      emailOnAllUni: String(emailOnAllUni),
+      oneSignalAppId: osAppId,
+      oneSignalRestKey: osRestKey
+    }
+  });
+  if (osAppId) ensureAdmOneSignalInit_().then(() => updateAdmPushUi_());
+  else updateAdmPushUi_();
+  showSuccessBurst_('알림 설정 저장 완료!', emails ? `수신 메일 ${emails.split(',').filter(s=>s.trim()).length}곳 반영됨` : '시트 설정에 반영되었습니다');
+}
+
+function getAdmOneSignalAppId_() {
+  return String((app.data && app.data.config && app.data.config.oneSignalAppId) || '').trim();
+}
+
+function isAdmPushSubscribed_() {
+  try {
+    if (window.OneSignal && window.OneSignal.User && window.OneSignal.User.PushSubscription) {
+      return Boolean(window.OneSignal.User.PushSubscription.optedIn && Notification.permission === 'granted');
+    }
+  } catch (e) {}
+  return (typeof Notification !== 'undefined' && Notification.permission === 'granted' && localStorage.getItem('taerim_adm_push_on') === '1');
+}
+
+function ensureAdmOneSignalInit_() {
+  const appId = getAdmOneSignalAppId_();
+  if (!appId) return Promise.resolve(false);
+  if (_admOsReady && _admOsInitAppId === appId) return Promise.resolve(true);
+  return new Promise(resolve => {
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    const doInit = () => {
+      window.OneSignalDeferred.push(async function(OneSignal) {
+        try {
+          if (!_admOsReady || _admOsInitAppId !== appId) {
+            await OneSignal.init({
+              appId: appId,
+              notifyButton: { enable: false },
+              allowLocalhostAsSecureOrigin: true
+            });
+            _admOsReady = true;
+            _admOsInitAppId = appId;
+            try {
+              OneSignal.User.PushSubscription.addEventListener('change', () => updateAdmPushUi_());
+            } catch (e) {}
+          }
+          await syncAdmOneSignalTags_();
+          resolve(true);
+        } catch (err) {
+          resolve(false);
+        }
+      });
+    };
+    if (!_admOsLoaded) {
+      _admOsLoaded = true;
+      const s = document.createElement('script');
+      s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+      s.defer = true;
+      s.onload = doInit;
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+    } else {
+      doInit();
+    }
+  });
+}
+
+async function syncAdmOneSignalTags_() {
+  if (!_admOsReady || !window.OneSignal || !window.OneSignal.User) return;
+  try {
+    const tags = {
+      role: app.role === 'leader' ? 'leader' : 'hr',
+      name: app.role === 'leader' ? (app.leaderName || '반장') : '인사총무팀',
+      dept: app.role === 'leader' ? (app.leaderDept || '') : '인사총무팀'
+    };
+    if (window.OneSignal.User.addTags) await window.OneSignal.User.addTags(tags);
+  } catch (e) {}
+}
+
+function updateAdmPushUi_() {
+  const appId = getAdmOneSignalAppId_();
+  const emails = String((app.data && app.data.config && app.data.config.urgentAlertEmails) || '').trim();
+  const on = isAdmPushSubscribed_();
+  if (appId && !_admOsReady) ensureAdmOneSignalInit_().then(() => updateAdmPushUi_());
+
+  const badge = document.getElementById('set-push-status-badge');
+  if (badge) {
+    if (on && emails) { badge.className = 'badge b-green'; badge.textContent = '이메일 + 푸시 활성'; }
+    else if (on) { badge.className = 'badge b-green'; badge.textContent = '푸시 수신 중'; }
+    else if (emails) { badge.className = 'badge b-blue'; badge.textContent = '이메일 활성'; }
+    else { badge.className = 'badge b-amber'; badge.textContent = '미설정'; }
+  }
+  const setTxt = document.getElementById('set-push-sub-txt');
+  if (setTxt) setTxt.textContent = _admPushBusy ? '알림 연결 확인 중...' : (on ? '푸시 수신 중 ✓ (끄기)' : '이 기기 푸시 알림 켜기');
+
+  const admBtn = document.getElementById('adm-push-btn');
+  const admTxt = document.getElementById('adm-push-txt');
+  if (admBtn) admBtn.classList.toggle('adm-push-pill-on', on);
+  if (admTxt) admTxt.textContent = _admPushBusy ? '연결중...' : (on ? '알림 켜짐' : '알림 받기');
+
+  const ldTxt = document.getElementById('ld-push-txt');
+  if (ldTxt) ldTxt.textContent = _admPushBusy ? '연결중...' : (on ? '알림 켜짐' : '알림 받기');
+}
+
+async function toggleAdmPushSubscribe_() {
+  if (_admPushBusy) return;
+  const appId = getAdmOneSignalAppId_();
+  if (!appId) {
+    showToast('먼저 [시스템 설정 → 긴급 알림 설정]에서 OneSignal App ID를 입력·저장해 주세요.');
+    if (app.role === 'admin') openPanel('panel-settings');
+    return;
+  }
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isIOS && !isStandalone) {
+    showToast('아이폰은 Safari [공유 → 홈 화면에 추가]로 설치한 앱에서 알림을 켤 수 있습니다.');
+    return;
+  }
+  if (typeof Notification === 'undefined') {
+    showToast('현재 브라우저에서는 웹 푸시 알림을 지원하지 않습니다.');
+    return;
+  }
+  _admPushBusy = true;
+  updateAdmPushUi_();
+  try {
+    const ok = await ensureAdmOneSignalInit_();
+    if (!ok || !window.OneSignal) {
+      showToast('푸시 서버 연결 실패 — App ID와 OneSignalSDKWorker.js 파일을 확인해 주세요.');
+      return;
+    }
+    if (isAdmPushSubscribed_()) {
+      await window.OneSignal.User.PushSubscription.optOut();
+      localStorage.setItem('taerim_adm_push_on', '0');
+      showToast('이 기기의 푸시 알림 수신을 껐습니다.');
+    } else {
+      await window.OneSignal.Notifications.requestPermission();
+      if (Notification.permission === 'granted') {
+        await window.OneSignal.User.PushSubscription.optIn();
+        await syncAdmOneSignalTags_();
+        localStorage.setItem('taerim_adm_push_on', '1');
+        showSuccessBurst_('관리자 긴급 푸시 연결 완료!', '이제 긴급 위생복 신청 시 이 휴대폰으로 바로 알림이 울립니다');
+      } else {
+        showToast('알림 권한이 차단되어 있습니다. 브라우저 사이트 설정에서 알림을 허용해 주세요.');
+      }
+    }
+  } catch (e) {
+    showToast('알림 설정 오류: OneSignalSDKWorker.js가 GitHub 루트에 있는지 확인해 주세요.');
+  } finally {
+    _admPushBusy = false;
+    updateAdmPushUi_();
+  }
+}
+
+async function testUrgentAlerts_() {
+  const emails = (document.getElementById('set-urgent-emails')?.value || app.data.config.urgentAlertEmails || '').trim();
+  const osAppId = (document.getElementById('set-os-appid')?.value || app.data.config.oneSignalAppId || '').trim();
+  const osRestKey = (document.getElementById('set-os-restkey')?.value || app.data.config.oneSignalRestKey || '').trim();
+  if (!emails && (!osAppId || !osRestKey)) {
+    showToast('테스트할 이메일 또는 OneSignal App ID · REST API Key를 먼저 입력하고 저장해 주세요.');
+    return;
+  }
+  showToast('테스트 알림(이메일 · 푸시)을 발송하는 중...');
+  const res = await postToServer({
+    action: 'TEST_ALERT',
+    emails,
+    oneSignalAppId: osAppId,
+    oneSignalRestKey: osRestKey,
+    adminUrl: location.href.split('?')[0]
+  });
+  if (res && res.ok) {
+    showSuccessBurst_('테스트 알림 발송 완료!', res.detail || '메일함과 휴대폰 푸시 알림을 확인해 보세요');
+  } else {
+    showToast('Apps Script에 v9.5 알림 코드(TEST_ALERT)가 아직 배포되지 않았습니다. [Apps Script 코드 복사]를 확인해 주세요.');
+  }
+}
+
+function copyAppsScriptAlertSnippet_() {
+  const snippet = [
+    '// === 태림HR v9.5: 긴급 위생복 다중 이메일 + OneSignal 푸시 알림 ===',
+    '// 1) doPost()의 switch/if 분기에 TEST_ALERT 추가:',
+    "// if (action === 'TEST_ALERT') return jsonOut(handleTestAlert_(body));",
+    '// 2) SUBMIT_REQUEST 처리 직후 아래 1줄 호출:',
+    '// try { notifyUrgentUniform_(body.request || body); } catch(e) {}',
+    'function getCfgVal_(key) {',
+    "  const sh = SpreadsheetApp.getActive().getSheetByName('설정');",
+    '  if (!sh) return "";',
+    '  const rows = sh.getDataRange().getValues();',
+    '  for (let i = 1; i < rows.length; i++) if (String(rows[i][0]).trim() === key) return String(rows[i][1] || "").trim();',
+    '  return "";',
+    '}',
+    'function sendOneSignalPush_(appId, restKey, title, body, url, targetRole) {',
+    '  if (!appId || !restKey) return false;',
+    '  const payload = {',
+    '    app_id: appId,',
+    '    headings: { ko: title, en: title },',
+    '    contents: { ko: body, en: body },',
+    '    url: url || "",',
+    '    filters: targetRole ? [{ field: "tag", key: "role", relation: "=", value: targetRole }] : undefined,',
+    '    included_segments: targetRole ? undefined : ["Subscribed Users"]',
+    '  };',
+    '  const res = UrlFetchApp.fetch("https://api.onesignal.com/notifications", {',
+    '    method: "post", contentType: "application/json",',
+    '    headers: { Authorization: "Key " + restKey },',
+    '    payload: JSON.stringify(payload), muteHttpExceptions: true',
+    '  });',
+    '  return res.getResponseCode() < 300;',
+    '}',
+    'function notifyUrgentUniform_(req) {',
+    '  if (!req || req.kind !== "UNIFORM") return;',
+    '  const isUrgent = Boolean(req.urgent || String(req.reason || "").indexOf("[긴급]") >= 0);',
+    '  const onUrg = getCfgVal_("emailOnUrgent") !== "false";',
+    '  const onAll = getCfgVal_("emailOnAllUni") === "true";',
+    '  if (!isUrgent && !onAll) return;',
+    '  const items = Array.isArray(req.items) ? req.items.map(i => i.item + "[" + i.size + "]x" + i.qty).join(", ") : (req.itemSummary || "위생복");',
+    '  const title = (isUrgent ? "🚨 [긴급 위생복 지급요청] " : "[위생복 신청] ") + req.dept + " " + req.name;',
+    '  const msg = "품목: " + items + "\n사유: " + (req.reason || "-") + "\n접수시각: " + (req.createdAt || "");',
+    '  const emails = getCfgVal_("urgentAlertEmails");',
+    '  if (emails && (onUrg || onAll)) MailApp.sendEmail({ to: emails, subject: title, body: msg });',
+    '  if (isUrgent) sendOneSignalPush_(getCfgVal_("oneSignalAppId"), getCfgVal_("oneSignalRestKey"), title, items + " · " + (req.reason || ""), "", "hr");',
+    '}',
+    'function handleTestAlert_(body) {',
+    '  const emails = body.emails || getCfgVal_("urgentAlertEmails");',
+    '  const appId = body.oneSignalAppId || getCfgVal_("oneSignalAppId");',
+    '  const restKey = body.oneSignalRestKey || getCfgVal_("oneSignalRestKey");',
+    '  const done = [];',
+    '  if (emails) { MailApp.sendEmail({ to: emails, subject: "🚨 [태림HR 테스트] 긴급 위생복 알림 정상 작동", body: "다중 이메일 자동발송이 정상 연결되었습니다." }); done.push("이메일"); }',
+    '  if (appId && restKey && sendOneSignalPush_(appId, restKey, "🚨 태림HR 긴급 푸시 테스트", "휴대폰 웹앱 푸시 알림이 정상 작동합니다!", body.adminUrl || "", "hr")) done.push("앱 푸시");',
+    '  return { ok: true, detail: done.length ? done.join(" + ") + " 발송 성공!" : "수신 대상을 확인해 주세요" };',
+    '}'
+  ].join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(snippet).then(() => showToast('Apps Script v9.5 알림 코드가 복사되었습니다!')).catch(() => showToast('복사에 실패했습니다.'));
+  } else {
+    showToast('브라우저에서 클립보드 복사를 지원하지 않습니다.');
+  }
+}
+
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v9.4-ux-reject-fix -->
+<!-- taerim-hr-export-v9.5-urgent-push-mobile-fix -->
