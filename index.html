@@ -5639,53 +5639,6 @@
     box-shadow: 0 2px 8px rgba(220, 38, 38, 0.28);
   }
 
-  /* PWA Web Push Card (영상 태림·잇 스타일) */
-  .push-banner {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px 14px;
-    margin-bottom: 13px;
-    border-radius: 18px;
-    border: 1.5px solid #C7D2FE;
-    background: linear-gradient(135deg, rgba(238,242,255,0.96) 0%, rgba(255,255,255,0.96) 100%);
-    box-shadow: 0 6px 18px -8px rgba(79, 70, 229, 0.22);
-    cursor: pointer;
-    text-align: left;
-    font-family: inherit;
-  }
-  .push-banner.subscribed {
-    border-color: #A7F3D0;
-    background: linear-gradient(135deg, rgba(236,253,245,0.95) 0%, rgba(255,255,255,0.96) 100%);
-    box-shadow: 0 4px 14px -6px rgba(10, 135, 84, 0.16);
-  }
-  .push-banner-ic {
-    width: 38px; height: 38px;
-    border-radius: 12px;
-    background: linear-gradient(145deg, #6366F1, #4338CA);
-    color: #FFFFFF;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .push-banner.subscribed .push-banner-ic {
-    background: linear-gradient(145deg, #10B981, #0A8754);
-  }
-  .push-banner-cta {
-    padding: 7px 12px;
-    border-radius: 10px;
-    background: #4F46E5;
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 800;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .push-banner.subscribed .push-banner-cta {
-    background: var(--green-soft);
-    color: var(--green);
-  }
   body.dark-mode .urg-box {
     background: linear-gradient(150deg, #2A161B 0%, #111A2E 100%);
     border-color: rgba(248, 113, 113, 0.45);
@@ -5693,14 +5646,6 @@
   body.dark-mode .urg-box.active {
     background: linear-gradient(150deg, #3A151D 0%, #1D1219 100%);
     border-color: #EF4444;
-  }
-  body.dark-mode .push-banner {
-    background: linear-gradient(135deg, #1E1B4B 0%, #111A2E 100%);
-    border-color: rgba(129, 140, 248, 0.42);
-  }
-  body.dark-mode .push-banner.subscribed {
-    background: linear-gradient(135deg, #0D2922 0%, #111A2E 100%);
-    border-color: rgba(52, 211, 153, 0.4);
   }
 </style>
 
@@ -5794,16 +5739,6 @@
       <span>
         <span data-i18n="largeTextLbl" style="display:block;">큰 글씨 모드</span>
         <small class="dr-sub-desc">글자와 버튼 크기를 크게 표시</small>
-      </span>
-    </span>
-    <span class="dr-toggle-pill"></span>
-  </div>
-  <div class="dr-toggle-row tap tap-light" id="dr-push-toggle" onclick="toggleIdxPushSubscribe_()">
-    <span style="display:inline-flex; align-items:center; gap:8px;">
-      <i data-lucide="bell-ring" style="width:16px;height:16px;color:#A5B4FC;flex-shrink:0;"></i>
-      <span>
-        <span id="dr-push-lbl" style="display:block;">공지 · 긴급 알림 받기</span>
-        <small class="dr-sub-desc" id="dr-push-sub">앱 푸시로 공지·반려·긴급 소식 수신</small>
       </span>
     </span>
     <span class="dr-toggle-pill"></span>
@@ -5935,7 +5870,6 @@
     <!-- Pending Uniform Receipt Alert -->
     <div id="home-alert-wrap" class="stagger-item" style="display:none; --st:1;"></div>
     <div id="home-pwa-wrap" class="stagger-item" style="display:none; --st:1;"></div>
-    <div id="home-push-wrap" class="stagger-item" style="display:none; --st:1;"></div>
 
     <!-- v6.9: Today's Cafeteria Meal Mini Card -->
     <div class="home-pc-grid">
@@ -6227,7 +6161,7 @@
             <input type="checkbox" id="uni-urgent-chk" style="display:none;">
           </div>
           <div class="urg-detail-panel" id="uni-urgent-panel">
-            <div style="font-size:12px; font-weight:800; color:#991B1B;">⚡ 긴급 사유 선택 (접수 즉시 인사총무팀에 이메일·앱 알림 전송)</div>
+            <div style="font-size:12px; font-weight:800; color:#991B1B;">⚡ 긴급 사유 선택 (접수 즉시 인사총무팀에 이메일 알림 전송)</div>
             <div class="chip-row" id="uni-urgent-chips">
               <button type="button" class="chip tap active" data-uval="장화 구멍·누수(즉시교체)" onclick="pickUniUrgentChip_(this)">장화 구멍·누수</button>
               <button type="button" class="chip tap" data-uval="위생복 찢어짐·파손" onclick="pickUniUrgentChip_(this)">위생복 찢어짐</button>
@@ -7164,31 +7098,6 @@
   </div>
 </div>
 
-
-<!-- ==================== v9.5: URGENT UNIFORM SENT + 1-TAP SMS MODAL ==================== -->
-<div class="modal-mask" id="modal-urgent-sent" style="z-index:519;" onclick="if(event.target===this) closeModal('modal-urgent-sent')">
-  <div class="modal-sheet" style="max-width:460px;">
-    <div class="sheet-handle"></div>
-    <div class="modal-head" style="margin-bottom:10px;">
-      <div class="modal-title" style="display:flex; align-items:center; gap:7px; color:var(--red);">
-        <i data-lucide="siren" style="width:20px;height:20px;"></i>
-        <span>🚨 긴급 위생복 신청 접수 완료</span>
-      </div>
-      <button type="button" class="modal-x tap" onclick="closeModal('modal-urgent-sent')"><i data-lucide="x"></i></button>
-    </div>
-    <div id="mus-summary" style="padding:12px 14px; border-radius:14px; background:var(--red-soft); border:1.5px solid #FCA5A5; color:#991B1B; font-size:13px; font-weight:700; line-height:1.55; margin-bottom:12px;"></div>
-    <div style="font-size:12.5px; color:var(--ink-2); line-height:1.55; margin-bottom:14px;">
-      인사총무팀에 <b>이메일 · 웹앱 긴급 푸시 알림</b>이 자동 발송되었습니다.<br>
-      현장에서 더욱 빠른 확인이 필요하면 아래 버튼으로 <b>긴급 문자</b>도 바로 보낼 수 있습니다.
-    </div>
-    <div style="display:flex; flex-direction:column; gap:8px;">
-      <button type="button" class="btn btn-urgent-submit btn-full tap tap-light" style="color:#fff;" onclick="sendIdxUrgentSms_()">
-        <i data-lucide="message-circle"></i><span>인사총무팀에 긴급 문자 바로 보내기</span>
-      </button>
-      <button type="button" class="btn btn-ghost btn-full tap" onclick="closeModal('modal-urgent-sent'); switchNav('view-status');">확인 · 진행현황 보기</button>
-    </div>
-  </div>
-</div>
 
 <!-- ==================== v6.6: CUSTOM CONFIRM BOTTOM SHEET ==================== -->
 <div class="modal-mask" id="modal-confirm" style="z-index:520;" onclick="if(event.target===this) resolveAppConfirm_(false)">
@@ -8847,8 +8756,7 @@ function parseCfg(raw) {
   ['year','resetMonth','resetDay','targetRate','baseDays','stepYears','maxDays','workYear','workMonth'].forEach(k => { if (raw[k]) c[k]=Number(raw[k]); });
   ['sizesTop','sizesBot','sizesMbot','sizesBoots','sizesCap'].forEach(k => { if (raw[k]) c[k]=String(raw[k]).split(',').map(s=>s.trim()).filter(Boolean); });
   if (raw.deptLeaders) { try { c.deptLeaders = typeof raw.deptLeaders === 'string' ? JSON.parse(raw.deptLeaders) : raw.deptLeaders; } catch(e){} }
-  if (raw.urgentAlertPhone !== undefined) c.urgentAlertPhone = String(raw.urgentAlertPhone || '').trim();
-  if (raw.oneSignalAppId !== undefined) c.oneSignalAppId = String(raw.oneSignalAppId || '').trim();
+  if (raw.siteManagers !== undefined && raw.siteManagers !== '') { try { const sm = typeof raw.siteManagers === 'string' ? JSON.parse(raw.siteManagers) : raw.siteManagers; c.siteManagers = Array.isArray(sm) ? sm.map(s=>String(s||'').trim()).filter(Boolean) : String(sm).split(',').map(s=>s.trim()).filter(Boolean); } catch(e){ c.siteManagers = []; } }
   if (raw.splashNoticeIds !== undefined) { try { const parsed = typeof raw.splashNoticeIds === 'string' ? JSON.parse(raw.splashNoticeIds) : raw.splashNoticeIds; c.splashNoticeIds = Array.isArray(parsed) ? parsed : []; } catch(e){ c.splashNoticeIds = []; } }
   if (raw.trDateVis !== undefined && raw.trDateVis !== '') {
     try {
@@ -11067,7 +10975,9 @@ function syncUniProxyByOptions() {
   const sel = document.getElementById('uni-proxy-by');
   if (!sel) return;
   const lds = getIdxDeptLeaders(dept);
+  const sms = getIdxSiteManagers_();
   const opts = lds.map(nm => `<option value="반장(${esc(nm)})">반장(${esc(nm)})</option>`);
+  sms.forEach(nm => { opts.push(`<option value="현장관리자(${esc(nm)})">현장관리자(${esc(nm)})</option>`); });
   opts.push(`<option value="인사총무팀(반장대행)">인사총무팀(반장대행)</option>`);
   opts.push(`<option value="__CUSTOM__">✎ 직접 입력...</option>`);
   sel.innerHTML = opts.join('');
@@ -11199,7 +11109,8 @@ function submitUniform() {
     setUniUrgentState_(false);
     const uNoteEl = document.getElementById('uni-urgent-note'); if (uNoteEl) uNoteEl.value = '';
     renderAll();
-    openIdxUrgentSentModal_(req);
+    showSuccessBurst_('🚨 긴급 위생복 신청 완료!', '인사총무팀에 이메일 알림이 즉시 발송되었습니다');
+    switchNav('view-status');
   } else {
     renderAll();
     showSuccessBurst_(L('uniSubmitted'), items.map(i=>`${trUniItem(i.item)}[${i.size}]`).join(', '));
@@ -11522,8 +11433,28 @@ function normalizeImgUrl_(raw) {
   return s;
 }
 
+function getIdxSiteManagers_() {
+  const raw = (app.data.config && app.data.config.siteManagers) || [];
+  if (Array.isArray(raw)) return raw.map(s => String(s || '').trim()).filter(Boolean);
+  return String(raw).split(',').map(s => s.trim()).filter(Boolean);
+}
+
+function isIdxSiteManager_(empName) {
+  const nm = String(empName || '').trim();
+  return Boolean(nm && getIdxSiteManagers_().includes(nm));
+}
+
 function getIdxLeaderDepts_(empName) {
   if (!empName) return [];
+  if (isIdxSiteManager_(empName)) {
+    const allDepts = Array.from(new Set((app.data.employees || []).map(e => e[2]).filter(Boolean))).sort();
+    const me = (app.data.employees || []).find(e => e[1] === empName);
+    const myDept = me ? String(me[2] || '').trim() : '';
+    if (myDept && allDepts.includes(myDept)) {
+      return [myDept].concat(allDepts.filter(d => d !== myDept));
+    }
+    return allDepts;
+  }
   const map = (app.data.config && app.data.config.deptLeaders) || {};
   const res = [];
   Object.keys(map).forEach(dept => {
@@ -12359,7 +12290,6 @@ function renderHome() {
   renderHomeMealCard_();
   renderNextHolidayDDay_();
   renderPwaInstallBanner_();
-  renderIdxPushBanner_();
   renderHomeNotices();
 }
 
@@ -12852,7 +12782,6 @@ function verifyMyLogin() {
   updateBadges(); updateIdentityGuards();
   if (window.lucide) lucide.createIcons();
   setTimeout(() => maybeShowIdxRejAlertOnLogin_(), 320);
-  syncIdxOneSignalTags_();
 }
 
 async function confirmLogoutMy_() {
@@ -14628,16 +14557,17 @@ function getMeal30UserRole_() {
     return { role: 'hr', depts: allDepts, emp };
   }
   const ldDepts = getIdxLeaderDepts_(empName);
-  if (ldDepts.length) return { role: 'leader', depts: ldDepts, emp };
-  return { role: 'self', depts: [empDept], emp };
+  const isSM = isIdxSiteManager_(empName);
+  if (ldDepts.length) return { role: 'leader', isSiteManager: isSM, depts: ldDepts, emp };
+  return { role: 'self', isSiteManager: false, depts: [empDept], emp };
 }
 
 function getPortalAdminAccess_() {
-  if (!app.user) return { allowed: false, role: 'guest', depts: [], name: '' };
+  if (!app.user) return { allowed: false, role: 'guest', isSiteManager: false, depts: [], name: '' };
   const r = getMeal30UserRole_();
-  if (r.role === 'hr') return { allowed: true, role: 'hr', depts: r.depts || [], name: r.emp ? String(r.emp[1] || '') : String(app.user || '') };
-  if (r.role === 'leader') return { allowed: true, role: 'leader', depts: r.depts || [], name: r.emp ? String(r.emp[1] || '') : String(app.user || '') };
-  return { allowed: false, role: 'self', depts: [], name: r.emp ? String(r.emp[1] || '') : '' };
+  if (r.role === 'hr') return { allowed: true, role: 'hr', isSiteManager: false, depts: r.depts || [], name: r.emp ? String(r.emp[1] || '') : String(app.user || '') };
+  if (r.role === 'leader') return { allowed: true, role: 'leader', isSiteManager: Boolean(r.isSiteManager), depts: r.depts || [], name: r.emp ? String(r.emp[1] || '') : String(app.user || '') };
+  return { allowed: false, role: 'self', isSiteManager: false, depts: [], name: r.emp ? String(r.emp[1] || '') : '' };
 }
 
 function updateAdminLinkVisibility_() {
@@ -14646,10 +14576,14 @@ function updateAdminLinkVisibility_() {
   const hdrEl = document.getElementById('hdr-admin-link');
   const drEl = document.getElementById('dr-admin-link');
   const drTxt = document.getElementById('dr-admin-link-txt');
-  if (hdrEl) hdrEl.style.display = acc.allowed ? 'inline-flex' : 'none';
+  if (hdrEl) {
+    hdrEl.style.display = acc.allowed ? 'inline-flex' : 'none';
+    const sp = hdrEl.querySelector('span');
+    if (sp && app.lang === 'ko') sp.textContent = acc.isSiteManager ? '현장관리자' : (acc.role === 'leader' ? '반장님' : '관리자');
+  }
   if (drEl) drEl.style.display = acc.allowed ? 'flex' : 'none';
   if (drTxt && app.lang === 'ko') {
-    drTxt.textContent = (acc.role === 'leader') ? '반장 확인함 바로가기' : '관리자 콘솔 이동';
+    drTxt.textContent = acc.isSiteManager ? '현장관리자 확인함 (전 부서)' : ((acc.role === 'leader') ? '반장 확인함 바로가기' : '관리자 콘솔 이동');
   }
 }
 
@@ -14663,6 +14597,7 @@ function openAdminFromPortal_(ev) {
   try {
     localStorage.setItem(KEY_PORTAL_HANDOFF, JSON.stringify({
       role: acc.role,
+      isSiteManager: Boolean(acc.isSiteManager),
       name: acc.name,
       dept: (acc.depts && acc.depts[0]) || '',
       ts: Date.now()
@@ -14778,7 +14713,12 @@ function renderMeal30UI() {
       const curVal = m30State.selectedTeam;
       selEl.innerHTML = `<option value="">${esc(L('m30PickTeamPh'))}</option>` + roleInfo.depts.map(d => `<option value="${esc(d)}" ${d===curVal?'selected':''}>${esc(d)}</option>`).join('');
     } else {
-      banner.innerHTML = L('m30BannerLeader', { depts: esc(roleInfo.depts.join(' · ')), mt: mtLabel });
+      if (roleInfo.isSiteManager) {
+        const smNm = roleInfo.emp ? roleInfo.emp[1] : String(app.user || '');
+        banner.innerHTML = `⭐ <b>현장관리자(${esc(smNm)}) 일괄 신청:</b> 아래에서 부서/반을 자유롭게 골라 <b>${mtLabel}</b>을 서명 없이 신청하세요.`;
+      } else {
+        banner.innerHTML = L('m30BannerLeader', { depts: esc(roleInfo.depts.join(' · ')), mt: mtLabel });
+      }
       if (!m30State.selectedTeam || !roleInfo.depts.includes(m30State.selectedTeam)) m30State.selectedTeam = roleInfo.depts[0] || '';
       if (roleInfo.depts.length > 1) {
         selWrap.style.display = 'flex';
@@ -14901,7 +14841,7 @@ async function submitMeal30() {
     targets = (app.data.employees || []).filter(e => e[2] === team && m30State.selectedNames.has(e[1]));
     if (!targets.length) { showToast(L('m30ErrMembers')); return; }
     const actorNm = roleInfo.emp ? roleInfo.emp[1] : String(app.user || '').trim();
-    submittedBy = roleInfo.role === 'hr' ? `인사총무팀(${actorNm})` : `반장(${actorNm})`;
+    submittedBy = roleInfo.role === 'hr' ? `인사총무팀(${actorNm})` : (roleInfo.isSiteManager ? `현장관리자(${actorNm})` : `반장(${actorNm})`);
   } else {
     const nm = roleInfo.emp ? roleInfo.emp[1] : (document.getElementById('m30-name')?.value || '');
     const emp = (app.data.employees || []).find(e => e[1] === nm);
@@ -17670,13 +17610,7 @@ async function deleteFromIdxRejEdit_() {
   await deleteIdxRejectedItem_(st.id, st.kind, false);
 }
 
-// ==================== v9.5: URGENT UNIFORM + ONESIGNAL PWA WEB PUSH (INDEX) ====================
-let _idxLastUrgentReq = null;
-let _idxOsLoaded = false;
-let _idxOsReady = false;
-let _idxOsInitAppId = '';
-let _idxPushBusy = false;
-
+// ==================== v9.7: URGENT UNIFORM TOGGLE (EMAIL-ONLY ALERT) ====================
 function isUrgentIdxReq_(r) {
   return Boolean(r && (r.urgent || String(r.reason || '').includes('[긴급]')));
 }
@@ -17705,201 +17639,8 @@ function pickUniUrgentChip_(btn) {
   if (btn) btn.classList.add('active');
 }
 
-function openIdxUrgentSentModal_(req) {
-  _idxLastUrgentReq = req;
-  const itemTxt = (req.items || []).map(i => `${i.item}[${i.size}]×${i.qty}`).join(', ');
-  const sumEl = document.getElementById('mus-summary');
-  if (sumEl) {
-    sumEl.innerHTML = `
-      <div>대상: <b>${esc(req.dept)} · ${esc(req.name)}</b></div>
-      <div style="margin-top:3px;">품목: <b>${esc(itemTxt)}</b></div>
-      <div style="margin-top:3px;">사유: ${esc(req.reason || '긴급 교체 필요')}</div>
-    `;
-  }
-  openModal('modal-urgent-sent');
-  if (window.lucide) lucide.createIcons();
-}
-
-function sendIdxUrgentSms_() {
-  const req = _idxLastUrgentReq;
-  if (!req) return;
-  const itemTxt = (req.items || []).map(i => `${i.item}[${i.size}]×${i.qty}`).join(', ');
-  const phone = String((app.data.config && app.data.config.urgentAlertPhone) || '').replace(/[^0-9]/g, '');
-  const msg = `[긴급 위생복 지급요청]\n부서/성명: ${req.dept} ${req.name}\n품목: ${itemTxt}\n사유: ${req.reason || '긴급 필요'}\n현장 즉시 지급 확인 부탁드립니다.`;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(msg).catch(() => {});
-  }
-  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-  const sep = isIOS ? '&' : '?';
-  const a = document.createElement('a');
-  a.href = `sms:${phone}${sep}body=${encodeURIComponent(msg)}`;
-  a.style.display = 'none';
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => a.remove(), 250);
-  showToast(phone ? '인사총무팀 긴급 문자 앱을 엽니다. (내용 복사됨)' : '문자 앱을 엽니다. 받는 사람에 인사총무팀을 선택해 주세요.');
-}
-
-function getIdxOneSignalAppId_() {
-  return String((app.data && app.data.config && app.data.config.oneSignalAppId) || '').trim();
-}
-
-function ensureIdxOneSignalInit_() {
-  const appId = getIdxOneSignalAppId_();
-  if (!appId) return Promise.resolve(false);
-  if (_idxOsReady && _idxOsInitAppId === appId) return Promise.resolve(true);
-  return new Promise(resolve => {
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    const doInit = () => {
-      window.OneSignalDeferred.push(async function(OneSignal) {
-        try {
-          if (!_idxOsReady || _idxOsInitAppId !== appId) {
-            await OneSignal.init({
-              appId: appId,
-              notifyButton: { enable: false },
-              allowLocalhostAsSecureOrigin: true
-            });
-            _idxOsReady = true;
-            _idxOsInitAppId = appId;
-            try {
-              OneSignal.User.PushSubscription.addEventListener('change', () => {
-                renderIdxPushBanner_();
-              });
-            } catch (e) {}
-          }
-          await syncIdxOneSignalTags_();
-          resolve(true);
-        } catch (err) {
-          resolve(false);
-        }
-      });
-    };
-    if (!_idxOsLoaded) {
-      _idxOsLoaded = true;
-      const s = document.createElement('script');
-      s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
-      s.defer = true;
-      s.onload = doInit;
-      s.onerror = () => resolve(false);
-      document.head.appendChild(s);
-    } else {
-      doInit();
-    }
-  });
-}
-
-async function syncIdxOneSignalTags_() {
-  if (!_idxOsReady || !window.OneSignal || !window.OneSignal.User) return;
-  try {
-    const acc = getPortalAdminAccess_();
-    const emp = app.user ? (app.data.employees || []).find(e => e[1] === app.user) : null;
-    const tags = {
-      role: acc.allowed ? acc.role : (app.user ? 'emp' : 'guest'),
-      name: app.user || '',
-      dept: emp ? String(emp[2] || '') : ((acc.depts && acc.depts[0]) || '')
-    };
-    if (window.OneSignal.User.addTags) await window.OneSignal.User.addTags(tags);
-  } catch (e) {}
-}
-
-function isIdxPushSubscribed_() {
-  try {
-    if (window.OneSignal && window.OneSignal.User && window.OneSignal.User.PushSubscription) {
-      return Boolean(window.OneSignal.User.PushSubscription.optedIn && Notification.permission === 'granted');
-    }
-  } catch (e) {}
-  return (typeof Notification !== 'undefined' && Notification.permission === 'granted' && localStorage.getItem('taerim_push_on') === '1');
-}
-
-function renderIdxPushBanner_() {
-  const appId = getIdxOneSignalAppId_();
-  const wrap = document.getElementById('home-push-wrap');
-  const drRow = document.getElementById('dr-push-toggle');
-  const drLbl = document.getElementById('dr-push-lbl');
-  const drSub = document.getElementById('dr-push-sub');
-  const on = isIdxPushSubscribed_();
-
-  if (appId && !_idxOsReady) ensureIdxOneSignalInit_().then(() => renderIdxPushBanner_());
-
-  if (drRow) {
-    drRow.classList.toggle('on', on);
-    if (drLbl) drLbl.textContent = on ? '공지 · 긴급 알림 수신 중' : '공지 · 긴급 알림 받기';
-    if (drSub) drSub.textContent = !appId
-      ? '관리자 설정에서 푸시 App ID 연결 필요'
-      : (on ? '켜짐 · 누르면 알림 수신 일시 중지' : '한 번 눌러 휴대폰 알림 권한 허용');
-  }
-  if (!wrap) return;
-  if (!appId) {
-    wrap.style.display = 'none';
-    wrap.innerHTML = '';
-    return;
-  }
-  wrap.style.display = 'block';
-  wrap.innerHTML = `
-    <button type="button" class="push-banner tap ${on ? 'subscribed' : ''}" onclick="toggleIdxPushSubscribe_()">
-      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-        <div class="push-banner-ic"><i data-lucide="${on ? 'bell-check' : 'bell-ring'}" style="width:19px;height:19px;"></i></div>
-        <div style="min-width:0;">
-          <div style="font-size:13.5px; font-weight:800; color:var(--ink);">${_idxPushBusy ? '알림 연결 확인 중...' : (on ? '공지 · 긴급 알림 수신 중' : '공지 · 긴급 알림 받기')}</div>
-          <div style="font-size:11.5px; font-weight:600; color:var(--ink-3); margin-top:1px;">${on ? '새 공지·반려·긴급 소식을 휴대폰 알림으로 바로 받습니다' : '한 번만 허용하면 앱처럼 휴대폰 상단바 알림이 뜹니다'}</div>
-        </div>
-      </div>
-      <span class="push-banner-cta">${_idxPushBusy ? '확인중' : (on ? '수신중 ✓' : '알림 켜기')}</span>
-    </button>
-  `;
-  if (window.lucide) lucide.createIcons();
-}
-
-async function toggleIdxPushSubscribe_() {
-  if (_idxPushBusy) return;
-  const appId = getIdxOneSignalAppId_();
-  if (!appId) {
-    showToast('관리자 [시스템 설정 → 알림 설정]에서 OneSignal App ID를 먼저 입력해 주세요.');
-    return;
-  }
-  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-  if (isIOS && !isStandalonePwa_()) {
-    showToast('아이폰은 [홈 화면에 추가]로 설치한 앱에서 알림을 켤 수 있어요.');
-    openModal('modal-pwa-guide');
-    return;
-  }
-  if (typeof Notification === 'undefined') {
-    showToast('현재 브라우저에서는 웹 푸시 알림을 지원하지 않습니다.');
-    return;
-  }
-  _idxPushBusy = true;
-  renderIdxPushBanner_();
-  try {
-    const ok = await ensureIdxOneSignalInit_();
-    if (!ok || !window.OneSignal) {
-      showToast('알림 서버 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.');
-      return;
-    }
-    if (isIdxPushSubscribed_()) {
-      await window.OneSignal.User.PushSubscription.optOut();
-      localStorage.setItem('taerim_push_on', '0');
-      showToast('알림 수신이 일시 중지되었습니다.');
-    } else {
-      await window.OneSignal.Notifications.requestPermission();
-      if (Notification.permission === 'granted') {
-        await window.OneSignal.User.PushSubscription.optIn();
-        await syncIdxOneSignalTags_();
-        localStorage.setItem('taerim_push_on', '1');
-        showSuccessBurst_('알림 수신 설정 완료!', '공지·반려·긴급 소식을 휴대폰 알림으로 바로 받아보실 수 있어요');
-      } else {
-        showToast('알림 권한이 차단되어 있습니다. 휴대폰 브라우저 사이트 설정에서 알림을 허용해 주세요.');
-      }
-    }
-  } catch (e) {
-    showToast('알림 설정 중 오류가 발생했습니다. OneSignalSDKWorker.js 업로드 여부를 확인해 주세요.');
-  } finally {
-    _idxPushBusy = false;
-    renderIdxPushBanner_();
-  }
-}
-
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v9.5-urgent-push-mobile-fix -->
+<!-- taerim-hr-export-v9.7-email-only-clean -->

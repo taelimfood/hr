@@ -5813,12 +5813,256 @@
     align-items: center !important;
   }
 
-  /* 3) 푸시 알림 구독 버튼 상태 */
-  .adm-push-pill-on {
-    background: var(--green-soft) !important;
-    color: var(--green) !important;
-    border-color: #6EE7B7 !important;
+</style>
+
+<style id="taerim-v96-sitemgr-kpi-ux">
+  /* ==================== v9.6: 현장관리자(전 부서) + 50대 직관적 반장 KPI 카드 & 팝업 조치 ==================== */
+
+  /* 1) 현장관리자 / 다중부서 반장 전용 상단 대형 부서 변경 바 */
+  .ld-sm-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 100%);
+    border: 2px solid #60A5FA;
+    box-shadow: 0 8px 22px -10px rgba(1, 104, 183, 0.28);
   }
+  .ld-sm-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .ld-sm-ic {
+    width: 44px; height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #3B82F6, #4F46E5);
+    color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(59, 130, 246, 0.34);
+  }
+  .ld-sm-cur {
+    font-size: 16.5px;
+    font-weight: 900;
+    color: #0F172A;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .ld-sm-sub {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #475569;
+    margin-top: 2px;
+  }
+  .ld-sm-switch-btn {
+    border: none;
+    border-radius: 13px;
+    padding: 11px 16px;
+    background: linear-gradient(135deg, #2563EB, #4F46E5);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.36);
+    white-space: nowrap;
+  }
+  body.dark-mode .ld-sm-bar {
+    background: linear-gradient(135deg, #172554 0%, #1E1B4B 100%);
+    border-color: #38BDF8;
+  }
+  body.dark-mode .ld-sm-cur { color: #F8FAFC; }
+  body.dark-mode .ld-sm-sub { color: #CBD5E1; }
+  body.adm-layout-mobile .ld-sm-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  body.adm-layout-mobile .ld-sm-switch-btn {
+    justify-content: center;
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 14.5px;
+  }
+
+  /* 2) 50대 눈높이 직관적 반장 KPI 카드 */
+  .ld-kpi-card {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 16px 14px !important;
+    border: 1.5px solid var(--line) !important;
+    transition: transform 0.2s var(--spring), border-color 0.18s ease, box-shadow 0.2s ease;
+  }
+  .ld-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: #60A5FA !important;
+    box-shadow: 0 12px 24px -8px rgba(1, 104, 183, 0.18);
+  }
+  .ld-kpi-card.has-wait {
+    border: 2px solid #F59E0B !important;
+    background: linear-gradient(160deg, #FFFBEB 0%, #FFFFFF 100%) !important;
+    box-shadow: 0 10px 22px -8px rgba(217, 119, 6, 0.28);
+  }
+  .ld-kpi-card .kpi-lbl {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .ld-kpi-val-row {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    margin: 4px 0 4px;
+  }
+  .ld-kpi-unit {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+  }
+  .ld-kpi-desc {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  .ld-kpi-cta {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .ld-kpi-card.has-wait .ld-kpi-cta {
+    color: #C2410C;
+    border-top-color: #FDE68A;
+  }
+  body.dark-mode .ld-kpi-card.has-wait {
+    background: linear-gradient(160deg, #2D1F0D 0%, #111A2E 100%) !important;
+    border-color: #FBBF24 !important;
+  }
+  body.dark-mode .ld-kpi-card.has-wait .ld-kpi-cta { color: #FCD34D; }
+
+  /* 3) 반장 KPI 팝업 조치 카드 (큰 글씨 · 바로 확인/반려) */
+  .lkpi-card {
+    border: 1.5px solid var(--line-strong);
+    border-radius: 16px;
+    padding: 14px 15px;
+    background: var(--surface);
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+  .lkpi-card.is-wait {
+    border-left: 5px solid #F59E0B;
+    background: linear-gradient(160deg, #FFFDF7 0%, #FFFFFF 100%);
+  }
+  .lkpi-card.is-urg {
+    border-color: #FCA5A5;
+    border-left: 5px solid #DC2626;
+    background: linear-gradient(160deg, #FFF5F5 0%, #FFFFFF 100%);
+  }
+  .lkpi-who {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .lkpi-detail {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-2);
+    margin: 6px 0 4px;
+    line-height: 1.5;
+  }
+  .lkpi-sub {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .lkpi-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 11px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .lkpi-actions .btn {
+    min-height: 38px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  body.dark-mode .lkpi-card { background: #17233B; border-color: #2A3B58; }
+  body.dark-mode .lkpi-card.is-wait { background: #261F13; border-left-color: #FBBF24; }
+  body.dark-mode .lkpi-card.is-urg { background: #2D151B; border-left-color: #EF4444; }
+
+  /* 4) 대형 부서 선택 그리드 팝업 (현장관리자용) */
+  .ld-dp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    max-height: 58vh;
+    overflow-y: auto;
+    padding: 2px;
+  }
+  .ld-dp-btn {
+    border: 1.5px solid var(--line-strong);
+    border-radius: 15px;
+    padding: 13px 12px;
+    background: var(--surface);
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: transform 0.16s var(--spring), border-color 0.16s, background 0.16s;
+  }
+  .ld-dp-btn:hover { border-color: #3B82F6; background: #F0F7FF; transform: translateY(-1px); }
+  .ld-dp-btn.active {
+    border: 2px solid #2563EB;
+    background: linear-gradient(145deg, #EFF6FF, #FFFFFF);
+    box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.3);
+  }
+  .ld-dp-name { font-size: 15.5px; font-weight: 900; color: var(--ink); }
+  .ld-dp-meta { font-size: 12px; font-weight: 700; color: var(--ink-3); display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+  body.dark-mode .ld-dp-btn { background: #17233B; border-color: #2A3B58; }
+  body.dark-mode .ld-dp-btn.active { background: #1E3A8A; border-color: #60A5FA; }
+
+  /* 5) 반장 위생복 대리 신청 모달 내 긴급 토글 */
+  .ldu-urg-box {
+    border: 1.5px solid #FCA5A5;
+    border-radius: 14px;
+    padding: 11px 13px;
+    background: #FFF5F5;
+    cursor: pointer;
+  }
+  .ldu-urg-box.active {
+    border: 2px solid #DC2626;
+    background: #FEF2F2;
+    box-shadow: 0 6px 16px -6px rgba(220, 38, 38, 0.32);
+  }
+  body.dark-mode .ldu-urg-box { background: #2D151B; border-color: rgba(248, 113, 113, 0.5); }
 </style>
 
 </head>
@@ -5996,9 +6240,6 @@
         <button type="button" class="btn btn-sm tap tap-light" data-dark-btn="1" style="background:rgba(255,255,255,0.1); color:#fff;" onclick="toggleDarkMode()" data-tip="다크 모드 전환 · 야간·실내 눈부심 방지">
           <i data-lucide="moon"></i>
         </button>
-        <button type="button" class="btn btn-sm tap tap-light" id="ld-push-btn" style="background:rgba(99,102,241,0.34); color:#fff; border:1px solid rgba(165,180,252,0.45);" onclick="toggleAdmPushSubscribe_()" data-tip="긴급 위생복·반려 푸시 알림 수신 설정">
-          <i data-lucide="bell-ring"></i><span id="ld-push-txt">알림 받기</span>
-        </button>
         <button type="button" class="btn btn-sm tap tap-light" style="background:rgba(255,255,255,0.1); color:#fff;" onclick="syncFromServer(true)">
           <i data-lucide="refresh-cw"></i><span>새로고침</span>
         </button>
@@ -6039,8 +6280,11 @@
           <button type="button" class="glass-action-btn tap tap-light" onclick="openAdmMeal30Modal()" style="background:#EA580C; color:#FFFFFF; border-color:#FDBA74; box-shadow:0 6px 16px rgba(154,52,18,0.32); font-weight:800;">
             <i data-lucide="timer"></i><span>식사 30분 신청</span>
           </button>
+          <button type="button" class="glass-action-btn tap tap-light" onclick="openLeaderUniformModal_()" style="background:#0D9488; color:#FFFFFF; border-color:#5EEAD4; font-weight:800;">
+            <i data-lucide="shirt"></i><span>위생복 대리 신청</span>
+          </button>
           <button type="button" class="glass-action-btn tap tap-light" onclick="openProxyLeaveModal()">
-            <i data-lucide="phone-call"></i><span>1명 상세 등록</span>
+            <i data-lucide="phone-call"></i><span>연차 1명 등록</span>
           </button>
           <button type="button" class="glass-action-btn tap tap-light" onclick="approveAllLeader()">
             <i data-lucide="check-check"></i><span>미확인 일괄 확인</span>
@@ -6050,6 +6294,7 @@
       </div>
     </div>
 
+    <div id="ld-sm-bar-wrap" class="stagger-item" style="--st:0;"></div>
     <div id="ld-urgent-uni-wrap" class="stagger-item" style="--st:0;"></div>
     <div id="ld-rej-alarm-wrap" class="stagger-item" style="--st:0;"></div>
     <div id="ld-noon-alarm-wrap" class="stagger-item" style="--st:1;"></div>
@@ -6086,6 +6331,9 @@
           </button>
           <button type="button" class="btn btn-amber-soft btn-sm tap" onclick="openAdmMeal30Modal()">
             <i data-lucide="timer"></i><span>식사 30분 신청</span>
+          </button>
+          <button type="button" class="btn btn-sm tap tap-light" style="background:#0D9488; color:#fff;" onclick="openLeaderUniformModal_()">
+            <i data-lucide="shirt"></i><span>위생복 대리 신청</span>
           </button>
           <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openProxyLeaveModal()">
             <i data-lucide="phone-call"></i><span>연차 대리 등록</span>
@@ -6244,9 +6492,6 @@
       <div class="topbar-right">
         <button type="button" class="adm-vmode-btn tap" id="adm-vmode-btn" onclick="toggleAdmViewMode()" data-tip="모바일버전으로 전환 · 스마트폰 화면 최적화" aria-label="View Mode">
           <i data-lucide="smartphone" id="adm-vmode-ic"></i><span id="adm-vmode-txt">모바일버전</span>
-        </button>
-        <button type="button" class="adm-vmode-btn tap" id="adm-push-btn" onclick="toggleAdmPushSubscribe_()" data-tip="이 기기에서 긴급 위생복·공지 푸시 알림 받기">
-          <i data-lucide="bell-ring" id="adm-push-ic"></i><span id="adm-push-txt">알림 받기</span>
         </button>
         <button type="button" class="adm-dark-btn tap" data-dark-btn="1" onclick="toggleDarkMode()" data-tip="다크 모드 전환 · 야간·실내 눈부심 방지" aria-label="Dark Mode"><i data-lucide="moon"></i></button>
         <button type="button" class="bday-mini-pill tap" id="adm-bday-pill" style="display:none;" onclick="openBirthdayPopup(true)" data-tip="이번 달 생일자 명단 보기"></button>
@@ -7072,6 +7317,25 @@
             부서별 반장님을 등록하면 중간확인 및 대리신청 시 <b>반장(성명)</b>으로 기록되며 A4·PDF 출력물에도 표시됩니다. <b>반장이 등록되지 않은 부서는 인사총무팀이 반장 역할을 자동 대행</b>합니다. (부서당 복수 등록 가능)
           </p>
 
+          <!-- v9.6: 현장관리자 (전 부서 반장 권한 · 시스템설정 차단) -->
+          <div style="background:linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 100%); border:1.5px solid #93C5FD; border-radius:15px; padding:14px 16px; margin-bottom:16px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <div style="font-size:13.5px; font-weight:900; color:#1E40AF;">⭐ 현장관리자 임명 (전 부서 반장 권한 · 총괄 관리자 콘솔 접근 불가)</div>
+              <span class="badge b-purple" id="set-sm-cnt">0명 임명됨</span>
+            </div>
+            <p style="font-size:12px; color:var(--ink-2); margin-bottom:10px; line-height:1.5;">
+              임명된 <b>현장관리자</b>는 <b>인사총무팀 콘솔(시스템 설정·급여·엑셀)에는 들어올 수 없고</b>, <b>반장 확인함</b>에서 구매물류팀·생산본부·식당 등 <b>모든 부서/반을 자유롭게 전환</b>하며 근태·연차·위생복·식사30분을 대행 관리합니다. 결재 기록에는 <b>현장관리자(성명)</b>으로 남습니다.
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+              <select id="set-sm-emp" onchange="onSetSiteMgrEmpChange_()" style="flex:1; min-width:190px; background:var(--surface);"></select>
+              <input type="text" id="set-sm-custom" placeholder="직접 성명 입력" style="display:none; width:160px; background:var(--surface);">
+              <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="addSiteManager_()">
+                <i data-lucide="shield-plus"></i><span>현장관리자 임명</span>
+              </button>
+            </div>
+            <div id="set-sm-chips" class="chip-row"></div>
+          </div>
+
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px;" class="form-grid-2">
             <div style="background:var(--surface-sub); border:1px solid var(--line); border-radius:14px; padding:14px;">
               <div style="font-size:13px; font-weight:800; color:var(--ink); margin-bottom:10px;">① 반장 실명 등록</div>
@@ -7184,37 +7448,26 @@
         </div>
 
 
-        <!-- v9.5: Urgent Uniform Multi-Email & PWA Push (OneSignal) Settings -->
+        <!-- v9.7: Urgent Uniform Multi-Email Alert Settings (Email Only) -->
         <div class="card" id="set-alert-card" style="border:1.5px solid #FCA5A5; background:linear-gradient(155deg, rgba(255,245,245,0.95) 0%, rgba(255,255,255,0.97) 100%);">
           <div class="card-head" style="margin-bottom:10px;">
-            <div class="card-title"><i data-lucide="bell-ring" style="color:var(--red);"></i><span>🚨 긴급 위생복 · 공지 알림 설정 (다중 이메일 + 웹앱 푸시)</span><span class="badge b-red" id="set-push-status-badge">미연결</span></div>
+            <div class="card-title"><i data-lucide="mail" style="color:var(--red);"></i><span>🚨 긴급 위생복 이메일 알림 설정</span><span class="badge b-amber" id="set-email-status-badge">미설정</span></div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-xs tap tap-light" id="set-push-sub-btn" onclick="toggleAdmPushSubscribe_()">
-                <i data-lucide="bell-ring"></i><span id="set-push-sub-txt">이 기기 푸시 알림 켜기</span>
-              </button>
               <button type="button" class="btn btn-soft btn-xs tap" onclick="testUrgentAlerts_()">
-                <i data-lucide="send"></i><span>테스트 알림 발송</span>
-              </button>
-              <button type="button" class="btn btn-outline btn-xs tap" onclick="copyAppsScriptAlertSnippet_()">
-                <i data-lucide="code-2"></i><span>Apps Script 코드 복사</span>
+                <i data-lucide="send"></i><span>테스트 메일 발송</span>
               </button>
             </div>
           </div>
           <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:14px; line-height:1.55;">
-            직원이 위생복 신청 시 <b>[🚨 긴급 지급 요청]</b>을 켜고 제출하면 아래 등록된 <b>여러 이메일(네이버·지메일 동시 수신)</b>과 <b>관리자 휴대폰 웹앱 푸시(OneSignal 무료 연동)</b>로 1~3초 내 즉시 알림이 발송됩니다.
+            직원이 위생복 신청 시 <b>[🚨 긴급 지급 요청]</b>을 켜고 제출하면 아래 등록된 <b>이메일(네이버·지메일 여러 명 동시 수신 가능)</b>로 즉시 알림 메일이 발송됩니다.
           </p>
 
-          <div class="form-grid-2" style="margin-bottom:12px;">
-            <div style="background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px;">
-              <div style="font-size:13px; font-weight:800; color:var(--ink);">① 다중 이메일 · 긴급 문자 수신 설정</div>
-              <div class="field">
-                <label>알림 받을 이메일 (쉼표로 여러 명 등록 가능 · 네이버/지메일)</label>
-                <input type="text" id="set-urgent-emails" placeholder="예: hr1@naver.com, hr2@gmail.com">
-              </div>
-              <div class="field">
-                <label>인사총무팀 긴급 문자(SMS) 수신 연락처 (선택)</label>
-                <input type="text" id="set-urgent-phone" placeholder="예: 010-1234-5678 (직원 긴급신청 후 1탭 문자 연동)">
-              </div>
+          <div style="background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px; margin-bottom:12px;">
+            <div class="field">
+              <label>알림 받을 이메일 (여러 명이면 쉼표로 구분 · 네이버/지메일 모두 지원)</label>
+              <input type="text" id="set-urgent-emails" placeholder="예: hr1@naver.com, hr2@gmail.com">
+            </div>
+            <div style="display:flex; gap:16px; flex-wrap:wrap; padding-top:2px;">
               <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--ink-2); cursor:pointer;">
                 <input type="checkbox" id="set-email-on-urgent" checked style="width:16px; height:16px; accent-color:var(--red);">
                 <span>🚨 긴급 위생복 접수 시 즉시 이메일 발송</span>
@@ -7224,25 +7477,10 @@
                 <span>일반 위생복 접수 시에도 이메일 발송</span>
               </label>
             </div>
-
-            <div style="background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px;">
-              <div style="font-size:13px; font-weight:800; color:var(--ink);">② 웹앱 자체 푸시 알림 (OneSignal 무료 연동)</div>
-              <div class="field">
-                <label>OneSignal App ID (직원·관리자 기기 알림 구독용)</label>
-                <input type="text" id="set-os-appid" placeholder="예: 12345678-abcd-efgh-ijkl-1234567890ab">
-              </div>
-              <div class="field">
-                <label>OneSignal REST API Key (Apps Script 서버 자동 발송용)</label>
-                <input type="password" id="set-os-restkey" placeholder="os_v2_app_... (시트 설정 탭에 안전 저장)">
-              </div>
-              <div style="font-size:11.5px; color:var(--ink-3); line-height:1.5;">
-                ※ GitHub 저장소 루트에 함께 드린 <code>OneSignalSDKWorker.js</code> 파일을 올리고 App ID를 저장하면, <b>[이 기기 푸시 알림 켜기]</b> 클릭 한 번으로 휴대폰 상단바 푸시가 자동 연결됩니다.
-              </div>
-            </div>
           </div>
 
           <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="saveUrgentAlertSettings_()">
-            <i data-lucide="save"></i><span>긴급 이메일 · 푸시 알림 설정 저장</span>
+            <i data-lucide="save"></i><span>이메일 알림 설정 저장</span>
           </button>
         </div>
 
@@ -8766,6 +9004,105 @@
   </div>
 </div>
 
+
+<!-- ==================== v9.6: LEADER KPI ACTION POPUP (50대 직관적 바로 조치) ==================== -->
+<div class="modal-mask" id="modal-ld-kpi-list" style="z-index:520;" onclick="if(event.target===this) closeModal('modal-ld-kpi-list')">
+  <div class="modal-box" style="max-width:600px;">
+    <div class="modal-head" style="margin-bottom:8px;">
+      <div class="modal-title" id="lkpi-modal-title" style="font-size:18px; display:flex; align-items:center; gap:8px;">신청서 상세 확인</div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-ld-kpi-list')"><i data-lucide="x"></i></button>
+    </div>
+    <div id="lkpi-modal-desc" style="padding:10px 13px; border-radius:12px; background:var(--primary-soft); color:var(--primary-dark); font-size:13px; font-weight:700; line-height:1.5; margin-bottom:12px;"></div>
+    <div id="lkpi-bulk-bar" style="display:none; margin-bottom:12px;">
+      <button type="button" class="btn btn-green btn-full tap tap-light" id="lkpi-bulk-btn" style="font-size:14.5px; padding:12px;" onclick="approveAllFromKpiModal_()">
+        <i data-lucide="check-check"></i><span id="lkpi-bulk-txt">대기 중인 건 한 번에 모두 확인 완료</span>
+      </button>
+    </div>
+    <div id="lkpi-modal-list" style="max-height:56vh; overflow-y:auto; padding-right:2px;"></div>
+    <div style="display:flex; gap:8px; margin-top:14px;">
+      <button type="button" class="btn btn-outline tap" style="flex:1;" onclick="goLeaderReqFromKpiModal_()">아래 목록에서 보기</button>
+      <button type="button" class="btn btn-navy tap tap-light" style="flex:1;" onclick="closeModal('modal-ld-kpi-list')">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v9.6: SITE MANAGER BIG DEPT PICKER MODAL ==================== -->
+<div class="modal-mask" id="modal-ld-dept-picker" style="z-index:525;" onclick="if(event.target===this) closeModal('modal-ld-dept-picker')">
+  <div class="modal-box" style="max-width:560px;">
+    <div class="modal-head" style="margin-bottom:8px;">
+      <div class="modal-title" style="font-size:18px; display:flex; align-items:center; gap:8px;">
+        <span>🔄 관리할 부서 / 반 선택</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-ld-dept-picker')"><i data-lucide="x"></i></button>
+    </div>
+    <div id="ld-dp-sub" style="font-size:13px; color:var(--ink-2); font-weight:700; margin-bottom:10px; line-height:1.5;">
+      관리할 부서(반)를 누르면 해당 부서의 <b>출퇴근 · 신청 확인 · 연차/위생복/식사30분 대리신청</b> 화면으로 바로 전환됩니다.
+    </div>
+    <input type="text" id="ld-dp-search" placeholder="부서 이름 검색 (예: 구매, 생산, 식당, 냉동)" oninput="renderLeaderDeptPickerGrid_()" style="margin-bottom:10px; font-size:14px; padding:10px 13px;">
+    <div id="ld-dp-grid" class="ld-dp-grid"></div>
+  </div>
+</div>
+
+<!-- ==================== v9.6: LEADER / SITE MANAGER UNIFORM PROXY MODAL ==================== -->
+<div class="modal-mask" id="modal-ld-uniform" style="z-index:522;" onclick="if(event.target===this) closeModal('modal-ld-uniform')">
+  <div class="modal-box" style="max-width:560px;">
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" id="ldu-title" style="display:flex; align-items:center; gap:7px;">
+        <i data-lucide="shirt" style="width:19px;height:19px;color:#0D9488;"></i>
+        <span>위생복 대리 신청</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-ld-uniform')"><i data-lucide="x"></i></button>
+    </div>
+    <div id="ldu-banner" style="padding:10px 13px; border-radius:11px; background:var(--teal-soft); color:var(--teal); font-size:12.5px; font-weight:700; margin-bottom:12px;"></div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="form-grid-2">
+        <div class="field">
+          <label>대상 부서 / 반</label>
+          <select id="ldu-dept" onchange="onLduDeptChange_()"></select>
+        </div>
+        <div class="field">
+          <label>신청 대상 직원 *</label>
+          <select id="ldu-emp"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+          <label style="margin:0;">품목 · 사이즈 · 수량 *</label>
+          <button type="button" class="btn btn-soft btn-xs tap" onclick="addLduItemRow_()">+ 품목 추가</button>
+        </div>
+        <div id="ldu-items-box"></div>
+      </div>
+
+      <!-- 긴급 지급 토글 -->
+      <div class="ldu-urg-box tap" id="ldu-urg-box" onclick="toggleLduUrgent_()">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div>
+            <div style="font-size:13.5px; font-weight:900; color:#DC2626;">🚨 긴급 지급 요청 (장화 구멍·위생복 파손 즉시 필요)</div>
+            <div style="font-size:11.5px; font-weight:700; color:var(--ink-2); margin-top:2px;">켜면 접수 즉시 인사총무팀에 이메일 알림이 발송됩니다</div>
+          </div>
+          <input type="checkbox" id="ldu-urg-chk" style="width:20px; height:20px; accent-color:#DC2626; pointer-events:none;">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>신청 사유</label>
+        <div class="chip-row" style="margin-bottom:4px;">
+          <button type="button" class="chip tap" onclick="document.getElementById('ldu-reason').value='장화 구멍·누수(즉시교체)'">장화 구멍·누수</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('ldu-reason').value='노후·훼손 교체'">노후·교체</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('ldu-reason').value='신규입사 지급'">신규입사</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('ldu-reason').value='사이즈 변경'">사이즈 변경</button>
+        </div>
+        <input type="text" id="ldu-reason" value="노후·훼손 교체" placeholder="사유 입력">
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full tap tap-light" id="btn-submit-ldu" style="background:#0D9488;" onclick="submitLeaderUniform_()">
+        위생복 대리 신청 완료 (반장 확인 자동 반영)
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== v7.4: REQUEST REJECTION MODAL ==================== -->
 <div class="modal-mask" id="modal-reject" style="z-index:530;" onclick="if(event.target===this) closeModal('modal-reject')">
   <div class="modal-box" style="max-width:460px;">
@@ -9600,14 +9937,12 @@ function parseCfg(raw) {
   ['sizesTop','sizesBot','sizesMbot','sizesBoots','sizesCap'].forEach(k => { if (raw[k]) c[k]=String(raw[k]).split(',').map(s=>s.trim()).filter(Boolean); });
   if (raw.deptPins) { try { c.deptPins = typeof raw.deptPins === 'string' ? JSON.parse(raw.deptPins) : raw.deptPins; } catch(e){} }
   if (raw.deptLeaders) { try { c.deptLeaders = typeof raw.deptLeaders === 'string' ? JSON.parse(raw.deptLeaders) : raw.deptLeaders; } catch(e){} }
+  if (raw.siteManagers !== undefined && raw.siteManagers !== '') { try { const sm = typeof raw.siteManagers === 'string' ? JSON.parse(raw.siteManagers) : raw.siteManagers; c.siteManagers = Array.isArray(sm) ? sm.map(s=>String(s||'').trim()).filter(Boolean) : String(sm).split(',').map(s=>s.trim()).filter(Boolean); } catch(e){ c.siteManagers = []; } }
   if (raw.adminPin) c.adminPin = String(raw.adminPin).trim();
   if (raw.archiveSheetUrl !== undefined) c.archiveSheetUrl = String(raw.archiveSheetUrl || '').trim();
   if (raw.urgentAlertEmails !== undefined) c.urgentAlertEmails = String(raw.urgentAlertEmails || '').trim();
-  if (raw.urgentAlertPhone !== undefined) c.urgentAlertPhone = String(raw.urgentAlertPhone || '').trim();
   if (raw.emailOnUrgent !== undefined) c.emailOnUrgent = String(raw.emailOnUrgent) !== 'false' && raw.emailOnUrgent !== false;
   if (raw.emailOnAllUni !== undefined) c.emailOnAllUni = String(raw.emailOnAllUni) === 'true' || raw.emailOnAllUni === true;
-  if (raw.oneSignalAppId !== undefined) c.oneSignalAppId = String(raw.oneSignalAppId || '').trim();
-  if (raw.oneSignalRestKey !== undefined) c.oneSignalRestKey = String(raw.oneSignalRestKey || '').trim();
   if (raw.holidays) {
     try {
       const parsed = typeof raw.holidays === 'string' ? JSON.parse(raw.holidays) : raw.holidays;
@@ -10051,7 +10386,19 @@ function hasDeptLeader(dept) {
   return getDeptLeaders(dept).length > 0;
 }
 
+function getSiteManagers() {
+  const raw = (app.data.config && app.data.config.siteManagers) || [];
+  if (Array.isArray(raw)) return raw.map(s => String(s || '').trim()).filter(Boolean);
+  return String(raw).split(',').map(s => s.trim()).filter(Boolean);
+}
+
+function isSiteManagerName_(name) {
+  const nm = String(name || '').trim();
+  return Boolean(nm && getSiteManagers().includes(nm));
+}
+
 function getLeaderDeptsForEmp(empName) {
+  if (isSiteManagerName_(empName)) return getAllDepts();
   const map = (app.data.config && app.data.config.deptLeaders) || {};
   const res = [];
   Object.keys(map).forEach(dept => {
@@ -10063,7 +10410,8 @@ function getLeaderDeptsForEmp(empName) {
 function formatLeaderTag(name) {
   const s = String(name || '').trim();
   if (!s) return '반장';
-  if (s.startsWith('반장(') || s.startsWith('인사총무팀')) return s;
+  if (s.startsWith('반장(') || s.startsWith('현장관리자(') || s.startsWith('인사총무팀')) return s;
+  if (isSiteManagerName_(s)) return `현장관리자(${s})`;
   return `반장(${s})`;
 }
 
@@ -10184,7 +10532,11 @@ function onGateLeaderDeptChange() {
   const loginBtn = document.getElementById('gate-leader-login-btn');
 
   nameWrap.style.display = 'flex';
+  const sms = getSiteManagers();
   const opts = leaders.map(nm => `<option value="${esc(nm)}">반장(${esc(nm)})</option>`);
+  sms.forEach(nm => {
+    if (!leaders.includes(nm)) opts.push(`<option value="${esc(nm)}">⭐ 현장관리자(${esc(nm)}) · 전 부서</option>`);
+  });
   opts.push(`<option value="인사총무팀(총괄관리자)">인사총무팀 (총괄관리자 · 전체부서)</option>`);
   nameSel.innerHTML = opts.join('');
   noneBox.style.display = 'none';
@@ -10747,8 +11099,12 @@ function tryPortalHandoff_() {
     renderLeaderConsole();
     playStagger('leader-stagger');
     setTimeout(() => {
-      if (!maybeShowLeaderRejAlertOnLogin_()) openBirthdayPopup(false);
-    }, 420);
+      if (isSiteManagerName_(handoff.name)) {
+        openLeaderDeptPickerModal_();
+      } else if (!maybeShowLeaderRejAlertOnLogin_()) {
+        openBirthdayPopup(false);
+      }
+    }, 360);
     return true;
   }
   return false;
@@ -11336,9 +11692,9 @@ function renderLeaderConsole() {
   updateBirthdayPills_();
   updateLdNavBtns_();
   const dept = app.leaderDept;
+  const availDepts = (app.leaderName === '인사총무팀(총괄관리자)' || isSiteManagerName_(app.leaderName)) ? getAllDepts() : getLeaderDeptsForEmp(app.leaderName);
   const swEl = document.getElementById('ld-dept-switcher');
   if (swEl) {
-    const availDepts = (app.leaderName === '인사총무팀(총괄관리자)') ? getAllDepts() : getLeaderDeptsForEmp(app.leaderName);
     if (availDepts.length > 1) {
       swEl.style.display = 'inline-block';
       swEl.innerHTML = availDepts.map(d => `<option value="${esc(d)}" ${d===dept?'selected':''}>${esc(d)}</option>`).join('');
@@ -11346,6 +11702,8 @@ function renderLeaderConsole() {
       swEl.style.display = 'none';
     }
   }
+  const deptEmpCnt = (app.data.employees || []).filter(e => e[2] === dept).length;
+  renderLeaderSiteMgrBar_(dept, deptEmpCnt, availDepts);
   const list = app.data.requests.filter(r => r.dept === dept && r.kind !== 'CERT');
   const fixList = (app.data.attFixes || []).filter(f => f.dept === dept);
   const waitLeader = list.filter(r => !r.leaderOk && !r.adminOk && !r.rejected).length + fixList.filter(f => !f.leaderOk && !f.adminOk && !f.rejected).length;
@@ -11371,7 +11729,6 @@ function renderLeaderConsole() {
   if (ldMs) ldMs.textContent = `확인 대기 ${waitLeader}건 · 총무 선처리 ${preDone}건 · 완료 ${allDone}건`;
 
   renderUrgentUniformBanners_();
-  updateAdmPushUi_();
   const ldRejItems = getLeaderDeptRejectedItems_(dept);
   const ldRejEl = document.getElementById('ld-rej-alarm-wrap');
   if (ldRejEl) {
@@ -11405,14 +11762,57 @@ function renderLeaderConsole() {
   }
   const ldNoonEl = document.getElementById('ld-noon-alarm-wrap');
   if (ldNoonEl) ldNoonEl.innerHTML = buildNoonAlarmBannerHTML(computeUnexcusedNoonCheck(dept, 3), true);
+  const totalAllReq = list.length + fixList.length;
+  const lvOnlyCnt = list.filter(r => r.kind === 'LEAVE').length;
+  const uniOnlyCnt = list.filter(r => r.kind === 'UNIFORM').length;
+  const fixOnlyCnt = fixList.length;
+  const allBreakdownParts = [];
+  if (lvOnlyCnt) allBreakdownParts.push(`연차 ${lvOnlyCnt}`);
+  if (uniOnlyCnt) allBreakdownParts.push(`위생복 ${uniOnlyCnt}`);
+  if (fixOnlyCnt) allBreakdownParts.push(`출퇴근정정 ${fixOnlyCnt}`);
+  const allBreakdownTxt = allBreakdownParts.length ? allBreakdownParts.join(' · ') : '접수된 신청서 없음';
+
+  const moodSubEl = document.getElementById('ld-mood-sub');
+  if (moodSubEl) {
+    moodSubEl.innerHTML = `<b>[${esc(dept)}]</b> 소속 인원 <b>${deptEmpCnt}명</b> · 지금 확인할 신청서 <b>${waitLeader}건</b>`;
+  }
+
   const ldKpiEl = document.getElementById('ld-kpis');
   ldKpiEl.innerHTML = `
-    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">우리 반 전체</span><span class="kpi-ic sq-blue"><i data-lucide="inbox"></i></span></div><div class="kpi-val" data-count="${list.length}" data-dec="0">${list.length}</div></div>
-    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">반장 확인 대기</span><span class="kpi-ic sq-amber"><i data-lucide="clock"></i></span></div><div class="kpi-val" style="color:${waitLeader>0?'var(--amber)':'var(--ink)'};" data-count="${waitLeader}" data-dec="0">${waitLeader}</div></div>
-    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">총무 선처리(확인필요)</span><span class="kpi-ic sq-purple"><i data-lucide="zap"></i></span></div><div class="kpi-val" style="color:var(--purple);" data-count="${preDone}" data-dec="0">${preDone}</div></div>
-    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">최종 완료</span><span class="kpi-ic sq-green"><i data-lucide="check-circle-2"></i></span></div><div class="kpi-val" style="color:var(--green);" data-count="${allDone}" data-dec="0">${allDone}</div></div>
+    <div class="kpi-card clickable ld-kpi-card tap" onclick="openLeaderKpiModal_('ALL')">
+      <div>
+        <div class="kpi-top"><span class="kpi-lbl">접수된 신청서 전체</span><span class="kpi-ic sq-blue"><i data-lucide="inbox"></i></span></div>
+        <div class="ld-kpi-val-row"><span class="kpi-val" data-count="${totalAllReq}" data-dec="0">${totalAllReq}</span><span class="ld-kpi-unit">건</span></div>
+        <div class="ld-kpi-desc">${esc(allBreakdownTxt)}</div>
+      </div>
+      <div class="ld-kpi-cta"><span>눌러서 전체 보기</span><span>›</span></div>
+    </div>
+    <div class="kpi-card clickable ld-kpi-card tap ${waitLeader > 0 ? 'has-wait' : ''}" onclick="openLeaderKpiModal_('WAIT')">
+      <div>
+        <div class="kpi-top"><span class="kpi-lbl">지금 확인할 신청</span><span class="kpi-ic sq-amber"><i data-lucide="clock"></i></span></div>
+        <div class="ld-kpi-val-row"><span class="kpi-val" style="color:${waitLeader>0?'#C2410C':'var(--ink)'};" data-count="${waitLeader}" data-dec="0">${waitLeader}</span><span class="ld-kpi-unit">건</span></div>
+        <div class="ld-kpi-desc">${waitLeader > 0 ? '확인 후 승인·반려가 필요합니다' : '확인할 신청서가 없습니다 ✓'}</div>
+      </div>
+      <div class="ld-kpi-cta"><span>${waitLeader > 0 ? '눌러서 바로 확인·승인' : '내역 확인'}</span><span>›</span></div>
+    </div>
+    <div class="kpi-card clickable ld-kpi-card tap" onclick="openLeaderKpiModal_('PREDONE')">
+      <div>
+        <div class="kpi-top"><span class="kpi-lbl">총무팀 먼저 처리함</span><span class="kpi-ic sq-purple"><i data-lucide="zap"></i></span></div>
+        <div class="ld-kpi-val-row"><span class="kpi-val" style="color:var(--purple);" data-count="${preDone}" data-dec="0">${preDone}</span><span class="ld-kpi-unit">건</span></div>
+        <div class="ld-kpi-desc">${preDone > 0 ? '총무 선처리 · 내용 확인 필요' : '총무 선처리 건 없음'}</div>
+      </div>
+      <div class="ld-kpi-cta" style="color:var(--purple);"><span>눌러서 내용 확인</span><span>›</span></div>
+    </div>
+    <div class="kpi-card clickable ld-kpi-card tap" onclick="openLeaderKpiModal_('DONE')">
+      <div>
+        <div class="kpi-top"><span class="kpi-lbl">처리 완료된 신청</span><span class="kpi-ic sq-green"><i data-lucide="check-circle-2"></i></span></div>
+        <div class="ld-kpi-val-row"><span class="kpi-val" style="color:var(--green);" data-count="${allDone}" data-dec="0">${allDone}</span><span class="ld-kpi-unit">건</span></div>
+        <div class="ld-kpi-desc">최종 승인·지급 완료된 신청서</div>
+      </div>
+      <div class="ld-kpi-cta" style="color:var(--green);"><span>눌러서 완료 내역</span><span>›</span></div>
+    </div>
   `;
-  animateCountUps_(ldKpiEl, 'ld', `${app.leaderDept}|${list.length}|${waitLeader}|${preDone}|${allDone}`);
+  animateCountUps_(ldKpiEl, 'ld', `${app.leaderDept}|${totalAllReq}|${waitLeader}|${preDone}|${allDone}`);
 
   // Team Attendance & Weekly Overtime Risk (Team Leader's own dept only)
   const an = computeFactoryAnalytics();
@@ -13828,7 +14228,6 @@ function renderOverview() {
       : '';
   }
   renderUrgentUniformBanners_();
-  updateAdmPushUi_();
   const ovNoonEl = document.getElementById('ov-noon-alarm-wrap');
   if (ovNoonEl) ovNoonEl.innerHTML = buildNoonAlarmBannerHTML(computeUnexcusedNoonCheck('ALL', 3), false);
   const ovRaEl = document.getElementById('ov-roster-audit-wrap');
@@ -14436,6 +14835,7 @@ function confirmRejectAction_() {
   }
   closeModal('modal-reject');
   renderCurrentShell();
+  if (document.getElementById('modal-ld-kpi-list')?.classList.contains('open')) renderLeaderKpiModalBody_();
   showToast('반려 처리되었습니다.');
 }
 
@@ -17172,6 +17572,7 @@ function renderSettingsPanel() {
   const c = app.data.config;
   renderTrDateVisSettings_();
   renderUrgentAlertSettings_();
+  renderSiteManagersSettings_();
   document.getElementById('set-api-url').value = app.apiUrl || '';
   document.getElementById('set-admin-pin').value = c.adminPin || '0000';
   document.getElementById('set-year').value = c.year;
@@ -24881,12 +25282,7 @@ function sendRejSmsFromEdit_() {
   sendRejFollowupSms_(st.id, st.kind);
 }
 
-// ==================== v9.5: URGENT UNIFORM BANNERS + MULTI-EMAIL & ONESIGNAL PUSH SETTINGS ====================
-let _admOsLoaded = false;
-let _admOsReady = false;
-let _admOsInitAppId = '';
-let _admPushBusy = false;
-
+// ==================== v9.7: URGENT UNIFORM BANNERS + MULTI-EMAIL ALERT SETTINGS (EMAIL ONLY) ====================
 function isUrgentReqAdm_(r) {
   return Boolean(r && (r.urgent || String(r.reason || '').includes('[긴급]')));
 }
@@ -24951,30 +25347,35 @@ function renderUrgentUniformBanners_() {
   }
 }
 
+function updateEmailAlertBadge_() {
+  const emails = String((app.data && app.data.config && app.data.config.urgentAlertEmails) || '').trim();
+  const badge = document.getElementById('set-email-status-badge');
+  if (!badge) return;
+  if (emails) {
+    const cnt = emails.split(',').map(s => s.trim()).filter(Boolean).length;
+    badge.className = 'badge b-green';
+    badge.textContent = `이메일 ${cnt}곳 연결됨`;
+  } else {
+    badge.className = 'badge b-amber';
+    badge.textContent = '미설정';
+  }
+}
+
 function renderUrgentAlertSettings_() {
   const c = (app.data && app.data.config) || {};
   const em = document.getElementById('set-urgent-emails');
-  const ph = document.getElementById('set-urgent-phone');
   const eu = document.getElementById('set-email-on-urgent');
   const ea = document.getElementById('set-email-on-all-uni');
-  const oa = document.getElementById('set-os-appid');
-  const ok = document.getElementById('set-os-restkey');
   if (em) em.value = c.urgentAlertEmails || '';
-  if (ph) ph.value = c.urgentAlertPhone || '';
   if (eu) eu.checked = (c.emailOnUrgent !== false);
   if (ea) ea.checked = Boolean(c.emailOnAllUni);
-  if (oa) oa.value = c.oneSignalAppId || '';
-  if (ok) ok.value = c.oneSignalRestKey || '';
-  updateAdmPushUi_();
+  updateEmailAlertBadge_();
 }
 
 function saveUrgentAlertSettings_() {
   const emails = (document.getElementById('set-urgent-emails')?.value || '').trim();
-  const phone = (document.getElementById('set-urgent-phone')?.value || '').trim();
   const emailOnUrgent = Boolean(document.getElementById('set-email-on-urgent')?.checked);
   const emailOnAllUni = Boolean(document.getElementById('set-email-on-all-uni')?.checked);
-  const osAppId = (document.getElementById('set-os-appid')?.value || '').trim();
-  const osRestKey = (document.getElementById('set-os-restkey')?.value || '').trim();
 
   if (emails) {
     const list = emails.split(',').map(s => s.trim()).filter(Boolean);
@@ -24984,255 +25385,506 @@ function saveUrgentAlertSettings_() {
 
   Object.assign(app.data.config, {
     urgentAlertEmails: emails,
-    urgentAlertPhone: phone,
     emailOnUrgent,
-    emailOnAllUni,
-    oneSignalAppId: osAppId,
-    oneSignalRestKey: osRestKey
+    emailOnAllUni
   });
   postToServer({
     action: 'SAVE_CONFIG',
     config: {
       urgentAlertEmails: emails,
-      urgentAlertPhone: phone,
       emailOnUrgent: String(emailOnUrgent),
       emailOnAllUni: String(emailOnAllUni),
-      oneSignalAppId: osAppId,
-      oneSignalRestKey: osRestKey
+      oneSignalAppId: '',
+      oneSignalRestKey: ''
     }
   });
-  if (osAppId) ensureAdmOneSignalInit_().then(() => updateAdmPushUi_());
-  else updateAdmPushUi_();
-  showSuccessBurst_('알림 설정 저장 완료!', emails ? `수신 메일 ${emails.split(',').filter(s=>s.trim()).length}곳 반영됨` : '시트 설정에 반영되었습니다');
-}
-
-function getAdmOneSignalAppId_() {
-  return String((app.data && app.data.config && app.data.config.oneSignalAppId) || '').trim();
-}
-
-function isAdmPushSubscribed_() {
-  try {
-    if (window.OneSignal && window.OneSignal.User && window.OneSignal.User.PushSubscription) {
-      return Boolean(window.OneSignal.User.PushSubscription.optedIn && Notification.permission === 'granted');
-    }
-  } catch (e) {}
-  return (typeof Notification !== 'undefined' && Notification.permission === 'granted' && localStorage.getItem('taerim_adm_push_on') === '1');
-}
-
-function ensureAdmOneSignalInit_() {
-  const appId = getAdmOneSignalAppId_();
-  if (!appId) return Promise.resolve(false);
-  if (_admOsReady && _admOsInitAppId === appId) return Promise.resolve(true);
-  return new Promise(resolve => {
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    const doInit = () => {
-      window.OneSignalDeferred.push(async function(OneSignal) {
-        try {
-          if (!_admOsReady || _admOsInitAppId !== appId) {
-            await OneSignal.init({
-              appId: appId,
-              notifyButton: { enable: false },
-              allowLocalhostAsSecureOrigin: true
-            });
-            _admOsReady = true;
-            _admOsInitAppId = appId;
-            try {
-              OneSignal.User.PushSubscription.addEventListener('change', () => updateAdmPushUi_());
-            } catch (e) {}
-          }
-          await syncAdmOneSignalTags_();
-          resolve(true);
-        } catch (err) {
-          resolve(false);
-        }
-      });
-    };
-    if (!_admOsLoaded) {
-      _admOsLoaded = true;
-      const s = document.createElement('script');
-      s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
-      s.defer = true;
-      s.onload = doInit;
-      s.onerror = () => resolve(false);
-      document.head.appendChild(s);
-    } else {
-      doInit();
-    }
-  });
-}
-
-async function syncAdmOneSignalTags_() {
-  if (!_admOsReady || !window.OneSignal || !window.OneSignal.User) return;
-  try {
-    const tags = {
-      role: app.role === 'leader' ? 'leader' : 'hr',
-      name: app.role === 'leader' ? (app.leaderName || '반장') : '인사총무팀',
-      dept: app.role === 'leader' ? (app.leaderDept || '') : '인사총무팀'
-    };
-    if (window.OneSignal.User.addTags) await window.OneSignal.User.addTags(tags);
-  } catch (e) {}
-}
-
-function updateAdmPushUi_() {
-  const appId = getAdmOneSignalAppId_();
-  const emails = String((app.data && app.data.config && app.data.config.urgentAlertEmails) || '').trim();
-  const on = isAdmPushSubscribed_();
-  if (appId && !_admOsReady) ensureAdmOneSignalInit_().then(() => updateAdmPushUi_());
-
-  const badge = document.getElementById('set-push-status-badge');
-  if (badge) {
-    if (on && emails) { badge.className = 'badge b-green'; badge.textContent = '이메일 + 푸시 활성'; }
-    else if (on) { badge.className = 'badge b-green'; badge.textContent = '푸시 수신 중'; }
-    else if (emails) { badge.className = 'badge b-blue'; badge.textContent = '이메일 활성'; }
-    else { badge.className = 'badge b-amber'; badge.textContent = '미설정'; }
-  }
-  const setTxt = document.getElementById('set-push-sub-txt');
-  if (setTxt) setTxt.textContent = _admPushBusy ? '알림 연결 확인 중...' : (on ? '푸시 수신 중 ✓ (끄기)' : '이 기기 푸시 알림 켜기');
-
-  const admBtn = document.getElementById('adm-push-btn');
-  const admTxt = document.getElementById('adm-push-txt');
-  if (admBtn) admBtn.classList.toggle('adm-push-pill-on', on);
-  if (admTxt) admTxt.textContent = _admPushBusy ? '연결중...' : (on ? '알림 켜짐' : '알림 받기');
-
-  const ldTxt = document.getElementById('ld-push-txt');
-  if (ldTxt) ldTxt.textContent = _admPushBusy ? '연결중...' : (on ? '알림 켜짐' : '알림 받기');
-}
-
-async function toggleAdmPushSubscribe_() {
-  if (_admPushBusy) return;
-  const appId = getAdmOneSignalAppId_();
-  if (!appId) {
-    showToast('먼저 [시스템 설정 → 긴급 알림 설정]에서 OneSignal App ID를 입력·저장해 주세요.');
-    if (app.role === 'admin') openPanel('panel-settings');
-    return;
-  }
-  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if (isIOS && !isStandalone) {
-    showToast('아이폰은 Safari [공유 → 홈 화면에 추가]로 설치한 앱에서 알림을 켤 수 있습니다.');
-    return;
-  }
-  if (typeof Notification === 'undefined') {
-    showToast('현재 브라우저에서는 웹 푸시 알림을 지원하지 않습니다.');
-    return;
-  }
-  _admPushBusy = true;
-  updateAdmPushUi_();
-  try {
-    const ok = await ensureAdmOneSignalInit_();
-    if (!ok || !window.OneSignal) {
-      showToast('푸시 서버 연결 실패 — App ID와 OneSignalSDKWorker.js 파일을 확인해 주세요.');
-      return;
-    }
-    if (isAdmPushSubscribed_()) {
-      await window.OneSignal.User.PushSubscription.optOut();
-      localStorage.setItem('taerim_adm_push_on', '0');
-      showToast('이 기기의 푸시 알림 수신을 껐습니다.');
-    } else {
-      await window.OneSignal.Notifications.requestPermission();
-      if (Notification.permission === 'granted') {
-        await window.OneSignal.User.PushSubscription.optIn();
-        await syncAdmOneSignalTags_();
-        localStorage.setItem('taerim_adm_push_on', '1');
-        showSuccessBurst_('관리자 긴급 푸시 연결 완료!', '이제 긴급 위생복 신청 시 이 휴대폰으로 바로 알림이 울립니다');
-      } else {
-        showToast('알림 권한이 차단되어 있습니다. 브라우저 사이트 설정에서 알림을 허용해 주세요.');
-      }
-    }
-  } catch (e) {
-    showToast('알림 설정 오류: OneSignalSDKWorker.js가 GitHub 루트에 있는지 확인해 주세요.');
-  } finally {
-    _admPushBusy = false;
-    updateAdmPushUi_();
-  }
+  updateEmailAlertBadge_();
+  showSuccessBurst_('이메일 알림 설정 저장 완료!', emails ? `수신 메일 ${emails.split(',').filter(s => s.trim()).length}곳 반영됨` : '시트 설정에 반영되었습니다');
 }
 
 async function testUrgentAlerts_() {
   const emails = (document.getElementById('set-urgent-emails')?.value || app.data.config.urgentAlertEmails || '').trim();
-  const osAppId = (document.getElementById('set-os-appid')?.value || app.data.config.oneSignalAppId || '').trim();
-  const osRestKey = (document.getElementById('set-os-restkey')?.value || app.data.config.oneSignalRestKey || '').trim();
-  if (!emails && (!osAppId || !osRestKey)) {
-    showToast('테스트할 이메일 또는 OneSignal App ID · REST API Key를 먼저 입력하고 저장해 주세요.');
+  if (!emails) {
+    showToast('테스트할 이메일 주소를 먼저 입력해 주세요.');
     return;
   }
-  showToast('테스트 알림(이메일 · 푸시)을 발송하는 중...');
+  showToast('테스트 이메일을 발송하는 중...');
   const res = await postToServer({
     action: 'TEST_ALERT',
-    emails,
-    oneSignalAppId: osAppId,
-    oneSignalRestKey: osRestKey,
-    adminUrl: location.href.split('?')[0]
+    emails
   });
   if (res && res.ok) {
-    showSuccessBurst_('테스트 알림 발송 완료!', res.detail || '메일함과 휴대폰 푸시 알림을 확인해 보세요');
+    showSuccessBurst_('테스트 메일 발송 완료!', res.detail || '메일함을 확인해 보세요');
   } else {
-    showToast('Apps Script에 v9.5 알림 코드(TEST_ALERT)가 아직 배포되지 않았습니다. [Apps Script 코드 복사]를 확인해 주세요.');
+    showToast('이메일 발송 실패: ' + ((res && res.error) || 'Apps Script 배포 상태를 확인해 주세요.'));
   }
 }
 
-function copyAppsScriptAlertSnippet_() {
-  const snippet = [
-    '// === 태림HR v9.5: 긴급 위생복 다중 이메일 + OneSignal 푸시 알림 ===',
-    '// 1) doPost()의 switch/if 분기에 TEST_ALERT 추가:',
-    "// if (action === 'TEST_ALERT') return jsonOut(handleTestAlert_(body));",
-    '// 2) SUBMIT_REQUEST 처리 직후 아래 1줄 호출:',
-    '// try { notifyUrgentUniform_(body.request || body); } catch(e) {}',
-    'function getCfgVal_(key) {',
-    "  const sh = SpreadsheetApp.getActive().getSheetByName('설정');",
-    '  if (!sh) return "";',
-    '  const rows = sh.getDataRange().getValues();',
-    '  for (let i = 1; i < rows.length; i++) if (String(rows[i][0]).trim() === key) return String(rows[i][1] || "").trim();',
-    '  return "";',
-    '}',
-    'function sendOneSignalPush_(appId, restKey, title, body, url, targetRole) {',
-    '  if (!appId || !restKey) return false;',
-    '  const payload = {',
-    '    app_id: appId,',
-    '    headings: { ko: title, en: title },',
-    '    contents: { ko: body, en: body },',
-    '    url: url || "",',
-    '    filters: targetRole ? [{ field: "tag", key: "role", relation: "=", value: targetRole }] : undefined,',
-    '    included_segments: targetRole ? undefined : ["Subscribed Users"]',
-    '  };',
-    '  const res = UrlFetchApp.fetch("https://api.onesignal.com/notifications", {',
-    '    method: "post", contentType: "application/json",',
-    '    headers: { Authorization: "Key " + restKey },',
-    '    payload: JSON.stringify(payload), muteHttpExceptions: true',
-    '  });',
-    '  return res.getResponseCode() < 300;',
-    '}',
-    'function notifyUrgentUniform_(req) {',
-    '  if (!req || req.kind !== "UNIFORM") return;',
-    '  const isUrgent = Boolean(req.urgent || String(req.reason || "").indexOf("[긴급]") >= 0);',
-    '  const onUrg = getCfgVal_("emailOnUrgent") !== "false";',
-    '  const onAll = getCfgVal_("emailOnAllUni") === "true";',
-    '  if (!isUrgent && !onAll) return;',
-    '  const items = Array.isArray(req.items) ? req.items.map(i => i.item + "[" + i.size + "]x" + i.qty).join(", ") : (req.itemSummary || "위생복");',
-    '  const title = (isUrgent ? "🚨 [긴급 위생복 지급요청] " : "[위생복 신청] ") + req.dept + " " + req.name;',
-    '  const msg = "품목: " + items + "\n사유: " + (req.reason || "-") + "\n접수시각: " + (req.createdAt || "");',
-    '  const emails = getCfgVal_("urgentAlertEmails");',
-    '  if (emails && (onUrg || onAll)) MailApp.sendEmail({ to: emails, subject: title, body: msg });',
-    '  if (isUrgent) sendOneSignalPush_(getCfgVal_("oneSignalAppId"), getCfgVal_("oneSignalRestKey"), title, items + " · " + (req.reason || ""), "", "hr");',
-    '}',
-    'function handleTestAlert_(body) {',
-    '  const emails = body.emails || getCfgVal_("urgentAlertEmails");',
-    '  const appId = body.oneSignalAppId || getCfgVal_("oneSignalAppId");',
-    '  const restKey = body.oneSignalRestKey || getCfgVal_("oneSignalRestKey");',
-    '  const done = [];',
-    '  if (emails) { MailApp.sendEmail({ to: emails, subject: "🚨 [태림HR 테스트] 긴급 위생복 알림 정상 작동", body: "다중 이메일 자동발송이 정상 연결되었습니다." }); done.push("이메일"); }',
-    '  if (appId && restKey && sendOneSignalPush_(appId, restKey, "🚨 태림HR 긴급 푸시 테스트", "휴대폰 웹앱 푸시 알림이 정상 작동합니다!", body.adminUrl || "", "hr")) done.push("앱 푸시");',
-    '  return { ok: true, detail: done.length ? done.join(" + ") + " 발송 성공!" : "수신 대상을 확인해 주세요" };',
-    '}'
-  ].join('\n');
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(snippet).then(() => showToast('Apps Script v9.5 알림 코드가 복사되었습니다!')).catch(() => showToast('복사에 실패했습니다.'));
-  } else {
-    showToast('브라우저에서 클립보드 복사를 지원하지 않습니다.');
+// ==================== v9.6: 현장관리자(전 부서) + 반장 KPI 바로조치 팝업 + 위생복 대리신청 ====================
+let _ldKpiModalKind = 'WAIT';
+const ADM_UNI_ITEMS_ = ['위생복 상의','위생복 하의','관리직 상의','관리직 하의','조끼','장화','위생모자'];
+
+function renderSiteManagersSettings_() {
+  const list = getSiteManagers();
+  const cntEl = document.getElementById('set-sm-cnt');
+  if (cntEl) cntEl.textContent = `${list.length}명 임명됨`;
+
+  const sel = document.getElementById('set-sm-emp');
+  if (sel) {
+    const active = (app.data.employees || []).slice().sort((a, b) => String(a[2]||'').localeCompare(String(b[2]||'')) || String(a[1]||'').localeCompare(String(b[1]||'')));
+    sel.innerHTML = active.map(e => `<option value="${esc(e[1])}">${esc(e[1])} · ${esc(e[2])}${e[3] ? ' ('+esc(e[3])+')' : ''}</option>`).join('')
+      + `<option value="__CUSTOM__">✎ 직접 성명 입력...</option>`;
+    onSetSiteMgrEmpChange_();
   }
+
+  const chips = document.getElementById('set-sm-chips');
+  if (chips) {
+    chips.innerHTML = list.length
+      ? list.map(nm => {
+          const emp = (app.data.employees || []).find(e => e[1] === nm);
+          const sub = emp ? ` · ${emp[2]}` : '';
+          return `<span class="badge b-purple" style="padding:6px 10px; font-size:12.5px;">⭐ 현장관리자(${esc(nm)})${esc(sub)} <button type="button" style="border:none;background:none;color:inherit;cursor:pointer;font-weight:900;margin-left:4px;font-size:14px;" onclick="removeSiteManager_('${esc(nm)}')" title="해임">×</button></span>`;
+        }).join('')
+      : '<span style="font-size:12px; color:var(--ink-3);">임명된 현장관리자가 없습니다. 위에서 직원을 선택해 임명해 주세요.</span>';
+  }
+}
+
+function onSetSiteMgrEmpChange_() {
+  const val = document.getElementById('set-sm-emp')?.value || '';
+  const cus = document.getElementById('set-sm-custom');
+  if (cus) {
+    cus.style.display = (val === '__CUSTOM__') ? 'block' : 'none';
+    if (val === '__CUSTOM__') cus.focus();
+  }
+}
+
+function addSiteManager_() {
+  const pick = document.getElementById('set-sm-emp')?.value || '';
+  const name = (pick === '__CUSTOM__' ? (document.getElementById('set-sm-custom')?.value || '') : pick).trim();
+  if (!name) { showToast('임명할 현장관리자 성명을 선택(입력)해 주세요.'); return; }
+  const list = getSiteManagers();
+  if (list.includes(name)) { showToast(`[${name}]님은 이미 현장관리자로 임명되어 있습니다.`); return; }
+  list.push(name);
+  app.data.config.siteManagers = list;
+  const cus = document.getElementById('set-sm-custom'); if (cus) cus.value = '';
+  postToServer({ action: 'SAVE_CONFIG', config: { siteManagers: list } });
+  renderSiteManagersSettings_();
+  populateGateDepts();
+  showSuccessBurst_('현장관리자 임명 완료!', `현장관리자(${name}) — 전 부서 반장 권한 부여됨`);
+}
+
+function removeSiteManager_(name) {
+  const list = getSiteManagers().filter(n => n !== name);
+  app.data.config.siteManagers = list;
+  postToServer({ action: 'SAVE_CONFIG', config: { siteManagers: list } });
+  renderSiteManagersSettings_();
+  populateGateDepts();
+  showToast(`현장관리자(${name}) 권한을 해제했습니다.`);
+}
+
+function renderLeaderSiteMgrBar_(dept, deptEmpCnt, availDepts) {
+  const wrap = document.getElementById('ld-sm-bar-wrap');
+  if (!wrap) return;
+  if (!availDepts || availDepts.length <= 1) {
+    wrap.innerHTML = '';
+    return;
+  }
+  const isSM = isSiteManagerName_(app.leaderName);
+  const roleTag = isSM ? `⭐ ${formatLeaderTag(app.leaderName)} · 전 부서 관리` : `${formatLeaderTag(app.leaderName)} · ${availDepts.length}개 부서 관리`;
+  const totalWaitAll = availDepts.reduce((acc, d) => {
+    const rCnt = (app.data.requests || []).filter(r => r.dept === d && r.kind !== 'CERT' && !r.leaderOk && !r.adminOk && !r.rejected).length;
+    const fCnt = (app.data.attFixes || []).filter(f => f.dept === d && !f.leaderOk && !f.adminOk && !f.rejected).length;
+    return acc + rCnt + fCnt;
+  }, 0);
+  wrap.innerHTML = `
+    <div class="ld-sm-bar">
+      <div class="ld-sm-bar-left">
+        <div class="ld-sm-ic">🏭</div>
+        <div style="min-width:0;">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:2px;">
+            <span class="badge b-purple" style="font-size:11.5px;">${esc(roleTag)}</span>
+            ${totalWaitAll > 0 ? `<span class="badge b-amber" style="font-size:11.5px;">전 부서 확인대기 ${totalWaitAll}건</span>` : ''}
+          </div>
+          <div class="ld-sm-cur">
+            <span>현재 보고 있는 부서:</span>
+            <span style="color:var(--primary); text-decoration:underline; text-underline-offset:3px;">${esc(dept)}</span>
+            <span style="font-size:13px; font-weight:700; color:var(--ink-2);">(재직 ${deptEmpCnt}명)</span>
+          </div>
+          <div class="ld-sm-sub">다른 팀(구매물류팀 · 생산본부 · 식당 등) 업무를 보려면 오른쪽 [부서/반 변경]을 누르세요</div>
+        </div>
+      </div>
+      <button type="button" class="ld-sm-switch-btn tap tap-light" onclick="openLeaderDeptPickerModal_()">
+        <span>🔄 부서 / 반 변경</span>
+      </button>
+    </div>
+  `;
+}
+
+function openLeaderDeptPickerModal_() {
+  const inp = document.getElementById('ld-dp-search');
+  if (inp) inp.value = '';
+  const sub = document.getElementById('ld-dp-sub');
+  if (sub) {
+    sub.innerHTML = `<b>${esc(formatLeaderTag(app.leaderName))}</b>님, 업무를 볼 부서(반)를 눌러 주세요. 선택 즉시 해당 부서의 근태·신청확인·연차/위생복/식사30분 화면으로 전환됩니다.`;
+  }
+  renderLeaderDeptPickerGrid_();
+  openModal('modal-ld-dept-picker');
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderLeaderDeptPickerGrid_() {
+  const grid = document.getElementById('ld-dp-grid');
+  if (!grid) return;
+  const availDepts = (app.leaderName === '인사총무팀(총괄관리자)' || isSiteManagerName_(app.leaderName)) ? getAllDepts() : getLeaderDeptsForEmp(app.leaderName);
+  const q = (document.getElementById('ld-dp-search')?.value || '').trim().toLowerCase();
+  const filtered = availDepts.filter(d => !q || d.toLowerCase().includes(q));
+  if (!filtered.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--ink-3); font-size:13.5px;">일치하는 부서가 없습니다.</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(d => {
+    const cnt = (app.data.employees || []).filter(e => e[2] === d).length;
+    const waitCnt = (app.data.requests || []).filter(r => r.dept === d && r.kind !== 'CERT' && !r.leaderOk && !r.adminOk && !r.rejected).length
+      + (app.data.attFixes || []).filter(f => f.dept === d && !f.leaderOk && !f.adminOk && !f.rejected).length;
+    const urgCnt = (app.data.requests || []).filter(r => r.dept === d && r.kind === 'UNIFORM' && !r.adminOk && !r.rejected && isUrgentReqAdm_(r)).length;
+    const active = d === app.leaderDept;
+    return `
+      <button type="button" class="ld-dp-btn tap ${active ? 'active' : ''}" onclick="pickLeaderDeptFromModal_('${esc(d)}')">
+        <div class="ld-dp-name">${esc(d)}${active ? ' <span class="badge b-blue" style="font-size:10.5px;">현재</span>' : ''}</div>
+        <div class="ld-dp-meta">
+          <span>인원 ${cnt}명</span>
+          <span>
+            ${urgCnt > 0 ? `<span class="badge b-urgent" style="font-size:10.5px;">🚨긴급 ${urgCnt}</span> ` : ''}
+            ${waitCnt > 0 ? `<span class="badge b-amber" style="font-size:10.5px;">확인대기 ${waitCnt}건</span>` : '<span style="color:var(--green); font-size:11px;">대기 없음</span>'}
+          </span>
+        </div>
+      </button>
+    `;
+  }).join('');
+}
+
+function pickLeaderDeptFromModal_(dept) {
+  closeModal('modal-ld-dept-picker');
+  if (dept && dept !== app.leaderDept) {
+    switchLeaderDept_(dept);
+  } else {
+    showToast(`[${dept}] 화면입니다.`);
+  }
+}
+
+/* ---------- 50대 직관적 반장 KPI 클릭 조치 팝업 ---------- */
+function openLeaderKpiModal_(kind) {
+  _ldKpiModalKind = kind || 'WAIT';
+  renderLeaderKpiModalBody_();
+  openModal('modal-ld-kpi-list');
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderLeaderKpiModalBody_() {
+  const dept = app.leaderDept;
+  const kind = _ldKpiModalKind;
+  const reqs = (app.data.requests || []).filter(r => r.dept === dept && r.kind !== 'CERT');
+  const fixes = (app.data.attFixes || []).filter(f => f.dept === dept);
+
+  let items = [];
+  let titleTxt = '', descTxt = '';
+
+  if (kind === 'WAIT') {
+    reqs.filter(r => !r.leaderOk && !r.adminOk && !r.rejected).forEach(r => items.push({ isFix: false, data: r }));
+    fixes.filter(f => !f.leaderOk && !f.adminOk && !f.rejected).forEach(f => items.push({ isFix: true, data: f }));
+    titleTxt = `⏰ [${dept}] 지금 확인할 신청 (${items.length}건)`;
+    descTxt = items.length
+      ? '아래 직원의 신청 내용을 확인하고 초록색 <b>[✓ 바로 확인 완료]</b> 버튼을 누르면 인사총무팀으로 즉시 전달됩니다.'
+      : '현재 확인 대기 중인 신청서가 모두 처리되었습니다! 👍';
+  } else if (kind === 'PREDONE') {
+    reqs.filter(r => r.adminOk && !r.leaderOk && !r.rejected).forEach(r => items.push({ isFix: false, data: r }));
+    titleTxt = `⚡ [${dept}] 총무팀 먼저 처리함 (${items.length}건)`;
+    descTxt = items.length
+      ? '인사총무팀이 급하게 먼저 승인(지급)한 신청서입니다. 내용을 확인하셨으면 <b>[✓ 내용 확인 완료]</b>를 눌러 기록을 남겨주세요.'
+      : '총무팀 선처리 확인 대기 건이 없습니다.';
+  } else if (kind === 'DONE') {
+    reqs.filter(r => r.adminOk && !r.rejected).forEach(r => items.push({ isFix: false, data: r }));
+    fixes.filter(f => f.adminOk && !f.rejected).forEach(f => items.push({ isFix: true, data: f }));
+    titleTxt = `✅ [${dept}] 처리 완료된 신청 (${items.length}건)`;
+    descTxt = '인사총무팀 최종 승인 또는 위생복 지급까지 모두 완료된 신청서 목록입니다.';
+  } else {
+    reqs.forEach(r => items.push({ isFix: false, data: r }));
+    fixes.forEach(f => items.push({ isFix: true, data: f }));
+    titleTxt = `📋 [${dept}] 접수된 신청서 전체 (${items.length}건)`;
+    descTxt = '우리 반에서 접수된 연차 · 위생복 · 출퇴근 정정 신청서 전체 목록입니다. (※ 우리 반 인원수가 아닌 신청서 건수입니다)';
+  }
+
+  // Sort: urgent & waiting first
+  items.sort((a, b) => {
+    const score = x => {
+      const d = x.data;
+      if (!x.isFix && isUrgentReqAdm_(d) && !d.adminOk && !d.rejected) return 3;
+      if (!d.leaderOk && !d.adminOk && !d.rejected) return 2;
+      if (!x.isFix && d.adminOk && !d.leaderOk && !d.rejected) return 1;
+      return 0;
+    };
+    return score(b) - score(a);
+  });
+
+  const tEl = document.getElementById('lkpi-modal-title');
+  const dEl = document.getElementById('lkpi-modal-desc');
+  const bBar = document.getElementById('lkpi-bulk-bar');
+  const bTxt = document.getElementById('lkpi-bulk-txt');
+  const listEl = document.getElementById('lkpi-modal-list');
+
+  if (tEl) tEl.textContent = titleTxt;
+  if (dEl) dEl.innerHTML = descTxt;
+
+  const waitCountInView = items.filter(x => !x.data.leaderOk && !x.data.adminOk && !x.data.rejected).length;
+  if (bBar && bTxt) {
+    if (waitCountInView > 0 && (kind === 'WAIT' || kind === 'ALL')) {
+      bBar.style.display = 'block';
+      bTxt.textContent = `✓ 확인 대기 ${waitCountInView}건 한 번에 모두 확인 완료`;
+    } else {
+      bBar.style.display = 'none';
+    }
+  }
+
+  if (!listEl) return;
+  if (!items.length) {
+    listEl.innerHTML = '<div style="text-align:center; padding:34px 12px; color:var(--ink-3); font-size:14.5px; font-weight:700;">해당하는 신청서가 없습니다.</div>';
+    return;
+  }
+
+  listEl.innerHTML = items.map(x => {
+    const d = x.data;
+    const isWait = !d.leaderOk && !d.adminOk && !d.rejected;
+    const isPre = !x.isFix && d.adminOk && !d.leaderOk && !d.rejected;
+    const isUrg = !x.isFix && isUrgentReqAdm_(d);
+
+    let typeBadge = '';
+    let detailTxt = '';
+    if (x.isFix) {
+      typeBadge = `<span class="badge b-teal">출퇴근 정정</span>`;
+      detailTxt = `📅 ${esc(d.date)} · ${esc(d.fixType || '미태그 정정')} (${esc(d.reqIn || '-')} ~ ${esc(d.reqOut || '-')})`;
+    } else if (d.kind === 'UNIFORM') {
+      typeBadge = `<span class="badge b-green">위생복 신청</span>`;
+      const itStr = (d.items || []).map(i => `${i.item}[${i.size}]×${i.qty}`).join(', ') || d.itemSummary || '위생복';
+      detailTxt = `👕 ${esc(itStr)}`;
+    } else if (d.kind === 'REINSTATE') {
+      typeBadge = `<span class="badge b-purple">복직원</span>`;
+      detailTxt = `📄 복직 예정일: ${esc(d.date || '-')}`;
+    } else {
+      typeBadge = `<span class="badge b-blue">${esc(d.leaveType || '연차')} (${d.days || 0}일)</span>`;
+      detailTxt = `📅 사용일: ${esc(d.date || '-')}${d.timeSlot ? ' (' + esc(d.timeSlot) + ')' : ''}`;
+    }
+
+    const stBadge = d.rejected
+      ? `<span class="badge b-red">반려됨</span>`
+      : (d.adminOk
+          ? (d.leaderOk ? `<span class="badge b-green">최종 완료</span>` : `<span class="badge b-purple">총무 먼저 처리함</span>`)
+          : (d.leaderOk ? `<span class="badge b-blue">확인완료 · 총무대기</span>` : `<span class="badge b-amber">⏰ 확인 대기</span>`));
+
+    let btns = '';
+    if (isWait) {
+      btns += `<button type="button" class="btn btn-green btn-sm tap tap-light" style="flex:1.4;" onclick="approveFromLeaderKpiModal_('${esc(d.id)}', ${x.isFix})"><i data-lucide="check"></i><span>바로 확인 완료</span></button>`;
+      btns += `<button type="button" class="btn btn-danger-soft btn-sm tap" onclick="openRejectModal('${esc(d.id)}', '${x.isFix ? 'ATT_FIX' : 'REQ'}')"><i data-lucide="x"></i><span>반려</span></button>`;
+    } else if (isPre) {
+      btns += `<button type="button" class="btn btn-primary btn-sm tap tap-light" style="flex:1.4;" onclick="approveFromLeaderKpiModal_('${esc(d.id)}', false)"><i data-lucide="check-circle"></i><span>내용 확인 완료</span></button>`;
+    }
+    if (!x.isFix) {
+      btns += `<button type="button" class="btn btn-outline btn-sm tap" onclick="openAdmDocPreview_('${esc(d.id)}')"><i data-lucide="file-search"></i><span>서류 보기</span></button>`;
+    }
+
+    return `
+      <div class="lkpi-card ${isUrg && !d.adminOk ? 'is-urg' : (isWait ? 'is-wait' : '')}">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="lkpi-who">${esc(d.name)}</span>
+            ${isUrg ? '<span class="badge b-urgent">🚨 긴급</span>' : ''}
+            ${typeBadge}
+          </div>
+          ${stBadge}
+        </div>
+        <div class="lkpi-detail">${detailTxt}</div>
+        <div class="lkpi-sub">사유: ${esc(d.reason || '-')} · 접수: ${esc(d.createdAt || '-')}</div>
+        ${d.rejected && d.rejectReason ? `<div style="margin-top:6px; padding:6px 10px; border-radius:8px; background:var(--red-soft); color:var(--red); font-size:12px; font-weight:700;">반려 사유: ${esc(d.rejectReason)}</div>` : ''}
+        ${btns ? `<div class="lkpi-actions">${btns}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+  if (window.lucide) lucide.createIcons();
+}
+
+function approveFromLeaderKpiModal_(id, isFix) {
+  if (isFix) approveAttFixLeader(id);
+  else approveLeader(id);
+  renderLeaderKpiModalBody_();
+}
+
+function approveAllFromKpiModal_() {
+  approveAllLeader();
+  renderLeaderKpiModalBody_();
+}
+
+function goLeaderReqFromKpiModal_() {
+  const kind = _ldKpiModalKind;
+  closeModal('modal-ld-kpi-list');
+  switchLeaderView('req');
+  const mapFilter = (kind === 'WAIT') ? 'WAIT' : 'ALL';
+  const chip = document.querySelector(`#ld-req-filters .chip:nth-child(${mapFilter === 'WAIT' ? 2 : 1})`);
+  if (chip) setLeaderReqFilter(mapFilter, chip);
+  const el = document.getElementById('ld-req-list');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---------- 반장 · 현장관리자용 위생복 대리 신청 모달 ---------- */
+function getAdmSizesForUniItem_(item) {
+  const c = app.data.config || {};
+  if (item === '위생복 하의') return c.sizesBot || ['26','28','30','32','34','36','38','40','42','44','46'];
+  if (item === '관리직 하의') return c.sizesMbot || ['28','30','32','34','36','38','40','42','44'];
+  if (item === '장화') return c.sizesBoots || ['230','240','250','260','270','280','290'];
+  if (item === '위생모자') return c.sizesCap || ['FREE','大'];
+  return c.sizesTop || ['S','M','L','XL','2XL','3XL','4XL'];
+}
+
+function openLeaderUniformModal_() {
+  const availDepts = (app.role === 'leader')
+    ? ((app.leaderName === '인사총무팀(총괄관리자)' || isSiteManagerName_(app.leaderName)) ? getAllDepts() : [app.leaderDept])
+    : getAllDepts();
+  const dSel = document.getElementById('ldu-dept');
+  if (dSel) {
+    dSel.innerHTML = availDepts.map(d => `<option value="${esc(d)}" ${d === app.leaderDept ? 'selected' : ''}>${esc(d)}</option>`).join('');
+    dSel.disabled = availDepts.length <= 1;
+  }
+  const actor = (app.role === 'leader') ? formatLeaderTag(app.leaderName) : '인사총무팀(반장대행)';
+  const ban = document.getElementById('ldu-banner');
+  if (ban) ban.innerHTML = `👕 <b>${esc(actor)}</b> 대리 신청: 제출 즉시 <b>확인 완료</b> 상태로 인사총무팀에 전달됩니다.`;
+  onLduDeptChange_();
+  const box = document.getElementById('ldu-items-box');
+  if (box) { box.innerHTML = ''; addLduItemRow_(); }
+  setLduUrgentState_(false);
+  const rs = document.getElementById('ldu-reason');
+  if (rs) rs.value = '노후·훼손 교체';
+  openModal('modal-ld-uniform');
+  if (window.lucide) lucide.createIcons();
+}
+
+function onLduDeptChange_() {
+  const dept = document.getElementById('ldu-dept')?.value || app.leaderDept;
+  const emps = (app.data.employees || []).filter(e => e[2] === dept);
+  const eSel = document.getElementById('ldu-emp');
+  if (eSel) {
+    eSel.innerHTML = emps.length
+      ? emps.map(e => `<option value="${esc(e[1])}">${esc(e[1])}${e[0] ? ' ('+esc(e[0])+')' : ''}</option>`).join('')
+      : '<option value="">소속 직원 없음</option>';
+  }
+}
+
+function addLduItemRow_() {
+  const box = document.getElementById('ldu-items-box');
+  if (!box) return;
+  const row = document.createElement('div');
+  row.className = 'adm-uni-row';
+  const defItem = '장화';
+  const sizes = getAdmSizesForUniItem_(defItem);
+  row.innerHTML = `
+    <select class="ldu-it" onchange="onLduItemTypeChange_(this)">${ADM_UNI_ITEMS_.map(i => `<option value="${esc(i)}" ${i===defItem?'selected':''}>${esc(i)}</option>`).join('')}</select>
+    <select class="ldu-sz">${sizes.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select>
+    <input type="number" class="ldu-qt" min="1" max="10" value="1">
+    <button type="button" class="btn btn-danger-soft btn-xs tap" style="padding:6px 0;" onclick="this.parentElement.remove()">×</button>
+  `;
+  box.appendChild(row);
+}
+
+function onLduItemTypeChange_(sel) {
+  const szSel = sel.parentElement.querySelector('.ldu-sz');
+  const sizes = getAdmSizesForUniItem_(sel.value);
+  if (szSel) szSel.innerHTML = sizes.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+}
+
+function setLduUrgentState_(on) {
+  const chk = document.getElementById('ldu-urg-chk');
+  const box = document.getElementById('ldu-urg-box');
+  const btn = document.getElementById('btn-submit-ldu');
+  if (chk) chk.checked = Boolean(on);
+  if (box) box.classList.toggle('active', Boolean(on));
+  if (btn) {
+    btn.style.background = on ? 'linear-gradient(135deg,#EF4444,#B91C1C)' : '#0D9488';
+    btn.textContent = on ? '🚨 긴급 위생복 즉시 대리 신청 (총무 알림 발송)' : '위생복 대리 신청 완료 (반장 확인 자동 반영)';
+  }
+}
+
+function toggleLduUrgent_() {
+  const chk = document.getElementById('ldu-urg-chk');
+  const next = !(chk && chk.checked);
+  setLduUrgentState_(next);
+  const rs = document.getElementById('ldu-reason');
+  if (next && rs && (!rs.value || rs.value === '노후·훼손 교체')) {
+    rs.value = '장화 구멍·누수(즉시교체)';
+  }
+}
+
+function submitLeaderUniform_() {
+  const dept = document.getElementById('ldu-dept')?.value || app.leaderDept;
+  const name = document.getElementById('ldu-emp')?.value || '';
+  if (!dept || !name) { showToast('대상 부서와 직원을 선택해 주세요.'); return; }
+  const rows = document.querySelectorAll('#ldu-items-box .adm-uni-row');
+  if (!rows.length) { showToast('신청할 위생복 품목을 1개 이상 추가해 주세요.'); return; }
+  const items = [];
+  rows.forEach(r => {
+    items.push({
+      item: r.querySelector('.ldu-it').value,
+      size: r.querySelector('.ldu-sz').value,
+      qty: Math.max(1, Number(r.querySelector('.ldu-qt').value || 1))
+    });
+  });
+  const isUrgent = Boolean(document.getElementById('ldu-urg-chk')?.checked);
+  let reason = (document.getElementById('ldu-reason')?.value || '노후·훼손 교체').trim();
+  if (isUrgent && !reason.includes('[긴급]')) reason = `[긴급] ${reason}`;
+
+  const emp = (app.data.employees || []).find(e => e[1] === name) || ['', name, dept];
+  const actor = (app.role === 'leader') ? formatLeaderTag(app.leaderName) : '인사총무팀(반장대행)';
+  const at = nowStr();
+  const d = new Date();
+  const yymmdd = String(d.getFullYear()).slice(2) + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+  const seq = String((app.data.requests || []).filter(r => String(r.id||'').startsWith(`UN-${yymmdd}-`)).length + 1).padStart(3,'0');
+  const req = {
+    id: `UN-${yymmdd}-${seq}`,
+    kind: 'UNIFORM',
+    createdAt: at,
+    dept,
+    code: emp[0] || '',
+    name,
+    items,
+    itemSummary: items.map(i => `${i.item}[${i.size}]×${i.qty}`).join(', '),
+    reason,
+    urgent: isUrgent,
+    proxy: true,
+    proxyBy: actor,
+    sig: '',
+    hasSig: false,
+    leaderOk: true,
+    leaderAt: at,
+    leaderBy: actor,
+    adminOk: false,
+    adminAt: '',
+    receiptOk: false,
+    receiptAt: '',
+    receiptSig: ''
+  };
+  app.data.requests.unshift(req);
+  postToServer({ action: 'SUBMIT_REQUEST', request: req, urgent: isUrgent });
+  closeModal('modal-ld-uniform');
+  if (app.role === 'leader' && dept !== app.leaderDept) {
+    app.leaderDept = dept;
+    saveAdminSession_();
+    document.getElementById('ld-dept-title').textContent = `${dept} · ${formatLeaderTag(app.leaderName)} 확인함`;
+  }
+  renderCurrentShell();
+  showSuccessBurst_(
+    isUrgent ? '🚨 긴급 위생복 대리 신청 완료!' : '위생복 대리 신청 완료!',
+    `${dept} ${name} · ${req.itemSummary}`
+  );
 }
 
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v9.5-urgent-push-mobile-fix -->
+<!-- taerim-hr-export-v9.7-email-only-clean -->
