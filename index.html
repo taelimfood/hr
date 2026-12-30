@@ -5864,6 +5864,429 @@
   body.dark-mode .pwa-ios-arrow { background: rgba(56, 189, 248, 0.14); border-color: #38BDF8; color: #7DD3FC; }
 </style>
 
+<style id="taerim-v99-nearby-kakaomap-docs">
+  /* ==================== v9.9: KAKAOMAP NEARBY + LIFE APP LAUNCHER + MY LEGAL DOCS ==================== */
+  /* Home nearby moved into v10.0 Unified Helper FAB */
+
+  /* Nearby Modal */
+  .nb-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .nb-cat-btn {
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    border-radius: 12px;
+    padding: 8px 6px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .nb-cat-btn.active {
+    border-color: #0284C7;
+    background: linear-gradient(135deg, #0EA5E9, #0284C7);
+    color: #FFFFFF;
+    box-shadow: 0 5px 14px -3px rgba(2, 132, 199, 0.42);
+  }
+  .nb-map-box {
+    width: 100%;
+    height: 215px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid var(--line);
+    background: #E2E8F0;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .nb-list {
+    max-height: 245px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .nb-place-row {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .nb-place-row:hover { border-color: #38BDF8; background: var(--primary-soft); }
+  .nb-place-num {
+    width: 22px; height: 22px; border-radius: 7px;
+    background: #0284C7; color: #FFFFFF;
+    font-size: 11px; font-weight: 900;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nb-place-name { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+  .nb-place-addr { font-size: 11.5px; color: var(--ink-3); font-weight: 600; margin-top: 2px; word-break: keep-all; }
+  .nb-place-acts { display: flex; gap: 5px; flex-shrink: 0; }
+  .nb-act-a {
+    padding: 6px 9px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .nb-act-tel { background: var(--green-soft); color: var(--green); }
+  .nb-act-go { background: #FEF08A; color: #854D0E; }
+
+  .nb-apps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  @media (max-width: 400px) { .nb-apps-grid { grid-template-columns: repeat(2, 1fr); } }
+  .nb-app-link {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 13px;
+    padding: 10px 8px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.16s var(--spring), border-color 0.16s;
+  }
+  .nb-app-link:hover { transform: translateY(-2px); border-color: var(--primary); color: var(--primary); }
+  .nb-app-ic { font-size: 19px; line-height: 1; }
+  body.dark-mode .nb-cat-btn:not(.active) { background: #17233B; border-color: #2A3B58; color: #CBD5E1; }
+  body.dark-mode .nb-place-row { background: #17233B; border-color: #2A3B58; }
+  body.dark-mode .nb-app-link { background: #17233B; border-color: #2A3B58; color: #E2E8F0; }
+
+
+</style>
+
+<style id="taerim-v10-helper-weather-fx">
+  /* ==================== v10.0: SPLASH WEATHER (6 SVG) + SPARKLING HELPER HUB + FX + EMERGENCY ==================== */
+  .sw-bar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 11px;
+    border-radius: 13px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(14, 165, 233, 0.28);
+    background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+  }
+  .sw-bar.is-hot   { background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%); border-color: #FDBA74; }
+  .sw-bar.is-rain  { background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%); border-color: #93C5FD; }
+  .sw-bar.is-snow  { background: linear-gradient(135deg, #F0F9FF 0%, #E0E7FF 100%); border-color: #A5B4FC; }
+  .sw-bar.is-cold  { background: linear-gradient(135deg, #ECFEFF 0%, #CFFAFE 100%); border-color: #67E8F9; }
+  .sw-bar.is-cloud { background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%); border-color: #CBD5E1; }
+  .sw-ic-wrap { width: 40px; height: 40px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .sw-ic-wrap svg { width: 40px; height: 40px; overflow: visible; }
+  .sw-info { min-width: 0; flex: 1; }
+  .sw-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .sw-temp { font-size: 16.5px; font-weight: 900; color: #0F172A; letter-spacing: -0.5px; }
+  .sw-cond { font-size: 12px; font-weight: 800; color: #0369A1; }
+  .sw-loc  { font-size: 10.5px; font-weight: 700; color: #64748B; }
+  .sw-tip  { font-size: 11.5px; font-weight: 700; color: #334155; margin-top: 1px; line-height: 1.35; word-break: keep-all; }
+  body.dark-mode .sw-bar { background: linear-gradient(135deg, #132544 0%, #0F233A 100%); border-color: rgba(56, 189, 248, 0.35); }
+  body.dark-mode .sw-temp { color: #F8FAFC; }
+  body.dark-mode .sw-cond { color: #7DD3FC; }
+  body.dark-mode .sw-loc  { color: #94A3B8; }
+  body.dark-mode .sw-tip  { color: #CBD5E1; }
+
+  .w-spin  { transform-origin: 24px 24px; animation: wSpinV10 14s linear infinite; }
+  .w-pulse { transform-origin: 24px 24px; animation: wPulseV10 1.8s ease-in-out infinite; }
+  .w-heat  { animation: wHeatV10 1.6s ease-in-out infinite; }
+  .w-float { animation: wFloatV10 3s ease-in-out infinite; }
+  .w-drop  { animation: wRainV10 0.9s linear infinite; }
+  .w-drop.d2 { animation-delay: 0.3s; }
+  .w-drop.d3 { animation-delay: 0.6s; }
+  .w-flake { animation: wSnowV10 2.2s ease-in-out infinite; }
+  .w-flake.f2 { animation-delay: 0.7s; }
+  .w-flake.f3 { animation-delay: 1.4s; }
+  @keyframes wSpinV10  { to { transform: rotate(360deg); } }
+  @keyframes wPulseV10 { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  @keyframes wHeatV10  { 0%,100% { transform: translateY(0); opacity: 0.45; } 50% { transform: translateY(-3px); opacity: 1; } }
+  @keyframes wFloatV10 { 0%,100% { transform: translateX(0); } 50% { transform: translateX(2.5px); } }
+  @keyframes wRainV10  { 0% { transform: translate(0, -2px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(-3px, 10px); opacity: 0; } }
+  @keyframes wSnowV10  { 0% { transform: translate(0, -2px); opacity: 0; } 30% { opacity: 1; } 70% { transform: translate(2.5px, 6px); opacity: 0.9; } 100% { transform: translate(-1px, 11px); opacity: 0; } }
+
+  /* Ambient Rain/Snow around Splash Character */
+  .sw-ambient-layer {
+    position: absolute;
+    inset: -8px -18px;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 3;
+  }
+  .sw-amb-p {
+    position: absolute;
+    top: -10px;
+    animation: swAmbFall 1.6s linear infinite;
+  }
+  .sw-amb-p.rain { width: 2px; height: 11px; border-radius: 2px; background: rgba(14, 165, 233, 0.72); }
+  .sw-amb-p.snow { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); box-shadow: 0 0 6px rgba(56, 189, 248, 0.8); animation-duration: 3.1s; }
+  @keyframes swAmbFall {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    20% { opacity: 0.95; }
+    100% { transform: translateY(195px) translateX(-12px); opacity: 0; }
+  }
+
+  /* Sparkling Floating Helper FAB + Callout */
+  .hlp-fab-wrap {
+    position: fixed;
+    right: 14px;
+    bottom: calc(var(--nav-h) + 20px + env(safe-area-inset-bottom));
+    z-index: 109;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+    pointer-events: none;
+  }
+  body.layout-pc .hlp-fab-wrap {
+    right: 26px;
+    bottom: 26px;
+  }
+  .hlp-callout {
+    pointer-events: auto;
+    position: relative;
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 7px 12px;
+    border-radius: 13px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.34);
+    border: 1px solid rgba(147, 197, 253, 0.45);
+    white-space: nowrap;
+    cursor: pointer;
+    animation: hlpBob 2.4s ease-in-out infinite;
+  }
+  .hlp-callout::after {
+    content: '';
+    position: absolute;
+    right: 18px;
+    bottom: -5px;
+    width: 10px;
+    height: 10px;
+    background: #1E3A8A;
+    transform: rotate(45deg);
+    border-right: 1px solid rgba(147, 197, 253, 0.45);
+    border-bottom: 1px solid rgba(147, 197, 253, 0.45);
+  }
+  @keyframes hlpBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .hlp-fab {
+    pointer-events: auto;
+    position: relative;
+    overflow: hidden;
+    height: 52px;
+    padding: 0 15px 0 13px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 52%, #10B981 100%);
+    background-size: 200% 200%;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 10px 26px -5px rgba(37, 99, 235, 0.56), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.52);
+    animation: hlpBreathe 3.2s ease-in-out infinite, lgLiquidFlow 7s ease-in-out infinite;
+    transition: transform 0.2s var(--spring);
+  }
+  .hlp-fab::after {
+    content: '';
+    position: absolute;
+    top: -20%; bottom: -20%; left: 0; width: 46%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.68) 50%, transparent 100%);
+    transform: translateX(-160%) skewX(-24deg);
+    animation: lgGlassShimmer 4.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .hlp-fab:hover { transform: scale(1.06) translateY(-2px); }
+  .hlp-fab:active { transform: scale(0.92) !important; }
+  .hlp-fab-ic { font-size: 18px; line-height: 1; position: relative; z-index: 2; }
+  .hlp-fab-lbl { font-size: 13px; font-weight: 900; letter-spacing: -0.3px; position: relative; z-index: 2; white-space: nowrap; }
+  @keyframes hlpBreathe {
+    0%, 100% { transform: scale(1); box-shadow: 0 10px 24px -5px rgba(37, 99, 235, 0.52); }
+    50% { transform: scale(1.045); box-shadow: 0 14px 30px -3px rgba(14, 165, 233, 0.66); }
+  }
+  body.layout-pc .hlp-fab { height: 56px; padding: 0 18px 0 15px; }
+  body.layout-pc .hlp-fab-lbl { font-size: 14px; }
+
+  /* Unified Helper Hub Modal */
+  .hlp-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #F0F9FF 0%, #ECFDF5 100%);
+    border: 1.5px solid #BAE6FD;
+    margin-bottom: 11px;
+  }
+  .hlp-hol-chip {
+    border: none;
+    background: #FFFFFF;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+    border-radius: 10px;
+    padding: 6px 9px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .hlp-grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+  .hlp-big-btn {
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 13px 11px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.18s var(--spring), border-color 0.16s, box-shadow 0.18s;
+  }
+  .hlp-big-btn:hover { transform: translateY(-2px); border-color: #38BDF8; box-shadow: 0 8px 18px -6px rgba(1, 104, 183, 0.18); }
+  .hlp-orb {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; flex-shrink: 0; color: #FFFFFF;
+  }
+  .hlp-orb.c-tr  { background: linear-gradient(145deg, #10B981, #059669); }
+  .hlp-orb.c-fx  { background: linear-gradient(145deg, #F59E0B, #D97706); }
+  .hlp-orb.c-map { background: linear-gradient(145deg, #0EA5E9, #0284C7); }
+  .hlp-orb.c-emg { background: linear-gradient(145deg, #EF4444, #DC2626); }
+  .hlp-bt-t { font-size: 13.5px; font-weight: 900; color: var(--ink); line-height: 1.25; }
+  .hlp-bt-s { font-size: 11px; font-weight: 600; color: var(--ink-3); margin-top: 2px; line-height: 1.25; }
+
+  .hlp-lang-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .hlp-lang-btn {
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    border-radius: 11px;
+    padding: 8px 4px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .hlp-lang-btn.active {
+    background: linear-gradient(135deg, #2563EB, #0EA5E9);
+    border-color: #2563EB;
+    color: #FFFFFF;
+  }
+  .hlp-sw-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .hlp-sw-btn {
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    border-radius: 11px;
+    padding: 9px 4px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    text-align: center;
+  }
+  .hlp-sw-btn.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+
+  /* FX Calculator Modal */
+  .fx-preset-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  .fx-pbtn {
+    border: 1.5px solid var(--line-strong); background: var(--bg); color: var(--ink-2);
+    border-radius: 10px; padding: 8px 4px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .fx-pbtn.active { background: #F59E0B; border-color: #D97706; color: #FFFFFF; }
+  .fx-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 13px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); margin-bottom: 7px;
+  }
+  .fx-row.is-mine { border: 2px solid #F59E0B; background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%); }
+  .fx-val { font-size: 16px; font-weight: 900; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+  .fx-rate-sub { font-size: 11px; font-weight: 600; color: var(--ink-3); text-align: right; }
+
+  /* Emergency Phone Modal */
+  .emg-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 13px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface);
+    text-decoration: none; color: var(--ink); margin-bottom: 8px;
+  }
+  .emg-row:hover { border-color: #EF4444; background: #FFF5F5; }
+  .emg-row.is-hr { border-color: #60A5FA; background: linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 100%); }
+  .emg-row.is-hr:hover { border-color: #0168B7; background: #DBEAFE; }
+  .emg-num { font-size: 15px; font-weight: 900; color: #DC2626; background: #FEE2E2; padding: 6px 11px; border-radius: 10px; white-space: nowrap; }
+  .emg-num.is-hr { font-size: 13.5px; color: #FFFFFF; background: linear-gradient(135deg, #2563EB, #0168B7); }
+
+  body.dark-mode .hlp-top-row { background: #132544; border-color: #29466B; }
+  body.dark-mode .hlp-hol-chip { background: #2D151B; color: #FCA5A5; border-color: rgba(248,113,113,0.45); }
+  body.dark-mode .hlp-big-btn, body.dark-mode .fx-row, body.dark-mode .emg-row { background: #17233B; border-color: #2A3B58; }
+  body.dark-mode .fx-row.is-mine { background: #2D200E; border-color: #FBBF24; }
+  body.dark-mode .emg-row.is-hr { background: #132544; border-color: #38BDF8; }
+  body.dark-mode .hlp-lang-btn:not(.active), body.dark-mode .hlp-sw-btn:not(.on), body.dark-mode .fx-pbtn:not(.active) { background: #111A2E; border-color: #2A3B58; color: #CBD5E1; }
+  @media (prefers-reduced-motion: reduce) {
+    .hlp-fab, .hlp-fab::after, .hlp-callout, .w-spin, .w-pulse, .w-heat, .w-float, .w-drop, .w-flake, .sw-amb-p { animation: none !important; }
+  }
+</style>
+
 </head>
 <body class="sync-booting">
 
@@ -5935,6 +6358,7 @@
     <button type="button" class="dr-item" data-dr="view-notices" onclick="drawerSub('view-notices')"><i data-lucide="megaphone"></i><span data-i18n="noticeTitle">공지사항</span><span class="dr-badge" id="dr-noti-cnt">0</span></button>
     <button type="button" class="dr-item" data-dr="view-training" onclick="drawerSub('view-training')"><i data-lucide="graduation-cap"></i><span data-i18n="qTraining">안전 교육</span><span class="dr-badge" id="dr-tr-cnt" style="display:none;">0</span></button>
     <button type="button" class="dr-item" data-dr="meal-modal" onclick="toggleDrawer(false); openMealsModal();"><i data-lucide="utensils"></i><span data-i18n="qMeals">주간 식단표</span></button>
+    <button type="button" class="dr-item" data-dr="helper-modal" onclick="toggleDrawer(false); openHelperHub_();"><i data-lucide="sparkles"></i><span id="dr-nearby-lbl">생활 도우미 (날씨·환율·병원)</span></button>
     <button type="button" class="dr-item" data-dr="view-suggestion" onclick="drawerSub('view-suggestion')"><i data-lucide="message-circle"></i><span data-i18n="qSuggestion">익명 건의</span></button>
   </nav>
 
@@ -7230,14 +7654,168 @@
   </div>
 </div>
 
-<!-- ==================== v9.8: FLOATING MINI TRANSLATOR FAB + MODAL + BIG DISPLAY ==================== -->
-<button type="button" class="tr-fab-btn tap tap-light" id="idx-tr-fab" onclick="openMiniTranslator_()" data-tip="현장 8개국어 미니 번역기 · 음성입력·읽어주기·파파고 연결" aria-label="Translator">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/>
-    <path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
-  </svg>
-  <span class="tr-fab-lbl" id="idx-tr-fab-lbl">번역</span>
-</button>
+
+<!-- ==================== v9.9: KAKAOMAP NEARBY PLACES & LIFE APP LAUNCHER MODAL ==================== -->
+<div class="modal-mask" id="modal-nearby" style="z-index:535;" onclick="if(event.target===this) closeModal('modal-nearby')">
+  <div class="modal-sheet" style="max-width:560px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head" style="margin-bottom:8px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
+        <span style="font-size:19px;">📍</span>
+        <span id="nb-modal-title">내 주변 찾기 · 생활앱</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button type="button" class="btn btn-soft btn-sm tap" style="padding:5px 9px; font-size:11.5px;" onclick="locateNearbyUser_(true)">🎯 내 위치</button>
+        <button type="button" class="modal-x tap" onclick="closeModal('modal-nearby')"><i data-lucide="x"></i></button>
+      </div>
+    </div>
+
+    <div id="nb-loc-status" style="font-size:12px; font-weight:700; color:var(--ink-2); margin-bottom:9px; display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+      <span>📡 위치 확인 중...</span>
+    </div>
+
+    <div class="nb-cat-grid" id="nb-cat-grid"></div>
+    <div class="nb-map-box" id="nb-map-canvas">
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#475569;">지도를 불러오는 중...</div>
+    </div>
+    <div class="nb-list" id="nb-place-list"></div>
+
+    <div style="border-top:1px dashed var(--line); padding-top:11px;">
+      <div style="font-size:12px; font-weight:800; color:var(--ink-3); margin-bottom:7px;" id="nb-apps-title">🚀 자주 쓰는 생활 · 행정 필수 앱 (1탭 열기)</div>
+      <div class="nb-apps-grid" id="nb-apps-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v10.0: SPARKLING FLOATING HELPER FAB + UNIFIED HUB + FX + EMERGENCY + HOLIDAYS ==================== -->
+<div class="hlp-fab-wrap" id="idx-hlp-fab-wrap">
+  <div class="hlp-callout tap tap-light" id="idx-hlp-callout" style="display:none;" onclick="openHelperHub_()">✨ 번역 · 환율 · 병원 · 날씨 여기!</div>
+  <button type="button" class="hlp-fab tap tap-light" id="idx-tr-fab" onclick="openHelperHub_()" data-tip="생활 도우미 · 번역기·언어·환율·주변 병원·날씨·큰글씨" aria-label="Helper Hub">
+    <span class="hlp-fab-ic">✨</span>
+    <span class="hlp-fab-lbl" id="idx-tr-fab-lbl">도우미</span>
+  </button>
+</div>
+
+<div class="modal-mask" id="modal-helper-hub" style="z-index:530;" onclick="if(event.target===this) closeModal('modal-helper-hub')">
+  <div class="modal-sheet" style="max-width:520px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
+        <span style="font-size:19px;">✨</span>
+        <span id="hlp-hub-title">태림 생활 도우미</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-helper-hub')"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="hlp-top-row" id="hlp-top-weather-row">
+      <div id="hlp-weather-slot" style="display:flex; align-items:center; gap:8px; min-width:0; flex:1; cursor:pointer;" onclick="fetchFactoryWeather_(true)">
+        <span style="font-size:12.5px; font-weight:700; color:var(--ink-2);">🌤️ 공장 주변 날씨 불러오는 중...</span>
+      </div>
+      <button type="button" class="hlp-hol-chip tap" id="hlp-next-hol-btn" onclick="openHolidaysPop_()">🗓️ 쉬는 날</button>
+    </div>
+
+    <div class="hlp-grid-4" id="hlp-core-grid">
+      <button type="button" class="hlp-big-btn tap" onclick="closeModal('modal-helper-hub'); openMiniTranslator_();">
+        <div class="hlp-orb c-tr">🌐</div>
+        <div style="min-width:0;"><div class="hlp-bt-t" id="hlp-b1-t">번역기 · 파파고</div><div class="hlp-bt-s" id="hlp-b1-s">8개국 음성·큰글씨</div></div>
+      </button>
+      <button type="button" class="hlp-big-btn tap" onclick="closeModal('modal-helper-hub'); openFxCalcModal_();">
+        <div class="hlp-orb c-fx">💱</div>
+        <div style="min-width:0;"><div class="hlp-bt-t" id="hlp-b2-t">오늘의 환율</div><div class="hlp-bt-s" id="hlp-b2-s">송금 금액 1탭 계산</div></div>
+      </button>
+      <button type="button" class="hlp-big-btn tap" onclick="closeModal('modal-helper-hub'); openNearbyModal_();">
+        <div class="hlp-orb c-map">📍</div>
+        <div style="min-width:0;"><div class="hlp-bt-t" id="hlp-b3-t">주변 병원·마트</div><div class="hlp-bt-s" id="hlp-b3-s">약국·은행·길찾기</div></div>
+      </button>
+      <button type="button" class="hlp-big-btn tap" onclick="closeModal('modal-helper-hub'); openEmergencyModal_();">
+        <div class="hlp-orb c-emg">📞</div>
+        <div style="min-width:0;"><div class="hlp-bt-t" id="hlp-b4-t">인사 · 비상전화</div><div class="hlp-bt-s" id="hlp-b4-s">인사총무 · 1345 · 119</div></div>
+      </button>
+    </div>
+
+    <div style="font-size:11.5px; font-weight:800; color:var(--ink-3); margin-bottom:6px;" id="hlp-lang-title">🗣️ 8개국어 빠른 변경</div>
+    <div class="hlp-lang-grid" id="hlp-lang-grid"></div>
+
+    <div style="font-size:11.5px; font-weight:800; color:var(--ink-3); margin-bottom:6px;" id="hlp-sw-title">⚙️ 화면 · 앱 설정</div>
+    <div class="hlp-sw-row" id="hlp-sw-row"></div>
+  </div>
+</div>
+
+<!-- Exchange Rate Calculator Modal -->
+<div class="modal-mask" id="modal-fx-calc" style="z-index:536;" onclick="if(event.target===this) closeModal('modal-fx-calc')">
+  <div class="modal-sheet" style="max-width:480px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head" style="margin-bottom:8px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
+        <span>💱</span><span id="fx-modal-title">오늘의 송금 환율 계산기</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:5px;">
+        <button type="button" class="btn btn-soft btn-sm tap" style="padding:5px 9px; font-size:11.5px;" onclick="loadFxRates_(true)">🔄 갱신</button>
+        <button type="button" class="modal-x tap" onclick="closeModal('modal-fx-calc')"><i data-lucide="x"></i></button>
+      </div>
+    </div>
+    <div id="fx-meta-line" style="font-size:11.5px; color:var(--ink-3); font-weight:700; margin-bottom:9px;">실시간 기준 환율 (참고용 · 은행 수수료 별도)</div>
+    <div class="fx-preset-row" id="fx-presets">
+      <button type="button" class="fx-pbtn tap" data-amt="100000" onclick="setFxAmount_(100000)">10만원</button>
+      <button type="button" class="fx-pbtn tap" data-amt="500000" onclick="setFxAmount_(500000)">50만원</button>
+      <button type="button" class="fx-pbtn tap active" data-amt="1000000" onclick="setFxAmount_(1000000)">100만원</button>
+      <button type="button" class="fx-pbtn tap" data-amt="2000000" onclick="setFxAmount_(2000000)">200만원</button>
+    </div>
+    <div class="field" style="margin-bottom:11px;">
+      <input type="number" id="fx-krw-input" value="1000000" min="0" step="10000" inputmode="numeric" placeholder="한국 원화(KRW) 입력" oninput="renderFxRows_()" style="font-size:17px; font-weight:900; text-align:right; padding:11px 14px;">
+    </div>
+    <div id="fx-rows-box" style="max-height:46vh; overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- Emergency & Multilingual Help Phone Modal -->
+<div class="modal-mask" id="modal-emergency" style="z-index:537;" onclick="if(event.target===this) closeModal('modal-emergency')">
+  <div class="modal-sheet" style="max-width:480px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
+        <span>📞</span><span id="emg-modal-title">비상 · 다국어 통역 전화 & 가이드</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-emergency')"><i data-lucide="x"></i></button>
+    </div>
+    <a class="emg-row is-hr tap" href="tel:031-930-6442">
+      <div><div style="font-size:14px;font-weight:900;">🏢 태림 인사총무팀 (대표 전화)</div><div style="font-size:11.5px;color:var(--ink-2);margin-top:2px;">연차 · 위생복 · 근태 · 각종 증명서 문의</div></div>
+      <span class="emg-num is-hr">📞 031-930-6442</span>
+    </a>
+    <a class="emg-row tap" href="tel:1345">
+      <div><div style="font-size:14px;font-weight:900;">🌐 외국인종합안내센터 (20개국 통역)</div><div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">비자·생활·병원 소통 어려울 때 무료 통역</div></div>
+      <span class="emg-num">📞 1345</span>
+    </a>
+    <a class="emg-row tap" href="tel:119">
+      <div><div style="font-size:14px;font-weight:900;">🚑 응급 · 구급 · 화재 신고</div><div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">24시간 응급 출동 및 다국어 통역 연결</div></div>
+      <span class="emg-num">📞 119</span>
+    </a>
+    <a class="emg-row tap" href="tel:1350">
+      <div><div style="font-size:14px;font-weight:900;">💼 고용노동부 다국어 상담</div><div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">근로기준 · 산재 · 고용허가 상담</div></div>
+      <span class="emg-num">📞 1350</span>
+    </a>
+    <a class="emg-row tap" href="tel:112">
+      <div><div style="font-size:14px;font-weight:900;">🚓 경찰 긴급 신고</div><div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">긴급 범죄 · 사고 신고</div></div>
+      <span class="emg-num">📞 112</span>
+    </a>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+      <a class="btn btn-soft btn-sm tap" href="onboard.html" target="_blank" rel="noopener" style="text-decoration:none;">🌱 신입 웰컴 가이드</a>
+      <button type="button" class="btn btn-ghost btn-sm tap" onclick="closeModal('modal-emergency'); openModal('modal-size-guide');">👕 위생복 사이즈표</button>
+    </div>
+  </div>
+</div>
+
+<!-- Upcoming Holidays Modal -->
+<div class="modal-mask" id="modal-holidays-pop" style="z-index:538;" onclick="if(event.target===this) closeModal('modal-holidays-pop')">
+  <div class="modal-sheet" style="max-width:460px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title">🗓️ 다가오는 공휴일 · 회사 휴무일</div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-holidays-pop')"><i data-lucide="x"></i></button>
+    </div>
+    <div id="hol-pop-list" style="max-height:55vh; overflow-y:auto;"></div>
+  </div>
+</div>
 
 <div class="modal-mask" id="modal-mini-tr" style="z-index:540;" onclick="if(event.target===this) closeModal('modal-mini-tr')">
   <div class="modal-sheet" style="max-width:520px;">
@@ -8921,7 +9499,8 @@ function setLang(lang) {
   document.body.classList.toggle('lang-my', lang === 'my');
   if (lang === 'my') ensureMyanmarFont_();
   const fabLbl = document.getElementById('idx-tr-fab-lbl');
-  if (fabLbl) fabLbl.textContent = ({ ko:'번역', my:'ဘာသာ', vi:'Dịch', th:'แปล', ru:'Пер.', kk:'Ауд.', ne:'अनु.', en:'Tr' }[lang] || '번역');
+  if (typeof updateHelperLangLabels_ === 'function') updateHelperLangLabels_();
+  if (typeof updateNearbyLangLabels_ === 'function') updateNearbyLangLabels_();
   const sel = document.getElementById('lang-select');
   if (sel) sel.value = lang;
   document.querySelectorAll('#dr-lang-grid .dr-lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
@@ -9133,6 +9712,8 @@ function parseCfg(raw) {
   ['sizesTop','sizesBot','sizesMbot','sizesBoots','sizesCap'].forEach(k => { if (raw[k]) c[k]=String(raw[k]).split(',').map(s=>s.trim()).filter(Boolean); });
   if (raw.deptLeaders) { try { c.deptLeaders = typeof raw.deptLeaders === 'string' ? JSON.parse(raw.deptLeaders) : raw.deptLeaders; } catch(e){} }
   if (raw.siteManagers !== undefined && raw.siteManagers !== '') { try { const sm = typeof raw.siteManagers === 'string' ? JSON.parse(raw.siteManagers) : raw.siteManagers; c.siteManagers = Array.isArray(sm) ? sm.map(s=>String(s||'').trim()).filter(Boolean) : String(sm).split(',').map(s=>s.trim()).filter(Boolean); } catch(e){ c.siteManagers = []; } }
+  if (raw.kakaoJsKey !== undefined) c.kakaoJsKey = String(raw.kakaoJsKey || '').trim();
+  if (raw.factoryLoc !== undefined) { try { c.factoryLoc = typeof raw.factoryLoc === 'string' ? JSON.parse(raw.factoryLoc) : raw.factoryLoc; } catch(e){} }
   if (raw.splashNoticeIds !== undefined) { try { const parsed = typeof raw.splashNoticeIds === 'string' ? JSON.parse(raw.splashNoticeIds) : raw.splashNoticeIds; c.splashNoticeIds = Array.isArray(parsed) ? parsed : []; } catch(e){ c.splashNoticeIds = []; } }
   if (raw.trDateVis !== undefined && raw.trDateVis !== '') {
     try {
@@ -10168,9 +10749,10 @@ function updateIdxSplashBubble_() {
   _idxSplashHasNotice = Boolean(noti);
   bub.classList.toggle('has-notice', Boolean(noti));
 
+  const wHtml = (typeof buildIdxSplashWeatherHtml_ === 'function') ? buildIdxSplashWeatherHtml_() : '';
   if (noti) {
     const cleanDesc = cleanNoticeText_(noti.content || '').replace(/\n+/g, ' ').trim();
-    body.innerHTML = `
+    body.innerHTML = `${wHtml}
       <div class="sbub-noti-block">
         <span class="sbub-tag noti">📢 중요 공지 · ${esc(noti.category || '안내')}</span>
         <div class="sbub-noti-title">${esc(noti.title)}</div>
@@ -10182,7 +10764,7 @@ function updateIdxSplashBubble_() {
       </div>
     `;
   } else {
-    body.innerHTML = `
+    body.innerHTML = `${wHtml}
       <span class="sbub-tag meal">${esc(meal.label)}</span>
       <div class="sbub-meal-txt">${esc(meal.menu)}</div>
       <div class="sbub-meal-sub">${meal.hasMeal ? '맛있게 드시고 오늘도 안전한 하루 보내세요 😊' : (_idxDataReady ? '관리자 콘솔에 식단표가 등록되면 자동으로 표시됩니다 😊' : '잠시만 기다려 주세요!')}</div>
@@ -18319,8 +18901,577 @@ function openExternalPapago_() {
   }
 }
 
+// ==================== v9.9: KAKAOMAP NEARBY PLACES + LIFE APP LAUNCHER + MY LEGAL DOCS D-DAY ====================
+const DEFAULT_KAKAO_JS_KEY = '55e912ad447020fa3718154ea5eaabca';
+const DEFAULT_FACTORY_LOC = { name: '태림에프웰(기본)', lat: 37.7599, lng: 126.7802 };
+let _kakaoSdkPromise = null;
+let _nbMap = null;
+let _nbMarkers = [];
+let _nbInfoWin = null;
+let _nbUserPos = null;
+let _nbLocSource = 'DEFAULT';
+let _nbCurCat = 'hospital';
+let _nbLastPlaces = [];
+
+const NB_CATS_ = [
+  { key:'hospital', kw:'병원',     ic:'🏥', lbl:{ ko:'병원',     my:'ဆေးရုံ',     vi:'Bệnh viện', th:'โรงพยาบาล', ru:'Больница', kk:'Аурухана', ne:'अस्पताल',  en:'Hospital' } },
+  { key:'pharmacy', kw:'약국',     ic:'💊', lbl:{ ko:'약국',     my:'ဆေးဆိုင်',   vi:'Nhà thuốc', th:'ร้านขายยา', ru:'Аптека',   kk:'Дәріхана', ne:'औषधि पसल', en:'Pharmacy' } },
+  { key:'health',   kw:'보건소',   ic:'🩺', lbl:{ ko:'보건소',   my:'ကျန်းမာရေး', vi:'Trạm y tế', th:'อนามัย',     ru:'Медцентр', kk:'Емхана',   ne:'स्वास्थ्य', en:'Health Ctr' } },
+  { key:'bank',     kw:'은행',     ic:'🏦', lbl:{ ko:'은행·송금', my:'ဘဏ်·ငွေလွှဲ', vi:'Ngân hàng', th:'ธนาคาร',    ru:'Банк',     kk:'Банк',     ne:'बैंक',      en:'Bank' } },
+  { key:'mart',     kw:'아시아마트', ic:'🛒', lbl:{ ko:'아시아마트', my:'အာရှစျေး',   vi:'Chợ Á',     th:'ร้านเอเชีย', ru:'Азия-март',kk:'Азия маркет',ne:'एसिया मार्ट',en:'Asia Mart' } },
+  { key:'cvs',      kw:'편의점',   ic:'🏪', lbl:{ ko:'편의점',   my:'စတိုးဆိုင်',  vi:'Tiện lợi',  th:'ร้านสะดวกซื้อ', ru:'Магазин', kk:'Дүкен',    ne:'पसल',      en:'Conv. Store' } }
+];
+
+function getNearbyUiTxt_() {
+  return {
+    ko: { homeT:'내 주변 병원·약국 · 생활앱', homeS:'병원 · 약국 · 보건소 · 은행 · 아시아마트 · 비자 앱', dr:'내 주변 · 생활앱', title:'내 주변 찾기 · 생활앱', apps:'🚀 자주 쓰는 생활 · 행정 필수 앱 (1탭 열기)', gpsOk:'📍 현재 내 위치 기준 검색 중', gpsDef:'🏭 기본 위치 기준 (GPS 허용 시 내 위치로 자동 전환)', loading:'주변 장소를 찾고 있습니다...', empty:'반경 5km 내 검색 결과가 없습니다.', dir:'길찾기', tel:'전화' },
+    my: { homeT:'အနီးအနား ဆေးရုံ·ဆေးဆိုင် · အက်ပ်များ', homeS:'ဆေးရုံ · ဆေးဆိုင် · ဘဏ် · အာရှစျေး · ဗီဇာအက်ပ်', dr:'အနီးအနား · အက်ပ်', title:'အနီးအနားရှာရန် · အက်ပ်များ', apps:'🚀 အသုံးများသော အက်ပ်များ', gpsOk:'📍 လက်ရှိတည်နေရာဖြင့် ရှာနေသည်', gpsDef:'🏭 မူလတည်နေရာ (GPS ဖွင့်ပါက မိမိနေရာ)', loading:'ရှာဖွေနေသည်...', empty:'အနီးအနားတွင် မတွေ့ပါ။', dir:'လမ်းညွှန်', tel:'ဖုန်း' },
+    vi: { homeT:'Bệnh viện · Nhà thuốc quanh đây & Ứng dụng', homeS:'Bệnh viện · Nhà thuốc · Ngân hàng · Chợ Á · Visa', dr:'Quanh đây · App', title:'Tìm quanh đây · Ứng dụng', apps:'🚀 Ứng dụng cần thiết (1 chạm)', gpsOk:'📍 Theo vị trí GPS của bạn', gpsDef:'🏭 Vị trí mặc định (Bật GPS để xem gần bạn)', loading:'Đang tìm địa điểm...', empty:'Không tìm thấy trong 5km.', dir:'Chỉ đường', tel:'Gọi' },
+    th: { homeT:'โรงพยาบาล · ร้านยาใกล้ฉัน & แอปจำเป็น', homeS:'โรงพยาบาล · ร้านยา · ธนาคาร · ร้านเอเชีย · วีซ่า', dr:'ใกล้ฉัน · แอป', title:'ค้นหาใกล้ฉัน · แอปจำเป็น', apps:'🚀 แอปจำเป็นในชีวิตประจำวัน', gpsOk:'📍 ค้นหาจากตำแหน่ง GPS ของคุณ', gpsDef:'🏭 ตำแหน่งเริ่มต้น (อนุญาต GPS เพื่อดูใกล้คุณ)', loading:'กำลังค้นหา...', empty:'ไม่พบสถานที่ในระยะ 5 กม.', dir:'นำทาง', tel:'โทร' },
+    ru: { homeT:'Больницы · Аптеки рядом и Приложения', homeS:'Больница · Аптека · Банк · Азия-март · Виза', dr:'Рядом · Прилож.', title:'Поиск рядом · Приложения', apps:'🚀 Полезные сервисы и приложения', gpsOk:'📍 Поиск по вашему GPS', gpsDef:'🏭 По умолчанию (разрешите GPS)', loading:'Поиск мест рядом...', empty:'Ничего не найдено в радиусе 5 км.', dir:'Маршрут', tel:'Звонок' },
+    kk: { homeT:'Жақын аурухана · дәріхана және Қосымшалар', homeS:'Аурухана · Дәріхана · Банк · Азия маркет · Виза', dr:'Жақын маң · App', title:'Жақын маңнан іздеу · Қосымшалар', apps:'🚀 Пайдалы қосымшалар', gpsOk:'📍 GPS орныңыз бойынша іздеу', gpsDef:'🏭 Әдепкі орын (GPS қосыңыз)', loading:'Іздеуде...', empty:'5 км ішінде табылмады.', dir:'Бағыт', tel:'Қоңырау' },
+    ne: { homeT:'नजिकको अस्पताल · औषधि पसल र एपहरू', homeS:'अस्पताल · औषधि · बैंक · एसिया मार्ट · भिसा', dr:'नजिकै · एप', title:'नजिकै खोज्नुहोस् · एपहरू', apps:'🚀 उपयोगी एप र सेवाहरू', gpsOk:'📍 तपाईंको GPS स्थान अनुसार', gpsDef:'🏭 पूर्वनिर्धारित स्थान (GPS खोल्नुहोस्)', loading:'खोजिँदैछ...', empty:'५ किमी भित्र भेटिएन।', dir:'बाटो', tel:'फोन' },
+    en: { homeT:'Nearby Clinics · Pharmacies & Life Apps', homeS:'Hospital · Pharmacy · Health Ctr · Bank · Asia Mart', dr:'Nearby · Apps', title:'Nearby Places & Essential Apps', apps:'🚀 Essential Life & Visa Apps (1-Tap)', gpsOk:'📍 Searching around your GPS location', gpsDef:'🏭 Default location (allow GPS for nearby)', loading:'Searching nearby places...', empty:'No places found within 5km.', dir:'Route', tel:'Call' }
+  }[app.lang] || { homeT:'내 주변 병원·약국 · 생활앱', homeS:'병원 · 약국 · 보건소 · 은행 · 아시아마트 · 비자 앱', dr:'내 주변 · 생활앱', title:'내 주변 찾기 · 생활앱', apps:'🚀 자주 쓰는 생활 · 행정 필수 앱 (1탭 열기)', gpsOk:'📍 현재 내 위치 기준 검색 중', gpsDef:'🏭 기본 위치 기준', loading:'주변 장소를 찾고 있습니다...', empty:'검색 결과가 없습니다.', dir:'길찾기', tel:'전화' };
+}
+
+function updateNearbyLangLabels_() {
+  const t = getNearbyUiTxt_();
+  const ht = document.getElementById('home-nb-title'); if (ht) ht.textContent = t.homeT;
+  const hs = document.getElementById('home-nb-sub'); if (hs) hs.textContent = t.homeS;
+  const dr = document.getElementById('dr-nearby-lbl'); if (dr) dr.textContent = t.dr;
+  const mt = document.getElementById('nb-modal-title'); if (mt) mt.textContent = t.title;
+  const at = document.getElementById('nb-apps-title'); if (at) at.textContent = t.apps;
+}
+updateNearbyLangLabels_();
+
+function getKakaoJsKey_() {
+  return String((app.data && app.data.config && app.data.config.kakaoJsKey) || DEFAULT_KAKAO_JS_KEY).trim();
+}
+function getFactoryDefaultPos_() {
+  const f = (app.data && app.data.config && app.data.config.factoryLoc) || {};
+  const lat = Number(f.lat), lng = Number(f.lng);
+  if (lat && lng) return { name: f.name || '회사 기준', lat, lng };
+  return DEFAULT_FACTORY_LOC;
+}
+
+function ensureKakaoMapsSdk_() {
+  if (window.kakao && window.kakao.maps && window.kakao.maps.services) return Promise.resolve(true);
+  if (_kakaoSdkPromise) return _kakaoSdkPromise;
+  const key = getKakaoJsKey_();
+  if (!key) return Promise.resolve(false);
+  _kakaoSdkPromise = new Promise(resolve => {
+    const s = document.createElement('script');
+    s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&libraries=services&autoload=false`;
+    s.onload = () => {
+      if (window.kakao && window.kakao.maps) {
+        window.kakao.maps.load(() => resolve(true));
+      } else resolve(false);
+    };
+    s.onerror = () => { _kakaoSdkPromise = null; resolve(false); };
+    document.head.appendChild(s);
+  });
+  return _kakaoSdkPromise;
+}
+
+function renderNearbyCatButtons_() {
+  const el = document.getElementById('nb-cat-grid');
+  if (!el) return;
+  el.innerHTML = NB_CATS_.map(c => {
+    const lb = (c.lbl && c.lbl[app.lang]) || c.lbl.ko;
+    return `<button type="button" class="nb-cat-btn tap ${_nbCurCat === c.key ? 'active' : ''}" onclick="pickNearbyCat_('${c.key}')"><span>${c.ic}</span><span>${esc(lb)}</span></button>`;
+  }).join('');
+}
+
+function renderNearbyAppsGrid_() {
+  const el = document.getElementById('nb-apps-grid');
+  if (!el) return;
+  el.innerHTML = `
+    <button type="button" class="nb-app-link tap" onclick="closeModal('modal-nearby'); openMiniTranslator_();"><span class="nb-app-ic">🌐</span><span>미니 번역기</span></button>
+    <a class="nb-app-link tap" href="https://papago.naver.com/" target="_blank" rel="noopener"><span class="nb-app-ic">🦜</span><span>파파고</span></a>
+    <a class="nb-app-link tap" href="https://www.hikorea.go.kr/" target="_blank" rel="noopener"><span class="nb-app-ic">🛂</span><span>하이코리아(비자)</span></a>
+    <a class="nb-app-link tap" href="https://www.eps.go.kr/" target="_blank" rel="noopener"><span class="nb-app-ic">🇰🇷</span><span>고용허가제(EPS)</span></a>
+    <a class="nb-app-link tap" href="https://www.e-gen.or.kr/egen/search_hospital.do" target="_blank" rel="noopener"><span class="nb-app-ic">🚑</span><span>야간·휴일 병원</span></a>
+    <a class="nb-app-link tap" href="https://map.kakao.com/" target="_blank" rel="noopener"><span class="nb-app-ic">🗺️</span><span>카카오맵</span></a>
+  `;
+}
+
+function openNearbyModal_(catKey) {
+  if (catKey) _nbCurCat = catKey;
+  updateNearbyLangLabels_();
+  renderNearbyCatButtons_();
+  renderNearbyAppsGrid_();
+  openModal('modal-nearby');
+  if (window.lucide) lucide.createIcons();
+  setTimeout(() => {
+    if (!_nbUserPos) locateNearbyUser_(false);
+    else searchNearbyCategory_(_nbCurCat);
+  }, 180);
+}
+
+function pickNearbyCat_(key) {
+  _nbCurCat = key;
+  renderNearbyCatButtons_();
+  searchNearbyCategory_(key);
+}
+
+function locateNearbyUser_(forceRefresh) {
+  const stEl = document.getElementById('nb-loc-status');
+  const t = getNearbyUiTxt_();
+  const defPos = getFactoryDefaultPos_();
+  const useDefault = () => {
+    _nbUserPos = { lat: defPos.lat, lng: defPos.lng };
+    _nbLocSource = 'DEFAULT';
+    if (stEl) stEl.innerHTML = `<span>${esc(t.gpsDef)} · <b>${esc(defPos.name)}</b></span>`;
+    searchNearbyCategory_(_nbCurCat);
+  };
+  if (!navigator.geolocation) { useDefault(); return; }
+  if (stEl) stEl.innerHTML = `<span>📡 GPS 위치 확인 중...</span>`;
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      _nbUserPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      _nbLocSource = 'GPS';
+      if (stEl) stEl.innerHTML = `<span style="color:var(--green);">${esc(t.gpsOk)}</span>`;
+      if (forceRefresh) showToast('현재 내 위치로 갱신되었습니다.');
+      searchNearbyCategory_(_nbCurCat);
+    },
+    () => { useDefault(); },
+    { enableHighAccuracy: true, timeout: 6500, maximumAge: forceRefresh ? 0 : 120000 }
+  );
+}
+
+async function searchNearbyCategory_(catKey) {
+  const cat = NB_CATS_.find(c => c.key === catKey) || NB_CATS_[0];
+  const listEl = document.getElementById('nb-place-list');
+  const mapEl = document.getElementById('nb-map-canvas');
+  const t = getNearbyUiTxt_();
+  if (!_nbUserPos) {
+    const defPos = getFactoryDefaultPos_();
+    _nbUserPos = { lat: defPos.lat, lng: defPos.lng };
+  }
+  if (listEl) listEl.innerHTML = `<div style="text-align:center; padding:18px; font-size:13px; color:var(--ink-3); font-weight:700;">${esc(t.loading)}</div>`;
+
+  const ok = await ensureKakaoMapsSdk_();
+  if (!ok || !window.kakao || !window.kakao.maps || !window.kakao.maps.services) {
+    const qUrl = `https://map.kakao.com/link/search/${encodeURIComponent(cat.kw)}`;
+    if (mapEl) {
+      mapEl.innerHTML = `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center;background:var(--bg);"><div style="font-size:13px;font-weight:800;color:var(--ink-2);">카카오맵 지도 연결 대기 중</div><a href="${qUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm tap tap-light" style="text-decoration:none;">🗺️ 카카오맵에서 [${esc(cat.kw)}] 바로 검색 ↗</a></div>`;
+    }
+    if (listEl) listEl.innerHTML = '';
+    return;
+  }
+
+  const center = new kakao.maps.LatLng(_nbUserPos.lat, _nbUserPos.lng);
+  if (!_nbMap) {
+    mapEl.innerHTML = '';
+    _nbMap = new kakao.maps.Map(mapEl, { center, level: 5 });
+    _nbInfoWin = new kakao.maps.InfoWindow({ zIndex: 5 });
+  } else {
+    _nbMap.relayout();
+    _nbMap.setCenter(center);
+  }
+  _nbMarkers.forEach(m => m.setMap(null));
+  _nbMarkers = [];
+  if (_nbInfoWin) _nbInfoWin.close();
+
+  const meMarker = new kakao.maps.Marker({ position: center, map: _nbMap });
+  _nbMarkers.push(meMarker);
+
+  const ps = new kakao.maps.services.Places();
+  const runSearch = (kw, isFallback) => {
+    ps.keywordSearch(kw, (data, status) => {
+      if (status !== kakao.maps.services.Status.OK || !data || !data.length) {
+        if (cat.key === 'mart' && !isFallback) { runSearch('외국인마트', true); return; }
+        _nbLastPlaces = [];
+        if (listEl) {
+          const qUrl = `https://map.kakao.com/link/search/${encodeURIComponent(cat.kw)}`;
+          listEl.innerHTML = `<div style="text-align:center; padding:16px; font-size:13px; color:var(--ink-3);">${esc(t.empty)}<div style="margin-top:8px;"><a href="${qUrl}" target="_blank" rel="noopener" class="btn btn-soft btn-sm" style="text-decoration:none;">🗺️ 카카오맵 전체 검색 ↗</a></div></div>`;
+        }
+        return;
+      }
+      const items = data.slice(0, 10);
+      _nbLastPlaces = items;
+      const bounds = new kakao.maps.LatLngBounds();
+      bounds.extend(center);
+      items.forEach((p, idxNum) => {
+        const pos = new kakao.maps.LatLng(Number(p.y), Number(p.x));
+        bounds.extend(pos);
+        const mk = new kakao.maps.Marker({ position: pos, map: _nbMap });
+        kakao.maps.event.addListener(mk, 'click', () => focusNearbyPlace_(idxNum));
+        _nbMarkers.push(mk);
+      });
+      _nbMap.setBounds(bounds);
+
+      if (listEl) {
+        listEl.innerHTML = items.map((p, i) => {
+          const distM = Number(p.distance || 0);
+          const distStr = distM ? (distM >= 1000 ? `${(distM/1000).toFixed(1)}km` : `${distM}m`) : '';
+          const addr = p.road_address_name || p.address_name || '';
+          const toUrl = `https://map.kakao.com/link/to/${encodeURIComponent(p.place_name)},${p.y},${p.x}`;
+          return `
+            <div class="nb-place-row tap" onclick="focusNearbyPlace_(${i})">
+              <div style="display:flex; align-items:flex-start; gap:8px; min-width:0; flex:1;">
+                <span class="nb-place-num">${i + 1}</span>
+                <div style="min-width:0;">
+                  <div class="nb-place-name">${esc(p.place_name)} ${distStr ? `<span class="badge b-blue" style="font-size:10px;padding:1px 5px;margin-left:3px;">${esc(distStr)}</span>` : ''}</div>
+                  <div class="nb-place-addr">${esc(addr)}</div>
+                </div>
+              </div>
+              <div class="nb-place-acts" onclick="event.stopPropagation()">
+                ${p.phone ? `<a class="nb-act-a nb-act-tel" href="tel:${esc(p.phone)}">📞 ${esc(t.tel)}</a>` : ''}
+                <a class="nb-act-a nb-act-go" href="${toUrl}" target="_blank" rel="noopener">🧭 ${esc(t.dir)}</a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }, { location: center, radius: 5000, sort: kakao.maps.services.SortBy.DISTANCE });
+  };
+  runSearch(cat.kw, false);
+}
+
+function focusNearbyPlace_(idxNum) {
+  const p = _nbLastPlaces[idxNum];
+  if (!p || !_nbMap || !_nbInfoWin) return;
+  const pos = new kakao.maps.LatLng(Number(p.y), Number(p.x));
+  _nbMap.panTo(pos);
+  const mk = _nbMarkers[idxNum + 1];
+  _nbInfoWin.setContent(`<div style="padding:6px 10px;font-size:12px;font-weight:800;color:#0F172A;white-space:nowrap;">${idxNum + 1}. ${esc(p.place_name)}</div>`);
+  if (mk) _nbInfoWin.open(_nbMap, mk);
+}
+
+
+const WEATHER_SVG_V10_ = {
+  sunny: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="9.5" fill="#FBBF24" stroke="#F59E0B" stroke-width="1.5"/><g class="w-spin" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"><line x1="24" y1="5" x2="24" y2="10"/><line x1="24" y1="38" x2="24" y2="43"/><line x1="5" y1="24" x2="10" y2="24"/><line x1="38" y1="24" x2="43" y2="24"/><line x1="10.6" y1="10.6" x2="14.1" y2="14.1"/><line x1="33.9" y1="33.9" x2="37.4" y2="37.4"/><line x1="37.4" y1="10.6" x2="33.9" y2="14.1"/><line x1="14.1" y1="33.9" x2="10.6" y2="37.4"/></g></svg>`,
+  hot: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle class="w-pulse" cx="24" cy="19" r="9.5" fill="#F97316" stroke="#EA580C" stroke-width="1.6"/><g class="w-spin" style="transform-origin:24px 19px" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"><line x1="24" y1="3" x2="24" y2="7"/><line x1="10" y1="19" x2="13" y2="19"/><line x1="35" y1="19" x2="38" y2="19"/><line x1="13" y1="8" x2="15.5" y2="10.5"/><line x1="35" y1="8" x2="32.5" y2="10.5"/></g><path class="w-heat" d="M12 35c2.5-2.5 5 2.5 7.5 0s5 2.5 7.5 0 5 2.5 7.5 0" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round"/><path class="w-heat" style="animation-delay:.4s" d="M15 41c2.2-2 4.5 2 6.7 0s4.5 2 6.7 0 4.5 2 6.7 0" stroke="#F97316" stroke-width="2" stroke-linecap="round"/></svg>`,
+  cloudy: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M16 21a7 7 0 0 1 13.5-2.2A5.5 5.5 0 0 1 35 24.5a5.5 5.5 0 0 1-5.5 5.5H16a5.5 5.5 0 0 1 0-11z" fill="#CBD5E1"/><path class="w-float" d="M13 36h22a6.5 6.5 0 0 0 .8-12.9A8.5 8.5 0 0 0 19.3 21a6.5 6.5 0 0 0-6.3 15z" fill="#94A3B8" stroke="#64748B" stroke-width="1.2"/></svg>`,
+  rain: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="w-float" d="M12 29h23a6 6 0 0 0 .8-11.9A8.2 8.2 0 0 0 19.8 15a6 6 0 0 0-7.8 14z" fill="#64748B"/><line class="w-drop" x1="17" y1="31" x2="15" y2="37" stroke="#0EA5E9" stroke-width="2.6" stroke-linecap="round"/><line class="w-drop d2" x1="25" y1="31" x2="23" y2="37" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round"/><line class="w-drop d3" x1="33" y1="31" x2="31" y2="37" stroke="#0EA5E9" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+  snow: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="w-float" d="M12 28h23a6 6 0 0 0 .8-11.9A8.2 8.2 0 0 0 19.8 14a6 6 0 0 0-7.8 14z" fill="#93C5FD"/><circle class="w-flake" cx="16" cy="33" r="2.3" fill="#38BDF8"/><circle class="w-flake f2" cx="24" cy="35" r="2.6" fill="#0284C7"/><circle class="w-flake f3" cx="32" cy="33" r="2.3" fill="#38BDF8"/></svg>`,
+  cold: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><g class="w-spin" stroke="#06B6D4" stroke-width="2.6" stroke-linecap="round"><line x1="24" y1="7" x2="24" y2="41"/><line x1="7" y1="24" x2="41" y2="24"/><line x1="12" y1="12" x2="36" y2="36"/><line x1="36" y1="12" x2="12" y2="36"/></g><circle class="w-pulse" cx="24" cy="24" r="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/></svg>`
+};
+
+const FX_CURRENCIES_V10_ = [
+  { code:'VND', flag:'🇻🇳', lang:'vi', name:'베트남 동',     unit:'₫',   fb:18.2 },
+  { code:'MMK', flag:'🇲🇲', lang:'my', name:'미얀마 짯',     unit:'Ks',  fb:1.48 },
+  { code:'THB', flag:'🇹🇭', lang:'th', name:'태국 바트',     unit:'฿',   fb:0.0245 },
+  { code:'NPR', flag:'🇳🇵', lang:'ne', name:'네팔 루피',     unit:'Rs',  fb:0.095 },
+  { code:'RUB', flag:'🇷🇺', lang:'ru', name:'러시아 루블',   unit:'₽',   fb:0.068 },
+  { code:'KZT', flag:'🇰🇿', lang:'kk', name:'카자흐 텡게',   unit:'₸',   fb:0.355 },
+  { code:'USD', flag:'🇺🇸', lang:'en', name:'미국 달러',     unit:'$',   fb:0.00071 }
+];
+
+// ==================== v10.0: FACTORY WEATHER + SPARKLING HELPER HUB + FX CALCULATOR + EMERGENCY ====================
+const KEY_WEATHER_CACHE_V10 = 'taerim_hr_v10_weather_cache';
+const KEY_FX_CACHE_V10 = 'taerim_hr_v10_fx_cache';
+const KEY_HLP_SEEN_V10 = 'taerim_hr_v10_hlp_seen';
+let _v10Weather = null;
+let _v10FxRates = null;
+let _v10FxUpdated = '';
+
+function classifyFactoryWeatherV10_(wmoCode, tempC, lang) {
+  const c = Number(wmoCode || 0);
+  const t = Number(tempC);
+  const dict = {
+    ko: { snow:['눈 내림','눈길 출퇴근 미끄럼 주의하세요!'], rain:['비 내림','우산 챙기시고 빗길 조심하세요!'], hot:['더움 · 폭염','물 자주 드시고 휴식 챙기세요!'], cold:['추움 · 한파','영하권 추위! 따뜻하게 입으세요.'], cloudy:['구름 · 흐림','오늘도 안전하고 힘찬 하루 되세요!'], sunny:['맑음','화창한 날씨! 오늘도 안전 작업 화이팅!'] },
+    my: { snow:['နှင်းကျ','လမ်းချော်တတ်၍ ဂရုစိုက်ပါ!'], rain:['မိုးရွာ','ထီးယူပြီး ဘေးကင်းစွာသွားပါ!'], hot:['အလွန်ပူ','ရေများများသောက်ပြီး အနားယူပါ!'], cold:['အေးခဲ','နွေးနွေးထွေးထွေး ဝတ်ဆင်ပါ!'], cloudy:['တိမ်ထူ','ဘေးကင်းသောနေ့လေး ဖြစ်ပါစေ!'], sunny:['နေသာ','ရာသီဥတုသာယာသည် · ဘေးကင်းစွာအလုပ်လုပ်ပါ!'] },
+    vi: { snow:['Có tuyết','Đường trơn, đi làm cẩn thận nhé!'], rain:['Có mưa','Nhớ mang ô và đi đường cẩn thận!'], hot:['Nắng nóng','Uống đủ nước và nghỉ ngơi nhé!'], cold:['Rất lạnh','Trời rét đậm, nhớ mặc thật ấm!'], cloudy:['Nhiều mây','Chúc một ngày làm việc an toàn!'], sunny:['Trời nắng','Thời tiết đẹp, làm việc an toàn nhé!'] },
+    th: { snow:['หิมะตก','ระวังถนนลื่นระหว่างเดินทาง!'], rain:['ฝนตก','พกร่มและเดินทางอย่างปลอดภัย!'], hot:['อากาศร้อน','ดื่มน้ำบ่อยๆ และพักผ่อนให้เพียงพอ!'], cold:['หนาวจัด','อากาศหนาวมาก ใส่เสื้อให้อบอุ่น!'], cloudy:['มีเมฆมาก','ขอให้ทำงานอย่างปลอดภัยตลอดวัน!'], sunny:['แจ่มใส','อากาศดี ขอให้ทำงานอย่างปลอดภัย!'] },
+    ru: { snow:['Снег','Осторожно, на дороге скользко!'], rain:['Дождь','Возьмите зонт, берегите себя!'], hot:['Жарко','Пейте больше воды и отдыхайте!'], cold:['Мороз','Очень холодно, одевайтесь теплее!'], cloudy:['Облачно','Безопасного и хорошего рабочего дня!'], sunny:['Ясно','Отличная погода, удачной смены!'] },
+    kk: { snow:['Қар','Жол тайғақ, абай болыңыз!'], rain:['Жаңбыр','Қолшатыр алыңыз, сақ болыңыз!'], hot:['Ыстық','Су көбірек ішіп, демалыңыз!'], cold:['Аяз','Күн суық, жылы киініңіз!'], cloudy:['Бұлтты','Қауіпсіз әрі сәтті күн тілейміз!'], sunny:['Ашық','Ауа райы жақсы, сәтті жұмыс!'] },
+    ne: { snow:['हिउँ','बाटो चिप्लो छ, सुरक्षित आउनुहोस्!'], rain:['पानी पर्दै','छाता बोक्नुहोस् र सुरक्षित रहनुहोस्!'], hot:['धेरै गर्मी','पानी धेरै पिउनुहोस् र आराम गर्नुहोस्!'], cold:['धेरै जाडो','न्यानो कपडा लगाउनुहोस्!'], cloudy:['बादल','आजको दिन सुरक्षित र शुभ रहोस्!'], sunny:['घाम लागेको','मौसम राम्रो छ, सुरक्षित काम गर्नुहोस्!'] },
+    en: { snow:['Snowing','Watch out for slippery roads!'], rain:['Rainy','Bring an umbrella & commute safely!'], hot:['Hot','Stay hydrated & take breaks!'], cold:['Freezing','Bundle up warm today!'], cloudy:['Cloudy','Have a safe and great shift!'], sunny:['Sunny','Clear skies! Stay safe today!'] }
+  }[lang] || { snow:['눈 내림','눈길 출퇴근 미끄럼 주의하세요!'], rain:['비 내림','우산 챙기시고 빗길 조심하세요!'], hot:['더움 · 폭염','물 자주 드시고 휴식 챙기세요!'], cold:['추움 · 한파','영하권 추위! 따뜻하게 입으세요.'], cloudy:['구름 · 흐림','오늘도 안전하고 힘찬 하루 되세요!'], sunny:['맑음','화창한 날씨! 오늘도 안전 작업 화이팅!'] };
+  if ([71,73,75,77,85,86].includes(c)) return { key:'snow', cls:'is-snow', label:dict.snow[0], tip:dict.snow[1] };
+  if ([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(c)) return { key:'rain', cls:'is-rain', label:dict.rain[0], tip:dict.rain[1] };
+  if (t >= 28) return { key:'hot', cls:'is-hot', label:dict.hot[0], tip:dict.hot[1] };
+  if (t <= 0) return { key:'cold', cls:'is-cold', label:dict.cold[0], tip:dict.cold[1] };
+  if ([2,3,45,48].includes(c)) return { key:'cloudy', cls:'is-cloud', label:dict.cloudy[0], tip:dict.cloudy[1] };
+  return { key:'sunny', cls:'', label:dict.sunny[0], tip:dict.sunny[1] };
+}
+
+function loadCachedWeatherV10_() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY_WEATHER_CACHE_V10) || 'null');
+    if (raw && typeof raw.temp === 'number' && (Date.now() - Number(raw.ts || 0) < 3 * 3600000)) {
+      _v10Weather = raw;
+    }
+  } catch (e) {}
+}
+loadCachedWeatherV10_();
+
+function applySplashWeatherAmbient_(wKey) {
+  const wrap = document.querySelector('#app-splash .splash-char-wrap');
+  if (!wrap) return;
+  let layer = wrap.querySelector('.sw-ambient-layer');
+  if (wKey !== 'rain' && wKey !== 'snow') { if (layer) layer.remove(); return; }
+  if (!layer) {
+    layer = document.createElement('div');
+    layer.className = 'sw-ambient-layer';
+    wrap.appendChild(layer);
+  }
+  const dots = [];
+  for (let i = 0; i < 12; i++) {
+    const left = Math.round((i * 8.5 + (i % 3) * 3) % 96);
+    const delay = ((i * 0.27) % 1.8).toFixed(2);
+    dots.push(`<span class="sw-amb-p ${wKey}" style="left:${left}%;animation-delay:${delay}s;"></span>`);
+  }
+  layer.innerHTML = dots.join('');
+}
+
+function buildIdxSplashWeatherHtml_() {
+  if (!_v10Weather) return '';
+  const st = classifyFactoryWeatherV10_(_v10Weather.code, _v10Weather.temp, app.lang);
+  const fac = getFactoryDefaultPos_();
+  setTimeout(() => applySplashWeatherAmbient_(st.key), 0);
+  return `
+    <div class="sw-bar ${st.cls}">
+      <div class="sw-ic-wrap">${WEATHER_SVG_V10_[st.key]}</div>
+      <div class="sw-info">
+        <div class="sw-top">
+          <span class="sw-temp">${Math.round(_v10Weather.temp)}°C</span>
+          <span class="sw-cond">${esc(st.label)}</span>
+          <span class="sw-loc">${esc(fac.name.replace('(기본)',''))}</span>
+        </div>
+        <div class="sw-tip">${esc(st.tip)}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderHelperWeatherSlot_() {
+  const slot = document.getElementById('hlp-weather-slot');
+  if (!slot) return;
+  if (!_v10Weather) {
+    slot.innerHTML = `<span style="font-size:12.5px; font-weight:700; color:var(--ink-2);">🌤️ 날씨 불러오는 중...</span>`;
+    return;
+  }
+  const st = classifyFactoryWeatherV10_(_v10Weather.code, _v10Weather.temp, app.lang);
+  slot.innerHTML = `
+    <div style="width:36px;height:36px;flex-shrink:0;">${WEATHER_SVG_V10_[st.key]}</div>
+    <div style="min-width:0;">
+      <div style="font-size:14px;font-weight:900;color:var(--ink);">${Math.round(_v10Weather.temp)}°C · <span style="color:var(--primary);">${esc(st.label)}</span></div>
+      <div style="font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(st.tip)}</div>
+    </div>
+  `;
+}
+
+async function fetchFactoryWeather_(force) {
+  if (!force && _v10Weather && (Date.now() - Number(_v10Weather.ts || 0) < 30 * 60000)) {
+    renderHelperWeatherSlot_();
+    return;
+  }
+  const pos = getFactoryDefaultPos_();
+  try {
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lng}&current=temperature_2m,weather_code&timezone=Asia%2FSeoul`);
+    const js = await res.json();
+    if (js && js.current && typeof js.current.temperature_2m === 'number') {
+      _v10Weather = { temp: js.current.temperature_2m, code: Number(js.current.weather_code || 0), ts: Date.now() };
+      try { localStorage.setItem(KEY_WEATHER_CACHE_V10, JSON.stringify(_v10Weather)); } catch (e) {}
+      if (typeof updateIdxSplashBubble_ === 'function') updateIdxSplashBubble_();
+      renderHelperWeatherSlot_();
+      if (force) showToast('공장 주변 최신 날씨로 갱신되었습니다.');
+    }
+  } catch (e) {}
+}
+
+function getHelperTxtV10_() {
+  return {
+    ko: { fab:'도우미', callout:'✨ 번역·환율·병원·날씨 여기!', title:'태림 생활 도우미', b1t:'번역기 · 파파고', b1s:'8개국 음성·큰글씨', b2t:'오늘의 환율', b2s:'송금 금액 1탭 계산', b3t:'주변 병원·마트', b3s:'약국·은행·길찾기', b4t:'인사 · 비상전화', b4s:'인사총무 · 1345 · 119', langT:'🗣️ 8개국어 빠른 변경', swT:'⚙️ 화면 · 앱 설정', dr:'생활 도우미 (날씨·환율·병원)', fxT:'오늘의 송금 환율 계산기', emgT:'인사총무팀 · 비상 · 통역 전화' },
+    my: { fab:'အကူအညီ', callout:'✨ ဘာသာ·ငွေလဲ·ဆေးရုံ ဒီမှာ!', title:'နေ့စဉ် အကူအညီ', b1t:'ဘာသာပြန် · Papago', b1s:'အသံ·စာလုံးကြီး', b2t:'ယနေ့ ငွေလဲနှုန်း', b2s:'ငွေလွှဲ တွက်ချက်ရန်', b3t:'အနီး ဆေးရုံ·စျေး', b3s:'ဆေးဆိုင်·ဘဏ်·လမ်းညွှန်', b4t:'အရေးပေါ် · 1345', b4s:'1345 · 119 · လမ်းညွှန်', langT:'🗣️ ဘာသာစကား ၈ မျိုး', swT:'⚙️ မျက်နှာပြင် · အက်ပ်', dr:'အကူအညီ (ရာသီ·ငွေလဲ·ဆေးရုံ)', fxT:'ယနေ့ ငွေလဲနှုန်း တွက်စက်', emgT:'အရေးပေါ် · ဘာသာပြန် ဖုန်း' },
+    vi: { fab:'Trợ giúp', callout:'✨ Dịch · Tỷ giá · Bệnh viện!', title:'Tiện ích đời sống', b1t:'Dịch · Papago', b1s:'Giọng nói · Chữ to', b2t:'Tỷ giá hôm nay', b2s:'Tính tiền gửi về nước', b3t:'Bệnh viện · Chợ Á', b3s:'Nhà thuốc · Ngân hàng', b4t:'Nhân sự · Khẩn cấp', b4s:'Phòng HR · 1345 · 119', langT:'🗣️ Chọn nhanh 8 ngôn ngữ', swT:'⚙️ Cài đặt hiển thị & App', dr:'Tiện ích (Thời tiết·Tỷ giá)', fxT:'Tính tỷ giá chuyển tiền hôm nay', emgT:'Số khẩn cấp & Thông dịch' },
+    th: { fab:'ตัวช่วย', callout:'✨ แปลภาษา·อัตราแลกเปลี่ยน·รพ.!', title:'ผู้ช่วยชีวิตประจำวัน', b1t:'แปลภาษา · Papago', b1s:'เสียง · ตัวอักษรใหญ่', b2t:'อัตราแลกเปลี่ยน', b2s:'คำนวณเงินโอนกลับบ้าน', b3t:'รพ. · ร้านเอเชีย', b3s:'ร้านยา · ธนาคาร', b4t:'ฉุกเฉิน · ล่าม 1345', b4s:'1345 · 119 · คู่มือ', langT:'🗣️ เปลี่ยนภาษา (8 ภาษา)', swT:'⚙️ หน้าจอ & ติดตั้งแอป', dr:'ตัวช่วย (อากาศ·เงิน·รพ.)', fxT:'คำนวณอัตราแลกเปลี่ยนวันนี้', emgT:'เบอร์ฉุกเฉิน & ล่ามแปล' },
+    ru: { fab:'Помощь', callout:'✨ Перевод·Курс·Больница!', title:'Помощник сотрудника', b1t:'Переводчик · Papago', b1s:'Голос · Крупный текст', b2t:'Курс валют', b2s:'Калькулятор перевода', b3t:'Больницы · Магазин', b3s:'Аптека · Банк · Карта', b4t:'Экстренные · 1345', b4s:'Переводчик · 119', langT:'🗣️ Быстрый выбор языка', swT:'⚙️ Экран и Приложение', dr:'Помощник (Погода·Курс)', fxT:'Калькулятор курса валют', emgT:'Экстренные номера и гид' },
+    kk: { fab:'Көмек', callout:'✨ Аударма·Бағам·Аурухана!', title:'Күнделікті көмекші', b1t:'Аударма · Papago', b1s:'Дауыс · Үлкен мәтін', b2t:'Валюта бағамы', b2s:'Аударым есептегіш', b3t:'Аурухана · Дүкен', b3s:'Дәріхана · Банк', b4t:'Шұғыл · 1345', b4s:'Аударма · 119', langT:'🗣️ 8 тілді жылдам таңдау', swT:'⚙️ Экран және Қосымша', dr:'Көмекші (Ауа райы·Бағам)', fxT:'Бүгінгі валюта бағамы', emgT:'Шұғыл байланыс және гид' },
+    ne: { fab:'सहयोग', callout:'✨ अनुवाद·विनिमय·अस्पताल!', title:'दैनिक सहयोगी', b1t:'अनुवाद · Papago', b1s:'आवाज · ठूलो अक्षर', b2t:'आजको विनिमय दर', b2s:'रेमिट्यान्स हिसाब', b3t:'अस्पताल · मार्ट', b3s:'औषधि · बैंक · नक्सा', b4t:'आपतकालीन · 1345', b4s:'दोभाषे · 119', langT:'🗣️ ८ भाषा छिटो छान्नुहोस्', swT:'⚙️ स्क्रिन र एप सेटिङ', dr:'सहयोगी (मौसम·दर·अस्पताल)', fxT:'आजको विनिमय दर क्याल्कुलेटर', emgT:'आपतकालीन फोन र गाइड' },
+    en: { fab:'Helper', callout:'✨ Translate · FX · Clinics!', title:'Taelim Life Helper', b1t:'Translator · Papago', b1s:'Voice · Big Display', b2t:'Exchange Rates', b2s:'Remittance Calculator', b3t:'Nearby Clinics', b3s:'Pharmacy · Bank · Mart', b4t:'HR · Emergency', b4s:'HR Office · 1345 · 119', langT:'🗣️ Quick Language Switch', swT:'⚙️ Display & App', dr:'Life Helper (Weather·FX)', fxT:'Today Remittance FX Calculator', emgT:'Emergency & Interpreter Numbers' }
+  }[app.lang] || { fab:'도우미', callout:'✨ 번역·환율·병원·날씨 여기!', title:'태림 생활 도우미', b1t:'번역기 · 파파고', b1s:'8개국 음성·큰글씨', b2t:'오늘의 환율', b2s:'송금 금액 1탭 계산', b3t:'주변 병원·마트', b3s:'약국·은행·길찾기', b4t:'인사 · 비상전화', b4s:'인사총무 · 1345 · 119', langT:'🗣️ 8개국어 빠른 변경', swT:'⚙️ 화면 · 앱 설정', dr:'생활 도우미 (날씨·환율·병원)', fxT:'오늘의 송금 환율 계산기', emgT:'인사총무팀 · 비상 · 통역 전화' };
+}
+
+function updateHelperLangLabels_() {
+  const t = getHelperTxtV10_();
+  const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setT('idx-tr-fab-lbl', t.fab);
+  setT('idx-hlp-callout', t.callout);
+  setT('hlp-hub-title', t.title);
+  setT('hlp-b1-t', t.b1t); setT('hlp-b1-s', t.b1s);
+  setT('hlp-b2-t', t.b2t); setT('hlp-b2-s', t.b2s);
+  setT('hlp-b3-t', t.b3t); setT('hlp-b3-s', t.b3s);
+  setT('hlp-b4-t', t.b4t); setT('hlp-b4-s', t.b4s);
+  setT('hlp-lang-title', t.langT);
+  setT('hlp-sw-title', t.swT);
+  setT('dr-nearby-lbl', t.dr);
+  setT('fx-modal-title', t.fxT);
+  setT('emg-modal-title', t.emgT);
+  if (document.getElementById('modal-helper-hub')?.classList.contains('open')) {
+    renderHelperHubDynamic_();
+  }
+}
+
+function initHelperCalloutV10_() {
+  const el = document.getElementById('idx-hlp-callout');
+  if (!el) return;
+  try {
+    if (localStorage.getItem(KEY_HLP_SEEN_V10) !== '1') {
+      el.style.display = 'block';
+    }
+  } catch (e) {}
+}
+
+function getNextHolidayInfoV10_() {
+  const map = Object.assign({}, DEFAULT_KR_HOLIDAYS, (app.data && app.data.config && app.data.config.holidays) || {});
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const list = Object.keys(map).sort().map(iso => {
+    const [y, m, d] = iso.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    const diff = Math.round((dt - today) / 86400000);
+    return { iso, name: map[iso], diff };
+  }).filter(x => x.diff >= 0);
+  return { next: list[0] || null, all: list };
+}
+
+function renderHelperHubDynamic_() {
+  renderHelperWeatherSlot_();
+  const holBtn = document.getElementById('hlp-next-hol-btn');
+  const hInfo = getNextHolidayInfoV10_();
+  if (holBtn) {
+    holBtn.textContent = hInfo.next
+      ? `🗓️ ${hInfo.next.name} ${hInfo.next.diff === 0 ? '오늘!' : 'D-' + hInfo.next.diff}`
+      : '🗓️ 쉬는 날';
+  }
+  const langs = [
+    ['ko','🇰🇷 한'], ['my','🇲🇲 မြန်မာ'], ['vi','🇻🇳 Việt'], ['th','🇹🇭 ไทย'],
+    ['ru','🇷🇺 Рус'], ['kk','🇰🇿 Қаз'], ['ne','🇳🇵 ने'], ['en','🇺🇸 EN']
+  ];
+  const lg = document.getElementById('hlp-lang-grid');
+  if (lg) {
+    lg.innerHTML = langs.map(([c, lb]) =>
+      `<button type="button" class="hlp-lang-btn tap ${app.lang === c ? 'active' : ''}" onclick="setLang('${c}'); renderHelperHubDynamic_();">${lb}</button>`
+    ).join('');
+  }
+  const sw = document.getElementById('hlp-sw-row');
+  if (sw) {
+    const isPc = document.body.classList.contains('layout-pc');
+    sw.innerHTML = `
+      <button type="button" class="hlp-sw-btn tap ${app.largeText ? 'on' : ''}" onclick="toggleLargeText(); renderHelperHubDynamic_();"><span>🔤</span><span>큰 글씨</span></button>
+      <button type="button" class="hlp-sw-btn tap ${app.darkMode ? 'on' : ''}" onclick="toggleDarkMode(); renderHelperHubDynamic_();"><span>${app.darkMode ? '☀️' : '🌙'}</span><span>${app.darkMode ? '밝게' : '다크'}</span></button>
+      <button type="button" class="hlp-sw-btn tap" onclick="toggleIdxViewMode(); renderHelperHubDynamic_();"><span>${isPc ? '📱' : '💻'}</span><span>${isPc ? '모바일' : 'PC보기'}</span></button>
+      <button type="button" class="hlp-sw-btn tap" onclick="closeModal('modal-helper-hub'); triggerPwaInstall_();"><span>📲</span><span>앱 설치</span></button>
+    `;
+  }
+}
+
+function openHelperHub_() {
+  try { localStorage.setItem(KEY_HLP_SEEN_V10, '1'); } catch (e) {}
+  const co = document.getElementById('idx-hlp-callout');
+  if (co) co.style.display = 'none';
+  updateHelperLangLabels_();
+  renderHelperHubDynamic_();
+  fetchFactoryWeather_(false);
+  openModal('modal-helper-hub');
+  if (window.lucide) lucide.createIcons();
+}
+
+function openHolidaysPop_() {
+  closeModal('modal-helper-hub');
+  const box = document.getElementById('hol-pop-list');
+  const { all } = getNextHolidayInfoV10_();
+  if (box) {
+    box.innerHTML = all.length ? all.slice(0, 18).map(h => `
+      <div class="fx-row" style="padding:10px 13px;">
+        <div>
+          <div style="font-size:14px;font-weight:800;color:var(--ink);">${esc(h.name)}</div>
+          <div style="font-size:12px;font-weight:600;color:var(--ink-3);">${esc(h.iso)}</div>
+        </div>
+        <span class="badge ${h.diff <= 14 ? 'b-red' : 'b-blue'}">${h.diff === 0 ? '오늘!' : 'D-' + h.diff}</span>
+      </div>
+    `).join('') : '<div style="text-align:center;padding:24px;color:var(--ink-3);">등록된 공휴일이 없습니다.</div>';
+  }
+  openModal('modal-holidays-pop');
+}
+
+function openEmergencyModal_() {
+  openModal('modal-emergency');
+}
+
+function openFxCalcModal_() {
+  openModal('modal-fx-calc');
+  loadFxRates_(false);
+}
+
+function setFxAmount_(amt) {
+  const inp = document.getElementById('fx-krw-input');
+  if (inp) inp.value = amt;
+  document.querySelectorAll('#fx-presets .fx-pbtn').forEach(b => b.classList.toggle('active', Number(b.dataset.amt) === amt));
+  renderFxRows_();
+}
+
+async function loadFxRates_(force) {
+  if (!force && !_v10FxRates) {
+    try {
+      const cached = JSON.parse(localStorage.getItem(KEY_FX_CACHE_V10) || 'null');
+      if (cached && cached.rates && (Date.now() - Number(cached.ts || 0) < 6 * 3600000)) {
+        _v10FxRates = cached.rates;
+        _v10FxUpdated = cached.updated || '';
+      }
+    } catch (e) {}
+  }
+  renderFxRows_();
+  if (!force && _v10FxRates) return;
+  try {
+    const res = await fetch('https://open.er-api.com/v6/latest/KRW');
+    const js = await res.json();
+    if (js && js.result === 'success' && js.rates) {
+      _v10FxRates = js.rates;
+      const d = new Date();
+      _v10FxUpdated = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} 기준`;
+      try { localStorage.setItem(KEY_FX_CACHE_V10, JSON.stringify({ rates: _v10FxRates, updated: _v10FxUpdated, ts: Date.now() })); } catch (e) {}
+      renderFxRows_();
+      if (force) showToast('최신 환율로 갱신되었습니다.');
+    }
+  } catch (e) {
+    if (force) showToast('환율 서버 연결 지연 · 기본 참고 환율 표시 중');
+  }
+}
+
+function renderFxRows_() {
+  const box = document.getElementById('fx-rows-box');
+  const meta = document.getElementById('fx-meta-line');
+  if (!box) return;
+  const krw = Math.max(0, Number(document.getElementById('fx-krw-input')?.value || 0));
+  if (meta) meta.textContent = _v10FxUpdated ? `실시간 기준 환율 (${_v10FxUpdated} · 참고용)` : '참고 환율 표시 중 (은행·송금앱 수수료 별도)';
+  const sorted = [...FX_CURRENCIES_V10_].sort((a, b) => (b.lang === app.lang ? 1 : 0) - (a.lang === app.lang ? 1 : 0));
+  box.innerHTML = sorted.map(c => {
+    const r = (_v10FxRates && _v10FxRates[c.code]) ? Number(_v10FxRates[c.code]) : c.fb;
+    const conv = krw * r;
+    const dec = (c.code === 'VND' || c.code === 'MMK' || c.code === 'KZT') ? 0 : 2;
+    const convStr = conv.toLocaleString('ko-KR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const per10k = (10000 * r).toLocaleString('ko-KR', { maximumFractionDigits: dec });
+    const isMine = (c.lang === app.lang && app.lang !== 'ko');
+    return `
+      <div class="fx-row ${isMine ? 'is-mine' : ''}">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <span style="font-size:22px;line-height:1;">${c.flag}</span>
+          <div>
+            <div style="font-size:13.5px;font-weight:900;color:var(--ink);">${c.code} <span style="font-size:11.5px;font-weight:700;color:var(--ink-3);">${c.name}</span></div>
+            <div style="font-size:11px;font-weight:600;color:var(--ink-3);">1만원 ≈ ${per10k} ${c.code}</div>
+          </div>
+        </div>
+        <div>
+          <div class="fx-val">${convStr} <span style="font-size:12px;color:var(--primary);">${c.code}</span></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Kick off weather & callout immediately on load
+updateHelperLangLabels_();
+initHelperCalloutV10_();
+setTimeout(() => { fetchFactoryWeather_(false); }, 120);
+
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v9.8-stage1-myanmar-translator-pwa -->
+<!-- taerim-hr-export-v10.1-helper-weather-fx-hrtel -->

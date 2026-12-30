@@ -6180,6 +6180,215 @@
   }
 </style>
 
+<style id="taerim-v99-empdocs-hrtoolkit">
+  /* ==================== v9.9: FOREIGNER & HEALTH-CERT DOCS + HR QUICK LAUNCHER ==================== */
+  /* Personal docs removed per v10.0 simplicity update */
+
+  .hr-tk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  @media (max-width: 480px) { .hr-tk-grid { grid-template-columns: 1fr; } }
+  .hr-tk-item {
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 12px 13px;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    transition: transform 0.16s var(--spring), border-color 0.16s, background 0.16s;
+  }
+  .hr-tk-item:hover { transform: translateY(-2px); border-color: var(--primary); background: var(--primary-soft); }
+  .hr-tk-ic {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: var(--bg); display: flex; align-items: center; justify-content: center;
+    font-size: 19px; flex-shrink: 0;
+  }
+  body.dark-mode .hr-tk-item { background: #17233B; border-color: #2A3B58; color: #E2E8F0; }
+</style>
+
+<style id="taerim-v10-helper-weather-fx">
+  /* ==================== v10.0: ADMIN/LEADER SPLASH WEATHER + SPARKLING HELPER HUB + FX + NEARBY ==================== */
+  .sw-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-radius: 13px; margin-bottom: 9px;
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    background: rgba(14, 165, 233, 0.14);
+  }
+  .sw-bar.is-hot   { background: rgba(249, 115, 22, 0.18); border-color: rgba(251, 146, 60, 0.45); }
+  .sw-bar.is-rain  { background: rgba(59, 130, 246, 0.18); border-color: rgba(96, 165, 250, 0.45); }
+  .sw-bar.is-snow  { background: rgba(129, 140, 248, 0.18); border-color: rgba(165, 180, 252, 0.45); }
+  .sw-bar.is-cold  { background: rgba(6, 182, 212, 0.18); border-color: rgba(34, 211, 238, 0.45); }
+  .sw-bar.is-cloud { background: rgba(148, 163, 184, 0.16); border-color: rgba(148, 163, 184, 0.38); }
+  .sw-ic-wrap { width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .sw-ic-wrap svg { width: 42px; height: 42px; overflow: visible; }
+  .sw-info { min-width: 0; flex: 1; }
+  .sw-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .sw-temp { font-size: 17px; font-weight: 900; color: #F8FAFC; }
+  .sw-cond { font-size: 12.5px; font-weight: 800; color: #7DD3FC; }
+  .sw-loc  { font-size: 10.5px; font-weight: 700; color: #94A3B8; }
+  .sw-tip  { font-size: 11.8px; font-weight: 700; color: #CBD5E1; margin-top: 2px; line-height: 1.35; }
+
+  .w-spin  { transform-origin: 24px 24px; animation: wSpinV10 14s linear infinite; }
+  .w-pulse { transform-origin: 24px 24px; animation: wPulseV10 1.8s ease-in-out infinite; }
+  .w-heat  { animation: wHeatV10 1.6s ease-in-out infinite; }
+  .w-float { animation: wFloatV10 3s ease-in-out infinite; }
+  .w-drop  { animation: wRainV10 0.9s linear infinite; }
+  .w-drop.d2 { animation-delay: 0.3s; }
+  .w-drop.d3 { animation-delay: 0.6s; }
+  .w-flake { animation: wSnowV10 2.2s ease-in-out infinite; }
+  .w-flake.f2 { animation-delay: 0.7s; }
+  .w-flake.f3 { animation-delay: 1.4s; }
+  @keyframes wSpinV10  { to { transform: rotate(360deg); } }
+  @keyframes wPulseV10 { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  @keyframes wHeatV10  { 0%,100% { transform: translateY(0); opacity: 0.45; } 50% { transform: translateY(-3px); opacity: 1; } }
+  @keyframes wFloatV10 { 0%,100% { transform: translateX(0); } 50% { transform: translateX(2.5px); } }
+  @keyframes wRainV10  { 0% { transform: translate(0, -2px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(-3px, 10px); opacity: 0; } }
+  @keyframes wSnowV10  { 0% { transform: translate(0, -2px); opacity: 0; } 30% { opacity: 1; } 70% { transform: translate(2.5px, 6px); opacity: 0.9; } 100% { transform: translate(-1px, 11px); opacity: 0; } }
+
+  .sw-ambient-layer { position: absolute; inset: -8px -18px; pointer-events: none; overflow: hidden; z-index: 3; }
+  .sw-amb-p { position: absolute; top: -10px; animation: swAmbFall 1.6s linear infinite; }
+  .sw-amb-p.rain { width: 2px; height: 11px; border-radius: 2px; background: rgba(56, 189, 248, 0.8); }
+  .sw-amb-p.snow { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); box-shadow: 0 0 6px rgba(125, 211, 252, 0.9); animation-duration: 3.1s; }
+  @keyframes swAmbFall {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    20% { opacity: 0.95; }
+    100% { transform: translateY(195px) translateX(-12px); opacity: 0; }
+  }
+
+  /* Sparkling Helper FAB for Admin, Leader & Gate */
+  .hlp-fab-wrap {
+    position: fixed;
+    right: 22px;
+    bottom: 24px;
+    z-index: 315;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+    pointer-events: none;
+  }
+  body.adm-layout-mobile .hlp-fab-wrap {
+    right: 14px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+  .hlp-callout {
+    pointer-events: auto;
+    position: relative;
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    color: #FFFFFF;
+    font-size: 11.5px; font-weight: 800;
+    padding: 7px 12px; border-radius: 13px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.34);
+    border: 1px solid rgba(147, 197, 253, 0.45);
+    white-space: nowrap; cursor: pointer;
+    animation: hlpBobAdm 2.4s ease-in-out infinite;
+  }
+  .hlp-callout::after {
+    content: ''; position: absolute; right: 18px; bottom: -5px; width: 10px; height: 10px;
+    background: #1E3A8A; transform: rotate(45deg);
+    border-right: 1px solid rgba(147, 197, 253, 0.45); border-bottom: 1px solid rgba(147, 197, 253, 0.45);
+  }
+  @keyframes hlpBobAdm { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .hlp-fab {
+    pointer-events: auto;
+    position: relative; overflow: hidden;
+    height: 54px; padding: 0 17px 0 14px; border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 52%, #10B981 100%);
+    background-size: 200% 200%; color: #FFFFFF;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    cursor: pointer; font-family: inherit;
+    box-shadow: 0 10px 26px -5px rgba(37, 99, 235, 0.56), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.52);
+    animation: hlpBreatheAdm 3.2s ease-in-out infinite, lgLiquidFlow 7s ease-in-out infinite;
+    transition: transform 0.2s var(--spring);
+  }
+  .hlp-fab::after {
+    content: ''; position: absolute; top: -20%; bottom: -20%; left: 0; width: 46%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.68) 50%, transparent 100%);
+    transform: translateX(-160%) skewX(-24deg);
+    animation: lgGlassShimmer 4.4s ease-in-out infinite; pointer-events: none;
+  }
+  .hlp-fab:hover { transform: scale(1.06) translateY(-2px); }
+  .hlp-fab:active { transform: scale(0.92) !important; }
+  .hlp-fab-ic { font-size: 18px; line-height: 1; position: relative; z-index: 2; }
+  .hlp-fab-lbl { font-size: 13.5px; font-weight: 900; letter-spacing: -0.3px; position: relative; z-index: 2; white-space: nowrap; }
+  @keyframes hlpBreatheAdm {
+    0%, 100% { transform: scale(1); box-shadow: 0 10px 24px -5px rgba(37, 99, 235, 0.52); }
+    50% { transform: scale(1.045); box-shadow: 0 14px 30px -3px rgba(14, 165, 233, 0.66); }
+  }
+
+  /* Admin Helper Hub + FX + Nearby Modals */
+  .hlp-top-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 13px; border-radius: 15px;
+    background: linear-gradient(135deg, #F0F9FF 0%, #ECFDF5 100%);
+    border: 1.5px solid #BAE6FD; margin-bottom: 12px;
+  }
+  .hlp-hol-chip {
+    background: #FFFFFF; color: #B91C1C; border: 1px solid #FECACA; border-radius: 10px;
+    padding: 6px 10px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  .hlp-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+  .hlp-big-btn {
+    border: 1.5px solid var(--line); background: var(--surface); border-radius: 15px;
+    padding: 13px 12px; display: flex; align-items: center; gap: 10px;
+    text-align: left; cursor: pointer; font-family: inherit;
+    transition: transform 0.18s var(--spring), border-color 0.16s, box-shadow 0.18s;
+  }
+  .hlp-big-btn:hover { transform: translateY(-2px); border-color: #38BDF8; box-shadow: 0 8px 18px -6px rgba(1, 104, 183, 0.18); }
+  .hlp-orb {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; color: #FFFFFF;
+  }
+  .hlp-orb.c-tr  { background: linear-gradient(145deg, #10B981, #059669); }
+  .hlp-orb.c-qr  { background: linear-gradient(145deg, #6366F1, #4F46E5); }
+  .hlp-orb.c-fx  { background: linear-gradient(145deg, #F59E0B, #D97706); }
+  .hlp-orb.c-map { background: linear-gradient(145deg, #0EA5E9, #0284C7); }
+  .hlp-bt-t { font-size: 13.5px; font-weight: 900; color: var(--ink); line-height: 1.25; }
+  .hlp-bt-s { font-size: 11px; font-weight: 600; color: var(--ink-3); margin-top: 2px; line-height: 1.25; }
+
+  .hlp-chip-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .hlp-sw-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hlp-sw-btn {
+    border: 1.5px solid var(--line); background: var(--surface-sub); color: var(--ink-2);
+    border-radius: 11px; padding: 10px 8px; font-family: inherit; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .hlp-sw-btn.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+
+  /* Admin FX & Nearby Styles */
+  .fx-preset-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  .fx-pbtn { border: 1.5px solid var(--line-strong); background: var(--surface-sub); color: var(--ink-2); border-radius: 10px; padding: 8px 4px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+  .fx-pbtn.active { background: #F59E0B; border-color: #D97706; color: #FFFFFF; }
+  .fx-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 13px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); margin-bottom: 7px; }
+  .fx-val { font-size: 15.5px; font-weight: 900; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+
+  .nb-cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .nb-cat-btn { border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink-2); border-radius: 11px; padding: 8px 6px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .nb-cat-btn.active { border-color: #0284C7; background: linear-gradient(135deg, #0EA5E9, #0284C7); color: #FFFFFF; }
+  .nb-map-box { width: 100%; height: 220px; border-radius: 15px; overflow: hidden; border: 1.5px solid var(--line); background: #E2E8F0; margin-bottom: 10px; }
+  .nb-list { max-height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
+  .nb-place-row { border: 1px solid var(--line); background: var(--surface); border-radius: 13px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
+  .nb-place-row:hover { border-color: #38BDF8; background: var(--primary-soft); }
+  .nb-place-num { width: 22px; height: 22px; border-radius: 7px; background: #0284C7; color: #FFFFFF; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .nb-act-a { padding: 6px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .nb-act-tel { background: var(--green-soft); color: var(--green); }
+  .nb-act-go { background: #FEF08A; color: #854D0E; }
+
+  body.dark-mode .hlp-top-row { background: #132544; border-color: #29466B; }
+  body.dark-mode .hlp-hol-chip { background: #2D151B; color: #FCA5A5; border-color: rgba(248,113,113,0.45); }
+  body.dark-mode .hlp-big-btn, body.dark-mode .fx-row, body.dark-mode .nb-place-row { background: #17233B; border-color: #2A3B58; }
+  body.dark-mode .nb-cat-btn:not(.active), body.dark-mode .fx-pbtn:not(.active) { background: #111A2E; border-color: #2A3B58; color: #CBD5E1; }
+  @media (prefers-reduced-motion: reduce) {
+    .hlp-fab, .hlp-fab::after, .hlp-callout, .w-spin, .w-pulse, .w-heat, .w-float, .w-drop, .w-flake, .sw-amb-p { animation: none !important; }
+  }
+</style>
+
 </head>
 <body class="adm-splash-active sync-booting">
 
@@ -6578,6 +6787,9 @@
         </div>
       </div>
       <div class="sb-tip-hint-strip">💡 모바일에서 상단 버튼을 <b>길게 누르면</b> 기능 설명이 뜹니다.</div>
+      <button type="button" class="sb-foot-btn tap tap-light" onclick="openHrToolkitModal_()" style="background:rgba(245,158,11,0.16); border-color:rgba(245,158,11,0.45); color:#FDE68A;">
+        <i data-lucide="briefcase"></i><span>HR 업무 퀵 런처</span>
+      </button>
       <button type="button" class="sb-foot-btn tap tap-light" onclick="openAdminHelp()" style="background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.42); color:#BAE6FD;">
         <i data-lucide="book-open-text"></i><span>관리자 사용 도움말</span>
       </button>
@@ -7597,6 +7809,41 @@
 
           <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="saveUrgentAlertSettings_()">
             <i data-lucide="save"></i><span>이메일 알림 설정 저장</span>
+          </button>
+        </div>
+
+
+        <!-- v9.9: KakaoMap API & Factory Default Location Settings -->
+        <div class="card" id="set-kakaomap-card">
+          <div class="card-head" style="margin-bottom:8px;">
+            <div class="card-title"><i data-lucide="map-pin"></i><span>📍 공장 위치 · 카카오맵 · 날씨 기준 설정</span><span class="badge b-green" id="set-kakao-badge">키 연결됨</span></div>
+            <button type="button" class="btn btn-soft btn-xs tap" onclick="fillMyLocationToFactorySettings_()">
+              <i data-lucide="crosshair"></i><span>현재 내 위치 좌표 가져오기</span>
+            </button>
+          </div>
+          <p style="font-size:12.5px; color:var(--ink-3); margin-bottom:12px; line-height:1.55;">
+            첫 로딩 화면의 <b>공장 주변 날씨</b>와 도우미의 <b>카카오맵 주변 찾기</b>에서 사용할 회사 기본 좌표와 카카오맵 키를 관리합니다.
+          </p>
+          <div class="form-grid-2" style="margin-bottom:10px;">
+            <div class="field">
+              <label>카카오맵 JavaScript 앱 키</label>
+              <input type="text" id="set-kakao-key" placeholder="55e912ad447020fa3718154ea5eaabca">
+            </div>
+            <div class="field">
+              <label>기본 위치명 (GPS 꺼짐 시 표시)</label>
+              <input type="text" id="set-fac-name" placeholder="예: 태림에프웰 공장">
+            </div>
+            <div class="field">
+              <label>기본 위도 (Latitude)</label>
+              <input type="text" id="set-fac-lat" placeholder="37.7599">
+            </div>
+            <div class="field">
+              <label>기본 경도 (Longitude)</label>
+              <input type="text" id="set-fac-lng" placeholder="126.7802">
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="saveKakaoMapSettings_()">
+            <i data-lucide="save"></i><span>카카오맵 · 기준 위치 설정 저장</span>
           </button>
         </div>
 
@@ -9220,14 +9467,174 @@
 </div>
 
 
-<!-- ==================== v9.8: FLOATING MINI TRANSLATOR FAB + MODAL + BIG DISPLAY (ADMIN & LEADER) ==================== -->
-<button type="button" class="adm-tr-fab tap tap-light" id="adm-tr-fab" onclick="openAdmMiniTranslator_()" data-tip="현장 8개국어 미니 번역기 · 말해서 입력·읽어주기·큰글씨·파파고" aria-label="Translator">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/>
-    <path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
-  </svg>
-  <span class="adm-tr-fab-lbl">번역기</span>
-</button>
+
+<!-- ==================== v9.9: HR EXTERNAL QUICK LAUNCHER MODAL ==================== -->
+<div class="modal-mask" id="modal-hr-toolkit" style="z-index:543;" onclick="if(event.target===this) closeModal('modal-hr-toolkit')">
+  <div class="modal-box" style="max-width:560px;">
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:8px;">
+        <span>🧰 인사총무팀 외부 업무 퀵 런처</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-hr-toolkit')"><i data-lucide="x"></i></button>
+    </div>
+    <p style="font-size:12.5px; color:var(--ink-3); margin-bottom:12px;">
+      인사총무 실무에서 자주 접속하는 4대보험·고용·외국인·세무 포털을 1탭으로 새 창에서 엽니다.
+    </p>
+    <div class="hr-tk-grid">
+      <a class="hr-tk-item tap" href="https://docs.google.com/spreadsheets/d/11vWK1SgZKIZJiYyE0dgTywUxyj6VRC2ZVaHy6jDXwxY/edit" target="_blank" rel="noopener">
+        <div class="hr-tk-ic">📊</div><div><div style="font-size:13.5px;font-weight:800;">태림HR 구글 시트</div><div style="font-size:11.5px;color:var(--ink-3);">원본 DB 바로 열기</div></div>
+      </a>
+      <a class="hr-tk-item tap" href="https://www.4insure.or.kr/" target="_blank" rel="noopener">
+        <div class="hr-tk-ic">🛡️</div><div><div style="font-size:13.5px;font-weight:800;">4대사회보험 정보연계센터</div><div style="font-size:11.5px;color:var(--ink-3);">취득·상실 통합신고</div></div>
+      </a>
+      <a class="hr-tk-item tap" href="https://www.work24.go.kr/" target="_blank" rel="noopener">
+        <div class="hr-tk-ic">💼</div><div><div style="font-size:13.5px;font-weight:800;">고용24 (고용·산재)</div><div style="font-size:11.5px;color:var(--ink-3);">채용·고용지원금·이직확인</div></div>
+      </a>
+      <a class="hr-tk-item tap" href="https://www.hikorea.go.kr/" target="_blank" rel="noopener">
+        <div class="hr-tk-ic">🛂</div><div><div style="font-size:13.5px;font-weight:800;">하이코리아 (출입국)</div><div style="font-size:11.5px;color:var(--ink-3);">외국인 고용변동·체류연장</div></div>
+      </a>
+      <a class="hr-tk-item tap" href="https://www.eps.go.kr/" target="_blank" rel="noopener">
+        <div class="hr-tk-ic">🌍</div><div><div style="font-size:13.5px;font-weight:800;">고용허가제 (EPS)</div><div style="font-size:11.5px;color:var(--ink-3);">E-9 외국인 근로자 관리</div></div>
+      </a>
+      <a class="hr-tk-item tap" href="https://www.hometax.go.kr/" target="_blank" rel="noopener">
+        <div class="hr-tk-ic">🧾</div><div><div style="font-size:13.5px;font-weight:800;">국세청 홈택스</div><div style="font-size:11.5px;color:var(--ink-3);">원천세·지급명세서·연말정산</div></div>
+      </a>
+      <a class="hr-tk-item tap" href="https://www.wetax.go.kr/" target="_blank" rel="noopener">
+        <div class="hr-tk-ic">🏛️</div><div><div style="font-size:13.5px;font-weight:800;">위택스 (지방소득세)</div><div style="font-size:11.5px;color:var(--ink-3);">특별징수 지방세 신고</div></div>
+      </a>
+      <a class="hr-tk-item tap" href="https://map.kakao.com/" target="_blank" rel="noopener">
+        <div class="hr-tk-ic">🗺️</div><div><div style="font-size:13.5px;font-weight:800;">카카오맵</div><div style="font-size:11.5px;color:var(--ink-3);">주변 보건소·병원·출입국 조회</div></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v10.0: SPARKLING FLOATING HELPER FAB + ADMIN/LEADER HUB + QR + FX + NEARBY ==================== -->
+<div class="hlp-fab-wrap" id="adm-hlp-fab-wrap">
+  <div class="hlp-callout tap tap-light" id="adm-hlp-callout" style="display:none;" onclick="openAdmHelperHub_()">✨ 번역 · 앱QR · 날씨 · 환율 도우미!</div>
+  <button type="button" class="hlp-fab tap tap-light" id="adm-tr-fab" onclick="openAdmHelperHub_()" data-tip="현장 도우미 · 8개국 번역·앱설치 QR·날씨·환율·주변병원" aria-label="Admin Helper">
+    <span class="hlp-fab-ic">✨</span>
+    <span class="hlp-fab-lbl">도우미</span>
+  </button>
+</div>
+
+<div class="modal-mask" id="modal-adm-helper" style="z-index:541;" onclick="if(event.target===this) closeModal('modal-adm-helper')">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
+        <span style="font-size:19px;">✨</span><span>현장 · 관리자 통합 도우미</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-adm-helper')"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="hlp-top-row">
+      <div id="adm-hlp-weather-slot" style="display:flex; align-items:center; gap:8px; min-width:0; flex:1; cursor:pointer;" onclick="fetchAdmFactoryWeather_(true)">
+        <span style="font-size:12.5px; font-weight:700; color:var(--ink-2);">🌤️ 공장 주변 날씨 불러오는 중...</span>
+      </div>
+      <button type="button" class="hlp-hol-chip tap" id="adm-hlp-hol-btn" onclick="openAdmHolidaysModal_()">🗓️ 쉬는 날</button>
+    </div>
+
+    <div class="hlp-grid-4">
+      <button type="button" class="hlp-big-btn tap" onclick="closeModal('modal-adm-helper'); openAdmMiniTranslator_();">
+        <div class="hlp-orb c-tr">🌐</div>
+        <div style="min-width:0;"><div class="hlp-bt-t">현장 8개국 번역기</div><div class="hlp-bt-s">음성·큰글씨·파파고</div></div>
+      </button>
+      <button type="button" class="hlp-big-btn tap" onclick="closeModal('modal-adm-helper'); openQuickFloorQr_();">
+        <div class="hlp-orb c-qr">📱</div>
+        <div style="min-width:0;"><div class="hlp-bt-t">직원 앱 QR 띄우기</div><div class="hlp-bt-s">현장 1초 스캔 안내</div></div>
+      </button>
+      <button type="button" class="hlp-big-btn tap" onclick="closeModal('modal-adm-helper'); openAdmFxModal_();">
+        <div class="hlp-orb c-fx">💱</div>
+        <div style="min-width:0;"><div class="hlp-bt-t">오늘의 송금 환율</div><div class="hlp-bt-s">7개국 원화 계산기</div></div>
+      </button>
+      <button type="button" class="hlp-big-btn tap" onclick="closeModal('modal-adm-helper'); openAdmNearbyModal_();">
+        <div class="hlp-orb c-map">📍</div>
+        <div style="min-width:0;"><div class="hlp-bt-t">주변 병원·보건소</div><div class="hlp-bt-s">약국·은행·길찾기</div></div>
+      </button>
+    </div>
+
+    <div class="hlp-chip-grid" id="adm-hlp-chips">
+      <a class="btn btn-primary btn-xs tap tap-light" href="tel:031-930-6442" style="text-decoration:none;">📞 인사총무팀 031-930-6442</a>
+      <button type="button" class="btn btn-amber-soft btn-xs tap" id="adm-hlp-hr-btn" onclick="closeModal('modal-adm-helper'); openHrToolkitModal_();">🧰 HR 외부 포털 (4대보험·EPS)</button>
+      <button type="button" class="btn btn-soft btn-xs tap" onclick="closeModal('modal-adm-helper'); openAdminHelp();">📖 관리자 도움말</button>
+      <a class="btn btn-outline btn-xs tap" href="onboard.html" target="_blank" rel="noopener" style="text-decoration:none;">🌱 신입 웰컴 가이드</a>
+    </div>
+
+    <div class="hlp-sw-row-2" id="adm-hlp-sw-row"></div>
+  </div>
+</div>
+
+<!-- Quick On-Site Floor QR Modal (For Leaders & Admins) -->
+<div class="modal-mask" id="modal-quick-qr" style="z-index:544;" onclick="if(event.target===this) closeModal('modal-quick-qr')">
+  <div class="modal-box" style="max-width:410px; text-align:center;">
+    <div class="modal-head" style="margin-bottom:8px;">
+      <div class="modal-title">📱 직원 앱 설치 QR (현장 스캔용)</div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-quick-qr')"><i data-lucide="x"></i></button>
+    </div>
+    <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:12px;">직원 휴대폰 카메라로 아래 QR을 비추면 <b>태림인사총무HR</b>에 바로 접속됩니다.</p>
+    <div style="background:#FFFFFF; padding:14px; border-radius:18px; border:2px solid #BFDBFE; display:inline-block; margin-bottom:12px;">
+      <img id="qqr-img" src="" alt="태림HR QR" style="width:220px; height:220px; display:block;">
+    </div>
+    <div id="qqr-url-txt" style="font-size:11.5px; color:var(--ink-3); font-weight:700; word-break:break-all; margin-bottom:12px;"></div>
+    <div style="display:flex; gap:7px; flex-wrap:wrap; justify-content:center;">
+      <button type="button" class="btn btn-soft btn-sm tap" onclick="copyQuickFloorUrl_()">📋 링크 복사</button>
+      <button type="button" class="btn btn-green btn-sm tap tap-light" id="qqr-sms-btn" onclick="closeModal('modal-quick-qr'); openInstallSmsModal();">💬 설치 문자 발송</button>
+      <button type="button" class="btn btn-primary btn-sm tap tap-light" id="qqr-poster-btn" onclick="closeModal('modal-quick-qr'); openQrPosterModal();">🖨️ A4 포스터</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin FX Modal -->
+<div class="modal-mask" id="modal-adm-fx" style="z-index:545;" onclick="if(event.target===this) closeModal('modal-adm-fx')">
+  <div class="modal-box" style="max-width:480px;">
+    <div class="modal-head" style="margin-bottom:8px;">
+      <div class="modal-title">💱 오늘의 송금 환율 계산기</div>
+      <div style="display:flex; gap:5px; align-items:center;">
+        <button type="button" class="btn btn-soft btn-xs tap" onclick="loadAdmFxRates_(true)">🔄 갱신</button>
+        <button type="button" class="modal-x tap" onclick="closeModal('modal-adm-fx')"><i data-lucide="x"></i></button>
+      </div>
+    </div>
+    <div id="adm-fx-meta" style="font-size:11.5px; color:var(--ink-3); font-weight:700; margin-bottom:9px;">실시간 기준 환율 (참고용)</div>
+    <div class="fx-preset-row" id="adm-fx-presets">
+      <button type="button" class="fx-pbtn tap" data-amt="100000" onclick="setAdmFxAmt_(100000)">10만원</button>
+      <button type="button" class="fx-pbtn tap" data-amt="500000" onclick="setAdmFxAmt_(500000)">50만원</button>
+      <button type="button" class="fx-pbtn tap active" data-amt="1000000" onclick="setAdmFxAmt_(1000000)">100만원</button>
+      <button type="button" class="fx-pbtn tap" data-amt="2000000" onclick="setAdmFxAmt_(2000000)">200만원</button>
+    </div>
+    <div class="field" style="margin-bottom:10px;">
+      <input type="number" id="adm-fx-input" value="1000000" min="0" step="10000" inputmode="numeric" oninput="renderAdmFxRows_()" style="font-size:17px; font-weight:900; text-align:right;">
+    </div>
+    <div id="adm-fx-rows" style="max-height:46vh; overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- Admin KakaoMap Nearby Modal -->
+<div class="modal-mask" id="modal-adm-nearby" style="z-index:546;" onclick="if(event.target===this) closeModal('modal-adm-nearby')">
+  <div class="modal-box" style="max-width:560px;">
+    <div class="modal-head" style="margin-bottom:8px;">
+      <div class="modal-title">📍 주변 병원 · 보건소 · 약국 찾기</div>
+      <div style="display:flex; gap:5px; align-items:center;">
+        <button type="button" class="btn btn-soft btn-xs tap" onclick="locateAdmNearby_(true)">🎯 내 위치</button>
+        <button type="button" class="modal-x tap" onclick="closeModal('modal-adm-nearby')"><i data-lucide="x"></i></button>
+      </div>
+    </div>
+    <div id="adm-nb-loc" style="font-size:12px; font-weight:700; color:var(--ink-2); margin-bottom:8px;">📡 위치 확인 중...</div>
+    <div class="nb-cat-grid" id="adm-nb-cats"></div>
+    <div class="nb-map-box" id="adm-nb-map"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#475569;">지도를 불러오는 중...</div></div>
+    <div class="nb-list" id="adm-nb-list"></div>
+  </div>
+</div>
+
+<!-- Admin Upcoming Holidays Modal -->
+<div class="modal-mask" id="modal-adm-holidays" style="z-index:547;" onclick="if(event.target===this) closeModal('modal-adm-holidays')">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title">🗓️ 다가오는 공휴일 · 회사 휴무일</div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-adm-holidays')"><i data-lucide="x"></i></button>
+    </div>
+    <div id="adm-hol-pop-list" style="max-height:55vh; overflow-y:auto;"></div>
+  </div>
+</div>
 
 <div class="modal-mask" id="modal-adm-mini-tr" style="z-index:545;" onclick="if(event.target===this) closeModal('modal-adm-mini-tr')">
   <div class="modal-box" style="max-width:540px;">
@@ -10123,6 +10530,8 @@ function parseCfg(raw) {
   if (raw.siteManagers !== undefined && raw.siteManagers !== '') { try { const sm = typeof raw.siteManagers === 'string' ? JSON.parse(raw.siteManagers) : raw.siteManagers; c.siteManagers = Array.isArray(sm) ? sm.map(s=>String(s||'').trim()).filter(Boolean) : String(sm).split(',').map(s=>s.trim()).filter(Boolean); } catch(e){ c.siteManagers = []; } }
   if (raw.adminPin) c.adminPin = String(raw.adminPin).trim();
   if (raw.archiveSheetUrl !== undefined) c.archiveSheetUrl = String(raw.archiveSheetUrl || '').trim();
+  if (raw.kakaoJsKey !== undefined) c.kakaoJsKey = String(raw.kakaoJsKey || '').trim();
+  if (raw.factoryLoc !== undefined) { try { c.factoryLoc = typeof raw.factoryLoc === 'string' ? JSON.parse(raw.factoryLoc) : raw.factoryLoc; } catch(e){} }
   if (raw.urgentAlertEmails !== undefined) c.urgentAlertEmails = String(raw.urgentAlertEmails || '').trim();
   if (raw.emailOnUrgent !== undefined) c.emailOnUrgent = String(raw.emailOnUrgent) !== 'false' && raw.emailOnUrgent !== false;
   if (raw.emailOnAllUni !== undefined) c.emailOnAllUni = String(raw.emailOnAllUni) === 'true' || raw.emailOnAllUni === true;
@@ -11087,9 +11496,10 @@ function updateAdmSplashBubble_() {
   _admSplashHasNotice = Boolean(noti);
   bub.classList.toggle('has-notice', Boolean(noti));
 
+  const wHtml = (typeof buildAdmSplashWeatherHtml_ === 'function') ? buildAdmSplashWeatherHtml_() : '';
   if (noti) {
     const cleanDesc = stripNoticePhotoTag_(noti.content || '').replace(/\n+/g, ' ').trim();
-    body.innerHTML = `
+    body.innerHTML = `${wHtml}
       <div class="sbub-noti-block">
         <span class="sbub-tag noti">📢 로딩 공지 · ${esc(noti.category || '안내')}</span>
         <div class="sbub-noti-title">${esc(noti.title)}</div>
@@ -11101,7 +11511,7 @@ function updateAdmSplashBubble_() {
       </div>
     `;
   } else {
-    body.innerHTML = `
+    body.innerHTML = `${wHtml}
       <span class="sbub-tag meal">${esc(meal.label)}</span>
       <div class="sbub-meal-txt">${esc(meal.menu)}</div>
       <div class="sbub-meal-sub">${meal.hasMeal ? '오늘도 순조로운 하루 되세요! 😊' : (_admDataReady ? '식단 엑셀을 업로드하면 직원·관리자 로딩 화면에 자동 표시됩니다 😊' : '잠시만 기다려 주세요!')}</div>
@@ -17757,6 +18167,7 @@ function renderSettingsPanel() {
   renderTrDateVisSettings_();
   renderUrgentAlertSettings_();
   renderSiteManagersSettings_();
+  renderKakaoMapSettings_();
   document.getElementById('set-api-url').value = app.apiUrl || '';
   document.getElementById('set-admin-pin').value = c.adminPin || '0000';
   document.getElementById('set-year').value = c.year;
@@ -26344,8 +26755,473 @@ function openAdmExternalPapago_() {
   }
 }
 
+
+const WEATHER_SVG_V10_ = {
+  sunny: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="9.5" fill="#FBBF24" stroke="#F59E0B" stroke-width="1.5"/><g class="w-spin" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"><line x1="24" y1="5" x2="24" y2="10"/><line x1="24" y1="38" x2="24" y2="43"/><line x1="5" y1="24" x2="10" y2="24"/><line x1="38" y1="24" x2="43" y2="24"/><line x1="10.6" y1="10.6" x2="14.1" y2="14.1"/><line x1="33.9" y1="33.9" x2="37.4" y2="37.4"/><line x1="37.4" y1="10.6" x2="33.9" y2="14.1"/><line x1="14.1" y1="33.9" x2="10.6" y2="37.4"/></g></svg>`,
+  hot: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle class="w-pulse" cx="24" cy="19" r="9.5" fill="#F97316" stroke="#EA580C" stroke-width="1.6"/><g class="w-spin" style="transform-origin:24px 19px" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"><line x1="24" y1="3" x2="24" y2="7"/><line x1="10" y1="19" x2="13" y2="19"/><line x1="35" y1="19" x2="38" y2="19"/><line x1="13" y1="8" x2="15.5" y2="10.5"/><line x1="35" y1="8" x2="32.5" y2="10.5"/></g><path class="w-heat" d="M12 35c2.5-2.5 5 2.5 7.5 0s5 2.5 7.5 0 5 2.5 7.5 0" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round"/><path class="w-heat" style="animation-delay:.4s" d="M15 41c2.2-2 4.5 2 6.7 0s4.5 2 6.7 0 4.5 2 6.7 0" stroke="#F97316" stroke-width="2" stroke-linecap="round"/></svg>`,
+  cloudy: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M16 21a7 7 0 0 1 13.5-2.2A5.5 5.5 0 0 1 35 24.5a5.5 5.5 0 0 1-5.5 5.5H16a5.5 5.5 0 0 1 0-11z" fill="#CBD5E1"/><path class="w-float" d="M13 36h22a6.5 6.5 0 0 0 .8-12.9A8.5 8.5 0 0 0 19.3 21a6.5 6.5 0 0 0-6.3 15z" fill="#94A3B8" stroke="#64748B" stroke-width="1.2"/></svg>`,
+  rain: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="w-float" d="M12 29h23a6 6 0 0 0 .8-11.9A8.2 8.2 0 0 0 19.8 15a6 6 0 0 0-7.8 14z" fill="#64748B"/><line class="w-drop" x1="17" y1="31" x2="15" y2="37" stroke="#0EA5E9" stroke-width="2.6" stroke-linecap="round"/><line class="w-drop d2" x1="25" y1="31" x2="23" y2="37" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round"/><line class="w-drop d3" x1="33" y1="31" x2="31" y2="37" stroke="#0EA5E9" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+  snow: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="w-float" d="M12 28h23a6 6 0 0 0 .8-11.9A8.2 8.2 0 0 0 19.8 14a6 6 0 0 0-7.8 14z" fill="#93C5FD"/><circle class="w-flake" cx="16" cy="33" r="2.3" fill="#38BDF8"/><circle class="w-flake f2" cx="24" cy="35" r="2.6" fill="#0284C7"/><circle class="w-flake f3" cx="32" cy="33" r="2.3" fill="#38BDF8"/></svg>`,
+  cold: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><g class="w-spin" stroke="#06B6D4" stroke-width="2.6" stroke-linecap="round"><line x1="24" y1="7" x2="24" y2="41"/><line x1="7" y1="24" x2="41" y2="24"/><line x1="12" y1="12" x2="36" y2="36"/><line x1="36" y1="12" x2="12" y2="36"/></g><circle class="w-pulse" cx="24" cy="24" r="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/></svg>`
+};
+
+const FX_CURRENCIES_V10_ = [
+  { code:'VND', flag:'🇻🇳', lang:'vi', name:'베트남 동',     unit:'₫',   fb:18.2 },
+  { code:'MMK', flag:'🇲🇲', lang:'my', name:'미얀마 짯',     unit:'Ks',  fb:1.48 },
+  { code:'THB', flag:'🇹🇭', lang:'th', name:'태국 바트',     unit:'฿',   fb:0.0245 },
+  { code:'NPR', flag:'🇳🇵', lang:'ne', name:'네팔 루피',     unit:'Rs',  fb:0.095 },
+  { code:'RUB', flag:'🇷🇺', lang:'ru', name:'러시아 루블',   unit:'₽',   fb:0.068 },
+  { code:'KZT', flag:'🇰🇿', lang:'kk', name:'카자흐 텡게',   unit:'₸',   fb:0.355 },
+  { code:'USD', flag:'🇺🇸', lang:'en', name:'미국 달러',     unit:'$',   fb:0.00071 }
+];
+
+// ==================== v10.0: FACTORY WEATHER + SPARKLING HELPER HUB + FLOOR QR + FX + KAKAOMAP NEARBY + HR TOOLKIT ====================
+const DEFAULT_KAKAO_JS_KEY = '55e912ad447020fa3718154ea5eaabca';
+const DEFAULT_FACTORY_LOC_ADM = { name: '태림에프웰 공장', lat: 37.7599, lng: 126.7802 };
+const KEY_WEATHER_CACHE_ADM = 'taerim_hr_v10_weather_cache';
+const KEY_FX_CACHE_ADM = 'taerim_hr_v10_fx_cache';
+const KEY_ADM_HLP_SEEN = 'taerim_hr_v10_adm_hlp_seen';
+let _admWeather = null;
+let _admFxRates = null;
+let _admFxUpdated = '';
+let _admKakaoSdkPromise = null;
+let _admNbMap = null;
+let _admNbMarkers = [];
+let _admNbInfoWin = null;
+let _admNbPos = null;
+let _admNbCat = 'hospital';
+let _admNbPlaces = [];
+
+const ADM_NB_CATS_ = [
+  { key:'hospital', kw:'병원', ic:'🏥', lbl:'병원' },
+  { key:'pharmacy', kw:'약국', ic:'💊', lbl:'약국' },
+  { key:'health',   kw:'보건소', ic:'🩺', lbl:'보건소' },
+  { key:'bank',     kw:'은행', ic:'🏦', lbl:'은행' },
+  { key:'mart',     kw:'아시아마트', ic:'🛒', lbl:'아시아마트' },
+  { key:'cvs',      kw:'편의점', ic:'🏪', lbl:'편의점' }
+];
+
+function getAdmFactoryLoc_() {
+  const f = (app.data && app.data.config && app.data.config.factoryLoc) || {};
+  const lat = Number(f.lat), lng = Number(f.lng);
+  if (lat && lng) return { name: f.name || '태림에프웰 공장', lat, lng };
+  return DEFAULT_FACTORY_LOC_ADM;
+}
+
+function classifyAdmWeather_(wmoCode, tempC) {
+  const c = Number(wmoCode || 0), t = Number(tempC);
+  if ([71,73,75,77,85,86].includes(c)) return { key:'snow', cls:'is-snow', label:'눈 내림', tip:'눈길 출퇴근 미끄럼 주의하세요!' };
+  if ([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(c)) return { key:'rain', cls:'is-rain', label:'비 내림', tip:'우산 챙기시고 빗길 안전 운전하세요!' };
+  if (t >= 28) return { key:'hot', cls:'is-hot', label:'더움 · 폭염', tip:'무더운 날씨! 현장 수분 섭취·휴식 챙겨주세요.' };
+  if (t <= 0) return { key:'cold', cls:'is-cold', label:'추움 · 한파', tip:'영하권 추위! 현장 보온·동파 주의하세요.' };
+  if ([2,3,45,48].includes(c)) return { key:'cloudy', cls:'is-cloud', label:'구름 · 흐림', tip:'오늘도 안전하고 순조로운 하루 되세요!' };
+  return { key:'sunny', cls:'', label:'맑음', tip:'화창한 날씨예요! 오늘도 안전 작업 화이팅!' };
+}
+
+try {
+  const cw = JSON.parse(localStorage.getItem(KEY_WEATHER_CACHE_ADM) || 'null');
+  if (cw && typeof cw.temp === 'number' && (Date.now() - Number(cw.ts || 0) < 3 * 3600000)) _admWeather = cw;
+} catch (e) {}
+
+function applyAdmSplashWeatherAmbient_(wKey) {
+  const wrap = document.querySelector('#app-splash .splash-char-wrap');
+  if (!wrap) return;
+  let layer = wrap.querySelector('.sw-ambient-layer');
+  if (wKey !== 'rain' && wKey !== 'snow') { if (layer) layer.remove(); return; }
+  if (!layer) { layer = document.createElement('div'); layer.className = 'sw-ambient-layer'; wrap.appendChild(layer); }
+  const dots = [];
+  for (let i = 0; i < 12; i++) {
+    const left = Math.round((i * 8.5 + (i % 3) * 3) % 96);
+    const delay = ((i * 0.27) % 1.8).toFixed(2);
+    dots.push(`<span class="sw-amb-p ${wKey}" style="left:${left}%;animation-delay:${delay}s;"></span>`);
+  }
+  layer.innerHTML = dots.join('');
+}
+
+function buildAdmSplashWeatherHtml_() {
+  if (!_admWeather) return '';
+  const st = classifyAdmWeather_(_admWeather.code, _admWeather.temp);
+  const fac = getAdmFactoryLoc_();
+  setTimeout(() => applyAdmSplashWeatherAmbient_(st.key), 0);
+  return `
+    <div class="sw-bar ${st.cls}">
+      <div class="sw-ic-wrap">${WEATHER_SVG_V10_[st.key]}</div>
+      <div class="sw-info">
+        <div class="sw-top">
+          <span class="sw-temp">${Math.round(_admWeather.temp)}°C</span>
+          <span class="sw-cond">${esc(st.label)}</span>
+          <span class="sw-loc">${esc(fac.name)}</span>
+        </div>
+        <div class="sw-tip">${esc(st.tip)}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderAdmHelperWeatherSlot_() {
+  const slot = document.getElementById('adm-hlp-weather-slot');
+  if (!slot) return;
+  if (!_admWeather) { slot.innerHTML = `<span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">🌤️ 날씨 불러오는 중...</span>`; return; }
+  const st = classifyAdmWeather_(_admWeather.code, _admWeather.temp);
+  slot.innerHTML = `
+    <div style="width:38px;height:38px;flex-shrink:0;">${WEATHER_SVG_V10_[st.key]}</div>
+    <div style="min-width:0;">
+      <div style="font-size:14.5px;font-weight:900;color:var(--ink);">${Math.round(_admWeather.temp)}°C · <span style="color:var(--primary);">${esc(st.label)}</span></div>
+      <div style="font-size:11.5px;font-weight:700;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(st.tip)}</div>
+    </div>
+  `;
+}
+
+async function fetchAdmFactoryWeather_(force) {
+  if (!force && _admWeather && (Date.now() - Number(_admWeather.ts || 0) < 30 * 60000)) {
+    renderAdmHelperWeatherSlot_();
+    return;
+  }
+  const pos = getAdmFactoryLoc_();
+  try {
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lng}&current=temperature_2m,weather_code&timezone=Asia%2FSeoul`);
+    const js = await res.json();
+    if (js && js.current && typeof js.current.temperature_2m === 'number') {
+      _admWeather = { temp: js.current.temperature_2m, code: Number(js.current.weather_code || 0), ts: Date.now() };
+      try { localStorage.setItem(KEY_WEATHER_CACHE_ADM, JSON.stringify(_admWeather)); } catch (e) {}
+      if (typeof updateAdmSplashBubble_ === 'function') updateAdmSplashBubble_();
+      renderAdmHelperWeatherSlot_();
+      if (force) showToast('공장 주변 최신 날씨로 갱신되었습니다.');
+    }
+  } catch (e) {}
+}
+
+function getAdmNextHolidays_() {
+  const map = Object.assign({}, DEFAULT_KR_HOLIDAYS, (app.data && app.data.config && app.data.config.holidays) || {});
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const list = Object.keys(map).sort().map(iso => {
+    const [y, m, d] = iso.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    return { iso, name: map[iso], diff: Math.round((dt - today) / 86400000) };
+  }).filter(x => x.diff >= 0);
+  return { next: list[0] || null, all: list };
+}
+
+function renderAdmHelperDynamic_() {
+  renderAdmHelperWeatherSlot_();
+  const hBtn = document.getElementById('adm-hlp-hol-btn');
+  const hi = getAdmNextHolidays_();
+  if (hBtn) hBtn.textContent = hi.next ? `🗓️ ${hi.next.name} ${hi.next.diff === 0 ? '오늘!' : 'D-' + hi.next.diff}` : '🗓️ 쉬는 날';
+  const hrBtn = document.getElementById('adm-hlp-hr-btn');
+  if (hrBtn) hrBtn.style.display = (app.role === 'admin') ? '' : 'none';
+  const sw = document.getElementById('adm-hlp-sw-row');
+  if (sw) {
+    const isDark = document.body.classList.contains('dark-mode');
+    const isMob = document.body.classList.contains('adm-layout-mobile');
+    sw.innerHTML = `
+      <button type="button" class="hlp-sw-btn tap ${isDark ? 'on' : ''}" onclick="toggleDarkMode(); renderAdmHelperDynamic_();"><span>${isDark ? '☀️' : '🌙'}</span><span>${isDark ? '라이트 모드' : '다크 모드'}</span></button>
+      <button type="button" class="hlp-sw-btn tap" onclick="toggleAdmViewMode(); renderAdmHelperDynamic_();"><span>${isMob ? '💻' : '📱'}</span><span>${isMob ? 'PC버전 전환' : '모바일버전 전환'}</span></button>
+    `;
+  }
+}
+
+function openAdmHelperHub_() {
+  try { localStorage.setItem(KEY_ADM_HLP_SEEN, '1'); } catch (e) {}
+  const co = document.getElementById('adm-hlp-callout');
+  if (co) co.style.display = 'none';
+  renderAdmHelperDynamic_();
+  fetchAdmFactoryWeather_(false);
+  openModal('modal-adm-helper');
+  if (window.lucide) lucide.createIcons();
+}
+
+function openQuickFloorQr_() {
+  const url = getDefaultPortalUrl_();
+  const img = document.getElementById('qqr-img');
+  const txt = document.getElementById('qqr-url-txt');
+  if (img) img.src = getQrImgUrl_(url, 320);
+  if (txt) txt.textContent = url;
+  const isAdm = (app.role === 'admin');
+  const smsBtn = document.getElementById('qqr-sms-btn');
+  const pBtn = document.getElementById('qqr-poster-btn');
+  if (smsBtn) smsBtn.style.display = isAdm ? '' : 'none';
+  if (pBtn) pBtn.style.display = isAdm ? '' : 'none';
+  openModal('modal-quick-qr');
+}
+
+function copyQuickFloorUrl_() {
+  const url = getDefaultPortalUrl_();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => showToast('직원 포털 접속 링크가 복사되었습니다!'));
+  } else {
+    showToast(url);
+  }
+}
+
+function openAdmHolidaysModal_() {
+  closeModal('modal-adm-helper');
+  const box = document.getElementById('adm-hol-pop-list');
+  const { all } = getAdmNextHolidays_();
+  if (box) {
+    box.innerHTML = all.length ? all.slice(0, 18).map(h => `
+      <div class="fx-row" style="padding:10px 13px;">
+        <div><div style="font-size:14px;font-weight:800;color:var(--ink);">${esc(h.name)}</div><div style="font-size:12px;color:var(--ink-3);">${esc(h.iso)}</div></div>
+        <span class="badge ${h.diff <= 14 ? 'b-red' : 'b-blue'}">${h.diff === 0 ? '오늘!' : 'D-' + h.diff}</span>
+      </div>
+    `).join('') : '<div style="text-align:center;padding:24px;color:var(--ink-3);">등록된 공휴일이 없습니다.</div>';
+  }
+  openModal('modal-adm-holidays');
+}
+
+function openAdmFxModal_() {
+  openModal('modal-adm-fx');
+  loadAdmFxRates_(false);
+}
+
+function setAdmFxAmt_(amt) {
+  const inp = document.getElementById('adm-fx-input');
+  if (inp) inp.value = amt;
+  document.querySelectorAll('#adm-fx-presets .fx-pbtn').forEach(b => b.classList.toggle('active', Number(b.dataset.amt) === amt));
+  renderAdmFxRows_();
+}
+
+async function loadAdmFxRates_(force) {
+  if (!force && !_admFxRates) {
+    try {
+      const c = JSON.parse(localStorage.getItem(KEY_FX_CACHE_ADM) || 'null');
+      if (c && c.rates && (Date.now() - Number(c.ts || 0) < 6 * 3600000)) { _admFxRates = c.rates; _admFxUpdated = c.updated || ''; }
+    } catch (e) {}
+  }
+  renderAdmFxRows_();
+  if (!force && _admFxRates) return;
+  try {
+    const res = await fetch('https://open.er-api.com/v6/latest/KRW');
+    const js = await res.json();
+    if (js && js.result === 'success' && js.rates) {
+      _admFxRates = js.rates;
+      const d = new Date();
+      _admFxUpdated = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} 기준`;
+      try { localStorage.setItem(KEY_FX_CACHE_ADM, JSON.stringify({ rates: _admFxRates, updated: _admFxUpdated, ts: Date.now() })); } catch (e) {}
+      renderAdmFxRows_();
+      if (force) showToast('최신 환율로 갱신되었습니다.');
+    }
+  } catch (e) {}
+}
+
+function renderAdmFxRows_() {
+  const box = document.getElementById('adm-fx-rows');
+  const meta = document.getElementById('adm-fx-meta');
+  if (!box) return;
+  const krw = Math.max(0, Number(document.getElementById('adm-fx-input')?.value || 0));
+  if (meta) meta.textContent = _admFxUpdated ? `실시간 기준 환율 (${_admFxUpdated} · 참고용)` : '참고 환율 표시 중 (은행 수수료 별도)';
+  box.innerHTML = FX_CURRENCIES_V10_.map(c => {
+    const r = (_admFxRates && _admFxRates[c.code]) ? Number(_admFxRates[c.code]) : c.fb;
+    const dec = (c.code === 'VND' || c.code === 'MMK' || c.code === 'KZT') ? 0 : 2;
+    const convStr = (krw * r).toLocaleString('ko-KR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const per10k = (10000 * r).toLocaleString('ko-KR', { maximumFractionDigits: dec });
+    return `
+      <div class="fx-row">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <span style="font-size:21px;line-height:1;">${c.flag}</span>
+          <div>
+            <div style="font-size:13.5px;font-weight:900;color:var(--ink);">${c.code} <span style="font-size:11.5px;color:var(--ink-3);">${c.name}</span></div>
+            <div style="font-size:11px;color:var(--ink-3);">1만원 ≈ ${per10k} ${c.code}</div>
+          </div>
+        </div>
+        <div class="fx-val">${convStr} <span style="font-size:12px;color:var(--primary);">${c.code}</span></div>
+      </div>
+    `;
+  }).join('');
+}
+
+function ensureAdmKakaoSdk_() {
+  if (window.kakao && window.kakao.maps && window.kakao.maps.services) return Promise.resolve(true);
+  if (_admKakaoSdkPromise) return _admKakaoSdkPromise;
+  const key = String((app.data && app.data.config && app.data.config.kakaoJsKey) || DEFAULT_KAKAO_JS_KEY).trim();
+  if (!key) return Promise.resolve(false);
+  _admKakaoSdkPromise = new Promise(resolve => {
+    const s = document.createElement('script');
+    s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&libraries=services&autoload=false`;
+    s.onload = () => { if (window.kakao && window.kakao.maps) window.kakao.maps.load(() => resolve(true)); else resolve(false); };
+    s.onerror = () => { _admKakaoSdkPromise = null; resolve(false); };
+    document.head.appendChild(s);
+  });
+  return _admKakaoSdkPromise;
+}
+
+function openAdmNearbyModal_() {
+  renderAdmNbCats_();
+  openModal('modal-adm-nearby');
+  setTimeout(() => {
+    if (!_admNbPos) locateAdmNearby_(false);
+    else searchAdmNearby_(_admNbCat);
+  }, 180);
+}
+
+function renderAdmNbCats_() {
+  const el = document.getElementById('adm-nb-cats');
+  if (!el) return;
+  el.innerHTML = ADM_NB_CATS_.map(c => `<button type="button" class="nb-cat-btn tap ${_admNbCat === c.key ? 'active' : ''}" onclick="_admNbCat='${c.key}'; renderAdmNbCats_(); searchAdmNearby_('${c.key}');"><span>${c.ic}</span><span>${c.lbl}</span></button>`).join('');
+}
+
+function locateAdmNearby_(force) {
+  const st = document.getElementById('adm-nb-loc');
+  const fac = getAdmFactoryLoc_();
+  const useDef = () => {
+    _admNbPos = { lat: fac.lat, lng: fac.lng };
+    if (st) st.innerHTML = `🏭 기준 위치: <b>${esc(fac.name)}</b>`;
+    searchAdmNearby_(_admNbCat);
+  };
+  if (!navigator.geolocation) { useDef(); return; }
+  if (st) st.textContent = '📡 위치 확인 중...';
+  navigator.geolocation.getCurrentPosition(
+    p => {
+      _admNbPos = { lat: p.coords.latitude, lng: p.coords.longitude };
+      if (st) st.innerHTML = `<span style="color:var(--green);">📍 현재 내 위치 기준 검색 중</span>`;
+      if (force) showToast('현재 위치로 갱신되었습니다.');
+      searchAdmNearby_(_admNbCat);
+    },
+    useDef,
+    { enableHighAccuracy: true, timeout: 6000, maximumAge: force ? 0 : 120000 }
+  );
+}
+
+async function searchAdmNearby_(catKey) {
+  const cat = ADM_NB_CATS_.find(c => c.key === catKey) || ADM_NB_CATS_[0];
+  const mapEl = document.getElementById('adm-nb-map');
+  const listEl = document.getElementById('adm-nb-list');
+  if (!_admNbPos) { const f = getAdmFactoryLoc_(); _admNbPos = { lat: f.lat, lng: f.lng }; }
+  if (listEl) listEl.innerHTML = `<div style="text-align:center;padding:18px;font-size:13px;color:var(--ink-3);">주변 ${cat.lbl} 검색 중...</div>`;
+  const ok = await ensureAdmKakaoSdk_();
+  if (!ok || !window.kakao || !window.kakao.maps || !window.kakao.maps.services) {
+    const qUrl = `https://map.kakao.com/link/search/${encodeURIComponent(cat.kw)}`;
+    if (mapEl) mapEl.innerHTML = `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;"><a href="${qUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="text-decoration:none;">🗺️ 카카오맵에서 [${cat.kw}] 검색 ↗</a></div>`;
+    if (listEl) listEl.innerHTML = '';
+    return;
+  }
+  const center = new kakao.maps.LatLng(_admNbPos.lat, _admNbPos.lng);
+  if (!_admNbMap) {
+    mapEl.innerHTML = '';
+    _admNbMap = new kakao.maps.Map(mapEl, { center, level: 5 });
+    _admNbInfoWin = new kakao.maps.InfoWindow({ zIndex: 5 });
+  } else {
+    _admNbMap.relayout();
+    _admNbMap.setCenter(center);
+  }
+  _admNbMarkers.forEach(m => m.setMap(null));
+  _admNbMarkers = [new kakao.maps.Marker({ position: center, map: _admNbMap })];
+  if (_admNbInfoWin) _admNbInfoWin.close();
+  const ps = new kakao.maps.services.Places();
+  ps.keywordSearch(cat.kw, (data, status) => {
+    if (status !== kakao.maps.services.Status.OK || !data || !data.length) {
+      _admNbPlaces = [];
+      if (listEl) listEl.innerHTML = `<div style="text-align:center;padding:16px;font-size:13px;color:var(--ink-3);">반경 5km 내 검색 결과가 없습니다.</div>`;
+      return;
+    }
+    const items = data.slice(0, 10);
+    _admNbPlaces = items;
+    const bounds = new kakao.maps.LatLngBounds();
+    bounds.extend(center);
+    items.forEach((p, i) => {
+      const pos = new kakao.maps.LatLng(Number(p.y), Number(p.x));
+      bounds.extend(pos);
+      const mk = new kakao.maps.Marker({ position: pos, map: _admNbMap });
+      kakao.maps.event.addListener(mk, 'click', () => focusAdmNbPlace_(i));
+      _admNbMarkers.push(mk);
+    });
+    _admNbMap.setBounds(bounds);
+    if (listEl) {
+      listEl.innerHTML = items.map((p, i) => {
+        const dm = Number(p.distance || 0);
+        const ds = dm ? (dm >= 1000 ? `${(dm/1000).toFixed(1)}km` : `${dm}m`) : '';
+        const toUrl = `https://map.kakao.com/link/to/${encodeURIComponent(p.place_name)},${p.y},${p.x}`;
+        return `
+          <div class="nb-place-row tap" onclick="focusAdmNbPlace_(${i})">
+            <div style="display:flex;align-items:flex-start;gap:8px;min-width:0;flex:1;">
+              <span class="nb-place-num">${i + 1}</span>
+              <div style="min-width:0;">
+                <div style="font-size:13.5px;font-weight:800;color:var(--ink);">${esc(p.place_name)} ${ds ? `<span class="badge b-blue" style="font-size:10px;padding:1px 5px;">${ds}</span>` : ''}</div>
+                <div style="font-size:11.5px;color:var(--ink-3);">${esc(p.road_address_name || p.address_name || '')}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:5px;flex-shrink:0;" onclick="event.stopPropagation()">
+              ${p.phone ? `<a class="nb-act-a nb-act-tel" href="tel:${esc(p.phone)}">📞 전화</a>` : ''}
+              <a class="nb-act-a nb-act-go" href="${toUrl}" target="_blank" rel="noopener">🧭 길찾기</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }, { location: center, radius: 5000, sort: kakao.maps.services.SortBy.DISTANCE });
+}
+
+function focusAdmNbPlace_(i) {
+  const p = _admNbPlaces[i];
+  if (!p || !_admNbMap || !_admNbInfoWin) return;
+  _admNbMap.panTo(new kakao.maps.LatLng(Number(p.y), Number(p.x)));
+  const mk = _admNbMarkers[i + 1];
+  _admNbInfoWin.setContent(`<div style="padding:6px 10px;font-size:12px;font-weight:800;color:#0F172A;white-space:nowrap;">${i + 1}. ${esc(p.place_name)}</div>`);
+  if (mk) _admNbInfoWin.open(_admNbMap, mk);
+}
+
+function openHrToolkitModal_() {
+  openModal('modal-hr-toolkit');
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderKakaoMapSettings_() {
+  const c = (app.data && app.data.config) || {};
+  const fac = c.factoryLoc || {};
+  const kEl = document.getElementById('set-kakao-key');
+  const nEl = document.getElementById('set-fac-name');
+  const laEl = document.getElementById('set-fac-lat');
+  const lnEl = document.getElementById('set-fac-lng');
+  const bEl = document.getElementById('set-kakao-badge');
+  const keyVal = c.kakaoJsKey || DEFAULT_KAKAO_JS_KEY;
+  if (kEl) kEl.value = keyVal;
+  if (nEl) nEl.value = fac.name || '태림에프웰 공장';
+  if (laEl) laEl.value = fac.lat || '37.7599';
+  if (lnEl) lnEl.value = fac.lng || '126.7802';
+  if (bEl) { bEl.className = keyVal ? 'badge b-green' : 'badge b-amber'; bEl.textContent = keyVal ? '키 연결됨' : '미설정'; }
+}
+
+function fillMyLocationToFactorySettings_() {
+  if (!navigator.geolocation) { showToast('이 브라우저에서는 위치 조회를 지원하지 않습니다.'); return; }
+  showToast('현재 위치 좌표를 가져오는 중...');
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const laEl = document.getElementById('set-fac-lat');
+      const lnEl = document.getElementById('set-fac-lng');
+      if (laEl) laEl.value = pos.coords.latitude.toFixed(6);
+      if (lnEl) lnEl.value = pos.coords.longitude.toFixed(6);
+      showToast('현재 위치 좌표가 입력되었습니다! [설정 저장]을 눌러 반영하세요.');
+    },
+    () => showToast('위치 권한을 허용해 주세요.'),
+    { enableHighAccuracy: true, timeout: 7000 }
+  );
+}
+
+function saveKakaoMapSettings_() {
+  const kakaoJsKey = (document.getElementById('set-kakao-key')?.value || '').trim() || DEFAULT_KAKAO_JS_KEY;
+  const factoryLoc = {
+    name: (document.getElementById('set-fac-name')?.value || '').trim() || '태림에프웰 공장',
+    lat: Number(document.getElementById('set-fac-lat')?.value || 37.7599),
+    lng: Number(document.getElementById('set-fac-lng')?.value || 126.7802)
+  };
+  Object.assign(app.data.config, { kakaoJsKey, factoryLoc });
+  postToServer({ action: 'SAVE_CONFIG', config: { kakaoJsKey, factoryLoc } });
+  renderKakaoMapSettings_();
+  fetchAdmFactoryWeather_(true);
+  showSuccessBurst_('기준 위치 · 카카오맵 저장 완료!', `${factoryLoc.name} 날씨·지도에 반영됨`);
+}
+
+// Kick off weather & first-visit callout on load
+try {
+  if (localStorage.getItem(KEY_ADM_HLP_SEEN) !== '1') {
+    const co = document.getElementById('adm-hlp-callout');
+    if (co) co.style.display = 'block';
+  }
+} catch (e) {}
+setTimeout(() => { fetchAdmFactoryWeather_(false); }, 120);
+
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v9.8-stage1-myanmar-translator-depttheme -->
+<!-- taerim-hr-export-v10.1-helper-weather-fx-hrtel -->
