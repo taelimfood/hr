@@ -6065,6 +6065,121 @@
   body.dark-mode .ldu-urg-box { background: #2D151B; border-color: rgba(248, 113, 113, 0.5); }
 </style>
 
+<style id="taerim-v98-myanmar-translator-depttheme">
+  /* ==================== v9.8: MYANMAR FONT + FLOATING MINI TRANSLATOR + DEPT COLOR THEMES ==================== */
+  .font-my {
+    font-family: 'Noto Sans Myanmar', 'Pretendard Variable', 'Pretendard', sans-serif !important;
+    line-height: 1.6 !important;
+  }
+
+  /* 1) Floating Papago-style Mini Translator FAB (Leader & Admin Console) */
+  .adm-tr-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    z-index: 310;
+    width: 54px;
+    height: 54px;
+    border-radius: 17px;
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    background: linear-gradient(145deg, #10B981 0%, #059669 60%, #047857 100%);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px -6px rgba(5, 150, 105, 0.52), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45);
+    transition: transform 0.22s var(--spring), box-shadow 0.2s ease;
+    font-family: inherit;
+    padding: 0;
+  }
+  .adm-tr-fab:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 14px 28px -6px rgba(5, 150, 105, 0.62);
+  }
+  .adm-tr-fab:active { transform: scale(0.92); }
+  .adm-tr-fab svg { width: 20px; height: 20px; }
+  .adm-tr-fab-lbl { font-size: 10px; font-weight: 900; letter-spacing: -0.3px; line-height: 1; }
+  body.adm-layout-mobile .adm-tr-fab {
+    right: 14px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    width: 50px;
+    height: 50px;
+  }
+
+  /* 2) Mini Translator Modal Controls */
+  .mtr-lang-row {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 7px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .mtr-lang-row select { padding: 9px 10px; font-size: 13.5px; font-weight: 800; border-radius: 12px; }
+  .mtr-swap-btn {
+    width: 40px; height: 40px; border-radius: 12px;
+    border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--primary);
+    display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; font-weight: 900;
+  }
+  .mtr-act-row { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .mtr-mic-btn {
+    border: 1.5px solid #A7F3D0; background: #ECFDF5; color: #047857;
+    border-radius: 12px; padding: 9px 13px; font-family: inherit; font-size: 13px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+  }
+  .mtr-mic-btn.recording {
+    background: #FEE2E2; border-color: #EF4444; color: #B91C1C;
+    animation: admMtrPulse 1.1s ease-in-out infinite;
+  }
+  @keyframes admMtrPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+    50% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+  }
+  .mtr-out-card {
+    border: 1.5px solid #6EE7B7;
+    background: linear-gradient(155deg, #ECFDF5 0%, #F0FDF4 100%);
+    border-radius: 16px; padding: 14px; margin-bottom: 12px;
+  }
+  .mtr-out-txt {
+    font-size: 17px; font-weight: 800; color: #064E3B; line-height: 1.6;
+    word-break: keep-all; white-space: pre-wrap; min-height: 30px;
+  }
+  .mtr-out-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; padding-top: 9px; border-top: 1px dashed #A7F3D0; }
+  .mtr-quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  @media (max-width: 500px) { .mtr-quick-grid { grid-template-columns: 1fr; } }
+  .mtr-qbtn {
+    border: 1px solid var(--line-strong); background: var(--surface-sub); color: var(--ink-2);
+    border-radius: 11px; padding: 8px 10px; font-family: inherit; font-size: 12px; font-weight: 700;
+    text-align: left; cursor: pointer; line-height: 1.35;
+  }
+  .mtr-qbtn:hover { border-color: #10B981; color: #047857; background: #ECFDF5; }
+  .mtr-big-mask {
+    display: none; position: fixed; inset: 0; z-index: 660;
+    background: #0F172A; color: #FFFFFF; padding: 28px 22px;
+    flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px;
+  }
+  .mtr-big-mask.open { display: flex; }
+  .mtr-big-txt { font-size: clamp(26px, 6vw, 42px); font-weight: 900; line-height: 1.48; color: #FFFFFF; word-break: keep-all; max-width: 90vw; }
+  .mtr-big-orig { font-size: 15px; font-weight: 600; color: #94A3B8; max-width: 86vw; }
+  body.dark-mode .mtr-out-card { background: #0E2922; border-color: rgba(52, 211, 153, 0.45); }
+  body.dark-mode .mtr-out-txt { color: #A7F3D0; }
+  body.dark-mode .mtr-qbtn { background: #17233B; border-color: #2A3B58; color: #CBD5E1; }
+
+  /* 3) Department-Specific Color Theme Transitions (50+ Site Manager Instant Visual Cue) */
+  #leader-shell .leader-topbar {
+    transition: background 0.32s ease, border-bottom-color 0.32s ease;
+    border-bottom: 3px solid var(--ld-th-accent, #38BDF8);
+  }
+  #leader-shell .adm-aurora-hero {
+    background-image: var(--ld-th-hero, linear-gradient(125deg, #0168B7 0%, #004E92 40%, #0284C7 74%, #0B7A8C 100%)) !important;
+  }
+  .ld-dept-dot {
+    width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0;
+  }
+</style>
+
 </head>
 <body class="adm-splash-active sync-booting">
 
@@ -6916,13 +7031,14 @@
           </div>
           <div class="tr-rpt-grp">
             <select id="adm-rpt-ym" onchange="onAdmRptYmChange_(this.value)" data-tip="조회 기준 연월 선택" style="min-width:112px;"></select>
-            <select id="adm-rpt-lang" onchange="onAdmRptLangChange_(this.value)" data-tip="외국인 직원 현장 출력용 언어 선택 (7개국어)" style="min-width:126px;">
+            <select id="adm-rpt-lang" onchange="onAdmRptLangChange_(this.value)" data-tip="외국인 직원 현장 출력용 언어 선택 (8개국어)" style="min-width:126px;">
               <option value="ko">🇰🇷 한국어</option>
               <option value="vi">🇻🇳 Tiếng Việt (베트남)</option>
               <option value="th">🇹🇭 ภาษาไทย (태국)</option>
               <option value="ru">🇷🇺 Русский (러시아)</option>
               <option value="kk">🇰🇿 Қазақша (카자흐)</option>
               <option value="ne">🇳🇵 नेपाली (네팔)</option>
+              <option value="my">🇲🇲 မြန်မာ (미얀마)</option>
               <option value="en">🇺🇸 English (영어)</option>
             </select>
             <label class="tr-rpt-bi-lbl" id="adm-rpt-bi-wrap" style="display:none;" data-tip="한국어와 선택한 외국어를 함께 표시하여 관리자·직원 모두 쉽게 확인">
@@ -7293,10 +7409,10 @@
         <!-- v7.8: Workplace 7-Language QR Poster & Short SMS App Install Card (Above Leader Registry) -->
         <div class="card" style="border:1.5px solid #BFDBFE; background:linear-gradient(135deg, rgba(239,246,255,0.92) 0%, rgba(255,255,255,0.96) 100%);">
           <div class="card-head" style="margin-bottom:10px;">
-            <div class="card-title"><i data-lucide="qr-code"></i><span>현장 7개국어 QR 포스터 · 앱 설치 문자 발송</span><span class="badge b-blue">7개국어 지원</span></div>
+            <div class="card-title"><i data-lucide="qr-code"></i><span>현장 8개국어 QR 포스터 · 앱 설치 문자 발송</span><span class="badge b-blue">8개국어 지원</span></div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openQrPosterModal()">
-                <i data-lucide="printer"></i><span>7개국어 QR 포스터 출력</span>
+                <i data-lucide="printer"></i><span>8개국어 QR 포스터 출력</span>
               </button>
               <button type="button" class="btn btn-green btn-sm tap tap-light" onclick="openInstallSmsModal()">
                 <i data-lucide="message-square-text"></i><span>설치 안내 문자 (단문 SMS)</span>
@@ -8876,14 +8992,14 @@
     <div class="modal-head">
       <div class="modal-title" style="display:flex; align-items:center; gap:8px;">
         <i data-lucide="qr-code" style="width:19px;height:19px;color:var(--primary);"></i>
-        <span>7개국어 현장 부착용 QR 포스터</span>
+        <span>8개국어 현장 부착용 QR 포스터</span>
       </div>
       <button type="button" class="modal-x tap" onclick="closeModal('modal-qr-poster')"><i data-lucide="x"></i></button>
     </div>
     <div style="display:flex; flex-direction:column; gap:14px;">
       <div style="font-size:13px; color:var(--ink-2); background:var(--primary-soft); padding:11px 14px; border-radius:12px; line-height:1.55;">
         탈의실 · 구내식당 · 현장 게시판에 붙일 <b>A4 1장 안내 포스터</b>를 바로 인쇄/PDF 저장합니다.<br>
-        <b>한국어 · Tiếng Việt · ภาษาไทย · Русский · Қазақша · नेपाली · English</b> 7개국어 안내가 깔끔하게 1장에 담깁니다.
+        <b>한국어 · မြန်မာ · Tiếng Việt · ภาษาไทย · Русский · Қазақша · नेपाली · English</b> 8개국어 안내가 깔끔하게 1장에 담깁니다.
       </div>
       <div class="field">
         <label>직원 포털 접속 주소 (QR코드에 들어갈 URL)</label>
@@ -9103,6 +9219,72 @@
   </div>
 </div>
 
+
+<!-- ==================== v9.8: FLOATING MINI TRANSLATOR FAB + MODAL + BIG DISPLAY (ADMIN & LEADER) ==================== -->
+<button type="button" class="adm-tr-fab tap tap-light" id="adm-tr-fab" onclick="openAdmMiniTranslator_()" data-tip="현장 8개국어 미니 번역기 · 말해서 입력·읽어주기·큰글씨·파파고" aria-label="Translator">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/>
+    <path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
+  </svg>
+  <span class="adm-tr-fab-lbl">번역기</span>
+</button>
+
+<div class="modal-mask" id="modal-adm-mini-tr" style="z-index:545;" onclick="if(event.target===this) closeModal('modal-adm-mini-tr')">
+  <div class="modal-box" style="max-width:540px;">
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
+        <span style="width:28px;height:28px;border-radius:9px;background:linear-gradient(145deg,#10B981,#059669);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;">🌐</span>
+        <span>현장 미니 번역기 (8개국어 · 미얀마어 포함)</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button type="button" class="btn btn-xs tap" style="background:#03C75A; color:#fff; padding:6px 10px; font-size:11.5px; border-radius:8px;" onclick="openAdmExternalPapago_()">파파고 열기 ↗</button>
+        <button type="button" class="modal-x tap" onclick="closeModal('modal-adm-mini-tr')"><i data-lucide="x"></i></button>
+      </div>
+    </div>
+
+    <div class="mtr-lang-row">
+      <select id="amtr-src-lang" onchange="onAdmMiniTrLangChange_()"></select>
+      <button type="button" class="mtr-swap-btn tap" onclick="swapAdmMiniTrLangs_()" title="언어 바꾸기">⇄</button>
+      <select id="amtr-tgt-lang" onchange="onAdmMiniTrLangChange_()"></select>
+    </div>
+
+    <textarea id="amtr-input" style="min-height:80px; font-size:15px;" placeholder="한국어로 입력하거나 아래 [🎤 말해서 입력]을 눌러 말씀하세요" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter') runAdmMiniTranslate_()"></textarea>
+
+    <div class="mtr-act-row">
+      <button type="button" class="mtr-mic-btn tap" id="amtr-mic-btn" onclick="toggleAdmMiniTrVoice_()">
+        <span>🎤</span><span id="amtr-mic-txt">말해서 입력</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-sm tap tap-light" id="amtr-go-btn" style="flex:1; background:linear-gradient(135deg,#10B981,#059669);" onclick="runAdmMiniTranslate_()">번역하기</button>
+      <button type="button" class="btn btn-ghost btn-sm tap" onclick="clearAdmMiniTr_()">지우기</button>
+    </div>
+
+    <div class="mtr-out-card" id="amtr-out-card" style="display:none;">
+      <div style="font-size:11px; font-weight:800; color:#047857; margin-bottom:5px;" id="amtr-out-meta">번역 결과</div>
+      <div class="mtr-out-txt" id="amtr-out-txt"></div>
+      <div class="mtr-out-tools">
+        <button type="button" class="btn btn-xs tap" style="background:#FFFFFF; color:#047857; border:1px solid #A7F3D0;" onclick="speakAdmMiniTrOut_()">🔊 읽어주기</button>
+        <button type="button" class="btn btn-xs tap" style="background:#FFFFFF; color:#01508E; border:1px solid #BFDBFE;" onclick="copyAdmMiniTrOut_()">📋 복사</button>
+        <button type="button" class="btn btn-xs tap" style="background:#0F172A; color:#FFFFFF; flex:1;" onclick="openAdmMiniTrBigScreen_()">🔍 큰 글씨 보여주기</button>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:12px; font-weight:800; color:var(--ink-3); margin-bottom:6px;">⚡ 현장 1탭 자주 쓰는 지시·회화 (누르면 바로 번역)</div>
+      <div class="mtr-quick-grid" id="amtr-quick-grid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="mtr-big-mask" id="amtr-big-mask" onclick="closeAdmMiniTrBigScreen_()">
+  <div style="font-size:12px; font-weight:800; color:#34D399; padding:4px 12px; border-radius:999px; background:rgba(16,185,129,0.2);">화면을 눌러 닫기</div>
+  <div class="mtr-big-txt" id="amtr-big-txt"></div>
+  <div class="mtr-big-orig" id="amtr-big-orig"></div>
+  <div style="display:flex; gap:10px; margin-top:8px;" onclick="event.stopPropagation()">
+    <button type="button" class="btn btn-green btn-sm tap tap-light" onclick="speakAdmMiniTrOut_()">🔊 다시 읽어주기</button>
+    <button type="button" class="btn btn-ghost btn-sm tap" onclick="closeAdmMiniTrBigScreen_()">닫기</button>
+  </div>
+</div>
+
 <!-- ==================== v7.4: REQUEST REJECTION MODAL ==================== -->
 <div class="modal-mask" id="modal-reject" style="z-index:530;" onclick="if(event.target===this) closeModal('modal-reject')">
   <div class="modal-box" style="max-width:460px;">
@@ -9285,7 +9467,7 @@
 
       <!-- 1. 7-Language Picker -->
       <div class="field">
-        <label>① 발송 언어 선택 (7개국어)</label>
+        <label>① 발송 언어 선택 (8개국어)</label>
         <div class="isms-lang-grid" id="isms-lang-grid">
           <button type="button" class="isms-lang-btn tap active" data-il="ko" onclick="pickInstallSmsLang('ko')">🇰🇷 한국어</button>
           <button type="button" class="isms-lang-btn tap" data-il="vi" onclick="pickInstallSmsLang('vi')">🇻🇳 Tiếng Việt</button>
@@ -9293,6 +9475,7 @@
           <button type="button" class="isms-lang-btn tap" data-il="ru" onclick="pickInstallSmsLang('ru')">🇷🇺 Русский</button>
           <button type="button" class="isms-lang-btn tap" data-il="kk" onclick="pickInstallSmsLang('kk')">🇰🇿 Қазақша</button>
           <button type="button" class="isms-lang-btn tap" data-il="ne" onclick="pickInstallSmsLang('ne')">🇳🇵 नेपाली</button>
+          <button type="button" class="isms-lang-btn tap" data-il="my" onclick="pickInstallSmsLang('my')">🇲🇲 မြန်မာ</button>
           <button type="button" class="isms-lang-btn tap" data-il="en" onclick="pickInstallSmsLang('en')">🇺🇸 English</button>
         </div>
       </div>
@@ -11703,6 +11886,7 @@ function renderLeaderConsole() {
     }
   }
   const deptEmpCnt = (app.data.employees || []).filter(e => e[2] === dept).length;
+  applyLeaderDeptColorTheme_(dept);
   renderLeaderSiteMgrBar_(dept, deptEmpCnt, availDepts);
   const list = app.data.requests.filter(r => r.dept === dept && r.kind !== 'CERT');
   const fixList = (app.data.attFixes || []).filter(f => f.dept === dept);
@@ -17100,7 +17284,7 @@ function openTrainingDetail(trId) {
   const doneSet = new Set(comps.map(c => c.name));
   const missing = app.data.employees.filter(e => !doneSet.has(e[1]));
   const info = getTrModeInfo_(tr);
-  const langMap = { ko:'한국어', vi:'베트남어', th:'태국어', ru:'러시아어', kk:'카자흐어', ne:'네팔어', en:'영어' };
+  const langMap = { ko:'한국어', my:'미얀마어', vi:'베트남어', th:'태국어', ru:'러시아어', kk:'카자흐어', ne:'네팔어', en:'영어' };
 
   document.getElementById('mtd-title').textContent = `${tr.title} — 이수 현황`;
   document.getElementById('mtd-body').innerHTML = `
@@ -17362,7 +17546,7 @@ async function printTrainingLogDoc(trId) {
   }
 
   const info = getTrModeInfo_(tr);
-  const langMap = { ko:'한국어', vi:'베트남어', th:'태국어', ru:'러시아어', kk:'카자흐어', ne:'네팔어', en:'영어' };
+  const langMap = { ko:'한국어', my:'미얀마어', vi:'베트남어', th:'태국어', ru:'러시아어', kk:'카자흐어', ne:'네팔어', en:'영어' };
   const docHeading = (tr.purpose === '필수 공지 확인' || info.code === 'NOTICE')
     ? '필수 공지 · 안전수칙 확인 대장'
     : '안전보건 · 위생(HACCP) 교육일지';
@@ -18204,7 +18388,8 @@ function printQrPoster4Lang() {
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>태림에프웰 모바일 HR 포털 안내 포스터 (7개국어)</title>
+<title>태림에프웰 모바일 HR 포털 안내 포스터 (8개국어)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&display=swap">
 <style>
   @page { size: A4 portrait; margin: 8mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -18295,12 +18480,12 @@ function printQrPoster4Lang() {
 </style>
 </head>
 <body>
-  <div class="no-print"><button onclick="window.print()">🖨️ A4 인쇄 / PDF 저장 (7개국어 1장 맞춤)</button></div>
+  <div class="no-print"><button onclick="window.print()">🖨️ A4 인쇄 / PDF 저장 (8개국어 1장 맞춤)</button></div>
   <div class="poster">
     <div class="p-head">
       <div class="p-logo">${logoSrc ? `<img src="${logoSrc}" alt="TAELIM">` : ''}<span>TAELIM F-WELL HR PORTAL</span></div>
       <div class="p-title">스마트폰으로 간편하게! 모바일 HR 포털</div>
-      <div class="p-sub">한국어 · Tiếng Việt · ภาษาไทย · Русский · Қазақша · नेपाली · English</div>
+      <div class="p-sub">한국어 · မြန်မာ · Tiếng Việt · ภาษาไทย · Русский · Қазақша · नेपाली · English</div>
     </div>
 
     <div class="p-qr-sec">
@@ -18311,7 +18496,7 @@ function printQrPoster4Lang() {
         <span class="p-scan-badge">🇰🇷 한국어 안내 · 📷 카메라로 QR 스캔</span>
         <div class="p-qr-h">연차 · 위생복 · 근태달력 · 주간 식단표를 휴대폰에서 10초 만에!</div>
         <ol class="p-qr-steps">
-          <li>휴대폰 <b>카메라</b>로 왼쪽 QR코드를 비춰 접속합니다. (상단에서 <b>7개국어</b> 선택 가능)</li>
+          <li>휴대폰 <b>카메라</b>로 왼쪽 QR코드를 비춰 접속합니다. (상단에서 <b>8개국어</b> 선택 가능)</li>
           <li><b>[내 정보]</b>에서 부서·이름 선택 후 초기 비밀번호 <b>생년월일 6자리(예: 900515)</b> 입력!</li>
           <li><b>'이 기기에서 기억하기'</b> 체크 + <b>홈 화면에 추가</b>해 두면 전용 앱처럼 바로 열립니다.</li>
         </ol>
@@ -18369,6 +18554,16 @@ function printQrPoster4Lang() {
           <li>नाम छानी सुरुको पासवर्ड <b>जन्ममिति ६ अंक (YYMMDD)</b> हाल्नुहोस्।</li>
         </ol>
         <div class="lc-feat">✓ बिदा · युनिफर्म · हाजिरी पात्रो · साप्ताहिक खाना (मासु संकेत)</div>
+      </div>
+
+      <div class="lang-card" style="font-family:'Noto Sans Myanmar','Pretendard',sans-serif;">
+        <div class="lc-head"><span>🇲🇲 မြန်မာ (미얀마어)</span><span class="lc-code">MY</span></div>
+        <ol class="lc-steps">
+          <li>ဖုန်း <b>ကင်မရာ</b> ဖြင့် အထက်ပါ QR ကုဒ်ကို စကန်ဖတ်ပါ။</li>
+          <li>ညာဘက်အပေါ် <b>🇲🇲 မြန်မာ</b> ရွေးပြီး <b>[ကျွန်ုပ်]</b> ကို နှိပ်ပါ။</li>
+          <li>အမည်ရွေးပြီး မူလစကားဝှက် <b>မွေးသက္ကရာဇ် ၆ လုံး (YYMMDD)</b> ထည့်ပါ။</li>
+        </ol>
+        <div class="lc-feat">✓ ခွင့်လျှောက် · ယူနီဖောင်း · အလုပ်ပြက္ခဒိန် · ထမင်းစာရင်း · သင်တန်း</div>
       </div>
 
       <div class="lang-card">
@@ -21730,6 +21925,7 @@ const INSTALL_SMS_TEMPLATES = {
   ru: (u) => `[TaelimHR] Прил.\n${u}\nОткр>На экран`,
   kk: (u) => `[TaelimHR] Қолданба\n${u}\nАшу>Экранға`,
   ne: (u) => `[TaelimHR] एप\n${u}\nखोल्नु>होम स्क्रिन`,
+  my: (u) => `[TaelimHR] App\n${u}\nဖွင့်>ပင်မမျက်နှာပြင်ထည့်`,
   en: (u) => `[TaelimHR] App\n${u}\nOpen>Add to Home`
 };
 
@@ -22605,7 +22801,7 @@ try { if (document.body) applyAdmResponsiveLayout_(); } catch (e) {}
 })();
 
 // ==================== v8.9: EXCEL-STYLE PERSONAL WORK REPORT ENGINE ====================
-const TR_RPT_I18N = {"ko": {"langName": "🇰🇷 한국어", "tabLabel": "통합 대시보드", "statusTitle": "{y}년 {m}월 근무 현황 · 데이터 기준일 {m}월 {d}일", "empNo": "사번", "company": "태림", "workDays": "출근일수", "totalHours": "총 근로시간", "overtime": "연장근로", "avgIn": "평균 출근 시각", "avgOut": "평균 퇴근 시각", "leaveUsed": "연차·반차·반반차 사용", "holWork": "휴일 근무", "longestDay": "최장 근무일", "longestStreak": "최장 연속 근무", "meals": "식수 (중식 / 석식)", "over52": "주 52시간 초과", "checkNeeded": "확인 필요 (미태그 등)", "unitDay": "일", "unitTimes": "회", "unitWeek": "주", "unitCase": "건", "unitHr": "시간", "subWorkDays": "평일 {wd} · 휴일 {hd} / 만근 {fd}일", "subDailyAvg": "일평균 {avg}시간", "subOtBench": "부서 평균 {da}h · 전사 {ca}h", "subOtSelf": "월 누적 연장근로 합계", "subEarliest": "가장 이른 {t}", "subLatest": "가장 늦은 {t}", "subLeaveBreak": "연차 {a}회 · 반차 {h}회 · 반반차 {q}회", "secCal": "월간 캘린더", "secWeekly": "주간 근로시간 (주 52시간 기준)", "secDaily": "일별 근로시간 (정규 · 연장 · 휴일)", "secClock": "출 · 퇴근 시각 패턴", "secComp": "근무 구성 (일수)", "secOtCmp": "연장근로 비교 (월 합계)", "secHl": "이번 달 하이라이트", "secDetail": "일별 상세", "dows": ["월", "화", "수", "목", "금", "토", "일"], "stNormal": "정상", "stOvertime": "연장근무", "stHoliday": "휴일근무", "stLeave": "연차", "stHalf": "반차", "stQuarter": "반반차", "stCheck": "확인필요", "stOff": "휴무", "stPending": "집계전", "legReg": "정규근로", "legOt": "연장근로", "legHol": "휴일근로", "legLimit52": "주 상한(52h)", "legStd8": "소정근로(8h)", "legIn": "출근", "legOut": "퇴근", "legNormalWork": "정상근무", "legLeaveHalf": "연차·반차", "cmpSelf": "본인", "cmpDept": "부서 평균", "cmpComp": "전사 평균", "hlLongest": "가장 오래 일한 날", "hlLatest": "가장 늦은 퇴근", "hlEarliest": "가장 이른 출근", "hlStreak": "최장 연속 근무", "hlRank": "연장근로 순위", "hlOver52": "주 52시간 초과", "hlMeals": "이번 달 식수 합계", "hlRankVal": "전체 {tot}명 중 {rk}위 (상위 {pct}%)", "hlOver52Val": "{w}주 초과 (최대 주 {mx}시간)", "hlOver52Ok": "초과 없음 (최대 주 {mx}시간)", "hlStreakVal": "{n}일 연속", "thDate": "날짜", "thDow": "요일", "thType": "구분", "thIn": "출근", "thOut": "퇴근", "thTot": "총근로(h)", "thReg": "정규(h)", "thOt": "연장(h)", "thHol": "휴일(h)", "thMeal": "식수", "thState": "상태", "thNote": "비고", "tpWeekday": "평일", "tpSat": "토", "tpSun": "일", "tpHol": "공휴일", "mealL": "중", "mealD": "석", "mealLD": "중·석", "calFoot": "※ 숫자=총 근로시간(점심·저녁 공제 후) · 색=근무 유형", "wkFoot": "※ 월 경계 주는 해당 월 일수만 합산 · 점선 = 주 52시간", "tblFoot": "※ 근로시간은 근태일보 기준이며, 연장근로=총근로-소정근로 기준입니다.", "factLine": "연장근로 {ot}시간 · 휴일 출근 {hd}일 · 최장 연속 근무 {st}일", "rerollBtn": "새 한마디 ↻", "printBtn": "인쇄 / PDF 저장", "opt2p": "A4 2장 분할 (기본)", "opt1p": "A4 1장 압축", "biLabel": "한국어 병기", "tierTitle": {"overload": "🔥 일을 너무 많이 하셨어요... 힘내세요~!", "busy": "💪 바쁜 한 달, 정말 수고 많으셨어요!", "holiday": "🌟 휴일에도 현장을 지켜주셔서 감사합니다!", "steady": "✨ 안정적인 근무 리듬, 정말 멋집니다!", "rest": "🌿 충분한 휴식으로 에너지를 채우는 달이에요!"}, "tierMsgs": {"overload": ["정말 정말 고생 많으셨습니다. 이번 주말엔 꼭 푹 쉬세요 🙏", "몸이 먼저입니다! 퇴근 후엔 따뜻한 샤워와 충분한 수면으로 피로를 꼭 풀어주세요 🛁", "연속 근무로 피로가 쌓였을 시기예요. 작업 전 가벼운 스트레칭으로 안전 꼭 챙기세요 🤸", "열심히 달려오신 만큼 회복 시간도 중요합니다. 쉬는 날엔 아무 생각 말고 푹 쉬어가세요 ☕", "현장을 든든하게 지켜주셔서 감사합니다. 무리하지 마시고 물 자주 드시며 컨디션 챙기세요 💧", "이번 달 노고가 정말 큽니다! 어깨와 허리 틈틈이 풀어주시며 안전하게 근무하세요 💪", "피곤할수록 작은 부주의가 생기기 쉬워요. 잠깐씩 숨 고르며 안전 제일로 일해 주세요 🛡️", "주 52시간을 훌쩍 넘길 만큼 애써주셨네요. 다음 주엔 꼭 여유 있게 휴식 챙기시길 바랍니다 🌿", "수고 많으셨어요! 오늘 저녁엔 맛있는 식사 하시고 평소보다 조금 일찍 잠자리에 들어보세요 🍲", "바쁜 일정 속에서도 묵묵히 자리를 지켜주셔서 진심으로 감사드립니다. 건강이 최우선이에요 ❤️", "장시간 근무로 눈과 다리가 많이 뻐근하실 텐데, 쉬는 시간마다 잠깐씩 발목·손목 풀어주세요 🦶", "정말 대단한 집중력으로 버텨주셨어요! 다가오는 휴일엔 온전히 나만을 위한 휴식을 즐기세요 🛋️", "지치지 않도록 틈틈이 수분 보충하시고, 컨디션이 안 좋으면 언제든 반장님께 꼭 말씀해 주세요 📢", "이번 달 가장 바쁘게 움직이신 분 중 한 분이에요. 체력 회복을 위해 영양 챙겨 드세요 🥗", "고생하신 흔적이 기록에 고스란히 담겨 있습니다. 무리한 야근 후엔 꼭 충분한 수면 취하세요 🌙", "늘 최선을 다해주셔서 고맙습니다. 피로가 누적되면 감기 걸리기 쉬우니 체온 유지도 신경 써주세요 🧣", "하루하루 정말 애쓰셨어요. 휴무일엔 알람 끄고 늦잠도 주무시며 푹 충전하세요 🔋", "높은 업무량을 묵묵히 소화해 주셔서 감사합니다. 잠깐의 휴식이 내일의 안전을 지켜줍니다 ✨", "손발이 많이 피곤하실 시기예요. 퇴근 후 족욕이나 따뜻한 찜질로 긴장을 풀어보시면 좋아요 ♨️", "바쁜 현장 속에서도 끝까지 책임감 있게 해주셔서 든든합니다. 꼭 쉬어가며 페이스 조절하세요 ⏱️", "이만큼 애쓰신 만큼 본인의 건강도 꼭 챙기셔야 합니다! 무리한 동작은 피하고 안전하게 작업하세요 🦺", "정말 수고 많으셨습니다. 쉬는 시간엔 스마트폰 대신 잠시 눈을 감고 휴식을 취해보세요 😌", "열정이 넘치는 한 달이었네요! 그래도 건강이 제일 중요하니 휴일엔 푹 쉬면서 에너지 채우세요 🍎", "현장의 핵심 역할을 톡톡히 해주셨어요. 다가오는 휴일엔 가족·지인과 편안한 시간 보내세요 🏡"], "busy": ["바쁜 일정 속에서도 정말 잘 해내고 계세요! 틈틈이 휴식 챙기며 페이스 유지해 보세요 💪", "연장근무까지 성실히 소화해 주셔서 감사합니다. 퇴근 후엔 충분한 휴식으로 피로 풀어주세요 🌙", "꾸준한 노력이 돋보이는 한 달입니다! 물 자주 드시고 스트레칭으로 몸을 가볍게 유지하세요 💧", "바쁘게 움직이신 만큼 보람도 큰 한 달이네요. 주말엔 맛있는 음식으로 에너지 충전하세요 🍽️", "현장에서 든든하게 힘 보태주셔서 고맙습니다. 피로가 쌓이기 전에 수면 시간 꼭 확보하세요 😴", "적당히 바쁜 리듬을 잘 이끌어가고 계시네요! 안전 수칙 챙기며 오늘도 건강한 하루 보내세요 🦺", "성실하게 근무해 주셔서 감사합니다. 잠깐 쉬는 시간엔 먼 곳을 바라보며 눈의 피로도 풀어주세요 👀", "이번 달 정말 부지런히 움직이셨어요! 틈틈이 허리와 어깨를 펴주시면 컨디션 유지에 좋아요 🤸", "바쁜 날이 이어질수록 식사를 거르지 않는 게 중요해요. 든든히 챙겨 드시고 힘내세요 🍚", "열심히 일하시는 모습이 참 멋집니다. 쉬는 날엔 가벼운 산책이나 휴식으로 기분 전환해 보세요 🌳", "늘 책임감 있게 업무를 채워주셔서 감사합니다. 남은 일정도 무리 없이 안전하게 마무리하세요 ✨", "연장근무로 수고가 많으십니다! 귀가길 안전 운전·안전 보행 잊지 마시고 푹 쉬세요 🚶", "탄탄한 성실함이 기록에서 느껴집니다. 컨디션 조절 잘하시면서 이번 달도 건강하게 완주하세요 🏃", "현장의 흐름을 잘 받쳐주셔서 고맙습니다. 피곤할 땐 무리하지 말고 잠시 숨 고르고 진행하세요 🍃", "바쁜 가운데서도 흔들림 없이 잘해주고 계세요! 따뜻한 차 한 잔으로 여유도 챙겨보세요 🍵", "꾸준히 연장근무를 소화하고 계시네요. 손목·무릎 보호 스트레칭을 습관처럼 챙겨보시면 좋아요 🤲", "노고가 많은 한 달입니다. 다가오는 휴일엔 재충전 시간을 꼭 계획해 보세요 🔋", "바쁜 스케줄에도 묵묵히 힘써주셔서 감사합니다. 오늘 하루도 안전하고 기분 좋게 보내시길 바랍니다 ☀️", "충분히 잘 해내고 계십니다! 다만 무리하지 않는 선에서 본인 페이스를 꼭 지켜주세요 ⏱️", "성실한 근무 태도에 늘 감사드립니다. 퇴근 후 가벼운 반신욕이나 스트레칭으로 피로 덜어내세요 🛁", "조금 바쁜 달이지만 건강하게 잘 버텨주고 계시네요. 영양 균형 챙기며 끝까지 파이팅입니다 🥗", "연장근무가 꽤 쌓였어요. 휴무일엔 업무 걱정 내려놓고 온전히 푹 쉬다 오세요 🛋️", "매일매일 성실하게 채워주셔서 든든합니다. 작은 안전 습관이 큰 사고를 막아줍니다 🛡️", "바쁜 현장에서도 늘 애써주셔서 고마워요! 남은 날들도 웃으며 건강하게 근무하세요 😊"], "holiday": ["휴일에도 현장을 지켜주셔서 진심으로 감사합니다! 다음 쉬는 날엔 꼭 두 배로 푹 쉬세요 🌿", "쉬는 날까지 출근해 힘써주셔서 정말 고맙습니다. 평일 중 피로 풀 시간을 꼭 챙겨보세요 ☕", "휴일 특근으로 큰 힘이 되어주셨어요! 컨디션 무리 가지 않게 수면과 식사 잘 챙기세요 🍲", "남들 쉬는 날에도 성실히 출근해 주셔서 든든합니다. 안전한 작업이 무엇보다 우선이에요 🦺", "휴일 근무 정말 수고 많으셨습니다! 어깨·허리 가볍게 풀면서 여유 있게 컨디션 회복하세요 🤸", "귀한 휴일을 내어주셔서 감사드립니다. 다가오는 휴무일엔 알차게 휴식하며 재충전하세요 🔋", "휴일 출근으로 현장이 원활하게 돌아갈 수 있었어요. 오늘 퇴근 후엔 꼭 푹 쉬시길 바랍니다 🌙", "휴일에도 변함없이 성실한 모습 감사합니다. 물 자주 드시고 건강 관리에 신경 써주세요 💧", "특근 수고 많으셨어요! 맛있는 한 끼로 본인에게 작은 보상을 선물해 보시는 건 어떨까요 🍽️", "휴일 근무까지 맡아주셔서 큰 도움이 되었습니다. 연속 근무로 지치지 않게 페이스 조절하세요 ⏱️", "주말·공휴일에도 애써주셔서 고맙습니다. 쉬는 시간엔 잠깐이라도 눈을 붙이며 피로를 덜어보세요 😌", "현장을 향한 책임감에 깊이 감사드립니다. 다음 휴일엔 가족과 편안하고 행복한 시간 보내세요 🏡", "휴일 출근하느라 피곤하실 텐데, 작업 전 준비운동으로 부상 예방 꼭 챙겨주세요 💪", "소중한 휴일 근무 정말 감사합니다! 무리한 동작은 피하고 동료와 호흡 맞추며 안전하게 일해요 🤝", "휴일 특근으로 보람찬 기록을 남기셨네요. 컨디션이 처질 땐 따뜻한 차 한 잔 챙겨 드세요 🍵", "바쁜 휴일 현장을 든든히 채워주셔서 고맙습니다. 퇴근 후 족욕이나 스트레칭이 피로 해소에 좋아요 ♨️", "휴일 근무의 노고 잊지 않겠습니다. 다가올 휴일엔 아무 일정 없이 푹 쉬어보시는 것도 좋아요 🛋️", "휴일에도 활기차게 함께해 주셔서 감사합니다! 오늘도 안전사고 없는 건강한 하루 되세요 ✨", "쉬는 날 출근이 쉽지 않으셨을 텐데 정말 감사해요. 귀가길 조심히 들어가시고 푹 주무세요 😴", "휴일 특근까지 훌륭히 소화해 주셨어요! 남은 이번 달도 무리 없이 건강한 리듬 유지해 보세요 🍀", "주말 출근으로 큰 힘 보태주셔서 고맙습니다. 피곤할수록 안전장구 착용 한 번 더 확인해요 🛡️", "휴일에도 묵묵히 자리를 빛내주셔서 감사합니다. 다음 휴무엔 기분 좋은 힐링 시간 보내세요 🌳", "휴일 근무 수고 많으셨습니다! 충분한 수분 섭취와 휴식으로 활력을 금방 되찾으시길 바랍니다 🍎", "소중한 휴일에 함께해 주셔서 진심으로 고맙습니다. 늘 건강과 안전이 함께하길 응원합니다 ❤️"], "steady": ["안정적인 근무 리듬을 아주 멋지게 유지하고 계세요! 오늘도 건강하고 안전한 하루 보내세요 ✨", "규칙적인 출퇴근과 균형 잡힌 근무, 정말 이상적입니다! 이 좋은 페이스 계속 이어가세요 👍", "무리 없이 탄탄하게 하루하루를 채우고 계시네요. 작업 전 가벼운 스트레칭으로 활기차게 시작해요 🤸", "일과 휴식의 균형이 아주 좋아요! 여유로운 마음으로 오늘도 안전 제일 근무 파이팅입니다 🦺", "꾸준하고 성실한 출근 기록이 빛납니다. 환절기 건강 관리 잘하시고 물도 자주 챙겨 드세요 💧", "안정된 리듬 덕분에 컨디션도 좋아 보이네요! 동료들과 웃으며 활기찬 현장 만들어 가요 😊", "늘 한결같은 성실함에 감사드립니다. 퇴근 후엔 가벼운 운동이나 취미로 하루를 즐겁게 마무리해요 🌿", "규칙적인 생활 패턴이 건강의 가장 큰 비결이죠! 지금처럼 멋진 밸런스 오래 유지하시길 바랍니다 ⚖️", "차분하고 안정적으로 업무를 이어가고 계시네요. 오늘도 작은 안전 습관 하나씩 실천해 봐요 🛡️", "매일 정시에 맞춰 성실히 함께해 주셔서 고맙습니다. 점심 식사 맛있게 하시고 오후도 힘내세요 🍚", "과로 없이 깔끔한 근무 기록입니다! 남은 이번 달도 건강하고 즐겁게 완주해 보세요 🏃", "균형 잡힌 근무가 업무 효율도 높여줍니다. 잠깐씩 하늘 한 번 보며 눈의 피로도 풀어주세요 ☁️", "안정적인 페이스 덕분에 현장이 더욱 든든합니다. 오늘 하루도 기분 좋은 일 가득하시길 응원해요 ☀️", "성실함과 여유가 함께 느껴지는 기록이네요! 수면 리듬 잘 지키며 매일 상쾌하게 출발해 보세요 🌅", "꾸준한 출근, 안정된 근무 시간! 스스로의 페이스를 아주 잘 관리하고 계십니다 👏", "건강하게 오래 함께하는 것이 최고입니다. 지금처럼 무리 없는 좋은 리듬 이어가시길 바랍니다 ❤️", "하루하루 알차게 채워가고 계시네요! 퇴근 후엔 좋아하는 음악 들으며 기분 좋게 쉬어가세요 🎵", "규칙적인 출퇴근 패턴이 정말 훌륭합니다. 틈틈이 손목·어깨 스트레칭으로 컨디션도 챙겨보세요 💪", "편안하고 안정적인 한 달을 보내고 계시네요. 주변 동료들과 따뜻한 인사 나누며 오늘도 파이팅! 🤝", "무리하지 않으면서도 성실하게 역할을 다해주셔서 감사합니다. 오늘도 안전사고 제로 도전해요 🎯", "깔끔하고 모범적인 근무 흐름입니다! 다가오는 주말엔 가벼운 나들이로 기분 전환해 보세요 🌳", "늘 믿음직하게 자리를 지켜주셔서 고맙습니다. 따뜻한 차 한 잔과 함께 여유로운 하루 보내세요 🍵", "좋은 근무 리듬이 건강을 지켜줍니다. 오늘도 웃는 얼굴로 활기차게 하루를 열어보세요 😄", "안정감 있는 기록이 보기 참 좋습니다! 남은 날들도 안전하고 즐거운 근무 되시길 바랍니다 🍀"], "rest": ["충분한 휴식으로 에너지를 채우는 소중한 달이에요! 푹 쉬고 건강하게 다시 만나요 🌿", "재충전의 시간은 더 멀리 나아가기 위한 최고의 투자입니다. 마음 편히 휴식을 즐겨보세요 🔋", "연차와 휴식으로 몸과 마음을 돌보는 시기네요. 여유롭게 컨디션 끌어올리시길 바랍니다 ☕", "잘 쉬는 것도 아주 중요한 능력입니다! 푹 충전하시고 상쾌한 기분으로 함께해요 ✨", "편안한 휴식 보내고 계신가요? 맛있는 것도 드시고 가벼운 산책으로 활력을 채워보세요 🌳", "월초·집계 초기이거나 휴식이 넉넉한 한 달이네요! 차분하게 새 일정 준비해 보아요 📅", "충분히 쉬어야 다시 힘차게 달릴 수 있어요. 이번 휴식 시간이 큰 활력이 되길 응원합니다 💪", "마음의 여유를 되찾는 시간 보내시길 바랍니다. 출근하는 날엔 가볍고 안전하게 시작해요 🦺", "휴가를 알차게 활용하고 계시네요! 좋은 추억 많이 만드시고 밝은 모습으로 만나요 😊", "몸과 마음이 한결 가벼워지는 휴식의 달! 충분한 수면으로 피로를 말끔히 비워내세요 🌙", "여유가 있는 시기일수록 건강 습관 만들기 딱 좋아요. 스트레칭과 수분 섭취 챙겨보세요 💧", "푹 쉬며 에너지를 가득 채우시길 바랍니다. 언제든 현장에서 건강하게 뵐 날을 기다릴게요 🤝", "좋은 휴식은 최고의 보약이죠! 가족·소중한 분들과 따뜻하고 즐거운 시간 보내세요 🏡", "휴식과 재충전이 균형을 이루는 멋진 달입니다. 남은 일정도 기분 좋게 계획해 보세요 🗺️", "잠시 숨을 고르는 시간이 앞으로의 큰 힘이 됩니다. 편안하고 행복한 하루하루 보내세요 ☀️", "재충전 모드 가동 중! 좋아하는 취미나 독서로 마음까지 든든히 채워보시면 어떨까요 📖", "컨디션을 최상으로 끌어올리기 좋은 타이밍이에요. 무리 없이 천천히 리듬을 맞춰가세요 🎵", "여유롭게 쉬어가며 건강을 챙기는 한 달 되시길 바랍니다. 오늘도 좋은 하루 보내세요 🍀", "충분한 휴식 덕분에 다음 출근길이 훨씬 가벼워질 거예요! 늘 건강과 행복을 응원합니다 ❤️", "휴가를 잘 쓰는 직장인이 오래 건강하게 일합니다! 알차고 편안한 휴식 시간 보내세요 🛋️", "바빴던 일상을 잠시 내려놓고 나에게 집중하는 시간! 재충전 100% 채우고 돌아오세요 🌈", "가벼운 발걸음으로 시작하는 이번 달, 안전하고 즐거운 근무 리듬 만들어 가요 🎯", "몸의 피로를 완전히 털어낼 좋은 기회예요. 따뜻한 식사와 푹신한 휴식으로 충전하세요 🍲", "편안한 휴식이 내일의 활력이 됩니다. 언제나 건강하고 안전한 하루 되시길 바랍니다 🌸"]}}, "vi": {"langName": "🇻🇳 Tiếng Việt", "tabLabel": "Tổng quan", "statusTitle": "Tình hình làm việc {m}/{y} · Cập nhật {d}/{m}", "empNo": "Mã NV", "company": "Taelim", "workDays": "Ngày làm việc", "totalHours": "Tổng giờ làm", "overtime": "Tăng ca", "avgIn": "Giờ vào TB", "avgOut": "Giờ ra TB", "leaveUsed": "Phép năm đã dùng", "holWork": "Làm ngày lễ", "longestDay": "Ngày dài nhất", "longestStreak": "Làm liên tiếp", "meals": "Suất ăn (Trưa/Tối)", "over52": "Vượt 52h/tuần", "checkNeeded": "Cần kiểm tra", "unitDay": " ngày", "unitTimes": " lần", "unitWeek": " tuần", "unitCase": " mục", "unitHr": " giờ", "subWorkDays": "Ngày thường {wd} · Lễ {hd} / Đủ {fd}", "subDailyAvg": "TB {avg}h/ngày", "subOtBench": "TB bộ phận {da}h · Công ty {ca}h", "subOtSelf": "Tổng giờ tăng ca trong tháng", "subEarliest": "Sớm nhất {t}", "subLatest": "Muộn nhất {t}", "subLeaveBreak": "Phép {a} · Nửa ngày {h} · 2h {q}", "secCal": "Lịch tháng", "secWeekly": "Giờ làm theo tuần (Chuẩn 52h)", "secDaily": "Giờ làm theo ngày (Chính · Tăng ca · Lễ)", "secClock": "Biểu đồ giờ vào · ra", "secComp": "Cơ cấu ngày làm", "secOtCmp": "So sánh tăng ca (Tháng)", "secHl": "Điểm nổi bật tháng này", "secDetail": "Chi tiết từng ngày", "dows": ["T2", "T3", "T4", "T5", "T6", "T7", "CN"], "stNormal": "Bình thường", "stOvertime": "Tăng ca", "stHoliday": "Làm lễ", "stLeave": "Phép năm", "stHalf": "Nửa ngày", "stQuarter": "Phép 2h", "stCheck": "Kiểm tra", "stOff": "Nghỉ", "stPending": "Chưa tính", "legReg": "Giờ chính", "legOt": "Tăng ca", "legHol": "Ngày lễ", "legLimit52": "Giới hạn 52h", "legStd8": "Chuẩn 8h", "legIn": "Giờ vào", "legOut": "Giờ ra", "legNormalWork": "Bình thường", "legLeaveHalf": "Phép năm", "cmpSelf": "Bản thân", "cmpDept": "TB Bộ phận", "cmpComp": "TB Công ty", "hlLongest": "Ngày làm lâu nhất", "hlLatest": "Tan ca muộn nhất", "hlEarliest": "Vào ca sớm nhất", "hlStreak": "Làm liên tiếp dài nhất", "hlRank": "Xếp hạng tăng ca", "hlOver52": "Vượt 52h/tuần", "hlMeals": "Tổng suất ăn tháng này", "hlRankVal": "Hạng {rk}/{tot} (Top {pct}%)", "hlOver52Val": "Vượt {w} tuần (Tối đa {mx}h)", "hlOver52Ok": "Không vượt (Tối đa {mx}h)", "hlStreakVal": "{n} ngày liên tiếp", "thDate": "Ngày", "thDow": "Thứ", "thType": "Loại", "thIn": "Vào", "thOut": "Ra", "thTot": "Tổng(h)", "thReg": "Chính(h)", "thOt": "TC(h)", "thHol": "Lễ(h)", "thMeal": "Ăn", "thState": "Trạng thái", "thNote": "Ghi chú", "tpWeekday": "Thường", "tpSat": "T7", "tpSun": "CN", "tpHol": "Lễ", "mealL": "Trưa", "mealD": "Tối", "mealLD": "Trưa·Tối", "calFoot": "※ Số = Tổng giờ làm (đã trừ giờ nghỉ ăn) · Màu = Loại ca", "wkFoot": "※ Tuần giao tháng chỉ tính ngày trong tháng · Đường đứt = 52h", "tblFoot": "※ Dữ liệu theo bảng chấm công tháng. Vui lòng báo quản lý nếu có sai sót.", "factLine": "Tăng ca {ot}h · Làm ngày nghỉ {hd} ngày · Liên tiếp tối đa {st} ngày", "rerollBtn": "Lời nhắn mới ↻", "printBtn": "In / Lưu PDF", "opt2p": "A4 2 trang (Mặc định)", "opt1p": "A4 1 trang gọn", "biLabel": "Song ngữ Hàn", "tierTitle": {"overload": "🔥 Bạn đã làm việc rất vất vả... Cố lên nhé!", "busy": "💪 Một tháng bận rộn, bạn đã làm rất tốt!", "holiday": "🌟 Cảm ơn bạn đã làm việc cả ngày nghỉ!", "steady": "✨ Nhịp độ làm việc rất ổn định và tuyệt vời!", "rest": "🌿 Tháng nghỉ ngơi để nạp lại năng lượng!"}, "tierMsgs": {"overload": ["Cảm ơn sự cố gắng của bạn! Cuối tuần này hãy nghỉ ngơi thật tốt nhé 🙏", "Sức khỏe là quan trọng nhất! Hãy ngủ đủ giấc và uống nhiều nước nhé 💧", "Làm việc nhiều dễ mệt mỏi, nhớ giãn cơ nhẹ trước khi vào ca để đảm bảo an toàn 🦺", "Bạn đã nỗ lực rất nhiều trong tháng này. Hãy tự thưởng cho mình bữa ăn ngon và nghỉ ngơi nhé 🍲", "Đừng làm quá sức nhé! Nếu thấy mệt, hãy báo ngay cho tổ trưởng để được hỗ trợ ❤️", "Cảm ơn bạn luôn tận tâm! Ngày nghỉ tới hãy tắt báo thức và ngủ thật ngon nhé 🌙"], "busy": ["Bạn đang làm rất tốt trong tháng bận rộn này! Nhớ giữ gìn sức khỏe nhé 💪", "Cảm ơn bạn đã chăm chỉ tăng ca. Hãy ăn uống đầy đủ và nghỉ ngơi hợp lý 🍽️", "Nỗ lực của bạn thật đáng trân trọng! Chúc bạn mỗi ngày làm việc an toàn và vui vẻ ✨", "Nhớ uống nước thường xuyên và vận động nhẹ vai, lưng trong giờ giải lao nhé 🤸", "Cảm ơn sự đóng góp của bạn cho xưởng! Cuối tuần nhớ nạp lại năng lượng nhé 🔋"], "holiday": ["Cảm ơn bạn rất nhiều vì đã đi làm cả ngày nghỉ! Hãy nghỉ bù thật thoải mái nhé 🌿", "Sự trách nhiệm của bạn thật tuyệt vời! Nhớ chú ý an toàn lao động mỗi ngày 🦺", "Đi làm ngày lễ thật vất vả, tối nay nhớ ăn ngon và ngủ sớm nhé 🍲", "Cảm ơn bạn luôn đồng hành cùng công ty! Chúc bạn luôn khỏe mạnh và bình an ❤️"], "steady": ["Nhịp độ làm việc rất đều đặn và an toàn! Chúc bạn một ngày làm việc vui vẻ ✨", "Cân bằng giữa công việc và nghỉ ngơi rất tốt! Hãy duy trì phong độ này nhé 👍", "Cảm ơn sự chăm chỉ mỗi ngày của bạn. Chúc bạn luôn khỏe mạnh và an toàn 🦺", "Hôm nay cũng cố gắng làm việc an toàn cùng đồng nghiệp nhé 😊"], "rest": ["Nghỉ ngơi đầy đủ để nạp năng lượng mới nhé! Hẹn gặp bạn thật khỏe mạnh 🌿", "Thời gian nghỉ phép rất quý giá! Chúc bạn có những ngày thật thư giãn 🔋", "Đầu tháng nhẹ nhàng, chúc bạn một tháng mới thật suôn sẻ và an toàn ✨", "Chăm sóc sức khỏe thật tốt để luôn tràn đầy năng lượng nhé ❤️"]}}, "th": {"langName": "🇹🇭 ภาษาไทย", "tabLabel": "แดชบอร์ดรวม", "statusTitle": "สรุปการทำงาน {m}/{y} · ข้อมูล ณ วันที่ {d}/{m}", "empNo": "รหัส", "company": "Taelim", "workDays": "วันทำงาน", "totalHours": "ชั่วโมงรวม", "overtime": "ล่วงเวลา (OT)", "avgIn": "เวลาเข้าเฉลี่ย", "avgOut": "เวลาออกเฉลี่ย", "leaveUsed": "วันลาที่ใช้", "holWork": "ทำงานวันหยุด", "longestDay": "วันที่ทำนานสุด", "longestStreak": "ทำต่อเนื่องสูงสุด", "meals": "มื้ออาหาร (กลางวัน/เย็น)", "over52": "เกิน 52 ชม./สัปดาห์", "checkNeeded": "ต้องตรวจสอบ", "unitDay": " วัน", "unitTimes": " ครั้ง", "unitWeek": " สัปดาห์", "unitCase": " รายการ", "unitHr": " ชม.", "subWorkDays": "วันธรรมดา {wd} · วันหยุด {hd} / เต็ม {fd}", "subDailyAvg": "เฉลี่ย {avg} ชม./วัน", "subOtBench": "เฉลี่ยแผนก {da}h · บริษัท {ca}h", "subOtSelf": "รวมชั่วโมงล่วงเวลาเดือนนี้", "subEarliest": "เร็วสุด {t}", "subLatest": "ช้าสุด {t}", "subLeaveBreak": "เต็มวัน {a} · ครึ่งวัน {h} · 2ชม. {q}", "secCal": "ปฏิทินรายเดือน", "secWeekly": "ชั่วโมงรายสัปดาห์ (เกณฑ์ 52 ชม.)", "secDaily": "ชั่วโมงรายวัน (ปกติ · OT · วันหยุด)", "secClock": "รูปแบบเวลาเข้า-ออกงาน", "secComp": "สัดส่วนการทำงาน", "secOtCmp": "เปรียบเทียบ OT (รายเดือน)", "secHl": "ไฮไลต์เดือนนี้", "secDetail": "รายละเอียดรายวัน", "dows": ["จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.", "อา."], "stNormal": "ปกติ", "stOvertime": "OT", "stHoliday": "วันหยุด", "stLeave": "ลาพักร้อน", "stHalf": "ลาครึ่งวัน", "stQuarter": "ลา 2 ชม.", "stCheck": "ตรวจสอบ", "stOff": "หยุด", "stPending": "รอสรุป", "legReg": "ปกติ", "legOt": "ล่วงเวลา", "legHol": "วันหยุด", "legLimit52": "เกณฑ์ 52 ชม.", "legStd8": "ปกติ 8 ชม.", "legIn": "เข้างาน", "legOut": "เลิกงาน", "legNormalWork": "ทำงานปกติ", "legLeaveHalf": "วันลา", "cmpSelf": "ตนเอง", "cmpDept": "เฉลี่ยแผนก", "cmpComp": "เฉลี่ยบริษัท", "hlLongest": "วันที่ทำงานนานที่สุด", "hlLatest": "เลิกงานดึกที่สุด", "hlEarliest": "เข้างานเช้าที่สุด", "hlStreak": "ทำงานต่อเนื่องสูงสุด", "hlRank": "อันดับ OT", "hlOver52": "เกิน 52 ชม./สัปดาห์", "hlMeals": "รวมมื้ออาหารเดือนนี้", "hlRankVal": "อันดับ {rk}/{tot} (Top {pct}%)", "hlOver52Val": "เกิน {w} สัปดาห์ (สูงสุด {mx} ชม.)", "hlOver52Ok": "ไม่เกิน (สูงสุด {mx} ชม.)", "hlStreakVal": "{n} วันติดต่อกัน", "thDate": "วันที่", "thDow": "วัน", "thType": "ประเภท", "thIn": "เข้า", "thOut": "ออก", "thTot": "รวม(h)", "thReg": "ปกติ(h)", "thOt": "OT(h)", "thHol": "หยุด(h)", "thMeal": "อาหาร", "thState": "สถานะ", "thNote": "หมายเหตุ", "tpWeekday": "ธรรมดา", "tpSat": "เสาร์", "tpSun": "อาทิตย์", "tpHol": "นักขัตฤกษ์", "mealL": "กลางวัน", "mealD": "เย็น", "mealLD": "กลางวัน·เย็น", "calFoot": "※ ตัวเลข = ชั่วโมงทำงานรวม · สี = ประเภทการทำงาน", "wkFoot": "※ เส้นประสีแดง = เกณฑ์ 52 ชั่วโมง/สัปดาห์", "tblFoot": "※ ข้อมูลอ้างอิงจากตารางลงเวลาทำงานประจำเดือน", "factLine": "OT {ot} ชม. · ทำวันหยุด {hd} วัน · ต่อเนื่องสูงสุด {st} วัน", "rerollBtn": "เปลี่ยนข้อความ ↻", "printBtn": "พิมพ์ / บันทึก PDF", "opt2p": "A4 2 หน้า (ค่าเริ่มต้น)", "opt1p": "A4 1 หน้ากระชับ", "biLabel": "แสดงภาษาเกาหลีคู่", "tierTitle": {"overload": "🔥 ทำงานหนักมากเลยนะครับ... สู้ๆ นะ!", "busy": "💪 เดือนที่ยุ่งมาก ขอบคุณที่ทุ่มเทครับ!", "holiday": "🌟 ขอบคุณที่มาช่วยงานแม้ในวันหยุดครับ!", "steady": "✨ จังหวะการทำงานสมดุลและยอดเยี่ยมมาก!", "rest": "🌿 เดือนแห่งการพักผ่อนและเติมพลังครับ!"}, "tierMsgs": {"overload": ["ขอบคุณที่เหน็ดเหนื่อยมากนะครับ สุดสัปดาห์นี้พักผ่อนให้เต็มที่นะ 🙏", "สุขภาพสำคัญที่สุด อย่าลืมดื่มน้ำและพักผ่อนให้เพียงพอนะครับ 💧", "ยืดเส้นยืดสายก่อนทำงานเพื่อความปลอดภัยเสมอนะครับ 🦺", "เหนื่อยมามากแล้ว เย็นนี้ทานของอร่อยๆ แล้วเข้านอนเร็วนะครับ 🍲"], "busy": ["ทำได้ดีมากในเดือนที่งานเยอะ รักษาสุขภาพด้วยนะครับ 💪", "ขอบคุณที่ตั้งใจทำ OT อย่าลืมพักผ่อนให้เพียงพอหลังเลิกงานนะ 🌙", "ทำงานอย่างปลอดภัยและมีรอยยิ้มในทุกๆ วันนะครับ ✨"], "holiday": ["ขอบคุณที่มาทำงานในวันหยุด วันหยุดหน้าพักผ่อนให้เต็มที่นะครับ 🌿", "ความรับผิดชอบของคุณยอดเยี่ยมมาก ขอให้ปลอดภัยทุกวันครับ 🦺"], "steady": ["จังหวะการทำงานสม่ำเสมอดีมาก ขอให้วันนี้เป็นวันที่สดใสครับ ✨", "สมดุลระหว่างงานและการพักผ่อนดีเยี่ยม รักษาจังหวะนี้ไว้นะครับ 👍"], "rest": ["พักผ่อนให้เต็มที่เพื่อเติมพลังสำหรับวันข้างหน้านะครับ 🌿", "ขอให้มีวันหยุดที่ผ่อนคลายและมีความสุขครับ 🔋"]}}, "ru": {"langName": "🇷🇺 Русский", "tabLabel": "Сводка", "statusTitle": "Отчёт за {m}.{y} · По состоянию на {d}.{m}", "empNo": "Таб.№", "company": "Taelim", "workDays": "Рабочих дней", "totalHours": "Всего часов", "overtime": "Переработка", "avgIn": "Ср. приход", "avgOut": "Ср. уход", "leaveUsed": "Отпуск (дни)", "holWork": "В выходные", "longestDay": "Макс. смена", "longestStreak": "Подряд дней", "meals": "Питание (Обед/Ужин)", "over52": "Свыше 52ч/нед", "checkNeeded": "Проверить", "unitDay": " дн.", "unitTimes": " раз", "unitWeek": " нед.", "unitCase": " шт.", "unitHr": " ч", "subWorkDays": "Будни {wd} · Вых. {hd} / Норма {fd}", "subDailyAvg": "В ср. {avg}ч/день", "subOtBench": "Отдел {da}ч · Компания {ca}ч", "subOtSelf": "Сумма переработок за месяц", "subEarliest": "Самый ранний {t}", "subLatest": "Самый поздний {t}", "subLeaveBreak": "Отпуск {a} · Полдня {h} · 2ч {q}", "secCal": "Календарь месяца", "secWeekly": "Часы по неделям (лимит 52ч)", "secDaily": "Часы по дням (Осн · ОТ · Вых)", "secClock": "График прихода и ухода", "secComp": "Структура дней", "secOtCmp": "Сравнение переработок", "secHl": "Итоги месяца", "secDetail": "Детализация по дням", "dows": ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"], "stNormal": "Норма", "stOvertime": "Перераб.", "stHoliday": "Выходной", "stLeave": "Отпуск", "stHalf": "Полдня", "stQuarter": "2 часа", "stCheck": "Проверка", "stOff": "Вых.", "stPending": "Ожид.", "legReg": "Основное", "legOt": "Переработка", "legHol": "Выходные", "legLimit52": "Лимит 52ч", "legStd8": "Норма 8ч", "legIn": "Приход", "legOut": "Уход", "legNormalWork": "Норма", "legLeaveHalf": "Отпуск", "cmpSelf": "Вы", "cmpDept": "Ср. отдел", "cmpComp": "Ср. компания", "hlLongest": "Самый длинный день", "hlLatest": "Самый поздний уход", "hlEarliest": "Самый ранний приход", "hlStreak": "Макс. дней подряд", "hlRank": "Рейтинг переработок", "hlOver52": "Превышение 52ч", "hlMeals": "Всего приёмов пищи", "hlRankVal": "{rk} из {tot} (Топ {pct}%)", "hlOver52Val": "{w} нед. (макс. {mx}ч)", "hlOver52Ok": "В норме (макс. {mx}ч)", "hlStreakVal": "{n} дн. подряд", "thDate": "Дата", "thDow": "День", "thType": "Тип", "thIn": "Вход", "thOut": "Выход", "thTot": "Всего", "thReg": "Осн.", "thOt": "ОТ", "thHol": "Вых.", "thMeal": "Еда", "thState": "Статус", "thNote": "Прим.", "tpWeekday": "Будни", "tpSat": "Сб", "tpSun": "Вс", "tpHol": "Празд.", "mealL": "Обед", "mealD": "Ужин", "mealLD": "Об·Уж", "calFoot": "※ Число = всего часов · Цвет = тип смены", "wkFoot": "※ Красная пунктирная линия = лимит 52 ч/нед", "tblFoot": "※ Данные сформированы на основе табеля учёта рабочего времени.", "factLine": "Переработка {ot}ч · Выходные {hd} дн. · Подряд макс. {st} дн.", "rerollBtn": "Другая фраза ↻", "printBtn": "Печать / PDF", "opt2p": "A4 2 стр. (станд.)", "opt1p": "A4 1 стр. сжато", "biLabel": "С корейским", "tierTitle": {"overload": "🔥 Вы очень много трудились... Берегите себя!", "busy": "💪 Насыщенный месяц, отличная работа!", "holiday": "🌟 Спасибо за выход в праздничные дни!", "steady": "✨ Отличный и стабильный рабочий ритм!", "rest": "🌿 Время для полноценного отдыха и восстановления!"}, "tierMsgs": {"overload": ["Огромное спасибо за ваш труд! Обязательно хорошо отдохните в выходные 🙏", "Здоровье прежде всего! Пейте больше воды и высыпайтесь 💧", "Делайте лёгкую разминку перед сменой — безопасность на первом месте 🦺"], "busy": ["Вы отлично справляетесь! Не забывайте восстанавливать силы после смены 💪", "Спасибо за ответственность и усердие! Желаем безопасной и лёгкой работы ✨"], "holiday": ["Спасибо за работу в выходной день! Обязательно найдите время для отдыха 🌿", "Ваш вклад очень ценен для команды! Берегите здоровье ❤️"], "steady": ["Прекрасный баланс работы и отдыха! Так держать 👍", "Спасибо за пунктуальность и стабильность! Хорошего и безопасного дня ✨"], "rest": ["Набирайтесь сил и энергии! Хорошего вам отдыха 🌿", "Качественный отдых — залог здоровья и отличной работы 🔋"]}}, "kk": {"langName": "🇰🇿 Қазақша", "tabLabel": "Жалпы есеп", "statusTitle": "{y} ж. {m}-ай жұмыс есебі · {d}.{m} жағдайы", "empNo": "Таб.№", "company": "Taelim", "workDays": "Жұмыс күні", "totalHours": "Жалпы сағат", "overtime": "Үстеме жұмыс", "avgIn": "Орт. келу", "avgOut": "Орт. кету", "leaveUsed": "Демалыс (күн)", "holWork": "Мереке күні", "longestDay": "Ең ұзақ күн", "longestStreak": "Қатарынан күн", "meals": "Тамақ (Түс/Кеш)", "over52": "52 сағ. асуы", "checkNeeded": "Тексеру қажет", "unitDay": " күн", "unitTimes": " рет", "unitWeek": " апта", "unitCase": " дана", "unitHr": " сағ", "subWorkDays": "Жұмыс {wd} · Демалыс {hd} / Толық {fd}", "subDailyAvg": "Орт. {avg} сағ/күн", "subOtBench": "Бөлім {da}h · Зауыт {ca}h", "subOtSelf": "Айлық үстеме жұмыс жиынтығы", "subEarliest": "Ең ерте {t}", "subLatest": "Ең кеш {t}", "subLeaveBreak": "Толық {a} · Жарты {h} · 2сағ {q}", "secCal": "Айлық күнтізбе", "secWeekly": "Апталық сағат (52 сағ шегі)", "secDaily": "Күндік сағат (Негізгі · Үстеме · Мереке)", "secClock": "Келу · кету уақыты", "secComp": "Жұмыс құрамы", "secOtCmp": "Үстеме салыстыру", "secHl": "Осы айдың қорытындысы", "secDetail": "Күндік есеп", "dows": ["Дс", "Сс", "Ср", "Бс", "Жм", "Сб", "Жс"], "stNormal": "Қалыпты", "stOvertime": "Үстеме", "stHoliday": "Мереке", "stLeave": "Демалыс", "stHalf": "Жарты күн", "stQuarter": "2 сағ", "stCheck": "Тексеру", "stOff": "Дем.", "stPending": "Күтуде", "legReg": "Негізгі", "legOt": "Үстеме", "legHol": "Мереке", "legLimit52": "52 сағ шегі", "legStd8": "8 сағ", "legIn": "Келу", "legOut": "Кету", "legNormalWork": "Қалыпты", "legLeaveHalf": "Демалыс", "cmpSelf": "Өзіңіз", "cmpDept": "Бөлім орт.", "cmpComp": "Зауыт орт.", "hlLongest": "Ең ұзақ жұмыс күні", "hlLatest": "Ең кеш кету", "hlEarliest": "Ең ерте келу", "hlStreak": "Ең ұзақ қатарынан", "hlRank": "Үстеме рейтингі", "hlOver52": "52 сағ асуы", "hlMeals": "Айлық тамақ саны", "hlRankVal": "{tot} ішінен {rk}-орын (Топ {pct}%)", "hlOver52Val": "{w} апта асты (макс. {mx} сағ)", "hlOver52Ok": "Қалыпты (макс. {mx} сағ)", "hlStreakVal": "{n} күн қатарынан", "thDate": "Күні", "thDow": "Апта", "thType": "Түрі", "thIn": "Келу", "thOut": "Кету", "thTot": "Жалпы", "thReg": "Нег.", "thOt": "Үст.", "thHol": "Мер.", "thMeal": "Тамақ", "thState": "Күйі", "thNote": "Ескертпе", "tpWeekday": "Жұмыс", "tpSat": "Сб", "tpSun": "Жс", "tpHol": "Мереке", "mealL": "Түс", "mealD": "Кеш", "mealLD": "Түс·Кеш", "calFoot": "※ Сан = жалпы сағат · Түс = жұмыс түрі", "wkFoot": "※ Қызыл үзік сызық = аптасына 52 сағат шегі", "tblFoot": "※ Айлық жұмыс уақыты табелі бойынша есептелген.", "factLine": "Үстеме {ot} сағ · Мереке {hd} күн · Қатарынан {st} күн", "rerollBtn": "Жаңа тілек ↻", "printBtn": "Басып шығару / PDF", "opt2p": "A4 2 бет (негізгі)", "opt1p": "A4 1 бет ықшам", "biLabel": "Корейшемен бірге", "tierTitle": {"overload": "🔥 Өте көп еңбек еттіңіз... Денсаулығыңызды күтіңіз!", "busy": "💪 Қарбалас айда тамаша жұмыс істедіңіз!", "holiday": "🌟 Демалыс күні де еңбек еткеніңізге рахмет!", "steady": "✨ Тұрақты және тамаша жұмыс ырғағы!", "rest": "🌿 Жақсы демалып, күш жинайтын ай!"}, "tierMsgs": {"overload": ["Еңбегіңізге үлкен рахмет! Осы демалыста міндетті түрде жақсылап тынығыңыз 🙏", "Денсаулық бәрінен маңызды! Су көп ішіп, жеткілікті ұйықтаңыз 💧"], "busy": ["Еңбекқорлығыңызға рахмет! Қауіпсіздікті сақтап, күш жинап жүріңіз 💪", "Жұмыстан кейін міндетті түрде жақсылап тынығыңыз 🌙"], "holiday": ["Демалыс күні көмектескеніңізге көп рахмет! Келесі демалыста жақсы тынығыңыз 🌿"], "steady": ["Жұмыс пен демалыс тепе-теңдігі керемет! Бүгінгі күніңіз сәтті өтсін ✨"], "rest": ["Жақсылап тынығып, жаңа күш-қуат жинаңыз! 🌿"]}}, "ne": {"langName": "🇳🇵 नेपाली", "tabLabel": "सारांश", "statusTitle": "{y}/{m} कार्य विवरण · अद्यावधिक {m}/{d}", "empNo": "कर्मचारी नं.", "company": "Taelim", "workDays": "काम गरेको दिन", "totalHours": "कुल घण्टा", "overtime": "ओभरटाइम", "avgIn": "औसत आगमन", "avgOut": "औसत प्रस्थान", "leaveUsed": "बिदा प्रयोग", "holWork": "बिदाको काम", "longestDay": "सबैभन्दा लामो दिन", "longestStreak": "लगातार काम", "meals": "खाना (दिउँसो/बेलुका)", "over52": "५२ घण्टा नाघेको", "checkNeeded": "जाँच आवश्यक", "unitDay": " दिन", "unitTimes": " पटक", "unitWeek": " हप्ता", "unitCase": " वटा", "unitHr": " घण्टा", "subWorkDays": "सामान्य {wd} · बिदा {hd} / पूरा {fd}", "subDailyAvg": "दैनिक औसत {avg} घण्टा", "subOtBench": "विभाग {da}h · कम्पनी {ca}h", "subOtSelf": "मासिक कुल ओभरटाइम", "subEarliest": "सबैभन्दा छिटो {t}", "subLatest": "सबैभन्दा ढिलो {t}", "subLeaveBreak": "पूरा {a} · आधा {h} · २घण्टा {q}", "secCal": "मासिक पात्रो", "secWeekly": "साप्ताहिक घण्टा (५२ घण्टा सीमा)", "secDaily": "दैनिक घण्टा (नियमित · OT · बिदा)", "secClock": "आगमन र प्रस्थान समय", "secComp": "कार्य संरचना", "secOtCmp": "ओभरटाइम तुलना", "secHl": "यस महिनाको मुख्य विवरण", "secDetail": "दैनिक विवरण", "dows": ["सोम", "मंगल", "बुध", "बिहि", "शुक्र", "शनि", "आइत"], "stNormal": "नियमित", "stOvertime": "ओभरटाइम", "stHoliday": "बिदा काम", "stLeave": "बिदा", "stHalf": "आधा दिन", "stQuarter": "२ घण्टा", "stCheck": "जाँच", "stOff": "बिदा", "stPending": "बाँकी", "legReg": "नियमित", "legOt": "ओभरटाइम", "legHol": "बिदा", "legLimit52": "५२ घण्टा सीमा", "legStd8": "नियमित ८ घण्टा", "legIn": "आगमन", "legOut": "प्रस्थान", "legNormalWork": "नियमित", "legLeaveHalf": "बिदा", "cmpSelf": "आफू", "cmpDept": "विभाग औसत", "cmpComp": "कम्पनी औसत", "hlLongest": "सबैभन्दा लामो काम दिन", "hlLatest": "सबैभन्दा ढिलो प्रस्थान", "hlEarliest": "सबैभन्दा छिटो आगमन", "hlStreak": "लगातार काम गरेको दिन", "hlRank": "ओभरटाइम क्रम", "hlOver52": "५२ घण्टा नाघेको", "hlMeals": "यस महिनाको कुल खाना", "hlRankVal": "{tot} मध्ये {rk}औँ (Top {pct}%)", "hlOver52Val": "{w} हप्ता नाघ्यो (अधिकतम {mx}h)", "hlOver52Ok": "सीमाभित्र (अधिकतम {mx}h)", "hlStreakVal": "{n} दिन लगातार", "thDate": "मिति", "thDow": "बार", "thType": "प्रकार", "thIn": "आगमन", "thOut": "प्रस्थान", "thTot": "कुल(h)", "thReg": "निय.(h)", "thOt": "OT(h)", "thHol": "बिदा(h)", "thMeal": "खाना", "thState": "अवस्था", "thNote": "कैफियत", "tpWeekday": "सामान्य", "tpSat": "शनि", "tpSun": "आइत", "tpHol": "बिदा", "mealL": "दिउँसो", "mealD": "बेलुका", "mealLD": "दुवै", "calFoot": "※ संख्या = कुल काम घण्टा · रङ = कामको प्रकार", "wkFoot": "※ रातो रेखा = साप्ताहिक ५२ घण्टा सीमा", "tblFoot": "※ मासिक हाजिरी विवरण अनुसार तयार पारिएको।", "factLine": "ओभरटाइम {ot}h · बिदाको काम {hd} दिन · लगातार {st} दिन", "rerollBtn": "नयाँ सन्देश ↻", "printBtn": "प्रिन्ट / PDF", "opt2p": "A4 २ पृष्ठ (मुख्य)", "opt1p": "A4 १ पृष्ठ छोटो", "biLabel": "कोरियन सहित", "tierTitle": {"overload": "🔥 धेरै मिहिनेत गर्नुभयो... आराम गर्नुहोला!", "busy": "💪 व्यस्त महिनामा उत्कृष्ट काम गर्नुभयो!", "holiday": "🌟 बिदाको दिन पनि काम गर्नुभएकोमा धन्यवाद!", "steady": "✨ सन्तुलित र उत्कृष्ट कामको गति!", "rest": "🌿 आराम गरेर ऊर्जा भर्ने महिना!"}, "tierMsgs": {"overload": ["तपाईंको मिहिनेतको लागि धेरै धन्यवाद! यो सप्ताहन्तमा राम्ररी आराम गर्नुहोला 🙏", "स्वास्थ्य सबैभन्दा महत्त्वपूर्ण छ! प्रशस्त पानी पिउनुहोस् र राम्ररी सुत्नुहोस् 💧"], "busy": ["धेरै राम्रो काम गर्नुभएको छ! कामको बीचमा सुरक्षा र स्वास्थ्यको ख्याल राख्नुहोला 💪"], "holiday": ["बिदाको दिन पनि साथ दिनुभएकोमा हार्दिक धन्यवाद! अर्को बिदामा मज्जाले आराम गर्नुहोला 🌿"], "steady": ["नियमित र सन्तुलित कामको लागि धन्यवाद! आजको दिन सुरक्षित र शुभ रहोस् ✨"], "rest": ["राम्ररी आराम गरेर नयाँ ऊर्जा भर्नुहोला! 🌿"]}}, "en": {"langName": "🇺🇸 English", "tabLabel": "Dashboard", "statusTitle": "{y}-{m} Attendance Summary · Data as of {m}/{d}", "empNo": "ID", "company": "Taelim", "workDays": "Work Days", "totalHours": "Total Hours", "overtime": "Overtime", "avgIn": "Avg Clock-In", "avgOut": "Avg Clock-Out", "leaveUsed": "Leave Used", "holWork": "Holiday Work", "longestDay": "Longest Day", "longestStreak": "Max Streak", "meals": "Meals (Lunch / Dinner)", "over52": "Over 52h Weeks", "checkNeeded": "Needs Review", "unitDay": "d", "unitTimes": "", "unitWeek": "w", "unitCase": "", "unitHr": "h", "subWorkDays": "Weekday {wd} · Hol {hd} / Full {fd}d", "subDailyAvg": "Avg {avg}h/day", "subOtBench": "Dept Avg {da}h · Co. Avg {ca}h", "subOtSelf": "Monthly cumulative overtime", "subEarliest": "Earliest {t}", "subLatest": "Latest {t}", "subLeaveBreak": "Full {a} · Half {h} · 2h {q}", "secCal": "Monthly Calendar", "secWeekly": "Weekly Hours (52h Limit)", "secDaily": "Daily Hours (Regular · OT · Holiday)", "secClock": "Clock-In / Out Pattern", "secComp": "Work Composition (Days)", "secOtCmp": "Overtime Comparison (Monthly)", "secHl": "Monthly Highlights", "secDetail": "Daily Detail Log", "dows": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "stNormal": "Regular", "stOvertime": "Overtime", "stHoliday": "Holiday", "stLeave": "Leave", "stHalf": "Half", "stQuarter": "2h Leave", "stCheck": "Review", "stOff": "Off", "stPending": "Pending", "legReg": "Regular", "legOt": "Overtime", "legHol": "Holiday", "legLimit52": "52h Cap", "legStd8": "Std 8h", "legIn": "Clock-In", "legOut": "Clock-Out", "legNormalWork": "Regular", "legLeaveHalf": "Leave", "cmpSelf": "You", "cmpDept": "Dept Avg", "cmpComp": "Company Avg", "hlLongest": "Longest Workday", "hlLatest": "Latest Clock-Out", "hlEarliest": "Earliest Clock-In", "hlStreak": "Longest Work Streak", "hlRank": "Overtime Rank", "hlOver52": "Weeks Over 52h", "hlMeals": "Total Meals This Month", "hlRankVal": "#{rk} of {tot} (Top {pct}%)", "hlOver52Val": "{w}w exceeded (Max {mx}h)", "hlOver52Ok": "Within limit (Max {mx}h)", "hlStreakVal": "{n} days in a row", "thDate": "Date", "thDow": "Day", "thType": "Type", "thIn": "In", "thOut": "Out", "thTot": "Total(h)", "thReg": "Reg(h)", "thOt": "OT(h)", "thHol": "Hol(h)", "thMeal": "Meal", "thState": "Status", "thNote": "Note", "tpWeekday": "Weekday", "tpSat": "Sat", "tpSun": "Sun", "tpHol": "Holiday", "mealL": "L", "mealD": "D", "mealLD": "L·D", "calFoot": "* Numbers = total hours after meal break · Colors = shift type", "wkFoot": "* Dashed red line = 52h weekly legal cap", "tblFoot": "* Calculated from monthly attendance log.", "factLine": "Overtime {ot}h · Holiday work {hd}d · Max streak {st}d", "rerollBtn": "New Tip ↻", "printBtn": "Print / Save PDF", "opt2p": "A4 2-Page (Default)", "opt1p": "A4 1-Page Compact", "biLabel": "Bilingual (KR)", "tierTitle": {"overload": "🔥 You've been working super hard... Take good care!", "busy": "💪 Busy month — thank you for your great effort!", "holiday": "🌟 Thank you for stepping up on holidays!", "steady": "✨ Great steady work rhythm this month!", "rest": "🌿 Recharging month — enjoy your well-earned rest!"}, "tierMsgs": {"overload": ["Thank you for your hard work! Please get plenty of rest this weekend 🙏", "Your health comes first — stay hydrated and get extra sleep tonight 💧", "Fatigue can cause small slips. Stretch before your shift and stay safe 🦺", "Amazing dedication this month! Treat yourself to a good meal and unwind 🍲"], "busy": ["You're handling a busy schedule wonderfully! Pace yourself and stay safe 💪", "Thanks for the extra hours — remember to recharge after work 🌙", "Keep up the great work and don't skip breaks or hydration ✨"], "holiday": ["We truly appreciate your holiday shift! Be sure to rest well on your next day off 🌿", "Thank you for supporting the team on a holiday — stay safe and healthy 🦺"], "steady": ["Balanced work and rest keeps you at your best! Have a safe and pleasant day ✨", "Awesome consistency this month — keep that healthy rhythm going 👍"], "rest": ["Enjoy your time off and recharge your batteries fully! 🌿", "Well-deserved rest makes every workday brighter — take care 🔋"]}}};
+const TR_RPT_I18N = {"ko": {"langName": "🇰🇷 한국어", "tabLabel": "통합 대시보드", "statusTitle": "{y}년 {m}월 근무 현황 · 데이터 기준일 {m}월 {d}일", "empNo": "사번", "company": "태림", "workDays": "출근일수", "totalHours": "총 근로시간", "overtime": "연장근로", "avgIn": "평균 출근 시각", "avgOut": "평균 퇴근 시각", "leaveUsed": "연차·반차·반반차 사용", "holWork": "휴일 근무", "longestDay": "최장 근무일", "longestStreak": "최장 연속 근무", "meals": "식수 (중식 / 석식)", "over52": "주 52시간 초과", "checkNeeded": "확인 필요 (미태그 등)", "unitDay": "일", "unitTimes": "회", "unitWeek": "주", "unitCase": "건", "unitHr": "시간", "subWorkDays": "평일 {wd} · 휴일 {hd} / 만근 {fd}일", "subDailyAvg": "일평균 {avg}시간", "subOtBench": "부서 평균 {da}h · 전사 {ca}h", "subOtSelf": "월 누적 연장근로 합계", "subEarliest": "가장 이른 {t}", "subLatest": "가장 늦은 {t}", "subLeaveBreak": "연차 {a}회 · 반차 {h}회 · 반반차 {q}회", "secCal": "월간 캘린더", "secWeekly": "주간 근로시간 (주 52시간 기준)", "secDaily": "일별 근로시간 (정규 · 연장 · 휴일)", "secClock": "출 · 퇴근 시각 패턴", "secComp": "근무 구성 (일수)", "secOtCmp": "연장근로 비교 (월 합계)", "secHl": "이번 달 하이라이트", "secDetail": "일별 상세", "dows": ["월", "화", "수", "목", "금", "토", "일"], "stNormal": "정상", "stOvertime": "연장근무", "stHoliday": "휴일근무", "stLeave": "연차", "stHalf": "반차", "stQuarter": "반반차", "stCheck": "확인필요", "stOff": "휴무", "stPending": "집계전", "legReg": "정규근로", "legOt": "연장근로", "legHol": "휴일근로", "legLimit52": "주 상한(52h)", "legStd8": "소정근로(8h)", "legIn": "출근", "legOut": "퇴근", "legNormalWork": "정상근무", "legLeaveHalf": "연차·반차", "cmpSelf": "본인", "cmpDept": "부서 평균", "cmpComp": "전사 평균", "hlLongest": "가장 오래 일한 날", "hlLatest": "가장 늦은 퇴근", "hlEarliest": "가장 이른 출근", "hlStreak": "최장 연속 근무", "hlRank": "연장근로 순위", "hlOver52": "주 52시간 초과", "hlMeals": "이번 달 식수 합계", "hlRankVal": "전체 {tot}명 중 {rk}위 (상위 {pct}%)", "hlOver52Val": "{w}주 초과 (최대 주 {mx}시간)", "hlOver52Ok": "초과 없음 (최대 주 {mx}시간)", "hlStreakVal": "{n}일 연속", "thDate": "날짜", "thDow": "요일", "thType": "구분", "thIn": "출근", "thOut": "퇴근", "thTot": "총근로(h)", "thReg": "정규(h)", "thOt": "연장(h)", "thHol": "휴일(h)", "thMeal": "식수", "thState": "상태", "thNote": "비고", "tpWeekday": "평일", "tpSat": "토", "tpSun": "일", "tpHol": "공휴일", "mealL": "중", "mealD": "석", "mealLD": "중·석", "calFoot": "※ 숫자=총 근로시간(점심·저녁 공제 후) · 색=근무 유형", "wkFoot": "※ 월 경계 주는 해당 월 일수만 합산 · 점선 = 주 52시간", "tblFoot": "※ 근로시간은 근태일보 기준이며, 연장근로=총근로-소정근로 기준입니다.", "factLine": "연장근로 {ot}시간 · 휴일 출근 {hd}일 · 최장 연속 근무 {st}일", "rerollBtn": "새 한마디 ↻", "printBtn": "인쇄 / PDF 저장", "opt2p": "A4 2장 분할 (기본)", "opt1p": "A4 1장 압축", "biLabel": "한국어 병기", "tierTitle": {"overload": "🔥 일을 너무 많이 하셨어요... 힘내세요~!", "busy": "💪 바쁜 한 달, 정말 수고 많으셨어요!", "holiday": "🌟 휴일에도 현장을 지켜주셔서 감사합니다!", "steady": "✨ 안정적인 근무 리듬, 정말 멋집니다!", "rest": "🌿 충분한 휴식으로 에너지를 채우는 달이에요!"}, "tierMsgs": {"overload": ["정말 정말 고생 많으셨습니다. 이번 주말엔 꼭 푹 쉬세요 🙏", "몸이 먼저입니다! 퇴근 후엔 따뜻한 샤워와 충분한 수면으로 피로를 꼭 풀어주세요 🛁", "연속 근무로 피로가 쌓였을 시기예요. 작업 전 가벼운 스트레칭으로 안전 꼭 챙기세요 🤸", "열심히 달려오신 만큼 회복 시간도 중요합니다. 쉬는 날엔 아무 생각 말고 푹 쉬어가세요 ☕", "현장을 든든하게 지켜주셔서 감사합니다. 무리하지 마시고 물 자주 드시며 컨디션 챙기세요 💧", "이번 달 노고가 정말 큽니다! 어깨와 허리 틈틈이 풀어주시며 안전하게 근무하세요 💪", "피곤할수록 작은 부주의가 생기기 쉬워요. 잠깐씩 숨 고르며 안전 제일로 일해 주세요 🛡️", "주 52시간을 훌쩍 넘길 만큼 애써주셨네요. 다음 주엔 꼭 여유 있게 휴식 챙기시길 바랍니다 🌿", "수고 많으셨어요! 오늘 저녁엔 맛있는 식사 하시고 평소보다 조금 일찍 잠자리에 들어보세요 🍲", "바쁜 일정 속에서도 묵묵히 자리를 지켜주셔서 진심으로 감사드립니다. 건강이 최우선이에요 ❤️", "장시간 근무로 눈과 다리가 많이 뻐근하실 텐데, 쉬는 시간마다 잠깐씩 발목·손목 풀어주세요 🦶", "정말 대단한 집중력으로 버텨주셨어요! 다가오는 휴일엔 온전히 나만을 위한 휴식을 즐기세요 🛋️", "지치지 않도록 틈틈이 수분 보충하시고, 컨디션이 안 좋으면 언제든 반장님께 꼭 말씀해 주세요 📢", "이번 달 가장 바쁘게 움직이신 분 중 한 분이에요. 체력 회복을 위해 영양 챙겨 드세요 🥗", "고생하신 흔적이 기록에 고스란히 담겨 있습니다. 무리한 야근 후엔 꼭 충분한 수면 취하세요 🌙", "늘 최선을 다해주셔서 고맙습니다. 피로가 누적되면 감기 걸리기 쉬우니 체온 유지도 신경 써주세요 🧣", "하루하루 정말 애쓰셨어요. 휴무일엔 알람 끄고 늦잠도 주무시며 푹 충전하세요 🔋", "높은 업무량을 묵묵히 소화해 주셔서 감사합니다. 잠깐의 휴식이 내일의 안전을 지켜줍니다 ✨", "손발이 많이 피곤하실 시기예요. 퇴근 후 족욕이나 따뜻한 찜질로 긴장을 풀어보시면 좋아요 ♨️", "바쁜 현장 속에서도 끝까지 책임감 있게 해주셔서 든든합니다. 꼭 쉬어가며 페이스 조절하세요 ⏱️", "이만큼 애쓰신 만큼 본인의 건강도 꼭 챙기셔야 합니다! 무리한 동작은 피하고 안전하게 작업하세요 🦺", "정말 수고 많으셨습니다. 쉬는 시간엔 스마트폰 대신 잠시 눈을 감고 휴식을 취해보세요 😌", "열정이 넘치는 한 달이었네요! 그래도 건강이 제일 중요하니 휴일엔 푹 쉬면서 에너지 채우세요 🍎", "현장의 핵심 역할을 톡톡히 해주셨어요. 다가오는 휴일엔 가족·지인과 편안한 시간 보내세요 🏡"], "busy": ["바쁜 일정 속에서도 정말 잘 해내고 계세요! 틈틈이 휴식 챙기며 페이스 유지해 보세요 💪", "연장근무까지 성실히 소화해 주셔서 감사합니다. 퇴근 후엔 충분한 휴식으로 피로 풀어주세요 🌙", "꾸준한 노력이 돋보이는 한 달입니다! 물 자주 드시고 스트레칭으로 몸을 가볍게 유지하세요 💧", "바쁘게 움직이신 만큼 보람도 큰 한 달이네요. 주말엔 맛있는 음식으로 에너지 충전하세요 🍽️", "현장에서 든든하게 힘 보태주셔서 고맙습니다. 피로가 쌓이기 전에 수면 시간 꼭 확보하세요 😴", "적당히 바쁜 리듬을 잘 이끌어가고 계시네요! 안전 수칙 챙기며 오늘도 건강한 하루 보내세요 🦺", "성실하게 근무해 주셔서 감사합니다. 잠깐 쉬는 시간엔 먼 곳을 바라보며 눈의 피로도 풀어주세요 👀", "이번 달 정말 부지런히 움직이셨어요! 틈틈이 허리와 어깨를 펴주시면 컨디션 유지에 좋아요 🤸", "바쁜 날이 이어질수록 식사를 거르지 않는 게 중요해요. 든든히 챙겨 드시고 힘내세요 🍚", "열심히 일하시는 모습이 참 멋집니다. 쉬는 날엔 가벼운 산책이나 휴식으로 기분 전환해 보세요 🌳", "늘 책임감 있게 업무를 채워주셔서 감사합니다. 남은 일정도 무리 없이 안전하게 마무리하세요 ✨", "연장근무로 수고가 많으십니다! 귀가길 안전 운전·안전 보행 잊지 마시고 푹 쉬세요 🚶", "탄탄한 성실함이 기록에서 느껴집니다. 컨디션 조절 잘하시면서 이번 달도 건강하게 완주하세요 🏃", "현장의 흐름을 잘 받쳐주셔서 고맙습니다. 피곤할 땐 무리하지 말고 잠시 숨 고르고 진행하세요 🍃", "바쁜 가운데서도 흔들림 없이 잘해주고 계세요! 따뜻한 차 한 잔으로 여유도 챙겨보세요 🍵", "꾸준히 연장근무를 소화하고 계시네요. 손목·무릎 보호 스트레칭을 습관처럼 챙겨보시면 좋아요 🤲", "노고가 많은 한 달입니다. 다가오는 휴일엔 재충전 시간을 꼭 계획해 보세요 🔋", "바쁜 스케줄에도 묵묵히 힘써주셔서 감사합니다. 오늘 하루도 안전하고 기분 좋게 보내시길 바랍니다 ☀️", "충분히 잘 해내고 계십니다! 다만 무리하지 않는 선에서 본인 페이스를 꼭 지켜주세요 ⏱️", "성실한 근무 태도에 늘 감사드립니다. 퇴근 후 가벼운 반신욕이나 스트레칭으로 피로 덜어내세요 🛁", "조금 바쁜 달이지만 건강하게 잘 버텨주고 계시네요. 영양 균형 챙기며 끝까지 파이팅입니다 🥗", "연장근무가 꽤 쌓였어요. 휴무일엔 업무 걱정 내려놓고 온전히 푹 쉬다 오세요 🛋️", "매일매일 성실하게 채워주셔서 든든합니다. 작은 안전 습관이 큰 사고를 막아줍니다 🛡️", "바쁜 현장에서도 늘 애써주셔서 고마워요! 남은 날들도 웃으며 건강하게 근무하세요 😊"], "holiday": ["휴일에도 현장을 지켜주셔서 진심으로 감사합니다! 다음 쉬는 날엔 꼭 두 배로 푹 쉬세요 🌿", "쉬는 날까지 출근해 힘써주셔서 정말 고맙습니다. 평일 중 피로 풀 시간을 꼭 챙겨보세요 ☕", "휴일 특근으로 큰 힘이 되어주셨어요! 컨디션 무리 가지 않게 수면과 식사 잘 챙기세요 🍲", "남들 쉬는 날에도 성실히 출근해 주셔서 든든합니다. 안전한 작업이 무엇보다 우선이에요 🦺", "휴일 근무 정말 수고 많으셨습니다! 어깨·허리 가볍게 풀면서 여유 있게 컨디션 회복하세요 🤸", "귀한 휴일을 내어주셔서 감사드립니다. 다가오는 휴무일엔 알차게 휴식하며 재충전하세요 🔋", "휴일 출근으로 현장이 원활하게 돌아갈 수 있었어요. 오늘 퇴근 후엔 꼭 푹 쉬시길 바랍니다 🌙", "휴일에도 변함없이 성실한 모습 감사합니다. 물 자주 드시고 건강 관리에 신경 써주세요 💧", "특근 수고 많으셨어요! 맛있는 한 끼로 본인에게 작은 보상을 선물해 보시는 건 어떨까요 🍽️", "휴일 근무까지 맡아주셔서 큰 도움이 되었습니다. 연속 근무로 지치지 않게 페이스 조절하세요 ⏱️", "주말·공휴일에도 애써주셔서 고맙습니다. 쉬는 시간엔 잠깐이라도 눈을 붙이며 피로를 덜어보세요 😌", "현장을 향한 책임감에 깊이 감사드립니다. 다음 휴일엔 가족과 편안하고 행복한 시간 보내세요 🏡", "휴일 출근하느라 피곤하실 텐데, 작업 전 준비운동으로 부상 예방 꼭 챙겨주세요 💪", "소중한 휴일 근무 정말 감사합니다! 무리한 동작은 피하고 동료와 호흡 맞추며 안전하게 일해요 🤝", "휴일 특근으로 보람찬 기록을 남기셨네요. 컨디션이 처질 땐 따뜻한 차 한 잔 챙겨 드세요 🍵", "바쁜 휴일 현장을 든든히 채워주셔서 고맙습니다. 퇴근 후 족욕이나 스트레칭이 피로 해소에 좋아요 ♨️", "휴일 근무의 노고 잊지 않겠습니다. 다가올 휴일엔 아무 일정 없이 푹 쉬어보시는 것도 좋아요 🛋️", "휴일에도 활기차게 함께해 주셔서 감사합니다! 오늘도 안전사고 없는 건강한 하루 되세요 ✨", "쉬는 날 출근이 쉽지 않으셨을 텐데 정말 감사해요. 귀가길 조심히 들어가시고 푹 주무세요 😴", "휴일 특근까지 훌륭히 소화해 주셨어요! 남은 이번 달도 무리 없이 건강한 리듬 유지해 보세요 🍀", "주말 출근으로 큰 힘 보태주셔서 고맙습니다. 피곤할수록 안전장구 착용 한 번 더 확인해요 🛡️", "휴일에도 묵묵히 자리를 빛내주셔서 감사합니다. 다음 휴무엔 기분 좋은 힐링 시간 보내세요 🌳", "휴일 근무 수고 많으셨습니다! 충분한 수분 섭취와 휴식으로 활력을 금방 되찾으시길 바랍니다 🍎", "소중한 휴일에 함께해 주셔서 진심으로 고맙습니다. 늘 건강과 안전이 함께하길 응원합니다 ❤️"], "steady": ["안정적인 근무 리듬을 아주 멋지게 유지하고 계세요! 오늘도 건강하고 안전한 하루 보내세요 ✨", "규칙적인 출퇴근과 균형 잡힌 근무, 정말 이상적입니다! 이 좋은 페이스 계속 이어가세요 👍", "무리 없이 탄탄하게 하루하루를 채우고 계시네요. 작업 전 가벼운 스트레칭으로 활기차게 시작해요 🤸", "일과 휴식의 균형이 아주 좋아요! 여유로운 마음으로 오늘도 안전 제일 근무 파이팅입니다 🦺", "꾸준하고 성실한 출근 기록이 빛납니다. 환절기 건강 관리 잘하시고 물도 자주 챙겨 드세요 💧", "안정된 리듬 덕분에 컨디션도 좋아 보이네요! 동료들과 웃으며 활기찬 현장 만들어 가요 😊", "늘 한결같은 성실함에 감사드립니다. 퇴근 후엔 가벼운 운동이나 취미로 하루를 즐겁게 마무리해요 🌿", "규칙적인 생활 패턴이 건강의 가장 큰 비결이죠! 지금처럼 멋진 밸런스 오래 유지하시길 바랍니다 ⚖️", "차분하고 안정적으로 업무를 이어가고 계시네요. 오늘도 작은 안전 습관 하나씩 실천해 봐요 🛡️", "매일 정시에 맞춰 성실히 함께해 주셔서 고맙습니다. 점심 식사 맛있게 하시고 오후도 힘내세요 🍚", "과로 없이 깔끔한 근무 기록입니다! 남은 이번 달도 건강하고 즐겁게 완주해 보세요 🏃", "균형 잡힌 근무가 업무 효율도 높여줍니다. 잠깐씩 하늘 한 번 보며 눈의 피로도 풀어주세요 ☁️", "안정적인 페이스 덕분에 현장이 더욱 든든합니다. 오늘 하루도 기분 좋은 일 가득하시길 응원해요 ☀️", "성실함과 여유가 함께 느껴지는 기록이네요! 수면 리듬 잘 지키며 매일 상쾌하게 출발해 보세요 🌅", "꾸준한 출근, 안정된 근무 시간! 스스로의 페이스를 아주 잘 관리하고 계십니다 👏", "건강하게 오래 함께하는 것이 최고입니다. 지금처럼 무리 없는 좋은 리듬 이어가시길 바랍니다 ❤️", "하루하루 알차게 채워가고 계시네요! 퇴근 후엔 좋아하는 음악 들으며 기분 좋게 쉬어가세요 🎵", "규칙적인 출퇴근 패턴이 정말 훌륭합니다. 틈틈이 손목·어깨 스트레칭으로 컨디션도 챙겨보세요 💪", "편안하고 안정적인 한 달을 보내고 계시네요. 주변 동료들과 따뜻한 인사 나누며 오늘도 파이팅! 🤝", "무리하지 않으면서도 성실하게 역할을 다해주셔서 감사합니다. 오늘도 안전사고 제로 도전해요 🎯", "깔끔하고 모범적인 근무 흐름입니다! 다가오는 주말엔 가벼운 나들이로 기분 전환해 보세요 🌳", "늘 믿음직하게 자리를 지켜주셔서 고맙습니다. 따뜻한 차 한 잔과 함께 여유로운 하루 보내세요 🍵", "좋은 근무 리듬이 건강을 지켜줍니다. 오늘도 웃는 얼굴로 활기차게 하루를 열어보세요 😄", "안정감 있는 기록이 보기 참 좋습니다! 남은 날들도 안전하고 즐거운 근무 되시길 바랍니다 🍀"], "rest": ["충분한 휴식으로 에너지를 채우는 소중한 달이에요! 푹 쉬고 건강하게 다시 만나요 🌿", "재충전의 시간은 더 멀리 나아가기 위한 최고의 투자입니다. 마음 편히 휴식을 즐겨보세요 🔋", "연차와 휴식으로 몸과 마음을 돌보는 시기네요. 여유롭게 컨디션 끌어올리시길 바랍니다 ☕", "잘 쉬는 것도 아주 중요한 능력입니다! 푹 충전하시고 상쾌한 기분으로 함께해요 ✨", "편안한 휴식 보내고 계신가요? 맛있는 것도 드시고 가벼운 산책으로 활력을 채워보세요 🌳", "월초·집계 초기이거나 휴식이 넉넉한 한 달이네요! 차분하게 새 일정 준비해 보아요 📅", "충분히 쉬어야 다시 힘차게 달릴 수 있어요. 이번 휴식 시간이 큰 활력이 되길 응원합니다 💪", "마음의 여유를 되찾는 시간 보내시길 바랍니다. 출근하는 날엔 가볍고 안전하게 시작해요 🦺", "휴가를 알차게 활용하고 계시네요! 좋은 추억 많이 만드시고 밝은 모습으로 만나요 😊", "몸과 마음이 한결 가벼워지는 휴식의 달! 충분한 수면으로 피로를 말끔히 비워내세요 🌙", "여유가 있는 시기일수록 건강 습관 만들기 딱 좋아요. 스트레칭과 수분 섭취 챙겨보세요 💧", "푹 쉬며 에너지를 가득 채우시길 바랍니다. 언제든 현장에서 건강하게 뵐 날을 기다릴게요 🤝", "좋은 휴식은 최고의 보약이죠! 가족·소중한 분들과 따뜻하고 즐거운 시간 보내세요 🏡", "휴식과 재충전이 균형을 이루는 멋진 달입니다. 남은 일정도 기분 좋게 계획해 보세요 🗺️", "잠시 숨을 고르는 시간이 앞으로의 큰 힘이 됩니다. 편안하고 행복한 하루하루 보내세요 ☀️", "재충전 모드 가동 중! 좋아하는 취미나 독서로 마음까지 든든히 채워보시면 어떨까요 📖", "컨디션을 최상으로 끌어올리기 좋은 타이밍이에요. 무리 없이 천천히 리듬을 맞춰가세요 🎵", "여유롭게 쉬어가며 건강을 챙기는 한 달 되시길 바랍니다. 오늘도 좋은 하루 보내세요 🍀", "충분한 휴식 덕분에 다음 출근길이 훨씬 가벼워질 거예요! 늘 건강과 행복을 응원합니다 ❤️", "휴가를 잘 쓰는 직장인이 오래 건강하게 일합니다! 알차고 편안한 휴식 시간 보내세요 🛋️", "바빴던 일상을 잠시 내려놓고 나에게 집중하는 시간! 재충전 100% 채우고 돌아오세요 🌈", "가벼운 발걸음으로 시작하는 이번 달, 안전하고 즐거운 근무 리듬 만들어 가요 🎯", "몸의 피로를 완전히 털어낼 좋은 기회예요. 따뜻한 식사와 푹신한 휴식으로 충전하세요 🍲", "편안한 휴식이 내일의 활력이 됩니다. 언제나 건강하고 안전한 하루 되시길 바랍니다 🌸"]}}, "vi": {"langName": "🇻🇳 Tiếng Việt", "tabLabel": "Tổng quan", "statusTitle": "Tình hình làm việc {m}/{y} · Cập nhật {d}/{m}", "empNo": "Mã NV", "company": "Taelim", "workDays": "Ngày làm việc", "totalHours": "Tổng giờ làm", "overtime": "Tăng ca", "avgIn": "Giờ vào TB", "avgOut": "Giờ ra TB", "leaveUsed": "Phép năm đã dùng", "holWork": "Làm ngày lễ", "longestDay": "Ngày dài nhất", "longestStreak": "Làm liên tiếp", "meals": "Suất ăn (Trưa/Tối)", "over52": "Vượt 52h/tuần", "checkNeeded": "Cần kiểm tra", "unitDay": " ngày", "unitTimes": " lần", "unitWeek": " tuần", "unitCase": " mục", "unitHr": " giờ", "subWorkDays": "Ngày thường {wd} · Lễ {hd} / Đủ {fd}", "subDailyAvg": "TB {avg}h/ngày", "subOtBench": "TB bộ phận {da}h · Công ty {ca}h", "subOtSelf": "Tổng giờ tăng ca trong tháng", "subEarliest": "Sớm nhất {t}", "subLatest": "Muộn nhất {t}", "subLeaveBreak": "Phép {a} · Nửa ngày {h} · 2h {q}", "secCal": "Lịch tháng", "secWeekly": "Giờ làm theo tuần (Chuẩn 52h)", "secDaily": "Giờ làm theo ngày (Chính · Tăng ca · Lễ)", "secClock": "Biểu đồ giờ vào · ra", "secComp": "Cơ cấu ngày làm", "secOtCmp": "So sánh tăng ca (Tháng)", "secHl": "Điểm nổi bật tháng này", "secDetail": "Chi tiết từng ngày", "dows": ["T2", "T3", "T4", "T5", "T6", "T7", "CN"], "stNormal": "Bình thường", "stOvertime": "Tăng ca", "stHoliday": "Làm lễ", "stLeave": "Phép năm", "stHalf": "Nửa ngày", "stQuarter": "Phép 2h", "stCheck": "Kiểm tra", "stOff": "Nghỉ", "stPending": "Chưa tính", "legReg": "Giờ chính", "legOt": "Tăng ca", "legHol": "Ngày lễ", "legLimit52": "Giới hạn 52h", "legStd8": "Chuẩn 8h", "legIn": "Giờ vào", "legOut": "Giờ ra", "legNormalWork": "Bình thường", "legLeaveHalf": "Phép năm", "cmpSelf": "Bản thân", "cmpDept": "TB Bộ phận", "cmpComp": "TB Công ty", "hlLongest": "Ngày làm lâu nhất", "hlLatest": "Tan ca muộn nhất", "hlEarliest": "Vào ca sớm nhất", "hlStreak": "Làm liên tiếp dài nhất", "hlRank": "Xếp hạng tăng ca", "hlOver52": "Vượt 52h/tuần", "hlMeals": "Tổng suất ăn tháng này", "hlRankVal": "Hạng {rk}/{tot} (Top {pct}%)", "hlOver52Val": "Vượt {w} tuần (Tối đa {mx}h)", "hlOver52Ok": "Không vượt (Tối đa {mx}h)", "hlStreakVal": "{n} ngày liên tiếp", "thDate": "Ngày", "thDow": "Thứ", "thType": "Loại", "thIn": "Vào", "thOut": "Ra", "thTot": "Tổng(h)", "thReg": "Chính(h)", "thOt": "TC(h)", "thHol": "Lễ(h)", "thMeal": "Ăn", "thState": "Trạng thái", "thNote": "Ghi chú", "tpWeekday": "Thường", "tpSat": "T7", "tpSun": "CN", "tpHol": "Lễ", "mealL": "Trưa", "mealD": "Tối", "mealLD": "Trưa·Tối", "calFoot": "※ Số = Tổng giờ làm (đã trừ giờ nghỉ ăn) · Màu = Loại ca", "wkFoot": "※ Tuần giao tháng chỉ tính ngày trong tháng · Đường đứt = 52h", "tblFoot": "※ Dữ liệu theo bảng chấm công tháng. Vui lòng báo quản lý nếu có sai sót.", "factLine": "Tăng ca {ot}h · Làm ngày nghỉ {hd} ngày · Liên tiếp tối đa {st} ngày", "rerollBtn": "Lời nhắn mới ↻", "printBtn": "In / Lưu PDF", "opt2p": "A4 2 trang (Mặc định)", "opt1p": "A4 1 trang gọn", "biLabel": "Song ngữ Hàn", "tierTitle": {"overload": "🔥 Bạn đã làm việc rất vất vả... Cố lên nhé!", "busy": "💪 Một tháng bận rộn, bạn đã làm rất tốt!", "holiday": "🌟 Cảm ơn bạn đã làm việc cả ngày nghỉ!", "steady": "✨ Nhịp độ làm việc rất ổn định và tuyệt vời!", "rest": "🌿 Tháng nghỉ ngơi để nạp lại năng lượng!"}, "tierMsgs": {"overload": ["Cảm ơn sự cố gắng của bạn! Cuối tuần này hãy nghỉ ngơi thật tốt nhé 🙏", "Sức khỏe là quan trọng nhất! Hãy ngủ đủ giấc và uống nhiều nước nhé 💧", "Làm việc nhiều dễ mệt mỏi, nhớ giãn cơ nhẹ trước khi vào ca để đảm bảo an toàn 🦺", "Bạn đã nỗ lực rất nhiều trong tháng này. Hãy tự thưởng cho mình bữa ăn ngon và nghỉ ngơi nhé 🍲", "Đừng làm quá sức nhé! Nếu thấy mệt, hãy báo ngay cho tổ trưởng để được hỗ trợ ❤️", "Cảm ơn bạn luôn tận tâm! Ngày nghỉ tới hãy tắt báo thức và ngủ thật ngon nhé 🌙"], "busy": ["Bạn đang làm rất tốt trong tháng bận rộn này! Nhớ giữ gìn sức khỏe nhé 💪", "Cảm ơn bạn đã chăm chỉ tăng ca. Hãy ăn uống đầy đủ và nghỉ ngơi hợp lý 🍽️", "Nỗ lực của bạn thật đáng trân trọng! Chúc bạn mỗi ngày làm việc an toàn và vui vẻ ✨", "Nhớ uống nước thường xuyên và vận động nhẹ vai, lưng trong giờ giải lao nhé 🤸", "Cảm ơn sự đóng góp của bạn cho xưởng! Cuối tuần nhớ nạp lại năng lượng nhé 🔋"], "holiday": ["Cảm ơn bạn rất nhiều vì đã đi làm cả ngày nghỉ! Hãy nghỉ bù thật thoải mái nhé 🌿", "Sự trách nhiệm của bạn thật tuyệt vời! Nhớ chú ý an toàn lao động mỗi ngày 🦺", "Đi làm ngày lễ thật vất vả, tối nay nhớ ăn ngon và ngủ sớm nhé 🍲", "Cảm ơn bạn luôn đồng hành cùng công ty! Chúc bạn luôn khỏe mạnh và bình an ❤️"], "steady": ["Nhịp độ làm việc rất đều đặn và an toàn! Chúc bạn một ngày làm việc vui vẻ ✨", "Cân bằng giữa công việc và nghỉ ngơi rất tốt! Hãy duy trì phong độ này nhé 👍", "Cảm ơn sự chăm chỉ mỗi ngày của bạn. Chúc bạn luôn khỏe mạnh và an toàn 🦺", "Hôm nay cũng cố gắng làm việc an toàn cùng đồng nghiệp nhé 😊"], "rest": ["Nghỉ ngơi đầy đủ để nạp năng lượng mới nhé! Hẹn gặp bạn thật khỏe mạnh 🌿", "Thời gian nghỉ phép rất quý giá! Chúc bạn có những ngày thật thư giãn 🔋", "Đầu tháng nhẹ nhàng, chúc bạn một tháng mới thật suôn sẻ và an toàn ✨", "Chăm sóc sức khỏe thật tốt để luôn tràn đầy năng lượng nhé ❤️"]}}, "th": {"langName": "🇹🇭 ภาษาไทย", "tabLabel": "แดชบอร์ดรวม", "statusTitle": "สรุปการทำงาน {m}/{y} · ข้อมูล ณ วันที่ {d}/{m}", "empNo": "รหัส", "company": "Taelim", "workDays": "วันทำงาน", "totalHours": "ชั่วโมงรวม", "overtime": "ล่วงเวลา (OT)", "avgIn": "เวลาเข้าเฉลี่ย", "avgOut": "เวลาออกเฉลี่ย", "leaveUsed": "วันลาที่ใช้", "holWork": "ทำงานวันหยุด", "longestDay": "วันที่ทำนานสุด", "longestStreak": "ทำต่อเนื่องสูงสุด", "meals": "มื้ออาหาร (กลางวัน/เย็น)", "over52": "เกิน 52 ชม./สัปดาห์", "checkNeeded": "ต้องตรวจสอบ", "unitDay": " วัน", "unitTimes": " ครั้ง", "unitWeek": " สัปดาห์", "unitCase": " รายการ", "unitHr": " ชม.", "subWorkDays": "วันธรรมดา {wd} · วันหยุด {hd} / เต็ม {fd}", "subDailyAvg": "เฉลี่ย {avg} ชม./วัน", "subOtBench": "เฉลี่ยแผนก {da}h · บริษัท {ca}h", "subOtSelf": "รวมชั่วโมงล่วงเวลาเดือนนี้", "subEarliest": "เร็วสุด {t}", "subLatest": "ช้าสุด {t}", "subLeaveBreak": "เต็มวัน {a} · ครึ่งวัน {h} · 2ชม. {q}", "secCal": "ปฏิทินรายเดือน", "secWeekly": "ชั่วโมงรายสัปดาห์ (เกณฑ์ 52 ชม.)", "secDaily": "ชั่วโมงรายวัน (ปกติ · OT · วันหยุด)", "secClock": "รูปแบบเวลาเข้า-ออกงาน", "secComp": "สัดส่วนการทำงาน", "secOtCmp": "เปรียบเทียบ OT (รายเดือน)", "secHl": "ไฮไลต์เดือนนี้", "secDetail": "รายละเอียดรายวัน", "dows": ["จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.", "อา."], "stNormal": "ปกติ", "stOvertime": "OT", "stHoliday": "วันหยุด", "stLeave": "ลาพักร้อน", "stHalf": "ลาครึ่งวัน", "stQuarter": "ลา 2 ชม.", "stCheck": "ตรวจสอบ", "stOff": "หยุด", "stPending": "รอสรุป", "legReg": "ปกติ", "legOt": "ล่วงเวลา", "legHol": "วันหยุด", "legLimit52": "เกณฑ์ 52 ชม.", "legStd8": "ปกติ 8 ชม.", "legIn": "เข้างาน", "legOut": "เลิกงาน", "legNormalWork": "ทำงานปกติ", "legLeaveHalf": "วันลา", "cmpSelf": "ตนเอง", "cmpDept": "เฉลี่ยแผนก", "cmpComp": "เฉลี่ยบริษัท", "hlLongest": "วันที่ทำงานนานที่สุด", "hlLatest": "เลิกงานดึกที่สุด", "hlEarliest": "เข้างานเช้าที่สุด", "hlStreak": "ทำงานต่อเนื่องสูงสุด", "hlRank": "อันดับ OT", "hlOver52": "เกิน 52 ชม./สัปดาห์", "hlMeals": "รวมมื้ออาหารเดือนนี้", "hlRankVal": "อันดับ {rk}/{tot} (Top {pct}%)", "hlOver52Val": "เกิน {w} สัปดาห์ (สูงสุด {mx} ชม.)", "hlOver52Ok": "ไม่เกิน (สูงสุด {mx} ชม.)", "hlStreakVal": "{n} วันติดต่อกัน", "thDate": "วันที่", "thDow": "วัน", "thType": "ประเภท", "thIn": "เข้า", "thOut": "ออก", "thTot": "รวม(h)", "thReg": "ปกติ(h)", "thOt": "OT(h)", "thHol": "หยุด(h)", "thMeal": "อาหาร", "thState": "สถานะ", "thNote": "หมายเหตุ", "tpWeekday": "ธรรมดา", "tpSat": "เสาร์", "tpSun": "อาทิตย์", "tpHol": "นักขัตฤกษ์", "mealL": "กลางวัน", "mealD": "เย็น", "mealLD": "กลางวัน·เย็น", "calFoot": "※ ตัวเลข = ชั่วโมงทำงานรวม · สี = ประเภทการทำงาน", "wkFoot": "※ เส้นประสีแดง = เกณฑ์ 52 ชั่วโมง/สัปดาห์", "tblFoot": "※ ข้อมูลอ้างอิงจากตารางลงเวลาทำงานประจำเดือน", "factLine": "OT {ot} ชม. · ทำวันหยุด {hd} วัน · ต่อเนื่องสูงสุด {st} วัน", "rerollBtn": "เปลี่ยนข้อความ ↻", "printBtn": "พิมพ์ / บันทึก PDF", "opt2p": "A4 2 หน้า (ค่าเริ่มต้น)", "opt1p": "A4 1 หน้ากระชับ", "biLabel": "แสดงภาษาเกาหลีคู่", "tierTitle": {"overload": "🔥 ทำงานหนักมากเลยนะครับ... สู้ๆ นะ!", "busy": "💪 เดือนที่ยุ่งมาก ขอบคุณที่ทุ่มเทครับ!", "holiday": "🌟 ขอบคุณที่มาช่วยงานแม้ในวันหยุดครับ!", "steady": "✨ จังหวะการทำงานสมดุลและยอดเยี่ยมมาก!", "rest": "🌿 เดือนแห่งการพักผ่อนและเติมพลังครับ!"}, "tierMsgs": {"overload": ["ขอบคุณที่เหน็ดเหนื่อยมากนะครับ สุดสัปดาห์นี้พักผ่อนให้เต็มที่นะ 🙏", "สุขภาพสำคัญที่สุด อย่าลืมดื่มน้ำและพักผ่อนให้เพียงพอนะครับ 💧", "ยืดเส้นยืดสายก่อนทำงานเพื่อความปลอดภัยเสมอนะครับ 🦺", "เหนื่อยมามากแล้ว เย็นนี้ทานของอร่อยๆ แล้วเข้านอนเร็วนะครับ 🍲"], "busy": ["ทำได้ดีมากในเดือนที่งานเยอะ รักษาสุขภาพด้วยนะครับ 💪", "ขอบคุณที่ตั้งใจทำ OT อย่าลืมพักผ่อนให้เพียงพอหลังเลิกงานนะ 🌙", "ทำงานอย่างปลอดภัยและมีรอยยิ้มในทุกๆ วันนะครับ ✨"], "holiday": ["ขอบคุณที่มาทำงานในวันหยุด วันหยุดหน้าพักผ่อนให้เต็มที่นะครับ 🌿", "ความรับผิดชอบของคุณยอดเยี่ยมมาก ขอให้ปลอดภัยทุกวันครับ 🦺"], "steady": ["จังหวะการทำงานสม่ำเสมอดีมาก ขอให้วันนี้เป็นวันที่สดใสครับ ✨", "สมดุลระหว่างงานและการพักผ่อนดีเยี่ยม รักษาจังหวะนี้ไว้นะครับ 👍"], "rest": ["พักผ่อนให้เต็มที่เพื่อเติมพลังสำหรับวันข้างหน้านะครับ 🌿", "ขอให้มีวันหยุดที่ผ่อนคลายและมีความสุขครับ 🔋"]}}, "ru": {"langName": "🇷🇺 Русский", "tabLabel": "Сводка", "statusTitle": "Отчёт за {m}.{y} · По состоянию на {d}.{m}", "empNo": "Таб.№", "company": "Taelim", "workDays": "Рабочих дней", "totalHours": "Всего часов", "overtime": "Переработка", "avgIn": "Ср. приход", "avgOut": "Ср. уход", "leaveUsed": "Отпуск (дни)", "holWork": "В выходные", "longestDay": "Макс. смена", "longestStreak": "Подряд дней", "meals": "Питание (Обед/Ужин)", "over52": "Свыше 52ч/нед", "checkNeeded": "Проверить", "unitDay": " дн.", "unitTimes": " раз", "unitWeek": " нед.", "unitCase": " шт.", "unitHr": " ч", "subWorkDays": "Будни {wd} · Вых. {hd} / Норма {fd}", "subDailyAvg": "В ср. {avg}ч/день", "subOtBench": "Отдел {da}ч · Компания {ca}ч", "subOtSelf": "Сумма переработок за месяц", "subEarliest": "Самый ранний {t}", "subLatest": "Самый поздний {t}", "subLeaveBreak": "Отпуск {a} · Полдня {h} · 2ч {q}", "secCal": "Календарь месяца", "secWeekly": "Часы по неделям (лимит 52ч)", "secDaily": "Часы по дням (Осн · ОТ · Вых)", "secClock": "График прихода и ухода", "secComp": "Структура дней", "secOtCmp": "Сравнение переработок", "secHl": "Итоги месяца", "secDetail": "Детализация по дням", "dows": ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"], "stNormal": "Норма", "stOvertime": "Перераб.", "stHoliday": "Выходной", "stLeave": "Отпуск", "stHalf": "Полдня", "stQuarter": "2 часа", "stCheck": "Проверка", "stOff": "Вых.", "stPending": "Ожид.", "legReg": "Основное", "legOt": "Переработка", "legHol": "Выходные", "legLimit52": "Лимит 52ч", "legStd8": "Норма 8ч", "legIn": "Приход", "legOut": "Уход", "legNormalWork": "Норма", "legLeaveHalf": "Отпуск", "cmpSelf": "Вы", "cmpDept": "Ср. отдел", "cmpComp": "Ср. компания", "hlLongest": "Самый длинный день", "hlLatest": "Самый поздний уход", "hlEarliest": "Самый ранний приход", "hlStreak": "Макс. дней подряд", "hlRank": "Рейтинг переработок", "hlOver52": "Превышение 52ч", "hlMeals": "Всего приёмов пищи", "hlRankVal": "{rk} из {tot} (Топ {pct}%)", "hlOver52Val": "{w} нед. (макс. {mx}ч)", "hlOver52Ok": "В норме (макс. {mx}ч)", "hlStreakVal": "{n} дн. подряд", "thDate": "Дата", "thDow": "День", "thType": "Тип", "thIn": "Вход", "thOut": "Выход", "thTot": "Всего", "thReg": "Осн.", "thOt": "ОТ", "thHol": "Вых.", "thMeal": "Еда", "thState": "Статус", "thNote": "Прим.", "tpWeekday": "Будни", "tpSat": "Сб", "tpSun": "Вс", "tpHol": "Празд.", "mealL": "Обед", "mealD": "Ужин", "mealLD": "Об·Уж", "calFoot": "※ Число = всего часов · Цвет = тип смены", "wkFoot": "※ Красная пунктирная линия = лимит 52 ч/нед", "tblFoot": "※ Данные сформированы на основе табеля учёта рабочего времени.", "factLine": "Переработка {ot}ч · Выходные {hd} дн. · Подряд макс. {st} дн.", "rerollBtn": "Другая фраза ↻", "printBtn": "Печать / PDF", "opt2p": "A4 2 стр. (станд.)", "opt1p": "A4 1 стр. сжато", "biLabel": "С корейским", "tierTitle": {"overload": "🔥 Вы очень много трудились... Берегите себя!", "busy": "💪 Насыщенный месяц, отличная работа!", "holiday": "🌟 Спасибо за выход в праздничные дни!", "steady": "✨ Отличный и стабильный рабочий ритм!", "rest": "🌿 Время для полноценного отдыха и восстановления!"}, "tierMsgs": {"overload": ["Огромное спасибо за ваш труд! Обязательно хорошо отдохните в выходные 🙏", "Здоровье прежде всего! Пейте больше воды и высыпайтесь 💧", "Делайте лёгкую разминку перед сменой — безопасность на первом месте 🦺"], "busy": ["Вы отлично справляетесь! Не забывайте восстанавливать силы после смены 💪", "Спасибо за ответственность и усердие! Желаем безопасной и лёгкой работы ✨"], "holiday": ["Спасибо за работу в выходной день! Обязательно найдите время для отдыха 🌿", "Ваш вклад очень ценен для команды! Берегите здоровье ❤️"], "steady": ["Прекрасный баланс работы и отдыха! Так держать 👍", "Спасибо за пунктуальность и стабильность! Хорошего и безопасного дня ✨"], "rest": ["Набирайтесь сил и энергии! Хорошего вам отдыха 🌿", "Качественный отдых — залог здоровья и отличной работы 🔋"]}}, "kk": {"langName": "🇰🇿 Қазақша", "tabLabel": "Жалпы есеп", "statusTitle": "{y} ж. {m}-ай жұмыс есебі · {d}.{m} жағдайы", "empNo": "Таб.№", "company": "Taelim", "workDays": "Жұмыс күні", "totalHours": "Жалпы сағат", "overtime": "Үстеме жұмыс", "avgIn": "Орт. келу", "avgOut": "Орт. кету", "leaveUsed": "Демалыс (күн)", "holWork": "Мереке күні", "longestDay": "Ең ұзақ күн", "longestStreak": "Қатарынан күн", "meals": "Тамақ (Түс/Кеш)", "over52": "52 сағ. асуы", "checkNeeded": "Тексеру қажет", "unitDay": " күн", "unitTimes": " рет", "unitWeek": " апта", "unitCase": " дана", "unitHr": " сағ", "subWorkDays": "Жұмыс {wd} · Демалыс {hd} / Толық {fd}", "subDailyAvg": "Орт. {avg} сағ/күн", "subOtBench": "Бөлім {da}h · Зауыт {ca}h", "subOtSelf": "Айлық үстеме жұмыс жиынтығы", "subEarliest": "Ең ерте {t}", "subLatest": "Ең кеш {t}", "subLeaveBreak": "Толық {a} · Жарты {h} · 2сағ {q}", "secCal": "Айлық күнтізбе", "secWeekly": "Апталық сағат (52 сағ шегі)", "secDaily": "Күндік сағат (Негізгі · Үстеме · Мереке)", "secClock": "Келу · кету уақыты", "secComp": "Жұмыс құрамы", "secOtCmp": "Үстеме салыстыру", "secHl": "Осы айдың қорытындысы", "secDetail": "Күндік есеп", "dows": ["Дс", "Сс", "Ср", "Бс", "Жм", "Сб", "Жс"], "stNormal": "Қалыпты", "stOvertime": "Үстеме", "stHoliday": "Мереке", "stLeave": "Демалыс", "stHalf": "Жарты күн", "stQuarter": "2 сағ", "stCheck": "Тексеру", "stOff": "Дем.", "stPending": "Күтуде", "legReg": "Негізгі", "legOt": "Үстеме", "legHol": "Мереке", "legLimit52": "52 сағ шегі", "legStd8": "8 сағ", "legIn": "Келу", "legOut": "Кету", "legNormalWork": "Қалыпты", "legLeaveHalf": "Демалыс", "cmpSelf": "Өзіңіз", "cmpDept": "Бөлім орт.", "cmpComp": "Зауыт орт.", "hlLongest": "Ең ұзақ жұмыс күні", "hlLatest": "Ең кеш кету", "hlEarliest": "Ең ерте келу", "hlStreak": "Ең ұзақ қатарынан", "hlRank": "Үстеме рейтингі", "hlOver52": "52 сағ асуы", "hlMeals": "Айлық тамақ саны", "hlRankVal": "{tot} ішінен {rk}-орын (Топ {pct}%)", "hlOver52Val": "{w} апта асты (макс. {mx} сағ)", "hlOver52Ok": "Қалыпты (макс. {mx} сағ)", "hlStreakVal": "{n} күн қатарынан", "thDate": "Күні", "thDow": "Апта", "thType": "Түрі", "thIn": "Келу", "thOut": "Кету", "thTot": "Жалпы", "thReg": "Нег.", "thOt": "Үст.", "thHol": "Мер.", "thMeal": "Тамақ", "thState": "Күйі", "thNote": "Ескертпе", "tpWeekday": "Жұмыс", "tpSat": "Сб", "tpSun": "Жс", "tpHol": "Мереке", "mealL": "Түс", "mealD": "Кеш", "mealLD": "Түс·Кеш", "calFoot": "※ Сан = жалпы сағат · Түс = жұмыс түрі", "wkFoot": "※ Қызыл үзік сызық = аптасына 52 сағат шегі", "tblFoot": "※ Айлық жұмыс уақыты табелі бойынша есептелген.", "factLine": "Үстеме {ot} сағ · Мереке {hd} күн · Қатарынан {st} күн", "rerollBtn": "Жаңа тілек ↻", "printBtn": "Басып шығару / PDF", "opt2p": "A4 2 бет (негізгі)", "opt1p": "A4 1 бет ықшам", "biLabel": "Корейшемен бірге", "tierTitle": {"overload": "🔥 Өте көп еңбек еттіңіз... Денсаулығыңызды күтіңіз!", "busy": "💪 Қарбалас айда тамаша жұмыс істедіңіз!", "holiday": "🌟 Демалыс күні де еңбек еткеніңізге рахмет!", "steady": "✨ Тұрақты және тамаша жұмыс ырғағы!", "rest": "🌿 Жақсы демалып, күш жинайтын ай!"}, "tierMsgs": {"overload": ["Еңбегіңізге үлкен рахмет! Осы демалыста міндетті түрде жақсылап тынығыңыз 🙏", "Денсаулық бәрінен маңызды! Су көп ішіп, жеткілікті ұйықтаңыз 💧"], "busy": ["Еңбекқорлығыңызға рахмет! Қауіпсіздікті сақтап, күш жинап жүріңіз 💪", "Жұмыстан кейін міндетті түрде жақсылап тынығыңыз 🌙"], "holiday": ["Демалыс күні көмектескеніңізге көп рахмет! Келесі демалыста жақсы тынығыңыз 🌿"], "steady": ["Жұмыс пен демалыс тепе-теңдігі керемет! Бүгінгі күніңіз сәтті өтсін ✨"], "rest": ["Жақсылап тынығып, жаңа күш-қуат жинаңыз! 🌿"]}}, "ne": {"langName": "🇳🇵 नेपाली", "tabLabel": "सारांश", "statusTitle": "{y}/{m} कार्य विवरण · अद्यावधिक {m}/{d}", "empNo": "कर्मचारी नं.", "company": "Taelim", "workDays": "काम गरेको दिन", "totalHours": "कुल घण्टा", "overtime": "ओभरटाइम", "avgIn": "औसत आगमन", "avgOut": "औसत प्रस्थान", "leaveUsed": "बिदा प्रयोग", "holWork": "बिदाको काम", "longestDay": "सबैभन्दा लामो दिन", "longestStreak": "लगातार काम", "meals": "खाना (दिउँसो/बेलुका)", "over52": "५२ घण्टा नाघेको", "checkNeeded": "जाँच आवश्यक", "unitDay": " दिन", "unitTimes": " पटक", "unitWeek": " हप्ता", "unitCase": " वटा", "unitHr": " घण्टा", "subWorkDays": "सामान्य {wd} · बिदा {hd} / पूरा {fd}", "subDailyAvg": "दैनिक औसत {avg} घण्टा", "subOtBench": "विभाग {da}h · कम्पनी {ca}h", "subOtSelf": "मासिक कुल ओभरटाइम", "subEarliest": "सबैभन्दा छिटो {t}", "subLatest": "सबैभन्दा ढिलो {t}", "subLeaveBreak": "पूरा {a} · आधा {h} · २घण्टा {q}", "secCal": "मासिक पात्रो", "secWeekly": "साप्ताहिक घण्टा (५२ घण्टा सीमा)", "secDaily": "दैनिक घण्टा (नियमित · OT · बिदा)", "secClock": "आगमन र प्रस्थान समय", "secComp": "कार्य संरचना", "secOtCmp": "ओभरटाइम तुलना", "secHl": "यस महिनाको मुख्य विवरण", "secDetail": "दैनिक विवरण", "dows": ["सोम", "मंगल", "बुध", "बिहि", "शुक्र", "शनि", "आइत"], "stNormal": "नियमित", "stOvertime": "ओभरटाइम", "stHoliday": "बिदा काम", "stLeave": "बिदा", "stHalf": "आधा दिन", "stQuarter": "२ घण्टा", "stCheck": "जाँच", "stOff": "बिदा", "stPending": "बाँकी", "legReg": "नियमित", "legOt": "ओभरटाइम", "legHol": "बिदा", "legLimit52": "५२ घण्टा सीमा", "legStd8": "नियमित ८ घण्टा", "legIn": "आगमन", "legOut": "प्रस्थान", "legNormalWork": "नियमित", "legLeaveHalf": "बिदा", "cmpSelf": "आफू", "cmpDept": "विभाग औसत", "cmpComp": "कम्पनी औसत", "hlLongest": "सबैभन्दा लामो काम दिन", "hlLatest": "सबैभन्दा ढिलो प्रस्थान", "hlEarliest": "सबैभन्दा छिटो आगमन", "hlStreak": "लगातार काम गरेको दिन", "hlRank": "ओभरटाइम क्रम", "hlOver52": "५२ घण्टा नाघेको", "hlMeals": "यस महिनाको कुल खाना", "hlRankVal": "{tot} मध्ये {rk}औँ (Top {pct}%)", "hlOver52Val": "{w} हप्ता नाघ्यो (अधिकतम {mx}h)", "hlOver52Ok": "सीमाभित्र (अधिकतम {mx}h)", "hlStreakVal": "{n} दिन लगातार", "thDate": "मिति", "thDow": "बार", "thType": "प्रकार", "thIn": "आगमन", "thOut": "प्रस्थान", "thTot": "कुल(h)", "thReg": "निय.(h)", "thOt": "OT(h)", "thHol": "बिदा(h)", "thMeal": "खाना", "thState": "अवस्था", "thNote": "कैफियत", "tpWeekday": "सामान्य", "tpSat": "शनि", "tpSun": "आइत", "tpHol": "बिदा", "mealL": "दिउँसो", "mealD": "बेलुका", "mealLD": "दुवै", "calFoot": "※ संख्या = कुल काम घण्टा · रङ = कामको प्रकार", "wkFoot": "※ रातो रेखा = साप्ताहिक ५२ घण्टा सीमा", "tblFoot": "※ मासिक हाजिरी विवरण अनुसार तयार पारिएको।", "factLine": "ओभरटाइम {ot}h · बिदाको काम {hd} दिन · लगातार {st} दिन", "rerollBtn": "नयाँ सन्देश ↻", "printBtn": "प्रिन्ट / PDF", "opt2p": "A4 २ पृष्ठ (मुख्य)", "opt1p": "A4 १ पृष्ठ छोटो", "biLabel": "कोरियन सहित", "tierTitle": {"overload": "🔥 धेरै मिहिनेत गर्नुभयो... आराम गर्नुहोला!", "busy": "💪 व्यस्त महिनामा उत्कृष्ट काम गर्नुभयो!", "holiday": "🌟 बिदाको दिन पनि काम गर्नुभएकोमा धन्यवाद!", "steady": "✨ सन्तुलित र उत्कृष्ट कामको गति!", "rest": "🌿 आराम गरेर ऊर्जा भर्ने महिना!"}, "tierMsgs": {"overload": ["तपाईंको मिहिनेतको लागि धेरै धन्यवाद! यो सप्ताहन्तमा राम्ररी आराम गर्नुहोला 🙏", "स्वास्थ्य सबैभन्दा महत्त्वपूर्ण छ! प्रशस्त पानी पिउनुहोस् र राम्ररी सुत्नुहोस् 💧"], "busy": ["धेरै राम्रो काम गर्नुभएको छ! कामको बीचमा सुरक्षा र स्वास्थ्यको ख्याल राख्नुहोला 💪"], "holiday": ["बिदाको दिन पनि साथ दिनुभएकोमा हार्दिक धन्यवाद! अर्को बिदामा मज्जाले आराम गर्नुहोला 🌿"], "steady": ["नियमित र सन्तुलित कामको लागि धन्यवाद! आजको दिन सुरक्षित र शुभ रहोस् ✨"], "rest": ["राम्ररी आराम गरेर नयाँ ऊर्जा भर्नुहोला! 🌿"]}}, "en": {"langName": "🇺🇸 English", "tabLabel": "Dashboard", "statusTitle": "{y}-{m} Attendance Summary · Data as of {m}/{d}", "empNo": "ID", "company": "Taelim", "workDays": "Work Days", "totalHours": "Total Hours", "overtime": "Overtime", "avgIn": "Avg Clock-In", "avgOut": "Avg Clock-Out", "leaveUsed": "Leave Used", "holWork": "Holiday Work", "longestDay": "Longest Day", "longestStreak": "Max Streak", "meals": "Meals (Lunch / Dinner)", "over52": "Over 52h Weeks", "checkNeeded": "Needs Review", "unitDay": "d", "unitTimes": "", "unitWeek": "w", "unitCase": "", "unitHr": "h", "subWorkDays": "Weekday {wd} · Hol {hd} / Full {fd}d", "subDailyAvg": "Avg {avg}h/day", "subOtBench": "Dept Avg {da}h · Co. Avg {ca}h", "subOtSelf": "Monthly cumulative overtime", "subEarliest": "Earliest {t}", "subLatest": "Latest {t}", "subLeaveBreak": "Full {a} · Half {h} · 2h {q}", "secCal": "Monthly Calendar", "secWeekly": "Weekly Hours (52h Limit)", "secDaily": "Daily Hours (Regular · OT · Holiday)", "secClock": "Clock-In / Out Pattern", "secComp": "Work Composition (Days)", "secOtCmp": "Overtime Comparison (Monthly)", "secHl": "Monthly Highlights", "secDetail": "Daily Detail Log", "dows": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "stNormal": "Regular", "stOvertime": "Overtime", "stHoliday": "Holiday", "stLeave": "Leave", "stHalf": "Half", "stQuarter": "2h Leave", "stCheck": "Review", "stOff": "Off", "stPending": "Pending", "legReg": "Regular", "legOt": "Overtime", "legHol": "Holiday", "legLimit52": "52h Cap", "legStd8": "Std 8h", "legIn": "Clock-In", "legOut": "Clock-Out", "legNormalWork": "Regular", "legLeaveHalf": "Leave", "cmpSelf": "You", "cmpDept": "Dept Avg", "cmpComp": "Company Avg", "hlLongest": "Longest Workday", "hlLatest": "Latest Clock-Out", "hlEarliest": "Earliest Clock-In", "hlStreak": "Longest Work Streak", "hlRank": "Overtime Rank", "hlOver52": "Weeks Over 52h", "hlMeals": "Total Meals This Month", "hlRankVal": "#{rk} of {tot} (Top {pct}%)", "hlOver52Val": "{w}w exceeded (Max {mx}h)", "hlOver52Ok": "Within limit (Max {mx}h)", "hlStreakVal": "{n} days in a row", "thDate": "Date", "thDow": "Day", "thType": "Type", "thIn": "In", "thOut": "Out", "thTot": "Total(h)", "thReg": "Reg(h)", "thOt": "OT(h)", "thHol": "Hol(h)", "thMeal": "Meal", "thState": "Status", "thNote": "Note", "tpWeekday": "Weekday", "tpSat": "Sat", "tpSun": "Sun", "tpHol": "Holiday", "mealL": "L", "mealD": "D", "mealLD": "L·D", "calFoot": "* Numbers = total hours after meal break · Colors = shift type", "wkFoot": "* Dashed red line = 52h weekly legal cap", "tblFoot": "* Calculated from monthly attendance log.", "factLine": "Overtime {ot}h · Holiday work {hd}d · Max streak {st}d", "rerollBtn": "New Tip ↻", "printBtn": "Print / Save PDF", "opt2p": "A4 2-Page (Default)", "opt1p": "A4 1-Page Compact", "biLabel": "Bilingual (KR)", "tierTitle": {"overload": "🔥 You've been working super hard... Take good care!", "busy": "💪 Busy month — thank you for your great effort!", "holiday": "🌟 Thank you for stepping up on holidays!", "steady": "✨ Great steady work rhythm this month!", "rest": "🌿 Recharging month — enjoy your well-earned rest!"}, "tierMsgs": {"overload": ["Thank you for your hard work! Please get plenty of rest this weekend 🙏", "Your health comes first — stay hydrated and get extra sleep tonight 💧", "Fatigue can cause small slips. Stretch before your shift and stay safe 🦺", "Amazing dedication this month! Treat yourself to a good meal and unwind 🍲"], "busy": ["You're handling a busy schedule wonderfully! Pace yourself and stay safe 💪", "Thanks for the extra hours — remember to recharge after work 🌙", "Keep up the great work and don't skip breaks or hydration ✨"], "holiday": ["We truly appreciate your holiday shift! Be sure to rest well on your next day off 🌿", "Thank you for supporting the team on a holiday — stay safe and healthy 🦺"], "steady": ["Balanced work and rest keeps you at your best! Have a safe and pleasant day ✨", "Awesome consistency this month — keep that healthy rhythm going 👍"], "rest": ["Enjoy your time off and recharge your batteries fully! 🌿", "Well-deserved rest makes every workday brighter — take care 🔋"]}}, "my": {"langName": "🇲🇲 မြန်မာ", "tabLabel": "လစဉ်အနှစ်ချုပ်", "statusTitle": "{y} ခုနှစ် {m} လ အလုပ်ချိန်အစီရင်ခံစာ · {m}/{d}", "empNo": "ဝန်ထမ်းနံပါတ်", "company": "Taelim", "workDays": "အလုပ်တက်ရက်", "totalHours": "စုစုပေါင်းနာရီ", "overtime": "အချိန်ပို", "avgIn": "ပျမ်းမျှဝင်ချိန်", "avgOut": "ပျမ်းမျှထွက်ချိန်", "leaveUsed": "ခွင့်အသုံးပြု", "holWork": "ပိတ်ရက်အလုပ်", "longestDay": "အကြာဆုံးရက်", "longestStreak": "ဆက်တိုက်အလုပ်", "meals": "ထမင်းစား (နေ့/ည)", "over52": "52h ကျော်အပတ်", "checkNeeded": "စစ်ဆေးရန်လို", "unitDay": "ရက်", "unitTimes": "ကြိမ်", "unitWeek": "ပတ်", "unitCase": "ခု", "unitHr": "နာရီ", "subWorkDays": "ပုံမှန် {wd} · ပိတ်ရက် {hd} / စုစုပေါင်း {fd} ရက်", "subDailyAvg": "နေ့စဉ်ပျမ်းမျှ {avg} နာရီ", "subOtBench": "ဌာနပျမ်းမျှ {da}h · ကုမ္ပဏီ {ca}h", "subOtSelf": "လစဉ်စုစုပေါင်း အချိန်ပို", "subEarliest": "အစောဆုံး {t}", "subLatest": "အနောက်ကျဆုံး {t}", "subLeaveBreak": "တစ်ရက် {a} · တစ်ဝက် {h} · ၂နာရီ {q}", "secCal": "လစဉ်ပြက္ခဒိန်", "secWeekly": "အပတ်စဉ်အလုပ်ချိန် (52h စံ)", "secDaily": "နေ့စဉ်အလုပ်ချိန်", "secClock": "ဝင်/ထွက်ချိန် ပုံစံ", "secComp": "အလုပ်ဖွဲ့စည်းမှု (ရက်)", "secOtCmp": "အချိန်ပို နှိုင်းယှဉ်ချက်", "secHl": "ယခုလ အထူးမှတ်တမ်း", "secDetail": "နေ့စဉ်အသေးစိတ်", "dows": ["တနင်္လာ", "အင်္ဂါ", "ဗုဒ္ဓ", "ကြာသ", "သောကြာ", "စနေ", "တနင်္ဂ"], "stNormal": "ပုံမှန်", "stOvertime": "အချိန်ပို", "stHoliday": "ပိတ်ရက်အလုပ်", "stLeave": "ခွင့်", "stHalf": "နေ့တစ်ဝက်", "stQuarter": "၂နာရီ", "stCheck": "စစ်ဆေးရန်", "stOff": "ပိတ်ရက်", "stPending": "မရှိသေး", "legReg": "ပုံမှန်", "legOt": "အချိန်ပို", "legHol": "ပိတ်ရက်အလုပ်", "legLimit52": "52h ကန့်သတ်", "legStd8": "စံ 8h", "legIn": "ဝင်ချိန်", "legOut": "ထွက်ချိန်", "legNormalWork": "ပုံမှန်အလုပ်", "legLeaveHalf": "ခွင့်·တစ်ဝက်", "cmpSelf": "မိမိ", "cmpDept": "ဌာနပျမ်းမျှ", "cmpComp": "ကုမ္ပဏီပျမ်းမျှ", "hlLongest": "အကြာဆုံးအလုပ်ရက်", "hlLatest": "အနောက်ကျဆုံးထွက်ချိန်", "hlEarliest": "အစောဆုံးဝင်ချိန်", "hlStreak": "အရှည်ဆုံးဆက်တိုက်အလုပ်", "hlRank": "အချိန်ပိုအဆင့်", "hlOver52": "52h ကျော်အပတ်", "hlMeals": "ယခုလထမင်းစုစုပေါင်း", "hlRankVal": "စုစုပေါင်း {tot} ဦးတွင် အဆင့် {rk} (ထိပ် {pct}%)", "hlOver52Val": "{w} ပတ်ကျော် (အများဆုံး {mx}h)", "hlOver52Ok": "မကျော်ပါ (အများဆုံး {mx}h)", "hlStreakVal": "{n} ရက်ဆက်တိုက်", "thDate": "ရက်စွဲ", "thDow": "နေ့", "thType": "အမျိုးအစား", "thIn": "ဝင်", "thOut": "ထွက်", "thTot": "စုစုပေါင်း", "thReg": "ပုံမှန်", "thOt": "အချိန်ပို", "thHol": "ပိတ်ရက်", "thMeal": "ထမင်း", "thState": "အခြေအနေ", "thNote": "မှတ်ချက်", "tpWeekday": "အလုပ်ရက်", "tpSat": "စနေ", "tpSun": "တနင်္ဂနွေ", "tpHol": "ရုံးပိတ်ရက်", "mealL": "နေ့", "mealD": "ည", "mealLD": "နေ့·ည", "calFoot": "※ နေ့စဉ်မှတ်တမ်းအပေါ် အခြေခံထားသည်။", "wkFoot": "※ တနင်္လာ~တနင်္ဂနွေ 52h စံဖြင့် တွက်ချက်ထားသည်။", "tblFoot": "※ အချက်အလက်မှားယွင်းပါက HR သို့ အကြောင်းကြားပါ။", "factLine": "အလုပ်တက် {wd} ရက် · စုစုပေါင်း {th}h · အချိန်ပို {ot}h", "rerollBtn": "စာသားပြောင်း", "printBtn": "ပရင့် / PDF", "opt2p": "A4 ၂ မျက်နှာ", "opt1p": "၁ မျက်နှာ", "biLabel": "ကိုရီးယားတွဲပြ", "tierTitle": {"overload": "အနားယူရန် အထူးလိုအပ်!", "busy": "အလုပ်အရမ်းကြိုးစားခဲ့ပါတယ်!", "holiday": "ပိတ်ရက်အလုပ်အတွက် ကျေးဇူးတင်ပါတယ်!", "steady": "ယခုလလည်း တည်ငြိမ်စွာ လုပ်ဆောင်ခဲ့ပါတယ်!", "rest": "ကောင်းမွန်စွာ အနားယူပြီး အားပြန်ဖြည့်ပါ!"}, "tierMsgs": {"overload": ["အချိန်ပိုများခဲ့ပါတယ်။ ကျန်းမာရေးဂရုစိုက်ပြီး အနားယူပါ 💪"], "busy": ["ယခုလ အရမ်းကြိုးစားခဲ့ပါတယ်။ ကျေးဇူးအများကြီးတင်ပါတယ် ✨"], "holiday": ["ပိတ်ရက်တွင်ပါ ကူညီလုပ်ဆောင်ပေး၍ ကျေးဇူးတင်ပါတယ် 🙏"], "steady": ["နေ့စဉ် ဘေးကင်းစွာ လုပ်ဆောင်ပေး၍ ကျေးဇူးတင်ပါတယ် 😊"], "rest": ["ကျန်းမာရေးနှင့် အနားယူမှုသည် အရေးအကြီးဆုံးပါ 🔋"]}}};
 
 window._trRptLastMsgIdx = window._trRptLastMsgIdx || {};
 
@@ -23626,6 +23822,7 @@ function onAdmRptYmChange_(ym) {
 
 function onAdmRptLangChange_(lang) {
   admRptState_.lang = lang || 'ko';
+  if (admRptState_.lang === 'my') ensureAdmMyanmarFont_();
   const biWrap = document.getElementById('adm-rpt-bi-wrap');
   if (biWrap) biWrap.style.display = (admRptState_.lang !== 'ko') ? 'inline-flex' : 'none';
   renderAdmEmpReportPanel_();
@@ -25496,24 +25693,25 @@ function renderLeaderSiteMgrBar_(dept, deptEmpCnt, availDepts) {
     const fCnt = (app.data.attFixes || []).filter(f => f.dept === d && !f.leaderOk && !f.adminOk && !f.rejected).length;
     return acc + rCnt + fCnt;
   }, 0);
+  const th = getLeaderDeptTheme_(dept);
   wrap.innerHTML = `
-    <div class="ld-sm-bar">
+    <div class="ld-sm-bar" style="border-color:${th.accent}; background:${th.barBg};">
       <div class="ld-sm-bar-left">
-        <div class="ld-sm-ic">🏭</div>
+        <div class="ld-sm-ic" style="background:${th.btnBg};">${th.emoji}</div>
         <div style="min-width:0;">
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:2px;">
-            <span class="badge b-purple" style="font-size:11.5px;">${esc(roleTag)}</span>
+            <span class="badge" style="font-size:11.5px; background:${th.pillBg}; color:${th.pillTxt};">${esc(roleTag)}</span>
             ${totalWaitAll > 0 ? `<span class="badge b-amber" style="font-size:11.5px;">전 부서 확인대기 ${totalWaitAll}건</span>` : ''}
           </div>
           <div class="ld-sm-cur">
             <span>현재 보고 있는 부서:</span>
-            <span style="color:var(--primary); text-decoration:underline; text-underline-offset:3px;">${esc(dept)}</span>
+            <span style="color:${th.accentDark}; text-decoration:underline; text-underline-offset:3px;">${esc(dept)}</span>
             <span style="font-size:13px; font-weight:700; color:var(--ink-2);">(재직 ${deptEmpCnt}명)</span>
           </div>
-          <div class="ld-sm-sub">다른 팀(구매물류팀 · 생산본부 · 식당 등) 업무를 보려면 오른쪽 [부서/반 변경]을 누르세요</div>
+          <div class="ld-sm-sub">부서마다 화면 색상이 자동으로 바뀝니다 · 다른 팀 업무는 오른쪽 [부서/반 변경]을 누르세요</div>
         </div>
       </div>
-      <button type="button" class="ld-sm-switch-btn tap tap-light" onclick="openLeaderDeptPickerModal_()">
+      <button type="button" class="ld-sm-switch-btn tap tap-light" style="background:${th.btnBg};" onclick="openLeaderDeptPickerModal_()">
         <span>🔄 부서 / 반 변경</span>
       </button>
     </div>
@@ -25548,9 +25746,10 @@ function renderLeaderDeptPickerGrid_() {
       + (app.data.attFixes || []).filter(f => f.dept === d && !f.leaderOk && !f.adminOk && !f.rejected).length;
     const urgCnt = (app.data.requests || []).filter(r => r.dept === d && r.kind === 'UNIFORM' && !r.adminOk && !r.rejected && isUrgentReqAdm_(r)).length;
     const active = d === app.leaderDept;
+    const dTh = getLeaderDeptTheme_(d);
     return `
-      <button type="button" class="ld-dp-btn tap ${active ? 'active' : ''}" onclick="pickLeaderDeptFromModal_('${esc(d)}')">
-        <div class="ld-dp-name">${esc(d)}${active ? ' <span class="badge b-blue" style="font-size:10.5px;">현재</span>' : ''}</div>
+      <button type="button" class="ld-dp-btn tap ${active ? 'active' : ''}" style="border-left:5px solid ${dTh.accent}; ${active ? `border-color:${dTh.accent};` : ''}" onclick="pickLeaderDeptFromModal_('${esc(d)}')">
+        <div class="ld-dp-name" style="display:flex; align-items:center; gap:6px;"><span class="ld-dept-dot" style="background:${dTh.accent};"></span><span>${esc(d)}</span>${active ? ` <span class="badge" style="font-size:10.5px; background:${dTh.pillBg}; color:${dTh.pillTxt};">현재</span>` : ''}</div>
         <div class="ld-dp-meta">
           <span>인원 ${cnt}명</span>
           <span>
@@ -25883,8 +26082,270 @@ function submitLeaderUniform_() {
   );
 }
 
+// ==================== v9.8: MYANMAR FONT + DEPT COLOR THEMES + FLOATING MINI TRANSLATOR (ADMIN) ====================
+let _admMyanmarFontLoaded = false;
+function ensureAdmMyanmarFont_() {
+  if (_admMyanmarFontLoaded) return;
+  _admMyanmarFontLoaded = true;
+  const lk = document.createElement('link');
+  lk.rel = 'stylesheet';
+  lk.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap';
+  document.head.appendChild(lk);
+}
+
+const DEPT_COLOR_THEMES_ = [
+  { key:'blue',   accent:'#0284C7', accentDark:'#0369A1', pillBg:'#E0F2FE', pillTxt:'#0369A1', barBg:'linear-gradient(135deg,#EFF6FF 0%,#E0F2FE 100%)', btnBg:'linear-gradient(135deg,#0284C7,#01508E)', hero:'linear-gradient(125deg,#0168B7 0%,#0284C7 45%,#0369A1 100%)', topBg:'#0F2942', emoji:'❄️' },
+  { key:'green',  accent:'#059669', accentDark:'#047857', pillBg:'#D1FAE5', pillTxt:'#047857', barBg:'linear-gradient(135deg,#ECFDF5 0%,#D1FAE5 100%)', btnBg:'linear-gradient(135deg,#10B981,#047857)', hero:'linear-gradient(125deg,#059669 0%,#0A8754 48%,#065F46 100%)', topBg:'#0A2E23', emoji:'⚙️' },
+  { key:'indigo', accent:'#4F46E5', accentDark:'#3730A3', pillBg:'#E0E7FF', pillTxt:'#3730A3', barBg:'linear-gradient(135deg,#EEF2FF 0%,#E0E7FF 100%)', btnBg:'linear-gradient(135deg,#6366F1,#4338CA)', hero:'linear-gradient(125deg,#4F46E5 0%,#3730A3 50%,#1E1B4B 100%)', topBg:'#1E1B4B', emoji:'📦' },
+  { key:'teal',   accent:'#0D9488', accentDark:'#0F766E', pillBg:'#CCFBF1', pillTxt:'#0F766E', barBg:'linear-gradient(135deg,#F0FDFA 0%,#CCFBF1 100%)', btnBg:'linear-gradient(135deg,#14B8A6,#0F766E)', hero:'linear-gradient(125deg,#0D9488 0%,#0B7A8C 50%,#115E59 100%)', topBg:'#0F2D2E', emoji:'🏭' },
+  { key:'orange', accent:'#EA580C', accentDark:'#C2410C', pillBg:'#FFEDD5', pillTxt:'#C2410C', barBg:'linear-gradient(135deg,#FFF7ED 0%,#FFEDD5 100%)', btnBg:'linear-gradient(135deg,#F97316,#C2410C)', hero:'linear-gradient(125deg,#EA580C 0%,#D97706 50%,#9A3412 100%)', topBg:'#3B1A0A', emoji:'🍽️' },
+  { key:'purple', accent:'#7C3AED', accentDark:'#5B21B6', pillBg:'#EDE9FE', pillTxt:'#5B21B6', barBg:'linear-gradient(135deg,#F5F3FF 0%,#EDE9FE 100%)', btnBg:'linear-gradient(135deg,#8B5CF6,#6D28D9)', hero:'linear-gradient(125deg,#7C3AED 0%,#6344C6 50%,#4C1D95 100%)', topBg:'#271447', emoji:'🔬' },
+  { key:'rose',   accent:'#E11D48', accentDark:'#BE123C', pillBg:'#FFE4E6', pillTxt:'#BE123C', barBg:'linear-gradient(135deg,#FFF1F2 0%,#FFE4E6 100%)', btnBg:'linear-gradient(135deg,#F43F5E,#BE123C)', hero:'linear-gradient(125deg,#E11D48 0%,#BE123C 52%,#881337 100%)', topBg:'#3B0D1D', emoji:'📋' }
+];
+
+function getLeaderDeptTheme_(dept) {
+  const s = String(dept || '');
+  if (s.includes('냉동')) return DEPT_COLOR_THEMES_[0];
+  if (s.includes('성형') || s.includes('포장') || s.includes('가공')) return DEPT_COLOR_THEMES_[1];
+  if (s.includes('구매') || s.includes('물류') || s.includes('자재')) return DEPT_COLOR_THEMES_[2];
+  if (s.includes('생산') || s.includes('공무') || s.includes('시설')) return DEPT_COLOR_THEMES_[3];
+  if (s.includes('식당') || s.includes('조리') || s.includes('영양')) return DEPT_COLOR_THEMES_[4];
+  if (s.includes('품질') || s.includes('연구') || s.includes('위생')) return DEPT_COLOR_THEMES_[5];
+  let hash = 0;
+  for (let i = 0; i < s.length; i++) hash = ((hash << 5) - hash) + s.charCodeAt(i);
+  return DEPT_COLOR_THEMES_[Math.abs(hash) % DEPT_COLOR_THEMES_.length];
+}
+
+function applyLeaderDeptColorTheme_(dept) {
+  const shell = document.getElementById('leader-shell');
+  if (!shell) return;
+  const th = getLeaderDeptTheme_(dept);
+  shell.style.setProperty('--ld-th-accent', th.accent);
+  shell.style.setProperty('--ld-th-hero', th.hero);
+  const tb = shell.querySelector('.leader-topbar');
+  if (tb) tb.style.background = th.topBg;
+}
+
+const ADM_MINI_TR_LANGS_ = [
+  { code:'ko', label:'🇰🇷 한국어', speech:'ko-KR', papago:'ko' },
+  { code:'my', label:'🇲🇲 မြန်မာ (미얀마)', speech:'my-MM', papago:'' },
+  { code:'vi', label:'🇻🇳 Tiếng Việt (베트남)', speech:'vi-VN', papago:'vi' },
+  { code:'th', label:'🇹🇭 ภาษาไทย (태국)', speech:'th-TH', papago:'th' },
+  { code:'ru', label:'🇷🇺 Русский (러시아)', speech:'ru-RU', papago:'ru' },
+  { code:'kk', label:'🇰🇿 Қазақша (카자흐)', speech:'kk-KZ', papago:'' },
+  { code:'ne', label:'🇳🇵 नेपाली (네팔)', speech:'ne-NP', papago:'' },
+  { code:'en', label:'🇺🇸 English (영어)', speech:'en-US', papago:'en' }
+];
+const ADM_MINI_TR_PHRASES_ = [
+  '위생모자·마스크를 바르게 착용해 주세요.',
+  '장화 소독 후 작업장에 입장해 주세요.',
+  '오늘 연장근무 가능하신가요?',
+  '몸이 안 좋으면 반차·연차를 신청해 주세요.',
+  '점심·저녁 30분 식사 신청해 주세요.',
+  '기계 작업 시 안전에 각별히 주의하세요.'
+];
+let _amtrRec = null;
+let _amtrRecOn = false;
+let _amtrLastTranslated = '';
+let _amtrLastOrig = '';
+
+function openAdmMiniTranslator_() {
+  const sSel = document.getElementById('amtr-src-lang');
+  const tSel = document.getElementById('amtr-tgt-lang');
+  if (sSel && !sSel.options.length) {
+    const optsHtml = ADM_MINI_TR_LANGS_.map(x => `<option value="${x.code}">${x.label}</option>`).join('');
+    sSel.innerHTML = optsHtml;
+    tSel.innerHTML = optsHtml;
+    sSel.value = 'ko';
+    tSel.value = 'my';
+  }
+  const qGrid = document.getElementById('amtr-quick-grid');
+  if (qGrid && !qGrid.children.length) {
+    qGrid.innerHTML = ADM_MINI_TR_PHRASES_.map((p, i) => `<button type="button" class="mtr-qbtn tap" onclick="pickAdmMiniTrQuick_(${i})">${esc(p)}</button>`).join('');
+  }
+  onAdmMiniTrLangChange_();
+  openModal('modal-adm-mini-tr');
+  if (window.lucide) lucide.createIcons();
+}
+
+function onAdmMiniTrLangChange_() {
+  const src = document.getElementById('amtr-src-lang')?.value || 'ko';
+  const tgt = document.getElementById('amtr-tgt-lang')?.value || 'my';
+  if (src === 'my' || tgt === 'my') ensureAdmMyanmarFont_();
+  const outEl = document.getElementById('amtr-out-txt');
+  if (outEl) outEl.classList.toggle('font-my', tgt === 'my');
+}
+
+function swapAdmMiniTrLangs_() {
+  const sSel = document.getElementById('amtr-src-lang');
+  const tSel = document.getElementById('amtr-tgt-lang');
+  if (!sSel || !tSel) return;
+  const tmp = sSel.value;
+  sSel.value = tSel.value;
+  tSel.value = tmp;
+  const inp = document.getElementById('amtr-input');
+  if (_amtrLastTranslated && inp) {
+    inp.value = _amtrLastTranslated;
+    runAdmMiniTranslate_();
+  }
+  onAdmMiniTrLangChange_();
+}
+
+function pickAdmMiniTrQuick_(idxNum) {
+  const phrase = ADM_MINI_TR_PHRASES_[idxNum];
+  if (!phrase) return;
+  const sSel = document.getElementById('amtr-src-lang');
+  const tSel = document.getElementById('amtr-tgt-lang');
+  if (sSel && tSel && sSel.value !== 'ko') {
+    const prev = sSel.value;
+    sSel.value = 'ko';
+    if (tSel.value === 'ko') tSel.value = prev;
+  }
+  const inp = document.getElementById('amtr-input');
+  if (inp) inp.value = phrase;
+  onAdmMiniTrLangChange_();
+  runAdmMiniTranslate_();
+}
+
+function clearAdmMiniTr_() {
+  const inp = document.getElementById('amtr-input');
+  if (inp) { inp.value = ''; inp.focus(); }
+  const card = document.getElementById('amtr-out-card');
+  if (card) card.style.display = 'none';
+  _amtrLastTranslated = '';
+  _amtrLastOrig = '';
+}
+
+async function runAdmMiniTranslate_() {
+  const inp = document.getElementById('amtr-input');
+  const text = String(inp?.value || '').trim();
+  if (!text) { showToast('번역할 내용을 입력해 주세요.'); return; }
+  const src = document.getElementById('amtr-src-lang')?.value || 'ko';
+  const tgt = document.getElementById('amtr-tgt-lang')?.value || 'my';
+  if (src === tgt) { showToast('출발 언어와 도착 언어를 다르게 선택해 주세요.'); return; }
+  if (tgt === 'my' || src === 'my') ensureAdmMyanmarFont_();
+
+  const btn = document.getElementById('amtr-go-btn');
+  const card = document.getElementById('amtr-out-card');
+  const outEl = document.getElementById('amtr-out-txt');
+  const metaEl = document.getElementById('amtr-out-meta');
+  if (btn) { btn.disabled = true; btn.textContent = '번역 중...'; }
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(src)}&tl=${encodeURIComponent(tgt)}&dt=t&q=${encodeURIComponent(text.slice(0, 1200))}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const out = Array.isArray(data && data[0]) ? data[0].map(seg => seg && seg[0] ? seg[0] : '').join('') : '';
+    if (!out) throw new Error('empty');
+    _amtrLastTranslated = out;
+    _amtrLastOrig = text;
+    if (outEl) {
+      outEl.textContent = out;
+      outEl.classList.toggle('font-my', tgt === 'my');
+    }
+    const tgtObj = ADM_MINI_TR_LANGS_.find(x => x.code === tgt);
+    if (metaEl) metaEl.textContent = `✓ 번역 완료 · ${tgtObj ? tgtObj.label : tgt}`;
+    if (card) card.style.display = 'block';
+  } catch (e) {
+    showToast('네트워크 번역에 실패했습니다. 상단 [파파고 열기]를 이용해 주세요.');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '번역하기'; }
+  }
+}
+
+function toggleAdmMiniTrVoice_() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    showToast('이 브라우저에서는 음성 인식을 지원하지 않습니다. 키보드 마이크를 이용해 주세요.');
+    return;
+  }
+  const btn = document.getElementById('amtr-mic-btn');
+  const txtEl = document.getElementById('amtr-mic-txt');
+  if (_amtrRecOn && _amtrRec) {
+    try { _amtrRec.stop(); } catch (e) {}
+    return;
+  }
+  const src = document.getElementById('amtr-src-lang')?.value || 'ko';
+  const langObj = ADM_MINI_TR_LANGS_.find(x => x.code === src) || ADM_MINI_TR_LANGS_[0];
+  _amtrRec = new SR();
+  _amtrRec.lang = langObj.speech;
+  _amtrRec.interimResults = false;
+  _amtrRec.maxAlternatives = 1;
+  _amtrRec.onstart = () => {
+    _amtrRecOn = true;
+    if (btn) btn.classList.add('recording');
+    if (txtEl) txtEl.textContent = '듣는 중... (말하세요)';
+  };
+  _amtrRec.onresult = (ev) => {
+    const spoken = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+    if (spoken) {
+      const inp = document.getElementById('amtr-input');
+      if (inp) inp.value = spoken;
+      runAdmMiniTranslate_();
+    }
+  };
+  _amtrRec.onerror = () => { showToast('마이크 권한을 허용해 주세요.'); };
+  _amtrRec.onend = () => {
+    _amtrRecOn = false;
+    if (btn) btn.classList.remove('recording');
+    if (txtEl) txtEl.textContent = '말해서 입력';
+  };
+  try { _amtrRec.start(); } catch (e) { showToast('음성 입력을 시작할 수 없습니다.'); }
+}
+
+function speakAdmMiniTrOut_() {
+  if (!_amtrLastTranslated) return;
+  if (!('speechSynthesis' in window)) { showToast('음성 출력을 지원하지 않는 기기입니다.'); return; }
+  try {
+    window.speechSynthesis.cancel();
+    const tgt = document.getElementById('amtr-tgt-lang')?.value || 'en';
+    const langObj = ADM_MINI_TR_LANGS_.find(x => x.code === tgt);
+    const u = new SpeechSynthesisUtterance(_amtrLastTranslated);
+    u.lang = langObj ? langObj.speech : tgt;
+    u.rate = 0.94;
+    window.speechSynthesis.speak(u);
+  } catch (e) { showToast('음성 재생에 실패했습니다.'); }
+}
+
+function copyAdmMiniTrOut_() {
+  if (!_amtrLastTranslated) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(_amtrLastTranslated).then(() => showToast('번역 결과가 복사되었습니다!')).catch(() => {});
+  }
+}
+
+function openAdmMiniTrBigScreen_() {
+  if (!_amtrLastTranslated) return;
+  const tgt = document.getElementById('amtr-tgt-lang')?.value || 'en';
+  const bigTxt = document.getElementById('amtr-big-txt');
+  const bigOrig = document.getElementById('amtr-big-orig');
+  if (bigTxt) {
+    bigTxt.textContent = _amtrLastTranslated;
+    bigTxt.classList.toggle('font-my', tgt === 'my');
+  }
+  if (bigOrig) bigOrig.textContent = _amtrLastOrig;
+  document.getElementById('amtr-big-mask')?.classList.add('open');
+}
+
+function closeAdmMiniTrBigScreen_() {
+  document.getElementById('amtr-big-mask')?.classList.remove('open');
+}
+
+function openAdmExternalPapago_() {
+  const text = String(document.getElementById('amtr-input')?.value || '').trim();
+  const src = document.getElementById('amtr-src-lang')?.value || 'ko';
+  const tgt = document.getElementById('amtr-tgt-lang')?.value || 'en';
+  const sObj = ADM_MINI_TR_LANGS_.find(x => x.code === src);
+  const tObj = ADM_MINI_TR_LANGS_.find(x => x.code === tgt);
+  if (sObj && sObj.papago && tObj && tObj.papago) {
+    window.open(`https://papago.naver.com/?sk=${sObj.papago}&tk=${tObj.papago}&st=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  } else {
+    window.open(`https://papago.naver.com/`, '_blank', 'noopener');
+  }
+}
+
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v9.7-email-only-clean -->
+<!-- taerim-hr-export-v9.8-stage1-myanmar-translator-depttheme -->
