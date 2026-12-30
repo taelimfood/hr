@@ -6387,13 +6387,320 @@
   @media (prefers-reduced-motion: reduce) {
     .hlp-fab, .hlp-fab::after, .hlp-callout, .w-spin, .w-pulse, .w-heat, .w-float, .w-drop, .w-flake, .sw-amb-p { animation: none !important; }
   }
+  /* ==================== v10.2: FULL-SCREEN SMARTPHONE WEATHER WALLPAPER + SWAPPED HERO SPLASH ==================== */
+  .app-splash {
+    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.56s ease, background 0.7s ease, visibility 0.62s;
+    overflow: hidden;
+  }
+  .app-splash.wx-rain {
+    background: linear-gradient(170deg, #1E293B 0%, #2B4566 45%, #1E3A5F 100%) !important;
+  }
+  .app-splash.wx-snow {
+    background: linear-gradient(170deg, #1E3A5F 0%, #3B6998 48%, #6495C2 100%) !important;
+  }
+  .app-splash.wx-sunny {
+    background: linear-gradient(165deg, #0284C7 0%, #38BDF8 48%, #7DD3FC 100%) !important;
+  }
+  .app-splash.wx-night {
+    background: linear-gradient(170deg, #070D1F 0%, #111F44 50%, #1E3264 100%) !important;
+  }
+  .app-splash.wx-hot {
+    background: linear-gradient(165deg, #C2410C 0%, #EA580C 42%, #F59E0B 100%) !important;
+  }
+  .app-splash.wx-cloudy {
+    background: linear-gradient(170deg, #334155 0%, #4E647F 48%, #64748B 100%) !important;
+  }
+  .app-splash.wx-cold {
+    background: linear-gradient(170deg, #0C2340 0%, #154C79 48%, #1E6B9B 100%) !important;
+  }
+  .splash-wx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .splash-wx-frost {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    box-shadow: inset 0 0 75px rgba(186, 230, 253, 0.45), inset 0 0 18px rgba(255, 255, 255, 0.35);
+  }
+  .splash-wx-frost.on { opacity: 1; }
+  .app-splash .splash-stage {
+    position: relative;
+    z-index: 2;
+    gap: 9px !important;
+    padding: 12px 6px !important;
+  }
+  /* Compact horizontal brand header to give Weather & Meal maximum hero space */
+  .app-splash .splash-brand-head {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    margin-bottom: 0;
+  }
+  .app-splash .splash-orb {
+    width: 86px !important;
+    height: 36px !important;
+    border-radius: 12px !important;
+    animation: none !important;
+  }
+  .app-splash .splash-orb img { height: 19px !important; }
+  .app-splash .splash-brand-title {
+    font-size: 16.5px !important;
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  }
+  .app-splash .splash-brand-sub {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #F0F9FF !important;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    font-size: 10.5px !important;
+    padding: 2px 8px !important;
+  }
+  .app-splash .splash-loader-track {
+    width: 140px;
+    height: 3.5px;
+    background: rgba(255, 255, 255, 0.22) !important;
+  }
+  .app-splash .splash-loading-lbl {
+    color: rgba(255, 255, 255, 0.88) !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  /* HERO #1: Prominent Smartphone-Style Glass Weather Card */
+  .splash-wx-hero {
+    width: 100%;
+    max-width: 440px;
+    border-radius: 22px;
+    padding: 14px 16px 13px;
+    background: rgba(15, 23, 42, 0.34);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1.5px solid rgba(255, 255, 255, 0.34);
+    box-shadow: 0 16px 34px -10px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    color: #FFFFFF;
+    text-align: left;
+    animation: hrBubblePop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .swx-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .swx-loc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #E0F2FE;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .swx-demo-btn {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .swx-demo-btn:active { transform: scale(0.94); }
+  .swx-main {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .swx-ic {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+  }
+  .swx-ic svg { width: 60px; height: 60px; overflow: visible; }
+  .swx-temp-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .swx-temp {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1.5px;
+    color: #FFFFFF;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+  }
+  .swx-cond {
+    font-size: 16px;
+    font-weight: 800;
+    color: #FEF08A;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.22);
+  }
+  .swx-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-top: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: rgba(241, 245, 249, 0.92);
+  }
+  .swx-tip-line {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 12.2px;
+    font-weight: 700;
+    color: #F8FAFC;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+
+  /* HERO #2: Meal Bubble + Compact Quote below */
+  .app-splash .splash-bubble {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border-color: rgba(255, 255, 255, 0.92) !important;
+    color: #0F172A !important;
+    box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.34) !important;
+    padding: 13px 15px !important;
+  }
+  .app-splash .splash-bubble.has-notice {
+    background: linear-gradient(160deg, rgba(255,255,255,0.97) 0%, rgba(255,247,237,0.95) 100%) !important;
+    border-color: rgba(251, 146, 60, 0.72) !important;
+  }
+  .app-splash .splash-bubble .sbub-meal-txt {
+    color: #0F172A !important;
+    font-size: 15.2px !important;
+    font-weight: 900 !important;
+    line-height: 1.5 !important;
+  }
+  .app-splash .splash-bubble .sbub-meal-alt {
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px dashed rgba(15, 23, 42, 0.14);
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    line-height: 1.42;
+  }
+  .app-splash .splash-bubble .sbub-meal-sub { color: #475569 !important; }
+  .app-splash .splash-bubble .sbub-noti-title { color: #9A3412 !important; font-size: 13.5px !important; }
+  .app-splash .splash-bubble .sbub-noti-desc { color: #475569 !important; font-size: 11.8px !important; -webkit-line-clamp: 1; }
+  .app-splash .splash-bubble .sbub-tag.meal { background: #DBEAFE !important; color: #1D4ED8 !important; }
+  .app-splash .splash-bubble .sbub-tag.noti { background: #FFEDD5 !important; color: #C2410C !important; }
+
+  .app-splash .splash-char-img { width: 154px !important; height: 154px !important; }
+  .app-splash .splash-char-wrap::before { width: 140px !important; height: 140px !important; }
+
+  /* Swapped Quote Card (Sleek frosted pill below character) */
+  .app-splash .splash-quote-card {
+    max-width: 440px !important;
+    width: 100%;
+    min-height: 0 !important;
+    padding: 8px 14px !important;
+    border-radius: 14px !important;
+    background: rgba(15, 23, 42, 0.34) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.26) !important;
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.28) !important;
+    gap: 3px !important;
+  }
+  .app-splash .splash-quote-tag {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #FEF08A !important;
+    font-size: 10px !important;
+  }
+  .app-splash .splash-quote-text {
+    color: #F8FAFC !important;
+    font-size: 12.2px !important;
+    line-height: 1.4 !important;
+  }
+  .app-splash .splash-skip-btn {
+    background: rgba(255, 255, 255, 0.96) !important;
+    color: #0F172A !important;
+    border: none !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28) !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    padding: 11px 26px !important;
+  }
+  @media (max-height: 740px) {
+    .app-splash .splash-char-img { width: 126px !important; height: 126px !important; }
+    .app-splash .splash-char-wrap::before { width: 116px !important; height: 116px !important; }
+    .swx-temp { font-size: 33px; }
+    .swx-ic, .swx-ic svg { width: 52px; height: 52px; }
+    .splash-wx-hero { padding: 11px 13px 10px; }
+  }
+
+  /* Hybrid Leaflet Map Marker Badges */
+  .lf-me-pin {
+    background: linear-gradient(135deg, #2563EB, #0168B7);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 4px 12px rgba(1, 104, 183, 0.45);
+    white-space: nowrap;
+    text-align: center;
+  }
+  .lf-num-pin {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #EA580C;
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 900;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nb-act-nv { background: #DCFCE7; color: #15803D; }
+  .nb-loc-btn-row { display: flex; gap: 5px; align-items: center; }
+
+  /* Admin PC Splash refinement: keep weather hero & quote crisp and aligned with stage */
+  .app-splash .splash-wx-hero,
+  .app-splash .splash-quote-card {
+    max-width: 536px !important;
+  }
+
 </style>
 
 </head>
 <body class="adm-splash-active sync-booting">
 
 <!-- ==================== TAELIM ANIMATED LOGO SPLASH ==================== -->
-<div class="app-splash" id="app-splash" aria-hidden="true" onclick="onAdmSplashTap_(event)">
+<div class="app-splash wx-cloudy" id="app-splash" aria-hidden="true" onclick="onAdmSplashTap_(event)">
+  <canvas id="splash-wx-canvas" class="splash-wx-canvas" aria-hidden="true"></canvas>
+  <div id="splash-wx-frost" class="splash-wx-frost" aria-hidden="true"></div>
   <div class="splash-stage">
     <div class="splash-brand-head">
       <div class="splash-orb">
@@ -6403,9 +6710,8 @@
       <span class="splash-brand-sub">인사총무팀 관리자 콘솔</span>
     </div>
     <div class="splash-loader-track"><div class="splash-loader-flow"></div></div>
-    <div class="splash-quote-card" id="splash-quote-card">
-      <span class="splash-quote-tag" id="splash-quote-tag"></span>
-      <div class="splash-quote-text" id="splash-quote-text"></div>
+    <div class="splash-wx-hero" id="splash-weather-hero">
+      <div style="font-size:13px;font-weight:800;color:#E0F2FE;text-align:center;padding:8px 0;">🌤️ 파주시 파평면 · 태림에프웰 실시간 날씨 불러오는 중...</div>
     </div>
     <div class="splash-hr-stage" id="splash-hr-stage">
       <div class="splash-char-wrap">
@@ -6415,6 +6721,10 @@
       <div class="splash-bubble" id="splash-bubble">
         <div id="splash-bubble-body"></div>
       </div>
+    </div>
+    <div class="splash-quote-card" id="splash-quote-card">
+      <span class="splash-quote-tag" id="splash-quote-tag"></span>
+      <div class="splash-quote-text" id="splash-quote-text"></div>
     </div>
     <div class="splash-loading-lbl" id="splash-loading-lbl" style="margin-top:0;">잠시만 기다려 주세요 · 불러오는 중...</div>
     <button type="button" class="splash-skip-btn tap tap-light" id="splash-skip-btn" onclick="event.stopPropagation(); finishAdminSplashNow();">확인 · 바로 입장 →</button>
@@ -7830,16 +8140,16 @@
               <input type="text" id="set-kakao-key" placeholder="55e912ad447020fa3718154ea5eaabca">
             </div>
             <div class="field">
-              <label>기본 위치명 (GPS 꺼짐 시 표시)</label>
-              <input type="text" id="set-fac-name" placeholder="예: 태림에프웰 공장">
+              <label>기본 위치명 (경기도 파주시 파평면 청송로 208번길 100)</label>
+              <input type="text" id="set-fac-name" placeholder="태림에프웰 (파주시 파평면)">
             </div>
             <div class="field">
               <label>기본 위도 (Latitude)</label>
-              <input type="text" id="set-fac-lat" placeholder="37.7599">
+              <input type="text" id="set-fac-lat" placeholder="37.9045">
             </div>
             <div class="field">
               <label>기본 경도 (Longitude)</label>
-              <input type="text" id="set-fac-lng" placeholder="126.7802">
+              <input type="text" id="set-fac-lng" placeholder="126.8355">
             </div>
           </div>
           <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="saveKakaoMapSettings_()">
@@ -9613,8 +9923,9 @@
   <div class="modal-box" style="max-width:560px;">
     <div class="modal-head" style="margin-bottom:8px;">
       <div class="modal-title">📍 주변 병원 · 보건소 · 약국 찾기</div>
-      <div style="display:flex; gap:5px; align-items:center;">
-        <button type="button" class="btn btn-soft btn-xs tap" onclick="locateAdmNearby_(true)">🎯 내 위치</button>
+      <div class="nb-loc-btn-row">
+        <button type="button" class="btn btn-primary btn-xs tap tap-light" id="adm-nb-btn-fac" onclick="useAdmFactoryNearbyPos_()">🏭 회사</button>
+        <button type="button" class="btn btn-soft btn-xs tap" id="adm-nb-btn-gps" onclick="locateAdmNearby_(true)">🎯 내 위치</button>
         <button type="button" class="modal-x tap" onclick="closeModal('modal-adm-nearby')"><i data-lucide="x"></i></button>
       </div>
     </div>
@@ -11479,12 +11790,16 @@ function getSplashMealBriefAdm_() {
   }
   if (!rec) return { hasMeal: false, label: '🍱 오늘의 식단', menu: _admDataReady ? '이번 주 식단표를 등록해 주세요! ([식단표 관리])' : '오늘의 식단을 불러오고 있어요!' };
   const isDin = (!dayPrefix && preferDinner && Boolean(rec.dinner)) || (!rec.lunch && Boolean(rec.dinner));
+  const cleanM_ = s => String(s || '').replace(/\s*\([^)]*산[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
   const rawMenu = isDin ? (rec.dinner || '') : (rec.lunch || '');
-  const cleanMenu = String(rawMenu).replace(/\s*\([^)]*산[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  const altRaw = isDin ? (rec.lunch || '') : (rec.dinner || '');
+  const cleanMenu = cleanM_(rawMenu);
+  const altMenu = cleanM_(altRaw);
   const label = dayPrefix
     ? `🍱 ${dayPrefix}${isDin ? '석식' : '중식'}`
     : (isDin ? '🌙 오늘의 석식' : '☀️ 오늘의 중식');
-  return { hasMeal: true, label, menu: cleanMenu || '식단 준비 중' };
+  const altLabel = altMenu ? (isDin ? '☀️ 오늘 중식' : '🌙 오늘 석식') : '';
+  return { hasMeal: true, label, menu: cleanMenu || '식단 준비 중', altLabel, altMenu };
 }
 
 function updateAdmSplashBubble_() {
@@ -11496,25 +11811,28 @@ function updateAdmSplashBubble_() {
   _admSplashHasNotice = Boolean(noti);
   bub.classList.toggle('has-notice', Boolean(noti));
 
-  const wHtml = (typeof buildAdmSplashWeatherHtml_ === 'function') ? buildAdmSplashWeatherHtml_() : '';
+  if (typeof renderAdmSplashWeatherHero_ === 'function') renderAdmSplashWeatherHero_();
+  const altHtml = meal.altMenu ? `<div class="sbub-meal-alt"><b>${esc(meal.altLabel)}:</b> ${esc(meal.altMenu)}</div>` : '';
   if (noti) {
     const cleanDesc = stripNoticePhotoTag_(noti.content || '').replace(/\n+/g, ' ').trim();
-    body.innerHTML = `${wHtml}
-      <div class="sbub-noti-block">
+    body.innerHTML = `
+      <div style="margin-bottom:7px;">
+        <span class="sbub-tag meal">${esc(meal.label)}</span>
+        <div class="sbub-meal-txt">${esc(meal.menu)}</div>
+        ${altHtml}
+      </div>
+      <div class="sbub-noti-block" style="margin:0;padding:7px 0 0;border-bottom:none;border-top:1px dashed rgba(234,88,12,0.28);">
         <span class="sbub-tag noti">📢 로딩 공지 · ${esc(noti.category || '안내')}</span>
         <div class="sbub-noti-title">${esc(noti.title)}</div>
         ${cleanDesc ? `<div class="sbub-noti-desc">${esc(cleanDesc)}</div>` : ''}
       </div>
-      <div>
-        <span class="sbub-tag meal">${esc(meal.label)}</span>
-        <div class="sbub-meal-txt" style="font-size:12.6px;">${esc(meal.menu)}</div>
-      </div>
     `;
   } else {
-    body.innerHTML = `${wHtml}
+    body.innerHTML = `
       <span class="sbub-tag meal">${esc(meal.label)}</span>
       <div class="sbub-meal-txt">${esc(meal.menu)}</div>
-      <div class="sbub-meal-sub">${meal.hasMeal ? '오늘도 순조로운 하루 되세요! 😊' : (_admDataReady ? '식단 엑셀을 업로드하면 직원·관리자 로딩 화면에 자동 표시됩니다 😊' : '잠시만 기다려 주세요!')}</div>
+      ${altHtml}
+      <div class="sbub-meal-sub">${meal.hasMeal ? '오늘도 순조로운 하루 되세요! 😊' : (_admDataReady ? '식단 엑셀을 업로드하면 로딩 화면에 자동 표시됩니다 😊' : '오늘의 식단을 불러오는 중입니다...')}</div>
     `;
   }
 }
@@ -11597,6 +11915,7 @@ function finishAdminSplashNow() {
   clearTimeout(_admBootTimer);
   clearTimeout(_admSplashCloseTimer);
   clearInterval(_admSplashCountdownTimer);
+  if (typeof stopSplashWxCanvas_ === 'function') stopSplashWxCanvas_();
   document.body.classList.remove('adm-splash-active', 'sync-booting');
   const sp = document.getElementById('app-splash');
   if (!sp) { playStagger('gate-stagger'); return; }
@@ -26777,8 +27096,459 @@ const FX_CURRENCIES_V10_ = [
 
 // ==================== v10.0: FACTORY WEATHER + SPARKLING HELPER HUB + FLOOR QR + FX + KAKAOMAP NEARBY + HR TOOLKIT ====================
 const DEFAULT_KAKAO_JS_KEY = '55e912ad447020fa3718154ea5eaabca';
-const DEFAULT_FACTORY_LOC_ADM = { name: '태림에프웰 공장', lat: 37.7599, lng: 126.7802 };
-const KEY_WEATHER_CACHE_ADM = 'taerim_hr_v10_weather_cache';
+const DEFAULT_FACTORY_LOC_ADM = { name: '태림에프웰 (파주시 파평면)', address: '경기도 파주시 파평면 청송로 208번길 100', lat: 37.9045, lng: 126.8355 };
+const KEY_WEATHER_CACHE_ADM = 'taerim_hr_v102_weather_cache';
+// ==================== v10.2: FULL-SCREEN LIVE WEATHER WALLPAPER + PAPYEONG DEFAULT HYBRID MAP ====================
+const DEFAULT_FACTORY_ADDR_V102 = '경기도 파주시 파평면 청송로 208번길 100';
+const DEFAULT_FACTORY_COORDS_V102 = { name: '태림에프웰 (파주시 파평면)', address: DEFAULT_FACTORY_ADDR_V102, lat: 37.9045, lng: 126.8355 };
+const KEY_WEATHER_CACHE_V102 = 'taerim_hr_v102_weather_cache';
+const KEY_FAC_GEO_V102 = 'taerim_hr_v102_fac_geo';
+
+const WEATHER_SVG_NIGHT_V102_ = `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="w-float" d="M29.5 11.5a12.5 12.5 0 1 0 9 19.8A11 11 0 0 1 29.5 11.5Z" fill="#FEF08A" stroke="#FACC15" stroke-width="1.5"/><circle class="w-pulse" cx="35" cy="12" r="1.8" fill="#FFFFFF"/><circle class="w-pulse" style="animation-delay:.5s" cx="14" cy="11" r="1.3" fill="#E0F2FE"/><circle class="w-pulse" style="animation-delay:1s" cx="39" cy="21" r="1.4" fill="#FEF08A"/></svg>`;
+
+let _wxCanvasRaf = 0;
+let _wxCanvasKey = '';
+let _wxDemoIdx = -1;
+const _WX_DEMO_SEQ = ['rain', 'snow', 'sunny', 'night', 'hot', 'cloudy', 'cold', 'real'];
+
+function getFactoryPosV102_() {
+  const f = (app && app.data && app.data.config && app.data.config.factoryLoc) || {};
+  const lat = Number(f.lat), lng = Number(f.lng);
+  // Auto-upgrade old generic Paju City Hall placeholder (37.7599, 126.7802) to Taelim F-Well Papyeong address
+  const isOldPlaceholder = (Math.abs(lat - 37.7599) < 0.002 && Math.abs(lng - 126.7802) < 0.002);
+  if (lat && lng && !isOldPlaceholder) {
+    return { name: f.name || DEFAULT_FACTORY_COORDS_V102.name, address: f.address || DEFAULT_FACTORY_ADDR_V102, lat, lng };
+  }
+  try {
+    const cached = JSON.parse(localStorage.getItem(KEY_FAC_GEO_V102) || 'null');
+    if (cached && cached.lat && cached.lng) {
+      return { name: DEFAULT_FACTORY_COORDS_V102.name, address: DEFAULT_FACTORY_ADDR_V102, lat: Number(cached.lat), lng: Number(cached.lng) };
+    }
+  } catch (e) {}
+  return Object.assign({}, DEFAULT_FACTORY_COORDS_V102);
+}
+
+async function resolveFactoryGeoV102_() {
+  try {
+    const c = JSON.parse(localStorage.getItem(KEY_FAC_GEO_V102) || 'null');
+    if (c && c.lat && c.lng && (Date.now() - Number(c.ts || 0) < 30 * 86400000)) return c;
+  } catch (e) {}
+  // Try Kakao Geocoder first if SDK already loaded
+  if (window.kakao && window.kakao.maps && window.kakao.maps.services && window.kakao.maps.services.Geocoder) {
+    const kRes = await new Promise(resolve => {
+      try {
+        const gc = new kakao.maps.services.Geocoder();
+        gc.addressSearch(DEFAULT_FACTORY_ADDR_V102, (res, st) => {
+          if (st === kakao.maps.services.Status.OK && res && res[0]) {
+            resolve({ lat: Number(res[0].y), lng: Number(res[0].x), ts: Date.now() });
+          } else resolve(null);
+        });
+      } catch (e) { resolve(null); }
+    });
+    if (kRes) {
+      try { localStorage.setItem(KEY_FAC_GEO_V102, JSON.stringify(kRes)); } catch (e) {}
+      return kRes;
+    }
+  }
+  // Fallback Nominatim geocode for exact road address
+  try {
+    const q = encodeURIComponent('파주시 파평면 청송로 208번길 100');
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=kr&q=${q}`);
+    const arr = await r.json();
+    if (Array.isArray(arr) && arr[0] && arr[0].lat && arr[0].lon) {
+      const nRes = { lat: Number(arr[0].lat), lng: Number(arr[0].lon), ts: Date.now() };
+      try { localStorage.setItem(KEY_FAC_GEO_V102, JSON.stringify(nRes)); } catch (e) {}
+      return nRes;
+    }
+  } catch (e) {}
+  return DEFAULT_FACTORY_COORDS_V102;
+}
+
+function stopSplashWxCanvas_() {
+  if (_wxCanvasRaf) { cancelAnimationFrame(_wxCanvasRaf); _wxCanvasRaf = 0; }
+  _wxCanvasKey = '';
+}
+
+function startSplashWxCanvas_(wKey) {
+  const sp = document.getElementById('app-splash');
+  const cv = document.getElementById('splash-wx-canvas');
+  const frost = document.getElementById('splash-wx-frost');
+  if (!sp || !cv) return;
+  const validKeys = ['rain', 'snow', 'sunny', 'night', 'hot', 'cloudy', 'cold'];
+  const key = validKeys.includes(wKey) ? wKey : 'cloudy';
+
+  sp.classList.remove('wx-rain', 'wx-snow', 'wx-sunny', 'wx-night', 'wx-hot', 'wx-cloudy', 'wx-cold');
+  sp.classList.add('wx-' + key);
+  if (frost) frost.classList.toggle('on', key === 'cold' || key === 'snow');
+
+  if (sp.classList.contains('hide') || sp.style.display === 'none') {
+    stopSplashWxCanvas_();
+    return;
+  }
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stopSplashWxCanvas_();
+    return;
+  }
+  if (_wxCanvasKey === key && _wxCanvasRaf) return;
+  stopSplashWxCanvas_();
+  _wxCanvasKey = key;
+
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  let W = 0, H = 0, dpr = 1;
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth || 390;
+    H = window.innerHeight || 800;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  let particles = [], glassDrops = [], clouds = [], stars = [], shooting = null;
+
+  if (key === 'rain') {
+    for (let i = 0; i < 56; i++) {
+      particles.push({ x: rand(-40, W + 80), y: rand(-H, H), len: rand(14, 30), spd: rand(11, 18), op: rand(0.22, 0.55), w: rand(1, 1.8) });
+    }
+    for (let i = 0; i < 24; i++) {
+      glassDrops.push({ x: rand(16, W - 16), y: rand(-H * 0.6, H), r: rand(2.6, 6.2), spd: rand(0.45, 1.75), wob: rand(0, 6.28), trail: rand(22, 65), pause: rand(0, 1) });
+    }
+  } else if (key === 'snow') {
+    for (let i = 0; i < 62; i++) {
+      const layer = i < 12 ? 2 : (i < 34 ? 1 : 0);
+      particles.push({
+        x: rand(0, W), y: rand(-H, H),
+        r: layer === 2 ? rand(4.5, 8.5) : (layer === 1 ? rand(2.4, 4.4) : rand(1.2, 2.3)),
+        vy: layer === 2 ? rand(1.2, 2.2) : (layer === 1 ? rand(0.7, 1.4) : rand(0.35, 0.8)),
+        vx: rand(-0.4, 0.4), ph: rand(0, 6.28),
+        op: layer === 2 ? rand(0.42, 0.68) : rand(0.55, 0.92), blur: layer === 2
+      });
+    }
+  } else if (key === 'sunny' || key === 'hot') {
+    const cnt = key === 'hot' ? 30 : 24;
+    for (let i = 0; i < cnt; i++) {
+      particles.push({ x: rand(0, W), y: rand(0, H), r: rand(8, 34), vy: rand(-0.35, -0.08), vx: rand(-0.18, 0.18), ph: rand(0, 6.28), op: rand(0.06, 0.22) });
+    }
+  } else if (key === 'night') {
+    for (let i = 0; i < 64; i++) {
+      stars.push({ x: rand(0, W), y: rand(0, H * 0.72), r: rand(0.8, 2.3), ph: rand(0, 6.28), spd: rand(0.02, 0.06) });
+    }
+  } else if (key === 'cloudy') {
+    for (let i = 0; i < 9; i++) {
+      clouds.push({ x: rand(-180, W + 120), y: rand(H * 0.04, H * 0.82), rx: rand(110, 230), ry: rand(42, 85), vx: rand(0.18, 0.55), op: rand(0.08, 0.2) });
+    }
+  } else if (key === 'cold') {
+    for (let i = 0; i < 42; i++) {
+      particles.push({ x: rand(0, W), y: rand(0, H), r: rand(1.4, 3.6), vx: rand(-0.35, 0.35), vy: rand(0.15, 0.6), ph: rand(0, 6.28), op: rand(0.35, 0.85), star: i % 3 === 0 });
+    }
+  }
+
+  let tick = 0;
+  const draw = () => {
+    if (_wxCanvasKey !== key || sp.classList.contains('hide') || sp.style.display === 'none') {
+      stopSplashWxCanvas_();
+      return;
+    }
+    tick += 0.016;
+    ctx.clearRect(0, 0, W, H);
+
+    if (key === 'rain') {
+      // Slanted falling rain streaks
+      ctx.lineCap = 'round';
+      for (const p of particles) {
+        ctx.strokeStyle = `rgba(186, 230, 253, ${p.op})`;
+        ctx.lineWidth = p.w;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x - p.len * 0.22, p.y + p.len);
+        ctx.stroke();
+        p.x -= p.spd * 0.22;
+        p.y += p.spd;
+        if (p.y > H + 30) { p.y = rand(-80, -10); p.x = rand(0, W + 90); }
+      }
+      // Realistic glass raindrops sliding down the screen
+      for (const d of glassDrops) {
+        const move = (Math.sin(tick * 1.4 + d.wob) > -0.45) ? d.spd : d.spd * 0.12;
+        d.y += move;
+        d.x += Math.sin(tick * 1.8 + d.wob) * 0.12;
+        if (d.y > H + 40) { d.y = rand(-120, -10); d.x = rand(18, W - 18); }
+        // Water trail behind drop
+        const tg = ctx.createLinearGradient(d.x, d.y - d.trail, d.x, d.y);
+        tg.addColorStop(0, 'rgba(224, 242, 254, 0)');
+        tg.addColorStop(1, 'rgba(224, 242, 254, 0.26)');
+        ctx.strokeStyle = tg;
+        ctx.lineWidth = d.r * 0.65;
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y - d.trail);
+        ctx.lineTo(d.x, d.y);
+        ctx.stroke();
+        // Translucent teardrop body
+        const rg = ctx.createRadialGradient(d.x - d.r * 0.3, d.y - d.r * 0.3, 0.4, d.x, d.y, d.r * 1.2);
+        rg.addColorStop(0, 'rgba(255, 255, 255, 0.78)');
+        rg.addColorStop(0.55, 'rgba(186, 230, 253, 0.32)');
+        rg.addColorStop(1, 'rgba(14, 165, 233, 0.14)');
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.ellipse(d.x, d.y, d.r * 0.85, d.r * 1.18, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+      }
+    } else if (key === 'snow') {
+      for (const p of particles) {
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(tick * 1.1 + p.ph) * 0.55;
+        if (p.y > H + 16) { p.y = -12; p.x = rand(0, W); }
+        if (p.x < -16) p.x = W + 12;
+        if (p.x > W + 16) p.x = -12;
+        const g = ctx.createRadialGradient(p.x, p.y, 0.5, p.x, p.y, p.r);
+        g.addColorStop(0, `rgba(255, 255, 255, ${p.op})`);
+        g.addColorStop(0.65, `rgba(224, 242, 254, ${p.op * 0.55})`);
+        g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (key === 'sunny' || key === 'hot') {
+      const sx = W * 0.84, sy = H * 0.12;
+      const pulse = 1 + Math.sin(tick * 1.8) * 0.08;
+      // Rotating sunbeams
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(tick * (key === 'hot' ? 0.14 : 0.08));
+      for (let i = 0; i < 10; i++) {
+        ctx.rotate((Math.PI * 2) / 10);
+        const bg = ctx.createLinearGradient(0, 0, 0, Math.max(W, H) * 0.75);
+        bg.addColorStop(0, key === 'hot' ? 'rgba(254, 240, 138, 0.28)' : 'rgba(255, 255, 255, 0.24)');
+        bg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.moveTo(-14, 0); ctx.lineTo(14, 0);
+        ctx.lineTo(68, Math.max(W, H) * 0.72); ctx.lineTo(-68, Math.max(W, H) * 0.72);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+      const sg = ctx.createRadialGradient(sx, sy, 6, sx, sy, 120 * pulse);
+      sg.addColorStop(0, key === 'hot' ? 'rgba(254, 249, 195, 0.95)' : 'rgba(255, 255, 255, 0.9)');
+      sg.addColorStop(0.35, key === 'hot' ? 'rgba(251, 146, 60, 0.45)' : 'rgba(254, 240, 138, 0.38)');
+      sg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 120 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+      for (const p of particles) {
+        p.y += p.vy; p.x += p.vx;
+        if (p.y < -40) { p.y = H + 40; p.x = rand(0, W); }
+        const a = p.op * (0.65 + 0.35 * Math.sin(tick * 2 + p.ph));
+        ctx.fillStyle = key === 'hot' ? `rgba(254, 215, 170, ${a})` : `rgba(255, 255, 255, ${a})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (key === 'night') {
+      // Soft moonlight glow
+      const mx = W * 0.82, my = H * 0.14;
+      const mg = ctx.createRadialGradient(mx, my, 4, mx, my, 95);
+      mg.addColorStop(0, 'rgba(254, 249, 195, 0.42)');
+      mg.addColorStop(1, 'rgba(254, 249, 195, 0)');
+      ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 95, 0, Math.PI * 2); ctx.fill();
+      for (const s of stars) {
+        s.ph += s.spd;
+        const a = 0.25 + 0.75 * Math.abs(Math.sin(s.ph));
+        ctx.fillStyle = `rgba(248, 250, 252, ${a})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+      if (!shooting && Math.random() < 0.008) {
+        shooting = { x: rand(W * 0.25, W * 0.95), y: rand(20, H * 0.32), vx: -9, vy: 4.5, life: 1 };
+      }
+      if (shooting) {
+        ctx.strokeStyle = `rgba(224, 242, 254, ${shooting.life})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(shooting.x, shooting.y);
+        ctx.lineTo(shooting.x - shooting.vx * 5, shooting.y - shooting.vy * 5);
+        ctx.stroke();
+        shooting.x += shooting.vx; shooting.y += shooting.vy; shooting.life -= 0.032;
+        if (shooting.life <= 0) shooting = null;
+      }
+    } else if (key === 'cloudy') {
+      for (const c of clouds) {
+        c.x += c.vx;
+        if (c.x - c.rx > W + 40) c.x = -c.rx - 40;
+        const cg = ctx.createRadialGradient(c.x, c.y, c.ry * 0.15, c.x, c.y, c.rx);
+        cg.addColorStop(0, `rgba(255, 255, 255, ${c.op})`);
+        cg.addColorStop(0.6, `rgba(226, 232, 240, ${c.op * 0.5})`);
+        cg.addColorStop(1, 'rgba(226, 232, 240, 0)');
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.ellipse(c.x, c.y, c.rx, c.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (key === 'cold') {
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.ph += 0.04;
+        if (p.y > H + 12) { p.y = -10; p.x = rand(0, W); }
+        if (p.x < -12) p.x = W + 10;
+        if (p.x > W + 12) p.x = -10;
+        const a = p.op * (0.45 + 0.55 * Math.abs(Math.sin(p.ph)));
+        ctx.strokeStyle = `rgba(186, 230, 253, ${a})`;
+        ctx.fillStyle = `rgba(224, 242, 254, ${a})`;
+        if (p.star) {
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(p.x - p.r * 1.4, p.y); ctx.lineTo(p.x + p.r * 1.4, p.y);
+          ctx.moveTo(p.x, p.y - p.r * 1.4); ctx.lineTo(p.x, p.y + p.r * 1.4);
+          ctx.stroke();
+        } else {
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+    _wxCanvasRaf = requestAnimationFrame(draw);
+  };
+  _wxCanvasRaf = requestAnimationFrame(draw);
+}
+
+// Curated nearby essentials around 경기도 파주시 파평면 청송로 208번길 100 (used seamlessly if Overpass/Kakao is slow or sparse)
+const PAPYEONG_CURATED_PLACES_ = {
+  hospital: [
+    { name: '파평보건지소', addr: '경기도 파주시 파평면 파평산로 363', phone: '031-940-5591', lat: 37.9082, lng: 126.8398 },
+    { name: '문산중앙병원 (응급실)', addr: '경기도 파주시 문산읍 문향로 53', phone: '031-952-2001', lat: 37.8562, lng: 126.7878 },
+    { name: '무척조은병원', addr: '경기도 파주시 문산읍 문산역로 15', phone: '031-954-7582', lat: 37.8548, lng: 126.7885 },
+    { name: '경기도의료원 파주병원', addr: '경기도 파주시 중앙로 207', phone: '031-940-9114', lat: 37.7642, lng: 126.7747 }
+  ],
+  pharmacy: [
+    { name: '문산역 온누리약국', addr: '경기도 파주시 문산읍 문향로 인근', phone: '', lat: 37.8565, lng: 126.7882 },
+    { name: '파평면 인근 약국 (문산·법원읍)', addr: '경기도 파주시 파평면 · 문산읍 중심가', phone: '', lat: 37.8574, lng: 126.7864 }
+  ],
+  health: [
+    { name: '파평보건지소', addr: '경기도 파주시 파평면 파평산로 363', phone: '031-940-5591', lat: 37.9082, lng: 126.8398 },
+    { name: '문산보건지소', addr: '경기도 파주시 문산읍 문향로 95', phone: '031-940-5601', lat: 37.8588, lng: 126.7896 },
+    { name: '법원보건지소', addr: '경기도 파주시 법원읍 사임당로 815', phone: '031-940-5581', lat: 37.8495, lng: 126.8765 }
+  ],
+  bank: [
+    { name: '북파주농협 파평지점', addr: '경기도 파주시 파평면 파평산로 인근', phone: '', lat: 37.9078, lng: 126.8392 },
+    { name: 'NH농협은행 문산지점', addr: '경기도 파주시 문산읍 문향로 71', phone: '', lat: 37.8569, lng: 126.7884 },
+    { name: 'KB국민은행 · 신한 · 우리은행 (문산)', addr: '경기도 파주시 문산읍 문산역 중심가', phone: '', lat: 37.8554, lng: 126.7869 }
+  ],
+  mart: [
+    { name: '문산역 아시아마트 · 식자재마트', addr: '경기도 파주시 문산읍 문산역 일대', phone: '', lat: 37.8556, lng: 126.7875 },
+    { name: '하나로마트 북파주농협 파평점', addr: '경기도 파주시 파평면 파평산로 인근', phone: '', lat: 37.9075, lng: 126.8388 },
+    { name: '홈플러스 파주문산점', addr: '경기도 파주시 문산읍 방촌로 1759', phone: '', lat: 37.8531, lng: 126.7918 }
+  ],
+  conv: [
+    { name: '파평면 청송로 · 두포리 편의점 (CU/GS25)', addr: '경기도 파주시 파평면 청송로 인근', phone: '', lat: 37.9052, lng: 126.8375 },
+    { name: '파평면사무소 인근 편의점', addr: '경기도 파주시 파평면 파평산로 일대', phone: '', lat: 37.9080, lng: 126.8395 }
+  ]
+};
+
+let _leafletPromiseV102 = null;
+function ensureLeafletV102_() {
+  if (window.L && typeof window.L.map === 'function') return Promise.resolve(true);
+  if (_leafletPromiseV102) return _leafletPromiseV102;
+  _leafletPromiseV102 = new Promise(resolve => {
+    if (!document.getElementById('leaflet-css-v102')) {
+      const lnk = document.createElement('link');
+      lnk.id = 'leaflet-css-v102';
+      lnk.rel = 'stylesheet';
+      lnk.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(lnk);
+    }
+    const s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    const timer = setTimeout(() => resolve(Boolean(window.L)), 5000);
+    s.onload = () => { clearTimeout(timer); resolve(Boolean(window.L)); };
+    s.onerror = () => { clearTimeout(timer); _leafletPromiseV102 = null; resolve(false); };
+    document.head.appendChild(s);
+  });
+  return _leafletPromiseV102;
+}
+
+function calcDistMetersV102_(lat1, lng1, lat2, lng2) {
+  const R = 6371000;
+  const toRad = d => d * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1), dLng = toRad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
+
+async function queryOverpassNearbyV102_(lat, lng, catKey) {
+  const filters = {
+    hospital: 'nwr["amenity"~"hospital|clinic|doctors"]',
+    pharmacy: 'nwr["amenity"="pharmacy"]',
+    health:   'nwr["amenity"~"clinic|hospital"]["name"~"보건|의료원|병원"]',
+    bank:     'nwr["amenity"~"bank|atm"]',
+    mart:     'nwr["shop"~"supermarket|general|department_store|greengrocer"]',
+    conv:     'nwr["shop"="convenience"]'
+  };
+  const fExpr = filters[catKey] || filters.hospital;
+  const radius = (catKey === 'conv') ? 6000 : 12000;
+  const q = `[out:json][timeout:6];(${fExpr}(around:${radius},${lat},${lng}););out center 25;`;
+  try {
+    const ctrl = new AbortController();
+    const tid = setTimeout(() => ctrl.abort(), 5500);
+    const res = await fetch('https://overpass-api.de/api/interpreter', {
+      method: 'POST',
+      body: 'data=' + encodeURIComponent(q),
+      signal: ctrl.signal
+    });
+    clearTimeout(tid);
+    const js = await res.json();
+    const els = (js && Array.isArray(js.elements)) ? js.elements : [];
+    const seen = new Set();
+    const out = [];
+    for (const el of els) {
+      const tags = el.tags || {};
+      const name = tags['name:ko'] || tags.name || tags.brand || '';
+      if (!name || seen.has(name)) continue;
+      const pLat = el.lat || (el.center && el.center.lat);
+      const pLng = el.lon || (el.center && el.center.lon);
+      if (!pLat || !pLng) continue;
+      seen.add(name);
+      const addrParts = [tags['addr:city'], tags['addr:district'], tags['addr:suburb'], tags['addr:street'], tags['addr:housenumber']].filter(Boolean);
+      out.push({
+        place_name: name,
+        road_address_name: tags['addr:full'] || addrParts.join(' ') || '파주시 인근',
+        phone: tags.phone || tags['contact:phone'] || '',
+        y: String(pLat),
+        x: String(pLng),
+        distance: calcDistMetersV102_(lat, lng, pLat, pLng)
+      });
+    }
+    out.sort((a, b) => a.distance - b.distance);
+    return out.slice(0, 10);
+  } catch (e) {
+    return [];
+  }
+}
+
+function getMergedFallbackPlacesV102_(lat, lng, catKey, liveItems) {
+  const fac = getFactoryPosV102_();
+  const isNearFactory = calcDistMetersV102_(lat, lng, fac.lat, fac.lng) < 20000;
+  const curated = isNearFactory ? (PAPYEONG_CURATED_PLACES_[catKey] || []).map(p => ({
+    place_name: p.name,
+    road_address_name: p.addr,
+    phone: p.phone || '',
+    y: String(p.lat),
+    x: String(p.lng),
+    distance: calcDistMetersV102_(lat, lng, p.lat, p.lng)
+  })) : [];
+  const merged = [];
+  const seen = new Set();
+  for (const item of [...(liveItems || []), ...curated]) {
+    const k = String(item.place_name || '').replace(/\s+/g, '');
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    merged.push(item);
+  }
+  merged.sort((a, b) => Number(a.distance || 999999) - Number(b.distance || 999999));
+  return merged.slice(0, 10);
+}
+
 const KEY_FX_CACHE_ADM = 'taerim_hr_v10_fx_cache';
 const KEY_ADM_HLP_SEEN = 'taerim_hr_v10_adm_hlp_seen';
 let _admWeather = null;
@@ -26801,12 +27571,7 @@ const ADM_NB_CATS_ = [
   { key:'cvs',      kw:'편의점', ic:'🏪', lbl:'편의점' }
 ];
 
-function getAdmFactoryLoc_() {
-  const f = (app.data && app.data.config && app.data.config.factoryLoc) || {};
-  const lat = Number(f.lat), lng = Number(f.lng);
-  if (lat && lng) return { name: f.name || '태림에프웰 공장', lat, lng };
-  return DEFAULT_FACTORY_LOC_ADM;
-}
+function getAdmFactoryLoc_() { return getFactoryPosV102_(); }
 
 function classifyAdmWeather_(wmoCode, tempC) {
   const c = Number(wmoCode || 0), t = Number(tempC);
@@ -26815,6 +27580,7 @@ function classifyAdmWeather_(wmoCode, tempC) {
   if (t >= 28) return { key:'hot', cls:'is-hot', label:'더움 · 폭염', tip:'무더운 날씨! 현장 수분 섭취·휴식 챙겨주세요.' };
   if (t <= 0) return { key:'cold', cls:'is-cold', label:'추움 · 한파', tip:'영하권 추위! 현장 보온·동파 주의하세요.' };
   if ([2,3,45,48].includes(c)) return { key:'cloudy', cls:'is-cloud', label:'구름 · 흐림', tip:'오늘도 안전하고 순조로운 하루 되세요!' };
+  if (_admWeather && _admWeather.isDay === 0) return { key:'night', cls:'is-night', label:'맑은 밤', tip:'수고한 저녁, 안전하게 귀가하세요!' };
   return { key:'sunny', cls:'', label:'맑음', tip:'화창한 날씨예요! 오늘도 안전 작업 화이팅!' };
 }
 
@@ -26838,25 +27604,69 @@ function applyAdmSplashWeatherAmbient_(wKey) {
   layer.innerHTML = dots.join('');
 }
 
-function buildAdmSplashWeatherHtml_() {
-  if (!_admWeather) return '';
-  const st = classifyAdmWeather_(_admWeather.code, _admWeather.temp);
-  const fac = getAdmFactoryLoc_();
-  setTimeout(() => applyAdmSplashWeatherAmbient_(st.key), 0);
-  return `
-    <div class="sw-bar ${st.cls}">
-      <div class="sw-ic-wrap">${WEATHER_SVG_V10_[st.key]}</div>
-      <div class="sw-info">
-        <div class="sw-top">
-          <span class="sw-temp">${Math.round(_admWeather.temp)}°C</span>
-          <span class="sw-cond">${esc(st.label)}</span>
-          <span class="sw-loc">${esc(fac.name)}</span>
+function getAdmWeatherSvgV102_(wKey) {
+  if (wKey === 'night') return WEATHER_SVG_NIGHT_V102_;
+  return WEATHER_SVG_V10_[wKey] || WEATHER_SVG_V10_.cloudy;
+}
+
+function cycleAdmSplashWxDemo_() {
+  _wxDemoIdx = (_wxDemoIdx + 1) % _WX_DEMO_SEQ.length;
+  renderAdmSplashWeatherHero_();
+}
+
+function renderAdmSplashWeatherHero_() {
+  const box = document.getElementById('splash-weather-hero');
+  if (!box) return;
+  const fac = getFactoryPosV102_();
+  const demoKey = (_wxDemoIdx >= 0 && _WX_DEMO_SEQ[_wxDemoIdx] !== 'real') ? _WX_DEMO_SEQ[_wxDemoIdx] : '';
+  if (!_admWeather && !demoKey) {
+    startSplashWxCanvas_('cloudy');
+    box.innerHTML = `<div style="font-size:13px;font-weight:800;color:#E0F2FE;text-align:center;padding:8px 0;">🌤️ ${esc(fac.name)} 실시간 날씨 불러오는 중...</div>`;
+    return;
+  }
+  const realSt = _admWeather ? classifyAdmWeather_(_admWeather.code, _admWeather.temp) : { key:'cloudy', label:'구름 · 흐림', tip:'오늘도 안전하고 순조로운 하루 되세요!' };
+  const demoMap = {
+    rain:   { key:'rain',   label:'비 내림 (미리보기)',   tip:'우산 챙기시고 빗길 출퇴근 안전 유의하세요!', temp:14 },
+    snow:   { key:'snow',   label:'눈 내림 (미리보기)',   tip:'눈길 출퇴근 미끄럼 주의! 현장 안전 확인하세요.', temp:-2 },
+    sunny:  { key:'sunny',  label:'맑음 (미리보기)',      tip:'화창한 날씨! 현장 안전 점검과 함께 힘찬 하루 되세요!', temp:21 },
+    night:  { key:'night',  label:'맑은 밤 (미리보기)',   tip:'수고한 저녁, 안전하게 귀가하세요!', temp:9 },
+    hot:    { key:'hot',    label:'폭염 주의 (미리보기)', tip:'폭염 주의! 현장 수분·휴식 시간을 꼭 챙겨 주세요.', temp:33 },
+    cloudy: { key:'cloudy', label:'구름 · 흐림 (미리보기)', tip:'오늘도 안전하고 순조로운 하루 되세요!', temp:17 },
+    cold:   { key:'cold',   label:'영하 한파 (미리보기)', tip:'영하권 추위! 동파 및 미끄럼 사고에 유의하세요.', temp:-6 }
+  };
+  const st = demoKey ? demoMap[demoKey] : realSt;
+  const dispTemp = demoKey ? st.temp : Math.round(_admWeather.temp);
+  const w = _admWeather || {};
+  const metaBits = [];
+  if (!demoKey) {
+    if (typeof w.tMin === 'number' && typeof w.tMax === 'number') metaBits.push(`최저 ${Math.round(w.tMin)}° / 최고 ${Math.round(w.tMax)}°`);
+    if (typeof w.feels === 'number') metaBits.push(`체감 ${Math.round(w.feels)}°`);
+    if (typeof w.pop === 'number') metaBits.push(`강수 ${Math.round(w.pop)}%`);
+    if (typeof w.hum === 'number') metaBits.push(`습도 ${Math.round(w.hum)}%`);
+  } else {
+    metaBits.push('날씨 배경 효과 미리보기 중 · 다시 누르면 다음 효과');
+  }
+  startSplashWxCanvas_(st.key);
+  box.innerHTML = `
+    <div class="swx-top-row">
+      <span class="swx-loc-pill">📍 파주시 파평면 · 태림에프웰</span>
+      <button type="button" class="swx-demo-btn tap tap-light" onclick="event.stopPropagation(); cycleAdmSplashWxDemo_();">${demoKey ? '✨ 다음 효과' : '✨ 효과 보기'}</button>
+    </div>
+    <div class="swx-main">
+      <div class="swx-ic">${getAdmWeatherSvgV102_(st.key)}</div>
+      <div style="min-width:0; flex:1;">
+        <div class="swx-temp-wrap">
+          <span class="swx-temp">${dispTemp}°C</span>
+          <span class="swx-cond">${esc(st.label)}</span>
         </div>
-        <div class="sw-tip">${esc(st.tip)}</div>
+        ${metaBits.length ? `<div class="swx-metrics">${metaBits.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : ''}
       </div>
     </div>
+    <div class="swx-tip-line">${esc(st.tip)}</div>
   `;
 }
+
+function buildAdmSplashWeatherHtml_() { return ''; }
 
 function renderAdmHelperWeatherSlot_() {
   const slot = document.getElementById('adm-hlp-weather-slot');
@@ -26864,7 +27674,7 @@ function renderAdmHelperWeatherSlot_() {
   if (!_admWeather) { slot.innerHTML = `<span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">🌤️ 날씨 불러오는 중...</span>`; return; }
   const st = classifyAdmWeather_(_admWeather.code, _admWeather.temp);
   slot.innerHTML = `
-    <div style="width:38px;height:38px;flex-shrink:0;">${WEATHER_SVG_V10_[st.key]}</div>
+    <div style="width:38px;height:38px;flex-shrink:0;">${getAdmWeatherSvgV102_(st.key)}</div>
     <div style="min-width:0;">
       <div style="font-size:14.5px;font-weight:900;color:var(--ink);">${Math.round(_admWeather.temp)}°C · <span style="color:var(--primary);">${esc(st.label)}</span></div>
       <div style="font-size:11.5px;font-weight:700;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(st.tip)}</div>
@@ -26877,16 +27687,29 @@ async function fetchAdmFactoryWeather_(force) {
     renderAdmHelperWeatherSlot_();
     return;
   }
-  const pos = getAdmFactoryLoc_();
+  const pos = getFactoryPosV102_();
   try {
-    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lng}&current=temperature_2m,weather_code&timezone=Asia%2FSeoul`);
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lng}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1`;
+    const res = await fetch(url);
     const js = await res.json();
     if (js && js.current && typeof js.current.temperature_2m === 'number') {
-      _admWeather = { temp: js.current.temperature_2m, code: Number(js.current.weather_code || 0), ts: Date.now() };
+      const c = js.current, d = js.daily || {};
+      _admWeather = {
+        temp: c.temperature_2m,
+        feels: typeof c.apparent_temperature === 'number' ? c.apparent_temperature : c.temperature_2m,
+        hum: typeof c.relative_humidity_2m === 'number' ? c.relative_humidity_2m : null,
+        wind: typeof c.wind_speed_10m === 'number' ? c.wind_speed_10m : null,
+        isDay: typeof c.is_day === 'number' ? c.is_day : 1,
+        tMax: Array.isArray(d.temperature_2m_max) ? d.temperature_2m_max[0] : null,
+        tMin: Array.isArray(d.temperature_2m_min) ? d.temperature_2m_min[0] : null,
+        pop: Array.isArray(d.precipitation_probability_max) ? d.precipitation_probability_max[0] : null,
+        code: Number(c.weather_code || 0),
+        ts: Date.now()
+      };
       try { localStorage.setItem(KEY_WEATHER_CACHE_ADM, JSON.stringify(_admWeather)); } catch (e) {}
-      if (typeof updateAdmSplashBubble_ === 'function') updateAdmSplashBubble_();
+      renderAdmSplashWeatherHero_();
       renderAdmHelperWeatherSlot_();
-      if (force) showToast('공장 주변 최신 날씨로 갱신되었습니다.');
+      if (force) showToast('파주시 파평면(태림에프웰) 최신 날씨로 갱신되었습니다.');
     }
   } catch (e) {}
 }
@@ -27030,28 +27853,63 @@ function renderAdmFxRows_() {
   }).join('');
 }
 
+let _admNbLfMap = null;
+let _admNbLfLayer = null;
+let _admNbLocSource = 'DEFAULT';
+
 function ensureAdmKakaoSdk_() {
   if (window.kakao && window.kakao.maps && window.kakao.maps.services) return Promise.resolve(true);
   if (_admKakaoSdkPromise) return _admKakaoSdkPromise;
   const key = String((app.data && app.data.config && app.data.config.kakaoJsKey) || DEFAULT_KAKAO_JS_KEY).trim();
   if (!key) return Promise.resolve(false);
   _admKakaoSdkPromise = new Promise(resolve => {
+    let done = false;
+    const fin = ok => { if (done) return; done = true; if (!ok) _admKakaoSdkPromise = null; resolve(ok); };
+    const timer = setTimeout(() => fin(false), 3200);
     const s = document.createElement('script');
     s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&libraries=services&autoload=false`;
-    s.onload = () => { if (window.kakao && window.kakao.maps) window.kakao.maps.load(() => resolve(true)); else resolve(false); };
-    s.onerror = () => { _admKakaoSdkPromise = null; resolve(false); };
+    s.onload = () => {
+      try {
+        if (window.kakao && window.kakao.maps && window.kakao.maps.load) {
+          window.kakao.maps.load(() => { clearTimeout(timer); fin(Boolean(window.kakao && window.kakao.maps && window.kakao.maps.services)); });
+        } else { clearTimeout(timer); fin(false); }
+      } catch (e) { clearTimeout(timer); fin(false); }
+    };
+    s.onerror = () => { clearTimeout(timer); fin(false); };
     document.head.appendChild(s);
   });
   return _admKakaoSdkPromise;
+}
+
+function setAdmNbLocBtns_(src) {
+  const bf = document.getElementById('adm-nb-btn-fac');
+  const bg = document.getElementById('adm-nb-btn-gps');
+  if (bf) bf.className = (src === 'GPS') ? 'btn btn-soft btn-xs tap' : 'btn btn-primary btn-xs tap tap-light';
+  if (bg) bg.className = (src === 'GPS') ? 'btn btn-primary btn-xs tap tap-light' : 'btn btn-soft btn-xs tap';
+}
+
+async function useAdmFactoryNearbyPos_() {
+  const st = document.getElementById('adm-nb-loc');
+  const fac = getFactoryPosV102_();
+  _admNbPos = { lat: fac.lat, lng: fac.lng };
+  _admNbLocSource = 'DEFAULT';
+  setAdmNbLocBtns_('DEFAULT');
+  if (st) st.innerHTML = `🏭 <b>${esc(fac.name)}</b> · <span style="color:var(--ink-3);">${esc(fac.address || DEFAULT_FACTORY_ADDR_V102)}</span>`;
+  searchAdmNearby_(_admNbCat);
+  const exact = await resolveFactoryGeoV102_();
+  if (exact && _admNbLocSource === 'DEFAULT' && (Math.abs(exact.lat - _admNbPos.lat) > 0.0005 || Math.abs(exact.lng - _admNbPos.lng) > 0.0005)) {
+    _admNbPos = { lat: exact.lat, lng: exact.lng };
+    searchAdmNearby_(_admNbCat);
+  }
 }
 
 function openAdmNearbyModal_() {
   renderAdmNbCats_();
   openModal('modal-adm-nearby');
   setTimeout(() => {
-    if (!_admNbPos) locateAdmNearby_(false);
+    if (!_admNbPos || _admNbLocSource !== 'GPS') useAdmFactoryNearbyPos_();
     else searchAdmNearby_(_admNbCat);
-  }, 180);
+  }, 160);
 }
 
 function renderAdmNbCats_() {
@@ -27062,99 +27920,182 @@ function renderAdmNbCats_() {
 
 function locateAdmNearby_(force) {
   const st = document.getElementById('adm-nb-loc');
-  const fac = getAdmFactoryLoc_();
-  const useDef = () => {
-    _admNbPos = { lat: fac.lat, lng: fac.lng };
-    if (st) st.innerHTML = `🏭 기준 위치: <b>${esc(fac.name)}</b>`;
-    searchAdmNearby_(_admNbCat);
-  };
-  if (!navigator.geolocation) { useDef(); return; }
-  if (st) st.textContent = '📡 위치 확인 중...';
+  if (!navigator.geolocation) {
+    showToast('GPS를 지원하지 않아 태림에프웰(파평면) 기준으로 표시합니다.');
+    useAdmFactoryNearbyPos_();
+    return;
+  }
+  if (st) st.textContent = '📡 현재 내 위치 확인 중...';
   navigator.geolocation.getCurrentPosition(
     p => {
       _admNbPos = { lat: p.coords.latitude, lng: p.coords.longitude };
+      _admNbLocSource = 'GPS';
+      setAdmNbLocBtns_('GPS');
       if (st) st.innerHTML = `<span style="color:var(--green);">📍 현재 내 위치 기준 검색 중</span>`;
       if (force) showToast('현재 위치로 갱신되었습니다.');
       searchAdmNearby_(_admNbCat);
     },
-    useDef,
+    () => {
+      showToast('위치 권한이 꺼져 있어 태림에프웰(파평면) 기준으로 표시합니다.');
+      useAdmFactoryNearbyPos_();
+    },
     { enableHighAccuracy: true, timeout: 6000, maximumAge: force ? 0 : 120000 }
   );
+}
+
+function renderAdmNbListHtml_(items, cat) {
+  const listEl = document.getElementById('adm-nb-list');
+  if (!listEl) return;
+  const facQ = encodeURIComponent((_admNbLocSource === 'DEFAULT' ? '파주시 파평면 ' : '') + cat.kw);
+  const kUrl = `https://map.kakao.com/link/search/${facQ}`;
+  const nUrl = `https://map.naver.com/p/search/${facQ}`;
+  if (!items || !items.length) {
+    listEl.innerHTML = `<div style="text-align:center;padding:14px;font-size:13px;color:var(--ink-3);">검색 결과가 없습니다.<div style="display:flex;gap:6px;justify-content:center;margin-top:8px;"><a href="${kUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-xs" style="text-decoration:none;">🗺️ 카카오맵 검색 ↗</a><a href="${nUrl}" target="_blank" rel="noopener" class="btn btn-green btn-xs" style="text-decoration:none;">💚 네이버지도 ↗</a></div></div>`;
+    return;
+  }
+  const rows = items.map((p, i) => {
+    const dm = Number(p.distance || 0);
+    const ds = dm ? (dm >= 1000 ? `${(dm/1000).toFixed(1)}km` : `${dm}m`) : '';
+    const toUrl = `https://map.kakao.com/link/to/${encodeURIComponent(p.place_name)},${p.y},${p.x}`;
+    const nvUrl = `https://map.naver.com/p/search/${encodeURIComponent('파주 ' + p.place_name)}`;
+    return `
+      <div class="nb-place-row tap" onclick="focusAdmNbPlace_(${i})">
+        <div style="display:flex;align-items:flex-start;gap:8px;min-width:0;flex:1;">
+          <span class="nb-place-num">${i + 1}</span>
+          <div style="min-width:0;">
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink);">${esc(p.place_name)} ${ds ? `<span class="badge b-blue" style="font-size:10px;padding:1px 5px;">${ds}</span>` : ''}</div>
+            <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">${esc(p.road_address_name || p.address_name || '')}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:5px;flex-shrink:0;" onclick="event.stopPropagation()">
+          ${p.phone ? `<a class="nb-act-a nb-act-tel" href="tel:${esc(p.phone)}">📞 전화</a>` : ''}
+          <a class="nb-act-a nb-act-go" href="${toUrl}" target="_blank" rel="noopener">🧭 카카오</a>
+          <a class="nb-act-a nb-act-nv" href="${nvUrl}" target="_blank" rel="noopener">N 지도</a>
+        </div>
+      </div>
+    `;
+  }).join('');
+  listEl.innerHTML = rows + `<div style="display:flex;gap:6px;margin-top:4px;"><a href="${kUrl}" target="_blank" rel="noopener" class="btn btn-soft btn-xs tap" style="flex:1;text-decoration:none;">🗺️ 카카오맵 [${esc(cat.kw)}] 전체보기 ↗</a><a href="${nUrl}" target="_blank" rel="noopener" class="btn btn-ghost btn-xs tap" style="flex:1;text-decoration:none;">💚 네이버지도 ↗</a></div>`;
+}
+
+async function renderLeafletNearbyAdm_(cat) {
+  const mapEl = document.getElementById('adm-nb-map');
+  const okLf = await ensureLeafletV102_();
+  const lat = _admNbPos.lat, lng = _admNbPos.lng;
+  const fac = getFactoryPosV102_();
+  const centerLbl = _admNbLocSource === 'GPS' ? '📍 내 위치' : '🏭 태림에프웰';
+
+  const quickItems = getMergedFallbackPlacesV102_(lat, lng, cat.key, []);
+  _admNbPlaces = quickItems;
+  renderAdmNbListHtml_(quickItems, cat);
+
+  const paintLf = (items) => {
+    if (!okLf || !window.L || !mapEl) return;
+    if (_admNbMap) _admNbMap = null;
+    if (!_admNbLfMap) {
+      mapEl.innerHTML = '';
+      _admNbLfMap = L.map(mapEl, { zoomControl: true, attributionControl: false }).setView([lat, lng], 13);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(_admNbLfMap);
+      _admNbLfLayer = L.layerGroup().addTo(_admNbLfMap);
+    } else {
+      _admNbLfMap.invalidateSize();
+      _admNbLfLayer.clearLayers();
+    }
+    const pts = [[lat, lng]];
+    const meIcon = L.divIcon({ className: '', html: `<div class="lf-me-pin">${centerLbl}</div>`, iconSize: [96, 26], iconAnchor: [48, 13] });
+    L.marker([lat, lng], { icon: meIcon, zIndexOffset: 500 }).addTo(_admNbLfLayer)
+      .bindPopup(`<b>${esc(_admNbLocSource === 'GPS' ? '현재 내 위치' : fac.name)}</b><br><span style="font-size:11px;">${esc(_admNbLocSource === 'GPS' ? '' : DEFAULT_FACTORY_ADDR_V102)}</span>`);
+    _admNbMarkers = [];
+    items.forEach((p, i) => {
+      const py = Number(p.y), px = Number(p.x);
+      if (!py || !px) return;
+      pts.push([py, px]);
+      const nIcon = L.divIcon({ className: '', html: `<div class="lf-num-pin">${i + 1}</div>`, iconSize: [24, 24], iconAnchor: [12, 12] });
+      const mk = L.marker([py, px], { icon: nIcon }).addTo(_admNbLfLayer)
+        .bindPopup(`<div style="font-size:12.5px;font-weight:800;">${i + 1}. ${esc(p.place_name)}</div><div style="font-size:11px;color:#475569;margin-top:2px;">${esc(p.road_address_name || '')}</div>`);
+      _admNbMarkers.push(mk);
+    });
+    if (pts.length > 1) _admNbLfMap.fitBounds(pts, { padding: [24, 24], maxZoom: 15 });
+    else _admNbLfMap.setView([lat, lng], 14);
+  };
+
+  paintLf(quickItems);
+  const live = await queryOverpassNearbyV102_(lat, lng, cat.key);
+  if (live && live.length && _admNbCat === cat.key) {
+    const merged = getMergedFallbackPlacesV102_(lat, lng, cat.key, live);
+    _admNbPlaces = merged;
+    renderAdmNbListHtml_(merged, cat);
+    paintLf(merged);
+  }
 }
 
 async function searchAdmNearby_(catKey) {
   const cat = ADM_NB_CATS_.find(c => c.key === catKey) || ADM_NB_CATS_[0];
   const mapEl = document.getElementById('adm-nb-map');
   const listEl = document.getElementById('adm-nb-list');
-  if (!_admNbPos) { const f = getAdmFactoryLoc_(); _admNbPos = { lat: f.lat, lng: f.lng }; }
-  if (listEl) listEl.innerHTML = `<div style="text-align:center;padding:18px;font-size:13px;color:var(--ink-3);">주변 ${cat.lbl} 검색 중...</div>`;
-  const ok = await ensureAdmKakaoSdk_();
-  if (!ok || !window.kakao || !window.kakao.maps || !window.kakao.maps.services) {
-    const qUrl = `https://map.kakao.com/link/search/${encodeURIComponent(cat.kw)}`;
-    if (mapEl) mapEl.innerHTML = `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;"><a href="${qUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="text-decoration:none;">🗺️ 카카오맵에서 [${cat.kw}] 검색 ↗</a></div>`;
-    if (listEl) listEl.innerHTML = '';
+  if (!_admNbPos) { const f = getFactoryPosV102_(); _admNbPos = { lat: f.lat, lng: f.lng }; }
+  if (listEl) listEl.innerHTML = `<div style="text-align:center;padding:16px;font-size:13px;color:var(--ink-3);">주변 ${cat.lbl} 검색 중...</div>`;
+
+  const okKakao = await ensureAdmKakaoSdk_();
+  if (!okKakao || !window.kakao || !window.kakao.maps || !window.kakao.maps.services) {
+    await renderLeafletNearbyAdm_(cat);
     return;
   }
+
+  if (_admNbLfMap) { try { _admNbLfMap.remove(); } catch (e) {} _admNbLfMap = null; _admNbLfLayer = null; }
   const center = new kakao.maps.LatLng(_admNbPos.lat, _admNbPos.lng);
   if (!_admNbMap) {
     mapEl.innerHTML = '';
-    _admNbMap = new kakao.maps.Map(mapEl, { center, level: 5 });
+    _admNbMap = new kakao.maps.Map(mapEl, { center, level: 6 });
     _admNbInfoWin = new kakao.maps.InfoWindow({ zIndex: 5 });
   } else {
     _admNbMap.relayout();
     _admNbMap.setCenter(center);
   }
-  _admNbMarkers.forEach(m => m.setMap(null));
+  _admNbMarkers.forEach(m => { try { m.setMap(null); } catch (e) {} });
   _admNbMarkers = [new kakao.maps.Marker({ position: center, map: _admNbMap })];
   if (_admNbInfoWin) _admNbInfoWin.close();
   const ps = new kakao.maps.services.Places();
-  ps.keywordSearch(cat.kw, (data, status) => {
-    if (status !== kakao.maps.services.Status.OK || !data || !data.length) {
-      _admNbPlaces = [];
-      if (listEl) listEl.innerHTML = `<div style="text-align:center;padding:16px;font-size:13px;color:var(--ink-3);">반경 5km 내 검색 결과가 없습니다.</div>`;
-      return;
-    }
-    const items = data.slice(0, 10);
-    _admNbPlaces = items;
-    const bounds = new kakao.maps.LatLngBounds();
-    bounds.extend(center);
-    items.forEach((p, i) => {
-      const pos = new kakao.maps.LatLng(Number(p.y), Number(p.x));
-      bounds.extend(pos);
-      const mk = new kakao.maps.Marker({ position: pos, map: _admNbMap });
-      kakao.maps.event.addListener(mk, 'click', () => focusAdmNbPlace_(i));
-      _admNbMarkers.push(mk);
-    });
-    _admNbMap.setBounds(bounds);
-    if (listEl) {
-      listEl.innerHTML = items.map((p, i) => {
-        const dm = Number(p.distance || 0);
-        const ds = dm ? (dm >= 1000 ? `${(dm/1000).toFixed(1)}km` : `${dm}m`) : '';
-        const toUrl = `https://map.kakao.com/link/to/${encodeURIComponent(p.place_name)},${p.y},${p.x}`;
-        return `
-          <div class="nb-place-row tap" onclick="focusAdmNbPlace_(${i})">
-            <div style="display:flex;align-items:flex-start;gap:8px;min-width:0;flex:1;">
-              <span class="nb-place-num">${i + 1}</span>
-              <div style="min-width:0;">
-                <div style="font-size:13.5px;font-weight:800;color:var(--ink);">${esc(p.place_name)} ${ds ? `<span class="badge b-blue" style="font-size:10px;padding:1px 5px;">${ds}</span>` : ''}</div>
-                <div style="font-size:11.5px;color:var(--ink-3);">${esc(p.road_address_name || p.address_name || '')}</div>
-              </div>
-            </div>
-            <div style="display:flex;gap:5px;flex-shrink:0;" onclick="event.stopPropagation()">
-              ${p.phone ? `<a class="nb-act-a nb-act-tel" href="tel:${esc(p.phone)}">📞 전화</a>` : ''}
-              <a class="nb-act-a nb-act-go" href="${toUrl}" target="_blank" rel="noopener">🧭 길찾기</a>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-  }, { location: center, radius: 5000, sort: kakao.maps.services.SortBy.DISTANCE });
+  const runAdmSearch = (kw, radius) => {
+    ps.keywordSearch(kw, (data, status) => {
+      if (status !== kakao.maps.services.Status.OK || !data || !data.length) {
+        if (radius < 15000) { runAdmSearch(kw, 15000); return; }
+        const fb = getMergedFallbackPlacesV102_(_admNbPos.lat, _admNbPos.lng, cat.key, []);
+        _admNbPlaces = fb;
+        renderAdmNbListHtml_(fb, cat);
+        return;
+      }
+      const items = data.slice(0, 10);
+      _admNbPlaces = items;
+      const bounds = new kakao.maps.LatLngBounds();
+      bounds.extend(center);
+      items.forEach((p, i) => {
+        const pos = new kakao.maps.LatLng(Number(p.y), Number(p.x));
+        bounds.extend(pos);
+        const mk = new kakao.maps.Marker({ position: pos, map: _admNbMap });
+        kakao.maps.event.addListener(mk, 'click', () => focusAdmNbPlace_(i));
+        _admNbMarkers.push(mk);
+      });
+      _admNbMap.setBounds(bounds);
+      renderAdmNbListHtml_(items, cat);
+    }, { location: center, radius, sort: kakao.maps.services.SortBy.DISTANCE });
+  };
+  runAdmSearch(cat.kw, 6000);
 }
 
 function focusAdmNbPlace_(i) {
   const p = _admNbPlaces[i];
-  if (!p || !_admNbMap || !_admNbInfoWin) return;
-  _admNbMap.panTo(new kakao.maps.LatLng(Number(p.y), Number(p.x)));
+  if (!p) return;
+  if (_admNbLfMap) {
+    const py = Number(p.y), px = Number(p.x);
+    if (py && px) _admNbLfMap.setView([py, px], 15, { animate: true });
+    const mk = _admNbMarkers[i];
+    if (mk && mk.openPopup) mk.openPopup();
+    return;
+  }
+  if (!_admNbMap || !_admNbInfoWin) return;
+  const pos = new kakao.maps.LatLng(Number(p.y), Number(p.x));
+  _admNbMap.panTo(pos);
   const mk = _admNbMarkers[i + 1];
   _admNbInfoWin.setContent(`<div style="padding:6px 10px;font-size:12px;font-weight:800;color:#0F172A;white-space:nowrap;">${i + 1}. ${esc(p.place_name)}</div>`);
   if (mk) _admNbInfoWin.open(_admNbMap, mk);
@@ -27200,9 +28141,10 @@ function fillMyLocationToFactorySettings_() {
 function saveKakaoMapSettings_() {
   const kakaoJsKey = (document.getElementById('set-kakao-key')?.value || '').trim() || DEFAULT_KAKAO_JS_KEY;
   const factoryLoc = {
-    name: (document.getElementById('set-fac-name')?.value || '').trim() || '태림에프웰 공장',
-    lat: Number(document.getElementById('set-fac-lat')?.value || 37.7599),
-    lng: Number(document.getElementById('set-fac-lng')?.value || 126.7802)
+    name: (document.getElementById('set-fac-name')?.value || '').trim() || DEFAULT_FACTORY_COORDS_V102.name,
+    address: DEFAULT_FACTORY_ADDR_V102,
+    lat: Number(document.getElementById('set-fac-lat')?.value || DEFAULT_FACTORY_COORDS_V102.lat),
+    lng: Number(document.getElementById('set-fac-lng')?.value || DEFAULT_FACTORY_COORDS_V102.lng)
   };
   Object.assign(app.data.config, { kakaoJsKey, factoryLoc });
   postToServer({ action: 'SAVE_CONFIG', config: { kakaoJsKey, factoryLoc } });
@@ -27218,10 +28160,11 @@ try {
     if (co) co.style.display = 'block';
   }
 } catch (e) {}
-setTimeout(() => { fetchAdmFactoryWeather_(false); }, 120);
+try { renderAdmSplashWeatherHero_(); } catch (e) {}
+setTimeout(() => { fetchAdmFactoryWeather_(false); }, 80);
 
 </script>
 </body>
 </html>
 
-<!-- taerim-hr-export-v10.1-helper-weather-fx-hrtel -->
+<!-- taerim-hr-export-v10.2-weather-wallpaper-papyeong-map -->
