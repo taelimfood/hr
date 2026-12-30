@@ -6585,6 +6585,66 @@
   .nb-act-nv { background: #DCFCE7; color: #15803D; }
   .nb-loc-btn-row { display: flex; gap: 5px; align-items: center; }
 
+  /* ==================== v10.3: 5 NEW WEATHER WALLPAPERS (12 TOTAL) + LIFE LOUNGE ENTRY ==================== */
+  .app-splash.wx-storm {
+    background: linear-gradient(170deg, #0F172A 0%, #1E1B4B 46%, #1E293B 100%) !important;
+  }
+  .app-splash.wx-fog {
+    background: linear-gradient(170deg, #475569 0%, #64748B 48%, #94A3B8 100%) !important;
+  }
+  .app-splash.wx-sunset {
+    background: linear-gradient(168deg, #3B1D5A 0%, #BE185D 36%, #EA580C 72%, #F59E0B 100%) !important;
+  }
+  .app-splash.wx-breeze {
+    background: linear-gradient(165deg, #0369A1 0%, #0EA5E9 48%, #34D399 100%) !important;
+  }
+  .app-splash.wx-rainbow {
+    background: linear-gradient(165deg, #0284C7 0%, #38BDF8 50%, #A5F3FC 100%) !important;
+  }
+  .meal-life-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: -8px;
+    margin-bottom: 13px;
+    padding: 9px 13px;
+    border-radius: 0 0 18px 18px;
+    background: linear-gradient(135deg, #FFF1F2 0%, #FEF3C7 100%);
+    border: 1.5px solid #FBCFE8;
+    border-top: none;
+    text-decoration: none;
+    color: #9F1239;
+    font-size: 12.5px;
+    font-weight: 800;
+    box-shadow: 0 6px 16px -8px rgba(225, 29, 72, 0.22);
+    transition: transform 0.16s var(--spring), filter 0.15s;
+  }
+  .meal-life-strip:hover { filter: brightness(0.98); transform: translateY(-1px); }
+  .meal-life-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #E11D48;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 900;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .meal-home-card.has-life-strip {
+    border-bottom-left-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
+    margin-bottom: 8px !important;
+  }
+  body.dark-mode .meal-life-strip {
+    background: linear-gradient(135deg, #3B1222 0%, #2D2010 100%);
+    border-color: rgba(251, 113, 133, 0.42);
+    color: #FECDD3;
+  }
+
 </style>
 
 </head>
@@ -6663,6 +6723,7 @@
     <button type="button" class="dr-item" data-dr="view-notices" onclick="drawerSub('view-notices')"><i data-lucide="megaphone"></i><span data-i18n="noticeTitle">공지사항</span><span class="dr-badge" id="dr-noti-cnt">0</span></button>
     <button type="button" class="dr-item" data-dr="view-training" onclick="drawerSub('view-training')"><i data-lucide="graduation-cap"></i><span data-i18n="qTraining">안전 교육</span><span class="dr-badge" id="dr-tr-cnt" style="display:none;">0</span></button>
     <button type="button" class="dr-item" data-dr="meal-modal" onclick="toggleDrawer(false); openMealsModal();"><i data-lucide="utensils"></i><span data-i18n="qMeals">주간 식단표</span></button>
+    <a class="dr-item" data-dr="life-lounge" href="life.html#vote" onclick="toggleDrawer(false);" style="text-decoration:none;"><i data-lucide="heart-handshake"></i><span>복지 라운지 · 특식 투표</span><span class="dr-badge" style="background:#E11D48;">투표</span></a>
     <button type="button" class="dr-item" data-dr="helper-modal" onclick="toggleDrawer(false); openHelperHub_();"><i data-lucide="sparkles"></i><span id="dr-nearby-lbl">생활 도우미 (날씨·환율·병원)</span></button>
     <button type="button" class="dr-item" data-dr="view-suggestion" onclick="drawerSub('view-suggestion')"><i data-lucide="message-circle"></i><span data-i18n="qSuggestion">익명 건의</span></button>
   </nav>
@@ -8039,6 +8100,10 @@
       </button>
     </div>
 
+    <a href="life.html#vote" onclick="closeModal('modal-helper-hub');" class="tap" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 14px; border-radius:14px; background:linear-gradient(135deg,#FFF1F2 0%,#FEF3C7 100%); border:1.5px solid #FDA4AF; color:#9F1239; text-decoration:none; font-size:13px; font-weight:900; margin-bottom:12px;">
+      <span>✨ 태림 복지 라운지 · 특식 투표 · OX 퀴즈</span>
+      <span style="background:#E11D48; color:#fff; padding:3px 10px; border-radius:999px; font-size:11px;">열기 →</span>
+    </a>
     <div style="font-size:11.5px; font-weight:800; color:var(--ink-3); margin-bottom:6px;" id="hlp-lang-title">🗣️ 8개국어 빠른 변경</div>
     <div class="hlp-lang-grid" id="hlp-lang-grid"></div>
 
@@ -15608,6 +15673,20 @@ function getMealUiText_() {
   };
 }
 
+function getLifeStripText_() {
+  const m = {
+    ko: { msg: '🗳️ 이달의 특식 투표 · 오늘 점심 1초 리뷰 · OX 퀴즈', cta: '라운지 →', modalBtn: '🗳️ 특식 투표 · 희망 메뉴 추천 (복지 라운지) →' },
+    vi: { msg: '🗳️ Bình chọn món đặc biệt · Đánh giá bữa trưa · Lounge', cta: 'Tham gia →', modalBtn: '🗳️ Bình chọn món đặc biệt & Đề xuất món →' },
+    th: { msg: '🗳️ โหวตเมนูพิเศษ · รีวิวมื้อเที่ยง · แทริมเลานจ์', cta: 'เข้าร่วม →', modalBtn: '🗳️ โหวตเมนูพิเศษ · เสนอเมนูที่อยากทาน →' },
+    ne: { msg: '🗳️ विशेष खाना भोटिङ · दिउँसोको खाना समीक्षा · लाउन्ज', cta: 'भोट दिनुहोस् →', modalBtn: '🗳️ विशेष खाना भोटिङ · खाना सुझाव →' },
+    my: { msg: '🗳️ အထူးဟင်းမဲပေး · နေ့လယ်စာအကဲဖြတ် · နားနေခန်း', cta: 'ပါဝင်မည် →', modalBtn: '🗳️ အထူးဟင်းမဲပေး · ဟင်းအကြံပြုရန် →' },
+    ru: { msg: '🗳️ Голосование за спецменю · Оценка обеда · Лаунж', cta: 'Участвовать →', modalBtn: '🗳️ Голосование за спецменю · Предложить блюдо →' },
+    kk: { msg: '🗳️ Арнайы мәзірге дауыс беру · Түскі ас · Лаунж', cta: 'Қатысу →', modalBtn: '🗳️ Арнайы мәзірге дауыс беру · Ұсыну →' },
+    en: { msg: '🗳️ Special Meal Vote · 1-Tap Lunch Review · OX Quiz', cta: 'Join →', modalBtn: '🗳️ Vote Special Meal & Suggest Menu (Lounge) →' }
+  };
+  return m[app.lang] || m.ko;
+}
+
 function renderHomeMealCard_() {
   const wrap = document.getElementById('home-meal-wrap');
   if (!wrap) return;
@@ -15651,7 +15730,7 @@ function renderHomeMealCard_() {
   const badgeHtml = badges.slice(0, 3).map(b => `<span class="meal-diet-pill ${b.cls}">${esc(b.txt)}</span>`).join('');
 
   wrap.innerHTML = `
-    <button type="button" class="meal-home-card tap" onclick="openMealsModal()">
+    <button type="button" class="meal-home-card has-life-strip tap" onclick="openMealsModal()">
       <img class="meal-home-mascot" src="${HR_INNER_CHARS.meal}" alt="구내식당 식단 안내">
       <div class="meal-home-body">
         <div class="meal-home-top">
@@ -15662,6 +15741,10 @@ function renderHomeMealCard_() {
       </div>
       <span class="meal-home-cta"><span>${esc(mt.weeklyBtn)}</span><i data-lucide="chevron-right"></i></span>
     </button>
+    <a href="life.html#vote" class="meal-life-strip tap">
+      <span>${esc(getLifeStripText_().msg)}</span>
+      <span class="meal-life-pill">${esc(getLifeStripText_().cta)}</span>
+    </a>
   `;
   if (window.lucide) lucide.createIcons();
 }
@@ -15759,6 +15842,7 @@ function renderMealsModalBody_() {
         <div style="min-width:0; flex:1;">
           <div class="mm-mascot-title">${esc(L('mealPopTitle'))}</div>
           <div class="mm-mascot-sub">${esc(topHint)}</div>
+          <a href="life.html#vote" class="btn btn-sm tap tap-light" style="margin-top:7px; padding:6px 11px; font-size:12px; border-radius:999px; background:linear-gradient(135deg,#E11D48,#FB7185); color:#fff; text-decoration:none; display:inline-flex;">${esc(getLifeStripText_().modalBtn)}</a>
         </div>
       </div>
     `;
@@ -19164,18 +19248,137 @@ function toggleMiniTrVoice_() {
   try { _mtrRec.start(); } catch (e) { showToast('음성 입력을 시작할 수 없습니다.'); }
 }
 
+
+// ==================== v10.3: 2-TIER SMART MULTILINGUAL TTS (FIXES NEPALI / MYANMAR / KAZAKH / ETC.) ====================
+let _ttsAudioElV103 = null;
+let _ttsStopFlagV103 = false;
+try { if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch(e){} }; } } catch (e) {}
+
+function stopSmartTtsV103_() {
+  _ttsStopFlagV103 = true;
+  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+  if (_ttsAudioElV103) {
+    try { _ttsAudioElV103.pause(); _ttsAudioElV103.src = ''; } catch (e) {}
+  }
+}
+
+function splitTtsChunksV103_(text, maxLen) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+  if (clean.length <= maxLen) return [clean];
+  const parts = clean.split(/(?<=[.!?।。！？,\n])\s+/);
+  const out = [];
+  let cur = '';
+  for (const p of parts) {
+    if ((cur + ' ' + p).trim().length <= maxLen) {
+      cur = (cur ? cur + ' ' : '') + p;
+    } else {
+      if (cur) out.push(cur);
+      if (p.length <= maxLen) cur = p;
+      else {
+        for (let i = 0; i < p.length; i += maxLen) out.push(p.slice(i, i + maxLen));
+        cur = '';
+      }
+    }
+  }
+  if (cur) out.push(cur);
+  return out.filter(Boolean);
+}
+
+function findMatchingNativeVoiceV103_(langCode) {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return null;
+  const lc = String(langCode || '').toLowerCase().split('-')[0];
+  return voices.find(v => String(v.lang || '').toLowerCase().startsWith(lc)) || null;
+}
+
+function playGoogleTtsChunksV103_(chunks, tl, onDone, onFail) {
+  if (!chunks.length) { if (onDone) onDone(); return; }
+  if (!_ttsAudioElV103) {
+    _ttsAudioElV103 = document.createElement('audio');
+    _ttsAudioElV103.setAttribute('referrerpolicy', 'no-referrer');
+    _ttsAudioElV103.style.display = 'none';
+    document.body.appendChild(_ttsAudioElV103);
+  }
+  let idx = 0;
+  let mirror = 0;
+  const playNext = () => {
+    if (_ttsStopFlagV103) return;
+    if (idx >= chunks.length) { if (onDone) onDone(); return; }
+    const q = encodeURIComponent(chunks[idx]);
+    const url = mirror === 0
+      ? `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(tl)}&q=${q}`
+      : `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${encodeURIComponent(tl)}&q=${q}`;
+    _ttsAudioElV103.onended = () => { idx++; mirror = 0; playNext(); };
+    _ttsAudioElV103.onerror = () => {
+      if (_ttsStopFlagV103) return;
+      if (mirror === 0) { mirror = 1; playNext(); }
+      else if (onFail) onFail();
+    };
+    _ttsAudioElV103.src = url;
+    const pr = _ttsAudioElV103.play();
+    if (pr && typeof pr.catch === 'function') {
+      pr.catch(() => {
+        if (_ttsStopFlagV103) return;
+        if (mirror === 0) { mirror = 1; playNext(); }
+        else if (onFail) onFail();
+      });
+    }
+  };
+  playNext();
+}
+
+function playSmartTtsV103_(text, langCode, speechTag) {
+  const txt = String(text || '').trim();
+  if (!txt) return;
+  stopSmartTtsV103_();
+  _ttsStopFlagV103 = false;
+  const lc = String(langCode || 'en').toLowerCase();
+  const chunks = splitTtsChunksV103_(txt, 150);
+
+  const tryNativeExact = () => {
+    if (!('speechSynthesis' in window)) return false;
+    const voice = findMatchingNativeVoiceV103_(lc);
+    if (!voice) return false;
+    try {
+      const u = new SpeechSynthesisUtterance(txt);
+      u.voice = voice;
+      u.lang = voice.lang || speechTag || lc;
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  };
+
+  if (lc === 'ko' || lc === 'en') {
+    if (tryNativeExact()) return;
+    playGoogleTtsChunksV103_(chunks, lc, null, () => {
+      showToast('음성 재생에 실패했습니다. 기기 음량을 확인해 주세요.');
+    });
+    return;
+  }
+
+  // For Nepali, Myanmar, Kazakh, Thai, Vietnamese, Russian:
+  // Stream authentic Google TTS audio FIRST so browser never falls back to Korean voice and skips non-Latin scripts!
+  showToast('🔊 현지 발음 음성 재생 중...');
+  playGoogleTtsChunksV103_(chunks, lc, null, () => {
+    if (tryNativeExact()) return;
+    if (lc === 'kk') {
+      playGoogleTtsChunksV103_(chunks, 'ru', null, () => {
+        showToast('이 기기에서 해당 언어 음성이 제한됩니다. 우측 상단 [파파고 열기 ↗]를 이용해 주세요.');
+      });
+      return;
+    }
+    showToast('브라우저 음성 지원이 제한된 언어입니다. 우측 상단 [파파고 열기 ↗]로 들어보세요.');
+  });
+}
+
 function speakMiniTrOut_() {
   if (!_mtrLastTranslated) return;
-  if (!('speechSynthesis' in window)) { showToast('음성 출력을 지원하지 않는 기기입니다.'); return; }
-  try {
-    window.speechSynthesis.cancel();
-    const tgt = document.getElementById('mtr-tgt-lang')?.value || 'en';
-    const langObj = MINI_TR_LANGS_.find(x => x.code === tgt);
-    const u = new SpeechSynthesisUtterance(_mtrLastTranslated);
-    u.lang = langObj ? langObj.speech : tgt;
-    u.rate = 0.94;
-    window.speechSynthesis.speak(u);
-  } catch (e) { showToast('음성 재생에 실패했습니다.'); }
+  const tgt = document.getElementById('mtr-tgt-lang')?.value || 'en';
+  const langObj = MINI_TR_LANGS_.find(x => x.code === tgt);
+  playSmartTtsV103_(_mtrLastTranslated, tgt, langObj ? langObj.speech : tgt);
 }
 
 function copyMiniTrOut_() {
@@ -20084,13 +20287,404 @@ function applySplashWeatherAmbient_(wKey) {
   layer.innerHTML = dots.join('');
 }
 
-function getWeatherSvgV102_(wKey) {
-  if (wKey === 'night') return WEATHER_SVG_NIGHT_V102_;
-  return WEATHER_SVG_V10_[wKey] || WEATHER_SVG_V10_.cloudy;
+
+// ==================== v10.3: 5 EXTRA WEATHER SVGS & 12-EFFECT FULL-SCREEN CANVAS ====================
+const WEATHER_SVG_EXTRA_V103_ = {
+  night:   `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="w-float" d="M29.5 11.5a12.5 12.5 0 1 0 9 19.8A11 11 0 0 1 29.5 11.5Z" fill="#FEF08A" stroke="#FACC15" stroke-width="1.5"/><circle class="w-pulse" cx="35" cy="12" r="1.8" fill="#FFFFFF"/><circle class="w-pulse" style="animation-delay:.5s" cx="14" cy="11" r="1.3" fill="#E0F2FE"/><circle class="w-pulse" style="animation-delay:1s" cx="39" cy="21" r="1.4" fill="#FEF08A"/></svg>`,
+  storm:   `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="w-float" d="M11 27h25a6 6 0 0 0 .8-11.9A8.4 8.4 0 0 0 19.5 13a6 6 0 0 0-8.5 14z" fill="#475569" stroke="#94A3B8" stroke-width="1.2"/><path class="w-pulse" d="M25 24l-5 10h5l-3 10 10-13h-5.5l3-7H25z" fill="#FACC15" stroke="#FEF08A" stroke-width="1"/></svg>`,
+  fog:     `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="w-float" d="M13 24h22a5.5 5.5 0 0 0 .6-10.9A7.5 7.5 0 0 0 20 11a5.5 5.5 0 0 0-7 13z" fill="#CBD5E1"/><line class="w-float" x1="10" y1="30" x2="38" y2="30" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/><line class="w-float" style="animation-delay:.5s" x1="14" y1="36" x2="35" y2="36" stroke="#CBD5E1" stroke-width="2.8" stroke-linecap="round"/><line class="w-float" style="animation-delay:1s" x1="12" y1="42" x2="32" y2="42" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  sunset:  `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M13 31a11 11 0 0 1 22 0" fill="#FB923C" stroke="#FEF08A" stroke-width="1.6"/><line x1="7" y1="32" x2="41" y2="32" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/><line class="w-float" x1="13" y1="38" x2="35" y2="38" stroke="#FDBA74" stroke-width="2.2" stroke-linecap="round"/><g class="w-pulse" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round"><line x1="24" y1="12" x2="24" y2="16"/><line x1="13" y1="17" x2="16" y2="20"/><line x1="35" y1="17" x2="32" y2="20"/></g></svg>`,
+  breeze:  `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="w-float" d="M8 19h22a4.5 4.5 0 1 0-4.5-4.5" stroke="#E0F2FE" stroke-width="2.8" stroke-linecap="round"/><path class="w-float" style="animation-delay:.35s" d="M6 27h28a4.5 4.5 0 1 1-4.5 4.5" stroke="#A7F3D0" stroke-width="2.8" stroke-linecap="round"/><path class="w-float" style="animation-delay:.7s" d="M12 35h13" stroke="#BAE6FD" stroke-width="2.6" stroke-linecap="round"/><circle class="w-pulse" cx="37" cy="15" r="2.6" fill="#FBCFE8"/></svg>`,
+  rainbow: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 34a16 16 0 0 1 32 0" stroke="#F87171" stroke-width="3.2" stroke-linecap="round"/><path d="M12 34a12 12 0 0 1 24 0" stroke="#FBBF24" stroke-width="3.2" stroke-linecap="round"/><path d="M16 34a8 8 0 0 1 16 0" stroke="#34D399" stroke-width="3.2" stroke-linecap="round"/><path d="M20 34a4 4 0 0 1 8 0" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/><circle class="w-pulse" cx="36" cy="13" r="3" fill="#FEF08A"/></svg>`
+};
+
+const _WX_DEMO_SEQ_V103 = ['rain', 'storm', 'snow', 'fog', 'sunny', 'sunset', 'night', 'breeze', 'rainbow', 'hot', 'cloudy', 'cold', 'real'];
+
+function getWeatherSvgV103_(wKey) {
+  if (WEATHER_SVG_EXTRA_V103_[wKey]) return WEATHER_SVG_EXTRA_V103_[wKey];
+  return (typeof WEATHER_SVG_V10_ !== 'undefined' && WEATHER_SVG_V10_[wKey]) || WEATHER_SVG_V10_.cloudy;
 }
 
+function getSmartWeatherOverrideV103_(baseSt, wObj, lang) {
+  if (!wObj) return baseSt;
+  const c = Number(wObj.code || 0);
+  const wind = Number(wObj.wind || 0);
+  const hr = new Date().getHours();
+  const ko = (lang === 'ko' || !lang);
+  if ([95, 96, 99].includes(c)) {
+    return { key: 'storm', cls: 'is-rain', label: ko ? '천둥 · 번개 폭우' : 'Thunderstorm', tip: ko ? '강한 비바람과 낙뢰 주의! 실내 안전을 확인하세요.' : 'Thunderstorm alert! Stay safe indoors.' };
+  }
+  if ([45, 48].includes(c)) {
+    return { key: 'fog', cls: 'is-cloud', label: ko ? '짙은 안개' : 'Dense Fog', tip: ko ? '파평면 일대 안개로 시야가 좁습니다. 출퇴근 서행 운전하세요!' : 'Low visibility due to fog. Drive carefully!' };
+  }
+  if (baseSt.key === 'sunny' && hr >= 17 && hr <= 19) {
+    return { key: 'sunset', cls: '', label: ko ? '노을 · 저녁 하늘' : 'Golden Sunset', tip: ko ? '오늘 하루도 고생 많으셨습니다! 안전하게 귀가하세요.' : 'Great work today! Have a safe evening.' };
+  }
+  if ((baseSt.key === 'sunny' || baseSt.key === 'cloudy') && wind >= 18) {
+    return { key: 'breeze', cls: '', label: ko ? '강한 바람' : 'Windy', tip: ko ? '바람이 강하게 붑니다. 현장 낙하물과 체온 유지에 유의하세요!' : 'Strong wind today! Stay safe outdoors.' };
+  }
+  return baseSt;
+}
+
+function startSplashWxCanvasV103_(wKey) {
+  const sp = document.getElementById('app-splash');
+  const cv = document.getElementById('splash-wx-canvas');
+  const frost = document.getElementById('splash-wx-frost');
+  if (!sp || !cv) return;
+  const validKeys = ['rain', 'storm', 'snow', 'fog', 'sunny', 'sunset', 'night', 'breeze', 'rainbow', 'hot', 'cloudy', 'cold'];
+  const key = validKeys.includes(wKey) ? wKey : 'cloudy';
+
+  validKeys.forEach(k => sp.classList.remove('wx-' + k));
+  sp.classList.add('wx-' + key);
+  if (frost) frost.classList.toggle('on', key === 'cold' || key === 'snow');
+
+  if (sp.classList.contains('hide') || sp.style.display === 'none') {
+    stopSplashWxCanvas_();
+    return;
+  }
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stopSplashWxCanvas_();
+    return;
+  }
+  if (_wxCanvasKey === key && _wxCanvasRaf) return;
+  stopSplashWxCanvas_();
+  _wxCanvasKey = key;
+
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  let W = 0, H = 0, dpr = 1;
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth || 390;
+    H = window.innerHeight || 800;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  let particles = [], glassDrops = [], clouds = [], stars = [], ribbons = [], shooting = null;
+  let bolt = null, flashAlpha = 0;
+
+  const mo = new Date().getMonth() + 1;
+  const petalCols = (mo >= 3 && mo <= 5) ? ['#FBCFE8', '#F9A8D4', '#FFFFFF', '#FCE7F3']
+    : (mo >= 9 && mo <= 11) ? ['#F97316', '#EF4444', '#FBBF24', '#FDBA74']
+    : ['#A7F3D0', '#6EE7B7', '#ECFDF5', '#FEF08A'];
+
+  if (key === 'rain' || key === 'storm') {
+    const cnt = key === 'storm' ? 92 : 56;
+    for (let i = 0; i < cnt; i++) {
+      particles.push({ x: rand(-60, W + 100), y: rand(-H, H), len: rand(16, key === 'storm' ? 38 : 30), spd: rand(key === 'storm' ? 16 : 11, key === 'storm' ? 25 : 18), op: rand(0.24, 0.62), w: rand(1, 2) });
+    }
+    for (let i = 0; i < (key === 'storm' ? 28 : 24); i++) {
+      glassDrops.push({ x: rand(16, W - 16), y: rand(-H * 0.6, H), r: rand(2.6, 6.4), spd: rand(0.5, 1.9), wob: rand(0, 6.28), trail: rand(24, 70) });
+    }
+  } else if (key === 'snow') {
+    for (let i = 0; i < 64; i++) {
+      const layer = i < 12 ? 2 : (i < 34 ? 1 : 0);
+      particles.push({
+        x: rand(0, W), y: rand(-H, H),
+        r: layer === 2 ? rand(4.5, 8.5) : (layer === 1 ? rand(2.4, 4.4) : rand(1.2, 2.3)),
+        vy: layer === 2 ? rand(1.2, 2.2) : (layer === 1 ? rand(0.7, 1.4) : rand(0.35, 0.8)),
+        vx: rand(-0.4, 0.4), ph: rand(0, 6.28),
+        op: layer === 2 ? rand(0.42, 0.68) : rand(0.55, 0.92)
+      });
+    }
+  } else if (key === 'fog') {
+    for (let i = 0; i < 14; i++) {
+      clouds.push({ x: rand(-240, W + 160), y: rand(0, H), rx: rand(170, 340), ry: rand(65, 130), vx: rand(0.2, 0.65) * (i % 2 ? 1 : -1), op: rand(0.14, 0.3) });
+    }
+  } else if (key === 'sunny' || key === 'hot' || key === 'rainbow') {
+    const cnt = key === 'hot' ? 32 : 24;
+    for (let i = 0; i < cnt; i++) {
+      particles.push({ x: rand(0, W), y: rand(0, H), r: rand(7, 30), vy: rand(-0.35, -0.08), vx: rand(-0.18, 0.18), ph: rand(0, 6.28), op: rand(0.07, 0.24) });
+    }
+  } else if (key === 'sunset') {
+    for (let i = 0; i < 8; i++) {
+      clouds.push({ x: rand(-180, W + 120), y: rand(H * 0.08, H * 0.62), rx: rand(120, 240), ry: rand(34, 68), vx: rand(0.18, 0.46), op: rand(0.14, 0.28) });
+    }
+    for (let i = 0; i < 24; i++) {
+      particles.push({ x: rand(0, W), y: rand(0, H), r: rand(2, 6), vy: rand(-0.25, -0.06), vx: rand(-0.1, 0.15), ph: rand(0, 6.28), op: rand(0.25, 0.65) });
+    }
+  } else if (key === 'night') {
+    for (let i = 0; i < 66; i++) {
+      stars.push({ x: rand(0, W), y: rand(0, H * 0.72), r: rand(0.8, 2.3), ph: rand(0, 6.28), spd: rand(0.02, 0.06) });
+    }
+  } else if (key === 'breeze') {
+    for (let i = 0; i < 7; i++) {
+      ribbons.push({ x: rand(-W * 0.4, W), y: rand(H * 0.08, H * 0.88), len: rand(130, 240), spd: rand(3.5, 6.8), amp: rand(10, 24), ph: rand(0, 6.28), op: rand(0.14, 0.34) });
+    }
+    for (let i = 0; i < 34; i++) {
+      particles.push({
+        x: rand(-40, W), y: rand(-20, H), rx: rand(4, 8), ry: rand(2.5, 5),
+        vx: rand(2.2, 5.0), vy: rand(0.5, 1.8), rot: rand(0, 6.28), vr: rand(-0.08, 0.08),
+        ph: rand(0, 6.28), col: petalCols[i % petalCols.length], op: rand(0.55, 0.92)
+      });
+    }
+  } else if (key === 'cloudy') {
+    for (let i = 0; i < 10; i++) {
+      clouds.push({ x: rand(-180, W + 120), y: rand(H * 0.04, H * 0.82), rx: rand(110, 230), ry: rand(42, 85), vx: rand(0.18, 0.55), op: rand(0.09, 0.22) });
+    }
+  } else if (key === 'cold') {
+    for (let i = 0; i < 44; i++) {
+      particles.push({ x: rand(0, W), y: rand(0, H), r: rand(1.4, 3.6), vx: rand(-0.35, 0.35), vy: rand(0.15, 0.6), ph: rand(0, 6.28), op: rand(0.35, 0.85), star: i % 3 === 0 });
+    }
+  }
+
+  let tick = 0;
+  const makeBolt = () => {
+    const pts = [];
+    let bx = rand(W * 0.18, W * 0.82), by = 0;
+    pts.push([bx, by]);
+    while (by < H * 0.58) {
+      bx += rand(-34, 34);
+      by += rand(26, 54);
+      pts.push([bx, by]);
+    }
+    return { pts, life: 1 };
+  };
+
+  const draw = () => {
+    if (_wxCanvasKey !== key || sp.classList.contains('hide') || sp.style.display === 'none') {
+      stopSplashWxCanvas_();
+      return;
+    }
+    tick += 0.016;
+    ctx.clearRect(0, 0, W, H);
+
+    if (key === 'rain' || key === 'storm') {
+      if (key === 'storm') {
+        if (!bolt && Math.random() < 0.013) { bolt = makeBolt(); flashAlpha = 0.42; }
+        if (flashAlpha > 0.01) {
+          ctx.fillStyle = `rgba(224, 242, 254, ${flashAlpha})`;
+          ctx.fillRect(0, 0, W, H);
+          flashAlpha *= 0.82;
+        }
+        if (bolt) {
+          ctx.save();
+          ctx.strokeStyle = `rgba(254, 249, 195, ${bolt.life})`;
+          ctx.shadowColor = 'rgba(186, 230, 253, 0.95)';
+          ctx.shadowBlur = 16;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          bolt.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+          ctx.stroke();
+          ctx.restore();
+          bolt.life -= 0.09;
+          if (bolt.life <= 0) bolt = null;
+        }
+      }
+      ctx.lineCap = 'round';
+      const slant = key === 'storm' ? 0.34 : 0.22;
+      for (const p of particles) {
+        ctx.strokeStyle = `rgba(186, 230, 253, ${p.op})`;
+        ctx.lineWidth = p.w;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x - p.len * slant, p.y + p.len);
+        ctx.stroke();
+        p.x -= p.spd * slant;
+        p.y += p.spd;
+        if (p.y > H + 30) { p.y = rand(-80, -10); p.x = rand(0, W + 110); }
+      }
+      for (const d of glassDrops) {
+        const move = (Math.sin(tick * 1.4 + d.wob) > -0.45) ? d.spd : d.spd * 0.12;
+        d.y += move;
+        d.x += Math.sin(tick * 1.8 + d.wob) * 0.12;
+        if (d.y > H + 40) { d.y = rand(-120, -10); d.x = rand(18, W - 18); }
+        const tg = ctx.createLinearGradient(d.x, d.y - d.trail, d.x, d.y);
+        tg.addColorStop(0, 'rgba(224, 242, 254, 0)');
+        tg.addColorStop(1, 'rgba(224, 242, 254, 0.28)');
+        ctx.strokeStyle = tg;
+        ctx.lineWidth = d.r * 0.65;
+        ctx.beginPath(); ctx.moveTo(d.x, d.y - d.trail); ctx.lineTo(d.x, d.y); ctx.stroke();
+        const rg = ctx.createRadialGradient(d.x - d.r * 0.3, d.y - d.r * 0.3, 0.4, d.x, d.y, d.r * 1.2);
+        rg.addColorStop(0, 'rgba(255, 255, 255, 0.8)');
+        rg.addColorStop(0.55, 'rgba(186, 230, 253, 0.34)');
+        rg.addColorStop(1, 'rgba(14, 165, 233, 0.14)');
+        ctx.fillStyle = rg;
+        ctx.beginPath(); ctx.ellipse(d.x, d.y, d.r * 0.85, d.r * 1.18, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)'; ctx.lineWidth = 0.7; ctx.stroke();
+      }
+    } else if (key === 'snow') {
+      for (const p of particles) {
+        p.y += p.vy; p.x += p.vx + Math.sin(tick * 1.1 + p.ph) * 0.55;
+        if (p.y > H + 16) { p.y = -12; p.x = rand(0, W); }
+        if (p.x < -16) p.x = W + 12;
+        if (p.x > W + 16) p.x = -12;
+        const g = ctx.createRadialGradient(p.x, p.y, 0.5, p.x, p.y, p.r);
+        g.addColorStop(0, `rgba(255, 255, 255, ${p.op})`);
+        g.addColorStop(0.65, `rgba(224, 242, 254, ${p.op * 0.55})`);
+        g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (key === 'fog') {
+      for (const c of clouds) {
+        c.x += c.vx;
+        if (c.vx > 0 && c.x - c.rx > W + 60) c.x = -c.rx - 50;
+        if (c.vx < 0 && c.x + c.rx < -60) c.x = W + c.rx + 50;
+        const cg = ctx.createRadialGradient(c.x, c.y, c.ry * 0.1, c.x, c.y, c.rx);
+        cg.addColorStop(0, `rgba(241, 245, 249, ${c.op})`);
+        cg.addColorStop(0.55, `rgba(226, 232, 240, ${c.op * 0.55})`);
+        cg.addColorStop(1, 'rgba(226, 232, 240, 0)');
+        ctx.fillStyle = cg;
+        ctx.beginPath(); ctx.ellipse(c.x, c.y, c.rx, c.ry, 0, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (key === 'sunny' || key === 'hot' || key === 'rainbow') {
+      if (key === 'rainbow') {
+        const cx = W * 0.5, cy = H * 0.62, baseR = Math.min(W, H) * 0.68;
+        const bands = ['rgba(248,113,113,0.22)','rgba(251,146,60,0.22)','rgba(250,204,21,0.22)','rgba(52,211,153,0.22)','rgba(56,189,248,0.24)','rgba(167,139,250,0.22)'];
+        ctx.save();
+        ctx.lineWidth = 14;
+        bands.forEach((col, bi) => {
+          ctx.strokeStyle = col;
+          ctx.beginPath();
+          ctx.arc(cx, cy, baseR - bi * 13, Math.PI * 1.05, Math.PI * 1.95);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+      const sx = W * 0.84, sy = H * 0.12;
+      const pulse = 1 + Math.sin(tick * 1.8) * 0.08;
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(tick * (key === 'hot' ? 0.14 : 0.08));
+      for (let i = 0; i < 10; i++) {
+        ctx.rotate((Math.PI * 2) / 10);
+        const bg = ctx.createLinearGradient(0, 0, 0, Math.max(W, H) * 0.75);
+        bg.addColorStop(0, key === 'hot' ? 'rgba(254, 240, 138, 0.28)' : 'rgba(255, 255, 255, 0.24)');
+        bg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = bg;
+        ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(14, 0); ctx.lineTo(68, Math.max(W, H) * 0.72); ctx.lineTo(-68, Math.max(W, H) * 0.72); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+      const sg = ctx.createRadialGradient(sx, sy, 6, sx, sy, 120 * pulse);
+      sg.addColorStop(0, key === 'hot' ? 'rgba(254, 249, 195, 0.95)' : 'rgba(255, 255, 255, 0.92)');
+      sg.addColorStop(0.35, key === 'hot' ? 'rgba(251, 146, 60, 0.45)' : 'rgba(254, 240, 138, 0.4)');
+      sg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, 120 * pulse, 0, Math.PI * 2); ctx.fill();
+      for (const p of particles) {
+        p.y += p.vy; p.x += p.vx;
+        if (p.y < -40) { p.y = H + 40; p.x = rand(0, W); }
+        const a = p.op * (0.65 + 0.35 * Math.sin(tick * 2 + p.ph));
+        ctx.fillStyle = key === 'hot' ? `rgba(254, 215, 170, ${a})` : `rgba(255, 255, 255, ${a})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (key === 'sunset') {
+      const sx = W * 0.5, sy = H * 0.84;
+      const sg = ctx.createRadialGradient(sx, sy, 14, sx, sy, Math.max(W, H) * 0.52);
+      sg.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
+      sg.addColorStop(0.32, 'rgba(251, 146, 60, 0.42)');
+      sg.addColorStop(1, 'rgba(251, 146, 60, 0)');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, Math.max(W, H) * 0.52, 0, Math.PI * 2); ctx.fill();
+      for (const c of clouds) {
+        c.x += c.vx;
+        if (c.x - c.rx > W + 40) c.x = -c.rx - 40;
+        const cg = ctx.createRadialGradient(c.x, c.y, c.ry * 0.15, c.x, c.y, c.rx);
+        cg.addColorStop(0, `rgba(254, 205, 211, ${c.op})`);
+        cg.addColorStop(1, 'rgba(254, 205, 211, 0)');
+        ctx.fillStyle = cg; ctx.beginPath(); ctx.ellipse(c.x, c.y, c.rx, c.ry, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      for (const p of particles) {
+        p.y += p.vy; p.x += p.vx;
+        if (p.y < -20) { p.y = H + 20; p.x = rand(0, W); }
+        const a = p.op * (0.5 + 0.5 * Math.sin(tick * 2.5 + p.ph));
+        ctx.fillStyle = `rgba(254, 240, 138, ${a})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (key === 'breeze') {
+      ctx.lineCap = 'round';
+      for (const r of ribbons) {
+        r.x += r.spd;
+        if (r.x - r.len > W + 40) { r.x = -r.len - 40; r.y = rand(H * 0.08, H * 0.88); }
+        const g = ctx.createLinearGradient(r.x - r.len, r.y, r.x, r.y);
+        g.addColorStop(0, 'rgba(255,255,255,0)');
+        g.addColorStop(0.5, `rgba(255,255,255,${r.op})`);
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let s = 0; s <= 12; s++) {
+          const px = r.x - r.len + (r.len * s / 12);
+          const py = r.y + Math.sin(s * 0.55 + tick * 4 + r.ph) * r.amp;
+          if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy + Math.sin(tick * 2.5 + p.ph) * 0.8; p.rot += p.vr;
+        if (p.x > W + 24 || p.y > H + 24) { p.x = rand(-60, W * 0.4); p.y = rand(-30, H * 0.5); }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = p.op;
+        ctx.fillStyle = p.col;
+        ctx.beginPath(); ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+    } else if (key === 'night') {
+      const mx = W * 0.82, my = H * 0.14;
+      const mg = ctx.createRadialGradient(mx, my, 4, mx, my, 95);
+      mg.addColorStop(0, 'rgba(254, 249, 195, 0.42)');
+      mg.addColorStop(1, 'rgba(254, 249, 195, 0)');
+      ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 95, 0, Math.PI * 2); ctx.fill();
+      for (const s of stars) {
+        s.ph += s.spd;
+        const a = 0.25 + 0.75 * Math.abs(Math.sin(s.ph));
+        ctx.fillStyle = `rgba(248, 250, 252, ${a})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+      if (!shooting && Math.random() < 0.011) {
+        shooting = { x: rand(W * 0.25, W * 0.95), y: rand(20, H * 0.32), vx: -9, vy: 4.5, life: 1 };
+      }
+      if (shooting) {
+        ctx.strokeStyle = `rgba(224, 242, 254, ${shooting.life})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(shooting.x, shooting.y); ctx.lineTo(shooting.x - shooting.vx * 5, shooting.y - shooting.vy * 5); ctx.stroke();
+        shooting.x += shooting.vx; shooting.y += shooting.vy; shooting.life -= 0.032;
+        if (shooting.life <= 0) shooting = null;
+      }
+    } else if (key === 'cloudy') {
+      for (const c of clouds) {
+        c.x += c.vx;
+        if (c.x - c.rx > W + 40) c.x = -c.rx - 40;
+        const cg = ctx.createRadialGradient(c.x, c.y, c.ry * 0.15, c.x, c.y, c.rx);
+        cg.addColorStop(0, `rgba(255, 255, 255, ${c.op})`);
+        cg.addColorStop(0.6, `rgba(226, 232, 240, ${c.op * 0.5})`);
+        cg.addColorStop(1, 'rgba(226, 232, 240, 0)');
+        ctx.fillStyle = cg; ctx.beginPath(); ctx.ellipse(c.x, c.y, c.rx, c.ry, 0, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (key === 'cold') {
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.ph += 0.04;
+        if (p.y > H + 12) { p.y = -10; p.x = rand(0, W); }
+        if (p.x < -12) p.x = W + 10;
+        if (p.x > W + 12) p.x = -10;
+        const a = p.op * (0.45 + 0.55 * Math.abs(Math.sin(p.ph)));
+        ctx.strokeStyle = `rgba(186, 230, 253, ${a})`;
+        ctx.fillStyle = `rgba(224, 242, 254, ${a})`;
+        if (p.star) {
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(p.x - p.r * 1.4, p.y); ctx.lineTo(p.x + p.r * 1.4, p.y);
+          ctx.moveTo(p.x, p.y - p.r * 1.4); ctx.lineTo(p.x, p.y + p.r * 1.4);
+          ctx.stroke();
+        } else {
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+    _wxCanvasRaf = requestAnimationFrame(draw);
+  };
+  _wxCanvasRaf = requestAnimationFrame(draw);
+}
+
+function getWeatherSvgV102_(wKey) { return getWeatherSvgV103_(wKey); }
+
 function cycleSplashWxDemo_() {
-  _wxDemoIdx = (_wxDemoIdx + 1) % _WX_DEMO_SEQ.length;
+  _wxDemoIdx = (_wxDemoIdx + 1) % _WX_DEMO_SEQ_V103.length;
   renderIdxSplashWeatherHero_();
 }
 
@@ -20098,21 +20692,27 @@ function renderIdxSplashWeatherHero_() {
   const box = document.getElementById('splash-weather-hero');
   if (!box) return;
   const fac = getFactoryPosV102_();
-  const demoKey = (_wxDemoIdx >= 0 && _WX_DEMO_SEQ[_wxDemoIdx] !== 'real') ? _WX_DEMO_SEQ[_wxDemoIdx] : '';
+  const demoKey = (_wxDemoIdx >= 0 && _WX_DEMO_SEQ_V103[_wxDemoIdx] !== 'real') ? _WX_DEMO_SEQ_V103[_wxDemoIdx] : '';
   if (!_v10Weather && !demoKey) {
-    startSplashWxCanvas_('cloudy');
+    startSplashWxCanvasV103_('cloudy');
     box.innerHTML = `<div style="font-size:13px;font-weight:800;color:#E0F2FE;text-align:center;padding:8px 0;">🌤️ ${esc(fac.name)} 실시간 날씨 불러오는 중...</div>`;
     return;
   }
-  const realSt = _v10Weather ? classifyFactoryWeatherV10_(_v10Weather.code, _v10Weather.temp, app.lang) : { key:'cloudy', label:'구름 · 흐림', tip:'오늘도 안전하고 힘찬 하루 되세요!' };
+  const baseSt = _v10Weather ? classifyFactoryWeatherV10_(_v10Weather.code, _v10Weather.temp, app.lang) : { key:'cloudy', label:'구름 · 흐림', tip:'오늘도 안전하고 힘찬 하루 되세요!' };
+  const realSt = getSmartWeatherOverrideV103_(baseSt, _v10Weather, app.lang);
   const demoMap = {
-    rain:   { key:'rain',   label:'비 내림 (미리보기)',   tip:'우산 챙기시고 빗길 안전운전 하세요!', temp:14 },
-    snow:   { key:'snow',   label:'눈 내림 (미리보기)',   tip:'눈길 출퇴근 미끄럼 주의하세요!', temp:-2 },
-    sunny:  { key:'sunny',  label:'맑음 (미리보기)',      tip:'화창한 하늘! 오늘도 안전 작업 화이팅!', temp:21 },
-    night:  { key:'night',  label:'맑은 밤 (미리보기)',   tip:'수고한 저녁, 안전하게 귀가하세요!', temp:9 },
-    hot:    { key:'hot',    label:'폭염 주의 (미리보기)', tip:'물 자주 드시고 휴식 꼭 챙기세요!', temp:33 },
-    cloudy: { key:'cloudy', label:'구름 · 흐림 (미리보기)', tip:'선선한 날씨! 오늘도 힘찬 하루 되세요!', temp:17 },
-    cold:   { key:'cold',   label:'영하 한파 (미리보기)', tip:'영하권 추위! 따뜻하게 챙겨 입으세요.', temp:-6 }
+    rain:    { key:'rain',    label:'비 · 빗방울 (1/12)',      tip:'우산 챙기시고 빗길 안전운전 하세요!', temp:14 },
+    storm:   { key:'storm',   label:'천둥 · 번개 폭우 (2/12)', tip:'강한 비바람과 낙뢰 주의! 실내 안전을 확인하세요.', temp:16 },
+    snow:    { key:'snow',    label:'함박눈 (3/12)',           tip:'눈길 출퇴근 미끄럼 주의하세요!', temp:-2 },
+    fog:     { key:'fog',     label:'짙은 안개 (4/12)',        tip:'파평면 일대 안개로 시야가 좁습니다. 서행 운전하세요!', temp:6 },
+    sunny:   { key:'sunny',   label:'맑음 · 햇살 (5/12)',      tip:'화창한 하늘! 오늘도 안전 작업 화이팅!', temp:21 },
+    sunset:  { key:'sunset',  label:'황금 노을 (6/12)',        tip:'오늘 하루도 고생 많으셨습니다! 안전 귀가하세요.', temp:15 },
+    night:   { key:'night',   label:'맑은 별밤 (7/12)',        tip:'수고한 저녁, 포근한 밤 되세요!', temp:8 },
+    breeze:  { key:'breeze',  label:'꽃바람 · 산들바람 (8/12)', tip:'상쾌한 바람이 부는 날! 기분 좋은 하루 되세요.', temp:19 },
+    rainbow: { key:'rainbow', label:'맑음 뒤 무지개 (9/12)',   tip:'비 갠 뒤 맑은 무지개처럼 행운 가득한 하루 되세요!', temp:20 },
+    hot:     { key:'hot',     label:'폭염 주의 (10/12)',       tip:'물 자주 드시고 휴식 꼭 챙기세요!', temp:33 },
+    cloudy:  { key:'cloudy',  label:'구름 · 흐림 (11/12)',     tip:'선선한 날씨! 오늘도 힘찬 하루 되세요!', temp:17 },
+    cold:    { key:'cold',    label:'영하 한파 · 성에 (12/12)', tip:'영하권 추위! 따뜻하게 챙겨 입으세요.', temp:-6 }
   };
   const st = demoKey ? demoMap[demoKey] : realSt;
   const dispTemp = demoKey ? st.temp : Math.round(_v10Weather.temp);
@@ -20124,16 +20724,16 @@ function renderIdxSplashWeatherHero_() {
     if (typeof w.pop === 'number') metaBits.push(`강수 ${Math.round(w.pop)}%`);
     if (typeof w.hum === 'number') metaBits.push(`습도 ${Math.round(w.hum)}%`);
   } else {
-    metaBits.push('날씨 배경 효과 미리보기 중 · 다시 누르면 다음 효과');
+    metaBits.push('날씨 배경 효과 미리보기 · 누를 때마다 12가지 효과 전환');
   }
-  startSplashWxCanvas_(st.key);
+  startSplashWxCanvasV103_(st.key);
   box.innerHTML = `
     <div class="swx-top-row">
       <span class="swx-loc-pill">📍 파주시 파평면 · 태림에프웰</span>
-      <button type="button" class="swx-demo-btn tap tap-light" onclick="event.stopPropagation(); cycleSplashWxDemo_();">${demoKey ? '✨ 다음 효과' : '✨ 효과 보기'}</button>
+      <button type="button" class="swx-demo-btn tap tap-light" onclick="event.stopPropagation(); cycleSplashWxDemo_();">${demoKey ? '✨ 다음 효과' : '✨ 효과 12종'}</button>
     </div>
     <div class="swx-main">
-      <div class="swx-ic">${getWeatherSvgV102_(st.key)}</div>
+      <div class="swx-ic">${getWeatherSvgV103_(st.key)}</div>
       <div style="min-width:0; flex:1;">
         <div class="swx-temp-wrap">
           <span class="swx-temp">${dispTemp}°C</span>
@@ -20398,4 +20998,16 @@ setTimeout(() => { fetchFactoryWeather_(false); }, 80);
 </body>
 </html>
 
-<!-- taerim-hr-export-v10.2-weather-wallpaper-papyeong-map -->
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const h = (location.hash || '').toLowerCase();
+  setTimeout(() => {
+    try {
+      if (h === '#apply') switchNav('view-apply');
+      else if (h === '#status') switchNav('view-status');
+      else if (h === '#my') switchNav('view-my');
+    } catch (e) {}
+  }, 160);
+});
+</script>
+<!-- taerim-hr-export-v10.4-final-smarttts-12wx-life-v3 -->
