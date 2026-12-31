@@ -6752,6 +6752,73 @@
     color: #FECDD3;
   }
 
+
+  /* ==================== v10.5: BATCH NORMAL WORK (회식·교육 조기퇴근 정상인정) & EXCEL 수기 COPY ==================== */
+  .bn-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 640px) { .bn-mode-grid { grid-template-columns: repeat(2, 1fr); } }
+  body.adm-layout-mobile .bn-mode-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  body.adm-force-pc .bn-mode-grid { grid-template-columns: repeat(4, 1fr) !important; }
+  .bn-mode-btn {
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    border-radius: 13px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s var(--spring);
+  }
+  .bn-mode-btn .t { font-size: 13.5px; font-weight: 900; color: var(--ink); }
+  .bn-mode-btn .s { font-size: 11px; font-weight: 600; color: var(--ink-3); margin-top: 2px; }
+  .bn-mode-btn:hover { border-color: #818CF8; background: #F5F3FF; }
+  .bn-mode-btn.active {
+    border: 2px solid #4F46E5;
+    background: linear-gradient(145deg, #EEF2FF 0%, #F5F3FF 100%);
+    box-shadow: 0 6px 14px -6px rgba(79, 70, 229, 0.34);
+  }
+  .bn-mode-btn.active .t { color: #3730A3; }
+  body.dark-mode .bn-mode-btn { background: #17233B; border-color: #2A3B58; }
+  body.dark-mode .bn-mode-btn.active { background: rgba(99, 102, 241, 0.24); border-color: #818CF8; }
+  body.dark-mode .bn-mode-btn.active .t { color: #C7D2FE; }
+
+  .af-copy-bar {
+    display: none;
+    margin-bottom: 12px;
+    padding: 11px 14px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #EEF2FF 0%, #EFF6FF 100%);
+    border: 1.5px solid #A5B4FC;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+  }
+  body.dark-mode .af-copy-bar {
+    background: rgba(79, 70, 229, 0.16);
+    border-color: rgba(129, 140, 248, 0.42);
+  }
+  .ex-step-box {
+    border: 1.5px solid var(--line-strong);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: var(--surface-sub);
+    margin-bottom: 10px;
+  }
+  .ex-step-box.primary-box {
+    border-color: #818CF8;
+    background: linear-gradient(145deg, #EEF2FF 0%, #FFFFFF 100%);
+  }
+  body.dark-mode .ex-step-box.primary-box {
+    background: rgba(79, 70, 229, 0.14);
+    border-color: rgba(129, 140, 248, 0.5);
+  }
+
 </style>
 
 </head>
@@ -6974,6 +7041,9 @@
           <button type="button" class="glass-action-btn tap tap-light" onclick="openAdmMeal30Modal()" style="background:#EA580C; color:#FFFFFF; border-color:#FDBA74; box-shadow:0 6px 16px rgba(154,52,18,0.32); font-weight:800;">
             <i data-lucide="timer"></i><span>식사 30분 신청</span>
           </button>
+          <button type="button" class="glass-action-btn tap tap-light" onclick="openBatchNormalModal_()" style="background:#4F46E5; color:#FFFFFF; border-color:#A5B4FC; box-shadow:0 6px 16px rgba(79,70,229,0.34); font-weight:800;">
+            <i data-lucide="clock-check"></i><span>일괄 정상근무</span>
+          </button>
           <button type="button" class="glass-action-btn tap tap-light" onclick="openLeaderUniformModal_()" style="background:#0D9488; color:#FFFFFF; border-color:#5EEAD4; font-weight:800;">
             <i data-lucide="shirt"></i><span>위생복 대리 신청</span>
           </button>
@@ -7025,6 +7095,9 @@
           </button>
           <button type="button" class="btn btn-amber-soft btn-sm tap" onclick="openAdmMeal30Modal()">
             <i data-lucide="timer"></i><span>식사 30분 신청</span>
+          </button>
+          <button type="button" class="btn btn-sm tap tap-light" style="background:#4F46E5; color:#fff;" onclick="openBatchNormalModal_()">
+            <i data-lucide="clock-check"></i><span>일괄 정상근무</span>
           </button>
           <button type="button" class="btn btn-sm tap tap-light" style="background:#0D9488; color:#fff;" onclick="openLeaderUniformModal_()">
             <i data-lucide="shirt"></i><span>위생복 대리 신청</span>
@@ -7447,11 +7520,17 @@
               <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openProxyLeaveModal()">
                 <i data-lucide="phone-call"></i><span>연차 대리 등록</span>
               </button>
-              <button type="button" class="btn btn-outline btn-sm tap" onclick="openQuickAttFixModal()">
-                <i data-lucide="clock-alert"></i><span>미태그 정정 등록</span>
+              <button type="button" class="btn btn-sm tap tap-light" style="background:#4F46E5; color:#fff;" onclick="openBatchNormalModal_()" title="회식·교육 조기퇴근 시 30명 일괄 정상근무(+30분/+1시간/17:00) 등록">
+                <i data-lucide="clock-check"></i><span>일괄 정상근무</span>
               </button>
-              <button type="button" class="btn btn-navy btn-sm tap tap-light" onclick="openExcelCopyModal()" title="어제/오늘/미반영/월별 선택 후 엑셀 A~C열 붙여넣기 복사">
-                <i data-lucide="clipboard-copy"></i><span>엑셀 붙여넣기용 복사</span>
+              <button type="button" class="btn btn-outline btn-sm tap" onclick="openQuickAttFixModal()">
+                <i data-lucide="clock-alert"></i><span>미태그 정정</span>
+              </button>
+              <button type="button" class="btn btn-navy btn-sm tap tap-light" onclick="openExcelCopyModal()" title="엑셀 [연차] 시트 A~C열 붙여넣기 복사">
+                <i data-lucide="clipboard-copy"></i><span>연차 엑셀 복사</span>
+              </button>
+              <button type="button" class="btn btn-soft btn-sm tap" onclick="openAttFixExcelCopyModal_()" title="출퇴근 정정·일괄 정상근무 건을 엑셀 [수기] 시트에 붙여넣기 복사 (K열 수식 보호)">
+                <i data-lucide="file-spreadsheet"></i><span>수기시트 복사</span>
               </button>
               <button type="button" class="btn btn-soft btn-sm tap" onclick="openUniformOrderModal()">
                 <i data-lucide="package-check"></i><span>미지급 위생복 발주 집계</span>
@@ -7485,6 +7564,7 @@
           </div>
           <div id="uni-ready-copy-bar" style="display:none; margin-bottom:12px; padding:12px 15px; border-radius:13px; background:var(--green-soft); border:1px solid #A7F3D0; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;"></div>
           <div id="uni-note-summary-bar" style="display:none; margin-bottom:12px; padding:10px 14px; border-radius:12px; background:var(--surface-sub); border:1px solid var(--line); align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12.5px;"></div>
+          <div id="attfix-excel-copy-bar" class="af-copy-bar"></div>
           <div id="adm-req-list"></div>
         </div>
       </section>
@@ -9196,6 +9276,164 @@
 </div>
 
 <!-- 11-B. Smart Excel Copy Picker Modal (v7.4: 어제/오늘/미반영/월별 선택 복사) -->
+<!-- v10.5: Batch Normal Work / Early Leave Approval Modal (30-Person Team Dinner / Training) -->
+<div class="modal-mask" id="modal-batch-normal" onclick="if(event.target===this) closeModal('modal-batch-normal')">
+  <div class="modal-box" style="max-width:760px;">
+    <div class="modal-head" style="margin-bottom:12px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <i data-lucide="clock-check" style="width:19px;height:19px;color:#4F46E5;"></i>
+        <span>일괄 정상근무 · 시간인정 요청 (회식 · 교육 조기퇴근)</span>
+        <span class="badge b-green" id="bn-session-cnt" style="display:none;">0명 등록됨</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-batch-normal')"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="bl-date-bar">
+      <span style="font-size:12.5px; font-weight:800; color:var(--ink-2);">① 대상 날짜</span>
+      <div class="chip-row" id="bn-quick-dates">
+        <button type="button" class="chip tap" data-off="-1" onclick="setBnQuickDate_(-1)">어제</button>
+        <button type="button" class="chip tap active" data-off="0" onclick="setBnQuickDate_(0)">오늘</button>
+        <button type="button" class="chip tap" data-off="1" onclick="setBnQuickDate_(1)">내일</button>
+      </div>
+      <input type="date" id="bn-date" onchange="onBnDateChange_()">
+      <span style="font-size:12px; font-weight:700; color:#4F46E5; margin-left:auto;">※ 서명 없음 · 엑셀 [수기] 시트 바로 붙여넣기 지원</span>
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <div style="font-size:12.5px; font-weight:800; color:var(--ink-2); margin-bottom:6px;">② 정상근무 인정 방식 선택</div>
+      <div class="bn-mode-grid" id="bn-mode-grid">
+        <button type="button" class="bn-mode-btn tap active" data-mode="ADJ30" onclick="pickBnMode_('ADJ30')">
+          <div class="t">+30분 정상인정</div>
+          <div class="s">수기 L열 +30분 · M열 사유</div>
+        </button>
+        <button type="button" class="bn-mode-btn tap" data-mode="ADJ60" onclick="pickBnMode_('ADJ60')">
+          <div class="t">+1시간 정상인정</div>
+          <div class="s">수기 L열 +60분 · M열 사유</div>
+        </button>
+        <button type="button" class="bn-mode-btn tap" data-mode="OUT17" onclick="pickBnMode_('OUT17')">
+          <div class="t">퇴근 17:00 인정</div>
+          <div class="s">수기 F열 17:00 · 1번 붙여넣기</div>
+        </button>
+        <button type="button" class="bn-mode-btn tap" data-mode="CUSTOM" onclick="pickBnMode_('CUSTOM')">
+          <div class="t">직접 입력 (±분)</div>
+          <div class="s">15 · 45 · 90 · 120분 등</div>
+        </button>
+      </div>
+      <div id="bn-custom-wrap" style="display:none; align-items:center; gap:8px; flex-wrap:wrap; padding:9px 12px; border-radius:11px; background:var(--surface-sub); border:1px solid var(--line); margin-bottom:6px;">
+        <span style="font-size:12.5px; font-weight:800; color:var(--ink-2);">인정 시간(분):</span>
+        <div class="chip-row">
+          <button type="button" class="chip tap" onclick="document.getElementById('bn-custom-min').value='15'; updateBnDock_();">+15분</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('bn-custom-min').value='45'; updateBnDock_();">+45분</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('bn-custom-min').value='90'; updateBnDock_();">+90분</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('bn-custom-min').value='120'; updateBnDock_();">+120분</button>
+        </div>
+        <input type="number" id="bn-custom-min" value="30" step="5" oninput="updateBnDock_()" style="width:90px; padding:6px 9px; font-size:13px; font-weight:800;">
+        <span style="font-size:12px; font-weight:700; color:var(--ink-3);">분 (양수=추가인정, 음수=차감)</span>
+      </div>
+      <div id="bn-out-wrap" style="display:none; align-items:center; gap:8px; flex-wrap:wrap; padding:9px 12px; border-radius:11px; background:var(--surface-sub); border:1px solid var(--line); margin-bottom:6px;">
+        <span style="font-size:12.5px; font-weight:800; color:var(--ink-2);">인정 퇴근시각 (F열):</span>
+        <div class="chip-row">
+          <button type="button" class="chip tap" onclick="document.getElementById('bn-out-time').value='17:00'; updateBnDock_();">17:00 (현장)</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('bn-out-time').value='17:30'; updateBnDock_();">17:30</button>
+          <button type="button" class="chip tap" onclick="document.getElementById('bn-out-time').value='18:00'; updateBnDock_();">18:00 (관리)</button>
+        </div>
+        <input type="text" id="bn-out-time" value="17:00" maxlength="5" oninput="updateBnDock_()" style="width:86px; padding:6px 9px; font-size:13px; font-weight:800; text-align:center;">
+      </div>
+    </div>
+
+    <div style="margin-bottom:10px; padding:10px 12px; border-radius:12px; background:var(--surface-sub); border:1px solid var(--line);">
+      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
+        <span style="font-size:12.5px; font-weight:800; color:var(--ink-2);">③ 사유:</span>
+        <button type="button" class="chip tap" onclick="setBnReason_('팀 회식(조기퇴근 정상인정)')">🍻 팀 회식</button>
+        <button type="button" class="chip tap" onclick="setBnReason_('안전·직무 교육(조기퇴근 정상인정)')">🎓 안전·직무 교육</button>
+        <button type="button" class="chip tap" onclick="setBnReason_('회사 행사·간담회(정상근무 인정)')">🎉 회사 행사</button>
+        <button type="button" class="chip tap" onclick="setBnReason_('작업 조기마감(정상근무 인정)')">🏭 작업 조기마감</button>
+      </div>
+      <input type="text" id="bn-reason" value="팀 회식(조기퇴근 정상인정)" placeholder="정상근무 인정 사유를 입력해 주세요 (엑셀 M열/J열에 자동 반영)">
+    </div>
+
+    <div class="bl-toolbar">
+      <input type="text" id="bn-search" placeholder="이름 · 사번 · 부서 빠른 검색" oninput="_debounceAdm('bn', renderBnGrid_, 150)" style="flex:1; min-width:160px; padding:7px 11px; font-size:13px;">
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="selectAllVisibleBn_()">현재 목록 전체선택</button>
+        <button type="button" class="btn btn-ghost btn-xs tap" onclick="clearBnSelection_()">선택 해제</button>
+      </div>
+    </div>
+    <div class="bl-dept-chips" id="bn-dept-chips"></div>
+    <div id="bn-grid" class="bl-grid"></div>
+
+    <div class="bl-action-dock" style="background:linear-gradient(135deg, #1E1B4B 0%, #312E81 100%);">
+      <div class="bl-dock-head">
+        <div>
+          <span style="color:#A5B4FC;" id="bn-sel-count">0명 선택됨</span>
+          <span style="font-size:12px; color:#E0E7FF; font-weight:500; margin-left:6px;" id="bn-sel-preview">전체선택 후 불참자만 빼고 아래 버튼을 누르세요</span>
+        </div>
+        <button type="button" class="btn btn-xs tap" style="background:rgba(255,255,255,0.16); color:#fff;" onclick="closeModal('modal-batch-normal')">닫기</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-full tap tap-light" id="bn-submit-btn" onclick="submitBatchNormalWork_()" disabled style="flex:1; background:linear-gradient(135deg,#6366F1,#4F46E5); color:#fff; font-size:14.5px; padding:12px 16px;">
+          <i data-lucide="clock-check"></i><span id="bn-submit-txt">선택 인원 일괄 정상근무 요청</span>
+        </button>
+        <button type="button" class="btn tap tap-light" id="bn-open-copy-btn" onclick="closeModal('modal-batch-normal'); openAttFixExcelCopyModal_(document.getElementById('bn-date').value);" style="display:none; background:#10B981; color:#fff; font-size:13.5px; padding:12px 16px;">
+          <i data-lucide="file-spreadsheet"></i><span>방금 건 엑셀 수기 복사 →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- v10.5: Excel [수기] Sheet Paste Helper Modal (Protects K-Column Auto-Key Formula!) -->
+<div class="modal-mask" id="modal-attfix-excel-copy" onclick="if(event.target===this) closeModal('modal-attfix-excel-copy')">
+  <div class="modal-box" style="max-width:740px;">
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:8px;">
+        <i data-lucide="file-spreadsheet" style="width:19px;height:19px;color:#4F46E5;"></i>
+        <span>엑셀 [수기] 시트 붙여넣기용 복사 (K열 수식 보호)</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-attfix-excel-copy')"><i data-lucide="x"></i></button>
+    </div>
+
+    <div style="padding:10px 13px; border-radius:12px; background:var(--amber-soft); border:1px solid #FDE68A; color:#92400E; font-size:12.5px; font-weight:700; line-height:1.55; margin-bottom:12px;">
+      📌 <b>엑셀 반영 우선순위 안내:</b> 급여·최종 근태는 <b>근태 엑셀(<code>수기</code> 시트)</b>이 마스터(최우선)입니다.<br>
+      아래 버튼으로 <code>수기</code> 시트에 붙여넣고 엑셀을 업로드하면, 직원 달력(<code>수기 +30분</code> 배지·사유)과 개인 리포트까지 완벽히 자동 동기화됩니다!
+    </div>
+
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+      <div class="chip-row" id="afx-copy-scopes">
+        <button type="button" class="chip tap active" data-sc="FILTERED" onclick="setAfxCopyScope_('FILTERED',this)">현재 조회 목록</button>
+        <button type="button" class="chip tap" data-sc="TODAY" onclick="setAfxCopyScope_('TODAY',this)">오늘</button>
+        <button type="button" class="chip tap" data-sc="YEST" onclick="setAfxCopyScope_('YEST',this)">어제</button>
+        <button type="button" class="chip tap" data-sc="DATE" onclick="setAfxCopyScope_('DATE',this)">날짜 지정</button>
+      </div>
+      <input type="date" id="afx-copy-date" onchange="setAfxCopyScope_('DATE')" style="width:142px; padding:6px 9px; font-size:12.5px;">
+      <label style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--ink-2); margin-left:auto; cursor:pointer;">
+        <input type="checkbox" id="afx-only-approved" onchange="renderAttFixExcelCopyModal_()" style="width:15px;height:15px;accent-color:var(--primary);">
+        <span>승인완료 건만</span>
+      </label>
+    </div>
+
+    <div id="afx-copy-actions"></div>
+
+    <div style="font-size:12px; font-weight:800; color:var(--ink-2); margin:10px 0 6px;" id="afx-preview-lbl">미리보기 (0줄)</div>
+    <div class="tbl-wrap" style="max-height:240px; overflow-y:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>A: 날짜</th>
+            <th>B: 이름</th>
+            <th>E: 출근보정</th>
+            <th>F: 퇴근보정</th>
+            <th>G·H: 식사30</th>
+            <th>L: 시간조정(분)</th>
+            <th style="text-align:left;">M: 조정사유 / J: 메모</th>
+          </tr>
+        </thead>
+        <tbody id="afx-preview-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
 <div class="modal-mask" id="modal-excel-copy" onclick="if(event.target===this) closeModal('modal-excel-copy')">
   <div class="modal-box" style="max-width:500px;">
     <div class="modal-head" style="margin-bottom:12px;">
@@ -13260,7 +13498,11 @@ function buildAttFixRowHTML(f, mode) {
   const leaderBadge = f.leaderOk
     ? `<span class="badge b-green">${esc(f.leaderBy || '반장')} 확인</span>`
     : (noDeptLeader ? `<span class="badge b-purple">반장 없음 · 총무대행</span>` : `<span class="badge b-gray">반장: 대기</span>`);
-  const timeTxt = [f.reqIn ? `출근 ${f.reqIn}` : '', f.reqOut ? `퇴근 ${f.reqOut}` : ''].filter(Boolean).join(' · ') || '출근 확인';
+  const _adjM = parseAttFixAdjMinAdm_(f);
+  const _isBatchNorm = Boolean(_adjM !== 0 || String(f.fixType || '').includes('조기퇴근') || String(f.fixType || '').includes('정상인정'));
+  const timeTxt = _adjM !== 0
+    ? `수기 시간조정 ${_adjM > 0 ? '+' : ''}${_adjM}분 (${_adjM >= 60 && _adjM % 60 === 0 ? (_adjM/60) + '시간 ' : ''}정상인정)`
+    : ([f.reqIn ? `출근 ${f.reqIn}` : '', f.reqOut ? `퇴근 ${f.reqOut}` : ''].filter(Boolean).join(' · ') || '출근 확인');
   const isRejAf = Boolean(f.rejected);
   const rm = parseResubmitMetaAdm_(f.reason);
   let btns = '';
@@ -13292,10 +13534,10 @@ function buildAttFixRowHTML(f, mode) {
     btns += `<button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteAttFix('${esc(f.id)}')" title="삭제"><i data-lucide="trash-2"></i></button>`;
   }
   return `
-    <div class="req-row" style="border-left:4px solid ${isRejAf ? 'var(--red)' : 'var(--green)'};">
+    <div class="req-row" style="border-left:4px solid ${isRejAf ? 'var(--red)' : (_isBatchNorm ? '#4F46E5' : 'var(--green)')};">
       <div class="req-info">
         <div class="req-meta">
-          <span class="badge b-green">${esc(f.fixType || '출퇴근정정')}</span>
+          <span class="badge ${_isBatchNorm ? 'b-purple' : 'b-green'}">${esc(f.fixType || '출퇴근정정')}</span>
           ${rm.isResub && !isRejAf ? `<span class="badge b-resub">보완재신청</span>` : ''}
           <span class="req-who">${esc(f.dept)} · ${esc(f.name)}</span>
           ${f.channel ? `<span class="badge b-gray">${esc(f.channel)}</span>` : ''}
@@ -13327,6 +13569,16 @@ function calcWorkHoursFromTimes_(inStr, outStr) {
   return { tot, base, ot };
 }
 
+function parseAttFixAdjMinAdm_(f) {
+  if (!f) return 0;
+  const src = String(f.reqOut || '') + ' ' + String(f.fixType || '');
+  const mMin = src.match(/([+-]?\d+)\s*분/);
+  if (mMin) return parseInt(mMin[1], 10) || 0;
+  const mHr = src.match(/([+-]?\d+(?:\.\d+)?)\s*시간/);
+  if (mHr) return Math.round(parseFloat(mHr[1]) * 60) || 0;
+  return 0;
+}
+
 function applyAttFixLocally_(f) {
   if (!f || !f.date || !f.name) return;
   const ym = String(f.date).slice(0, 7);
@@ -13336,18 +13588,44 @@ function applyAttFixLocally_(f) {
   if (!app.data.recordsByMonth[ym]) app.data.recordsByMonth[ym] = {};
   const list = app.data.recordsByMonth[ym][f.name] || [];
   const idx = list.findIndex(r => Number(r[0]) === dayNum);
-  const hCalc = calcWorkHoursFromTimes_(f.reqIn, f.reqOut);
-  if (idx >= 0) {
-    const row = list[idx].slice();
-    if (f.reqIn) row[1] = f.reqIn;
-    if (f.reqOut) row[2] = f.reqOut;
-    if (Number(row[3] || 0) <= 0) { row[3] = hCalc.tot; row[4] = hCalc.base; row[5] = hCalc.ot; }
-    row[7] = '정정반영';
-    row[10] = '정정:' + (f.reason || '미태그');
-    list[idx] = row;
+  const adjMin = parseAttFixAdjMinAdm_(f);
+  if (adjMin !== 0) {
+    if (idx >= 0) {
+      const row = list[idx].slice();
+      while (row.length < 13) row.push(row.length === 11 ? 0 : '');
+      const prevAdj = Number(row[11] || 0);
+      const diffH = (adjMin - prevAdj) / 60;
+      row[3] = Math.max(0, Math.round((Number(row[3] || 0) + diffH) * 100) / 100);
+      row[7] = '정정반영';
+      row[11] = adjMin;
+      row[12] = f.reason || f.fixType || '정상근무 인정';
+      list[idx] = row;
+    } else {
+      const totH = Math.max(0, Math.round((8 + adjMin / 60) * 100) / 100);
+      list.push([dayNum, '', '', totH, 8, Math.max(0, totH - 8), 0, '정정반영', 1, 0, '', adjMin, f.reason || f.fixType || '정상근무 인정']);
+      list.sort((a, b) => Number(a[0]) - Number(b[0]));
+    }
   } else {
-    list.push([dayNum, f.reqIn || '08:00', f.reqOut || '17:00', hCalc.tot, hCalc.base, hCalc.ot, 0, '정정반영', 1, 0, '정정:' + (f.reason || '미태그')]);
-    list.sort((a, b) => Number(a[0]) - Number(b[0]));
+    const hCalc = calcWorkHoursFromTimes_(f.reqIn || '08:00', f.reqOut || '17:00');
+    if (idx >= 0) {
+      const row = list[idx].slice();
+      if (f.reqIn) row[1] = f.reqIn;
+      if (f.reqOut) row[2] = f.reqOut;
+      if (Number(row[3] || 0) <= 0 || String(f.fixType || '').includes('조기퇴근')) {
+        const curIn = row[1] || f.reqIn || '08:00';
+        const curOut = f.reqOut || row[2] || '17:00';
+        const rc = calcWorkHoursFromTimes_(curIn, curOut);
+        row[3] = Math.max(Number(row[3] || 0), rc.tot);
+        row[4] = rc.base;
+        row[5] = Math.max(0, Math.round((row[3] - rc.base) * 100) / 100);
+      }
+      row[7] = '정정반영';
+      row[10] = '정정:' + (f.reason || '미태그');
+      list[idx] = row;
+    } else {
+      list.push([dayNum, f.reqIn || '08:00', f.reqOut || '17:00', hCalc.tot, hCalc.base, hCalc.ot, 0, '정정반영', 1, 0, '정정:' + (f.reason || '미태그')]);
+      list.sort((a, b) => Number(a[0]) - Number(b[0]));
+    }
   }
   app.data.recordsByMonth[ym][f.name] = list;
   if (ym === getAdminActiveYm()) {
@@ -15582,6 +15860,27 @@ function renderRequestsPanel() {
       `;
     } else {
       noteSumBar.style.display = 'none';
+    }
+  }
+  const afCopyBar = document.getElementById('attfix-excel-copy-bar');
+  if (afCopyBar) {
+    const validFixes = fixList.filter(f => !f.rejected);
+    const waitFixes = validFixes.filter(f => !f.adminOk);
+    if (validFixes.length > 0 && (app.reqFilter === 'ATT_FIX' || app.reqFilter === 'WAIT' || waitFixes.length > 0)) {
+      afCopyBar.style.display = 'flex';
+      afCopyBar.innerHTML = `
+        <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-weight:800; color:#312E81;">
+          <span>⏱️ 출퇴근 정정 · 일괄 정상근무</span>
+          <span class="badge b-purple">조회 ${validFixes.length}건</span>
+          ${waitFixes.length ? `<span class="badge b-amber">승인대기 ${waitFixes.length}건</span>` : `<span class="badge b-green">전원 승인완료</span>`}
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          ${waitFixes.length ? `<button type="button" class="btn btn-green btn-xs tap tap-light" onclick="approveAllFilteredAttFixesAdmin_()"><i data-lucide="check-check"></i>대기 ${waitFixes.length}건 일괄 승인</button>` : ''}
+          <button type="button" class="btn btn-primary btn-xs tap tap-light" style="background:#4F46E5;" onclick="openAttFixExcelCopyModal_()"><i data-lucide="file-spreadsheet"></i>엑셀 [수기] 시트 복사</button>
+        </div>
+      `;
+    } else {
+      afCopyBar.style.display = 'none';
     }
   }
   const _sortedList = list.slice().sort((a, b) => {
@@ -28943,4 +29242,518 @@ setTimeout(() => { fetchAdmFactoryWeather_(false); }, 80);
 </body>
 </html>
 
-<!-- taerim-hr-export-v10.4-final-smarttts-12wx-life-v3 -->
+
+<script id="taerim-v105-batch-normal-script">
+// ==================== v10.5: 30-PERSON BATCH NORMAL WORK (회식·교육 조기퇴근 정상인정) + EXCEL [수기] COPY ====================
+const batchNormState_ = {
+  dept: 'ALL',
+  mode: 'ADJ30',
+  selected: new Set(),
+  sessionAdded: 0,
+  busy: false
+};
+const afxCopyState_ = {
+  scope: 'FILTERED'
+};
+
+function openBatchNormalModal_(prefillDate = '') {
+  const isLeader = (app.role === 'leader');
+  batchNormState_.dept = isLeader ? app.leaderDept : 'ALL';
+  batchNormState_.mode = 'ADJ30';
+  batchNormState_.selected = new Set();
+  batchNormState_.sessionAdded = 0;
+  batchNormState_.busy = false;
+
+  const targetDate = prefillDate || isoOffsetDate_(0);
+  const dInp = document.getElementById('bn-date');
+  if (dInp) dInp.value = targetDate;
+  const srch = document.getElementById('bn-search');
+  if (srch) srch.value = '';
+  const rsn = document.getElementById('bn-reason');
+  if (rsn) rsn.value = '팀 회식(조기퇴근 정상인정)';
+  const sc = document.getElementById('bn-session-cnt');
+  if (sc) { sc.style.display = 'none'; sc.textContent = '0명 등록됨'; }
+  const cpBtn = document.getElementById('bn-open-copy-btn');
+  if (cpBtn) cpBtn.style.display = 'none';
+
+  syncBnQuickDateChips_();
+  pickBnMode_('ADJ30');
+  renderBnDeptChips_();
+  renderBnGrid_();
+  if (isLeader) {
+    selectAllVisibleBn_();
+  }
+  openModal('modal-batch-normal');
+  if (window.lucide) lucide.createIcons();
+}
+
+function setBnQuickDate_(offset) {
+  const iso = isoOffsetDate_(offset);
+  const dInp = document.getElementById('bn-date');
+  if (dInp) dInp.value = iso;
+  syncBnQuickDateChips_();
+  onBnDateChange_();
+}
+
+function syncBnQuickDateChips_() {
+  const cur = document.getElementById('bn-date')?.value || '';
+  document.querySelectorAll('#bn-quick-dates .chip').forEach(c => {
+    const off = Number(c.dataset.off || 0);
+    c.classList.toggle('active', cur === isoOffsetDate_(off));
+  });
+}
+
+function onBnDateChange_() {
+  syncBnQuickDateChips_();
+  renderBnGrid_();
+}
+
+function pickBnMode_(mode) {
+  batchNormState_.mode = mode || 'ADJ30';
+  document.querySelectorAll('#bn-mode-grid .bn-mode-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === batchNormState_.mode);
+  });
+  const cw = document.getElementById('bn-custom-wrap');
+  const ow = document.getElementById('bn-out-wrap');
+  if (cw) cw.style.display = batchNormState_.mode === 'CUSTOM' ? 'flex' : 'none';
+  if (ow) ow.style.display = batchNormState_.mode === 'OUT17' ? 'flex' : 'none';
+  updateBnDock_();
+}
+
+function setBnReason_(txt) {
+  const inp = document.getElementById('bn-reason');
+  if (inp) inp.value = txt;
+}
+
+function renderBnDeptChips_() {
+  const wrap = document.getElementById('bn-dept-chips');
+  if (!wrap) return;
+  const isLeader = (app.role === 'leader');
+  const activeEmps = (app.data.employees || []).filter(e => String(e[8] || '재직').trim() !== '퇴사');
+  if (isLeader) {
+    const cnt = activeEmps.filter(e => e[2] === app.leaderDept).length;
+    wrap.innerHTML = `<button type="button" class="chip active">${esc(app.leaderDept)} (${cnt}명)</button>`;
+    return;
+  }
+  const depts = getAllDepts();
+  const chips = [`<button type="button" class="chip tap ${batchNormState_.dept==='ALL'?'active':''}" onclick="setBnDept_('ALL')">전체 (${activeEmps.length})</button>`];
+  depts.forEach(d => {
+    const cnt = activeEmps.filter(e => e[2] === d).length;
+    if (cnt > 0) chips.push(`<button type="button" class="chip tap ${batchNormState_.dept===d?'active':''}" onclick="setBnDept_('${esc(d)}')">${esc(d)} (${cnt})</button>`);
+  });
+  wrap.innerHTML = chips.join('');
+}
+
+function setBnDept_(dept) {
+  batchNormState_.dept = dept;
+  renderBnDeptChips_();
+  renderBnGrid_();
+}
+
+function getBnVisibleEmps_() {
+  const isLeader = (app.role === 'leader');
+  const q = (document.getElementById('bn-search')?.value || '').trim().toLowerCase();
+  return (app.data.employees || []).filter(e => {
+    if (String(e[8] || '재직').trim() === '퇴사') return false;
+    if (isLeader && e[2] !== app.leaderDept) return false;
+    if (!isLeader && batchNormState_.dept !== 'ALL' && e[2] !== batchNormState_.dept) return false;
+    if (q) {
+      const hay = `${e[1]||''} ${e[0]||''} ${e[2]||''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a, b) => String(a[2]||'').localeCompare(String(b[2]||''), 'ko') || String(a[1]||'').localeCompare(String(b[1]||''), 'ko'));
+}
+
+function renderBnGrid_() {
+  const grid = document.getElementById('bn-grid');
+  if (!grid) return;
+  const iso = document.getElementById('bn-date')?.value || '';
+  const list = getBnVisibleEmps_();
+  if (!list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:26px; color:var(--ink-3); font-size:13px;">표시할 직원이 없습니다.</div>';
+    updateBnDock_();
+    return;
+  }
+  const existingMap = {};
+  (app.data.attFixes || []).forEach(f => {
+    if (!f.rejected && String(f.date || '').slice(0, 10) === iso) {
+      existingMap[f.name] = f.fixType || '정정등록됨';
+    }
+  });
+  const leaveMap = {};
+  (app.data.requests || []).forEach(r => {
+    if (r.kind === 'LEAVE' && !r.rejected && expandAdminLeaveDates(r.date).includes(iso)) {
+      leaveMap[r.name] = r.leaveType || '연차';
+    }
+  });
+
+  grid.innerHTML = list.map(emp => {
+    const nm = emp[1], dept = emp[2] || '';
+    const isSel = batchNormState_.selected.has(nm);
+    const exFix = existingMap[nm];
+    const exLv = leaveMap[nm];
+    const tagHtml = exFix
+      ? `<span class="bl-tile-tag">✓ ${esc(exFix.slice(0, 12))}</span>`
+      : (exLv ? `<span class="bl-tile-tag half">🏖 ${esc(exLv)}</span>` : '');
+    return `
+      <button type="button" class="bl-tile tap ${isSel ? 'selected' : ''}" onclick="toggleBnEmp_('${esc(nm)}')">
+        <div class="bl-tile-top">
+          <span class="bl-tile-name">${esc(nm)}</span>
+          <span class="bl-chk">${isSel ? '✓' : ''}</span>
+        </div>
+        <div class="bl-tile-meta"><span>${esc(dept)}</span></div>
+        ${tagHtml}
+      </button>
+    `;
+  }).join('');
+  updateBnDock_();
+}
+
+function toggleBnEmp_(nm) {
+  if (batchNormState_.selected.has(nm)) batchNormState_.selected.delete(nm);
+  else batchNormState_.selected.add(nm);
+  renderBnGrid_();
+}
+
+function selectAllVisibleBn_() {
+  const iso = document.getElementById('bn-date')?.value || '';
+  const leaveFullSet = new Set();
+  (app.data.requests || []).forEach(r => {
+    if (r.kind === 'LEAVE' && r.leaveType === '연차' && !r.rejected && expandAdminLeaveDates(r.date).includes(iso)) {
+      leaveFullSet.add(r.name);
+    }
+  });
+  getBnVisibleEmps_().forEach(emp => {
+    if (!leaveFullSet.has(emp[1])) batchNormState_.selected.add(emp[1]);
+  });
+  renderBnGrid_();
+}
+
+function clearBnSelection_() {
+  batchNormState_.selected.clear();
+  renderBnGrid_();
+}
+
+function getBnModeSpec_() {
+  const m = batchNormState_.mode;
+  if (m === 'ADJ30') return { fixType: '조기퇴근 정상인정(+30분)', adjMin: 30, reqOut: '+30분', label: '+30분 정상인정' };
+  if (m === 'ADJ60') return { fixType: '조기퇴근 정상인정(+1시간)', adjMin: 60, reqOut: '+60분', label: '+1시간(60분) 정상인정' };
+  if (m === 'OUT17') {
+    const t = (document.getElementById('bn-out-time')?.value || '17:00').trim() || '17:00';
+    return { fixType: `조기퇴근 정상인정(${t})`, adjMin: 0, reqOut: t, label: `퇴근 ${t} 정상인정` };
+  }
+  const mins = Math.round(Number(document.getElementById('bn-custom-min')?.value || 30)) || 30;
+  const sign = mins > 0 ? '+' : '';
+  return { fixType: `조기퇴근 정상인정(${sign}${mins}분)`, adjMin: mins, reqOut: `${sign}${mins}분`, label: `${sign}${mins}분 시간인정` };
+}
+
+function updateBnDock_() {
+  const names = Array.from(batchNormState_.selected);
+  const cnt = names.length;
+  const spec = getBnModeSpec_();
+  const isLeader = (app.role === 'leader');
+  const cntEl = document.getElementById('bn-sel-count');
+  const pvEl = document.getElementById('bn-sel-preview');
+  const btn = document.getElementById('bn-submit-btn');
+  const txt = document.getElementById('bn-submit-txt');
+  if (cntEl) cntEl.textContent = `${cnt}명 선택됨`;
+  if (pvEl) pvEl.textContent = cnt
+    ? (names.slice(0, 6).join(', ') + (cnt > 6 ? ` 외 ${cnt - 6}명` : ''))
+    : '전체선택 후 불참자만 터치해서 제외하고 버튼을 누르세요';
+  if (btn) btn.disabled = batchNormState_.busy || cnt === 0 || !(document.getElementById('bn-date')?.value);
+  if (txt) {
+    txt.textContent = cnt
+      ? (isLeader ? `${cnt}명 ${spec.label} 일괄 요청 (총무팀 전달)` : `${cnt}명 ${spec.label} 일괄 등록 · 즉시 승인`)
+      : '선택 인원 일괄 정상근무 요청';
+  }
+}
+
+async function submitBatchNormalWork_() {
+  if (batchNormState_.busy) return;
+  const names = Array.from(batchNormState_.selected);
+  const iso = document.getElementById('bn-date')?.value || '';
+  if (!iso) { showToast('대상 날짜를 선택해 주세요.'); return; }
+  if (!names.length) { showToast('대상 직원을 선택해 주세요.'); return; }
+  const spec = getBnModeSpec_();
+  const reason = (document.getElementById('bn-reason')?.value || '').trim() || '팀 회식(조기퇴근 정상인정)';
+  const isLeader = (app.role === 'leader');
+  const at = nowStr();
+
+  batchNormState_.busy = true;
+  updateBnDock_();
+  if (!app.data.attFixes) app.data.attFixes = [];
+  const batchFixes = [];
+
+  names.forEach(nm => {
+    const emp = (app.data.employees || []).find(e => e[1] === nm);
+    if (!emp) return;
+    const dept = emp[2] || '';
+    const item = {
+      id: nextDocNo('AF', app.data.attFixes),
+      createdAt: at,
+      dept,
+      code: emp[0] || '',
+      name: emp[1],
+      date: iso,
+      fixType: spec.fixType,
+      reqIn: '',
+      reqOut: spec.reqOut,
+      reason,
+      channel: isLeader ? '반장일괄정상요청' : '총무일괄정상등록',
+      leaderOk: true,
+      leaderAt: at,
+      leaderBy: isLeader ? formatLeaderTag(app.leaderName) : (hasDeptLeader(dept) ? '인사총무팀(일괄등록)' : '인사총무팀(반장대행)'),
+      adminOk: !isLeader,
+      adminAt: !isLeader ? at : '',
+      note: ''
+    };
+    app.data.attFixes.unshift(item);
+    if (!isLeader) applyAttFixLocally_(item);
+    batchFixes.push(item);
+  });
+
+  let okCount = batchFixes.length;
+  try {
+    const cntEl = document.getElementById('bn-sel-count');
+    if (cntEl) cntEl.textContent = `${batchFixes.length}명 서버 저장 중...`;
+    const res = await postToServer({ action: 'SUBMIT_ATT_FIXES_BATCH', attFixes: batchFixes, applyToWork: !isLeader });
+    if (res && res.ok && Array.isArray(res.created)) {
+      const idMap = {};
+      res.created.forEach(c => { if (c.clientId && c.id) idMap[c.clientId] = c.id; });
+      batchFixes.forEach(f => { if (idMap[f.id]) f.id = idMap[f.id]; });
+    } else if (res && String(res.error || '').includes('Unknown action')) {
+      if (_failedWrites.length) _failedWrites.pop();
+      okCount = 0;
+      for (let i = 0; i < batchFixes.length; i++) {
+        const r1 = await postToServer({ action: 'SUBMIT_ATT_FIX', attFix: batchFixes[i], applyToWork: !isLeader });
+        if (r1 && r1.ok) {
+          if (r1.id) batchFixes[i].id = r1.id;
+          okCount++;
+        }
+      }
+    }
+  } catch (e) {}
+
+  batchNormState_.busy = false;
+  batchNormState_.sessionAdded += okCount;
+  batchNormState_.selected.clear();
+  const sc = document.getElementById('bn-session-cnt');
+  if (sc && batchNormState_.sessionAdded > 0) {
+    sc.style.display = 'inline-flex';
+    sc.textContent = `${batchNormState_.sessionAdded}명 등록됨`;
+  }
+  const cpBtn = document.getElementById('bn-open-copy-btn');
+  if (cpBtn && !isLeader && okCount > 0) cpBtn.style.display = 'inline-flex';
+
+  renderBnGrid_();
+  renderCurrentShell();
+  showSuccessBurst_(
+    `${okCount}명 ${spec.label} 완료!`,
+    isLeader ? '인사총무팀 결재함으로 일괄 전달되었습니다.' : '바로 [엑셀 수기 복사]로 근태 엑셀에 붙여넣을 수 있습니다.'
+  );
+}
+
+async function approveAllFilteredAttFixesAdmin_() {
+  const { fixList } = getFilteredAdminRequests_();
+  const targets = fixList.filter(f => !f.adminOk && !f.rejected);
+  if (!targets.length) { showToast('승인 대기 중인 정정/정상근무 건이 없습니다.'); return; }
+  const ok = await appConfirm_(
+    `대기 중인 출퇴근 정정 · 일괄 정상근무 총 ${targets.length}건을 한 번에 승인할까요?\n\n※ 승인 후 [엑셀 수기 시트 복사] 버튼으로 근태 엑셀에 붙여넣으시면 최종 확정됩니다.`,
+    { title: '출퇴근 정정 · 정상근무 일괄 승인', okText: `${targets.length}건 일괄 승인` }
+  );
+  if (!ok) return;
+  const at = nowStr();
+  showSaveStatus('saving', `${targets.length}건 일괄 승인 처리 중...`);
+  for (let i = 0; i < targets.length; i++) {
+    const f = targets[i];
+    const needAutoLeader = !f.leaderOk && !hasDeptLeader(f.dept);
+    f.adminOk = true; f.adminAt = at;
+    if (needAutoLeader) { f.leaderOk = true; f.leaderAt = at; f.leaderBy = '인사총무팀(반장대행)'; }
+    applyAttFixLocally_(f);
+    await postToServer({ action: 'APPROVE_ATT_FIX_ADMIN', id: f.id, autoLeader: needAutoLeader, autoLeaderBy: '인사총무팀(반장대행)', at });
+  }
+  renderAdminConsole();
+  showSuccessBurst_(`${targets.length}건 일괄 승인 완료!`, '이제 [엑셀 수기 시트 복사]로 엑셀에 붙여넣으세요.');
+}
+
+function openAttFixExcelCopyModal_(prefillDate = '') {
+  const dInp = document.getElementById('afx-copy-date');
+  if (prefillDate) {
+    afxCopyState_.scope = 'DATE';
+    if (dInp) dInp.value = prefillDate;
+  } else {
+    afxCopyState_.scope = 'FILTERED';
+    if (dInp && !dInp.value) dInp.value = isoOffsetDate_(0);
+  }
+  document.querySelectorAll('#afx-copy-scopes .chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.sc === afxCopyState_.scope);
+  });
+  renderAttFixExcelCopyModal_();
+  openModal('modal-attfix-excel-copy');
+  if (window.lucide) lucide.createIcons();
+}
+
+function setAfxCopyScope_(sc, btn) {
+  afxCopyState_.scope = sc;
+  document.querySelectorAll('#afx-copy-scopes .chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.sc === sc);
+  });
+  renderAttFixExcelCopyModal_();
+}
+
+function collectAttFixExcelRows_() {
+  const onlyAppr = Boolean(document.getElementById('afx-only-approved')?.checked);
+  let src = [];
+  if (afxCopyState_.scope === 'FILTERED') {
+    src = getFilteredAdminRequests_().fixList.slice();
+  } else {
+    const targetIso = afxCopyState_.scope === 'TODAY' ? isoOffsetDate_(0)
+      : (afxCopyState_.scope === 'YEST' ? isoOffsetDate_(-1) : (document.getElementById('afx-copy-date')?.value || isoOffsetDate_(0)));
+    src = (app.data.attFixes || []).filter(f => String(f.date || '').slice(0, 10) === targetIso);
+  }
+  src = src.filter(f => !f.rejected && (!onlyAppr || f.adminOk));
+
+  const meal30Map = {};
+  (app.data.meal30s || []).forEach(m => {
+    const k = `${m.date}|${m.name}`;
+    if (!meal30Map[k]) meal30Map[k] = { lunch: false, dinner: false };
+    if (m.mealType === '저녁30분') meal30Map[k].dinner = true;
+    else meal30Map[k].lunch = true;
+  });
+
+  const map = new Map();
+  src.forEach(f => {
+    const dStr = String(f.date || '').slice(0, 10);
+    const k = `${dStr}|${f.name}`;
+    const adjMin = parseAttFixAdjMinAdm_(f);
+    if (!map.has(k)) {
+      const m30 = meal30Map[k] || { lunch: false, dinner: false };
+      map.set(k, {
+        date: dStr,
+        name: f.name,
+        dept: f.dept || '',
+        reqIn: '',
+        reqOut: '',
+        lunch30: m30.lunch,
+        dinner30: m30.dinner,
+        adjMin: 0,
+        adjReasons: [],
+        memos: []
+      });
+    }
+    const g = map.get(k);
+    if (adjMin !== 0) {
+      g.adjMin += adjMin;
+      const rTxt = (f.reason || f.fixType || '정상근무 인정').trim();
+      if (rTxt && !g.adjReasons.includes(rTxt)) g.adjReasons.push(rTxt);
+      if (rTxt && !g.memos.includes(rTxt)) g.memos.push(rTxt);
+    } else {
+      if (f.reqIn && !g.reqIn) g.reqIn = f.reqIn;
+      if (f.reqOut && !g.reqOut) g.reqOut = f.reqOut;
+      const mTxt = (f.reason || f.fixType || '출퇴근정정').trim();
+      if (mTxt && !g.memos.includes(mTxt)) g.memos.push(mTxt);
+    }
+  });
+  return Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name, 'ko'));
+}
+
+function renderAttFixExcelCopyModal_() {
+  const rows = collectAttFixExcelRows_();
+  const hasAdj = rows.some(r => r.adjMin !== 0);
+  const lbl = document.getElementById('afx-preview-lbl');
+  if (lbl) lbl.textContent = `복사 대상 미리보기 (총 ${rows.length}줄 · 날짜→이름순 정렬${hasAdj ? ' · L·M열 시간조정 포함' : ''})`;
+
+  const actBox = document.getElementById('afx-copy-actions');
+  if (actBox) {
+    if (!rows.length) {
+      actBox.innerHTML = '<div style="padding:14px; text-align:center; border-radius:12px; background:var(--surface-sub); color:var(--ink-3); font-size:13px; font-weight:700;">해당 조건에 복사할 정정·일괄 정상근무 내역이 없습니다.</div>';
+    } else if (hasAdj) {
+      actBox.innerHTML = `
+        <div class="ex-step-box primary-box">
+          <div style="font-size:13px; font-weight:900; color:#312E81; margin-bottom:4px;">⭐ 방법 1 (추천 · L·M열 시간조정 방식 · K열 수식 100% 보호)</div>
+          <div style="font-size:12px; color:var(--ink-2); margin-bottom:9px; line-height:1.5;">
+            엑셀 <code>수기</code> 시트 <b>K열(자동키 수식)</b>을 건드리지 않도록 <b>① A열</b>과 <b>② L열</b>로 나누어 붙여넣습니다. (직원 달력에 <code>수기 +30분</code> 사유 배지 자동 표시!)
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-navy btn-sm tap tap-light" onclick="copyAttFixExcelPart_('AJ')">① A~J열 복사 (빈 행 A열 Ctrl+V)</button>
+            <button type="button" class="btn btn-primary btn-sm tap tap-light" style="background:#4F46E5;" onclick="copyAttFixExcelPart_('LM')">② L~M열 복사 (같은 행 L열 Ctrl+V)</button>
+          </div>
+        </div>
+        <div class="ex-step-box">
+          <div style="font-size:12.5px; font-weight:800; color:var(--ink); margin-bottom:4px;">⚡ 방법 2 (1번에 끝내기 · F열 퇴근보정 17:00으로 통일)</div>
+          <div style="font-size:12px; color:var(--ink-3); margin-bottom:8px;">시간조정(L열) 대신 F열 퇴근보정을 <code>17:00</code>으로 채워 A열에 <b>1번만 Ctrl+V</b> 합니다. (K열 수식 보호)</div>
+          <button type="button" class="btn btn-outline btn-xs tap" onclick="copyAttFixExcelPart_('AJ_OUT17')">A~J열 1번 복사 (F열=17:00 강제적용)</button>
+        </div>
+      `;
+    } else {
+      actBox.innerHTML = `
+        <div class="ex-step-box primary-box">
+          <div style="font-size:13px; font-weight:900; color:#312E81; margin-bottom:4px;">⚡ 1번에 끝내기 · 엑셀 [수기] 시트 A~J열 복사 (K열 수식 100% 보호)</div>
+          <div style="font-size:12px; color:var(--ink-2); margin-bottom:9px;">복사 후 엑셀 <code>수기</code> 시트 빈 행의 <b>A열(날짜)</b>에 <code>Ctrl+V</code> 하세요. (E출근 · F퇴근 · J메모 자동 입력)</div>
+          <button type="button" class="btn btn-primary btn-sm tap tap-light" style="background:#4F46E5;" onclick="copyAttFixExcelPart_('AJ')">📋 A~J열 복사 (${rows.length}줄 · A열에 Ctrl+V)</button>
+        </div>
+      `;
+    }
+  }
+
+  const tbody = document.getElementById('afx-preview-tbody');
+  if (tbody) {
+    tbody.innerHTML = rows.length ? rows.map(r => {
+      const m30Str = [r.lunch30 ? '점30' : '', r.dinner30 ? '저30' : ''].filter(Boolean).join('/') || '-';
+      const adjStr = r.adjMin !== 0 ? `<span class="badge b-blue">${r.adjMin > 0 ? '+' : ''}${r.adjMin}분</span>` : '-';
+      return `
+        <tr>
+          <td>${esc(r.date)}</td>
+          <td><b>${esc(r.name)}</b></td>
+          <td>${esc(r.reqIn || '-')}</td>
+          <td>${esc(r.reqOut || '-')}</td>
+          <td>${esc(m30Str)}</td>
+          <td>${adjStr}</td>
+          <td style="text-align:left;">${esc((r.adjReasons.length ? r.adjReasons : r.memos).join(' / ') || '-')}</td>
+        </tr>
+      `;
+    }).join('') : '<tr><td colspan="7" style="padding:20px; color:var(--ink-3);">표시할 데이터가 없습니다.</td></tr>';
+  }
+}
+
+function copyAttFixExcelPart_(part) {
+  const rows = collectAttFixExcelRows_();
+  if (!rows.length) { showToast('복사할 내역이 없습니다.'); return; }
+  let lines = [];
+  let msg = '';
+  if (part === 'LM') {
+    lines = rows.map(r => [r.adjMin !== 0 ? String(r.adjMin) : '', r.adjReasons.join(', ')].join('\t'));
+    msg = `② L~M열 ${lines.length}줄 복사 완료! 엑셀 [수기] 시트 같은 행의 L열(시간조정)에 Ctrl+V 하세요. (K열 수식 보호됨)`;
+  } else {
+    const force17 = (part === 'AJ_OUT17');
+    lines = rows.map(r => {
+      const outCol = force17 ? (r.reqOut || '17:00') : (r.reqOut || '');
+      const memo = r.memos.join(', ');
+      return [
+        r.date,
+        r.name,
+        '',
+        '',
+        r.reqIn || '',
+        outCol,
+        r.lunch30 ? '30' : '',
+        r.dinner30 ? '30' : '',
+        '',
+        memo
+      ].join('\t');
+    });
+    msg = force17
+      ? `A~J열 ${lines.length}줄 (F열 퇴근 17:00 보정) 복사 완료! 엑셀 [수기] 시트 빈 행 A열에 Ctrl+V 하세요.`
+      : `① A~J열 ${lines.length}줄 복사 완료! 엑셀 [수기] 시트 빈 행 A열에 Ctrl+V 하세요. (K열 수식 보호됨)`;
+  }
+  const tsv = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(tsv).then(() => showToast(msg)).catch(() => prompt('엑셀 [수기] 시트 붙여넣기용:', tsv));
+  } else {
+    prompt('엑셀 [수기] 시트 붙여넣기용:', tsv);
+  }
+}
+</script>
+
+<!-- taerim-hr-export-v10.5-final-batch-normal-sugi-copy -->

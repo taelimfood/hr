@@ -13799,7 +13799,8 @@ function buildIdxAttFixCardHTML_(f) {
   const canManageRej = Boolean(isMine || (scope.role === 'leader' && (scope.depts || []).includes(f.dept)) || scope.role === 'hr');
   const isRej = Boolean(f.rejected);
   const rm = parseResubmitMeta_(f.reason);
-  const timeTxt = [f.reqIn ? `${L('thIn')} ${f.reqIn}` : '', f.reqOut ? `${L('thOut')} ${f.reqOut}` : ''].filter(Boolean).join(' · ');
+  const _isAdjOut = /^[+-]\d+/.test(String(f.reqOut || '').trim());
+  const timeTxt = _isAdjOut ? `시간인정 ${f.reqOut}` : [f.reqIn ? `${L('thIn')} ${f.reqIn}` : '', f.reqOut ? `${L('thOut')} ${f.reqOut}` : ''].filter(Boolean).join(' · ');
   const s2Cls = isRej ? 'warn' : (f.leaderOk ? 'done' : 'now');
   const s2Txt = isRej ? (I18N[app.lang].stRejected || '반려') : (f.leaderOk ? (f.leaderBy ? `${f.leaderBy}✓` : L('stLeaderOk')) : L('stPending'));
   const s3Cls = isRej ? '' : (f.adminOk ? 'done' : (f.leaderOk ? 'now' : ''));
@@ -21010,4 +21011,4 @@ window.addEventListener('DOMContentLoaded', () => {
   }, 160);
 });
 </script>
-<!-- taerim-hr-export-v10.4-final-smarttts-12wx-life-v3 -->
+<!-- taerim-hr-export-v10.5-final-batch-normal-sugi-copy -->
