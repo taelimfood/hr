@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 포털 v8.7 -->
+<!-- 태림인사총무HR 포털 v10.6 (2027 Step 1) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -4086,8 +4086,8 @@
   }
   .adj-kv-l { font-size: 11px; font-weight: 700; color: var(--ink-3); margin-bottom: 3px; }
   .adj-kv-v { font-size: 14px; font-weight: 800; color: var(--ink); }
-  body.dark .adj-pill.pos { background: rgba(14, 165, 233, 0.22); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.4); }
-  body.dark .adj-pill.neg { background: rgba(245, 158, 11, 0.22); color: #FCD34D; border-color: rgba(251, 191, 36, 0.4); }
+  body.dark-mode .adj-pill.pos { background: rgba(14, 165, 233, 0.22); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.4); }
+  body.dark-mode .adj-pill.neg { background: rgba(245, 158, 11, 0.22); color: #FCD34D; border-color: rgba(251, 191, 36, 0.4); }
   #modal-adj-reason { z-index: 1250; }
 
 </style>
@@ -6647,6 +6647,77 @@
 
 </style>
 
+
+<style id="taerim-v106-step1-foundation">
+  /* ==================== v10.6 STEP 1: FAB CLEARANCE, SPLASH SKIP-TODAY, LOGIN HELP ==================== */
+  .app-main { padding-bottom: 92px !important; }
+  .modal-sheet { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+  .splash-skip-today-btn {
+    margin-top: 2px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.86);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 5px 10px;
+    cursor: pointer;
+    opacity: 0.9;
+  }
+  .splash-skip-today-btn:hover { opacity: 1; color: #FFFFFF; }
+  .login-help-box {
+    display: none;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--amber-soft);
+    border: 1.5px solid #FDE68A;
+    color: var(--amber);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .login-help-box.show { display: flex; flex-direction: column; gap: 8px; }
+  .login-help-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    background: #FFFFFF;
+    color: var(--primary-dark);
+    border: 1.5px solid #93C5FD;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  body.dark-mode .login-help-call { background: #1E293B; color: #7DD3FC; border-color: #38BDF8; }
+  .lv-after-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 9px 13px;
+    border-radius: 12px;
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .lv-after-pill.over {
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1px solid #FECACA;
+  }
+  @media print {
+    body.dark-mode { background: #FFFFFF !important; color: #111827 !important; }
+    .hlp-fab-wrap, .bottom-dock-wrap, .app-header, .app-splash { display: none !important; }
+  }
+</style>
+
 </head>
 <body class="sync-booting">
 
@@ -6681,6 +6752,7 @@
     </div>
     <div class="splash-loading-lbl" id="splash-loading-lbl" style="margin-top:0;">잠시만 기다려 주세요 · 불러오는 중...</div>
     <button type="button" class="splash-skip-btn tap" id="splash-skip-btn" onclick="event.stopPropagation(); finishSplashNow();">확인 · 바로 입장 →</button>
+    <button type="button" class="splash-skip-today-btn" id="splash-skip-today-btn" onclick="event.stopPropagation(); skipSplashToday_();">오늘 하루 스플래시 건너뛰기</button>
     <div class="splash-status-msg" id="splash-status-msg"></div>
     <div class="splash-retry-box" id="splash-retry-box">
       <button type="button" class="splash-retry-btn tap tap-light" id="splash-retry-btn" onclick="event.stopPropagation(); retryBootSync()">다시 연결</button>
@@ -7337,6 +7409,7 @@
           <input type="checkbox" id="my-remember" checked>
         </label>
         <div id="my-demo-hint" style="display:none; font-size:12px; color:var(--primary); font-weight:700;"></div>
+        <div id="my-login-help-box" class="login-help-box"></div>
         <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="verifyMyLogin()" data-i18n="btnVerify">조회하기</button>
       </div>
     </div>
@@ -7498,7 +7571,7 @@
       <img data-inner-char="info" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="인사총무팀 안내">
       <div>
         <div class="inner-mascot-t" data-i18n="stripNotiT">인사총무팀 주요 소식을 전해드려요!</div>
-        <div class="inner-mascot-s" data-i18n="stripNotiS">필독·안전 공지를 놓치지 말고 확인해 주세요. (7개국어 번역 지원)</div>
+        <div class="inner-mascot-s" data-i18n="stripNotiS">필독·안전 공지를 놓치지 말고 확인해 주세요. (8개국어 번역 지원)</div>
       </div>
     </div>
     <div class="card-list">
@@ -7793,7 +7866,7 @@
   </div>
 </div>
 
-<!-- ==================== v7.9: REINSTATE APPLICATION MODAL (TLF33 복직원 · 사진+PDF · 7개국어 · 미리보기) ==================== -->
+<!-- ==================== v7.9: REINSTATE APPLICATION MODAL (TLF33 복직원 · 사진+PDF · 8개국어 · 미리보기) ==================== -->
 <div class="modal-mask" id="modal-reinstate" onclick="if(event.target===this) closeModal('modal-reinstate')">
   <div class="modal-sheet" style="max-width:560px;">
     <div class="sheet-handle"></div>
@@ -7822,7 +7895,7 @@
 
       <div class="form-row-2">
         <div class="field"><label data-i18n="rstRetDateLbl">복직 예정일 *</label><input type="date" id="rst-date"></div>
-        <div class="field"><label data-i18n="rstLeavePeriodLbl">이전 휴직기간 (선택)</label><input type="text" id="rst-leave-period" placeholder="예: 2026-09-01 ~ 2026-11-30"></div>
+        <div class="field"><label data-i18n="rstLeavePeriodLbl">이전 휴직기간 (선택)</label><input type="text" id="rst-leave-period" placeholder="예: 2027-01-01 ~ 2027-03-31"></div>
       </div>
 
       <div class="field">
@@ -8406,13 +8479,13 @@ function trUniItem(it) { return (UNIFORM_TR[app.lang] && UNIFORM_TR[app.lang][it
 function buildDemoData() {
   return {
     config: {
-      year: 2026, resetMonth: 1, resetDay: 1, targetRate: 80, baseDays: 15, stepYears: 3, maxDays: 25,
+      year: 2027, resetMonth: 1, resetDay: 1, targetRate: 80, baseDays: 15, stepYears: 3, maxDays: 25,
       sizesTop: ['S','M','L','XL','2XL','3XL','4XL'],
       sizesBot: ['26','28','30','32','34','36','38','40','42','44','46'],
       sizesMbot: ['28','30','32','34','36','38','40','42','44'],
       sizesBoots: ['230','240','250','260','270','280','290'],
       sizesCap: ['FREE','大'],
-      workYear: 2026, workMonth: 11,
+      workYear: 2027, workMonth: 1,
       deptLeaders: { '냉동반': ['김민수'], '성형반': ['정우진'] },
       holidays: Object.assign({}, DEFAULT_KR_HOLIDAYS)
     },
@@ -9367,7 +9440,7 @@ const _I18N_V79 = {"ko": {"nfEtc": "기타", "logoutBtn": "로그아웃", "logou
 const _T4_V79 = {"ko": {"logoutConfirm": "현재 [{nm}] 계정에서 로그아웃할까요?\n(다른 직원이 로그인할 수 있도록 저장된 정보가 해제됩니다.)", "loggedOutToast": "로그아웃되었습니다.", "stOnLeave": "휴직 중", "stRetiring": "퇴사예정", "mgrGrantOnly": "발생 총 갯수 · 본사관리", "fixedTotLbl": "확정 총연차", "originLbl": "원산지 표시", "previewDraftBadge": "제출 전 미리보기", "previewDraftNote": "💡 제출 시 아래와 같은 공식 A4 양식으로 저장되며, 반장 확인·인사총무팀 승인 후 인쇄/PDF 출력할 수 있습니다.", "previewSavedBadge": "양식 미리보기", "previewSavedNote": "아래 양식과 동일한 형태로 인쇄 또는 PDF 저장됩니다.", "previewPdfSave": "PDF 저장", "previewPdfCopy": "PDF 사본", "m30HomePillHr": "총무 · 팀별 일괄신청", "m30HomePillLeader": "반장 · 우리반 일괄신청", "m30HomePillSelf": "서명 없음 · 3초 신청", "m30BannerHr": "🛡️ <b>인사총무팀(관리자) 모드:</b> 팀을 선택하면 팀원이 표시됩니다. 클릭해서 한 번에 일괄 신청하세요.", "m30BannerLeader": "👷 <b>반장 일괄 신청 ({depts}):</b> 팀원을 클릭해 서명 없이 <b>{mt}</b>으로 신청하세요.", "m30BannerSelf": "기본 식사시간 1시간 대신 <b>30분만 사용</b>할 때 신청하세요. 서명 없이 바로 접수됩니다.", "m30PickTeamPh": "-- 팀(부서)을 먼저 선택하세요 --", "m30PickTeamLbl": "신청할 팀(부서) 선택 *", "m30LeaderTeamLbl": "담당 반 선택", "m30NeedTeam": "팀을 선택하면 팀원 이름이 표시됩니다", "m30NeedTeamBody": "위에서 팀(부서)을 먼저 선택해 주세요.", "m30TeamTitle": "{team} 팀원 ({n}명) · {sel}명 선택됨", "m30NoMembers": "등록된 팀원이 없습니다.", "m30DoneChip": "신청완료", "m30SelChip": "선택됨", "m30NotYet": "미신청", "m30AlreadyDone": "✓ 신청 완료됨", "m30PickEmp": "직원을 선택해 주세요", "m30BtnPickMembers": "팀원을 클릭해 선택해 주세요", "m30BtnBulk": "{mt} · 선택한 {n}명 일괄 신청하기", "m30BtnBulkEmpty": "{mt} 일괄 신청하기", "m30BtnAlready": "{dt} {mt} 이미 신청됨", "m30BtnSelf": "{dt} {mt} 신청하기 (서명 없음)", "m30HistTeam": "{team} 최근 식사 30분 내역", "m30HistAll": "전체 최근 식사 30분 내역", "m30HistSelf": "내 최근 식사 30분 신청 내역", "m30HistEmpty": "신청 내역이 없습니다.", "m30LateRs1Val": "현장 작업 바쁨(사후 누락)", "m30LateRs2Val": "반장님 취합 전달 지연", "m30LateRs3Val": "근태 확인 중 누락 발견", "m30LatePh": "사후 신청 사유를 입력해 주세요 (필수)", "m30ErrLate": "이틀(2일) 이상 지난 날짜입니다. 사후 신청 사유를 입력해 주세요.", "m30ErrTeam": "팀(부서)을 먼저 선택해 주세요.", "m30ErrMembers": "신청할 팀원을 클릭해 선택해 주세요.", "m30ErrEmp": "직원 정보를 확인해 주세요.", "m30Cancelled": "식사 30분 신청이 취소되었습니다.", "m30ExcelDone": "엑셀반영됨", "m30AfterBadge": "사후", "rstPosPh": "예: 사원 / 태림", "rstLeavePeriodPh": "예: 2026-09-01 ~ 2026-11-30", "rstReasonPh": "복직 사유를 입력해 주세요", "rstEtcPh": "기타서류명 (해당 시 입력)", "rstHandoverWhoPh": "해당 시 입력", "rstHandoverNotePh": "해당 시 입력", "rstFileImgOk": "✓ 사진 첨부 완료 ({kb}KB)", "rstFilePdfOk": "✓ PDF 첨부 완료 · {name} ({kb}KB)", "rstPdfTooBig": "PDF 용량이 1.5MB를 초과했습니다. 휴대폰 사진으로 찍어 첨부하거나 용량을 줄여주세요.", "rstOpenPdf": "PDF 열기", "rstErrNameDate": "성명과 복직 예정일을 입력해 주세요.", "rstErrReason": "복직 사유를 입력해 주세요.", "rstErrSign": "하단 서명란에 자필 서명을 해 주세요.", "rstSubmitted": "복직원이 정상 접수되었습니다! 반장님 확인 후 인사총무팀 승인이 진행됩니다.", "rstCardBadge": "복직원 (TLF33)", "rstCardSub": "복직예정일 {dt} · {rs}", "rstApprovedAuto": "복직승인완료", "notiCats": {"필독": "필독", "안내": "안내", "위생안전": "위생안전", "인사·급여": "인사·급여", "기타": "기타"}}, "en": {"logoutConfirm": "Log out from [{nm}]?\n(Saved info on this phone will be cleared.)", "loggedOutToast": "Logged out.", "stOnLeave": "On Leave", "stRetiring": "Leaving Soon", "mgrGrantOnly": "Annual Grant · HQ Managed", "fixedTotLbl": "Fixed Total", "originLbl": "Origin", "previewDraftBadge": "Draft Preview", "previewDraftNote": "💡 This is how your official A4 form will look once submitted. After approval, you can print or save it as PDF.", "previewSavedBadge": "Form Preview", "previewSavedNote": "You can print or save this form as PDF below.", "previewPdfSave": "Save PDF", "previewPdfCopy": "PDF Copy", "m30HomePillHr": "HR · Team Batch", "m30HomePillLeader": "Leader · Team Batch", "m30HomePillSelf": "No Sign · Quick", "m30BannerHr": "🛡️ <b>HR Admin Mode:</b> Select a team and tap members to submit in batch.", "m30BannerLeader": "👷 <b>Leader Batch ({depts}):</b> Tap members to apply <b>{mt}</b> without signature.", "m30BannerSelf": "Apply when taking a <b>30-min meal break</b> instead of 1 hour. No signature required.", "m30PickTeamPh": "-- Select a team first --", "m30PickTeamLbl": "Select Team *", "m30LeaderTeamLbl": "Your Team", "m30NeedTeam": "Select a team to view members", "m30NeedTeamBody": "Please choose a team above first.", "m30TeamTitle": "{team} ({n}) · {sel} selected", "m30NoMembers": "No team members found.", "m30DoneChip": "Applied", "m30SelChip": "Selected", "m30NotYet": "Not applied", "m30AlreadyDone": "✓ Already applied", "m30PickEmp": "Select an employee", "m30BtnPickMembers": "Tap members to select", "m30BtnBulk": "Apply {mt} for {n} selected", "m30BtnBulkEmpty": "Apply {mt} in Batch", "m30BtnAlready": "{dt} {mt} already applied", "m30BtnSelf": "Apply {dt} {mt} (No Sign)", "m30HistTeam": "{team} Recent 30m Meals", "m30HistAll": "All Recent 30m Meals", "m30HistSelf": "My Recent 30m Meals", "m30HistEmpty": "No applications yet.", "m30LateRs1Val": "Busy shift", "m30LateRs2Val": "Late team report", "m30LateRs3Val": "Missed entry", "m30LatePh": "Enter reason (required)", "m30ErrLate": "Date is 2+ days ago. Please enter a reason.", "m30ErrTeam": "Select a team first.", "m30ErrMembers": "Tap at least one member.", "m30ErrEmp": "Please check employee info.", "m30Cancelled": "30-min meal request cancelled.", "m30ExcelDone": "Synced", "m30AfterBadge": "Late", "rstPosPh": "e.g. Staff", "rstLeavePeriodPh": "e.g. 2026-09-01 ~ 2026-11-30", "rstReasonPh": "Enter reason for return", "rstEtcPh": "Other doc name (if any)", "rstHandoverWhoPh": "Optional", "rstHandoverNotePh": "Optional", "rstFileImgOk": "✓ Photo attached ({kb}KB)", "rstFilePdfOk": "✓ PDF attached · {name} ({kb}KB)", "rstPdfTooBig": "PDF exceeds 1.5MB. Please take a photo instead or compress the PDF.", "rstOpenPdf": "Open PDF", "rstErrNameDate": "Please enter name and return date.", "rstErrReason": "Please enter reason.", "rstErrSign": "Please sign in the box below.", "rstSubmitted": "Reinstatement submitted! Pending Leader & HR approval.", "rstCardBadge": "Reinstatement (TLF33)", "rstCardSub": "Return {dt} · {rs}", "rstApprovedAuto": "Approved", "notiCats": {"필독": "Must Read", "안내": "Info", "위생안전": "Safety", "인사·급여": "HR/Pay", "기타": "Other"}}, "ne": {"logoutConfirm": "[{nm}] बाट लगआउट गर्ने हो?\n(यस फोनमा बचत भएको जानकारी हट्नेछ।)", "loggedOutToast": "लगआउट भयो।", "stOnLeave": "बिदामा", "stRetiring": "छोड्दै", "mgrGrantOnly": "जम्मा बिदा · मुख्यालय", "fixedTotLbl": "निश्चित जम्मा बिदा", "originLbl": "उत्पत्ति", "previewDraftBadge": "मस्यौदा पूर्वावलोकन", "previewDraftNote": "💡 पेश गरेपछि तलको आधिकारिक A4 फारम जस्तै बन्नेछ। स्वीकृत पछि PDF बचत गर्न सकिन्छ।", "previewSavedBadge": "फारम पूर्वावलोकन", "previewSavedNote": "तलको फारम जस्तै प्रिन्ट वा PDF बचत हुनेछ।", "previewPdfSave": "PDF बचत", "previewPdfCopy": "PDF प्रतिलिपि", "m30HomePillHr": "HR · टिम एकमुष्ट", "m30HomePillLeader": "लिडर · एकमुष्ट", "m30HomePillSelf": "हस्ताक्षर बिना", "m30BannerHr": "🛡️ <b>HR मोड:</b> टिम छानेर एकैपटक आवेदन दिनुहोस्।", "m30BannerLeader": "👷 <b>लिडर मोड ({depts}):</b> टिम सदस्य छानेर <b>{mt}</b> आवेदन दिनुहोस्।", "m30BannerSelf": "१ घण्टाको सट्टा <b>३० मिनेट खाना</b> लिँदा आवेदन दिनुहोस्। हस्ताक्षर पर्दैन।", "m30PickTeamPh": "-- पहिले टिम छान्नुहोस् --", "m30PickTeamLbl": "टिम छान्नुहोस् *", "m30LeaderTeamLbl": "आफ्नो टिम", "m30NeedTeam": "टिम छानेपछि नाम देखिनेछ", "m30NeedTeamBody": "पहिले माथिबाट टिम छान्नुहोस्।", "m30TeamTitle": "{team} ({n} जना) · {sel} छानियो", "m30NoMembers": "सदस्य भेटिएन।", "m30DoneChip": "दर्ता भयो", "m30SelChip": "छानियो", "m30NotYet": "दर्ता छैन", "m30AlreadyDone": "✓ दर्ता भइसक्यो", "m30PickEmp": "कर्मचारी छान्नुहोस्", "m30BtnPickMembers": "सदस्य छान्नुहोस्", "m30BtnBulk": "{mt} · {n} जना एकमुष्ट आवेदन", "m30BtnBulkEmpty": "{mt} एकमुष्ट आवेदन", "m30BtnAlready": "{dt} {mt} दर्ता भइसक्यो", "m30BtnSelf": "{dt} {mt} आवेदन दिनुहोस्", "m30HistTeam": "{team} हालैको विवरण", "m30HistAll": "सबै हालैको विवरण", "m30HistSelf": "मेरो हालैको विवरण", "m30HistEmpty": "कुनै आवेदन छैन।", "m30LateRs1Val": "काम व्यस्त", "m30LateRs2Val": "ढिला जानकारी", "m30LateRs3Val": "छुटेको थियो", "m30LatePh": "कारण लेख्नुहोस् (अनिवार्य)", "m30ErrLate": "२ दिनभन्दा पुरानो मिति हो। कारण लेख्नुहोस्।", "m30ErrTeam": "पहिले टिम छान्नुहोस्।", "m30ErrMembers": "कम्तिमा १ सदस्य छान्नुहोस्।", "m30ErrEmp": "कर्मचारी विवरण जाँच गर्नुहोस्।", "m30Cancelled": "आवेदन रद्द गरियो।", "m30ExcelDone": "दर्ता", "m30AfterBadge": "ढिला", "rstPosPh": "पद", "rstLeavePeriodPh": "उदा: 2026-09-01 ~ 2026-11-30", "rstReasonPh": "कारण लेख्नुहोस्", "rstEtcPh": "अन्य कागजातको नाम", "rstHandoverWhoPh": "ऐच्छिक", "rstHandoverNotePh": "ऐच्छिक", "rstFileImgOk": "✓ फोटो संलग्न ({kb}KB)", "rstFilePdfOk": "✓ PDF संलग्न · {name} ({kb}KB)", "rstPdfTooBig": "PDF 1.5MB भन्दा ठूलो छ। फोटो खिचेर हाल्नुहोस्।", "rstOpenPdf": "PDF खोल्नुहोस्", "rstErrNameDate": "नाम र मिति भर्नुहोस्।", "rstErrReason": "कारण लेख्नुहोस्।", "rstErrSign": "तल हस्ताक्षर गर्नुहोस्।", "rstSubmitted": "पुनर्बहाली निवेदन दर्ता भयो! लिडर र HR स्वीकृतिको पर्खाइमा छ।", "rstCardBadge": "पुनर्बहाली (TLF33)", "rstCardSub": "फर्कने मिति {dt} · {rs}", "rstApprovedAuto": "स्वीकृत", "notiCats": {"필독": "जरूरी", "안내": "जानकारी", "위생안전": "सुरक्षा", "인사·급여": "HR/तलब", "기타": "अन्य"}}, "vi": {"logoutConfirm": "Đăng xuất khỏi tài khoản [{nm}]?\n(Thông tin lưu trên máy này sẽ bị xóa.)", "loggedOutToast": "Đã đăng xuất.", "stOnLeave": "Tạm nghỉ", "stRetiring": "Sắp nghỉ", "mgrGrantOnly": "Tổng phép · Quản lý HQ", "fixedTotLbl": "Tổng phép cố định", "originLbl": "Xuất xứ", "previewDraftBadge": "Xem trước bản nháp", "previewDraftNote": "💡 Sau khi nộp, đơn sẽ hiển thị đúng mẫu A4 bên dưới. Có thể in/lưu PDF sau khi duyệt.", "previewSavedBadge": "Xem trước biểu mẫu", "previewSavedNote": "Bạn có thể in hoặc lưu PDF đúng theo mẫu này.", "previewPdfSave": "Lưu PDF", "previewPdfCopy": "Bản sao PDF", "m30HomePillHr": "HR · Cả tổ", "m30HomePillLeader": "Tổ trưởng · Cả tổ", "m30HomePillSelf": "Không ký · 3 giây", "m30BannerHr": "🛡️ <b>Chế độ HR:</b> Chọn tổ rồi chạm tên để đăng ký hàng loạt.", "m30BannerLeader": "👷 <b>Tổ trưởng ({depts}):</b> Chạm chọn thành viên để đăng ký <b>{mt}</b>.", "m30BannerSelf": "Đăng ký khi ăn <b>30 phút</b> thay vì 1 giờ. Không cần chữ ký.", "m30PickTeamPh": "-- Chọn bộ phận trước --", "m30PickTeamLbl": "Chọn bộ phận *", "m30LeaderTeamLbl": "Tổ phụ trách", "m30NeedTeam": "Chọn tổ để hiện danh sách", "m30NeedTeamBody": "Vui lòng chọn tổ ở trên trước.", "m30TeamTitle": "{team} ({n} người) · đã chọn {sel}", "m30NoMembers": "Chưa có thành viên.", "m30DoneChip": "Đã nộp", "m30SelChip": "Đã chọn", "m30NotYet": "Chưa nộp", "m30AlreadyDone": "✓ Đã đăng ký", "m30PickEmp": "Vui lòng chọn tên", "m30BtnPickMembers": "Chạm chọn thành viên", "m30BtnBulk": "Đăng ký {mt} cho {n} người", "m30BtnBulkEmpty": "Đăng ký hàng loạt {mt}", "m30BtnAlready": "{dt} {mt} đã đăng ký", "m30BtnSelf": "Đăng ký {dt} {mt} (Không ký)", "m30HistTeam": "Lịch sử 30p của {team}", "m30HistAll": "Tất cả lịch sử 30p", "m30HistSelf": "Lịch sử 30p của tôi", "m30HistEmpty": "Chưa có dữ liệu.", "m30LateRs1Val": "Việc gấp tại xưởng", "m30LateRs2Val": "Báo cáo muộn", "m30LateRs3Val": "Bỏ sót chấm công", "m30LatePh": "Nhập lý do bổ sung (bắt buộc)", "m30ErrLate": "Quá 2 ngày. Vui lòng nhập lý do.", "m30ErrTeam": "Hãy chọn bộ phận trước.", "m30ErrMembers": "Chạm chọn ít nhất 1 người.", "m30ErrEmp": "Kiểm tra thông tin nhân viên.", "m30Cancelled": "Đã hủy đăng ký ăn 30 phút.", "m30ExcelDone": "Đã vào Excel", "m30AfterBadge": "Bổ sung", "rstPosPh": "VD: Nhân viên", "rstLeavePeriodPh": "VD: 2026-09-01 ~ 2026-11-30", "rstReasonPh": "Nhập lý do quay lại", "rstEtcPh": "Tên giấy tờ khác", "rstHandoverWhoPh": "Tùy chọn", "rstHandoverNotePh": "Tùy chọn", "rstFileImgOk": "✓ Đã đính kèm ảnh ({kb}KB)", "rstFilePdfOk": "✓ Đã đính kèm PDF · {name} ({kb}KB)", "rstPdfTooBig": "Tệp PDF vượt quá 1.5MB. Hãy chụp ảnh hoặc nén nhỏ lại.", "rstOpenPdf": "Mở PDF", "rstErrNameDate": "Vui lòng chọn tên và ngày trở lại.", "rstErrReason": "Vui lòng nhập lý do.", "rstErrSign": "Vui lòng ký tên bên dưới.", "rstSubmitted": "Đã nộp đơn đi làm lại! Chờ tổ trưởng và HR duyệt.", "rstCardBadge": "Đi làm lại (TLF33)", "rstCardSub": "Ngày trở lại {dt} · {rs}", "rstApprovedAuto": "Đã duyệt", "notiCats": {"필독": "Quan trọng", "안내": "Thông báo", "위생안전": "An toàn", "인사·급여": "Nhân sự", "기타": "Khác"}}, "th": {"logoutConfirm": "ต้องการออกจากระบบบัญชี [{nm}] หรือไม่?\n(ข้อมูลที่จำไว้ในเครื่องนี้จะถูกลบ)", "loggedOutToast": "ออกจากระบบแล้ว", "stOnLeave": "พักงาน", "stRetiring": "เตรียมลาออก", "mgrGrantOnly": "วันลาทั้งหมด · สำนักงานใหญ่", "fixedTotLbl": "วันลาสุทธิ", "originLbl": "แหล่งที่มา", "previewDraftBadge": "ตัวอย่างก่อนส่ง", "previewDraftNote": "💡 เมื่อส่งคำขอแล้วเอกสาร A4 จะแสดงดังด้านล่าง หลังอนุมัติสามารถพิมพ์หรือบันทึก PDF ได้", "previewSavedBadge": "ตัวอย่างเอกสาร", "previewSavedNote": "สามารถพิมพ์หรือบันทึก PDF ตามรูปแบบด้านล่างได้", "previewPdfSave": "บันทึก PDF", "previewPdfCopy": "สำเนา PDF", "m30HomePillHr": "HR · เลือกทั้งทีม", "m30HomePillLeader": "หัวหน้า · ทั้งทีม", "m30HomePillSelf": "ไม่ต้องเซ็น", "m30BannerHr": "🛡️ <b>โหมด HR:</b> เลือกแผนกแล้วแตะชื่อเพื่อยื่นพร้อมกัน", "m30BannerLeader": "👷 <b>หัวหน้า ({depts}):</b> แตะเลือกพนักงานเพื่อขอ <b>{mt}</b>", "m30BannerSelf": "ยื่นเมื่อพักอาหาร <b>30 นาที</b> แทน 1 ชม. ไม่ต้องเซ็นชื่อ", "m30PickTeamPh": "-- เลือกแผนกก่อน --", "m30PickTeamLbl": "เลือกแผนก *", "m30LeaderTeamLbl": "แผนกที่ดูแล", "m30NeedTeam": "เลือกแผนกเพื่อดูรายชื่อ", "m30NeedTeamBody": "กรุณาเลือกแผนกด้านบนก่อน", "m30TeamTitle": "{team} ({n} คน) · เลือกแล้ว {sel}", "m30NoMembers": "ไม่พบรายชื่อ", "m30DoneChip": "ยื่นแล้ว", "m30SelChip": "เลือกแล้ว", "m30NotYet": "ยังไม่ยื่น", "m30AlreadyDone": "✓ ยื่นแล้ว", "m30PickEmp": "กรุณาเลือกพนักงาน", "m30BtnPickMembers": "แตะเพื่อเลือกสมาชิก", "m30BtnBulk": "ยื่น {mt} ({n} คน)", "m30BtnBulkEmpty": "ยื่นกลุ่ม {mt}", "m30BtnAlready": "{dt} {mt} ยื่นไปแล้ว", "m30BtnSelf": "ยื่น {dt} {mt} (ไม่ต้องเซ็น)", "m30HistTeam": "ประวัติ 30 นาทีของ {team}", "m30HistAll": "ประวัติทั้งหมด", "m30HistSelf": "ประวัติของฉัน", "m30HistEmpty": "ยังไม่มีรายการ", "m30LateRs1Val": "งานเร่ง", "m30LateRs2Val": "ส่งข้อมูลช้า", "m30LateRs3Val": "ตกหล่น", "m30LatePh": "ระบุเหตุผล (จำเป็น)", "m30ErrLate": "ย้อนหลังเกิน 2 วัน กรุณาระบุเหตุผล", "m30ErrTeam": "กรุณาเลือกแผนกก่อน", "m30ErrMembers": "เลือกอย่างน้อย 1 คน", "m30ErrEmp": "ตรวจสอบข้อมูลพนักงาน", "m30Cancelled": "ยกเลิกคำขอเรียบร้อยแล้ว", "m30ExcelDone": "ลง Excel แล้ว", "m30AfterBadge": "ย้อนหลัง", "rstPosPh": "เช่น พนักงาน", "rstLeavePeriodPh": "เช่น 2026-09-01 ~ 2026-11-30", "rstReasonPh": "ระบุเหตุผล", "rstEtcPh": "ชื่อเอกสารอื่น", "rstHandoverWhoPh": "ถ้ามี", "rstHandoverNotePh": "ถ้ามี", "rstFileImgOk": "✓ แนบรูปแล้ว ({kb}KB)", "rstFilePdfOk": "✓ แนบ PDF แล้ว · {name} ({kb}KB)", "rstPdfTooBig": "ไฟล์ PDF เกิน 1.5MB กรุณาถ่ายรูปแนบแทน", "rstOpenPdf": "เปิด PDF", "rstErrNameDate": "กรุณาเลือกชื่อและวันที่", "rstErrReason": "กรุณาระบุเหตุผล", "rstErrSign": "กรุณาเซ็นชื่อด้านล่าง", "rstSubmitted": "ส่งใบกลับเข้าทำงานแล้ว! รอหัวหน้าและ HR อนุมัติ", "rstCardBadge": "ใบกลับทำงาน (TLF33)", "rstCardSub": "กลับวันที่ {dt} · {rs}", "rstApprovedAuto": "อนุมัติแล้ว", "notiCats": {"필독": "สำคัญ", "안내": "ประกาศ", "위생안전": "ความปลอดภัย", "인사·급여": "บุคคล", "기타": "อื่นๆ"}}, "ru": {"logoutConfirm": "Выйти из профиля [{nm}]?\n(Сохранённые данные на этом телефоне будут удалены.)", "loggedOutToast": "Вы вышли из системы.", "stOnLeave": "В отпуске", "stRetiring": "Увольняется", "mgrGrantOnly": "Всего дней · Головной офис", "fixedTotLbl": "Итого дней", "originLbl": "Происхождение", "previewDraftBadge": "Черновик", "previewDraftNote": "💡 Так будет выглядеть официальный бланк A4 после отправки. После одобрения доступна печать/PDF.", "previewSavedBadge": "Предпросмотр", "previewSavedNote": "Ниже можно распечатать или сохранить документ в PDF.", "previewPdfSave": "Скачать PDF", "previewPdfCopy": "Копия PDF", "m30HomePillHr": "HR · Группой", "m30HomePillLeader": "Бригадир · Группой", "m30HomePillSelf": "Без подписи", "m30BannerHr": "🛡️ <b>Режим HR:</b> выберите отдел и отметьте сотрудников.", "m30BannerLeader": "👷 <b>Бригадир ({depts}):</b> отметьте сотрудников для <b>{mt}</b>.", "m30BannerSelf": "Если обед сокращён до <b>30 минут</b> вместо 1 часа. Подпись не нужна.", "m30PickTeamPh": "-- Сначала выберите отдел --", "m30PickTeamLbl": "Выберите отдел *", "m30LeaderTeamLbl": "Ваш отдел", "m30NeedTeam": "Выберите отдел для списка", "m30NeedTeamBody": "Сначала выберите отдел выше.", "m30TeamTitle": "{team} ({n} чел.) · выбрано {sel}", "m30NoMembers": "Нет сотрудников.", "m30DoneChip": "Подано", "m30SelChip": "Выбрано", "m30NotYet": "Не подано", "m30AlreadyDone": "✓ Уже подано", "m30PickEmp": "Выберите сотрудника", "m30BtnPickMembers": "Выберите сотрудников", "m30BtnBulk": "Подать {mt} ({n} чел.)", "m30BtnBulkEmpty": "Подать {mt} группой", "m30BtnAlready": "{dt} {mt} уже подано", "m30BtnSelf": "Подать {dt} {mt} (без подписи)", "m30HistTeam": "История {team}", "m30HistAll": "Вся история 30м", "m30HistSelf": "Моя история 30м", "m30HistEmpty": "Заявок нет.", "m30LateRs1Val": "Загруженность на линии", "m30LateRs2Val": "Поздний отчёт", "m30LateRs3Val": "Пропуск", "m30LatePh": "Укажите причину (обяз.)", "m30ErrLate": "Прошло 2+ дня. Укажите причину.", "m30ErrTeam": "Выберите отдел.", "m30ErrMembers": "Выберите хотя бы 1 человека.", "m30ErrEmp": "Проверьте данные.", "m30Cancelled": "Заявка отменена.", "m30ExcelDone": "В Excel", "m30AfterBadge": "Поздно", "rstPosPh": "Напр.: Сотрудник", "rstLeavePeriodPh": "Напр.: 2026-09-01 ~ 2026-11-30", "rstReasonPh": "Укажите причину", "rstEtcPh": "Название документа", "rstHandoverWhoPh": "Необязательно", "rstHandoverNotePh": "Необязательно", "rstFileImgOk": "✓ Фото прикреплено ({kb}KB)", "rstFilePdfOk": "✓ PDF прикреплён · {name} ({kb}KB)", "rstPdfTooBig": "PDF больше 1.5MB. Сделайте фото документа.", "rstOpenPdf": "Открыть PDF", "rstErrNameDate": "Выберите имя и дату.", "rstErrReason": "Укажите причину.", "rstErrSign": "Поставьте подпись ниже.", "rstSubmitted": "Заявление отправлено! Ожидает одобрения бригадира и HR.", "rstCardBadge": "Выход на работу (TLF33)", "rstCardSub": "Выход {dt} · {rs}", "rstApprovedAuto": "Одобрено", "notiCats": {"필독": "Важно", "안내": "Инфо", "위생안전": "ТБ", "인사·급여": "Кадры", "기타": "Другое"}}, "kk": {"logoutConfirm": "[{nm}] аккаунтынан шығасыз ба?\n(Осы телефондағы сақталған деректер өшеді.)", "loggedOutToast": "Жүйеден шықтыңыз.", "stOnLeave": "Демалыста", "stRetiring": "Кететін", "mgrGrantOnly": "Жалпы демалыс · Бас кеңсе", "fixedTotLbl": "Бекітілген демалыс", "originLbl": "Шығу тегі", "previewDraftBadge": "Алдын ала үлгі", "previewDraftNote": "💡 Жіберген соң төмендегідей ресми A4 бланк сақталады.", "previewSavedBadge": "Үлгі көрінісі", "previewSavedNote": "Төмендегі түрде басып шығаруға немесе PDF сақтауға болады.", "previewPdfSave": "PDF сақтау", "previewPdfCopy": "PDF көшірме", "m30HomePillHr": "HR · Топпен", "m30HomePillLeader": "Бригадир · Топпен", "m30HomePillSelf": "Қолсыз", "m30BannerHr": "🛡️ <b>HR режимі:</b> бөлімді таңдап белгілеңіз.", "m30BannerLeader": "👷 <b>Бригадир ({depts}):</b> мүшелерді белгілеп <b>{mt}</b> беріңіз.", "m30BannerSelf": "1 сағат орнына <b>30 минут</b> тамақтану үшін. Қолтаңба қажет емес.", "m30PickTeamPh": "-- Бөлімді таңдаңыз --", "m30PickTeamLbl": "Бөлім *", "m30LeaderTeamLbl": "Сіздің бөлім", "m30NeedTeam": "Тізім үшін бөлімді таңдаңыз", "m30NeedTeamBody": "Алдымен жоғарыдан бөлімді таңдаңыз.", "m30TeamTitle": "{team} ({n} адам) · {sel} таңдалды", "m30NoMembers": "Қызметкерлер жоқ.", "m30DoneChip": "Берілді", "m30SelChip": "Таңдалды", "m30NotYet": "Берілмеген", "m30AlreadyDone": "✓ Берілген", "m30PickEmp": "Қызметкерді таңдаңыз", "m30BtnPickMembers": "Мүшелерді таңдаңыз", "m30BtnBulk": "{mt} ({n} адам)", "m30BtnBulkEmpty": "{mt} топпен беру", "m30BtnAlready": "{dt} {mt} берілген", "m30BtnSelf": "{dt} {mt} беру", "m30HistTeam": "{team} тарихы", "m30HistAll": "Барлық тарих", "m30HistSelf": "Менің тарихым", "m30HistEmpty": "Өтінімдер жоқ.", "m30LateRs1Val": "Жұмыс қарбалас", "m30LateRs2Val": "Кеш хабарланды", "m30LateRs3Val": "Қалып қойған", "m30LatePh": "Себебін жазыңыз (міндетті)", "m30ErrLate": "2 күннен асты. Себебін жазыңыз.", "m30ErrTeam": "Бөлімді таңдаңыз.", "m30ErrMembers": "Кемінде 1 адам таңдаңыз.", "m30ErrEmp": "Деректерді тексеріңіз.", "m30Cancelled": "Өтінім жойылды.", "m30ExcelDone": "Excel-де", "m30AfterBadge": "Кеш", "rstPosPh": "Мыс: Қызметкер", "rstLeavePeriodPh": "Мыс: 2026-09-01 ~ 2026-11-30", "rstReasonPh": "Себебін жазыңыз", "rstEtcPh": "Құжат атауы", "rstHandoverWhoPh": "Қаласаңыз", "rstHandoverNotePh": "Қаласаңыз", "rstFileImgOk": "✓ Фото тіркелді ({kb}KB)", "rstFilePdfOk": "✓ PDF тіркелді · {name} ({kb}KB)", "rstPdfTooBig": "PDF 1.5MB-тан үлкен. Құжатты суретке түсіріп жіберіңіз.", "rstOpenPdf": "PDF ашу", "rstErrNameDate": "Аты-жөні мен күнін таңдаңыз.", "rstErrReason": "Себебін жазыңыз.", "rstErrSign": "Төменде қол қойыңыз.", "rstSubmitted": "Өтініш жіберілді! Бригадир мен HR растауын күтуде.", "rstCardBadge": "Жұмысқа оралу (TLF33)", "rstCardSub": "Шығу күні {dt} · {rs}", "rstApprovedAuto": "Расталды", "notiCats": {"필독": "Маңызды", "안내": "Ақпарат", "위생안전": "Қауіпсіздік", "인사·급여": "Кадр", "기타": "Басқа"}}, "my": {"logoutConfirm": "[{nm}] အကောင့်မှ ထွက်မလား?\n(ဤဖုန်းတွင် မှတ်ထားသော အချက်အလက် ပျက်သွားပါမည်။)", "loggedOutToast": "ထွက်ပြီးပါပြီ။", "stOnLeave": "ခွင့်ရှည်", "stRetiring": "ထွက်ရန်စီစဉ်", "mgrGrantOnly": "ရုံးဝန်ထမ်း · ခွင့်သီးသန့်", "fixedTotLbl": "စုစုပေါင်း", "originLbl": "မူရင်း", "previewDraftBadge": "ပေးပို့မီ အကြိုကြည့်", "previewDraftNote": "ပေးပို့မီ ပုံစံအတိုင်း ကြိုတင်စစ်ဆေးနိုင်ပါသည်။", "previewSavedBadge": "လျှောက်ထားပြီးပုံစံ", "previewSavedNote": "ပရင့်ထုတ်ရန် သို့မဟုတ် PDF သိမ်းရန် အောက်ခလုတ်ကို နှိပ်ပါ။", "previewPdfSave": "PDF သိမ်း", "previewPdfCopy": "မိတ္တူ", "m30HomePillHr": "HR အဖွဲ့လိုက်", "m30HomePillLeader": "ခေါင်းဆောင် အဖွဲ့လိုက်", "m30HomePillSelf": "လက်မှတ်မလို", "m30BannerHr": "HR စီမံသူ: အောက်တွင် ဌာနရွေးပြီး အဖွဲ့ဝင်များကို နှိပ်၍ လျှောက်ပါ။", "m30BannerLeader": "👷 <b>{depts}</b> ခေါင်းဆောင်: အဖွဲ့ဝင်များကို နှိပ်၍ <b>{mt}</b> လျှောက်ပါ။", "m30BannerSelf": "ပုံမှန် ၁ နာရီထမင်းစားချိန်ကို <b>၃၀ မိနစ်</b>သာ စားလိုပါက လျှောက်ပါ။ လက်မှတ်မလိုပါ။", "m30PickTeamPh": "ဌာန / အဖွဲ့ ရွေးပါ", "m30PickTeamLbl": "ဌာန (အဖွဲ့) ရွေးရန်", "m30LeaderTeamLbl": "ဌာနပြောင်းရန်", "m30NeedTeam": "ဌာနကို ဦးစွာရွေးပါ", "m30NeedTeamBody": "အထက်တွင် ဌာနရွေးပါက အဖွဲ့ဝင်စာရင်း ပေါ်လာပါမည်။", "m30TeamTitle": "{team} ({cnt} ဦး ရွေးထား)", "m30NoMembers": "အဖွဲ့ဝင်မရှိပါ", "m30DoneChip": "ပြီးစီး ✓", "m30SelChip": "ရွေးပြီး", "m30NotYet": "မလျှောက်ရသေး", "m30AlreadyDone": "လျှောက်ပြီး ✓", "m30PickEmp": "ဝန်ထမ်းရွေးပါ", "m30BtnPickMembers": "အဖွဲ့ဝင်ရွေးပါ", "m30BtnBulk": "{mt} {n} ဦး တစ်ပြိုင်နက်လျှောက်ရန်", "m30BtnBulkEmpty": "{mt} အဖွဲ့ဝင်ရွေးပါ", "m30BtnAlready": "{mt} လျှောက်ပြီးသားဖြစ်သည်", "m30BtnSelf": "{mt} လျှောက်ထားရန် (လက်မှတ်မလို)", "m30HistTeam": "အဖွဲ့ ၃၀မိနစ်ထမင်း မှတ်တမ်း", "m30HistAll": "လတ်တလော ၃၀မိနစ်ထမင်း မှတ်တမ်း", "m30HistSelf": "ကျွန်ုပ်၏ ၃၀မိနစ်ထမင်း မှတ်တမ်း", "m30HistEmpty": "မှတ်တမ်းမရှိသေးပါ။", "m30LateRs1Val": "လုပ်ငန်းခွင်အလုပ်များ၍ နောက်ကျ", "m30LateRs2Val": "စုစည်းနောက်ကျ", "m30LateRs3Val": "ကျန်ခဲ့၍ နောက်မှထည့်", "m30LatePh": "နောက်ကျလျှောက်ရသည့် အကြောင်းရင်းရေးပါ (မဖြစ်မနေ)", "m30ErrLate": "၂ ရက်ကျော် နောက်ကျလျှောက်မှုအတွက် အကြောင်းရင်းရေးပါ။", "m30ErrTeam": "ဌာနကို ရွေးပါ။", "m30ErrMembers": "ဝန်ထမ်းအနည်းဆုံး ၁ ဦး ရွေးပါ။", "m30ErrEmp": "ဝန်ထမ်းရွေးပါ။", "m30Cancelled": "ပယ်ဖျက်ပြီးပါပြီ။", "m30ExcelDone": "Excel ထည့်ပြီး", "m30AfterBadge": "နောက်ကျ", "rstPosPh": "ဥပမာ: ဝန်ထမ်း", "rstLeavePeriodPh": "ဥပမာ: 2026-09-01 ~ 2026-11-30", "rstReasonPh": "ပြန်ဝင်အကြောင်းရင်းရေးပါ", "rstEtcPh": "အခြားစာရွက်အမည်", "rstHandoverWhoPh": "ရှိပါကရေးပါ", "rstHandoverNotePh": "ရှိပါကရေးပါ", "rstFileImgOk": "ဓာတ်ပုံ ပူးတွဲပြီး", "rstFilePdfOk": "PDF ပူးတွဲပြီး", "rstPdfTooBig": "PDF ဖိုင် 1.5MB ထက် မကြီးရပါ။", "rstOpenPdf": "PDF ဖွင့်ကြည့်", "rstErrNameDate": "အမည်နှင့် ပြန်ဝင်ရက်ကို ထည့်ပါ။", "rstErrReason": "ပြန်ဝင်အကြောင်းရင်း ရေးပါ။", "rstErrSign": "လက်မှတ်ထိုးပေးပါ။", "rstSubmitted": "အလုပ်ပြန်ဝင်လွှာ ပေးပို့ပြီးပါပြီ", "rstCardBadge": "အလုပ်ပြန်ဝင်လွှာ", "rstCardSub": "ပြန်ဝင်မည့်ရက်", "rstApprovedAuto": "အတည်ပြုပြီး (အလုပ်တက်ပြောင်းပြီး)", "notiCats": {"필독": "အရေးကြီး", "안내": "အသိပေး", "위생안전": "ဘေးကင်း", "인사·급여": "ဝန်ထမ်း", "기타": "အခြား"}}};
 Object.keys(_I18N_V79).forEach(k => { if (I18N[k]) Object.assign(I18N[k], _I18N_V79[k]); });
 Object.keys(_T4_V79).forEach(k => { if (T4[k]) Object.assign(T4[k], _T4_V79[k]); });
-const _I18N_V86 = {"ko": {"mascotTip": "톡! 한마디", "stripNotiT": "인사총무팀 주요 소식을 전해드려요!", "stripNotiS": "필독·안전 공지를 놓치지 말고 확인해 주세요. (7개국어 번역 지원)", "stripTrT": "안전과 위생이 가장 먼저예요!", "stripTrS": "필수 교육 내용을 확인하고 간편하게 모바일 이수 서명을 완료해 주세요.", "stripSugT": "여러분의 소중한 의견에 귀 기울일게요!", "stripSugS": "작성자 정보는 수집하지 않습니다. 현장 개선 아이디어를 편하게 남겨주세요."}, "en": {"mascotTip": "Tap!", "stripNotiT": "HR & General Affairs Updates", "stripNotiS": "Check important & safety notices. (7-language translation supported)", "stripTrT": "Safety & Hygiene Come First!", "stripTrS": "Review required training and complete your mobile signature easily.", "stripSugT": "We Listen to Your Voice!", "stripSugS": "100% anonymous — no personal info collected. Share any workplace ideas."}, "vi": {"mascotTip": "Chạm!", "stripNotiT": "Thông báo mới từ Phòng Nhân sự!", "stripNotiS": "Đừng bỏ lỡ thông báo quan trọng & an toàn. (Hỗ trợ dịch 7 ngôn ngữ)", "stripTrT": "An toàn & Vệ sinh là trên hết!", "stripTrS": "Xem nội dung đào tạo bắt buộc và ký hoàn thành ngay trên điện thoại.", "stripSugT": "Chúng tôi luôn lắng nghe bạn!", "stripSugS": "Hoàn toàn ẩn danh, không lưu thông tin cá nhân. Hãy thoải mái góp ý."}, "th": {"mascotTip": "แตะเลย!", "stripNotiT": "ข่าวสารสำคัญจากฝ่ายบุคคลและธุรการ!", "stripNotiS": "อย่าพลาดประกาศสำคัญและความปลอดภัย (รองรับแปล 7 ภาษา)", "stripTrT": "ความปลอดภัยและสุขอนามัยมาก่อนเสมอ!", "stripTrS": "ตรวจสอบเนื้อหาอบรมบังคับและลงลายมือชื่อผ่านมือถือได้ง่ายๆ", "stripSugT": "เรารับฟังทุกความคิดเห็นของคุณ!", "stripSugS": "ไม่ระบุตัวตน 100% ส่งข้อเสนอแนะเพื่อพัฒนาหน้างานได้เลย"}, "ru": {"mascotTip": "Нажми!", "stripNotiT": "Важные новости от отдела HR!", "stripNotiS": "Не пропустите обязательные и безопасные объявления (перевод на 7 языков).", "stripTrT": "Безопасность и гигиена — прежде всего!", "stripTrS": "Ознакомьтесь с обучением и поставьте электронную подпись в телефоне.", "stripSugT": "Мы прислушиваемся к вашему мнению!", "stripSugS": "Полностью анонимно. Поделитесь идеями по улучшению условий работы."}, "kk": {"mascotTip": "Басыңыз!", "stripNotiT": "HR бөлімінің маңызды жаңалықтары!", "stripNotiS": "Міндетті және қауіпсіздік хабарландыруларын жіберіп алмаңыз (7 тілде).", "stripTrT": "Қауіпсіздік пен гигиена — бірінші орында!", "stripTrS": "Міндетті оқытуды қарап, телефонда қол қойып аяқтаңыз.", "stripSugT": "Сіздің пікіріңіз біз үшін маңызды!", "stripSugS": "Толықтай жасырын. Жұмыс орнын жақсарту идеяларыңызды жазыңыз."}, "ne": {"mascotTip": "थिच्नुहोस्!", "stripNotiT": "HR विभागका मुख्य सूचनाहरू!", "stripNotiS": "जरूरी तथा सुरक्षा सूचना नछुटाउनुहोस्। (७ भाषा अनुवाद उपलब्ध)", "stripTrT": "सुरक्षा र सरसफाइ सबैभन्दा पहिले!", "stripTrS": "अनिवार्य तालिम पढेर मोबाइलमै सजिलै हस्ताक्षर पूरा गर्नुहोस्।", "stripSugT": "हामी तपाईंको सुझाव सुन्छौं!", "stripSugS": "नाम गोप्य रहन्छ। कार्यस्थल सुधारका सुझाव निर्धक्क लेख्नुहोस्।"}, "my": {"mascotTip": "နှိပ်ကြည့်!", "stripNotiT": "HR မှ အရေးကြီးသတင်းများ မျှဝေပေးနေပါတယ်!", "stripNotiS": "အရေးကြီး·ဘေးကင်းရေး အသိပေးချက်များကို စစ်ဆေးပါ။ (၈ ဘာသာ ဘာသာပြန်နိုင်)", "stripTrT": "ဘေးကင်းရေးနှင့် သန့်ရှင်းရေးက အဓိကပါ!", "stripTrS": "မဖြစ်မနေ သင်တန်းကို စစ်ဆေးပြီး ဖုန်းဖြင့် လက်မှတ်ထိုးပါ။", "stripSugT": "သင့်အကြံပြုချက်များကို နားထောင်နေပါတယ်!", "stripSugS": "အမည်မသိမ်းဆည်းပါ။ လုပ်ငန်းခွင်တိုးတက်ရေး အကြံပြုနိုင်ပါသည်။"}};
+const _I18N_V86 = {"ko": {"mascotTip": "톡! 한마디", "stripNotiT": "인사총무팀 주요 소식을 전해드려요!", "stripNotiS": "필독·안전 공지를 놓치지 말고 확인해 주세요. (8개국어 번역 지원)", "stripTrT": "안전과 위생이 가장 먼저예요!", "stripTrS": "필수 교육 내용을 확인하고 간편하게 모바일 이수 서명을 완료해 주세요.", "stripSugT": "여러분의 소중한 의견에 귀 기울일게요!", "stripSugS": "작성자 정보는 수집하지 않습니다. 현장 개선 아이디어를 편하게 남겨주세요."}, "en": {"mascotTip": "Tap!", "stripNotiT": "HR & General Affairs Updates", "stripNotiS": "Check important & safety notices. (7-language translation supported)", "stripTrT": "Safety & Hygiene Come First!", "stripTrS": "Review required training and complete your mobile signature easily.", "stripSugT": "We Listen to Your Voice!", "stripSugS": "100% anonymous — no personal info collected. Share any workplace ideas."}, "vi": {"mascotTip": "Chạm!", "stripNotiT": "Thông báo mới từ Phòng Nhân sự!", "stripNotiS": "Đừng bỏ lỡ thông báo quan trọng & an toàn. (Hỗ trợ dịch 7 ngôn ngữ)", "stripTrT": "An toàn & Vệ sinh là trên hết!", "stripTrS": "Xem nội dung đào tạo bắt buộc và ký hoàn thành ngay trên điện thoại.", "stripSugT": "Chúng tôi luôn lắng nghe bạn!", "stripSugS": "Hoàn toàn ẩn danh, không lưu thông tin cá nhân. Hãy thoải mái góp ý."}, "th": {"mascotTip": "แตะเลย!", "stripNotiT": "ข่าวสารสำคัญจากฝ่ายบุคคลและธุรการ!", "stripNotiS": "อย่าพลาดประกาศสำคัญและความปลอดภัย (รองรับแปล 7 ภาษา)", "stripTrT": "ความปลอดภัยและสุขอนามัยมาก่อนเสมอ!", "stripTrS": "ตรวจสอบเนื้อหาอบรมบังคับและลงลายมือชื่อผ่านมือถือได้ง่ายๆ", "stripSugT": "เรารับฟังทุกความคิดเห็นของคุณ!", "stripSugS": "ไม่ระบุตัวตน 100% ส่งข้อเสนอแนะเพื่อพัฒนาหน้างานได้เลย"}, "ru": {"mascotTip": "Нажми!", "stripNotiT": "Важные новости от отдела HR!", "stripNotiS": "Не пропустите обязательные и безопасные объявления (перевод на 7 языков).", "stripTrT": "Безопасность и гигиена — прежде всего!", "stripTrS": "Ознакомьтесь с обучением и поставьте электронную подпись в телефоне.", "stripSugT": "Мы прислушиваемся к вашему мнению!", "stripSugS": "Полностью анонимно. Поделитесь идеями по улучшению условий работы."}, "kk": {"mascotTip": "Басыңыз!", "stripNotiT": "HR бөлімінің маңызды жаңалықтары!", "stripNotiS": "Міндетті және қауіпсіздік хабарландыруларын жіберіп алмаңыз (7 тілде).", "stripTrT": "Қауіпсіздік пен гигиена — бірінші орында!", "stripTrS": "Міндетті оқытуды қарап, телефонда қол қойып аяқтаңыз.", "stripSugT": "Сіздің пікіріңіз біз үшін маңызды!", "stripSugS": "Толықтай жасырын. Жұмыс орнын жақсарту идеяларыңызды жазыңыз."}, "ne": {"mascotTip": "थिच्नुहोस्!", "stripNotiT": "HR विभागका मुख्य सूचनाहरू!", "stripNotiS": "जरूरी तथा सुरक्षा सूचना नछुटाउनुहोस्। (७ भाषा अनुवाद उपलब्ध)", "stripTrT": "सुरक्षा र सरसफाइ सबैभन्दा पहिले!", "stripTrS": "अनिवार्य तालिम पढेर मोबाइलमै सजिलै हस्ताक्षर पूरा गर्नुहोस्।", "stripSugT": "हामी तपाईंको सुझाव सुन्छौं!", "stripSugS": "नाम गोप्य रहन्छ। कार्यस्थल सुधारका सुझाव निर्धक्क लेख्नुहोस्।"}, "my": {"mascotTip": "နှိပ်ကြည့်!", "stripNotiT": "HR မှ အရေးကြီးသတင်းများ မျှဝေပေးနေပါတယ်!", "stripNotiS": "အရေးကြီး·ဘေးကင်းရေး အသိပေးချက်များကို စစ်ဆေးပါ။ (၈ ဘာသာ ဘာသာပြန်နိုင်)", "stripTrT": "ဘေးကင်းရေးနှင့် သန့်ရှင်းရေးက အဓိကပါ!", "stripTrS": "မဖြစ်မနေ သင်တန်းကို စစ်ဆေးပြီး ဖုန်းဖြင့် လက်မှတ်ထိုးပါ။", "stripSugT": "သင့်အကြံပြုချက်များကို နားထောင်နေပါတယ်!", "stripSugS": "အမည်မသိမ်းဆည်းပါ။ လုပ်ငန်းခွင်တိုးတက်ရေး အကြံပြုနိုင်ပါသည်။"}};
 const _T4_V86 = {"ko": {"postSigNext": "서명 완료! 남은 서명 {n}건 이어서 진행합니다.", "stCertWait": "발급대기", "stCertReady": "PDF 발급", "mealPopTitle": "오늘도 든든하고 맛있게 드세요! 🍚", "mealPopTop1": "🏆 현재 인기 1위 ({dt} · 👍{cnt}): {menu}", "mealPopHint": "맛있었던 식단에 👍 좋아요를 눌러 인기 메뉴를 뽑아주세요!", "mealVoteBadge": "👍 인기 메뉴 투표 진행중", "mealWaitMsg": "이번 주 식단표가 곧 등록됩니다 🍽️", "mascotMsg1": "오늘도 안전하게 화이팅! 인사총무팀이 응원해요 💪", "mascotMsg2": "구내식당 주간 식단표를 확인해 보세요! 🍱", "mascotMsg3": "연차 · 위생복 · 식사30분 신청, 터치 몇 번이면 끝! ✨", "mascotMsg4": "궁금하거나 건의할 점은 언제든 익명 건의함에 남겨주세요 😊"}, "en": {"postSigNext": "Signed! Opening next ({n} left).", "stCertWait": "Pending", "stCertReady": "PDF Ready", "mealPopTitle": "Enjoy a hearty & tasty meal today! 🍚", "mealPopTop1": "🏆 Top Pick ({dt} · 👍{cnt}): {menu}", "mealPopHint": "Tap 👍 Like on your favorite meals to vote!", "mealVoteBadge": "👍 Menu Voting Open", "mealWaitMsg": "This week's menu will be posted soon 🍽️", "mascotMsg1": "Have a safe & great shift today! HR is cheering for you 💪", "mascotMsg2": "Check out this week's cafeteria menu! 🍱", "mascotMsg3": "Apply for Leave, Uniform, or 30m Meal in just a few taps! ✨", "mascotMsg4": "Have feedback? Leave an anonymous note anytime 😊"}, "vi": {"postSigNext": "Đã ký! Mở mục tiếp theo (còn {n}).", "stCertWait": "Chờ cấp", "stCertReady": "Tải PDF", "mealPopTitle": "Chúc bạn bữa ăn ngon miệng hôm nay! 🍚", "mealPopTop1": "🏆 Món hot nhất ({dt} · 👍{cnt}): {menu}", "mealPopHint": "Nhấn 👍 Thích để bình chọn thực đơn ngon nhất!", "mealVoteBadge": "👍 Đang bình chọn món ngon", "mealWaitMsg": "Thực đơn tuần này sẽ sớm được cập nhật 🍽️", "mascotMsg1": "Chúc bạn một ngày làm việc an toàn! Phòng Nhân sự luôn ủng hộ 💪", "mascotMsg2": "Xem thực đơn nhà ăn tuần này nhé! 🍱", "mascotMsg3": "Đăng ký phép · đồng phục · ăn 30p chỉ với vài chạm! ✨", "mascotMsg4": "Có góp ý gì cứ gửi vào Hòm thư ẩn danh bất cứ lúc nào 😊"}, "th": {"postSigNext": "เซ็นแล้ว! เปิดรายการถัดไป (เหลือ {n})", "stCertWait": "รอออกเอกสาร", "stCertReady": "รับ PDF", "mealPopTitle": "ขอให้อร่อยกับมื้ออาหารวันนี้นะคะ! 🍚", "mealPopTop1": "🏆 เมนูยอดนิยมอันดับ 1 ({dt} · 👍{cnt}): {menu}", "mealPopHint": "กด 👍 ถูกใจ เพื่อโหวตเมนูโปรดประจำเดือน!", "mealVoteBadge": "👍 กำลังโหวตเมนูยอดนิยม", "mealWaitMsg": "เมนูอาหารสัปดาห์นี้จะอัปเดตเร็วๆ นี้ 🍽️", "mascotMsg1": "วันนี้ขอให้ทำงานอย่างปลอดภัยนะคะ ฝ่ายบุคคลเป็นกำลังใจให้ 💪", "mascotMsg2": "เช็กเมนูอาหารโรงอาหารสัปดาห์นี้ได้เลย! 🍱", "mascotMsg3": "ขอลา · ชุดทำงาน · พัก 30 นาที ทำได้ง่ายๆ ในไม่กี่แตะ! ✨", "mascotMsg4": "มีข้อเสนอแนะ ส่งผ่านกล่องนิรนามได้ตลอดเวลา 😊"}, "ru": {"postSigNext": "Подписано! Осталось: {n}.", "stCertWait": "Ожидание", "stCertReady": "PDF готов", "mealPopTitle": "Приятного аппетита сегодня! 🍚", "mealPopTop1": "🏆 Лидер меню ({dt} · 👍{cnt}): {menu}", "mealPopHint": "Нажмите 👍 Лайк за понравившееся меню!", "mealVoteBadge": "👍 Голосование за меню", "mealWaitMsg": "Меню на эту неделю скоро появится 🍽️", "mascotMsg1": "Безопасной и хорошей смены! Отдел HR с вами 💪", "mascotMsg2": "Посмотрите меню столовой на эту неделю! 🍱", "mascotMsg3": "Отпуск, спецодежда, обед 30м — за пару нажатий! ✨", "mascotMsg4": "Есть идеи? Пишите в анонимные предложения 😊"}, "kk": {"postSigNext": "Қол қойылды! Қалғаны: {n}.", "stCertWait": "Күтілуде", "stCertReady": "PDF дайын", "mealPopTitle": "Бүгінгі асыңыз дәмді болсын! 🍚", "mealPopTop1": "🏆 Үздік мәзір ({dt} · 👍{cnt}): {menu}", "mealPopHint": "Ұнаған тағамға 👍 басып дауыс беріңіз!", "mealVoteBadge": "👍 Үздік мәзір дауыс беруі", "mealWaitMsg": "Осы аптаның мәзірі жақында шығады 🍽️", "mascotMsg1": "Бүгінгі ауысым қауіпсіз әрі сәтті өтсін! HR сізбен бірге 💪", "mascotMsg2": "Осы аптаның асхана мәзірін қарап шығыңыз! 🍱", "mascotMsg3": "Демалыс, киім, 30м ас — бірнеше басумен дайын! ✨", "mascotMsg4": "Ұсынысыңыз болса, жасырын жәшікке қалдырыңыз 😊"}, "ne": {"postSigNext": "हस्ताक्षर पूरा! अर्को खुल्दैछ ({n} बाँकी)।", "stCertWait": "बाँकी", "stCertReady": "PDF तयार", "mealPopTitle": "आजको खाना मिठो र पोषिलो होस्! 🍚", "mealPopTop1": "🏆 लोकप्रिय १ नम्बर ({dt} · 👍{cnt}): {menu}", "mealPopHint": "मन परेको खानामा 👍 लाइक थिचेर भोट दिनुहोस्!", "mealVoteBadge": "👍 लोकप्रिय मेनु भोटिङ", "mealWaitMsg": "यो हप्ताको मेनु चाँडै अपडेट हुनेछ 🍽️", "mascotMsg1": "आजको काम सुरक्षित र राम्रो होस्! HR टिम साथमा छ 💪", "mascotMsg2": "यो हप्ताको क्यान्टिन खाना मेनु हेर्नुहोस्! 🍱", "mascotMsg3": "बिदा · युनिफर्म · ३०मि खाना केहि ट्यापमै सजिलै! ✨", "mascotMsg4": "केही सुझाव भए गोप्य सुझाव बाकसमा लेख्नुहोस् 😊"}, "my": {"postSigNext": "လက်မှတ်ပြီး! နောက်တစ်ခုဖွင့်နေသည် (ကျန် {n})", "stCertWait": "စောင့်ဆိုင်း", "stCertReady": "PDF ထုတ်", "mealPopTitle": "ယနေ့ အရသာရှိရှိ စားသုံးပါ! 🍚", "mealPopTop1": "လူကြိုက်အများဆုံး #1", "mealPopHint": "👍 ကြိုက်တယ် နှိပ်ပါ", "mealVoteBadge": "ကြိုက်တယ်", "mealWaitMsg": "မီနူးမထည့်ရသေးပါ", "mascotMsg1": "ဒီနေ့လည်း ဘေးကင်းပျော်ရွှင်စွာ အလုပ်လုပ်ပါ 💪", "mascotMsg2": "ရေများများသောက်ပြီး အနားယူပါ 💧", "mascotMsg3": "အပတ်စဉ်ထမင်းစာရင်း ကြည့်ပြီးပြီလား? 🍱", "mascotMsg4": "အကြံပြုချက်ရှိရင် အမည်မဖော်ပုံးမှာ ရေးပါ 😊"}};
 Object.keys(_I18N_V86).forEach(k => { if (I18N[k]) Object.assign(I18N[k], _I18N_V86[k]); });
 Object.keys(_T4_V86).forEach(k => { if (T4[k]) Object.assign(T4[k], _T4_V86[k]); });
@@ -11324,6 +11397,10 @@ function restoreRememberedUser() {
     const saved = JSON.parse(raw);
     const emp = app.data.employees.find(e => e[1] === saved.name);
     if (!emp) return;
+    if (isEmpRetired_(emp)) {
+      localStorage.removeItem(KEY_REMEMBER);
+      return;
+    }
     if (checkEmpPassword(emp, saved.pw)) {
       app.user = emp[1];
       app.statusFilter = 'MY';
@@ -12136,8 +12213,14 @@ function updateLeaveRangeUI() {
       sumBox.innerHTML = `<div class="range-pill warn"><span>${L('noteOff', { r: esc(exParts.join(', ')) })}</span></div>`;
     } else if (sel.leaveType === '연차' && sel.end !== sel.start) {
       const over = sel.days > remain;
+      const afterRem = Math.round((remain - sel.days) * 100) / 100;
       const txt = L('rangeDeduct', { d: sel.days, over: over ? L('overBal') : '' });
-      sumBox.innerHTML = `<div class="range-pill ${over?'warn':''}"><div><div>${txt}</div>${exLine}</div><b style="flex-shrink:0;">${sel.days}${u}</b></div>`;
+      const afterHtml = nm ? `<div class="lv-after-pill ${over ? 'over' : ''}"><span>${over ? '⚠️ 잔여 연차 초과' : '✨ 신청 후 예상 잔여'}</span><span>${remain}${u} → <b>${afterRem}${u}</b></span></div>` : '';
+      sumBox.innerHTML = `<div class="range-pill ${over?'warn':''}"><div><div>${txt}</div>${exLine}</div><b style="flex-shrink:0;">${sel.days}${u}</b></div>${afterHtml}`;
+    } else if (sel.days > 0 && nm) {
+      const over = sel.days > remain;
+      const afterRem = Math.round((remain - sel.days) * 100) / 100;
+      sumBox.innerHTML = `<div class="lv-after-pill ${over ? 'over' : ''}"><span>${over ? '⚠️ 잔여 연차 초과' : `✨ 신청 후 예상 잔여 (${sel.days}${u} 차감)`}</span><span>${remain}${u} → <b>${afterRem}${u}</b></span></div>`;
     } else {
       sumBox.innerHTML = '';
     }
@@ -14132,14 +14215,37 @@ function renderSuggestions() {
 }
 
 // ==================== MY HR ====================
+let _idxPwFailCnt = 0;
+function isEmpRetired_(emp) {
+  return Boolean(emp && String(emp[8] || '').trim() === '퇴사');
+}
+function renderIdxLoginHelp_(msg, showCall) {
+  const box = document.getElementById('my-login-help-box');
+  if (!box) return;
+  if (!msg) { box.classList.remove('show'); box.innerHTML = ''; return; }
+  box.innerHTML = `<div>${esc(msg)}</div>${showCall ? `<a class="login-help-call tap" href="tel:031-930-6442">📞 인사총무팀 전화 문의 (031-930-6442)</a>` : ''}`;
+  box.classList.add('show');
+}
 function verifyMyLogin() {
   const nm = document.getElementById('my-name').value, pw = document.getElementById('my-pw').value.trim();
   const emp = app.data.employees.find(e=>e[1]===nm); if (!emp) return;
-  if (!checkEmpPassword(emp, pw)) {
-    const hasCustom = Boolean(String(emp[9]||'').trim());
-    showToast(hasCustom ? L('pwErrCustom') : L('pwErrDef'));
+  if (isEmpRetired_(emp)) {
+    localStorage.removeItem(KEY_REMEMBER);
+    renderIdxLoginHelp_('퇴사 처리된 계정입니다. 과거 증명서 발급이나 근태 확인이 필요하시면 인사총무팀으로 문의해 주세요.', true);
+    showToast('퇴사 처리된 계정으로 로그인할 수 없습니다.');
     return;
   }
+  if (!checkEmpPassword(emp, pw)) {
+    _idxPwFailCnt++;
+    const hasCustom = Boolean(String(emp[9]||'').trim());
+    showToast(hasCustom ? L('pwErrCustom') : L('pwErrDef'));
+    if (_idxPwFailCnt >= 3) {
+      renderIdxLoginHelp_(`비밀번호가 ${_idxPwFailCnt}회 연속 일치하지 않습니다. 초기 비밀번호는 생년월일 6자리이며, 분실 시 인사총무팀에서 즉시 초기화해 드립니다.`, true);
+    }
+    return;
+  }
+  _idxPwFailCnt = 0;
+  renderIdxLoginHelp_('', false);
   app.user = nm; app.selectedDay = null;
   app.statusFilter = 'MY';
   if (document.getElementById('my-remember').checked) localStorage.setItem(KEY_REMEMBER, JSON.stringify({ name:emp[1], dept:emp[2], pw }));
@@ -16314,7 +16420,7 @@ async function cancelMeal30(id) {
   showToast(L('m30Cancelled'));
 }
 
-// ==================== v7.9: REINSTATE (사진+PDF · 7개국어) + IN-APP A4 PREVIEW ENGINE ====================
+// ==================== v7.9: REINSTATE (사진+PDF · 8개국어) + IN-APP A4 PREVIEW ENGINE ====================
 let _rstPhotoData = '';
 let _rstFileName = '';
 let _rstFileMime = '';
@@ -18625,7 +18731,7 @@ async function openIdxRejEditModal_(id, kind = 'REQ') {
     formEl.innerHTML = `
       <div class="form-row-2 ${focus.date ? 'rej-focus-hl' : ''}">
         <div class="field"><label>복직 예정일 *</label><input type="date" id="idx-re-rst-date" value="${esc(String(item.date||'').slice(0,10))}"></div>
-        <div class="field"><label>이전 휴직기간</label><input type="text" id="idx-re-rst-period" value="${esc(m.leavePeriod||'')}" placeholder="예: 2026-09-01 ~ 2026-11-30"></div>
+        <div class="field"><label>이전 휴직기간</label><input type="text" id="idx-re-rst-period" value="${esc(m.leavePeriod||'')}" placeholder="예: 2027-01-01 ~ 2027-03-31"></div>
       </div>
       <div class="field ${focus.reason ? 'rej-focus-hl' : ''}">
         ${focus.reason ? '<span class="rej-focus-tag">👆 복직 사유를 보완해 주세요</span>' : ''}
@@ -21011,4 +21117,77 @@ window.addEventListener('DOMContentLoaded', () => {
   }, 160);
 });
 </script>
-<!-- taerim-hr-export-v10.5-final-batch-normal-sugi-copy -->
+<script id="taerim-v106-step1-script">
+(function() {
+  const KEY_SKIP_SPLASH = 'taerim_hr_v106_splash_skip_day';
+  function getTodayYmd_() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+  window.skipSplashToday_ = function() {
+    try { localStorage.setItem(KEY_SKIP_SPLASH, getTodayYmd_()); } catch (e) {}
+    if (typeof showToast === 'function') showToast('오늘 하루 첫 안내 화면을 건너뜁니다.');
+    if (typeof finishSplashNow === 'function') finishSplashNow();
+  };
+
+  // Auto-skip splash if user already opted to skip for today
+  document.addEventListener('DOMContentLoaded', () => {
+    try {
+      if (localStorage.getItem(KEY_SKIP_SPLASH) === getTodayYmd_()) {
+        setTimeout(() => {
+          if (typeof finishSplashNow === 'function') finishSplashNow();
+        }, 120);
+      }
+    } catch (e) {}
+  });
+
+  // PC Keyboard ESC closes topmost open modal / overlay cleanly
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const bigMask = document.getElementById('mtr-big-mask');
+    if (bigMask && bigMask.classList.contains('open')) {
+      if (typeof closeMiniTrBigScreen_ === 'function') closeMiniTrBigScreen_();
+      return;
+    }
+    const sigFs = document.getElementById('sig-fs-modal');
+    if (sigFs && sigFs.classList.contains('open')) {
+      if (typeof closeFsSig === 'function') closeFsSig();
+      return;
+    }
+    const openModals = Array.from(document.querySelectorAll('.modal-mask.open'));
+    if (openModals.length) {
+      openModals.sort((a, b) => (Number(getComputedStyle(b).zIndex) || 0) - (Number(getComputedStyle(a).zIndex) || 0));
+      const top = openModals[0];
+      if (top.id === 'modal-confirm' && typeof resolveAppConfirm_ === 'function') {
+        resolveAppConfirm_(false);
+      } else if (typeof closeModal === 'function') {
+        closeModal(top.id);
+      } else {
+        top.classList.remove('open');
+      }
+      return;
+    }
+    const bday = document.getElementById('modal-bday');
+    if (bday && bday.classList.contains('open') && typeof closeBirthdayPopup === 'function') {
+      closeBirthdayPopup(false);
+      return;
+    }
+    const dr = document.getElementById('drawer');
+    if (dr && dr.classList.contains('open') && !document.body.classList.contains('layout-pc') && typeof toggleDrawer === 'function') {
+      toggleDrawer(false);
+    }
+  });
+
+  // Unsaved server write protection
+  window.addEventListener('beforeunload', (e) => {
+    try {
+      if (typeof _writeQueueCount !== 'undefined' && _writeQueueCount > 0) {
+        e.preventDefault();
+        e.returnValue = '구글 시트에 저장 중인 내역이 있습니다. 잠시 후 닫아주세요.';
+        return e.returnValue;
+      }
+    } catch (err) {}
+  });
+})();
+</script>
+<!-- taerim-hr-export-v10.6-step1-2027-foundation -->

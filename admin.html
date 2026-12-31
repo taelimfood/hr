@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 관리자 콘솔 v8.7 -->
+<!-- 태림인사총무HR 관리자 콘솔 v10.6 (2027 Step 1) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -5758,7 +5758,7 @@
     border: 2px solid #DC2626;
     background: linear-gradient(135deg, #FEF2F2 0%, #FFE4E6 100%);
     box-shadow: 0 12px 26px -8px rgba(220, 38, 38, 0.34);
-    animation: urgPulseBorder 2.2s ease-in-out infinite;
+    animation: urgPulseBorder 2.2s ease-in-out 3;
   }
   @keyframes urgPulseBorder {
     0%, 100% { box-shadow: 0 10px 24px -8px rgba(220, 38, 38, 0.3); }
@@ -7576,7 +7576,7 @@
           <div class="lc-header-bar">
             <div class="lc-month-nav">
               <button type="button" class="btn btn-outline btn-xs tap" onclick="shiftLeaveCalMonth(-1)" aria-label="이전 달"><i data-lucide="chevron-left"></i></button>
-              <div class="lc-month-title" id="adm-lc-title">2026년 12월</div>
+              <div class="lc-month-title" id="adm-lc-title">2027년 1월</div>
               <button type="button" class="btn btn-outline btn-xs tap" onclick="shiftLeaveCalMonth(1)" aria-label="다음 달"><i data-lucide="chevron-right"></i></button>
               <button type="button" class="btn btn-ghost btn-xs tap" onclick="resetLeaveCalToday()">이번 달</button>
             </div>
@@ -7870,7 +7870,7 @@
               </div>
             </div>
             <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:12px; line-height:1.55;">
-              <b>태림 주간 식단표 엑셀(<code>@2026 식당 메뉴.xlsx</code>)</b>을 그대로 첨부하면 가로 배치된 주간 블록과 원산지 문구를 자동 인식해 <b>가장 최신 4주(28일)</b>만 가볍게 추출·덮어씁니다. (표준 세로표도 지원)
+              <b>태림 주간 식단표 엑셀(<code>@2027 식당 메뉴.xlsx</code>)</b>을 그대로 첨부하면 가로 배치된 주간 블록과 원산지 문구를 자동 인식해 <b>가장 최신 4주(28일)</b>만 가볍게 추출·덮어씁니다. (표준 세로표도 지원)
             </p>
             <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-bottom:10px; cursor:pointer;">
               <input type="checkbox" id="meal-overwrite-all" style="width:15px; height:15px; accent-color:var(--primary);">
@@ -7906,8 +7906,8 @@
             </div>
             <div id="meal-top3-list" class="pop-meal-list"></div>
             <div class="field" style="padding-top:10px; border-top:1px dashed var(--line);">
-              <label>텍스트 빠른 일괄 붙여넣기 (줄마다: <code>2026-12-14 | 중식 | 석식 | 비고</code>)</label>
-              <textarea id="meal-bulk-text" style="min-height:66px; font-size:12.5px;" placeholder="2026-12-14 | 잡곡밥, 제육볶음, 미역국 | 백미밥, 고등어조림, 순두부찌개"></textarea>
+              <label>텍스트 빠른 일괄 붙여넣기 (줄마다: <code>2027-01-04 | 중식 | 석식 | 비고</code>)</label>
+              <textarea id="meal-bulk-text" style="min-height:66px; font-size:12.5px;" placeholder="2027-01-04 | 잡곡밥, 제육볶음, 미역국 | 백미밥, 고등어조림, 순두부찌개"></textarea>
               <div style="display:flex; justify-content:flex-end; margin-top:4px;">
                 <button type="button" class="btn btn-navy btn-xs tap tap-light" onclick="applyMealBulkPaste()">붙여넣기 적용</button>
               </div>
@@ -8056,6 +8056,15 @@
               </div>
 
               <div class="field" style="border-top:1px solid var(--line); padding-top:11px;">
+                <label>③ 직원 포털 공식 URL (QR 포스터 · 설치 문자 자동 반영)</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="url" id="set-portal-url" placeholder="https://사용자아이디.github.io/저장소/index.html">
+                  <button type="button" class="btn btn-outline btn-sm tap" onclick="savePortalUrlSetting_()">저장</button>
+                </div>
+                <div style="font-size:11.5px; color:var(--ink-3);">※ 비워두면 현재 접속 주소를 자동 감지하며, 저장 시 QR 포스터·단문 SMS 링크가 이 주소로 고정됩니다.</div>
+              </div>
+
+              <div class="field" style="border-top:1px solid var(--line); padding-top:11px;">
                 <label>인사총무팀 관리자 비밀번호</label>
                 <div style="display:flex; gap:8px;">
                   <input type="text" id="set-admin-pin" maxlength="12" placeholder="초기값: 0000">
@@ -8079,6 +8088,23 @@
               <div class="field"><label>최대 연차 한도 (일)</label><input type="number" id="set-max"></div>
             </div>
             <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="saveLeaveRules()">연차 내규 저장</button>
+            <div style="margin-top:14px; padding:12px 14px; border-radius:14px; background:linear-gradient(135deg,#EEF2FF 0%,#F0F9FF 100%); border:1.5px solid #A5B4FC;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                <span style="font-size:13px; font-weight:900; color:#3730A3;">🗓️ 2027년 회계연도 전환 도구</span>
+                <span class="badge b-blue" id="set-rollover-cur-yr">현재 기준: -</span>
+              </div>
+              <div style="font-size:12px; color:var(--ink-2); line-height:1.5; margin-bottom:10px;">
+                2026년 연차 명부를 CSV로 백업한 뒤, 기준연도를 <b>2027년</b>으로 안전하게 전환합니다.
+              </div>
+              <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-xs tap" onclick="backupPrevYearLeaveCsv_()" style="background:var(--surface);">
+                  <i data-lucide="download"></i><span>① 2026 연차 백업 CSV</span>
+                </button>
+                <button type="button" class="btn btn-navy btn-xs tap tap-light" onclick="openYearRolloverModal_()">
+                  <i data-lucide="sparkles"></i><span>② 2027년 회계연도 전환 마법사</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -8097,7 +8123,7 @@
             </div>
           </div>
           <p style="font-size:12.5px; color:var(--ink-2); margin:0; line-height:1.55;">
-            탈의실 · 구내식당 부착용 <b>7개국어 QR 포스터(A4)</b> 출력 또는 직원 휴대폰으로 <b>MMS/장문 전환 없이 짧고 간단하게 앱 설치 링크를 보내는 7개국어 단문 문자(모바일 연결 · 복사)</b>를 바로 발송하세요.
+            탈의실 · 구내식당 부착용 <b>8개국어 QR 포스터(A4)</b> 출력 또는 직원 휴대폰으로 <b>MMS/장문 전환 없이 짧고 간단하게 앱 설치 링크를 보내는 8개국어 단문 문자(모바일 연결 · 복사)</b>를 바로 발송하세요.
           </p>
         </div>
 
@@ -8217,7 +8243,7 @@
         <!-- Holiday & Company Off-Day Manager (2026~2027) -->
         <div class="card">
           <div class="card-head">
-            <div class="card-title"><i data-lucide="calendar-heart"></i><span>공휴일 · 회사 휴무일 관리 (2026~2027)</span><span class="badge b-red" id="set-hol-count">0일</span></div>
+            <div class="card-title"><i data-lucide="calendar-heart"></i><span>공휴일 · 회사 휴무일 관리 (2026~2028+)</span><span class="badge b-red" id="set-hol-count">0일</span></div>
             <button type="button" class="btn btn-soft btn-xs tap" onclick="fillDefaultKrHolidays()">
               <i data-lucide="sparkles"></i><span>2026~2027 법정공휴일 기본 채우기</span>
             </button>
@@ -8236,6 +8262,7 @@
             <button type="button" class="chip tap active" onclick="setHolYearFilter('ALL',this)">전체</button>
             <button type="button" class="chip tap" onclick="setHolYearFilter('2026',this)">2026년</button>
             <button type="button" class="chip tap" onclick="setHolYearFilter('2027',this)">2027년</button>
+            <button type="button" class="chip tap" onclick="setHolYearFilter('2028',this)">2028년</button>
           </div>
           <div id="set-hol-list" style="display:flex; flex-wrap:wrap; gap:7px; max-height:240px; overflow-y:auto; padding:4px 2px;"></div>
         </div>
@@ -8376,7 +8403,7 @@
           <div class="labs-banner">
             <div style="font-size:13px; color:var(--ink-2); line-height:1.55;">
               기존 HR 포털과 완전히 다른 컨셉으로 제작된 <b>4대 독립 확장 서비스</b>를 새 탭으로 열거나 아래 편집기에서 <b>문구·항목·투표·사진·티켓을 바로 수정</b>할 수 있습니다.<br>
-              저장 시 구글 스프레드시트(<code>Code_v7_6</code>)에 즉시 반영되어 전 직원 휴대폰과 현장 TV에 자동 동기화됩니다.
+              저장 시 구글 스프레드시트(<code>구글 Apps Script</code>)에 즉시 반영되어 전 직원 휴대폰과 현장 TV에 자동 동기화됩니다.
             </div>
             <span class="badge b-blue" style="font-size:12px; padding:5px 11px;">✨ 실시간 시트 연동</span>
           </div>
@@ -8389,16 +8416,16 @@
                   <div class="kpi-ic sq-teal" style="width:44px; height:44px; border-radius:14px;"><i data-lucide="sprout" style="width:21px; height:21px;"></i></div>
                   <div>
                     <div class="lab-title">신규 입사자 웰컴 온보딩</div>
-                    <div class="lab-file">onboard.html · 7개국어 · 근로기준법</div>
+                    <div class="lab-file">onboard.html · 8개국어 · 근로기준법</div>
                   </div>
                 </div>
                 <span class="badge b-green">민트 가이드북</span>
               </div>
               <div class="lab-desc">
-                입사 첫날 QR로 여는 7개국어 웰컴북입니다. 첫 주 체크리스트, 그림으로 보는 HACCP 4단계 복장, 출퇴근·식당 가이드, 2026~2027 기본 근로기준법과 FAQ를 제공합니다.
+                입사 첫날 QR로 여는 8개국어 웰컴북입니다. 첫 주 체크리스트, 그림으로 보는 HACCP 4단계 복장, 출퇴근·식당 가이드, 2026~2027 기본 근로기준법과 FAQ를 제공합니다.
               </div>
               <div class="lab-tags">
-                <span class="badge b-teal">7개국어</span>
+                <span class="badge b-teal">8개국어</span>
                 <span class="badge b-gray">2026~27 노동법</span>
                 <span class="badge b-gray">첫주 체크리스트</span>
               </div>
@@ -8915,7 +8942,7 @@
       </label>
 
       <div class="field"><label>교육 / 공지 제목 *</label><input type="text" id="mtr-title" placeholder="예: [정기안전교육] 12월 작업장 개인위생 및 협착사고 예방"></div>
-      <div class="field"><label>교육 주요 내용 (안내 본문 · 7개국어 번역 지원) *</label><textarea id="mtr-desc" style="min-height:100px;" placeholder="핵심 안전수칙, 위험요인, 필수 공지 내용을 입력해 주세요"></textarea></div>
+      <div class="field"><label>교육 주요 내용 (안내 본문 · 8개국어 번역 지원) *</label><textarea id="mtr-desc" style="min-height:100px;" placeholder="핵심 안전수칙, 위험요인, 필수 공지 내용을 입력해 주세요"></textarea></div>
 
       <!-- 3. MEDIA 유형 전용 (최소 시청시간 + 영상/PDF 링크 + 카드뉴스) -->
       <div id="mtr-media-opts" style="background:var(--primary-soft); border:1px solid #BFDBFE; border-radius:13px; padding:12px 13px; display:flex; flex-direction:column; gap:10px;">
@@ -10582,6 +10609,78 @@
 </div>
 
 <div class="save-status-bar" id="save-status-bar" role="status" aria-live="polite"></div>
+
+<!-- ==================== v10.6 STEP 1: DEFAULT PIN SECURITY MODAL ==================== -->
+<div class="modal-mask" id="modal-pin-setup" style="z-index:548;" onclick="if(event.target===this) closeModal('modal-pin-setup')">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-head">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px; color:var(--red);">
+        <i data-lucide="shield-alert" style="width:20px;height:20px;"></i>
+        <span>초기 관리자 비밀번호(0000) 변경 권장</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-pin-setup')"><i data-lucide="x"></i></button>
+    </div>
+    <div style="padding:11px 13px; border-radius:12px; background:var(--amber-soft); color:var(--amber); font-size:12.5px; font-weight:700; line-height:1.55; margin-bottom:14px;">
+      실제 구글 시트에 연결된 상태입니다. 2027년 정식 오픈 전 <b>초기 비밀번호(0000)</b>를 인사총무팀 전용 비밀번호(4~12자리)로 변경해 주세요.
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
+      <div class="field"><label>새 관리자 비밀번호 (4~12자리)</label><input type="password" id="m-new-pin-1" maxlength="12" placeholder="0000 외 새 비밀번호 입력"></div>
+      <div class="field"><label>새 비밀번호 확인</label><input type="password" id="m-new-pin-2" maxlength="12" placeholder="한 번 더 입력" onkeydown="if(event.key==='Enter') submitPinSetupModal_()"></div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn btn-ghost tap" style="flex:1;" onclick="snoozePinSetupPrompt_()">나중에 변경</button>
+      <button type="button" class="btn btn-primary tap tap-light" style="flex:1.5;" onclick="submitPinSetupModal_()">지금 변경 및 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v10.6 STEP 1: 2027 YEAR ROLLOVER WIZARD MODAL ==================== -->
+<div class="modal-mask" id="modal-year-rollover" style="z-index:549;" onclick="if(event.target===this) closeModal('modal-year-rollover')">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-head">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
+        <span>🗓️</span><span>2027년 회계연도 전환 마법사</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-year-rollover')"><i data-lucide="x"></i></button>
+    </div>
+    <div id="m-ro-summary" style="padding:12px 14px; border-radius:13px; background:var(--surface-sub); border:1px solid var(--line); font-size:13px; line-height:1.6; margin-bottom:14px;"></div>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
+      <label style="display:flex; align-items:flex-start; gap:8px; padding:11px 12px; border-radius:12px; border:1.5px solid var(--line-strong); background:var(--surface); cursor:pointer; font-size:13px; font-weight:700;">
+        <input type="checkbox" id="m-ro-chk-backup" checked style="width:17px;height:17px;margin-top:2px;accent-color:var(--primary);">
+        <span>전환 직전 <b>2026년 연차 명부 CSV 파일</b>을 자동으로 내 PC에 다운로드 백업</span>
+      </label>
+      <label style="display:flex; align-items:flex-start; gap:8px; padding:11px 12px; border-radius:12px; border:1.5px solid #FDE68A; background:var(--amber-soft); cursor:pointer; font-size:13px; font-weight:700; color:var(--amber);">
+        <input type="checkbox" id="m-ro-chk-reset-base" style="width:17px;height:17px;margin-top:2px;accent-color:#D97706;">
+        <span>재직 직원의 <b>기존사용(baseUsed)</b> 값을 2027년 신규 시작 기준 <b>0일</b>로 일괄 초기화 (2027년 1월 기존 엑셀 기사용분이 없을 때만 체크)</span>
+      </label>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn btn-ghost tap" style="flex:1;" onclick="closeModal('modal-year-rollover')">취소</button>
+      <button type="button" class="btn btn-primary tap tap-light" style="flex:1.6;" onclick="executeYearRollover2027_()">2027년 회계연도 전환 확정</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v10.6 STEP 1: EXCEL UPLOAD PREVIEW & SCHEMA VALIDATOR MODAL ==================== -->
+<div class="modal-mask" id="modal-excel-preview" style="z-index:550;" onclick="if(event.target===this) cancelExcelUploadPreview_()">
+  <div class="modal-box" style="max-width:580px;">
+    <div class="modal-head">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
+        <i data-lucide="file-check-2" style="width:20px;height:20px;color:var(--primary);"></i>
+        <span>근태 엑셀 업로드 사전 검증 · 미리보기</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="cancelExcelUploadPreview_()"><i data-lucide="x"></i></button>
+    </div>
+    <div id="m-ex-pv-body" style="font-size:13px; line-height:1.6; margin-bottom:16px;"></div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn btn-ghost tap" style="flex:1;" onclick="cancelExcelUploadPreview_()">취소 (반영 안 함)</button>
+      <button type="button" class="btn btn-green tap tap-light" style="flex:1.6;" onclick="confirmExcelUploadCommit_()">
+        <i data-lucide="cloud-upload"></i><span>확인 · 구글 시트에 반영 확정</span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -10631,7 +10730,7 @@ function buildDemoData() {
   ];
   return {
     config: {
-      year: 2026, resetMonth: 1, resetDay: 1, targetRate: 80, baseDays: 15, stepYears: 3, maxDays: 25,
+      year: 2027, resetMonth: 1, resetDay: 1, targetRate: 80, baseDays: 15, stepYears: 3, maxDays: 25,
       sizesTop: ['S','M','L','XL','2XL','3XL','4XL'],
       sizesBot: ['26','28','30','32','34','36','38','40','42','44','46'],
       sizesMbot: ['28','30','32','34','36','38','40','42','44'],
@@ -10640,7 +10739,7 @@ function buildDemoData() {
       deptPins: {},
       deptLeaders: { '냉동반': ['김민수'], '성형반': ['정우진'] },
       adminPin: '0000',
-      workYear: 2026, workMonth: 11,
+      workYear: 2027, workMonth: 1,
       workRetentionMonths: 4,
       archiveSheetUrl: '',
       holidays: Object.assign({}, DEFAULT_KR_HOLIDAYS)
@@ -10819,7 +10918,7 @@ function buildEmptyData() {
       deptPins: {},
       deptLeaders: {},
       adminPin: '0000',
-      workYear: 2026, workMonth: 12,
+      workYear: 2027, workMonth: 1,
       workRetentionMonths: 4,
       archiveSheetUrl: '',
       holidays: Object.assign({}, DEFAULT_KR_HOLIDAYS)
@@ -11154,6 +11253,7 @@ function parseCfg(raw) {
   if (raw.siteManagers !== undefined && raw.siteManagers !== '') { try { const sm = typeof raw.siteManagers === 'string' ? JSON.parse(raw.siteManagers) : raw.siteManagers; c.siteManagers = Array.isArray(sm) ? sm.map(s=>String(s||'').trim()).filter(Boolean) : String(sm).split(',').map(s=>s.trim()).filter(Boolean); } catch(e){ c.siteManagers = []; } }
   if (raw.adminPin) c.adminPin = String(raw.adminPin).trim();
   if (raw.archiveSheetUrl !== undefined) c.archiveSheetUrl = String(raw.archiveSheetUrl || '').trim();
+  if (raw.portalUrl !== undefined) c.portalUrl = String(raw.portalUrl || '').trim();
   if (raw.kakaoJsKey !== undefined) c.kakaoJsKey = String(raw.kakaoJsKey || '').trim();
   if (raw.factoryLoc !== undefined) { try { c.factoryLoc = typeof raw.factoryLoc === 'string' ? JSON.parse(raw.factoryLoc) : raw.factoryLoc; } catch(e){} }
   if (raw.urgentAlertEmails !== undefined) c.urgentAlertEmails = String(raw.urgentAlertEmails || '').trim();
@@ -12499,7 +12599,7 @@ function findAdminDuplicateLeave(nm, sel) {
 }
 
 function getEmpTargetYear() {
-  const curYr = Number(app.data.config.year) || 2026;
+  const curYr = Number(app.data.config.year) || new Date().getFullYear();
   return app.empLeaveYearMode === 'PREV' ? (curYr - 1) : curYr;
 }
 
@@ -13180,7 +13280,7 @@ function renderLeaderEmpRoster_() {
   const box = document.getElementById('ld-emp-box');
   if (!box) return;
   const dept = app.leaderDept;
-  const curYr = Number(app.data.config.year) || 2026;
+  const curYr = Number(app.data.config.year) || new Date().getFullYear();
   const members = (app.data.employees || []).filter(e => e[2] === dept);
   if (!members.length) {
     box.innerHTML = '<div style="text-align:center; padding:32px; color:var(--ink-3); font-size:13.5px;">소속 인원 정보가 없습니다.</div>';
@@ -17223,7 +17323,7 @@ async function printRequestDoc(id) {
 
 // ==================== 8. EMPLOYEES & LEAVE MANAGEMENT ====================
 function renderEmployeesPanel() {
-  const curYr = Number(app.data.config.year) || 2026;
+  const curYr = Number(app.data.config.year) || new Date().getFullYear();
   const prevYr = curYr - 1;
   const isPrev = app.empLeaveYearMode === 'PREV';
   const targetYr = isPrev ? prevYr : curYr;
@@ -17833,39 +17933,63 @@ function handleExcelUpload(event) {
       }
 
       const addedHolCnt = Object.keys(holidays).filter(k => !beforeHols[k]).length;
-      if (!app.data.recordsByMonth) app.data.recordsByMonth = {};
-      app.data.recordsByMonth[ymStr] = records;
-      const keepN = Math.max(1, Number(app.data.config.workRetentionMonths || 4));
-      const sortedYms = Object.keys(app.data.recordsByMonth).sort().reverse();
-      const overflowYms = sortedYms.slice(keepN);
-      overflowYms.forEach(oldYm => { delete app.data.recordsByMonth[oldYm]; });
-      app.data.availableMonths = sortedYms.slice(0, keepN);
-      const latestYm = app.data.availableMonths[0] || ymStr;
-      const [ly, lm] = latestYm.split('-').map(Number);
-      app.data.config.workYear = ly;
-      app.data.config.workMonth = lm;
-      app.data.config.holidays = holidays;
-      if (excelRoster) app.data.config.excelRoster = excelRoster;
-      if (excelOnLeave !== null) app.data.config.excelOnLeave = excelOnLeave;
-      saveLocalRosterSnap_();
-      app.data.records = app.data.recordsByMonth[latestYm] || records;
-      app.viewYm = ymStr;
+      const empCount = Object.keys(records).length;
+      const existingSet = new Set((app.data.employees || []).map(x => String(x[1] || '').trim()));
+      const unmatchedNames = Object.keys(records).filter(n => !existingSet.has(n));
+      let missTagCnt = 0;
+      Object.values(records).forEach(arr => {
+        (arr || []).forEach(r => {
+          const inS = String(r[1] || '').trim(), outS = String(r[2] || '').trim();
+          if ((inS && !outS) || (!inS && outS)) missTagCnt++;
+        });
+      });
 
-      const workDataPayload = { year: yr, month: mo, holidays, records };
-      if (excelRoster) workDataPayload.excelRoster = excelRoster;
-      if (excelOnLeave !== null) workDataPayload.excelOnLeave = excelOnLeave;
-      postToServer({ action: 'UPLOAD_WORK_DATA', workData: workDataPayload });
-      renderAdminConsole();
-      const box = document.getElementById('excel-result-box');
-      box.style.display = 'block';
-      const raInfo = excelRoster ? ` · 엑셀 명단 ${excelRoster.count}명 대조 완료` : '';
-      const hlInfo = (excelOnLeave && excelOnLeave.length) ? ` · 휴직자 ${excelOnLeave.length}명 연동` : '';
-      const adjInfo = adjTotCnt > 0 ? ` · 수기 시간조정(L·M열) ${adjTotCnt}건 반영 (추가 ${adjPosCnt} · 차감 ${adjNegCnt})` : '';
-      const adjWarn = adjMissingReasonList.length ? `\n⚠ 시간조정 사유(M열) 미입력 ${adjMissingReasonList.length}건: ${adjMissingReasonList.slice(0, 6).join(', ')}${adjMissingReasonList.length > 6 ? ' 외 ' + (adjMissingReasonList.length - 6) + '건' : ''}` : '';
-      const adjInvInfo = adjInvalidList.length ? `\nℹ 수기 L열 비숫자 무시 ${adjInvalidList.length}건: ${adjInvalidList.slice(0, 4).join(', ')}${adjInvalidList.length > 4 ? ' 외' : ''}` : '';
-      box.style.whiteSpace = 'pre-line';
-      box.textContent = `업로드 완료: [${file.name}] — ${yr}년 ${mo}월 · 근태일보 ${ilboCnt}명 반영 (관리직 제외 · 연차만 관리)${raInfo}${hlInfo}${adjInfo}${nightCnt > 0 ? ` · 야간근무 ${nightCnt}건 합산` : ''}${addedHolCnt > 0 ? ` · 엑셀 공휴일 ${addedHolCnt}일 추가 병합` : ''} · 누적보관 시트 즉시 복사${overflowYms.length ? ` · 메인 초과월(${overflowYms.join(', ')}) 정리` : ` · 메인 ${keepN}개 월 자동 유지`}${adjWarn}${adjInvInfo}`;
-      showSuccessBurst_(`근태 엑셀 업로드 완료`, `${yr}년 ${mo}월 · 총 ${Object.keys(records).length}명 반영`);
+      const doCommitExcel_ = () => {
+        if (!app.data.recordsByMonth) app.data.recordsByMonth = {};
+        app.data.recordsByMonth[ymStr] = records;
+        const keepN = Math.max(1, Number(app.data.config.workRetentionMonths || 4));
+        const sortedYms = Object.keys(app.data.recordsByMonth).sort().reverse();
+        const overflowYms = sortedYms.slice(keepN);
+        overflowYms.forEach(oldYm => { delete app.data.recordsByMonth[oldYm]; });
+        app.data.availableMonths = sortedYms.slice(0, keepN);
+        const latestYm = app.data.availableMonths[0] || ymStr;
+        const [ly, lm] = latestYm.split('-').map(Number);
+        app.data.config.workYear = ly;
+        app.data.config.workMonth = lm;
+        app.data.config.holidays = holidays;
+        if (excelRoster) app.data.config.excelRoster = excelRoster;
+        if (excelOnLeave !== null) app.data.config.excelOnLeave = excelOnLeave;
+        saveLocalRosterSnap_();
+        app.data.records = app.data.recordsByMonth[latestYm] || records;
+        app.viewYm = ymStr;
+
+        const workDataPayload = { year: yr, month: mo, holidays, records };
+        if (excelRoster) workDataPayload.excelRoster = excelRoster;
+        if (excelOnLeave !== null) workDataPayload.excelOnLeave = excelOnLeave;
+        postToServer({ action: 'UPLOAD_WORK_DATA', workData: workDataPayload });
+        renderAdminConsole();
+        const box = document.getElementById('excel-result-box');
+        box.style.display = 'block';
+        const raInfo = excelRoster ? ` · 엑셀 명단 ${excelRoster.count}명 대조 완료` : '';
+        const hlInfo = (excelOnLeave && excelOnLeave.length) ? ` · 휴직자 ${excelOnLeave.length}명 연동` : '';
+        const adjInfo = adjTotCnt > 0 ? ` · 수기 시간조정(L·M열) ${adjTotCnt}건 반영 (추가 ${adjPosCnt} · 차감 ${adjNegCnt})` : '';
+        const adjWarn = adjMissingReasonList.length ? `\n⚠ 시간조정 사유(M열) 미입력 ${adjMissingReasonList.length}건: ${adjMissingReasonList.slice(0, 6).join(', ')}${adjMissingReasonList.length > 6 ? ' 외 ' + (adjMissingReasonList.length - 6) + '건' : ''}` : '';
+        const adjInvInfo = adjInvalidList.length ? `\nℹ 수기 L열 비숫자 무시 ${adjInvalidList.length}건: ${adjInvalidList.slice(0, 4).join(', ')}${adjInvalidList.length > 4 ? ' 외' : ''}` : '';
+        box.style.whiteSpace = 'pre-line';
+        box.textContent = `업로드 완료: [${file.name}] — ${yr}년 ${mo}월 · 근태일보 ${ilboCnt}명 반영 (관리직 제외 · 연차만 관리)${raInfo}${hlInfo}${adjInfo}${nightCnt > 0 ? ` · 야간근무 ${nightCnt}건 합산` : ''}${addedHolCnt > 0 ? ` · 엑셀 공휴일 ${addedHolCnt}일 추가 병합` : ''} · 누적보관 시트 즉시 복사${overflowYms.length ? ` · 메인 초과월(${overflowYms.join(', ')}) 정리` : ` · 메인 ${keepN}개 월 자동 유지`}${adjWarn}${adjInvInfo}`;
+        showSuccessBurst_(`근태 엑셀 업로드 완료`, `${yr}년 ${mo}월 · 총 ${empCount}명 반영`);
+      };
+
+      openExcelUploadPreview_({
+        fileName: file.name, yr, mo, ymStr, hasIlbo, hasCalc,
+        hasSugi: sn.includes('수기'),
+        hasLeaveSh: sn.includes('휴직자') || sn.includes('휴직'),
+        empCount, ilboCnt, nightCnt, addedHolCnt,
+        adjTotCnt, adjPosCnt, adjNegCnt, adjMissingReasonList, adjInvalidList,
+        missTagCnt, unmatchedNames, excelRoster, excelOnLeave,
+        isOverwrite: Boolean(app.data.recordsByMonth && app.data.recordsByMonth[ymStr]),
+        commitFn: doCommitExcel_
+      });
       event.target.value = '';
     } catch (err) {
       alert('엑셀 분석 중 오류가 발생했습니다: ' + err.message);
@@ -18862,6 +18986,8 @@ function renderSettingsPanel() {
   renderSiteManagersSettings_();
   renderKakaoMapSettings_();
   document.getElementById('set-api-url').value = app.apiUrl || '';
+  const puEl = document.getElementById('set-portal-url'); if (puEl) puEl.value = c.portalUrl || '';
+  const roEl = document.getElementById('set-rollover-cur-yr'); if (roEl) roEl.textContent = `현재 기준: ${c.year || new Date().getFullYear()}년`;
   document.getElementById('set-admin-pin').value = c.adminPin || '0000';
   document.getElementById('set-year').value = c.year;
   document.getElementById('set-rm').value = c.resetMonth;
@@ -19028,7 +19154,7 @@ function removeDeptPin(dept) {
 
 function saveLeaveRules() {
   const cfg = {
-    year: Number(document.getElementById('set-year').value || 2026),
+    year: Number(document.getElementById('set-year').value || new Date().getFullYear()),
     resetMonth: Number(document.getElementById('set-rm').value || 1),
     targetRate: Number(document.getElementById('set-target').value || 80),
     baseDays: Number(document.getElementById('set-base').value || 15),
@@ -19449,12 +19575,14 @@ function resolveAdmConfirm_(val) {
 
 // 4-Language Workplace QR Poster Generator
 function getDefaultPortalUrl_() {
+  const saved = String((app.data && app.data.config && app.data.config.portalUrl) || '').trim();
+  if (saved && /^https?:\/\//i.test(saved)) return saved;
   try {
     if (/^https?:$/i.test(window.location.protocol)) {
       return new URL('index.html', window.location.href).href;
     }
   } catch (e) {}
-  return 'https://taelimfood.github.io/hr/index.html';
+  return 'index.html';
 }
 
 function getQrImgUrl_(url, size = 360) {
@@ -20012,7 +20140,7 @@ function parseMealsFromWorksheet_(ws) {
     if (ym) { detectedYear = Number(ym[1]); break; }
   }
 
-  // Strategy 0: 태림 공식 가로블록 주간식단표 (@2026 식당 메뉴.xlsx)
+  // Strategy 0: 태림 공식 가로블록 주간식단표 (@2027 식당 메뉴.xlsx)
   const taelimRes = parseTaelimWeeklyBlocks_(rows, detectedYear);
   if (taelimRes.items.length > 0) {
     return taelimRes;
@@ -29756,4 +29884,230 @@ function copyAttFixExcelPart_(part) {
 }
 </script>
 
-<!-- taerim-hr-export-v10.5-final-batch-normal-sugi-copy -->
+<script id="taerim-v106-step1-script">
+(function() {
+  let _pendingExcelCommit = null;
+  let _pinPromptShown = false;
+
+  // 1) Portal URL Setting
+  window.savePortalUrlSetting_ = function() {
+    const inp = document.getElementById('set-portal-url');
+    const url = String(inp ? inp.value : '').trim();
+    if (url && !/^https?:\/\//i.test(url)) {
+      showToast('https:// 로 시작하는 전체 포털 주소를 입력해 주세요.');
+      return;
+    }
+    app.data.config.portalUrl = url;
+    postToServer({ action: 'SAVE_CONFIG', config: { portalUrl: url } });
+    showToast(url ? '직원 포털 공식 URL이 저장되었습니다. (QR·문자 자동 반영)' : '포털 공식 URL이 초기화되어 현재 주소를 자동 감지합니다.');
+  };
+
+  // 2) Default PIN (0000) Security Check on Admin Login
+  window.maybePromptDefaultPin_ = function() {
+    if (_pinPromptShown) return;
+    if (!app.apiUrl) return;
+    const pin = String((app.data && app.data.config && app.data.config.adminPin) || '0000').trim();
+    if (pin !== '0000') return;
+    try {
+      if (sessionStorage.getItem('taerim_v106_pin_snooze') === '1') return;
+    } catch (e) {}
+    _pinPromptShown = true;
+    const i1 = document.getElementById('m-new-pin-1'), i2 = document.getElementById('m-new-pin-2');
+    if (i1) i1.value = '';
+    if (i2) i2.value = '';
+    openModal('modal-pin-setup');
+    if (window.lucide) lucide.createIcons();
+  };
+  window.snoozePinSetupPrompt_ = function() {
+    try { sessionStorage.setItem('taerim_v106_pin_snooze', '1'); } catch (e) {}
+    closeModal('modal-pin-setup');
+  };
+  window.submitPinSetupModal_ = function() {
+    const p1 = String(document.getElementById('m-new-pin-1')?.value || '').trim();
+    const p2 = String(document.getElementById('m-new-pin-2')?.value || '').trim();
+    if (p1.length < 4) { showToast('비밀번호는 최소 4자리 이상 입력해 주세요.'); return; }
+    if (p1 === '0000') { showToast('초기 비밀번호(0000) 외 다른 비밀번호로 변경해 주세요.'); return; }
+    if (p1 !== p2) { showToast('비밀번호 확인이 일치하지 않습니다.'); return; }
+    app.data.config.adminPin = p1;
+    const setInp = document.getElementById('set-admin-pin');
+    if (setInp) setInp.value = p1;
+    postToServer({ action: 'SAVE_CONFIG', config: { adminPin: p1 } });
+    closeModal('modal-pin-setup');
+    if (typeof renderOverview === 'function') renderOverview();
+    showSuccessBurst_('관리자 비밀번호 변경 완료', '구글 시트에 안전하게 저장되었습니다.');
+  };
+
+  // Hook loginAsAdmin to trigger default PIN check gently after opening console
+  const _origLoginAsAdmin = window.loginAsAdmin;
+  if (typeof _origLoginAsAdmin === 'function') {
+    window.loginAsAdmin = function() {
+      const r = _origLoginAsAdmin.apply(this, arguments);
+      if (app.role === 'admin') {
+        setTimeout(() => maybePromptDefaultPin_(), 700);
+      }
+      return r;
+    };
+  }
+
+  // 3) 2027 Fiscal Year Rollover Wizard & 2026 Backup CSV
+  window.backupPrevYearLeaveCsv_ = function() {
+    const prevMode = app.empLeaveYearMode;
+    app.empLeaveYearMode = (Number(app.data.config.year || 2027) >= 2027) ? 'PREV' : 'CUR';
+    try {
+      if (typeof exportLeaveRosterCSV === 'function') exportLeaveRosterCSV();
+    } finally {
+      app.empLeaveYearMode = prevMode;
+    }
+  };
+  window.openYearRolloverModal_ = function() {
+    const c = app.data.config || {};
+    const emps = (app.data.employees || []).filter(e => String(e[8] || '재직').trim() !== '퇴사');
+    const nonZeroBase = emps.filter(e => Number(e[7] || 0) > 0).length;
+    const sumEl = document.getElementById('m-ro-summary');
+    if (sumEl) {
+      sumEl.innerHTML = `
+        <div style="font-weight:800; color:var(--ink); margin-bottom:6px;">현재 회계연도: <span style="color:var(--primary);">${esc(c.year || 2026)}년</span> → 전환 목표: <span style="color:var(--green);">2027년</span></div>
+        <div>• 재직·휴직 직원 수: <b>${emps.length}명</b> (현재 기존사용 > 0인 직원: <b>${nonZeroBase}명</b>)</div>
+        <div>• 2027년 법정공휴일: <b>${Object.keys(c.holidays || {}).filter(k => k.startsWith('2027-')).length}일</b> 등록됨</div>
+        <div style="font-size:12px; color:var(--ink-3); margin-top:4px;">※ 포털에서 신청된 2026년 연차 내역은 삭제되지 않고 [작년] 탭에서 계속 조회할 수 있습니다.</div>
+      `;
+    }
+    const chkReset = document.getElementById('m-ro-chk-reset-base');
+    if (chkReset) chkReset.checked = false;
+    openModal('modal-year-rollover');
+  };
+  window.executeYearRollover2027_ = async function() {
+    const doBackup = Boolean(document.getElementById('m-ro-chk-backup')?.checked);
+    const doResetBase = Boolean(document.getElementById('m-ro-chk-reset-base')?.checked);
+    const msg = doResetBase
+      ? '기준연도를 2027년으로 전환하고, 재직 직원의 기존사용(baseUsed)을 0일로 초기화합니다. 진행할까요?'
+      : '기준연도를 2027년으로 전환하고 누락된 2027년 법정공휴일을 자동 보완합니다. 진행할까요?';
+    const ok = typeof appConfirm_ === 'function'
+      ? await appConfirm_(msg, { title: '2027년 회계연도 전환 확인' })
+      : confirm(msg);
+    if (!ok) return;
+
+    if (doBackup) backupPrevYearLeaveCsv_();
+
+    // Ensure 2027 KR holidays are merged
+    const hols = Object.assign({}, app.data.config.holidays || {});
+    Object.keys(DEFAULT_KR_HOLIDAYS).forEach(k => {
+      if (k.startsWith('2027-') && !hols[k]) hols[k] = DEFAULT_KR_HOLIDAYS[k];
+    });
+    app.data.config.year = 2027;
+    app.data.config.holidays = hols;
+    postToServer({ action: 'SAVE_CONFIG', config: { year: 2027, holidays: hols } });
+
+    if (doResetBase) {
+      const targets = (app.data.employees || []).filter(e => String(e[8] || '재직').trim() !== '퇴사' && Number(e[7] || 0) !== 0);
+      targets.forEach(e => {
+        e[7] = 0;
+        postToServer({
+          action: 'UPSERT_EMPLOYEE',
+          employee: {
+            code: e[0], name: e[1], dept: e[2], position: e[3], empType: e[4],
+            hireDate: e[5], birth6: e[6], baseUsed: 0, status: e[8] || '재직',
+            customPw: e[9] || '', phone: e[10] || ''
+          }
+        });
+      });
+    }
+    closeModal('modal-year-rollover');
+    renderAdminConsole();
+    showSuccessBurst_('2027년 회계연도 전환 완료', doResetBase ? '기준연도 2027 적용 · 기존사용 초기화 완료' : '기준연도 2027 · 공휴일 반영 완료');
+  };
+
+  // 4) Excel Upload Schema Validator & Diff Preview Modal
+  window.openExcelUploadPreview_ = function(info) {
+    _pendingExcelCommit = info.commitFn;
+    const body = document.getElementById('m-ex-pv-body');
+    if (!body) { if (_pendingExcelCommit) _pendingExcelCommit(); return; }
+    const shChip = (ok, label) => `<span class="badge ${ok ? 'b-green' : 'b-gray'}">${ok ? '✓' : '—'} ${label}</span>`;
+    const warns = [];
+    if (info.isOverwrite) warns.push(`• <b>${info.yr}년 ${info.mo}월</b> 기존 업로드 데이터가 있어 최신 파일로 덮어씁니다.`);
+    if (info.unmatchedNames && info.unmatchedNames.length) {
+      warns.push(`• 포털 직원 명부에 없는 이름 <b>${info.unmatchedNames.length}명</b> 감지: ${esc(info.unmatchedNames.slice(0, 6).join(', '))}${info.unmatchedNames.length > 6 ? ' 외' : ''}`);
+    }
+    if (info.adjMissingReasonList && info.adjMissingReasonList.length) {
+      warns.push(`• 수기 시트 시간조정 사유(M열) 미입력 <b>${info.adjMissingReasonList.length}건</b>: ${esc(info.adjMissingReasonList.slice(0, 5).join(', '))}`);
+    }
+    if (info.empCount === 0) {
+      warns.push(`• ⚠️ <b>반영할 직원 근태 행이 0명입니다!</b> 엑셀 시트 구조(열 위치·시트명)가 변경되었는지 꼭 확인하세요.`);
+    }
+
+    body.innerHTML = `
+      <div style="padding:12px 14px; border-radius:13px; background:var(--primary-soft); color:var(--primary-dark); font-weight:800; margin-bottom:12px;">
+        📄 ${esc(info.fileName)} &nbsp;·&nbsp; 대상 연월: <span style="font-size:15px;">${info.yr}년 ${info.mo}월</span>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+        ${shChip(info.hasIlbo, '근태일보')}
+        ${shChip(info.hasCalc, '계산_근태')}
+        ${shChip(info.hasSugi, '수기(L·M열)')}
+        ${shChip(info.hasLeaveSh, '휴직자')}
+      </div>
+      <div class="eh-kpi-4" style="margin-bottom:12px;">
+        <div class="eh-kpi"><div class="eh-kpi-l">반영 인원</div><div class="eh-kpi-v" style="color:var(--primary);">${info.empCount}명</div></div>
+        <div class="eh-kpi"><div class="eh-kpi-l">수기 시간조정</div><div class="eh-kpi-v">${info.adjTotCnt}건</div></div>
+        <div class="eh-kpi"><div class="eh-kpi-l">미태그 의심</div><div class="eh-kpi-v" style="color:${info.missTagCnt>0?'var(--amber)':'var(--green)'};">${info.missTagCnt}건</div></div>
+        <div class="eh-kpi"><div class="eh-kpi-l">야간 합산</div><div class="eh-kpi-v">${info.nightCnt}건</div></div>
+      </div>
+      ${warns.length ? `<div style="padding:11px 13px; border-radius:12px; background:var(--amber-soft); border:1px solid #FDE68A; color:var(--amber); font-size:12.5px; font-weight:700; line-height:1.55;">${warns.join('<br>')}</div>` : `<div style="padding:10px 13px; border-radius:12px; background:var(--green-soft); color:var(--green); font-size:12.5px; font-weight:700;">✓ 시트 구조와 데이터 검증을 통과했습니다. 바로 반영할 수 있습니다.</div>`}
+    `;
+    openModal('modal-excel-preview');
+    if (window.lucide) lucide.createIcons();
+  };
+  window.cancelExcelUploadPreview_ = function() {
+    _pendingExcelCommit = null;
+    closeModal('modal-excel-preview');
+    showToast('엑셀 업로드를 취소했습니다.');
+  };
+  window.confirmExcelUploadCommit_ = function() {
+    const fn = _pendingExcelCommit;
+    _pendingExcelCommit = null;
+    closeModal('modal-excel-preview');
+    if (typeof fn === 'function') fn();
+  };
+
+  // 5) PC Keyboard ESC closes topmost open modal cleanly
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const bigMask = document.getElementById('adm-mtr-big-mask');
+    if (bigMask && bigMask.classList.contains('open')) {
+      if (typeof closeAdmMtrBig_ === 'function') closeAdmMtrBig_();
+      return;
+    }
+    const openModals = Array.from(document.querySelectorAll('.modal-mask.open'));
+    if (openModals.length) {
+      openModals.sort((a, b) => (Number(getComputedStyle(b).zIndex) || 0) - (Number(getComputedStyle(a).zIndex) || 0));
+      const top = openModals[0];
+      if (top.id === 'modal-confirm' && typeof resolveAdmConfirm_ === 'function') {
+        resolveAdmConfirm_(false);
+      } else if (top.id === 'modal-excel-preview') {
+        cancelExcelUploadPreview_();
+      } else if (typeof closeModal === 'function') {
+        closeModal(top.id);
+      } else {
+        top.classList.remove('open');
+      }
+      return;
+    }
+    const bday = document.getElementById('modal-bday');
+    if (bday && bday.classList.contains('open') && typeof closeBirthdayPopup === 'function') {
+      closeBirthdayPopup(false);
+    }
+  });
+
+  // 6) Unsaved server write protection
+  window.addEventListener('beforeunload', (e) => {
+    try {
+      if (typeof _writeQueueCount !== 'undefined' && _writeQueueCount > 0) {
+        e.preventDefault();
+        e.returnValue = '구글 시트에 저장 중인 작업이 있습니다. 잠시 후 창을 닫아주세요.';
+        return e.returnValue;
+      }
+    } catch (err) {}
+  });
+})();
+</script>
+
+<!-- taerim-hr-export-v10.6-step1-2027-foundation -->

@@ -997,14 +997,14 @@ const DEFAULT_LIFE_DATA = {
   },
   lunchMoods: {},
   wishMenus: [
-    { id: 'WM-INIT1', menu: '바삭 왕돈까스 & 크림스프', cat: '양식·분식', author: '인사총무팀', createdAt: '2026-12-30', likes: 4, likedBy: [] },
-    { id: 'WM-INIT2', menu: '소고기 쌀국수 & 짜조 (글로벌 특식)', cat: '아시아 특식', author: '인사총무팀', createdAt: '2026-12-30', likes: 3, likedBy: [] }
+    { id: 'WM-INIT1', menu: '바삭 왕돈까스 & 크림스프', cat: '양식·분식', author: '인사총무팀', createdAt: '2027-01-01', likes: 4, likedBy: [] },
+    { id: 'WM-INIT2', menu: '소고기 쌀국수 & 짜조 (글로벌 특식)', cat: '아시아 특식', author: '인사총무팀', createdAt: '2027-01-01', likes: 3, likedBy: [] }
   ],
   praises: [
-    { id: 'PR-INIT1', createdAt: '2026-12-30 09:00', fromName: '인사총무팀', toName: '태림 전 직원', toDept: '전체', tag: '✨ 세심한 배려', message: '항상 현장에서 안전과 품질을 지켜주시는 모든 동료분들께 진심으로 감사드립니다! 첫 칭찬 카드를 남겨보세요.', likes: 3, likedBy: [] }
+    { id: 'PR-INIT1', createdAt: '2027-01-01 09:00', fromName: '인사총무팀', toName: '태림 전 직원', toDept: '전체', tag: '✨ 세심한 배려', message: '항상 현장에서 안전과 품질을 지켜주시는 모든 동료분들께 진심으로 감사드립니다! 첫 칭찬 카드를 남겨보세요.', likes: 3, likedBy: [] }
   ],
   events: [
-    { id: 'EV-INIT1', type: '🎉 오픈', title: '태림에프웰 복지 · 소통 라운지가 새롭게 열렸습니다!', date: '2026-12-30', body: '특식 메뉴 투표, 희망 메뉴 추천, 오늘 점심 1초 리뷰, 30초 안전 OX 퀴즈까지 함께 즐겨보세요!', cheers: 5, cheersBy: [] }
+    { id: 'EV-INIT1', type: '🎉 오픈', title: '2027년 태림에프웰 복지 · 소통 라운지가 새롭게 열렸습니다!', date: '2027-01-01', body: '특식 메뉴 투표, 희망 메뉴 추천, 오늘 점심 1초 리뷰, 30초 안전 OX 퀴즈까지 함께 즐겨보세요!', cheers: 5, cheersBy: [] }
   ],
   bdayCheers: {},
   albums: []
@@ -1710,6 +1710,13 @@ window.addEventListener('DOMContentLoaded', () => {
   if (window.lucide) lucide.createIcons();
 });
 </script>
+<script id="taerim-life-v106-step1">
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const opens = Array.from(document.querySelectorAll('.modal-mask.open'));
+  if (opens.length) opens[opens.length - 1].classList.remove('open');
+});
+</script>
 </body>
 </html>
-<!-- taerim-life-v3.0-final-cartoon-hero-ox-mood-balance-8lang -->
+<!-- taerim-life-v3.1-step1-2027-foundation -->
