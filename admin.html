@@ -32731,7 +32731,134 @@ function copyAttFixExcelPart_(part) {
     renderAccessSubtabBody_(computeAccessAnalytics_());
   };
 
-  // ---------- 4) Core Analytics Engine ----------
+  // ---------- 4) Core Analytics Engine (v10.11.2: 26년 직접이용 전용 합산 + 대리신청 제외) ----------
+  function extractLeaderRealNameV11_(tag, validNameSet) {
+    const raw = String(tag || '').trim();
+    if (!raw) return '';
+    if (raw.includes('인사총무팀') || raw.includes('총괄관리자') || raw.includes('관리자')) return '';
+    const m = raw.match(/\(([^)]+)\)/);
+    const cand = m ? m[1].trim() : raw;
+    if (!cand || cand.includes('인사총무팀') || cand.includes('관리자')) return '';
+    if (validNameSet && !validNameSet.has(cand)) return '';
+    return cand;
+  }
+
+  function parseIsoDateTimeV11_(raw) {
+    const s = String(raw || '').trim();
+    const m = s.match(/(\d{4}-\d{2}-\d{2})(?:[ T](\d{1,2}:\d{2}(?::\d{2})?))?/);
+    if (!m) return { dt: '', tm: '09:00:00' };
+    let tm = m[2] || '09:00:00';
+    if (tm.length === 4) tm = '0' + tm + ':00';
+    else if (tm.length === 5) tm = tm + ':00';
+    else if (tm.length === 7) tm = '0' + tm;
+    return { dt: m[1], tm };
+  }
+
+  function build2026DirectFallbackLogs_(empMap) {
+    const validNames = new Set(Object.keys(empMap));
+    const bucket = {}; // "YYYY-MM-DD|name" -> { dt, firstTm, lastTm, name, lang, visits, acts: Set }
+
+    const pushHit = (rawDt, name, actLabel, lang) => {
+      const nm = String(name || '').trim();
+      if (!nm || !validNames.has(nm)) return;
+      const { dt, tm } = parseIsoDateTimeV11_(rawDt);
+      if (!dt || !dt.startsWith('2026-')) return;
+      const k = dt + '|' + nm;
+      if (!bucket[k]) {
+        bucket[k] = { dt, firstTm: tm, lastTm: tm, name: nm, lang: lang || 'ko', visits: 0, acts: new Set() };
+      }
+      const b = bucket[k];
+      if (tm < b.firstTm) b.firstTm = tm;
+      if (tm > b.lastTm) b.lastTm = tm;
+      if (lang && lang !== 'ko') b.lang = lang;
+      b.visits += 1;
+      if (actLabel) b.acts.add(actLabel);
+    };
+
+    // 1) requests (연차 / 위생복 / 증명서 / 복직원) — 대리 신청 인원은 제외!
+    ((app.data && app.data.requests) || []).forEach(r => {
+      if (!r) return;
+      const idStr = String(r.id || '');
+      const isProxy = Boolean(r.proxy) || idStr.startsWith('PRX-');
+      if (r.kind === 'LEAVE') {
+        if (!isProxy) {
+          pushHit(r.createdAt, r.name, '26년 연차신청', 'ko');
+        } else if (r.postSignAt) {
+          pushHit(r.postSignAt, r.name, '26년 사후서명', 'ko');
+        }
+        const lb1 = extractLeaderRealNameV11_(r.proxyBy, validNames);
+        if (lb1) pushHit(r.createdAt, lb1, '26년 반장대리', 'ko');
+        const lb2 = r.leaderOk ? extractLeaderRealNameV11_(r.leaderBy, validNames) : '';
+        if (lb2) pushHit(r.leaderAt || r.createdAt, lb2, '26년 반장확인', 'ko');
+      } else if (r.kind === 'UNIFORM') {
+        if (!isProxy) {
+          pushHit(r.createdAt, r.name, '26년 위생복신청', 'ko');
+        }
+        if (r.receiptOk && r.receiptAt) {
+          pushHit(r.receiptAt, r.name, '26년 수령서명', 'ko');
+        }
+        const lb1 = extractLeaderRealNameV11_(r.proxyBy, validNames);
+        if (lb1) pushHit(r.createdAt, lb1, '26년 반장대리', 'ko');
+        const lb2 = r.leaderOk ? extractLeaderRealNameV11_(r.leaderBy, validNames) : '';
+        if (lb2) pushHit(r.leaderAt || r.createdAt, lb2, '26년 반장확인', 'ko');
+      } else if (r.kind === 'CERT' || r.kind === 'REINSTATE') {
+        if (!isProxy) {
+          pushHit(r.createdAt, r.name, r.kind === 'CERT' ? '26년 증명서신청' : '26년 복직원신청', 'ko');
+        }
+        const lb2 = r.leaderOk ? extractLeaderRealNameV11_(r.leaderBy, validNames) : '';
+        if (lb2) pushHit(r.leaderAt || r.createdAt, lb2, '26년 반장확인', 'ko');
+      }
+    });
+
+    // 2) attFixes (출퇴근정정) — 반장현장일괄확인 / 관리자직접등록은 대상 직원 제외!
+    ((app.data && app.data.attFixes) || []).forEach(f => {
+      if (!f) return;
+      const ch = String(f.channel || '').trim();
+      const isSelf = !ch || (ch === '직원앱') || (!ch.includes('반장') && !ch.includes('일괄') && !ch.includes('관리자') && !ch.includes('대리'));
+      if (isSelf) {
+        pushHit(f.createdAt, f.name, '26년 출퇴근정정', 'ko');
+      }
+      const lb = f.leaderOk ? extractLeaderRealNameV11_(f.leaderBy, validNames) : '';
+      if (lb) pushHit(f.leaderAt || f.createdAt, lb, '26년 반장현장확인', 'ko');
+    });
+
+    // 3) meal30s (식사30분신청) — 신청자가 본인 이름과 같을 때만 인정!
+    ((app.data && app.data.meal30s) || []).forEach(m => {
+      if (!m) return;
+      const nm = String(m.name || '').trim();
+      const sub = String(m.submittedBy || '').trim();
+      if (!sub || sub === nm) {
+        pushHit(m.createdAt, nm, '26년 식사30분신청', 'ko');
+      } else {
+        const lb = extractLeaderRealNameV11_(sub, validNames);
+        if (lb) pushHit(m.createdAt, lb, '26년 반장식사신청', 'ko');
+      }
+    });
+
+    // 4) completions (교육이수) — '본인기기'만 인정! ('관리자기기지원'/'반장기기지원' 대상자는 제외!)
+    ((app.data && app.data.completions) || []).forEach(c => {
+      if (!c) return;
+      const sc = String(c.signChannel || '본인기기').trim();
+      const isAssisted = sc.includes('지원') || sc.includes('대리');
+      if (!isAssisted) {
+        pushHit(c.completedAt, c.name, '26년 교육서명', String(c.lang || 'ko').trim() || 'ko');
+      } else {
+        const lb = extractLeaderRealNameV11_(sc, validNames);
+        if (lb) pushHit(c.completedAt, lb, '26년 반장교육지원', 'ko');
+      }
+    });
+
+    return Object.values(bucket).map(b => {
+      const emp = empMap[b.name] || { dept: '-', empType: '현장직', role: '사원' };
+      return [
+        b.dt, b.firstTm, b.lastTm, b.name,
+        emp.dept, emp.empType, emp.role,
+        b.lang || 'ko', '모바일(26년이력)', '26년직접이용',
+        b.visits, Array.from(b.acts).join(' / ')
+      ];
+    });
+  }
+
   function computeAccessAnalytics_() {
     ensureDefaultDates_();
     const today = getKstToday_();
@@ -32760,10 +32887,22 @@ function copyAttFixExcelPart_(part) {
     });
     const filteredSet = new Set(filteredEmps.map(x => x.name));
 
-    // Aggregate all-time stats per user (for "최초 가입률 / 최초접속일 / 최근접속일")
+    // Merge sheet logs + 2026 direct-only fallback logs (dedup by date|name so zero double-counting)
+    const sheetLogs = (_accState.logs || []).slice();
+    const seenKeys = new Set();
+    sheetLogs.forEach(r => {
+      const dt = String(r[0] || '').slice(0, 10);
+      const nm = String(r[3] || '').trim();
+      if (dt && nm) seenKeys.add(dt + '|' + nm);
+    });
+    const fallback2026 = build2026DirectFallbackLogs_(empMap).filter(r => !seenKeys.has(r[0] + '|' + r[3]));
+    const logs = sheetLogs.concat(fallback2026).sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+
+    // Aggregate all-time stats + 2026 direct-usage stats per user
     const allTimeByUser = {};
+    const y2026ByUser = {};
     const periodByUser = {};
-    const dailyMap = {}; // date -> { users: Set, guests: Set, visits: num, rows: [], newUsers: Set }
+    const dailyMap = {};
     const dauSet = new Set();
     const wauSet = new Set();
     const periodGuests = new Set();
@@ -32772,9 +32911,7 @@ function copyAttFixExcelPart_(part) {
     const periodUserLang = {};
     const periodUserDev = {};
 
-    const logs = (_accState.logs || []).slice().sort((a, b) => String(a[0]).localeCompare(String(b[0])));
-
-    // First pass: all-time first/last date per user
+    // First pass: all-time & 2026-only stats per user
     logs.forEach(r => {
       const dt = String(r[0] || '').slice(0, 10);
       const nm = String(r[3] || '').trim();
@@ -32788,9 +32925,23 @@ function copyAttFixExcelPart_(part) {
       u.daySet.add(dt);
       u.totalDays = u.daySet.size;
       u.totalVisits += Number(r[10] || 1);
+
+      if (dt < '2027-01-01') {
+        if (!y2026ByUser[nm]) {
+          y2026ByUser[nm] = { firstDate: dt, lastDate: dt, daySet: new Set(), visits: 0, lastAct: String(r[11] || '26년 이용') };
+        }
+        const y = y2026ByUser[nm];
+        if (dt < y.firstDate) y.firstDate = dt;
+        if (dt >= y.lastDate) {
+          y.lastDate = dt;
+          if (r[11]) y.lastAct = String(r[11]);
+        }
+        y.daySet.add(dt);
+        y.visits += Number(r[10] || 1);
+      }
     });
 
-    // Build all dates in range (cap chart display nicely; keep full map for table/excel)
+    // Build all dates in range
     const rangeDates = [];
     {
       let cur = startDt;
@@ -32812,7 +32963,6 @@ function copyAttFixExcelPart_(part) {
       const isGuest = nm.startsWith('미로그인');
       const empInfo = empMap[nm];
 
-      // Determine normalized dept/type/role for filtering
       const rDept = empInfo ? empInfo.dept : String(r[4] || '-').trim();
       const rType = empInfo ? empInfo.empType : String(r[5] || (isGuest ? '미로그인' : '현장직')).trim();
       const rRole = empInfo ? empInfo.role : String(r[6] || (isGuest ? '미로그인' : '사원')).trim();
@@ -32874,15 +33024,15 @@ function copyAttFixExcelPart_(part) {
       }
     });
 
-    // Period days span to calculate weekly-equivalent frequency thresholds
     const spanDays = Math.max(1, rangeDates.length);
     const weeksInSpan = Math.max(1, spanDays / 7);
-    const thrCore = Math.max(3, Math.round(weeksInSpan * 2.5)); // ~주 3회+
-    const thrRegular = Math.max(1, Math.round(weeksInSpan * 1.0)); // ~주 1회+
+    const thrCore = Math.max(3, Math.round(weeksInSpan * 2.5));
+    const thrRegular = Math.max(1, Math.round(weeksInSpan * 1.0));
 
-    // Build per-employee enriched rows
+    // Build per-employee enriched rows (including 2026 direct usage)
     const empRows = filteredEmps.map(e => {
       const at = allTimeByUser[e.name];
+      const y26 = y2026ByUser[e.name];
       const pu = periodByUser[e.name];
       const pDays = pu ? pu.days.size : 0;
       const pVisits = pu ? pu.visits : 0;
@@ -32897,6 +33047,10 @@ function copyAttFixExcelPart_(part) {
         empType: e.empType,
         role: e.role,
         phone: e.phone,
+        used2026: Boolean(y26),
+        days2026: y26 ? y26.daySet.size : 0,
+        last2026: y26 ? y26.lastDate : '',
+        act2026: y26 ? y26.lastAct : '',
         everJoined: Boolean(at),
         firstDate: at ? at.firstDate : '',
         lastDate: at ? at.lastDate : '',
@@ -32907,11 +33061,10 @@ function copyAttFixExcelPart_(part) {
         lang: pu ? pu.lang : '',
         device: pu ? pu.device : '',
         page: pu ? pu.page : '',
-        event: pu ? pu.event : ''
+        event: pu ? pu.event : (y26 ? y26.lastAct : '')
       };
     });
 
-    // Language & Device counts among active period users
     let foreignUsers = 0, pwaUsers = 0;
     Object.keys(periodUserLang).forEach(nm => {
       const lg = periodUserLang[nm] || 'ko';
@@ -32925,8 +33078,8 @@ function copyAttFixExcelPart_(part) {
       if (dv === '앱(PWA)') pwaUsers++;
     });
 
-    // Overall summary metrics
     const totalEmp = empRows.length;
+    const used2026Cnt = empRows.filter(x => x.used2026).length;
     const everJoinedCnt = empRows.filter(x => x.everJoined).length;
     const periodActiveCnt = empRows.filter(x => x.periodDays > 0).length;
     const coreCnt = empRows.filter(x => x.tier === '핵심(주3회+)').length;
@@ -32935,29 +33088,30 @@ function copyAttFixExcelPart_(part) {
     const inactiveCnt = empRows.filter(x => x.tier === '미접속').length;
     const weeklyPlusCnt = coreCnt + regularCnt;
 
-    // Dept summary
+    // Dept summary (with used2026)
     const deptGroups = {};
     empRows.forEach(x => {
-      if (!deptGroups[x.dept]) deptGroups[x.dept] = { dept: x.dept, total: 0, joined: 0, active: 0, weekly: 0, inactive: 0, visits: 0 };
+      if (!deptGroups[x.dept]) deptGroups[x.dept] = { dept: x.dept, total: 0, used2026: 0, joined: 0, active: 0, weekly: 0, inactive: 0, visits: 0 };
       const g = deptGroups[x.dept];
       g.total++;
+      if (x.used2026) g.used2026++;
       if (x.everJoined) g.joined++;
       if (x.periodDays > 0) g.active++;
       else g.inactive++;
       if (x.tier === '핵심(주3회+)' || x.tier === '정기(주1~2회)') g.weekly++;
       g.visits += x.periodVisits;
     });
-    const deptStats = Object.values(deptGroups).sort((a, b) => (b.active / Math.max(1, b.total)) - (a.active / Math.max(1, a.total)) || b.total - a.total);
+    const deptStats = Object.values(deptGroups).sort((a, b) => (b.joined / Math.max(1, b.total)) - (a.joined / Math.max(1, a.total)) || (b.active / Math.max(1, b.total)) - (a.active / Math.max(1, a.total)) || b.total - a.total);
 
-    // Job Type & Role summaries
     const buildGroupStats = (keyFn, order) => {
       const m = {};
-      order.forEach(k => { m[k] = { key: k, total: 0, joined: 0, active: 0, weekly: 0, inactive: 0, visits: 0 }; });
+      order.forEach(k => { m[k] = { key: k, total: 0, used2026: 0, joined: 0, active: 0, weekly: 0, inactive: 0, visits: 0 }; });
       empRows.forEach(x => {
         const k = keyFn(x);
-        if (!m[k]) m[k] = { key: k, total: 0, joined: 0, active: 0, weekly: 0, inactive: 0, visits: 0 };
+        if (!m[k]) m[k] = { key: k, total: 0, used2026: 0, joined: 0, active: 0, weekly: 0, inactive: 0, visits: 0 };
         const g = m[k];
         g.total++;
+        if (x.used2026) g.used2026++;
         if (x.everJoined) g.joined++;
         if (x.periodDays > 0) g.active++;
         else g.inactive++;
@@ -32970,25 +33124,23 @@ function copyAttFixExcelPart_(part) {
     const typeStats = buildGroupStats(x => x.empType, ['현장직', '촉탁직', '관리직']);
     const roleStats = buildGroupStats(x => x.role, ['사원', '반장', '현장관리자', '관리자']);
 
-    // Also include non-roster Admin log summary (e.g. '인사총무팀(관리자)')
     const adminPortalEntry = periodByUser['인사총무팀(관리자)'] || null;
     const adminAllEntry = allTimeByUser['인사총무팀(관리자)'] || null;
 
-    // Leader & SiteManager individual status list
     const leaderWatchlist = empRows
       .filter(x => x.role === '반장' || x.role === '현장관리자')
-      .sort((a, b) => (a.role === '현장관리자' ? -1 : 1) - (b.role === '현장관리자' ? -1 : 1) || b.periodDays - a.periodDays || a.dept.localeCompare(b.dept));
+      .sort((a, b) => (a.role === '현장관리자' ? -1 : 1) - (b.role === '현장관리자' ? -1 : 1) || b.periodDays - a.periodDays || (b.used2026 ? 1 : 0) - (a.used2026 ? 1 : 0) || a.dept.localeCompare(b.dept));
 
     return {
       today, startDt, endDt, spanDays, thrCore, thrRegular,
-      totalEmp, everJoinedCnt, periodActiveCnt,
+      totalEmp, used2026Cnt, everJoinedCnt, periodActiveCnt,
       dauCnt: dauSet.size, wauCnt: wauSet.size,
       coreCnt, regularCnt, casualCnt, inactiveCnt, weeklyPlusCnt,
       foreignUsers, pwaUsers, guestDevices: periodGuests.size,
       langCounts, deviceCounts,
       rangeDates, dailyMap, empRows, deptStats, typeStats, roleStats,
       leaderWatchlist, adminPortalEntry, adminAllEntry,
-      filteredPeriodLogs
+      filteredPeriodLogs, totalMergedLogs: logs.length
     };
   }
 
@@ -32998,9 +33150,8 @@ function copyAttFixExcelPart_(part) {
     const ymSel = document.getElementById('acc-ym-sel');
     if (ymSel) {
       const todayYm = getKstToday_().slice(0, 7);
-      const yms = new Set([todayYm, _accState.ym]);
+      const yms = new Set([todayYm, _accState.ym, '2026-12']);
       (_accState.logs || []).forEach(r => { if (r[0]) yms.add(String(r[0]).slice(0, 7)); });
-      // Add last 6 months for convenience
       const p = todayYm.split('-').map(Number);
       for (let i = 0; i < 6; i++) {
         const d = new Date(p[0], p[1] - 1 - i, 1);
@@ -33037,7 +33188,6 @@ function copyAttFixExcelPart_(part) {
     const st = computeAccessAnalytics_();
     const pct = (a, b) => b > 0 ? (Math.round((a / b) * 1000) / 10).toFixed(1) : '0.0';
 
-    // Status banner
     const bdg = document.getElementById('acc-sync-badge');
     if (bdg) {
       bdg.textContent = _accState.loading ? '조회 중...' : (_accState.lastFetchedAt ? `동기화 ${_accState.lastFetchedAt}` : '실시간 시트 연동');
@@ -33047,7 +33197,7 @@ function copyAttFixExcelPart_(part) {
       if (_accState.error) {
         banner.innerHTML = `<div style="padding:8px 12px;border-radius:10px;background:var(--amber-soft);color:var(--amber);font-weight:700;">⚠️ ${esc(_accState.error)}</div>`;
       } else {
-        banner.innerHTML = `조회 기간: <b>${st.startDt} ~ ${st.endDt}</b> (${st.spanDays}일간) · 대상 재직 인원 <b>${st.totalEmp}명</b> · 누적 기록 <b>${_accState.logs.length.toLocaleString()}건</b> (구글 시트 [접속로그] 탭 자동 연동)`;
+        banner.innerHTML = `조회 기간: <b>${st.startDt} ~ ${st.endDt}</b> (${st.spanDays}일간) · 대상 재직 인원 <b>${st.totalEmp}명</b> · 26년 직접이용 <b style="color:var(--teal);">${st.used2026Cnt}명</b> (대리신청 제외) · 누적 기록 <b>${st.totalMergedLogs.toLocaleString()}건</b>`;
       }
     }
 
@@ -33056,9 +33206,9 @@ function copyAttFixExcelPart_(part) {
     if (kpiEl) {
       kpiEl.innerHTML = `
         <div class="acc-kpi" style="--acc-c:#0168B7;">
-          <div class="acc-kpi-lbl"><span>누적 가입률 (최초 1회+)</span><span class="badge b-blue">${pct(st.everJoinedCnt, st.totalEmp)}%</span></div>
+          <div class="acc-kpi-lbl"><span>누적 가입률 (26년 포함)</span><span class="badge b-blue">${pct(st.everJoinedCnt, st.totalEmp)}%</span></div>
           <div class="acc-kpi-val">${st.everJoinedCnt}<span style="font-size:15px;font-weight:700;color:var(--ink-3);"> / ${st.totalEmp}명</span></div>
-          <div class="acc-kpi-sub">미접속(가입 0회) <b style="color:var(--red);">${st.totalEmp - st.everJoinedCnt}명</b> · 현장 도입률</div>
+          <div class="acc-kpi-sub">26년 사용 <b style="color:var(--teal);">${st.used2026Cnt}명</b> 포함 · 미가입 <b style="color:var(--red);">${st.totalEmp - st.everJoinedCnt}명</b></div>
         </div>
         <div class="acc-kpi" style="--acc-c:#0A8754;">
           <div class="acc-kpi-lbl"><span>기간 활성 (선택 기간)</span><span class="badge b-green">${pct(st.periodActiveCnt, st.totalEmp)}%</span></div>
@@ -33104,7 +33254,7 @@ function copyAttFixExcelPart_(part) {
       `;
     }
 
-    // 3) Daily Interactive Bar Chart (show last 35 days if range > 35d so bars stay clickable)
+    // 3) Daily Interactive Bar Chart
     const chartEl = document.getElementById('acc-daily-chart');
     if (chartEl) {
       const displayDates = st.rangeDates.length > 35 ? st.rangeDates.slice(-35) : st.rangeDates;
@@ -33141,10 +33291,8 @@ function copyAttFixExcelPart_(part) {
       chartEl.innerHTML = note + `<div class="acc-bars">${barsHtml}</div>`;
     }
 
-    // 4) Selected Date Detail Table
     renderSelectedDateDetail_(st);
 
-    // 5) Subtabs
     document.querySelectorAll('#acc-subtabs .acc-subtab').forEach(b => {
       b.classList.toggle('active', b.dataset.tab === _accState.tab);
     });
@@ -33217,14 +33365,16 @@ function copyAttFixExcelPart_(part) {
 
     if (_accState.tab === 'DEPT') {
       const trs = st.deptStats.map(g => {
+        const y26P = pct(g.used2026, g.total);
         const joinP = pct(g.joined, g.total);
         const actP = pct(g.active, g.total);
         return `<tr>
           <td><b>${esc(g.dept)}</b></td>
           <td style="text-align:center;">${g.total}명</td>
+          <td style="text-align:center;"><b style="color:var(--teal);">${g.used2026}명</b> <span style="color:var(--ink-3);font-size:11.5px;">(${y26P}%)</span></td>
           <td style="text-align:center;"><b>${g.joined}명</b> <span style="color:var(--ink-3);font-size:12px;">(${joinP}%)</span></td>
           <td style="text-align:center;"><b style="color:var(--primary);">${g.active}명</b> <span style="color:var(--ink-3);font-size:12px;">(${actP}%)</span></td>
-          <td style="width:140px;"><div class="acc-pbar"><span style="width:${actP}%;"></span></div></td>
+          <td style="width:130px;"><div class="acc-pbar"><span style="width:${joinP}%;"></span></div></td>
           <td style="text-align:center;color:var(--green);font-weight:700;">${g.weekly}명</td>
           <td style="text-align:center;color:${g.inactive > 0 ? 'var(--red)' : 'var(--ink-3)'};font-weight:700;">${g.inactive}명</td>
           <td style="text-align:center;">${g.visits.toLocaleString()}회</td>
@@ -33233,8 +33383,8 @@ function copyAttFixExcelPart_(part) {
       body.innerHTML = `
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>부서 / 반</th><th style="text-align:center;">재직</th><th style="text-align:center;">누적 가입</th><th style="text-align:center;">기간 활성</th><th>활성률</th><th style="text-align:center;">주1회+ 정기</th><th style="text-align:center;">기간 미접속</th><th style="text-align:center;">총 방문수</th></tr></thead>
-            <tbody>${trs || '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--ink-3);">부서 데이터가 없습니다.</td></tr>'}</tbody>
+            <thead><tr><th>부서 / 반</th><th style="text-align:center;">재직</th><th style="text-align:center;">26년 사용</th><th style="text-align:center;">누적 가입</th><th style="text-align:center;">기간 활성</th><th>누적 가입률</th><th style="text-align:center;">주1회+ 정기</th><th style="text-align:center;">기간 미접속</th><th style="text-align:center;">총 방문수</th></tr></thead>
+            <tbody>${trs || '<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--ink-3);">부서 데이터가 없습니다.</td></tr>'}</tbody>
           </table>
         </div>`;
       return;
@@ -33244,6 +33394,7 @@ function copyAttFixExcelPart_(part) {
       const mkRows = (arr) => arr.map(g => `<tr>
         <td><b>${esc(g.key)}</b></td>
         <td style="text-align:center;">${g.total}명</td>
+        <td style="text-align:center;"><b style="color:var(--teal);">${g.used2026}명</b> (${pct(g.used2026, g.total)}%)</td>
         <td style="text-align:center;"><b>${g.joined}명</b> (${pct(g.joined, g.total)}%)</td>
         <td style="text-align:center;"><b style="color:var(--primary);">${g.active}명</b> (${pct(g.active, g.total)}%)</td>
         <td style="text-align:center;color:var(--green);font-weight:700;">${g.weekly}명</td>
@@ -33252,10 +33403,11 @@ function copyAttFixExcelPart_(part) {
 
       const leaderChips = st.leaderWatchlist.map(x => {
         const isOk = x.periodDays > 0;
-        return `<div class="acc-leader-chip ${isOk ? 'ok' : 'miss'}">
+        const statusTxt = isOk ? `${x.periodDays}일 · 최근 ${x.lastDate.slice(5)}` : (x.used2026 ? `26년 사용 (${x.last2026.slice(5)})` : '기간 미접속');
+        return `<div class="acc-leader-chip ${isOk || x.used2026 ? 'ok' : 'miss'}">
           <span>${x.role === '현장관리자' ? '🛡️' : '👷'} ${esc(x.name)}</span>
           <span style="opacity:0.8;">(${esc(x.dept)})</span>
-          <span>${isOk ? `${x.periodDays}일 · 최근 ${x.lastDate.slice(5)}` : '기간 미접속'}</span>
+          <span>${statusTxt}</span>
         </div>`;
       }).join('');
 
@@ -33272,18 +33424,18 @@ function copyAttFixExcelPart_(part) {
       ).join('') || '<span style="font-size:12.5px;color:var(--ink-3);">-</span>';
 
       body.innerHTML = `
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:14px; margin-bottom:14px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:14px; margin-bottom:14px;">
           <div>
             <div style="font-size:13px;font-weight:900;color:var(--ink);margin-bottom:8px;">💼 직군별 (현장직 · 촉탁직 · 관리직)</div>
             <div class="tbl-wrap"><table>
-              <thead><tr><th>직군</th><th style="text-align:center;">재직</th><th style="text-align:center;">누적가입</th><th style="text-align:center;">기간활성</th><th style="text-align:center;">정기</th><th style="text-align:center;">미접속</th></tr></thead>
+              <thead><tr><th>직군</th><th style="text-align:center;">재직</th><th style="text-align:center;">26년 사용</th><th style="text-align:center;">누적가입</th><th style="text-align:center;">기간활성</th><th style="text-align:center;">정기</th><th style="text-align:center;">미접속</th></tr></thead>
               <tbody>${mkRows(st.typeStats)}</tbody>
             </table></div>
           </div>
           <div>
             <div style="font-size:13px;font-weight:900;color:var(--ink);margin-bottom:8px;">🛡️ 권한별 (사원 · 반장 · 현장관리자 · 관리자)</div>
             <div class="tbl-wrap"><table>
-              <thead><tr><th>권한</th><th style="text-align:center;">대상</th><th style="text-align:center;">누적가입</th><th style="text-align:center;">기간활성</th><th style="text-align:center;">정기</th><th style="text-align:center;">미접속</th></tr></thead>
+              <thead><tr><th>권한</th><th style="text-align:center;">대상</th><th style="text-align:center;">26년 사용</th><th style="text-align:center;">누적가입</th><th style="text-align:center;">기간활성</th><th style="text-align:center;">정기</th><th style="text-align:center;">미접속</th></tr></thead>
               <tbody>${mkRows(st.roleStats)}</tbody>
             </table></div>
           </div>
@@ -33331,22 +33483,26 @@ function copyAttFixExcelPart_(part) {
     if (_accState.tab === 'EMP') {
       const q = _accState.empSearch.trim().toLowerCase();
       let list = st.empRows.filter(x => !q || x.name.toLowerCase().includes(q) || x.dept.toLowerCase().includes(q) || x.code.toLowerCase().includes(q));
-      if (_accState.empSort === 'DAYS_DESC') list.sort((a,b) => b.periodDays - a.periodDays || b.periodVisits - a.periodVisits || a.name.localeCompare(b.name));
+      if (_accState.empSort === 'DAYS_DESC') list.sort((a,b) => b.periodDays - a.periodDays || (b.used2026 ? 1 : 0) - (a.used2026 ? 1 : 0) || b.periodVisits - a.periodVisits || a.name.localeCompare(b.name));
       else if (_accState.empSort === 'LAST_DESC') list.sort((a,b) => String(b.lastDate).localeCompare(String(a.lastDate)) || a.name.localeCompare(b.name));
       else if (_accState.empSort === 'DEPT') list.sort((a,b) => a.dept.localeCompare(b.dept) || b.periodDays - a.periodDays);
       else list.sort((a,b) => a.name.localeCompare(b.name));
 
       const trs = list.map(x => {
         const tierBdg = x.tier === '핵심(주3회+)' ? 'b-blue' : (x.tier === '정기(주1~2회)' ? 'b-green' : (x.tier === '간헐(월1~3회)' ? 'b-amber' : 'b-gray'));
+        const y26Cell = x.used2026
+          ? `<span class="badge b-teal" title="${esc(x.act2026 || '26년 직접이용')}">사용 (${x.days2026}일)</span>`
+          : `<span style="color:var(--ink-4);">-</span>`;
         return `<tr>
           <td><b>${esc(x.name)}</b> <span style="font-size:11.5px;color:var(--ink-3);">${esc(x.code)}</span></td>
           <td>${esc(x.dept)}</td>
           <td>${esc(x.empType)} · <span style="font-weight:700;">${esc(x.role)}</span></td>
+          <td style="text-align:center;">${y26Cell}</td>
           <td style="text-align:center;"><span class="badge ${tierBdg}">${esc(x.tier)}</span></td>
           <td style="text-align:center;"><b>${x.periodDays}일</b> / ${x.periodVisits}회</td>
           <td style="text-align:center;font-size:12px;">${esc(x.firstDate || '-')}</td>
           <td style="text-align:center;font-size:12px;">${esc(x.lastDate || '-')}</td>
-          <td style="font-size:12px;color:var(--ink-2);">${x.lang ? esc((LANG_LABELS[x.lang] || x.lang) + ' · ' + x.device) : '-'}</td>
+          <td style="font-size:12px;color:var(--ink-2);">${x.lang ? esc((LANG_LABELS[x.lang] || x.lang) + ' · ' + x.device) : (x.used2026 ? '26년 직접이용' : '-')}</td>
           <td style="font-size:12px;color:var(--ink-2);">${esc(x.event || '-')}</td>
         </tr>`;
       }).join('');
@@ -33360,11 +33516,11 @@ function copyAttFixExcelPart_(part) {
             <option value="DEPT" ${_accState.empSort==='DEPT'?'selected':''}>부서순</option>
             <option value="NAME" ${_accState.empSort==='NAME'?'selected':''}>이름순</option>
           </select>
-          <span style="font-size:12.5px;color:var(--ink-3);align-self:center;">총 ${list.length}명</span>
+          <span style="font-size:12.5px;color:var(--ink-3);align-self:center;">총 ${list.length}명 (26년 직접이용 ${list.filter(x=>x.used2026).length}명)</span>
         </div>
         <div class="tbl-wrap" style="max-height:440px; overflow:auto;">
           <table>
-            <thead><tr><th>성명(사번)</th><th>부서</th><th>직군 · 권한</th><th style="text-align:center;">이용등급</th><th style="text-align:center;">기간 접속/방문</th><th style="text-align:center;">최초접속일</th><th style="text-align:center;">최근접속일</th><th>언어 · 기기</th><th>최근 활동</th></tr></thead>
+            <thead><tr><th>성명(사번)</th><th>부서</th><th>직군 · 권한</th><th style="text-align:center;">26년 사용</th><th style="text-align:center;">이용등급</th><th style="text-align:center;">기간 접속/방문</th><th style="text-align:center;">최초접속일</th><th style="text-align:center;">최근접속일</th><th>언어 · 기기</th><th>최근 활동</th></tr></thead>
             <tbody>${trs}</tbody>
           </table>
         </div>`;
@@ -33381,6 +33537,7 @@ function copyAttFixExcelPart_(part) {
         <td><b>${esc(x.dept)}</b></td>
         <td><b>${esc(x.name)}</b> <span style="font-size:11.5px;color:var(--ink-3);">${esc(x.code)}</span></td>
         <td>${esc(x.empType)} · ${esc(x.role)}</td>
+        <td style="text-align:center;">${x.used2026 ? `<span class="badge b-teal">26년 사용 (${esc(x.last2026.slice(5))})</span>` : '<span style="color:var(--ink-4);">-</span>'}</td>
         <td style="text-align:center;font-size:12px;">${x.lastDate ? esc(x.lastDate) : '<span class="badge b-red">가입 0회</span>'}</td>
         <td style="text-align:center;">
           <button type="button" class="btn btn-soft btn-xs tap" onclick="sendAccessGuideSmsV1011_('${esc(x.name)}')">💬 설치 안내 문자</button>
@@ -33397,8 +33554,8 @@ function copyAttFixExcelPart_(part) {
         </div>
         <div class="tbl-wrap" style="max-height:420px; overflow:auto;">
           <table>
-            <thead><tr><th style="width:42px;text-align:center;">No</th><th>부서</th><th>성명</th><th>직군 · 권한</th><th style="text-align:center;">최근 접속</th><th style="text-align:center;">개별 안내</th></tr></thead>
-            <tbody>${trs || '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--green);font-weight:800;">🎉 해당 조건의 미접속자가 0명입니다! 전원 접속 완료!</td></tr>'}</tbody>
+            <thead><tr><th style="width:42px;text-align:center;">No</th><th>부서</th><th>성명</th><th>직군 · 권한</th><th style="text-align:center;">26년 사용</th><th style="text-align:center;">최근 접속</th><th style="text-align:center;">개별 안내</th></tr></thead>
+            <tbody>${trs || '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--green);font-weight:800;">🎉 해당 조건의 미접속자가 0명입니다! 전원 접속 완료!</td></tr>'}</tbody>
           </table>
         </div>`;
     }
@@ -33422,7 +33579,7 @@ function copyAttFixExcelPart_(part) {
     const byDept = {};
     list.forEach(x => { if (!byDept[x.dept]) byDept[x.dept] = []; byDept[x.dept].push(x.name); });
     const title = isNever
-      ? `[태림HR 포털 미가입자 명단 (${list.length}명 / 기준일 ${st.today})]`
+      ? `[태림HR 포털 누적 미가입자 명단 (${list.length}명 / 26년 직접이용자 제외 / 기준일 ${st.today})]`
       : `[태림HR 포털 기간 미접속자 명단 (${st.startDt}~${st.endDt}, ${list.length}명)]`;
     const lines = [title];
     Object.keys(byDept).sort().forEach(d => lines.push(`■ ${d} (${byDept[d].length}명): ${byDept[d].join(', ')}`));
@@ -33451,7 +33608,8 @@ function copyAttFixExcelPart_(part) {
       [],
       ['[1. 핵심 도입 · 활성 지표]', '인원(명)', '비율(%)', '비고'],
       ['대상 재직 인원', st.totalEmp, 100, '퇴사자 제외'],
-      ['누적 가입자 (최초 1회 이상 접속)', st.everJoinedCnt, pctNum(st.everJoinedCnt, st.totalEmp), `미가입 ${st.totalEmp - st.everJoinedCnt}명`],
+      ['26년 직접 이용자 (사전 사용)', st.used2026Cnt, pctNum(st.used2026Cnt, st.totalEmp), '대리신청·기기지원 제외'],
+      ['누적 가입자 (26년 포함 · 1회+)', st.everJoinedCnt, pctNum(st.everJoinedCnt, st.totalEmp), `미가입 ${st.totalEmp - st.everJoinedCnt}명`],
       ['선택 기간 활성자 (MAU/기간)', st.periodActiveCnt, pctNum(st.periodActiveCnt, st.totalEmp), `기간 미접속 ${st.inactiveCnt}명`],
       ['오늘 접속자 (DAU)', st.dauCnt, pctNum(st.dauCnt, st.totalEmp), st.today],
       ['최근 7일 활성자 (WAU)', st.wauCnt, pctNum(st.wauCnt, st.totalEmp), `${shiftIsoDate_(st.today, -6)} ~ ${st.today}`],
@@ -33466,14 +33624,14 @@ function copyAttFixExcelPart_(part) {
       ['간헐 이용자 (월 1~3회)', st.casualCnt, pctNum(st.casualCnt, st.totalEmp), '기간 내 1일 이상 접속'],
       ['기간 미접속자', st.inactiveCnt, pctNum(st.inactiveCnt, st.totalEmp), '기간 내 접속 0회'],
       [],
-      ['[3. 직군별 현황]', '재직(명)', '누적가입(명)', '가입률(%)', '기간활성(명)', '활성률(%)', '주1회+정기(명)', '미접속(명)']
+      ['[3. 직군별 현황]', '재직(명)', '26년사용(명)', '누적가입(명)', '가입률(%)', '기간활성(명)', '활성률(%)', '주1회+정기(명)', '미접속(명)']
     ];
-    st.typeStats.forEach(g => s1.push([g.key, g.total, g.joined, pctNum(g.joined, g.total), g.active, pctNum(g.active, g.total), g.weekly, g.inactive]));
+    st.typeStats.forEach(g => s1.push([g.key, g.total, g.used2026, g.joined, pctNum(g.joined, g.total), g.active, pctNum(g.active, g.total), g.weekly, g.inactive]));
     s1.push([]);
-    s1.push(['[4. 권한별 현황]', '대상(명)', '누적가입(명)', '가입률(%)', '기간활성(명)', '활성률(%)', '주1회+정기(명)', '미접속(명)']);
-    st.roleStats.forEach(g => s1.push([g.key, g.total, g.joined, pctNum(g.joined, g.total), g.active, pctNum(g.active, g.total), g.weekly, g.inactive]));
+    s1.push(['[4. 권한별 현황]', '대상(명)', '26년사용(명)', '누적가입(명)', '가입률(%)', '기간활성(명)', '활성률(%)', '주1회+정기(명)', '미접속(명)']);
+    st.roleStats.forEach(g => s1.push([g.key, g.total, g.used2026, g.joined, pctNum(g.joined, g.total), g.active, pctNum(g.active, g.total), g.weekly, g.inactive]));
     const ws1 = XLSX.utils.aoa_to_sheet(s1);
-    ws1['!cols'] = [{ wch: 30 }, { wch: 14 }, { wch: 14 }, { wch: 24 }, { wch: 14 }, { wch: 12 }, { wch: 14 }, { wch: 12 }];
+    ws1['!cols'] = [{ wch: 30 }, { wch: 13 }, { wch: 13 }, { wch: 14 }, { wch: 12 }, { wch: 14 }, { wch: 12 }, { wch: 14 }, { wch: 12 }];
     XLSX.utils.book_append_sheet(wb, ws1, '요약리포트');
 
     // Sheet 2: 일자별현황
@@ -33487,26 +33645,26 @@ function copyAttFixExcelPart_(part) {
     XLSX.utils.book_append_sheet(wb, ws2, '일자별현황');
 
     // Sheet 3: 부서별현황
-    const s3 = [['부서/반', '재직인원', '누적가입', '가입률(%)', '기간활성', '활성률(%)', '주1회+정기', '기간미접속', '총방문수']];
-    st.deptStats.forEach(g => s3.push([g.dept, g.total, g.joined, pctNum(g.joined, g.total), g.active, pctNum(g.active, g.total), g.weekly, g.inactive, g.visits]));
+    const s3 = [['부서/반', '재직인원', '26년사용', '26년비율(%)', '누적가입', '가입률(%)', '기간활성', '활성률(%)', '주1회+정기', '기간미접속', '총방문수']];
+    st.deptStats.forEach(g => s3.push([g.dept, g.total, g.used2026, pctNum(g.used2026, g.total), g.joined, pctNum(g.joined, g.total), g.active, pctNum(g.active, g.total), g.weekly, g.inactive, g.visits]));
     const ws3 = XLSX.utils.aoa_to_sheet(s3);
-    ws3['!cols'] = [{ wch: 18 }, { wch: 10 }, { wch: 10 }, { wch: 11 }, { wch: 10 }, { wch: 11 }, { wch: 12 }, { wch: 12 }, { wch: 12 }];
+    ws3['!cols'] = [{ wch: 18 }, { wch: 10 }, { wch: 10 }, { wch: 12 }, { wch: 10 }, { wch: 11 }, { wch: 10 }, { wch: 11 }, { wch: 12 }, { wch: 12 }, { wch: 12 }];
     XLSX.utils.book_append_sheet(wb, ws3, '부서별현황');
 
     // Sheet 4: 직원별상세
-    const s4 = [['사번', '성명', '부서/반', '직군', '권한', '누적가입여부', '최초접속일', '최근접속일', '누적접속일수', '기간접속일수', '기간방문수', '이용등급', '최근언어', '최근기기', '최근활동']];
-    st.empRows.slice().sort((a,b) => a.dept.localeCompare(b.dept) || b.periodDays - a.periodDays || a.name.localeCompare(b.name)).forEach(x => {
-      s4.push([x.code, x.name, x.dept, x.empType, x.role, x.everJoined ? '가입완료' : '미가입', x.firstDate || '-', x.lastDate || '-', x.allDays, x.periodDays, x.periodVisits, x.tier, x.lang ? (LANG_LABELS[x.lang] || x.lang) : '-', x.device || '-', x.event || '-']);
+    const s4 = [['사번', '성명', '부서/반', '직군', '권한', '26년사용', '26년접속일수', '누적가입여부', '최초접속일', '최근접속일', '누적접속일수', '기간접속일수', '기간방문수', '이용등급', '최근언어', '최근기기', '최근활동']];
+    st.empRows.slice().sort((a,b) => a.dept.localeCompare(b.dept) || (b.used2026 ? 1 : 0) - (a.used2026 ? 1 : 0) || b.periodDays - a.periodDays || a.name.localeCompare(b.name)).forEach(x => {
+      s4.push([x.code, x.name, x.dept, x.empType, x.role, x.used2026 ? '사용' : '미사용', x.days2026, x.everJoined ? '가입완료' : '미가입', x.firstDate || '-', x.lastDate || '-', x.allDays, x.periodDays, x.periodVisits, x.tier, x.lang ? (LANG_LABELS[x.lang] || x.lang) : '-', x.device || (x.used2026 ? '26년직접이용' : '-'), x.event || '-']);
     });
     const ws4 = XLSX.utils.aoa_to_sheet(s4);
-    ws4['!cols'] = [{ wch: 11 }, { wch: 13 }, { wch: 14 }, { wch: 10 }, { wch: 12 }, { wch: 12 }, { wch: 13 }, { wch: 13 }, { wch: 12 }, { wch: 12 }, { wch: 11 }, { wch: 15 }, { wch: 11 }, { wch: 11 }, { wch: 24 }];
+    ws4['!cols'] = [{ wch: 11 }, { wch: 13 }, { wch: 14 }, { wch: 10 }, { wch: 12 }, { wch: 10 }, { wch: 12 }, { wch: 12 }, { wch: 13 }, { wch: 13 }, { wch: 12 }, { wch: 12 }, { wch: 11 }, { wch: 15 }, { wch: 11 }, { wch: 13 }, { wch: 26 }];
     XLSX.utils.book_append_sheet(wb, ws4, '직원별상세');
 
     // Sheet 5: 원본접속로그
     const s5 = [['날짜', '최초시각', '최종시각', '성명', '부서', '직군', '권한', '언어', '기기', '접속경로', '방문횟수', '최종활동']];
     st.filteredPeriodLogs.forEach(r => s5.push(r));
     const ws5 = XLSX.utils.aoa_to_sheet(s5);
-    ws5['!cols'] = [{ wch: 13 }, { wch: 10 }, { wch: 10 }, { wch: 16 }, { wch: 14 }, { wch: 10 }, { wch: 12 }, { wch: 10 }, { wch: 11 }, { wch: 14 }, { wch: 10 }, { wch: 28 }];
+    ws5['!cols'] = [{ wch: 13 }, { wch: 10 }, { wch: 10 }, { wch: 16 }, { wch: 14 }, { wch: 10 }, { wch: 12 }, { wch: 10 }, { wch: 14 }, { wch: 14 }, { wch: 10 }, { wch: 28 }];
     XLSX.utils.book_append_sheet(wb, ws5, '원본접속로그');
 
     const fname = `태림에프웰_HR포털_이용통계_${st.startDt}_${st.endDt}.xlsx`;
@@ -33519,16 +33677,16 @@ function copyAttFixExcelPart_(part) {
     const st = computeAccessAnalytics_();
     const pct = (a, b) => b > 0 ? (Math.round((a / b) * 1000) / 10).toFixed(1) : '0.0';
     const deptRows = st.deptStats.map(g => `<tr>
-      <td><b>${esc(g.dept)}</b></td><td>${g.total}명</td><td>${g.joined}명 (${pct(g.joined,g.total)}%)</td>
-      <td><b>${g.active}명 (${pct(g.active,g.total)}%)</b></td><td>${g.weekly}명</td><td>${g.inactive}명</td>
+      <td><b>${esc(g.dept)}</b></td><td>${g.total}명</td><td>${g.used2026}명 (${pct(g.used2026,g.total)}%)</td><td><b>${g.joined}명 (${pct(g.joined,g.total)}%)</b></td>
+      <td>${g.active}명 (${pct(g.active,g.total)}%)</td><td>${g.weekly}명</td><td>${g.inactive}명</td>
     </tr>`).join('');
     const typeRows = st.typeStats.map(g => `<tr>
-      <td><b>${esc(g.key)}</b></td><td>${g.total}명</td><td>${g.joined}명 (${pct(g.joined,g.total)}%)</td>
-      <td><b>${g.active}명 (${pct(g.active,g.total)}%)</b></td><td>${g.weekly}명</td><td>${g.inactive}명</td>
+      <td><b>${esc(g.key)}</b></td><td>${g.total}명</td><td>${g.used2026}명</td><td><b>${g.joined}명 (${pct(g.joined,g.total)}%)</b></td>
+      <td>${g.active}명 (${pct(g.active,g.total)}%)</td><td>${g.inactive}명</td>
     </tr>`).join('');
     const roleRows = st.roleStats.map(g => `<tr>
-      <td><b>${esc(g.key)}</b></td><td>${g.total}명</td><td>${g.joined}명 (${pct(g.joined,g.total)}%)</td>
-      <td><b>${g.active}명 (${pct(g.active,g.total)}%)</b></td><td>${g.weekly}명</td><td>${g.inactive}명</td>
+      <td><b>${esc(g.key)}</b></td><td>${g.total}명</td><td>${g.used2026}명</td><td><b>${g.joined}명 (${pct(g.joined,g.total)}%)</b></td>
+      <td>${g.active}명 (${pct(g.active,g.total)}%)</td><td>${g.inactive}명</td>
     </tr>`).join('');
 
     const recentDaily = st.rangeDates.slice(-14).reverse().map(d => {
@@ -33565,17 +33723,17 @@ function copyAttFixExcelPart_(part) {
       <h1>태림에프웰 모바일 HR 포털 이용 통계 보고서</h1>
       <div class="meta"><span>조회 기간: <b>${st.startDt} ~ ${st.endDt}</b> (${st.spanDays}일간) · 대상 재직 ${st.totalEmp}명</span><span>작성일: ${nowStr()} · 인사총무팀</span></div>
       <div class="kpis">
-        <div class="kpi"><div class="l">누적 가입률 (1회+)</div><div class="v">${st.everJoinedCnt} / ${st.totalEmp}명</div><div class="s">${pct(st.everJoinedCnt,st.totalEmp)}% (미가입 ${st.totalEmp-st.everJoinedCnt}명)</div></div>
+        <div class="kpi"><div class="l">누적 가입률 (26년 포함)</div><div class="v">${st.everJoinedCnt} / ${st.totalEmp}명</div><div class="s">${pct(st.everJoinedCnt,st.totalEmp)}% (26년 ${st.used2026Cnt}명 · 미가입 ${st.totalEmp-st.everJoinedCnt}명)</div></div>
         <div class="kpi" style="border-top-color:#0A8754;"><div class="l">기간 활성 (MAU)</div><div class="v">${st.periodActiveCnt}명 (${pct(st.periodActiveCnt,st.totalEmp)}%)</div><div class="s">오늘 ${st.dauCnt}명 · 최근7일 ${st.wauCnt}명</div></div>
         <div class="kpi" style="border-top-color:#6344C6;"><div class="l">정기 이용 (주1회+)</div><div class="v">${st.weeklyPlusCnt}명 (${pct(st.weeklyPlusCnt,st.totalEmp)}%)</div><div class="s">핵심 ${st.coreCnt} · 정기 ${st.regularCnt} · 간헐 ${st.casualCnt}</div></div>
         <div class="kpi" style="border-top-color:#0B7A8C;"><div class="l">현장 정착 보조</div><div class="v">앱 ${st.pwaUsers}명</div><div class="s">외국인 ${st.foreignUsers}명 · 비로그인 ${st.guestDevices}대</div></div>
       </div>
       <div class="g2">
-        <div><h2>직군별 이용 현황</h2><table><thead><tr><th>직군</th><th>재직</th><th>누적가입</th><th>기간활성</th><th>정기</th><th>미접속</th></tr></thead><tbody>${typeRows}</tbody></table></div>
-        <div><h2>권한별 이용 현황</h2><table><thead><tr><th>권한</th><th>대상</th><th>누적가입</th><th>기간활성</th><th>정기</th><th>미접속</th></tr></thead><tbody>${roleRows}</tbody></table></div>
+        <div><h2>직군별 이용 현황</h2><table><thead><tr><th>직군</th><th>재직</th><th>26년</th><th>누적가입</th><th>기간활성</th><th>미접속</th></tr></thead><tbody>${typeRows}</tbody></table></div>
+        <div><h2>권한별 이용 현황</h2><table><thead><tr><th>권한</th><th>대상</th><th>26년</th><th>누적가입</th><th>기간활성</th><th>미접속</th></tr></thead><tbody>${roleRows}</tbody></table></div>
       </div>
-      <h2>부서별 정착 현황</h2>
-      <table><thead><tr><th>부서 / 반</th><th>재직</th><th>누적 가입 (도입률)</th><th>기간 활성 (활성률)</th><th>주1회+ 정기</th><th>기간 미접속</th></tr></thead><tbody>${deptRows}</tbody></table>
+      <h2>부서별 정착 현황 (26년 직접이용 포함 · 대리신청 제외)</h2>
+      <table><thead><tr><th>부서 / 반</th><th>재직</th><th>26년 사용</th><th>누적 가입 (도입률)</th><th>기간 활성 (활성률)</th><th>주1회+ 정기</th><th>기간 미접속</th></tr></thead><tbody>${deptRows}</tbody></table>
       <h2>최근 일자별 접속 추이 (최근 14일)</h2>
       <table><thead><tr><th>날짜</th><th>로그인 인원</th><th>접속률</th><th>총 방문수</th><th>비로그인 기기</th><th>당일 신규가입</th></tr></thead><tbody>${recentDaily}</tbody></table>
     </div></body></html>`;
@@ -33608,4 +33766,4 @@ function copyAttFixExcelPart_(part) {
   [900, 2800].forEach(ms => setTimeout(bootAccessHookAdm_, ms));
 })();
 </script>
-<!-- taerim-hr-export-v10.11.1-access-stats-fix -->
+<!-- taerim-hr-export-v10.11.2-2026-direct-stats -->
