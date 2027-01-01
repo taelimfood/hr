@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 포털 v10.7 (Bundle A: 2027 Safe Leave + 8-Lang Complete + Beta Control) -->
+<!-- 태림인사총무HR 포털 v10.10 (GitHub chars/ Smart Rotation + NewYear/Holiday/Weather/Birthday Auto Mascot) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -6228,8 +6228,8 @@
   }
   .hlp-sw-row {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
   }
   .hlp-sw-btn {
     border: 1.5px solid var(--line);
@@ -6718,6 +6718,363 @@
   }
 </style>
 
+
+<style id="taerim-v108-bundle-c-css">
+  /* ==================== v10.8 BUNDLE C: EMPLOYEE PORTAL UX POLISH ==================== */
+
+  /* 1) First-Visit 8-Language Quick Picker Bar */
+  .first-lang-bar {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(239, 246, 255, 0.92) 100%);
+    border: 1.5px solid #93C5FD;
+    border-radius: 20px;
+    padding: 12px 13px;
+    margin-bottom: 13px;
+    box-shadow: 0 8px 22px -10px rgba(1, 104, 183, 0.2);
+  }
+  .first-lang-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .first-lang-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .first-lang-x {
+    border: none;
+    background: rgba(15, 23, 42, 0.08);
+    color: var(--ink-2);
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    font-size: 15px; font-weight: 800;
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .first-lang-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  @media (max-width: 390px) { .first-lang-grid { grid-template-columns: repeat(2, 1fr); } }
+  .first-lang-pill {
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 8px 5px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    transition: transform 0.14s var(--spring), border-color 0.14s, background 0.14s;
+  }
+  .first-lang-pill:active { transform: scale(0.95); }
+  .first-lang-pill.active {
+    background: linear-gradient(135deg, #2563EB, #0EA5E9);
+    border-color: #2563EB;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  }
+  body.dark-mode .first-lang-bar { background: linear-gradient(155deg, #132544 0%, #0F172A 100%); border-color: #38BDF8; }
+  body.dark-mode .first-lang-pill:not(.active) { background: #17233B; border-color: #2A3B58; color: #E2E8F0; }
+
+  /* 2) Hero Live Today Status Strip & Unread Notice Dot */
+  .hero-today-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .hero-st-chip {
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .hero-st-chip.warn { background: rgba(245, 158, 11, 0.32); border-color: rgba(253, 224, 71, 0.55); color: #FEF08A; }
+  .hero-st-chip.ok { background: rgba(16, 185, 129, 0.32); border-color: rgba(110, 231, 183, 0.55); color: #D1FAE5; }
+
+  .noti-new-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #EF4444;
+    color: #FFFFFF;
+    font-size: 9.5px;
+    font-weight: 900;
+    margin-right: 5px;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+
+  /* 3) Smart Self-Identity Fold in Apply Forms */
+  .self-fold-hidden { display: none !important; }
+
+
+
+  /* 5) Status View Pinned "지금 내가 처리할 항목" Action Strip */
+  .st-action-card {
+    background: linear-gradient(155deg, #FFF7ED 0%, #FFFFFF 100%);
+    border: 2px solid #FB923C;
+    border-radius: 18px;
+    padding: 13px 15px;
+    margin-bottom: 13px;
+    box-shadow: 0 8px 20px -10px rgba(234, 88, 12, 0.25);
+  }
+  .st-action-head {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #9A3412;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .st-action-list { display: flex; flex-direction: column; gap: 7px; }
+  .st-action-btn {
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: #FFFFFF;
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .st-action-btn.is-red { border-color: #FCA5A5; background: #FEF2F2; color: #991B1B; }
+  .st-action-btn.is-green { border-color: #6EE7B7; background: #ECFDF5; color: #065F46; }
+  .st-action-btn.is-amber { border-color: #FCD34D; background: #FFFBEB; color: #92400E; }
+  body.dark-mode .st-action-card { background: #2A1B10; border-color: #F97316; }
+  body.dark-mode .st-action-head { color: #FDBA74; }
+  body.dark-mode .st-action-btn { background: #17233B; color: #F1F5F9; border-color: #2A3B58; }
+
+  /* 6) Smart Scroll-Compact Helper FAB + Auto-Hide on Open Modals */
+  .hlp-fab-wrap {
+    transition: opacity 0.22s ease, transform 0.24s var(--spring);
+  }
+  body.has-open-modal .hlp-fab-wrap {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(16px) scale(0.88);
+  }
+  .hlp-fab.is-compact {
+    width: 46px !important;
+    height: 46px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    opacity: 0.88;
+  }
+  .hlp-fab.is-compact .hlp-fab-lbl { display: none !important; }
+  .hlp-fab.is-compact + .hlp-callout,
+  .hlp-fab-wrap.is-compact .hlp-callout { display: none !important; }
+</style>
+
+
+<style id="taerim-v109-weather-fx-css">
+  /* ==================== v10.9: REALTIME WEATHER + NAVER LINK + AMBIENT FULL-SCREEN & BLOCK-TOP FX ==================== */
+  .swx-naver-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    background: rgba(15, 23, 42, 0.34);
+    color: #FFFFFF !important;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px 4px 7px;
+    border-radius: 999px;
+    text-decoration: none !important;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    transition: transform 0.14s ease, background 0.14s ease;
+  }
+  .swx-naver-btn:hover { background: rgba(3, 199, 90, 0.28); border-color: rgba(110, 231, 183, 0.7); }
+  .swx-naver-btn:active { transform: scale(0.94); }
+  .swx-naver-n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
+    background: #03C75A;
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 900;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .hlp-naver-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #DCFCE7;
+    color: #15803D !important;
+    border: 1px solid #86EFAC;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-decoration: none !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  body.dark-mode .hlp-naver-mini {
+    background: rgba(3, 199, 90, 0.2);
+    color: #86EFAC !important;
+    border-color: rgba(74, 222, 128, 0.45);
+  }
+
+  /* Full-Screen Ambient Weather Overlay (pointer-events: none -> zero touch blocking) */
+  .amb-wx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none !important;
+    z-index: 88;
+    display: none;
+  }
+  body.amb-wx-snow .amb-wx-canvas,
+  body.amb-wx-rain .amb-wx-canvas,
+  body.amb-wx-cold .amb-wx-canvas,
+  body.amb-wx-hot .amb-wx-canvas {
+    display: block;
+  }
+  .amb-wx-vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none !important;
+    z-index: 87;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  body.amb-wx-cold .amb-wx-vignette {
+    opacity: 1;
+    box-shadow: inset 0 0 58px rgba(125, 211, 252, 0.34), inset 0 0 16px rgba(224, 242, 254, 0.45);
+  }
+  body.amb-wx-snow .amb-wx-vignette {
+    opacity: 1;
+    box-shadow: inset 0 0 42px rgba(186, 230, 253, 0.26);
+  }
+  body.amb-wx-hot .amb-wx-vignette {
+    opacity: 1;
+    background: radial-gradient(ellipse at 50% -10%, rgba(251, 146, 60, 0.16) 0%, rgba(253, 224, 71, 0.06) 42%, transparent 72%);
+  }
+
+  /* Rectangular Block / Card Top-Edge Weather Cap (does NOT touch ::before/::after glass sheen) */
+  .wx-cap-host {
+    position: relative !important;
+  }
+  .wx-cap {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 16px;
+    pointer-events: none !important;
+    z-index: 5;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    overflow: hidden;
+  }
+  body.amb-wx-snow .wx-cap,
+  body.amb-wx-rain .wx-cap,
+  body.amb-wx-cold .wx-cap,
+  body.amb-wx-hot .wx-cap {
+    display: block;
+  }
+
+  /* 1) SNOW: Sculpted white snowdrift piled gently on top of rectangular blocks */
+  body.amb-wx-snow .wx-cap {
+    height: 15px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L240,0 L240,6.5 C224,13 206,12 188,7 C171,2.5 154,13.5 132,10.5 C110,7.5 96,13.8 74,9 C52,4.5 34,13 16,9.5 C8,8 3,7 0,6.5 Z' fill='%23FFFFFF' fill-opacity='0.94'/%3E%3Cpath d='M0,6.5 C3,7 8,8 16,9.5 C34,13 52,4.5 74,9 C96,13.8 110,7.5 132,10.5 C154,13.5 171,2.5 188,7 C206,12 224,13 240,6.5' fill='none' stroke='%23BAE6FD' stroke-width='1.3' stroke-opacity='0.85'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    filter: drop-shadow(0 2px 3px rgba(14, 116, 144, 0.2));
+  }
+  body.dark-mode.amb-wx-snow .wx-cap {
+    filter: drop-shadow(0 2px 4px rgba(125, 211, 252, 0.32));
+  }
+
+  /* 2) RAIN (Rec 1): Glistening translucent water droplets beading along block top edge */
+  body.amb-wx-rain .wx-cap {
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Crect x='0' y='0' width='240' height='2.2' fill='%2338BDF8' fill-opacity='0.34'/%3E%3Cg fill='%2338BDF8' fill-opacity='0.52'%3E%3Cpath d='M22,2 C22,2 25.5,7.5 25.5,9.6 A3.5,3.5 0 0 1 18.5,9.6 C18.5,7.5 22,2 22,2Z'/%3E%3Cpath d='M64,2 C64,2 66.8,6.2 66.8,7.9 A2.8,2.8 0 0 1 61.2,7.9 C61.2,6.2 64,2 64,2Z'/%3E%3Cpath d='M118,2 C118,2 121.8,8 121.8,10.2 A3.8,3.8 0 0 1 114.2,10.2 C114.2,8 118,2 118,2Z'/%3E%3Cpath d='M174,2 C174,2 176.6,6 176.6,7.6 A2.6,2.6 0 0 1 171.4,7.6 C171.4,6 174,2 174,2Z'/%3E%3Cpath d='M214,2 C214,2 217.4,7.2 217.4,9.2 A3.4,3.4 0 0 1 210.6,9.2 C210.6,7.2 214,2 214,2Z'/%3E%3C/g%3E%3Cg fill='%23FFFFFF' fill-opacity='0.88'%3E%3Ccircle cx='21' cy='8.8' r='1.05'/%3E%3Ccircle cx='63.2' cy='7.3' r='0.8'/%3E%3Ccircle cx='116.8' cy='9.2' r='1.15'/%3E%3Ccircle cx='173.3' cy='7.0' r='0.75'/%3E%3Ccircle cx='212.9' cy='8.5' r='1.0'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 240px 16px;
+    background-repeat: repeat-x;
+    animation: wxRainBeadPulse 3.6s ease-in-out infinite;
+  }
+  @keyframes wxRainBeadPulse {
+    0%, 100% { opacity: 0.78; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(1px); }
+  }
+
+  /* 3) COLD (<= -5C): Frosted icy rim + delicate translucent icicles along block top edge */
+  body.amb-wx-cold .wx-cap {
+    height: 15px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L240,0 L240,3.2 L226,4.5 L218,12.5 L212,4.2 L196,4.8 L189,9.5 L183,3.8 L160,4.5 L152,14 L145,4.2 L124,4.6 L118,10.2 L112,4 L86,4.5 L79,13 L72,4.2 L48,4.6 L41,9.2 L35,3.8 L18,4.4 L11,11 L5,3.6 L0,3.2 Z' fill='%23E0F2FE' fill-opacity='0.88'/%3E%3Cpath d='M0,3.2 L5,3.6 L11,11 L18,4.4 L35,3.8 L41,9.2 L48,4.6 L72,4.2 L79,13 L86,4.5 L112,4 L118,10.2 L124,4.6 L145,4.2 L152,14 L160,4.5 L183,3.8 L189,9.5 L196,4.8 L212,4.2 L218,12.5 L226,4.5 L240,3.2' fill='none' stroke='%2338BDF8' stroke-width='0.95' stroke-opacity='0.78'/%3E%3C/svg%3E");
+    background-size: 240px 15px;
+    background-repeat: repeat-x;
+    filter: drop-shadow(0 1px 3px rgba(14, 165, 233, 0.25));
+  }
+
+  /* 4) HOT (>= 30C): Warm sunlit golden top sheen */
+  body.amb-wx-hot .wx-cap {
+    height: 10px;
+    background: linear-gradient(180deg, rgba(251, 146, 60, 0.42) 0%, rgba(253, 224, 71, 0.16) 55%, transparent 100%);
+    animation: wxHotSheen 3.2s ease-in-out infinite;
+  }
+  @keyframes wxHotSheen {
+    0%, 100% { opacity: 0.65; }
+    50% { opacity: 1; }
+  }
+
+  /* Also give splash weather card & meal bubble a snow cap on snow days */
+  body.amb-wx-snow #splash-weather-hero,
+  body.amb-wx-snow .splash-bubble {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .amb-wx-canvas { display: none !important; }
+    body.amb-wx-rain .wx-cap, body.amb-wx-hot .wx-cap { animation: none !important; }
+  }
+</style>
+
 </head>
 <body class="sync-booting">
 
@@ -6908,6 +7265,7 @@
 
   <!-- ==================== 1. HOME ==================== -->
   <section id="view-home" class="view-section active stagger-ready">
+    <div id="home-first-lang-wrap" style="display:none;"></div>
     <!-- Moving Aurora Hero + Time-of-Day Mood + Glassmorphism Inset -->
     <div class="aurora-hero mood-afternoon stagger-item" id="home-aurora-hero" style="--st:0;">
       <div class="aurora-shimmer"></div>
@@ -6942,6 +7300,7 @@
             <span class="hero-mascot-tip" data-i18n="mascotTip">톡! 한마디</span>
           </button>
         </div>
+        <div id="home-today-status-chips" class="hero-today-chips" style="display:none;"></div>
         <div id="home-team-wrap"></div>
       </div>
     </div>
@@ -7094,11 +7453,12 @@
       <div class="form-stack">
         <div id="lv-id-guard"></div>
 
-        <input type="text" id="lv-emp-search" class="emp-quick-search" placeholder="이름 빠른 검색" oninput="_debounceIdx('lvq', () => quickSearchEmp('lv', this.value), 160)">
-
-        <div class="form-row-2">
-          <div class="field"><label data-i18n="lblDept">부서</label><select id="lv-dept" onchange="onLeaveDeptChange()"></select></div>
-          <div class="field"><label data-i18n="lblName">이름</label><select id="lv-name" onchange="onLeaveNameChange()"></select></div>
+        <div id="lv-picker-group" class="form-stack" style="gap:12px;">
+          <input type="text" id="lv-emp-search" class="emp-quick-search" placeholder="이름 빠른 검색" oninput="_debounceIdx('lvq', () => quickSearchEmp('lv', this.value), 160)">
+          <div class="form-row-2">
+            <div class="field"><label data-i18n="lblDept">부서</label><select id="lv-dept" onchange="onLeaveDeptChange()"></select></div>
+            <div class="field"><label data-i18n="lblName">이름</label><select id="lv-name" onchange="onLeaveNameChange()"></select></div>
+          </div>
         </div>
 
         <button type="button" id="lv-bal-bar" class="bal-bar bal-btn tap" style="display:none;" onclick="openQuickLeaveHistModal()">
@@ -7192,11 +7552,12 @@
       <div class="form-stack">
         <div id="uni-id-guard"></div>
 
-        <input type="text" id="uni-emp-search" class="emp-quick-search" placeholder="이름 빠른 검색" oninput="_debounceIdx('uniq', () => quickSearchEmp('uni', this.value), 160)">
-
-        <div class="form-row-2">
-          <div class="field"><label data-i18n="lblDept">부서</label><select id="uni-dept" onchange="onUniDeptChange()"></select></div>
-          <div class="field"><label data-i18n="lblName">이름</label><select id="uni-name" onchange="onUniNameChange()"></select></div>
+        <div id="uni-picker-group" class="form-stack" style="gap:12px;">
+          <input type="text" id="uni-emp-search" class="emp-quick-search" placeholder="이름 빠른 검색" oninput="_debounceIdx('uniq', () => quickSearchEmp('uni', this.value), 160)">
+          <div class="form-row-2">
+            <div class="field"><label data-i18n="lblDept">부서</label><select id="uni-dept" onchange="onUniDeptChange()"></select></div>
+            <div class="field"><label data-i18n="lblName">이름</label><select id="uni-name" onchange="onUniNameChange()"></select></div>
+          </div>
         </div>
 
         <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--ink-2); cursor:pointer;">
@@ -7388,6 +7749,7 @@
       </div>
       <input type="text" id="status-search" placeholder="이름 · 부서 검색" oninput="_debounceIdx('st', () => { _statusRenderLimit = 30; renderStatusList(); }, 180)" style="padding:10px 13px; font-size:13.5px;">
     </div>
+    <div id="status-action-wrap" style="display:none;"></div>
     <div id="status-list"></div>
   </section>
 
@@ -11307,6 +11669,7 @@ function finishSplashNow() {
   clearTimeout(_idxSplashCloseTimer);
   clearInterval(_idxSplashCountdownTimer);
   if (typeof stopSplashWxCanvas_ === 'function') stopSplashWxCanvas_();
+  if (typeof syncAmbientWeatherFx_ === 'function') setTimeout(syncAmbientWeatherFx_, 80);
   document.body.classList.remove('sync-booting');
   const sp = document.getElementById('app-splash');
   if (!sp) { triggerHomeStagger(); return; }
@@ -20807,45 +21170,30 @@ function renderIdxSplashWeatherHero_() {
   const box = document.getElementById('splash-weather-hero');
   if (!box) return;
   const fac = getFactoryPosV102_();
-  const demoKey = (_wxDemoIdx >= 0 && _WX_DEMO_SEQ_V103[_wxDemoIdx] !== 'real') ? _WX_DEMO_SEQ_V103[_wxDemoIdx] : '';
-  if (!_v10Weather && !demoKey) {
+  const naverUrl = window.NAVER_WX_URL_V109 || 'https://m.search.naver.com/search.naver?query=%ED%8C%8C%EC%A3%BC%EC%8B%9C+%ED%8C%8C%ED%8F%89%EB%A9%B4+%EB%82%A0%EC%94%A8';
+  const naverLbl = typeof getNaverWxBtnLabel_ === 'function' ? getNaverWxBtnLabel_(app.lang) : '네이버 날씨';
+  if (!_v10Weather) {
     startSplashWxCanvasV103_('cloudy');
     box.innerHTML = `<div style="font-size:13px;font-weight:800;color:#E0F2FE;text-align:center;padding:8px 0;">🌤️ ${esc(fac.name)} 실시간 날씨 불러오는 중...</div>`;
     return;
   }
-  const baseSt = _v10Weather ? classifyFactoryWeatherV10_(_v10Weather.code, _v10Weather.temp, app.lang) : { key:'cloudy', label:'구름 · 흐림', tip:'오늘도 안전하고 힘찬 하루 되세요!' };
-  const realSt = getSmartWeatherOverrideV103_(baseSt, _v10Weather, app.lang);
-  const demoMap = {
-    rain:    { key:'rain',    label:'비 · 빗방울 (1/12)',      tip:'우산 챙기시고 빗길 안전운전 하세요!', temp:14 },
-    storm:   { key:'storm',   label:'천둥 · 번개 폭우 (2/12)', tip:'강한 비바람과 낙뢰 주의! 실내 안전을 확인하세요.', temp:16 },
-    snow:    { key:'snow',    label:'함박눈 (3/12)',           tip:'눈길 출퇴근 미끄럼 주의하세요!', temp:-2 },
-    fog:     { key:'fog',     label:'짙은 안개 (4/12)',        tip:'파평면 일대 안개로 시야가 좁습니다. 서행 운전하세요!', temp:6 },
-    sunny:   { key:'sunny',   label:'맑음 · 햇살 (5/12)',      tip:'화창한 하늘! 오늘도 안전 작업 화이팅!', temp:21 },
-    sunset:  { key:'sunset',  label:'황금 노을 (6/12)',        tip:'오늘 하루도 고생 많으셨습니다! 안전 귀가하세요.', temp:15 },
-    night:   { key:'night',   label:'맑은 별밤 (7/12)',        tip:'수고한 저녁, 포근한 밤 되세요!', temp:8 },
-    breeze:  { key:'breeze',  label:'꽃바람 · 산들바람 (8/12)', tip:'상쾌한 바람이 부는 날! 기분 좋은 하루 되세요.', temp:19 },
-    rainbow: { key:'rainbow', label:'맑음 뒤 무지개 (9/12)',   tip:'비 갠 뒤 맑은 무지개처럼 행운 가득한 하루 되세요!', temp:20 },
-    hot:     { key:'hot',     label:'폭염 주의 (10/12)',       tip:'물 자주 드시고 휴식 꼭 챙기세요!', temp:33 },
-    cloudy:  { key:'cloudy',  label:'구름 · 흐림 (11/12)',     tip:'선선한 날씨! 오늘도 힘찬 하루 되세요!', temp:17 },
-    cold:    { key:'cold',    label:'영하 한파 · 성에 (12/12)', tip:'영하권 추위! 따뜻하게 챙겨 입으세요.', temp:-6 }
-  };
-  const st = demoKey ? demoMap[demoKey] : realSt;
-  const dispTemp = demoKey ? st.temp : Math.round(_v10Weather.temp);
-  const w = _v10Weather || {};
+  const baseSt = classifyFactoryWeatherV10_(_v10Weather.code, _v10Weather.temp, app.lang);
+  const st = getSmartWeatherOverrideV103_(baseSt, _v10Weather, app.lang);
+  const dispTemp = typeof fmtWxTemp1_ === 'function' ? fmtWxTemp1_(_v10Weather.temp) : (Math.round(_v10Weather.temp * 10) / 10).toFixed(1);
+  const w = _v10Weather;
   const metaBits = [];
-  if (!demoKey) {
-    if (typeof w.tMin === 'number' && typeof w.tMax === 'number') metaBits.push(`최저 ${Math.round(w.tMin)}° / 최고 ${Math.round(w.tMax)}°`);
-    if (typeof w.feels === 'number') metaBits.push(`체감 ${Math.round(w.feels)}°`);
-    if (typeof w.pop === 'number') metaBits.push(`강수 ${Math.round(w.pop)}%`);
-    if (typeof w.hum === 'number') metaBits.push(`습도 ${Math.round(w.hum)}%`);
-  } else {
-    metaBits.push('날씨 배경 효과 미리보기 · 누를 때마다 12가지 효과 전환');
-  }
+  if (typeof w.tMin === 'number' && typeof w.tMax === 'number') metaBits.push(`최저 ${Math.round(w.tMin)}° / 최고 ${Math.round(w.tMax)}°`);
+  if (typeof w.feels === 'number') metaBits.push(`체감 ${typeof fmtWxTemp1_ === 'function' ? fmtWxTemp1_(w.feels) : (Math.round(w.feels * 10) / 10).toFixed(1)}°`);
+  if (typeof w.pop === 'number') metaBits.push(`강수 ${Math.round(w.pop)}%`);
+  if (typeof w.hum === 'number') metaBits.push(`습도 ${Math.round(w.hum)}%`);
+
   startSplashWxCanvasV103_(st.key);
   box.innerHTML = `
     <div class="swx-top-row">
       <span class="swx-loc-pill">📍 파주시 파평면 · 태림에프웰</span>
-      <button type="button" class="swx-demo-btn tap tap-light" onclick="event.stopPropagation(); cycleSplashWxDemo_();">${demoKey ? '✨ 다음 효과' : '✨ 효과 12종'}</button>
+      <a class="swx-naver-btn tap tap-light" href="${naverUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation();">
+        <span class="swx-naver-n">N</span><span>${esc(naverLbl)} ↗</span>
+      </a>
     </div>
     <div class="swx-main">
       <div class="swx-ic">${getWeatherSvgV103_(st.key)}</div>
@@ -20859,6 +21207,7 @@ function renderIdxSplashWeatherHero_() {
     </div>
     <div class="swx-tip-line">${esc(st.tip)}</div>
   `;
+  if (typeof syncAmbientWeatherFx_ === 'function') syncAmbientWeatherFx_();
 }
 
 function buildIdxSplashWeatherHtml_() { return ''; }
@@ -20871,25 +21220,38 @@ function renderHelperWeatherSlot_() {
     return;
   }
   const st = classifyFactoryWeatherV10_(_v10Weather.code, _v10Weather.temp, app.lang);
+  const t1 = typeof fmtWxTemp1_ === 'function' ? fmtWxTemp1_(_v10Weather.temp) : (Math.round(_v10Weather.temp * 10) / 10).toFixed(1);
+  const naverUrl = window.NAVER_WX_URL_V109 || 'https://m.search.naver.com/search.naver?query=%ED%8C%8C%EC%A3%BC%EC%8B%9C+%ED%8C%8C%ED%8F%89%EB%A9%B4+%EB%82%A0%EC%94%A8';
   slot.innerHTML = `
     <div style="width:36px;height:36px;flex-shrink:0;">${getWeatherSvgV102_(st.key)}</div>
-    <div style="min-width:0;">
-      <div style="font-size:14px;font-weight:900;color:var(--ink);">${Math.round(_v10Weather.temp)}°C · <span style="color:var(--primary);">${esc(st.label)}</span></div>
+    <div style="min-width:0; flex:1;">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span style="font-size:14px;font-weight:900;color:var(--ink);">${t1}°C · <span style="color:var(--primary);">${esc(st.label)}</span></span>
+        <a class="hlp-naver-mini" href="${naverUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation();">N 네이버 ↗</a>
+      </div>
       <div style="font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(st.tip)}</div>
     </div>
   `;
 }
 
 async function fetchFactoryWeather_(force) {
-  if (!force && _v10Weather && (Date.now() - Number(_v10Weather.ts || 0) < 30 * 60000)) {
+  if (!force && _v10Weather && (Date.now() - Number(_v10Weather.ts || 0) < 15 * 60000)) {
     renderHelperWeatherSlot_();
+    if (typeof syncAmbientWeatherFx_ === 'function') syncAmbientWeatherFx_();
     return;
   }
   const pos = getFactoryPosV102_();
   try {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lng}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1`;
-    const res = await fetch(url);
-    const js = await res.json();
+    const base = `https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lng}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1`;
+    let js = null;
+    try {
+      const r1 = await fetch(base + '&models=kma_seamless');
+      if (r1.ok) js = await r1.json();
+    } catch (e1) {}
+    if (!js || !js.current || typeof js.current.temperature_2m !== 'number') {
+      const r2 = await fetch(base);
+      if (r2.ok) js = await r2.json();
+    }
     if (js && js.current && typeof js.current.temperature_2m === 'number') {
       const c = js.current, d = js.daily || {};
       _v10Weather = {
@@ -20907,6 +21269,7 @@ async function fetchFactoryWeather_(force) {
       try { localStorage.setItem(KEY_WEATHER_CACHE_V10, JSON.stringify(_v10Weather)); } catch (e) {}
       renderIdxSplashWeatherHero_();
       renderHelperWeatherSlot_();
+      if (typeof syncAmbientWeatherFx_ === 'function') syncAmbientWeatherFx_();
       if (force) showToast('파주시 파평면(태림에프웰) 최신 날씨로 갱신되었습니다.');
     }
   } catch (e) {}
@@ -20990,11 +21353,14 @@ function renderHelperHubDynamic_() {
   const sw = document.getElementById('hlp-sw-row');
   if (sw) {
     const isPc = document.body.classList.contains('layout-pc');
+    const wxFxOn = typeof isWeatherFxEnabled_ === 'function' ? isWeatherFxEnabled_() : true;
+    const wxFxLbl = typeof getWxFxToggleLabel_ === 'function' ? getWxFxToggleLabel_(app.lang) : '날씨효과';
     sw.innerHTML = `
-      <button type="button" class="hlp-sw-btn tap ${app.largeText ? 'on' : ''}" onclick="toggleLargeText(); renderHelperHubDynamic_();"><span>🔤</span><span>큰 글씨</span></button>
+      <button type="button" class="hlp-sw-btn tap ${app.largeText ? 'on' : ''}" onclick="toggleLargeText(); renderHelperHubDynamic_();"><span>🔤</span><span>큰글씨</span></button>
       <button type="button" class="hlp-sw-btn tap ${app.darkMode ? 'on' : ''}" onclick="toggleDarkMode(); renderHelperHubDynamic_();"><span>${app.darkMode ? '☀️' : '🌙'}</span><span>${app.darkMode ? '밝게' : '다크'}</span></button>
       <button type="button" class="hlp-sw-btn tap" onclick="toggleIdxViewMode(); renderHelperHubDynamic_();"><span>${isPc ? '📱' : '💻'}</span><span>${isPc ? '모바일' : 'PC보기'}</span></button>
-      <button type="button" class="hlp-sw-btn tap" onclick="closeModal('modal-helper-hub'); triggerPwaInstall_();"><span>📲</span><span>앱 설치</span></button>
+      <button type="button" class="hlp-sw-btn tap ${wxFxOn ? 'on' : ''}" onclick="toggleWeatherFx_();"><span>${wxFxOn ? '🌦️' : '🚫'}</span><span>${esc(wxFxLbl)}</span></button>
+      <button type="button" class="hlp-sw-btn tap" onclick="closeModal('modal-helper-hub'); triggerPwaInstall_();"><span>📲</span><span>앱설치</span></button>
     `;
   }
 }
@@ -21479,4 +21845,982 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 })();
 </script>
-<!-- taerim-hr-export-v10.7-bundle-a-2027-safe-rollover -->
+<script id="taerim-v108-bundle-c-script">
+(function() {
+  const KEY_LANG_BAR_DONE = 'taerim_hr_v108_lang_bar_done';
+  const KEY_READ_NOTICES = 'taerim_hr_v108_read_notices';
+  const _pickerExpanded = { lv: false, uni: false };
+
+  // Complete 8-language strings for Bundle C features
+  const I18N_V108 = {
+    ko: {
+      pickLangTitle: '🌐 사용하실 언어를 선택하세요 (Language)',
+      changePerson: '다른 사람 선택',
+      backToMe: '내 정보로 접기',
+      saveSigChk: '이 기기에 내 서명 저장 (다음 신청 시 1탭 재사용)',
+      useSavedSig: '⚡ 저장된 내 서명 바로 적용',
+      delSavedSig: '삭제',
+      sigApplied: '저장된 내 서명을 적용했습니다.',
+      sigDeleted: '저장된 서명을 삭제했습니다.',
+      todayOnLeave: '🏖️ 오늘 휴가 중',
+      todayMeal30: '⏱️ 오늘 식사30분 신청됨',
+      myPendingChip: '⏳ 결재 진행중 {n}건',
+      actCardTitle: '⚡ 지금 내가 처리할 항목',
+      actRej: '반려된 신청 {n}건 수정 · 재신청하기',
+      actRec: '위생복 실물 수령 서명 {n}건 완료하기',
+      actPost: '대리연차 본인 확인 서명 {n}건 완료하기',
+      actGo: '바로 처리 ›'
+    },
+    en: {
+      pickLangTitle: '🌐 Choose Your Language',
+      changePerson: 'Select Other',
+      backToMe: 'Use Myself',
+      saveSigChk: 'Save signature on this phone (1-tap reuse)',
+      useSavedSig: '⚡ Apply My Saved Signature',
+      delSavedSig: 'Remove',
+      sigApplied: 'Saved signature applied.',
+      sigDeleted: 'Saved signature removed.',
+      todayOnLeave: '🏖️ On Leave Today',
+      todayMeal30: '⏱️ Meal 30m Applied Today',
+      myPendingChip: '⏳ {n} In Progress',
+      actCardTitle: '⚡ Action Needed Now',
+      actRej: 'Edit & resubmit {n} rejected request(s)',
+      actRec: 'Sign pickup for {n} uniform(s)',
+      actPost: 'Confirm {n} proxy leave signature(s)',
+      actGo: 'Action ›'
+    },
+    vi: {
+      pickLangTitle: '🌐 Chọn ngôn ngữ của bạn (Language)',
+      changePerson: 'Chọn người khác',
+      backToMe: 'Thu gọn (Bản thân)',
+      saveSigChk: 'Lưu chữ ký trên máy này (dùng lại 1 chạm)',
+      useSavedSig: '⚡ Dùng chữ ký đã lưu',
+      delSavedSig: 'Xóa',
+      sigApplied: 'Đã áp dụng chữ ký đã lưu.',
+      sigDeleted: 'Đã xóa chữ ký đã lưu.',
+      todayOnLeave: '🏖️ Hôm nay đang nghỉ phép',
+      todayMeal30: '⏱️ Đã đăng ký ăn 30 phút hôm nay',
+      myPendingChip: '⏳ {n} đơn đang duyệt',
+      actCardTitle: '⚡ Việc cần xử lý ngay',
+      actRej: 'Sửa & gửi lại {n} đơn bị từ chối',
+      actRec: 'Ký nhận {n} bộ đồng phục đã sẵn sàng',
+      actPost: 'Ký xác nhận {n} đơn nghỉ phép hộ',
+      actGo: 'Xử lý ›'
+    },
+    th: {
+      pickLangTitle: '🌐 เลือกภาษาที่ต้องการ (Language)',
+      changePerson: 'เลือกคนอื่น',
+      backToMe: 'ใช้ข้อมูลตัวเอง',
+      saveSigChk: 'บันทึกลายเซ็นไว้ในเครื่องนี้ (แตะครั้งเดียวใช้ซ้ำ)',
+      useSavedSig: '⚡ ใช้ลายเซ็นที่บันทึกไว้',
+      delSavedSig: 'ลบ',
+      sigApplied: 'ใช้ลายเซ็นที่บันทึกไว้เรียบร้อยแล้ว',
+      sigDeleted: 'ลบลายเซ็นที่บันทึกไว้แล้ว',
+      todayOnLeave: '🏖️ วันนี้ลาหยุด',
+      todayMeal30: '⏱️ สมัครพักทานข้าว 30 นาทีแล้ววันนี้',
+      myPendingChip: '⏳ รอดำเนินการ {n} รายการ',
+      actCardTitle: '⚡ รายการที่ต้องดำเนินการตอนนี้',
+      actRej: 'แก้ไขและส่งใหม่คำขอที่ไม่อนุมัติ {n} รายการ',
+      actRec: 'เซ็นรับชุดทำงาน {n} รายการ',
+      actPost: 'เซ็นยืนยันวันลาแทน {n} รายการ',
+      actGo: 'ดำเนินการ ›'
+    },
+    ru: {
+      pickLangTitle: '🌐 Выберите язык (Language)',
+      changePerson: 'Выбрать другого',
+      backToMe: 'Свернуть (Я)',
+      saveSigChk: 'Сохранить подпись на телефоне (повтор в 1 касание)',
+      useSavedSig: '⚡ Вставить сохранённую подпись',
+      delSavedSig: 'Удалить',
+      sigApplied: 'Сохранённая подпись применена.',
+      sigDeleted: 'Сохранённая подпись удалена.',
+      todayOnLeave: '🏖️ Сегодня в отпуске',
+      todayMeal30: '⏱️ Обед 30 мин оформлен сегодня',
+      myPendingChip: '⏳ На рассмотрении: {n}',
+      actCardTitle: '⚡ Требуется ваше действие',
+      actRej: 'Исправить отклонённые заявки ({n})',
+      actRec: 'Подписать получение формы ({n})',
+      actPost: 'Подтвердить подписью отпуск ({n})',
+      actGo: 'Открыть ›'
+    },
+    kk: {
+      pickLangTitle: '🌐 Тілді таңдаңыз (Language)',
+      changePerson: 'Басқа адам таңдау',
+      backToMe: 'Өзімді таңдау',
+      saveSigChk: 'Қолтаңбаны телефонда сақтау (1 басумен қайта қолдану)',
+      useSavedSig: '⚡ Сақталған қолтаңбаны қою',
+      delSavedSig: 'Жою',
+      sigApplied: 'Сақталған қолтаңба қойылды.',
+      sigDeleted: 'Сақталған қолтаңба жойылды.',
+      todayOnLeave: '🏖️ Бүгін демалыста',
+      todayMeal30: '⏱️ Бүгін 30 мин түскі ас тіркелді',
+      myPendingChip: '⏳ Қаралуда: {n}',
+      actCardTitle: '⚡ Дәл қазір орындау керек',
+      actRej: 'Қабылданбаған өтінімдерді түзету ({n})',
+      actRec: 'Арнайы киім алу қолтаңбасы ({n})',
+      actPost: 'Демалысты растау қолтаңбасы ({n})',
+      actGo: 'Ашу ›'
+    },
+    ne: {
+      pickLangTitle: '🌐 आफ्नो भाषा छान्नुहोस् (Language)',
+      changePerson: 'अरू व्यक्ति छान्नुहोस्',
+      backToMe: 'मेरो जानकारीमा फर्काउनुहोस्',
+      saveSigChk: 'यो फोनमा हस्ताक्षर सेभ गर्नुहोस् (पुन: प्रयोगको लागि)',
+      useSavedSig: '⚡ सेभ गरिएको हस्ताक्षर लगाउनुहोस्',
+      delSavedSig: 'हटाउनुहोस्',
+      sigApplied: 'सेभ गरिएको हस्ताक्षर लगाइयो।',
+      sigDeleted: 'सेभ गरिएको हस्ताक्षर हटाइयो।',
+      todayOnLeave: '🏖️ आज बिदामा',
+      todayMeal30: '⏱️ आज ३० मिनेट खाना दर्ता भयो',
+      myPendingChip: '⏳ प्रक्रियामा {n} वटा',
+      actCardTitle: '⚡ अहिले गर्नुपर्ने काम',
+      actRej: 'अस्वीकृत निवेदन {n} वटा सच्याउनुहोस्',
+      actRec: 'युनिफर्म बुझेको हस्ताक्षर {n} वटा',
+      actPost: 'बिदा पुष्टि हस्ताक्षर {n} वटा',
+      actGo: 'अहिले गर्नुहोस् ›'
+    },
+    my: {
+      pickLangTitle: '🌐 ဘာသာစကား ရွေးချယ်ပါ (Language)',
+      changePerson: 'အခြားသူ ရွေးရန်',
+      backToMe: 'မိမိအမည်သို့ ပြန်ရန်',
+      saveSigChk: 'ဤဖုန်းတွင် လက်မှတ်သိမ်းထားမည် (၁ ချက်နှိပ်ပြန်သုံးရန်)',
+      useSavedSig: '⚡ သိမ်းထားသော လက်မှတ် ထည့်မည်',
+      delSavedSig: 'ဖျက်ရန်',
+      sigApplied: 'သိမ်းထားသော လက်မှတ်ကို ထည့်ပြီးပါပြီ။',
+      sigDeleted: 'သိမ်းထားသော လက်မှတ်ကို ဖျက်ပြီးပါပြီ။',
+      todayOnLeave: '🏖️ ယနေ့ ခွင့်ယူထားသည်',
+      todayMeal30: '⏱️ ယနေ့ ထမင်းစား ၃၀ မိနစ် လျှောက်ပြီး',
+      myPendingChip: '⏳ စစ်ဆေးဆဲ {n} ခု',
+      actCardTitle: '⚡ ယခု လုပ်ဆောင်ရန် လိုအပ်သည်များ',
+      actRej: 'ပယ်ချခံရသော လျှောက်လွှာ {n} ခု ပြင်ဆင်ရန်',
+      actRec: 'ယူနီဖောင်းလက်ခံ လက်မှတ်ထိုးရန် {n} ခု',
+      actPost: 'ခွင့်အတည်ပြု လက်မှတ်ထိုးရန် {n} ခု',
+      actGo: 'လုပ်ဆောင်မည် ›'
+    }
+  };
+
+  function L108_(key, vars) {
+    const lg = (typeof app !== 'undefined' && app.lang && I18N_V108[app.lang]) ? app.lang : 'ko';
+    let s = (I18N_V108[lg] && I18N_V108[lg][key]) || I18N_V108.ko[key] || key;
+    if (vars) Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(String(vars[k])); });
+    return s;
+  }
+
+  // ==================== 1. FIRST-VISIT 8-LANGUAGE BAR ====================
+  const LANG_PILLS = [
+    ['ko', '🇰🇷 한국어'], ['vi', '🇻🇳 Tiếng Việt'], ['th', '🇹🇭 ภาษาไทย'], ['my', '🇲🇲 မြန်မာ'],
+    ['ne', '🇳🇵 नेपाली'], ['ru', '🇷🇺 Русский'], ['kk', '🇰🇿 Қазақша'], ['en', '🇺🇸 English']
+  ];
+  window.pickFirstLangBar_ = function(code) {
+    try { localStorage.setItem(KEY_LANG_BAR_DONE, '1'); } catch (e) {}
+    if (typeof setLang === 'function') setLang(code);
+    renderFirstLangBar_();
+  };
+  window.dismissFirstLangBar_ = function() {
+    try { localStorage.setItem(KEY_LANG_BAR_DONE, '1'); } catch (e) {}
+    const w = document.getElementById('home-first-lang-wrap');
+    if (w) w.style.display = 'none';
+  };
+  function renderFirstLangBar_() {
+    const wrap = document.getElementById('home-first-lang-wrap');
+    if (!wrap) return;
+    let done = false;
+    try {
+      done = localStorage.getItem(KEY_LANG_BAR_DONE) === '1' || Boolean(localStorage.getItem(KEY_LANG));
+    } catch (e) {}
+    if (done) { wrap.style.display = 'none'; return; }
+    wrap.style.display = 'block';
+    wrap.innerHTML = `
+      <div class="first-lang-bar">
+        <div class="first-lang-head">
+          <div class="first-lang-title">${esc(L108_('pickLangTitle'))}</div>
+          <button type="button" class="first-lang-x tap" onclick="dismissFirstLangBar_()" aria-label="Close">×</button>
+        </div>
+        <div class="first-lang-grid">
+          ${LANG_PILLS.map(([code, lbl]) => `
+            <button type="button" class="first-lang-pill tap ${app.lang === code ? 'active' : ''}" onclick="pickFirstLangBar_('${code}')">${lbl}</button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // ==================== 2. HERO TODAY LIVE STATUS CHIPS & UNREAD NOTICE BADGE ====================
+  function renderHomeTodayChips_() {
+    const box = document.getElementById('home-today-status-chips');
+    if (!box) return;
+    if (!app.user) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    const d = new Date();
+    const todayIso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const myReqs = (app.data.requests || []).filter(r => r.name === app.user && !r.rejected);
+    const onLeaveToday = myReqs.some(r => {
+      if (r.kind !== 'LEAVE') return false;
+      const ds = typeof expandLeaveDates === 'function' ? expandLeaveDates(r.date) : [String(r.date||'').slice(0,10)];
+      return ds.includes(todayIso);
+    });
+    const myM30Today = (app.data.meal30s || []).some(m => m.name === app.user && String(m.date||'').slice(0,10) === todayIso);
+    const myPending = myReqs.filter(r => !r.adminOk).length
+      + (app.data.attFixes || []).filter(f => f.name === app.user && !f.rejected && !f.adminOk).length;
+
+    const chips = [];
+    if (onLeaveToday) chips.push(`<button type="button" class="hero-st-chip ok tap tap-light" onclick="goMyLeave()">${esc(L108_('todayOnLeave'))}</button>`);
+    if (myM30Today) chips.push(`<button type="button" class="hero-st-chip ok tap tap-light" onclick="goApply('meal30')">${esc(L108_('todayMeal30'))}</button>`);
+    if (myPending > 0) chips.push(`<button type="button" class="hero-st-chip warn tap tap-light" onclick="switchNav('view-status')">${esc(L108_('myPendingChip', { n: myPending }))}</button>`);
+
+    if (!chips.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    box.style.display = 'flex';
+    box.innerHTML = chips.join('');
+  }
+
+  function getReadNoticeSet_() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(KEY_READ_NOTICES) || '[]');
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (e) { return new Set(); }
+  }
+  function markNoticeRead_(id) {
+    if (!id) return;
+    const set = getReadNoticeSet_();
+    set.add(id);
+    try { localStorage.setItem(KEY_READ_NOTICES, JSON.stringify(Array.from(set).slice(-80))); } catch (e) {}
+  }
+  function decorateUnreadNotices_() {
+    const readSet = getReadNoticeSet_();
+    const nowMs = Date.now();
+    ['home-notice-list', 'all-notice-list'].forEach(listId => {
+      const el = document.getElementById(listId);
+      if (!el) return;
+      el.querySelectorAll('button.list-row').forEach(btn => {
+        const oc = btn.getAttribute('onclick') || '';
+        const m = oc.match(/openNotice\('([^']+)'\)/);
+        if (!m) return;
+        const nid = m[1];
+        const nObj = (app.data.notices || []).find(x => x.id === nid);
+        if (!nObj) return;
+        const dtStr = String(nObj.createdAt || '').slice(0, 10);
+        const dtMs = /^\d{4}-\d{2}-\d{2}$/.test(dtStr) ? new Date(dtStr + 'T00:00:00').getTime() : 0;
+        const isRecent = dtMs && (nowMs - dtMs) <= 14 * 86400000;
+        const isUnread = !readSet.has(nid) && (Boolean(nObj.pinned) || isRecent);
+        const titleEl = btn.querySelector('.list-row-title');
+        if (!titleEl) return;
+        const oldDot = titleEl.querySelector('.noti-new-dot');
+        if (isUnread && !oldDot) {
+          const sp = document.createElement('span');
+          sp.className = 'noti-new-dot';
+          sp.textContent = 'N';
+          titleEl.insertBefore(sp, titleEl.firstChild);
+        } else if (!isUnread && oldDot) {
+          oldDot.remove();
+        }
+      });
+    });
+  }
+
+  // ==================== 3. SMART SELF-IDENTITY FOLD IN APPLY FORMS ====================
+  window.toggleApplyPickerFold_ = function(pfx, expand) {
+    _pickerExpanded[pfx] = Boolean(expand);
+    if (!expand && app.user && typeof syncApplySelectsToUser === 'function') {
+      syncApplySelectsToUser(app.user);
+    }
+    syncApplyPickerFoldUi_();
+  };
+
+  function syncApplyPickerFoldUi_() {
+    [['lv', 'lv-name', 'lv-id-guard', 'lv-picker-group'], ['uni', 'uni-name', 'uni-id-guard', 'uni-picker-group']].forEach(([pfx, nId, gId, grpId]) => {
+      const grp = document.getElementById(grpId);
+      const guardWrap = document.getElementById(gId);
+      if (!grp || !guardWrap) return;
+      const picked = document.getElementById(nId)?.value || '';
+      const isProxy = (pfx === 'uni') && Boolean(document.getElementById('uni-proxy')?.checked);
+      const canFold = Boolean(app.user && picked === app.user && !isProxy);
+      const shouldHide = canFold && !_pickerExpanded[pfx];
+      grp.classList.toggle('self-fold-hidden', shouldHide);
+
+      const okCard = guardWrap.querySelector('.id-guard.ok');
+      if (okCard && canFold) {
+        let btn = okCard.querySelector('.v108-fold-btn');
+        if (!btn) {
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'id-guard-btn v108-fold-btn tap';
+          okCard.appendChild(btn);
+        }
+        btn.textContent = shouldHide ? L108_('changePerson') : L108_('backToMe');
+        btn.onclick = () => toggleApplyPickerFold_(pfx, shouldHide);
+      }
+    });
+  }
+
+  // ==================== 4. PURGE ANY LEGACY SAVED SIGNATURES (STRICT HAND-SIGN POLICY) ====================
+  try {
+    Object.keys(localStorage).forEach(k => {
+      if (k && k.startsWith('taerim_hr_v108_saved_sig_')) localStorage.removeItem(k);
+    });
+  } catch (e) {}
+
+  // ==================== 5. STATUS VIEW PINNED ACTION CARD ====================
+  function renderStatusPinnedActions_() {
+    const wrap = document.getElementById('status-action-wrap');
+    if (!wrap) return;
+    if (!app.user) { wrap.style.display = 'none'; wrap.innerHTML = ''; return; }
+    const myReqs = (app.data.requests || []).filter(r => r.name === app.user);
+    const myRej = typeof getIdxMyRejectedItems_ === 'function' ? getIdxMyRejectedItems_() : [];
+    const waitRec = myReqs.filter(r => r.kind === 'UNIFORM' && !r.rejected && r.adminOk && !r.receiptOk);
+    const waitPost = myReqs.filter(r => r.kind === 'LEAVE' && !r.rejected && typeof hasReqSig_ === 'function' && !hasReqSig_(r));
+
+    const rows = [];
+    if (myRej.length) {
+      rows.push(`<button type="button" class="st-action-btn is-red tap" onclick="openIdxRejAlertModal_(true)"><span>🚨 ${esc(L108_('actRej', { n: myRej.length }))}</span><span style="white-space:nowrap;">${esc(L108_('actGo'))}</span></button>`);
+    }
+    if (waitRec.length) {
+      rows.push(`<button type="button" class="st-action-btn is-green tap" onclick="openReceiptModal('${esc(waitRec[0].id)}')"><span>👕 ${esc(L108_('actRec', { n: waitRec.length }))}</span><span style="white-space:nowrap;">${esc(L108_('actGo'))}</span></button>`);
+    }
+    if (waitPost.length) {
+      rows.push(`<button type="button" class="st-action-btn is-amber tap" onclick="openLeavePostSigModal('${esc(waitPost[0].id)}')"><span>✍️ ${esc(L108_('actPost', { n: waitPost.length }))}</span><span style="white-space:nowrap;">${esc(L108_('actGo'))}</span></button>`);
+    }
+
+    if (!rows.length) { wrap.style.display = 'none'; wrap.innerHTML = ''; return; }
+    wrap.style.display = 'block';
+    wrap.innerHTML = `
+      <div class="st-action-card">
+        <div class="st-action-head">
+          <span>${esc(L108_('actCardTitle'))}</span>
+          <span class="badge b-amber">${myRej.length + waitRec.length + waitPost.length}</span>
+        </div>
+        <div class="st-action-list">${rows.join('')}</div>
+      </div>
+    `;
+  }
+
+  // ==================== 6. SMART SCROLL-COMPACT HELPER FAB & MODAL AUTO-HIDE ====================
+  let _lastScrollY = 0;
+  let _fabTimer = null;
+  function syncModalBodyClass_() {
+    const anyOpen = Boolean(document.querySelector('.modal-mask.open, .sig-fs-mask.open, .bday-mask.open, .mtr-big-mask.open'));
+    document.body.classList.toggle('has-open-modal', anyOpen);
+  }
+  window.addEventListener('scroll', () => {
+    const fab = document.getElementById('idx-tr-fab');
+    const wrap = document.getElementById('idx-hlp-fab-wrap');
+    if (!fab || !wrap) return;
+    const y = window.scrollY || 0;
+    const goingDown = y > _lastScrollY + 12 && y > 90;
+    const goingUp = y < _lastScrollY - 12 || y < 50;
+    if (goingDown) {
+      fab.classList.add('is-compact');
+      wrap.classList.add('is-compact');
+    } else if (goingUp) {
+      fab.classList.remove('is-compact');
+      wrap.classList.remove('is-compact');
+    }
+    _lastScrollY = y;
+    clearTimeout(_fabTimer);
+    if (y < 60) {
+      _fabTimer = setTimeout(() => {
+        fab.classList.remove('is-compact');
+        wrap.classList.remove('is-compact');
+      }, 260);
+    }
+  }, { passive: true });
+
+  // ==================== HOOK EXISTING RENDERERS CLEANLY ====================
+  const _origRenderHome = window.renderHome;
+  if (typeof _origRenderHome === 'function') {
+    window.renderHome = function() {
+      const r = _origRenderHome.apply(this, arguments);
+      renderFirstLangBar_();
+      renderHomeTodayChips_();
+      decorateUnreadNotices_();
+      return r;
+    };
+  }
+  const _origRenderHomeNotices = window.renderHomeNotices;
+  if (typeof _origRenderHomeNotices === 'function') {
+    window.renderHomeNotices = function() {
+      const r = _origRenderHomeNotices.apply(this, arguments);
+      decorateUnreadNotices_();
+      return r;
+    };
+  }
+  const _origRenderAllNotices = window.renderAllNoticesView;
+  if (typeof _origRenderAllNotices === 'function') {
+    window.renderAllNoticesView = function() {
+      const r = _origRenderAllNotices.apply(this, arguments);
+      decorateUnreadNotices_();
+      return r;
+    };
+  }
+  const _origOpenNotice = window.openNotice;
+  if (typeof _origOpenNotice === 'function') {
+    window.openNotice = function(id) {
+      markNoticeRead_(id);
+      decorateUnreadNotices_();
+      return _origOpenNotice.apply(this, arguments);
+    };
+  }
+  const _origUpdateIdGuards = window.updateIdentityGuards;
+  if (typeof _origUpdateIdGuards === 'function') {
+    window.updateIdentityGuards = function() {
+      const r = _origUpdateIdGuards.apply(this, arguments);
+      syncApplyPickerFoldUi_();
+      return r;
+    };
+  }
+  const _origOnUniProxy = window.onUniProxyToggle;
+  if (typeof _origOnUniProxy === 'function') {
+    window.onUniProxyToggle = function() {
+      const r = _origOnUniProxy.apply(this, arguments);
+      syncApplyPickerFoldUi_();
+      return r;
+    };
+  }
+
+  const _origRenderStatus = window.renderStatusList;
+  if (typeof _origRenderStatus === 'function') {
+    window.renderStatusList = function() {
+      const r = _origRenderStatus.apply(this, arguments);
+      renderStatusPinnedActions_();
+      return r;
+    };
+  }
+  const _origOpenModal = window.openModal;
+  if (typeof _origOpenModal === 'function') {
+    window.openModal = function() {
+      const r = _origOpenModal.apply(this, arguments);
+      syncModalBodyClass_();
+      return r;
+    };
+  }
+  const _origCloseModal = window.closeModal;
+  if (typeof _origCloseModal === 'function') {
+    window.closeModal = function() {
+      const r = _origCloseModal.apply(this, arguments);
+      setTimeout(syncModalBodyClass_, 10);
+      return r;
+    };
+  }
+  const _origOpenFsSig = window.openFsSig;
+  if (typeof _origOpenFsSig === 'function') {
+    window.openFsSig = function() {
+      const r = _origOpenFsSig.apply(this, arguments);
+      syncModalBodyClass_();
+      return r;
+    };
+  }
+  const _origCloseFsSig = window.closeFsSig;
+  if (typeof _origCloseFsSig === 'function') {
+    window.closeFsSig = function() {
+      const r = _origCloseFsSig.apply(this, arguments);
+      setTimeout(syncModalBodyClass_, 10);
+      return r;
+    };
+  }
+  const _origSetLang = window.setLang;
+  if (typeof _origSetLang === 'function') {
+    window.setLang = function() {
+      const r = _origSetLang.apply(this, arguments);
+      renderFirstLangBar_();
+      renderHomeTodayChips_();
+      syncApplyPickerFoldUi_();
+      renderStatusPinnedActions_();
+      return r;
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      renderFirstLangBar_();
+      renderHomeTodayChips_();
+      decorateUnreadNotices_();
+      syncApplyPickerFoldUi_();
+    }, 120);
+  });
+})();
+</script>
+
+<script id="taerim-v109-weather-fx-script">
+(function() {
+  const KEY_WX_FX_ON = 'taerim_hr_v109_wx_fx';
+  const NAVER_WX_URL = 'https://m.search.naver.com/search.naver?query=%ED%8C%8C%EC%A3%BC%EC%8B%9C+%ED%8C%8C%ED%8F%89%EB%A9%B4+%EB%82%A0%EC%94%A8';
+  let _ambRaf = null;
+  let _ambMode = '';
+  let _ambResizeBound = false;
+  let _capTimer = null;
+
+  window.NAVER_WX_URL_V109 = NAVER_WX_URL;
+
+  window.fmtWxTemp1_ = function(v) {
+    const n = Math.round(Number(v || 0) * 10) / 10;
+    return (Object.is(n, -0) ? 0 : n).toFixed(1);
+  };
+
+  window.getNaverWxBtnLabel_ = function(lang) {
+    const map = {
+      ko: '네이버 날씨',
+      en: 'Naver Weather',
+      vi: 'Thời tiết Naver',
+      th: 'อากาศ Naver',
+      ru: 'Погода Naver',
+      kk: 'Naver ауа райы',
+      ne: 'Naver मौसम',
+      my: 'Naver ရာသီဥတု'
+    };
+    return map[lang || 'ko'] || '네이버 날씨';
+  };
+
+  window.getWxFxToggleLabel_ = function(lang) {
+    const map = {
+      ko: '날씨효과',
+      en: 'Weather FX',
+      vi: 'Hiệu ứng',
+      th: 'เอฟเฟกต์',
+      ru: 'Погода FX',
+      kk: 'Ауа FX',
+      ne: 'मौसम FX',
+      my: 'ရာသီ FX'
+    };
+    return map[lang || 'ko'] || '날씨효과';
+  };
+
+  window.isWeatherFxEnabled_ = function() {
+    try { return localStorage.getItem(KEY_WX_FX_ON) !== '0'; } catch (e) { return true; }
+  };
+
+  window.toggleWeatherFx_ = function() {
+    const next = !window.isWeatherFxEnabled_();
+    try { localStorage.setItem(KEY_WX_FX_ON, next ? '1' : '0'); } catch (e) {}
+    window.syncAmbientWeatherFx_();
+    if (typeof renderHelperHubDynamic_ === 'function') renderHelperHubDynamic_();
+    if (typeof renderAdmHelperDynamic_ === 'function') renderAdmHelperDynamic_();
+    if (typeof showToast === 'function') {
+      const isKo = (typeof app === 'undefined' || !app.lang || app.lang === 'ko');
+      showToast(next
+        ? (isKo ? '🌦️ 날씨 배경·블록 효과를 켰습니다.' : '🌦️ Weather effects ON')
+        : (isKo ? '🌦️ 날씨 배경·블록 효과를 껐습니다.' : '🌦️ Weather effects OFF'));
+    }
+  };
+
+  function getActiveWeatherObj_() {
+    if (typeof _v10Weather !== 'undefined' && _v10Weather) return _v10Weather;
+    if (typeof _admWeather !== 'undefined' && _admWeather) return _admWeather;
+    return null;
+  }
+
+  window.getAmbientWxMode_ = function(wObj) {
+    if (!wObj || typeof wObj.temp !== 'number') return '';
+    const c = Number(wObj.code || 0);
+    const t = Number(wObj.temp);
+    if ([71, 73, 75, 77, 85, 86].includes(c)) return 'snow';
+    if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(c)) return 'rain';
+    if (t <= -5) return 'cold';
+    if (t >= 30) return 'hot';
+    return '';
+  };
+
+  function ensureAmbientDom_() {
+    let cv = document.getElementById('ambient-wx-canvas');
+    if (!cv) {
+      cv = document.createElement('canvas');
+      cv.id = 'ambient-wx-canvas';
+      cv.className = 'amb-wx-canvas';
+      cv.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(cv);
+    }
+    let vg = document.getElementById('ambient-wx-vignette');
+    if (!vg) {
+      vg = document.createElement('div');
+      vg.id = 'ambient-wx-vignette';
+      vg.className = 'amb-wx-vignette';
+      vg.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(vg);
+    }
+    return cv;
+  }
+
+  const CAP_SELECTORS = '.ios-tile, .meal-home-card, .m30-home-bar, #view-home .card-list, #splash-weather-hero, .splash-bubble';
+  window.syncWxBlockCaps_ = function() {
+    if (!_ambMode) return;
+    document.querySelectorAll(CAP_SELECTORS).forEach(el => {
+      if (!el || el.querySelector(':scope > .wx-cap')) return;
+      el.classList.add('wx-cap-host');
+      const sp = document.createElement('span');
+      sp.className = 'wx-cap';
+      sp.setAttribute('aria-hidden', 'true');
+      el.insertBefore(sp, el.firstChild);
+    });
+  };
+
+  function stopAmbientCanvas_() {
+    if (_ambRaf) { cancelAnimationFrame(_ambRaf); _ambRaf = null; }
+    const cv = document.getElementById('ambient-wx-canvas');
+    if (cv) {
+      const ctx = cv.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
+    }
+  }
+
+  function startAmbientCanvas_(mode) {
+    stopAmbientCanvas_();
+    if (!mode) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = ensureAmbientDom_();
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+
+    let W = 0, H = 0, dpr = 1;
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth || 390;
+      H = window.innerHeight || 800;
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    if (!_ambResizeBound) {
+      _ambResizeBound = true;
+      window.addEventListener('resize', () => { if (_ambMode) resize(); }, { passive: true });
+    }
+
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const isMob = W <= 768;
+    const items = [];
+    const splashes = [];
+
+    if (mode === 'snow') {
+      const cnt = isMob ? 24 : 38;
+      for (let i = 0; i < cnt; i++) {
+        const big = i % 5 === 0;
+        items.push({
+          x: rand(0, W), y: rand(-H, H),
+          r: big ? rand(3.0, 4.6) : rand(1.4, 2.8),
+          vy: big ? rand(0.65, 1.15) : rand(0.4, 0.9),
+          vx: rand(-0.22, 0.22),
+          ph: rand(0, 6.28),
+          op: big ? rand(0.55, 0.85) : rand(0.45, 0.78)
+        });
+      }
+    } else if (mode === 'rain') {
+      const cnt = isMob ? 28 : 44;
+      for (let i = 0; i < cnt; i++) {
+        items.push({
+          x: rand(-40, W + 40), y: rand(-H, H),
+          len: rand(11, 20),
+          vx: rand(-1.9, -1.1),
+          vy: rand(8.5, 13.0),
+          op: rand(0.16, 0.34)
+        });
+      }
+    } else if (mode === 'cold') {
+      const cnt = isMob ? 18 : 28;
+      for (let i = 0; i < cnt; i++) {
+        items.push({
+          x: rand(0, W), y: rand(0, H),
+          r: rand(1.5, 3.2),
+          vx: rand(-0.2, 0.2),
+          vy: rand(0.12, 0.42),
+          ph: rand(0, 6.28),
+          op: rand(0.28, 0.62)
+        });
+      }
+    } else if (mode === 'hot') {
+      const cnt = isMob ? 14 : 22;
+      for (let i = 0; i < cnt; i++) {
+        items.push({
+          x: rand(0, W), y: rand(0, H),
+          r: rand(5, 16),
+          vx: rand(-0.14, 0.14),
+          vy: rand(-0.35, -0.12),
+          ph: rand(0, 6.28),
+          op: rand(0.06, 0.16)
+        });
+      }
+    }
+
+    let t = 0;
+    const draw = () => {
+      if (_ambMode !== mode) { _ambRaf = null; return; }
+      _ambRaf = requestAnimationFrame(draw);
+      if (document.hidden) return;
+      const sp = document.getElementById('app-splash');
+      if (sp && sp.style.display !== 'none' && !sp.classList.contains('hide')) {
+        ctx.clearRect(0, 0, W, H);
+        return;
+      }
+      t += 0.018;
+      ctx.clearRect(0, 0, W, H);
+      const isDark = document.body.classList.contains('dark-mode');
+
+      if (mode === 'snow') {
+        items.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(t + p.ph) * 0.42;
+          if (p.y > H + 10) { p.y = -10; p.x = rand(0, W); }
+          if (p.x < -12) p.x = W + 12;
+          if (p.x > W + 12) p.x = -12;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${p.op})`;
+          ctx.shadowColor = isDark ? 'rgba(186,230,253,0.75)' : 'rgba(56,189,248,0.55)';
+          ctx.shadowBlur = 4;
+          ctx.fill();
+        });
+        ctx.shadowBlur = 0;
+      } else if (mode === 'rain') {
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 1.15;
+        items.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y > H + 20) {
+            if (Math.random() < 0.25 && splashes.length < 10) {
+              splashes.push({ x: p.x, y: rand(H * 0.25, H * 0.92), r: 1, maxR: rand(5, 9), op: 0.34 });
+            }
+            p.y = -20; p.x = rand(-20, W + 50);
+          }
+          ctx.strokeStyle = isDark ? `rgba(125,211,252,${p.op})` : `rgba(2,132,199,${p.op})`;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x + p.vx * 1.4, p.y + p.len);
+          ctx.stroke();
+        });
+        for (let i = splashes.length - 1; i >= 0; i--) {
+          const s = splashes[i];
+          s.r += 0.35;
+          s.op *= 0.92;
+          if (s.r >= s.maxR || s.op < 0.03) { splashes.splice(i, 1); continue; }
+          ctx.strokeStyle = isDark ? `rgba(186,230,253,${s.op})` : `rgba(14,165,233,${s.op})`;
+          ctx.beginPath();
+          ctx.ellipse(s.x, s.y, s.r, s.r * 0.38, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else if (mode === 'cold') {
+        items.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(t * 0.8 + p.ph) * 0.18;
+          if (p.y > H + 8) { p.y = -8; p.x = rand(0, W); }
+          const tw = 0.55 + 0.45 * Math.sin(t * 2.4 + p.ph);
+          const op = p.op * tw;
+          ctx.strokeStyle = isDark ? `rgba(186,230,253,${op})` : `rgba(14,165,233,${op * 0.78})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(p.x - p.r, p.y); ctx.lineTo(p.x + p.r, p.y);
+          ctx.moveTo(p.x, p.y - p.r); ctx.lineTo(p.x, p.y + p.r);
+          ctx.stroke();
+        });
+      } else if (mode === 'hot') {
+        items.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(t * 0.7 + p.ph) * 0.25;
+          if (p.y < -20) { p.y = H + 20; p.x = rand(0, W); }
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+          g.addColorStop(0, `rgba(251,146,60,${p.op})`);
+          g.addColorStop(1, 'rgba(251,146,60,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    };
+    _ambRaf = requestAnimationFrame(draw);
+  }
+
+  window.syncAmbientWeatherFx_ = function() {
+    const enabled = window.isWeatherFxEnabled_();
+    const wObj = getActiveWeatherObj_();
+    const nextMode = enabled ? window.getAmbientWxMode_(wObj) : '';
+    ['amb-wx-snow', 'amb-wx-rain', 'amb-wx-cold', 'amb-wx-hot'].forEach(c => document.body.classList.remove(c));
+    if (nextMode) {
+      document.body.classList.add('amb-wx-' + nextMode);
+    }
+    if (nextMode !== _ambMode) {
+      _ambMode = nextMode;
+      if (nextMode) startAmbientCanvas_(nextMode);
+      else stopAmbientCanvas_();
+    }
+    if (nextMode) window.syncWxBlockCaps_();
+  };
+
+  // Observe dynamic card renders lightly to apply block caps when weather FX is active
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => window.syncAmbientWeatherFx_(), 220);
+    if (typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver(() => {
+        if (!_ambMode) return;
+        clearTimeout(_capTimer);
+        _capTimer = setTimeout(() => window.syncWxBlockCaps_(), 140);
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  });
+})();
+</script>
+
+
+<script id="taerim-v1010-chars-engine">
+(function() {
+  const CHAR_ROT_KEY = 'taerim_hr_v1010_char_rot_idx';
+  // Weighted rotation: Manager 50pct -> Staff A 25pct -> Manager 50pct -> Staff B 25pct
+  const CHAR_ROTATION = ['manager', 'staff_a', 'manager', 'staff_b'];
+  let _pickedPersonaV1010 = null;
+
+  function pickPersonaOnce_() {
+    if (_pickedPersonaV1010) return _pickedPersonaV1010;
+    let idx = 0;
+    try {
+      idx = Number(localStorage.getItem(CHAR_ROT_KEY) || 0) % CHAR_ROTATION.length;
+      localStorage.setItem(CHAR_ROT_KEY, String((idx + 1) % CHAR_ROTATION.length));
+    } catch (e) {
+      idx = Math.floor(Math.random() * CHAR_ROTATION.length);
+    }
+    _pickedPersonaV1010 = CHAR_ROTATION[idx] || 'manager';
+    return _pickedPersonaV1010;
+  }
+
+  function isLoggedInUserBirthdayToday_() {
+    try {
+      if (typeof app === 'undefined' || !app.user) return false;
+      if (typeof getBirthdayCelebrants_ === 'function') {
+        const res = getBirthdayCelebrants_();
+        if (res && Array.isArray(res.matches)) {
+          return res.matches.some(m => m && m.name === app.user);
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function findHolidayDate_(keyword) {
+    try {
+      const yr = new Date().getFullYear();
+      const custom = (typeof app !== 'undefined' && app.data && app.data.config && app.data.config.holidays) || {};
+      const base = (typeof DEFAULT_KR_HOLIDAYS !== 'undefined') ? DEFAULT_KR_HOLIDAYS : {};
+      const merged = Object.assign({}, base, custom);
+      const exactKey = Object.keys(merged).find(d => d.startsWith(yr + '-') && String(merged[d] || '').trim() === keyword);
+      if (exactKey) return exactKey;
+      const fuzzyKey = Object.keys(merged).find(d => d.startsWith(yr + '-') && String(merged[d] || '').includes(keyword));
+      if (fuzzyKey) return fuzzyKey;
+    } catch (e) {}
+    return '';
+  }
+
+  function isWithinDays_(today, isoDate, daysBefore, daysAfter) {
+    if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return false;
+    const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+    const parts = isoDate.split('-').map(Number);
+    const t1 = new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+    const diff = Math.round((t0 - t1) / 86400000);
+    return diff >= -daysBefore && diff <= daysAfter;
+  }
+
+  function getActiveWeatherObj_() {
+    if (typeof _v10Weather !== 'undefined' && _v10Weather) return _v10Weather;
+    if (typeof _admWeather !== 'undefined' && _admWeather) return _admWeather;
+    return null;
+  }
+
+  window.getSplashCharThemeV1010_ = function() {
+    // Priority 1: Employee own birthday
+    if (isLoggedInUserBirthdayToday_()) return 'birthday';
+
+    // Priority 2: Seasonal and Holiday weeks
+    const now = new Date();
+    const m = now.getMonth() + 1;
+    const d = now.getDate();
+
+    // New Year Sinjeong: Jan 1 ~ Jan 10
+    if (m === 1 && d >= 1 && d <= 10) return 'newyear';
+
+    // Lunar New Year Seollal week: D-4 ~ D+2
+    const seollalIso = findHolidayDate_('설날');
+    if (seollalIso && isWithinDays_(now, seollalIso, 4, 2)) return 'seollal';
+
+    // Chuseok week: D-4 ~ D+2
+    const chuseokIso = findHolidayDate_('추석');
+    if (chuseokIso && isWithinDays_(now, chuseokIso, 4, 2)) return 'chuseok';
+
+    // May Family Month & Labor Day: May 1 ~ May 5
+    if (m === 5 && d >= 1 && d <= 5) return 'family';
+
+    // Christmas week: Dec 18 ~ Dec 26
+    if (m === 12 && d >= 18 && d <= 26) return 'christmas';
+
+    // Priority 3: Live Papyeong-myeon weather
+    const w = getActiveWeatherObj_();
+    if (w && typeof w.temp === 'number') {
+      const c = Number(w.code || 0);
+      const t = Number(w.temp);
+      if ([71, 73, 75, 77, 85, 86].includes(c)) return 'snow';
+      if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(c)) return 'rain';
+      if (t <= 0) return 'cold';
+      if (t >= 28) return 'hot';
+    }
+    return 'default';
+  };
+
+  function getBuiltinFallbackForPersona_(persona) {
+    if (typeof HR_SPLASH_CHAR_IMGS === 'undefined' || !HR_SPLASH_CHAR_IMGS.length) return '';
+    if (persona === 'staff_a') return HR_SPLASH_CHAR_IMGS[0] || HR_SPLASH_CHAR_IMGS[1];
+    if (persona === 'staff_b' && typeof HR_INNER_CHARS !== 'undefined' && HR_INNER_CHARS.meal) return HR_INNER_CHARS.meal;
+    return HR_SPLASH_CHAR_IMGS[1] || HR_SPLASH_CHAR_IMGS[0];
+  }
+
+  window.applySmartSplashCharV1010_ = function() {
+    const img = document.getElementById('splash-char-img');
+    if (!img) return;
+    const persona = pickPersonaOnce_();
+    const theme = window.getSplashCharThemeV1010_();
+    const builtin = getBuiltinFallbackForPersona_(persona);
+
+    if (theme === 'default') {
+      img.onerror = null;
+      if (builtin) img.src = builtin;
+      return;
+    }
+
+    const chain = [];
+    chain.push(`chars/${persona}/${theme}.webp`);
+    if (persona !== 'manager') chain.push(`chars/manager/${theme}.webp`);
+    if (builtin) chain.push(builtin);
+
+    const sigKey = persona + ':' + theme;
+    if (img.dataset.v1010Sig === sigKey) return;
+    img.dataset.v1010Sig = sigKey;
+
+    let step = 0;
+    const tryNext = () => {
+      if (step >= chain.length) { img.onerror = null; return; }
+      const url = chain[step++];
+      img.onerror = () => tryNext();
+      img.src = url;
+    };
+    tryNext();
+  };
+
+  const _origInit = window.initIdxSplashCharacter_;
+  if (typeof _origInit === 'function') {
+    window.initIdxSplashCharacter_ = function() {
+      const r = _origInit.apply(this, arguments);
+      window.applySmartSplashCharV1010_();
+      return r;
+    };
+  }
+  const _origWxHero = window.renderIdxSplashWeatherHero_;
+  if (typeof _origWxHero === 'function') {
+    window.renderIdxSplashWeatherHero_ = function() {
+      const r = _origWxHero.apply(this, arguments);
+      window.applySmartSplashCharV1010_();
+      return r;
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => window.applySmartSplashCharV1010_());
+  } else {
+    window.applySmartSplashCharV1010_();
+  }
+})();
+</script>
+
+<!-- taerim-hr-export-v10.10-chars-smart-rotation -->

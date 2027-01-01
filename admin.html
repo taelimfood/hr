@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 관리자 콘솔 v10.8 (Bundle B: Alert Hub + Requests UX + Leader Todo3 + Mobile Cards + Batch Report + Ctrl+K) -->
+<!-- 태림인사총무HR 관리자 콘솔 v10.10 (GitHub chars/ Smart Rotation + NewYear/Holiday/Weather Auto Mascot) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -6353,7 +6353,7 @@
   .hlp-bt-s { font-size: 11px; font-weight: 600; color: var(--ink-3); margin-top: 2px; line-height: 1.25; }
 
   .hlp-chip-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-  .hlp-sw-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hlp-sw-row-2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
   .hlp-sw-btn {
     border: 1.5px solid var(--line); background: var(--surface-sub); color: var(--ink-2);
     border-radius: 11px; padding: 10px 8px; font-family: inherit; font-size: 12.5px; font-weight: 800;
@@ -7198,6 +7198,182 @@
     justify-content: space-between;
     gap: 8px;
     flex-wrap: wrap;
+  }
+</style>
+
+
+<style id="taerim-v109-weather-fx-css">
+  /* ==================== v10.9: REALTIME WEATHER + NAVER LINK + AMBIENT FULL-SCREEN & BLOCK-TOP FX ==================== */
+  .swx-naver-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    background: rgba(15, 23, 42, 0.34);
+    color: #FFFFFF !important;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px 4px 7px;
+    border-radius: 999px;
+    text-decoration: none !important;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    transition: transform 0.14s ease, background 0.14s ease;
+  }
+  .swx-naver-btn:hover { background: rgba(3, 199, 90, 0.28); border-color: rgba(110, 231, 183, 0.7); }
+  .swx-naver-btn:active { transform: scale(0.94); }
+  .swx-naver-n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
+    background: #03C75A;
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 900;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .hlp-naver-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #DCFCE7;
+    color: #15803D !important;
+    border: 1px solid #86EFAC;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-decoration: none !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  body.dark-mode .hlp-naver-mini {
+    background: rgba(3, 199, 90, 0.2);
+    color: #86EFAC !important;
+    border-color: rgba(74, 222, 128, 0.45);
+  }
+
+  /* Full-Screen Ambient Weather Overlay (pointer-events: none -> zero touch blocking) */
+  .amb-wx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none !important;
+    z-index: 88;
+    display: none;
+  }
+  body.amb-wx-snow .amb-wx-canvas,
+  body.amb-wx-rain .amb-wx-canvas,
+  body.amb-wx-cold .amb-wx-canvas,
+  body.amb-wx-hot .amb-wx-canvas {
+    display: block;
+  }
+  .amb-wx-vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none !important;
+    z-index: 87;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  body.amb-wx-cold .amb-wx-vignette {
+    opacity: 1;
+    box-shadow: inset 0 0 58px rgba(125, 211, 252, 0.34), inset 0 0 16px rgba(224, 242, 254, 0.45);
+  }
+  body.amb-wx-snow .amb-wx-vignette {
+    opacity: 1;
+    box-shadow: inset 0 0 42px rgba(186, 230, 253, 0.26);
+  }
+  body.amb-wx-hot .amb-wx-vignette {
+    opacity: 1;
+    background: radial-gradient(ellipse at 50% -10%, rgba(251, 146, 60, 0.16) 0%, rgba(253, 224, 71, 0.06) 42%, transparent 72%);
+  }
+
+  /* Rectangular Block / Card Top-Edge Weather Cap (does NOT touch ::before/::after glass sheen) */
+  .wx-cap-host {
+    position: relative !important;
+  }
+  .wx-cap {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 16px;
+    pointer-events: none !important;
+    z-index: 5;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    overflow: hidden;
+  }
+  body.amb-wx-snow .wx-cap,
+  body.amb-wx-rain .wx-cap,
+  body.amb-wx-cold .wx-cap,
+  body.amb-wx-hot .wx-cap {
+    display: block;
+  }
+
+  /* 1) SNOW: Sculpted white snowdrift piled gently on top of rectangular blocks */
+  body.amb-wx-snow .wx-cap {
+    height: 15px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L240,0 L240,6.5 C224,13 206,12 188,7 C171,2.5 154,13.5 132,10.5 C110,7.5 96,13.8 74,9 C52,4.5 34,13 16,9.5 C8,8 3,7 0,6.5 Z' fill='%23FFFFFF' fill-opacity='0.94'/%3E%3Cpath d='M0,6.5 C3,7 8,8 16,9.5 C34,13 52,4.5 74,9 C96,13.8 110,7.5 132,10.5 C154,13.5 171,2.5 188,7 C206,12 224,13 240,6.5' fill='none' stroke='%23BAE6FD' stroke-width='1.3' stroke-opacity='0.85'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    filter: drop-shadow(0 2px 3px rgba(14, 116, 144, 0.2));
+  }
+  body.dark-mode.amb-wx-snow .wx-cap {
+    filter: drop-shadow(0 2px 4px rgba(125, 211, 252, 0.32));
+  }
+
+  /* 2) RAIN (Rec 1): Glistening translucent water droplets beading along block top edge */
+  body.amb-wx-rain .wx-cap {
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Crect x='0' y='0' width='240' height='2.2' fill='%2338BDF8' fill-opacity='0.34'/%3E%3Cg fill='%2338BDF8' fill-opacity='0.52'%3E%3Cpath d='M22,2 C22,2 25.5,7.5 25.5,9.6 A3.5,3.5 0 0 1 18.5,9.6 C18.5,7.5 22,2 22,2Z'/%3E%3Cpath d='M64,2 C64,2 66.8,6.2 66.8,7.9 A2.8,2.8 0 0 1 61.2,7.9 C61.2,6.2 64,2 64,2Z'/%3E%3Cpath d='M118,2 C118,2 121.8,8 121.8,10.2 A3.8,3.8 0 0 1 114.2,10.2 C114.2,8 118,2 118,2Z'/%3E%3Cpath d='M174,2 C174,2 176.6,6 176.6,7.6 A2.6,2.6 0 0 1 171.4,7.6 C171.4,6 174,2 174,2Z'/%3E%3Cpath d='M214,2 C214,2 217.4,7.2 217.4,9.2 A3.4,3.4 0 0 1 210.6,9.2 C210.6,7.2 214,2 214,2Z'/%3E%3C/g%3E%3Cg fill='%23FFFFFF' fill-opacity='0.88'%3E%3Ccircle cx='21' cy='8.8' r='1.05'/%3E%3Ccircle cx='63.2' cy='7.3' r='0.8'/%3E%3Ccircle cx='116.8' cy='9.2' r='1.15'/%3E%3Ccircle cx='173.3' cy='7.0' r='0.75'/%3E%3Ccircle cx='212.9' cy='8.5' r='1.0'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 240px 16px;
+    background-repeat: repeat-x;
+    animation: wxRainBeadPulse 3.6s ease-in-out infinite;
+  }
+  @keyframes wxRainBeadPulse {
+    0%, 100% { opacity: 0.78; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(1px); }
+  }
+
+  /* 3) COLD (<= -5C): Frosted icy rim + delicate translucent icicles along block top edge */
+  body.amb-wx-cold .wx-cap {
+    height: 15px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L240,0 L240,3.2 L226,4.5 L218,12.5 L212,4.2 L196,4.8 L189,9.5 L183,3.8 L160,4.5 L152,14 L145,4.2 L124,4.6 L118,10.2 L112,4 L86,4.5 L79,13 L72,4.2 L48,4.6 L41,9.2 L35,3.8 L18,4.4 L11,11 L5,3.6 L0,3.2 Z' fill='%23E0F2FE' fill-opacity='0.88'/%3E%3Cpath d='M0,3.2 L5,3.6 L11,11 L18,4.4 L35,3.8 L41,9.2 L48,4.6 L72,4.2 L79,13 L86,4.5 L112,4 L118,10.2 L124,4.6 L145,4.2 L152,14 L160,4.5 L183,3.8 L189,9.5 L196,4.8 L212,4.2 L218,12.5 L226,4.5 L240,3.2' fill='none' stroke='%2338BDF8' stroke-width='0.95' stroke-opacity='0.78'/%3E%3C/svg%3E");
+    background-size: 240px 15px;
+    background-repeat: repeat-x;
+    filter: drop-shadow(0 1px 3px rgba(14, 165, 233, 0.25));
+  }
+
+  /* 4) HOT (>= 30C): Warm sunlit golden top sheen */
+  body.amb-wx-hot .wx-cap {
+    height: 10px;
+    background: linear-gradient(180deg, rgba(251, 146, 60, 0.42) 0%, rgba(253, 224, 71, 0.16) 55%, transparent 100%);
+    animation: wxHotSheen 3.2s ease-in-out infinite;
+  }
+  @keyframes wxHotSheen {
+    0%, 100% { opacity: 0.65; }
+    50% { opacity: 1; }
+  }
+
+  /* Also give splash weather card & meal bubble a snow cap on snow days */
+  body.amb-wx-snow #splash-weather-hero,
+  body.amb-wx-snow .splash-bubble {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .amb-wx-canvas { display: none !important; }
+    body.amb-wx-rain .wx-cap, body.amb-wx-hot .wx-cap { animation: none !important; }
   }
 </style>
 
@@ -12781,6 +12957,7 @@ function finishAdminSplashNow() {
   clearTimeout(_admSplashCloseTimer);
   clearInterval(_admSplashCountdownTimer);
   if (typeof stopSplashWxCanvas_ === 'function') stopSplashWxCanvas_();
+  if (typeof syncAmbientWeatherFx_ === 'function') setTimeout(syncAmbientWeatherFx_, 80);
   document.body.classList.remove('adm-splash-active', 'sync-booting');
   const sp = document.getElementById('app-splash');
   if (!sp) { playStagger('gate-stagger'); return; }
@@ -29279,45 +29456,29 @@ function renderAdmSplashWeatherHero_() {
   const box = document.getElementById('splash-weather-hero');
   if (!box) return;
   const fac = getFactoryPosV102_();
-  const demoKey = (_wxDemoIdx >= 0 && _WX_DEMO_SEQ_V103[_wxDemoIdx] !== 'real') ? _WX_DEMO_SEQ_V103[_wxDemoIdx] : '';
-  if (!_admWeather && !demoKey) {
+  const naverUrl = window.NAVER_WX_URL_V109 || 'https://m.search.naver.com/search.naver?query=%ED%8C%8C%EC%A3%BC%EC%8B%9C+%ED%8C%8C%ED%8F%89%EB%A9%B4+%EB%82%A0%EC%94%A8';
+  if (!_admWeather) {
     startSplashWxCanvasV103_('cloudy');
     box.innerHTML = `<div style="font-size:13px;font-weight:800;color:#E0F2FE;text-align:center;padding:8px 0;">🌤️ ${esc(fac.name)} 실시간 날씨 불러오는 중...</div>`;
     return;
   }
-  const baseSt = _admWeather ? classifyAdmWeather_(_admWeather.code, _admWeather.temp) : { key:'cloudy', label:'구름 · 흐림', tip:'오늘도 안전하고 순조로운 하루 되세요!' };
-  const realSt = getSmartWeatherOverrideV103_(baseSt, _admWeather, 'ko');
-  const demoMap = {
-    rain:    { key:'rain',    label:'비 · 빗방울 (1/12)',      tip:'우산 챙기시고 빗길 출퇴근 안전 유의하세요!', temp:14 },
-    storm:   { key:'storm',   label:'천둥 · 번개 폭우 (2/12)', tip:'강한 비바람과 낙뢰 주의! 현장 안전을 확인하세요.', temp:16 },
-    snow:    { key:'snow',    label:'함박눈 (3/12)',           tip:'눈길 출퇴근 미끄럼 주의! 제설·안전 확인하세요.', temp:-2 },
-    fog:     { key:'fog',     label:'짙은 안개 (4/12)',        tip:'파평면 일대 안개로 시야가 좁습니다. 서행 운전하세요!', temp:6 },
-    sunny:   { key:'sunny',   label:'맑음 · 햇살 (5/12)',      tip:'화창한 날씨! 현장 안전 점검과 함께 힘찬 하루 되세요!', temp:21 },
-    sunset:  { key:'sunset',  label:'황금 노을 (6/12)',        tip:'오늘 하루도 고생 많으셨습니다! 안전 귀가하세요.', temp:15 },
-    night:   { key:'night',   label:'맑은 별밤 (7/12)',        tip:'수고한 저녁, 포근한 밤 되세요!', temp:8 },
-    breeze:  { key:'breeze',  label:'꽃바람 · 산들바람 (8/12)', tip:'상쾌한 바람이 부는 날! 활기찬 하루 되세요.', temp:19 },
-    rainbow: { key:'rainbow', label:'맑음 뒤 무지개 (9/12)',   tip:'비 갠 뒤 맑은 무지개처럼 좋은 일 가득한 하루 되세요!', temp:20 },
-    hot:     { key:'hot',     label:'폭염 주의 (10/12)',       tip:'폭염 주의! 현장 수분·휴식 시간을 꼭 챙겨 주세요.', temp:33 },
-    cloudy:  { key:'cloudy',  label:'구름 · 흐림 (11/12)',     tip:'오늘도 안전하고 순조로운 하루 되세요!', temp:17 },
-    cold:    { key:'cold',    label:'영하 한파 · 성에 (12/12)', tip:'영하권 추위! 동파 및 미끄럼 사고에 유의하세요.', temp:-6 }
-  };
-  const st = demoKey ? demoMap[demoKey] : realSt;
-  const dispTemp = demoKey ? st.temp : Math.round(_admWeather.temp);
-  const w = _admWeather || {};
+  const baseSt = classifyAdmWeather_(_admWeather.code, _admWeather.temp);
+  const st = getSmartWeatherOverrideV103_(baseSt, _admWeather, 'ko');
+  const dispTemp = typeof fmtWxTemp1_ === 'function' ? fmtWxTemp1_(_admWeather.temp) : (Math.round(_admWeather.temp * 10) / 10).toFixed(1);
+  const w = _admWeather;
   const metaBits = [];
-  if (!demoKey) {
-    if (typeof w.tMin === 'number' && typeof w.tMax === 'number') metaBits.push(`최저 ${Math.round(w.tMin)}° / 최고 ${Math.round(w.tMax)}°`);
-    if (typeof w.feels === 'number') metaBits.push(`체감 ${Math.round(w.feels)}°`);
-    if (typeof w.pop === 'number') metaBits.push(`강수 ${Math.round(w.pop)}%`);
-    if (typeof w.hum === 'number') metaBits.push(`습도 ${Math.round(w.hum)}%`);
-  } else {
-    metaBits.push('날씨 배경 효과 미리보기 · 누를 때마다 12가지 효과 전환');
-  }
+  if (typeof w.tMin === 'number' && typeof w.tMax === 'number') metaBits.push(`최저 ${Math.round(w.tMin)}° / 최고 ${Math.round(w.tMax)}°`);
+  if (typeof w.feels === 'number') metaBits.push(`체감 ${typeof fmtWxTemp1_ === 'function' ? fmtWxTemp1_(w.feels) : (Math.round(w.feels * 10) / 10).toFixed(1)}°`);
+  if (typeof w.pop === 'number') metaBits.push(`강수 ${Math.round(w.pop)}%`);
+  if (typeof w.hum === 'number') metaBits.push(`습도 ${Math.round(w.hum)}%`);
+
   startSplashWxCanvasV103_(st.key);
   box.innerHTML = `
     <div class="swx-top-row">
       <span class="swx-loc-pill">📍 파주시 파평면 · 태림에프웰</span>
-      <button type="button" class="swx-demo-btn tap tap-light" onclick="event.stopPropagation(); cycleAdmSplashWxDemo_();">${demoKey ? '✨ 다음 효과' : '✨ 효과 12종'}</button>
+      <a class="swx-naver-btn tap tap-light" href="${naverUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation();">
+        <span class="swx-naver-n">N</span><span>네이버 날씨 ↗</span>
+      </a>
     </div>
     <div class="swx-main">
       <div class="swx-ic">${getWeatherSvgV103_(st.key)}</div>
@@ -29331,6 +29492,7 @@ function renderAdmSplashWeatherHero_() {
     </div>
     <div class="swx-tip-line">${esc(st.tip)}</div>
   `;
+  if (typeof syncAmbientWeatherFx_ === 'function') syncAmbientWeatherFx_();
 }
 
 function buildAdmSplashWeatherHtml_() { return ''; }
@@ -29340,25 +29502,38 @@ function renderAdmHelperWeatherSlot_() {
   if (!slot) return;
   if (!_admWeather) { slot.innerHTML = `<span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">🌤️ 날씨 불러오는 중...</span>`; return; }
   const st = classifyAdmWeather_(_admWeather.code, _admWeather.temp);
+  const t1 = typeof fmtWxTemp1_ === 'function' ? fmtWxTemp1_(_admWeather.temp) : (Math.round(_admWeather.temp * 10) / 10).toFixed(1);
+  const naverUrl = window.NAVER_WX_URL_V109 || 'https://m.search.naver.com/search.naver?query=%ED%8C%8C%EC%A3%BC%EC%8B%9C+%ED%8C%8C%ED%8F%89%EB%A9%B4+%EB%82%A0%EC%94%A8';
   slot.innerHTML = `
     <div style="width:38px;height:38px;flex-shrink:0;">${getAdmWeatherSvgV102_(st.key)}</div>
-    <div style="min-width:0;">
-      <div style="font-size:14.5px;font-weight:900;color:var(--ink);">${Math.round(_admWeather.temp)}°C · <span style="color:var(--primary);">${esc(st.label)}</span></div>
+    <div style="min-width:0; flex:1;">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span style="font-size:14.5px;font-weight:900;color:var(--ink);">${t1}°C · <span style="color:var(--primary);">${esc(st.label)}</span></span>
+        <a class="hlp-naver-mini" href="${naverUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation();">N 네이버 ↗</a>
+      </div>
       <div style="font-size:11.5px;font-weight:700;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(st.tip)}</div>
     </div>
   `;
 }
 
 async function fetchAdmFactoryWeather_(force) {
-  if (!force && _admWeather && (Date.now() - Number(_admWeather.ts || 0) < 30 * 60000)) {
+  if (!force && _admWeather && (Date.now() - Number(_admWeather.ts || 0) < 15 * 60000)) {
     renderAdmHelperWeatherSlot_();
+    if (typeof syncAmbientWeatherFx_ === 'function') syncAmbientWeatherFx_();
     return;
   }
   const pos = getFactoryPosV102_();
   try {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lng}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1`;
-    const res = await fetch(url);
-    const js = await res.json();
+    const base = `https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lng}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1`;
+    let js = null;
+    try {
+      const r1 = await fetch(base + '&models=kma_seamless');
+      if (r1.ok) js = await r1.json();
+    } catch (e1) {}
+    if (!js || !js.current || typeof js.current.temperature_2m !== 'number') {
+      const r2 = await fetch(base);
+      if (r2.ok) js = await r2.json();
+    }
     if (js && js.current && typeof js.current.temperature_2m === 'number') {
       const c = js.current, d = js.daily || {};
       _admWeather = {
@@ -29376,6 +29551,7 @@ async function fetchAdmFactoryWeather_(force) {
       try { localStorage.setItem(KEY_WEATHER_CACHE_ADM, JSON.stringify(_admWeather)); } catch (e) {}
       renderAdmSplashWeatherHero_();
       renderAdmHelperWeatherSlot_();
+      if (typeof syncAmbientWeatherFx_ === 'function') syncAmbientWeatherFx_();
       if (force) showToast('파주시 파평면(태림에프웰) 최신 날씨로 갱신되었습니다.');
     }
   } catch (e) {}
@@ -29404,9 +29580,11 @@ function renderAdmHelperDynamic_() {
   if (sw) {
     const isDark = document.body.classList.contains('dark-mode');
     const isMob = document.body.classList.contains('adm-layout-mobile');
+    const wxFxOn = typeof isWeatherFxEnabled_ === 'function' ? isWeatherFxEnabled_() : true;
     sw.innerHTML = `
-      <button type="button" class="hlp-sw-btn tap ${isDark ? 'on' : ''}" onclick="toggleDarkMode(); renderAdmHelperDynamic_();"><span>${isDark ? '☀️' : '🌙'}</span><span>${isDark ? '라이트 모드' : '다크 모드'}</span></button>
-      <button type="button" class="hlp-sw-btn tap" onclick="toggleAdmViewMode(); renderAdmHelperDynamic_();"><span>${isMob ? '💻' : '📱'}</span><span>${isMob ? 'PC버전 전환' : '모바일버전 전환'}</span></button>
+      <button type="button" class="hlp-sw-btn tap ${isDark ? 'on' : ''}" onclick="toggleDarkMode(); renderAdmHelperDynamic_();"><span>${isDark ? '☀️' : '🌙'}</span><span>${isDark ? '라이트' : '다크'}</span></button>
+      <button type="button" class="hlp-sw-btn tap" onclick="toggleAdmViewMode(); renderAdmHelperDynamic_();"><span>${isMob ? '💻' : '📱'}</span><span>${isMob ? 'PC보기' : '모바일'}</span></button>
+      <button type="button" class="hlp-sw-btn tap ${wxFxOn ? 'on' : ''}" onclick="toggleWeatherFx_();"><span>${wxFxOn ? '🌦️' : '🚫'}</span><span>${wxFxOn ? '날씨효과 ON' : '날씨효과 OFF'}</span></button>
     `;
   }
 }
@@ -31574,4 +31752,490 @@ function copyAttFixExcelPart_(part) {
   }
 })();
 </script>
-<!-- taerim-hr-export-v10.8-bundle-b-admin-ux-overhaul -->
+
+<script id="taerim-v109-weather-fx-script">
+(function() {
+  const KEY_WX_FX_ON = 'taerim_hr_v109_wx_fx';
+  const NAVER_WX_URL = 'https://m.search.naver.com/search.naver?query=%ED%8C%8C%EC%A3%BC%EC%8B%9C+%ED%8C%8C%ED%8F%89%EB%A9%B4+%EB%82%A0%EC%94%A8';
+  let _ambRaf = null;
+  let _ambMode = '';
+  let _ambResizeBound = false;
+  let _capTimer = null;
+
+  window.NAVER_WX_URL_V109 = NAVER_WX_URL;
+
+  window.fmtWxTemp1_ = function(v) {
+    const n = Math.round(Number(v || 0) * 10) / 10;
+    return (Object.is(n, -0) ? 0 : n).toFixed(1);
+  };
+
+  window.getNaverWxBtnLabel_ = function(lang) {
+    const map = {
+      ko: '네이버 날씨',
+      en: 'Naver Weather',
+      vi: 'Thời tiết Naver',
+      th: 'อากาศ Naver',
+      ru: 'Погода Naver',
+      kk: 'Naver ауа райы',
+      ne: 'Naver मौसम',
+      my: 'Naver ရာသီဥတု'
+    };
+    return map[lang || 'ko'] || '네이버 날씨';
+  };
+
+  window.getWxFxToggleLabel_ = function(lang) {
+    const map = {
+      ko: '날씨효과',
+      en: 'Weather FX',
+      vi: 'Hiệu ứng',
+      th: 'เอฟเฟกต์',
+      ru: 'Погода FX',
+      kk: 'Ауа FX',
+      ne: 'मौसम FX',
+      my: 'ရာသီ FX'
+    };
+    return map[lang || 'ko'] || '날씨효과';
+  };
+
+  window.isWeatherFxEnabled_ = function() {
+    try { return localStorage.getItem(KEY_WX_FX_ON) !== '0'; } catch (e) { return true; }
+  };
+
+  window.toggleWeatherFx_ = function() {
+    const next = !window.isWeatherFxEnabled_();
+    try { localStorage.setItem(KEY_WX_FX_ON, next ? '1' : '0'); } catch (e) {}
+    window.syncAmbientWeatherFx_();
+    if (typeof renderHelperHubDynamic_ === 'function') renderHelperHubDynamic_();
+    if (typeof renderAdmHelperDynamic_ === 'function') renderAdmHelperDynamic_();
+    if (typeof showToast === 'function') {
+      const isKo = (typeof app === 'undefined' || !app.lang || app.lang === 'ko');
+      showToast(next
+        ? (isKo ? '🌦️ 날씨 배경·블록 효과를 켰습니다.' : '🌦️ Weather effects ON')
+        : (isKo ? '🌦️ 날씨 배경·블록 효과를 껐습니다.' : '🌦️ Weather effects OFF'));
+    }
+  };
+
+  function getActiveWeatherObj_() {
+    if (typeof _v10Weather !== 'undefined' && _v10Weather) return _v10Weather;
+    if (typeof _admWeather !== 'undefined' && _admWeather) return _admWeather;
+    return null;
+  }
+
+  window.getAmbientWxMode_ = function(wObj) {
+    if (!wObj || typeof wObj.temp !== 'number') return '';
+    const c = Number(wObj.code || 0);
+    const t = Number(wObj.temp);
+    if ([71, 73, 75, 77, 85, 86].includes(c)) return 'snow';
+    if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(c)) return 'rain';
+    if (t <= -5) return 'cold';
+    if (t >= 30) return 'hot';
+    return '';
+  };
+
+  function ensureAmbientDom_() {
+    let cv = document.getElementById('ambient-wx-canvas');
+    if (!cv) {
+      cv = document.createElement('canvas');
+      cv.id = 'ambient-wx-canvas';
+      cv.className = 'amb-wx-canvas';
+      cv.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(cv);
+    }
+    let vg = document.getElementById('ambient-wx-vignette');
+    if (!vg) {
+      vg = document.createElement('div');
+      vg.id = 'ambient-wx-vignette';
+      vg.className = 'amb-wx-vignette';
+      vg.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(vg);
+    }
+    return cv;
+  }
+
+  const CAP_SELECTORS = '.ov-spot-card, .kpi-card, .ld-todo3-card, .ov-alerts-hub, .gate-card, #splash-weather-hero, .splash-bubble';
+  window.syncWxBlockCaps_ = function() {
+    if (!_ambMode) return;
+    document.querySelectorAll(CAP_SELECTORS).forEach(el => {
+      if (!el || el.querySelector(':scope > .wx-cap')) return;
+      el.classList.add('wx-cap-host');
+      const sp = document.createElement('span');
+      sp.className = 'wx-cap';
+      sp.setAttribute('aria-hidden', 'true');
+      el.insertBefore(sp, el.firstChild);
+    });
+  };
+
+  function stopAmbientCanvas_() {
+    if (_ambRaf) { cancelAnimationFrame(_ambRaf); _ambRaf = null; }
+    const cv = document.getElementById('ambient-wx-canvas');
+    if (cv) {
+      const ctx = cv.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
+    }
+  }
+
+  function startAmbientCanvas_(mode) {
+    stopAmbientCanvas_();
+    if (!mode) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = ensureAmbientDom_();
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+
+    let W = 0, H = 0, dpr = 1;
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth || 390;
+      H = window.innerHeight || 800;
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    if (!_ambResizeBound) {
+      _ambResizeBound = true;
+      window.addEventListener('resize', () => { if (_ambMode) resize(); }, { passive: true });
+    }
+
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const isMob = W <= 768;
+    const items = [];
+    const splashes = [];
+
+    if (mode === 'snow') {
+      const cnt = isMob ? 24 : 38;
+      for (let i = 0; i < cnt; i++) {
+        const big = i % 5 === 0;
+        items.push({
+          x: rand(0, W), y: rand(-H, H),
+          r: big ? rand(3.0, 4.6) : rand(1.4, 2.8),
+          vy: big ? rand(0.65, 1.15) : rand(0.4, 0.9),
+          vx: rand(-0.22, 0.22),
+          ph: rand(0, 6.28),
+          op: big ? rand(0.55, 0.85) : rand(0.45, 0.78)
+        });
+      }
+    } else if (mode === 'rain') {
+      const cnt = isMob ? 28 : 44;
+      for (let i = 0; i < cnt; i++) {
+        items.push({
+          x: rand(-40, W + 40), y: rand(-H, H),
+          len: rand(11, 20),
+          vx: rand(-1.9, -1.1),
+          vy: rand(8.5, 13.0),
+          op: rand(0.16, 0.34)
+        });
+      }
+    } else if (mode === 'cold') {
+      const cnt = isMob ? 18 : 28;
+      for (let i = 0; i < cnt; i++) {
+        items.push({
+          x: rand(0, W), y: rand(0, H),
+          r: rand(1.5, 3.2),
+          vx: rand(-0.2, 0.2),
+          vy: rand(0.12, 0.42),
+          ph: rand(0, 6.28),
+          op: rand(0.28, 0.62)
+        });
+      }
+    } else if (mode === 'hot') {
+      const cnt = isMob ? 14 : 22;
+      for (let i = 0; i < cnt; i++) {
+        items.push({
+          x: rand(0, W), y: rand(0, H),
+          r: rand(5, 16),
+          vx: rand(-0.14, 0.14),
+          vy: rand(-0.35, -0.12),
+          ph: rand(0, 6.28),
+          op: rand(0.06, 0.16)
+        });
+      }
+    }
+
+    let t = 0;
+    const draw = () => {
+      if (_ambMode !== mode) { _ambRaf = null; return; }
+      _ambRaf = requestAnimationFrame(draw);
+      if (document.hidden) return;
+      const sp = document.getElementById('app-splash');
+      if (sp && sp.style.display !== 'none' && !sp.classList.contains('hide')) {
+        ctx.clearRect(0, 0, W, H);
+        return;
+      }
+      t += 0.018;
+      ctx.clearRect(0, 0, W, H);
+      const isDark = document.body.classList.contains('dark-mode');
+
+      if (mode === 'snow') {
+        items.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(t + p.ph) * 0.42;
+          if (p.y > H + 10) { p.y = -10; p.x = rand(0, W); }
+          if (p.x < -12) p.x = W + 12;
+          if (p.x > W + 12) p.x = -12;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${p.op})`;
+          ctx.shadowColor = isDark ? 'rgba(186,230,253,0.75)' : 'rgba(56,189,248,0.55)';
+          ctx.shadowBlur = 4;
+          ctx.fill();
+        });
+        ctx.shadowBlur = 0;
+      } else if (mode === 'rain') {
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 1.15;
+        items.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y > H + 20) {
+            if (Math.random() < 0.25 && splashes.length < 10) {
+              splashes.push({ x: p.x, y: rand(H * 0.25, H * 0.92), r: 1, maxR: rand(5, 9), op: 0.34 });
+            }
+            p.y = -20; p.x = rand(-20, W + 50);
+          }
+          ctx.strokeStyle = isDark ? `rgba(125,211,252,${p.op})` : `rgba(2,132,199,${p.op})`;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x + p.vx * 1.4, p.y + p.len);
+          ctx.stroke();
+        });
+        for (let i = splashes.length - 1; i >= 0; i--) {
+          const s = splashes[i];
+          s.r += 0.35;
+          s.op *= 0.92;
+          if (s.r >= s.maxR || s.op < 0.03) { splashes.splice(i, 1); continue; }
+          ctx.strokeStyle = isDark ? `rgba(186,230,253,${s.op})` : `rgba(14,165,233,${s.op})`;
+          ctx.beginPath();
+          ctx.ellipse(s.x, s.y, s.r, s.r * 0.38, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else if (mode === 'cold') {
+        items.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(t * 0.8 + p.ph) * 0.18;
+          if (p.y > H + 8) { p.y = -8; p.x = rand(0, W); }
+          const tw = 0.55 + 0.45 * Math.sin(t * 2.4 + p.ph);
+          const op = p.op * tw;
+          ctx.strokeStyle = isDark ? `rgba(186,230,253,${op})` : `rgba(14,165,233,${op * 0.78})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(p.x - p.r, p.y); ctx.lineTo(p.x + p.r, p.y);
+          ctx.moveTo(p.x, p.y - p.r); ctx.lineTo(p.x, p.y + p.r);
+          ctx.stroke();
+        });
+      } else if (mode === 'hot') {
+        items.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(t * 0.7 + p.ph) * 0.25;
+          if (p.y < -20) { p.y = H + 20; p.x = rand(0, W); }
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+          g.addColorStop(0, `rgba(251,146,60,${p.op})`);
+          g.addColorStop(1, 'rgba(251,146,60,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    };
+    _ambRaf = requestAnimationFrame(draw);
+  }
+
+  window.syncAmbientWeatherFx_ = function() {
+    const enabled = window.isWeatherFxEnabled_();
+    const wObj = getActiveWeatherObj_();
+    const nextMode = enabled ? window.getAmbientWxMode_(wObj) : '';
+    ['amb-wx-snow', 'amb-wx-rain', 'amb-wx-cold', 'amb-wx-hot'].forEach(c => document.body.classList.remove(c));
+    if (nextMode) {
+      document.body.classList.add('amb-wx-' + nextMode);
+    }
+    if (nextMode !== _ambMode) {
+      _ambMode = nextMode;
+      if (nextMode) startAmbientCanvas_(nextMode);
+      else stopAmbientCanvas_();
+    }
+    if (nextMode) window.syncWxBlockCaps_();
+  };
+
+  // Observe dynamic card renders lightly to apply block caps when weather FX is active
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => window.syncAmbientWeatherFx_(), 220);
+    if (typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver(() => {
+        if (!_ambMode) return;
+        clearTimeout(_capTimer);
+        _capTimer = setTimeout(() => window.syncWxBlockCaps_(), 140);
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  });
+})();
+</script>
+
+
+<script id="taerim-v1010-chars-engine">
+(function() {
+  const CHAR_ROT_KEY = 'taerim_hr_v1010_char_rot_adm';
+  // Weighted rotation: Manager 50pct -> Staff A 25pct -> Manager 50pct -> Staff B 25pct
+  const CHAR_ROTATION = ['manager', 'staff_a', 'manager', 'staff_b'];
+  let _pickedPersonaV1010 = null;
+
+  function pickPersonaOnce_() {
+    if (_pickedPersonaV1010) return _pickedPersonaV1010;
+    let idx = 0;
+    try {
+      idx = Number(localStorage.getItem(CHAR_ROT_KEY) || 0) % CHAR_ROTATION.length;
+      localStorage.setItem(CHAR_ROT_KEY, String((idx + 1) % CHAR_ROTATION.length));
+    } catch (e) {
+      idx = Math.floor(Math.random() * CHAR_ROTATION.length);
+    }
+    _pickedPersonaV1010 = CHAR_ROTATION[idx] || 'manager';
+    return _pickedPersonaV1010;
+  }
+
+  function isLoggedInUserBirthdayToday_() {
+    try {
+      if (typeof app === 'undefined' || !app.user) return false;
+      if (typeof getBirthdayCelebrants_ === 'function') {
+        const res = getBirthdayCelebrants_();
+        if (res && Array.isArray(res.matches)) {
+          return res.matches.some(m => m && m.name === app.user);
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function findHolidayDate_(keyword) {
+    try {
+      const yr = new Date().getFullYear();
+      const custom = (typeof app !== 'undefined' && app.data && app.data.config && app.data.config.holidays) || {};
+      const base = (typeof DEFAULT_KR_HOLIDAYS !== 'undefined') ? DEFAULT_KR_HOLIDAYS : {};
+      const merged = Object.assign({}, base, custom);
+      const exactKey = Object.keys(merged).find(d => d.startsWith(yr + '-') && String(merged[d] || '').trim() === keyword);
+      if (exactKey) return exactKey;
+      const fuzzyKey = Object.keys(merged).find(d => d.startsWith(yr + '-') && String(merged[d] || '').includes(keyword));
+      if (fuzzyKey) return fuzzyKey;
+    } catch (e) {}
+    return '';
+  }
+
+  function isWithinDays_(today, isoDate, daysBefore, daysAfter) {
+    if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return false;
+    const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+    const parts = isoDate.split('-').map(Number);
+    const t1 = new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+    const diff = Math.round((t0 - t1) / 86400000);
+    return diff >= -daysBefore && diff <= daysAfter;
+  }
+
+  function getActiveWeatherObj_() {
+    if (typeof _v10Weather !== 'undefined' && _v10Weather) return _v10Weather;
+    if (typeof _admWeather !== 'undefined' && _admWeather) return _admWeather;
+    return null;
+  }
+
+  window.getSplashCharThemeV1010_ = function() {
+    // Priority 1: Employee own birthday
+    if (isLoggedInUserBirthdayToday_()) return 'birthday';
+
+    // Priority 2: Seasonal and Holiday weeks
+    const now = new Date();
+    const m = now.getMonth() + 1;
+    const d = now.getDate();
+
+    // New Year Sinjeong: Jan 1 ~ Jan 10
+    if (m === 1 && d >= 1 && d <= 10) return 'newyear';
+
+    // Lunar New Year Seollal week: D-4 ~ D+2
+    const seollalIso = findHolidayDate_('설날');
+    if (seollalIso && isWithinDays_(now, seollalIso, 4, 2)) return 'seollal';
+
+    // Chuseok week: D-4 ~ D+2
+    const chuseokIso = findHolidayDate_('추석');
+    if (chuseokIso && isWithinDays_(now, chuseokIso, 4, 2)) return 'chuseok';
+
+    // May Family Month & Labor Day: May 1 ~ May 5
+    if (m === 5 && d >= 1 && d <= 5) return 'family';
+
+    // Christmas week: Dec 18 ~ Dec 26
+    if (m === 12 && d >= 18 && d <= 26) return 'christmas';
+
+    // Priority 3: Live Papyeong-myeon weather
+    const w = getActiveWeatherObj_();
+    if (w && typeof w.temp === 'number') {
+      const c = Number(w.code || 0);
+      const t = Number(w.temp);
+      if ([71, 73, 75, 77, 85, 86].includes(c)) return 'snow';
+      if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(c)) return 'rain';
+      if (t <= 0) return 'cold';
+      if (t >= 28) return 'hot';
+    }
+    return 'default';
+  };
+
+  function getBuiltinFallbackForPersona_(persona) {
+    if (typeof HR_SPLASH_CHAR_IMGS === 'undefined' || !HR_SPLASH_CHAR_IMGS.length) return '';
+    if (persona === 'staff_a') return HR_SPLASH_CHAR_IMGS[0] || HR_SPLASH_CHAR_IMGS[1];
+    if (persona === 'staff_b' && typeof HR_INNER_CHARS !== 'undefined' && HR_INNER_CHARS.meal) return HR_INNER_CHARS.meal;
+    return HR_SPLASH_CHAR_IMGS[1] || HR_SPLASH_CHAR_IMGS[0];
+  }
+
+  window.applySmartSplashCharV1010_ = function() {
+    const img = document.getElementById('splash-char-img');
+    if (!img) return;
+    const persona = pickPersonaOnce_();
+    const theme = window.getSplashCharThemeV1010_();
+    const builtin = getBuiltinFallbackForPersona_(persona);
+
+    if (theme === 'default') {
+      img.onerror = null;
+      if (builtin) img.src = builtin;
+      return;
+    }
+
+    const chain = [];
+    chain.push(`chars/${persona}/${theme}.webp`);
+    if (persona !== 'manager') chain.push(`chars/manager/${theme}.webp`);
+    if (builtin) chain.push(builtin);
+
+    const sigKey = persona + ':' + theme;
+    if (img.dataset.v1010Sig === sigKey) return;
+    img.dataset.v1010Sig = sigKey;
+
+    let step = 0;
+    const tryNext = () => {
+      if (step >= chain.length) { img.onerror = null; return; }
+      const url = chain[step++];
+      img.onerror = () => tryNext();
+      img.src = url;
+    };
+    tryNext();
+  };
+
+  const _origInit = window.initAdmSplashCharacter_;
+  if (typeof _origInit === 'function') {
+    window.initAdmSplashCharacter_ = function() {
+      const r = _origInit.apply(this, arguments);
+      window.applySmartSplashCharV1010_();
+      return r;
+    };
+  }
+  const _origWxHero = window.renderAdmSplashWeatherHero_;
+  if (typeof _origWxHero === 'function') {
+    window.renderAdmSplashWeatherHero_ = function() {
+      const r = _origWxHero.apply(this, arguments);
+      window.applySmartSplashCharV1010_();
+      return r;
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => window.applySmartSplashCharV1010_());
+  } else {
+    window.applySmartSplashCharV1010_();
+  }
+})();
+</script>
+
+<!-- taerim-hr-export-v10.10-chars-smart-rotation -->
