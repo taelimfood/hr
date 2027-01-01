@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 관리자 콘솔 v10.10.1 (GitHub chars/ Smart Rotation + NewYear/Holiday/Weather Auto Mascot) -->
+<!-- 태림인사총무HR 관리자 콘솔 v10.12.0 (Stage 1: 대시보드 브리핑 52시간 해법·시뮬레이션 대개편 + 26년 접속통계) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -3961,6 +3961,99 @@
   }
   body.dark-mode .db-pick-item { background: #111A2E; border-color: #2A3B58; }
   body.dark-mode .db-pick-item.checked { background: rgba(56, 189, 248, 0.16); border-color: #38BDF8; }
+
+  /* ==================== v10.12.0: 52H SOLUTION BRIEFING & WHAT-IF SIMULATOR ==================== */
+  .db-scope-seg.db-scope-4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) { .db-scope-seg.db-scope-4 { grid-template-columns: repeat(2, 1fr); } }
+  body.adm-layout-mobile .db-scope-seg.db-scope-4 { grid-template-columns: repeat(2, 1fr) !important; }
+  body.adm-force-pc .db-scope-seg.db-scope-4 { grid-template-columns: repeat(4, 1fr) !important; }
+
+  .db-sim-box {
+    border: 1.5px solid #93C5FD;
+    border-radius: 14px;
+    background: linear-gradient(155deg, #F0F9FF 0%, #F8FAFC 100%);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .db-sim-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 9px;
+  }
+  .db-sim-title { font-size: 13px; font-weight: 900; color: #0369A1; display: flex; align-items: center; gap: 6px; }
+  .db-sim-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 10px;
+  }
+  @media (max-width: 780px) { .db-sim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  body.adm-layout-mobile .db-sim-grid { grid-template-columns: 1fr !important; }
+  body.adm-force-pc .db-sim-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .db-sim-cell {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; justify-content: center;
+  }
+  .db-sim-cell label.sim-lbl { font-size: 11px; font-weight: 800; color: var(--ink-3); }
+  .db-sim-chk-row {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--ink); cursor: pointer;
+  }
+  .db-sim-chk-row input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+  .db-sim-stepper {
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .db-sim-stepper button {
+    width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line-strong);
+    background: var(--surface-sub); color: var(--ink); font-weight: 900; cursor: pointer;
+  }
+  .db-sim-stepper input {
+    width: 52px !important; text-align: center; padding: 4px 6px !important; font-size: 13px !important; font-weight: 900 !important;
+  }
+  .db-sim-wf {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding: 8px 11px; border-radius: 10px; background: var(--surface); border: 1px dashed #60A5FA;
+    font-size: 12px; font-weight: 700; color: var(--ink-2);
+  }
+  .db-wf-step {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 8px; background: var(--surface-sub); border: 1px solid var(--line);
+  }
+  .db-wf-step.base { background: #FEF2F2; border-color: #FECACA; color: #B91C1C; }
+  .db-wf-step.final { background: #ECFDF5; border-color: #6EE7B7; color: #047857; font-weight: 900; }
+  .db-wf-arrow { color: #94A3B8; font-weight: 900; }
+
+  /* A4 Sheet Solution Components (Preview + Print) */
+  .db-a4-wf-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px;
+  }
+  .db-a4-wf-card {
+    border: 1px solid #CBD5E1; border-radius: 7px; padding: 7px 6px; text-align: center; background: #F8FAFC;
+  }
+  .db-a4-wf-card.is-base { border-color: #FCA5A5; background: #FEF2F2; }
+  .db-a4-wf-card.is-final { border: 1.5px solid #0A8754; background: #ECFDF5; }
+  .db-a4-wf-t { font-size: 9.5px; font-weight: 800; color: #475569; }
+  .db-a4-wf-v { font-size: 15px; font-weight: 900; color: #0F172A; margin: 2px 0; }
+  .db-a4-wf-s { font-size: 9.5px; font-weight: 700; color: #64748B; }
+  .db-diag-pill {
+    display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 9.5px; font-weight: 900; white-space: nowrap;
+  }
+  .db-diag-pill.t-a { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+  .db-diag-pill.t-b { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+  .db-diag-pill.t-c { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+  .db-diag-pill.t-ok { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+  .db-a4-two-col {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;
+  }
+  .db-a4-law-box {
+    border: 1.5px solid #334155; border-radius: 7px; padding: 9px 11px; background: #F8FAFC;
+    font-size: 10.5px; line-height: 1.52; color: #1E293B; margin-top: 8px;
+  }
+  .db-a4-page2 {
+    margin-top: 16px; padding-top: 14px; border-top: 2px dashed #94A3B8;
+  }
+  body.dark-mode .db-sim-box { background: linear-gradient(155deg, #132544 0%, #111A2E 100%); border-color: #38BDF8; }
+  body.dark-mode .db-sim-title { color: #7DD3FC; }
+  body.dark-mode .db-sim-cell { background: #17233B; border-color: #2A3B58; }
+  body.dark-mode .db-sim-wf { background: #0F172A; border-color: #38BDF8; }
+  body.dark-mode .db-wf-step { background: #17233B; border-color: #2A3B58; color: #E2E8F0; }
+  body.dark-mode .db-wf-step.base { background: rgba(239,68,68,0.2); border-color: #F87171; color: #FCA5A5; }
+  body.dark-mode .db-wf-step.final { background: rgba(16,185,129,0.2); border-color: #34D399; color: #6EE7B7; }
 
 </style>
 
@@ -8000,8 +8093,11 @@
                 <button type="button" class="btn btn-outline btn-xs tap" onclick="copyDashOtSummary_()" title="현재 순위 카톡·문자 요약 복사">
                   <i data-lucide="copy"></i><span>요약 복사</span>
                 </button>
-                <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openDashBriefingModal('OT')" title="주 52시간 순위표 · 통합 브리핑 출력">
-                  <i data-lucide="printer"></i><span>출력</span>
+                <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openDashBriefingModal('SOLUTION')" title="부서별 초과 vs 여유 매트릭스 · 해법 시뮬레이션 브리핑 출력">
+                  <i data-lucide="sparkles"></i><span>해법 브리핑</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-xs tap" onclick="openDashBriefingModal('OT')" title="주 52시간 순위표만 출력">
+                  <i data-lucide="printer"></i><span>순위표</span>
                 </button>
                 <button type="button" class="btn btn-soft btn-xs tap" onclick="openPanel('panel-overtime')">리스트 관리</button>
               </div>
@@ -10332,24 +10428,28 @@
   </div>
 </div>
 
-<!-- 13-D. Executive Dashboard Briefing Print & Customization Modal (v9.1) -->
+<!-- 13-D. Executive Dashboard Briefing Print & 52h Solution Simulator Modal (v10.12.0) -->
 <div class="modal-mask" id="modal-dash-briefing" onclick="if(event.target===this) closeModal('modal-dash-briefing')">
-  <div class="modal-box" style="max-width:900px; width:100%;">
+  <div class="modal-box" style="max-width:960px; width:100%;">
     <div class="modal-head" style="margin-bottom:10px;">
       <div class="modal-title" style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
         <i data-lucide="printer" style="width:18px;height:18px;color:var(--primary);"></i>
-        <span id="db-modal-title">공정별 · 주 52시간 보고용 브리핑 출력</span>
+        <span id="db-modal-title">공정별 · 주 52시간 해법 브리핑 출력</span>
+        <span class="badge b-blue">시뮬레이션 · 자동처방</span>
       </div>
       <button type="button" class="modal-x tap" onclick="closeModal('modal-dash-briefing')"><i data-lucide="x"></i></button>
     </div>
 
-    <!-- 1. Scope 3-Way Toggle -->
-    <div class="db-scope-seg" id="db-scope-seg">
-      <button type="button" class="db-scope-btn active" data-sc="BOTH" onclick="setDbScope_('BOTH')">
-        <i data-lucide="layout-panel-top" style="width:14px;height:14px;"></i><span>통합 1장 브리핑 (공정+52h)</span>
+    <!-- 1. Scope 4-Way Toggle -->
+    <div class="db-scope-seg db-scope-4" id="db-scope-seg">
+      <button type="button" class="db-scope-btn active" data-sc="SOLUTION" onclick="setDbScope_('SOLUTION')">
+        <i data-lucide="sparkles" style="width:14px;height:14px;"></i><span>52h 해법 · 처방 브리핑</span>
+      </button>
+      <button type="button" class="db-scope-btn" data-sc="BOTH" onclick="setDbScope_('BOTH')">
+        <i data-lucide="layout-panel-top" style="width:14px;height:14px;"></i><span>통합 브리핑 (공정+52h+해법)</span>
       </button>
       <button type="button" class="db-scope-btn" data-sc="ATT" onclick="setDbScope_('ATT')">
-        <i data-lucide="factory" style="width:14px;height:14px;"></i><span>공정별 출퇴근 현황만</span>
+        <i data-lucide="factory" style="width:14px;height:14px;"></i><span>공정별 출퇴근만</span>
       </button>
       <button type="button" class="db-scope-btn" data-sc="OT" onclick="setDbScope_('OT')">
         <i data-lucide="trophy" style="width:14px;height:14px;"></i><span>주 52시간 순위표만</span>
@@ -10396,13 +10496,59 @@
       </div>
     </div>
 
+    <!-- 2-B. What-If 52h Solution Simulator (Visible in SOLUTION & BOTH) -->
+    <div class="db-sim-box db-sol-only" id="db-sim-box">
+      <div class="db-sim-head">
+        <div class="db-sim-title"><i data-lucide="sliders-horizontal" style="width:15px;height:15px;"></i><span>주 52시간 초과 감축 What-If 시뮬레이터 (조작 즉시 보고서 반영)</span></div>
+        <label class="db-sim-chk-row" style="font-size:12px;">
+          <input type="checkbox" id="db-sim-page2" checked onchange="onDbSimChange_()">
+          <span>2페이지 포함 (수요일 컷오프 매칭 · 법령/지원금)</span>
+        </label>
+      </div>
+      <div class="db-sim-grid">
+        <div class="db-sim-cell">
+          <label class="sim-lbl">① 팀 내 여유 분산 상한</label>
+          <select id="db-sim-cap" onchange="onDbSimChange_()" style="padding:5px 8px; font-size:12.5px; font-weight:800;">
+            <option value="0">미적용 (분산 안함)</option>
+            <option value="48">48h까지 분산 (안전)</option>
+            <option value="50" selected>50h까지 분산 (권장)</option>
+            <option value="52">52h까지 분산 (최대)</option>
+          </select>
+        </div>
+        <div class="db-sim-cell">
+          <label class="sim-lbl">② 공정 간 교차지원</label>
+          <label class="db-sim-chk-row">
+            <input type="checkbox" id="db-sim-cross" checked onchange="onDbSimChange_()">
+            <span>여유부서 50% 교차투입</span>
+          </label>
+        </div>
+        <div class="db-sim-cell">
+          <label class="sim-lbl">③ 탄력적 근로시간제</label>
+          <label class="db-sim-chk-row">
+            <input type="checkbox" id="db-sim-elastic" checked onchange="onDbSimChange_()">
+            <span>월평균 ≤52h 평준화</span>
+          </label>
+        </div>
+        <div class="db-sim-cell">
+          <label class="sim-lbl">④ 촉탁 · 피크 단시간 투입 (주44h)</label>
+          <div class="db-sim-stepper">
+            <button type="button" onclick="stepDbSimStaff_(-1)">−</button>
+            <input type="number" id="db-sim-staff" min="0" max="20" value="0" onchange="onDbSimChange_()">
+            <button type="button" onclick="stepDbSimStaff_(1)">+</button>
+            <span style="font-size:11.5px; font-weight:700; color:var(--ink-3);">명</span>
+          </div>
+        </div>
+      </div>
+      <div class="db-sim-wf" id="db-sim-wf-bar">시뮬레이션 계산 중...</div>
+    </div>
+
     <!-- 3. Options & Memo -->
     <div class="db-opt-row">
       <label class="db-ot-only" style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--ink-2); cursor:pointer;">
         <input type="checkbox" id="db-show-guide" checked onchange="renderDashBriefingPreview_()" style="width:15px;height:15px;accent-color:var(--primary);">
         <span>안내여부 열 표시</span>
       </label>
-      <input type="text" id="db-memo" placeholder="보고 메모 (선택 입력 — 예: 원료1·2반 물량 집중으로 주말 특근 조정 예정)" oninput="renderDashBriefingPreview_()">
+      <input type="text" id="db-memo" placeholder="보고 메모 (선택 입력 — 예: 냉동반 여유인원 레토르트 교차지원 · 원료반 특별연장근로 인가 검토)" oninput="renderDashBriefingPreview_()">
     </div>
 
     <!-- 4. Individual Employee Checkbox Exclusion / Selection Panel -->
@@ -10422,7 +10568,7 @@
     </div>
 
     <!-- 5. Real-time A4 Preview -->
-    <div class="doc-pv-scroll" id="db-preview-scroll" style="max-height:46vh;">
+    <div class="doc-pv-scroll" id="db-preview-scroll" style="max-height:44vh;">
       <div id="db-preview-body"></div>
     </div>
 
@@ -10438,9 +10584,6 @@
     </div>
   </div>
 </div>
-
-
-
 
 <!-- 14. Birthday Celebration Popup Modal (v5.2: Post-Holiday First Workday Carryover) -->
 <div class="bday-mask" id="modal-bday" onclick="if(event.target===this) closeBirthdayPopup(false)">
@@ -26414,7 +26557,12 @@ const _dbState = {
   minFilter: 'NONE',
   selectedNames: new Set(),
   pickerFolded: false,
-  lastCandidates: []
+  lastCandidates: [],
+  simTargetCap: 50,
+  simUseCross: true,
+  simUseElastic: true,
+  simExtraStaff: 0,
+  simShowPage2: true
 };
 
 function onOvOtCtrlChange_() {
@@ -26482,6 +26630,286 @@ function _otSortLabel_(mode) {
   return mode === 'WK_OT' ? '주간 연장시간순' : (mode === 'MO_OT' ? '월 누적 연장순' : '주간 총근로시간순');
 }
 
+// ==================== v10.12.0: 52H SOLUTION & WHAT-IF SIMULATION ENGINE ====================
+function computeOtSolutionAnalytics_(an, simOpts) {
+  const so = simOpts || {};
+  const targetCap = Number(so.targetCap !== undefined ? so.targetCap : 50);
+  const useCross = so.useCross !== undefined ? Boolean(so.useCross) : true;
+  const useElastic = so.useElastic !== undefined ? Boolean(so.useElastic) : true;
+  const extraStaff = Math.max(0, Number(so.extraStaff || 0));
+  const staffHrs = 44;
+
+  const ym = `${an.yr}-${String(an.mo).padStart(2, '0')}`;
+  const records = getAdminRecordsForYm(ym) || {};
+  const firstDowMon = (new Date(an.yr, an.mo - 1, 1).getDay() + 6) % 7;
+  const weekOf = d => Math.floor((d - 1 + firstDowMon) / 7) + 1;
+
+  // Map employee metadata (고용형태)
+  const empMeta = {};
+  (app.data.employees || []).forEach(e => {
+    const nm = String(e[1] || '').trim();
+    if (!nm) return;
+    empMeta[nm] = {
+      dept: String(e[2] || '미지정').trim(),
+      pos: String(e[3] || '').trim(),
+      empType: String(e[4] || '현장직').trim() || '현장직'
+    };
+  });
+
+  // Compute monthly weekly average + Mon~Wed hours for selected week per employee
+  const empExtra = {};
+  (an.allRankList || []).forEach(x => {
+    const recs = records[x.name] || [];
+    const wkSumMap = {};
+    let monWedTot = 0;
+    recs.forEach(r => {
+      const d = Number(r[0] || 0);
+      const h = Number(r[3] || 0);
+      if (d <= 0 || h <= 0) return;
+      const w = weekOf(d);
+      wkSumMap[w] = (wkSumMap[w] || 0) + h;
+      if (w === an.latestWeek) {
+        const dowMon = (new Date(an.yr, an.mo - 1, d).getDay() + 6) % 7; // Mon=0, Tue=1, Wed=2
+        if (dowMon <= 2) monWedTot += h;
+      }
+    });
+    const activeWks = Object.values(wkSumMap).filter(v => v > 0);
+    const moWkAvg = activeWks.length ? (activeWks.reduce((a, b) => a + b, 0) / activeWks.length) : x.wkTot;
+    const repeatOverWks = activeWks.filter(v => v > 52).length;
+    empExtra[x.name] = {
+      moWkAvg: Math.round(moWkAvg * 10) / 10,
+      monWedTot: Math.round(monWedTot * 10) / 10,
+      repeatOverWks,
+      empType: (empMeta[x.name] && empMeta[x.name].empType) || '현장직'
+    };
+  });
+
+  // Build per-employee working rows
+  const workRows = (an.allRankList || []).map(x => {
+    const exInfo = empExtra[x.name] || { moWkAvg: x.wkTot, monWedTot: 0, repeatOverWks: 0, empType: '현장직' };
+    const wkTot = Number(x.wkTot || 0);
+    const wkOt = Number(x.wkOt || 0);
+    const excess = Math.max(0, Math.round((wkTot - 52) * 10) / 10);
+    const spare = (wkTot > 0 && targetCap > 0 && wkTot < targetCap) ? Math.round((targetCap - wkTot) * 10) / 10 : 0;
+    return {
+      name: x.name,
+      dept: x.dept || '미지정',
+      empType: exInfo.empType,
+      wkTot,
+      wkOt,
+      excess,
+      remEx: excess,
+      spare,
+      moWkAvg: exInfo.moWkAvg,
+      monWedTot: exInfo.monWedTot,
+      repeatOverWks: exInfo.repeatOverWks
+    };
+  });
+
+  const baseOverRows = workRows.filter(x => x.wkTot > 52);
+  const baseCnt = baseOverRows.length;
+  const base60Cnt = baseOverRows.filter(x => x.wkTot >= 60).length;
+  const baseExHrs = Math.round(baseOverRows.reduce((s, x) => s + x.excess, 0) * 10) / 10;
+  const baseRepeatCnt = workRows.filter(x => x.repeatOverWks >= 2).length;
+
+  // Group by department & run Step 1 (Team-Internal Redistribution)
+  const deptGroups = {};
+  workRows.forEach(x => {
+    if (!deptGroups[x.dept]) deptGroups[x.dept] = [];
+    deptGroups[x.dept].push(x);
+  });
+
+  const deptMatrix = [];
+  Object.keys(deptGroups).forEach(dept => {
+    const list = deptGroups[dept];
+    const worked = list.filter(x => x.wkTot > 0);
+    const cnt60 = worked.filter(x => x.wkTot >= 60).length;
+    const cnt52 = worked.filter(x => x.wkTot > 52).length;
+    const cnt52to60 = cnt52 - cnt60;
+    const cnt46to52 = worked.filter(x => x.wkTot >= 46 && x.wkTot <= 52).length;
+    const cntUnder46 = worked.filter(x => x.wkTot < 46).length;
+    const cntUnder40 = worked.filter(x => x.wkTot <= 40).length;
+    const avgH = worked.length ? Math.round((worked.reduce((s, x) => s + x.wkTot, 0) / worked.length) * 10) / 10 : 0;
+    const maxH = worked.length ? Math.max(...worked.map(x => x.wkTot)) : 0;
+    const excessHrs = Math.round(worked.reduce((s, x) => s + x.excess, 0) * 10) / 10;
+    const spareCapHrs = Math.round(worked.reduce((s, x) => s + x.spare, 0) * 10) / 10;
+
+    // Greedy internal redistribution (smallest excess first to maximize people brought <= 52h)
+    let pool = spareCapHrs;
+    const overList = worked.filter(x => x.remEx > 0).sort((a, b) => a.remEx - b.remEx);
+    let reducedInTeam = 0;
+    overList.forEach(x => {
+      if (pool <= 0) return;
+      const take = Math.min(x.remEx, pool);
+      x.remEx = Math.round((x.remEx - take) * 10) / 10;
+      pool = Math.round((pool - take) * 10) / 10;
+      if (x.remEx <= 0.01) { x.remEx = 0; reducedInTeam++; }
+    });
+
+    const netShortfallHrs = Math.round(Math.max(0, excessHrs - spareCapHrs) * 10) / 10;
+    const remSpareHrs = Math.round(Math.max(0, spareCapHrs - excessHrs) * 10) / 10;
+    const fteNeeded = netShortfallHrs > 0 ? Math.round((netShortfallHrs / 48) * 10) / 10 : 0;
+
+    let diagType = 'NONE', diagLabel = '정상·여유', diagRx = '';
+    if (cnt52 === 0) {
+      diagType = 'NONE';
+      diagLabel = remSpareHrs >= 16 ? '지원 가능' : '정상';
+      diagRx = remSpareHrs >= 16 ? `초과 0명 · 타 공정 교차지원 여력 ${remSpareHrs.toFixed(1)}h` : '법정 52h 이내 정상 운영';
+    } else if (targetCap > 0 && netShortfallHrs <= 0.01) {
+      diagType = 'TYPE_A';
+      diagLabel = '팀내 쏠림형';
+      diagRx = `채용 0명 · 팀 내 46h미만 ${cntUnder46}명(${spareCapHrs.toFixed(1)}h 여유) 분산으로 100% 해소`;
+    } else if (spareCapHrs > 0) {
+      diagType = 'TYPE_B';
+      diagLabel = '부분 부족형';
+      const absorbed = Math.round(Math.min(excessHrs, spareCapHrs) * 10) / 10;
+      diagRx = `팀 내 ${absorbed.toFixed(1)}h 분산 후 순부족 ${netShortfallHrs.toFixed(1)}h → 타 공정 지원 또는 단시간 ${Math.max(1, Math.ceil(netShortfallHrs / 40))}명`;
+    } else {
+      diagType = 'TYPE_C';
+      diagLabel = '절대 부족형';
+      diagRx = `여유 0h(평균 ${avgH}h) · 특별연장근로 인가(주64h) + 피크조/촉탁 약 ${fteNeeded}명분 필요`;
+    }
+
+    deptMatrix.push({
+      dept, total: list.length, workedCnt: worked.length,
+      cnt60, cnt52to60, cnt52, cnt46to52, cntUnder46, cntUnder40,
+      avgH, maxH, excessHrs, spareCapHrs, reducedInTeam,
+      netShortfallHrs, remSpareHrs, fteNeeded,
+      diagType, diagLabel, diagRx
+    });
+  });
+
+  deptMatrix.sort((a, b) => (b.cnt52 - a.cnt52) || (b.excessHrs - a.excessHrs) || (b.workedCnt - a.workedCnt));
+
+  const s1Cnt = workRows.filter(x => x.remEx > 0.01).length;
+  const s1Ex = Math.round(workRows.reduce((s, x) => s + x.remEx, 0) * 10) / 10;
+
+  // Step 2: Cross-Department Support Matching (50% of remaining spare from donors with >=16h spare)
+  const donors = deptMatrix.filter(d => d.remSpareHrs >= 16).map(d => ({
+    dept: d.dept,
+    availHrs: Math.round(d.remSpareHrs * 0.5 * 10) / 10,
+    totalSpare: d.remSpareHrs
+  })).sort((a, b) => b.availHrs - a.availHrs);
+
+  const receivers = deptMatrix.filter(d => d.netShortfallHrs > 0).map(d => ({
+    dept: d.dept,
+    diagType: d.diagType,
+    needHrs: d.netShortfallHrs
+  })).sort((a, b) => (a.diagType === 'TYPE_B' ? -1 : 1) - (b.diagType === 'TYPE_B' ? -1 : 1) || a.needHrs - b.needHrs);
+
+  const crossMatches = [];
+  let crossPoolTotal = 0;
+  donors.forEach(dn => {
+    let left = dn.availHrs;
+    receivers.forEach(rc => {
+      if (left < 8 || rc.needHrs <= 0) return;
+      const send = Math.round(Math.min(left, rc.needHrs) * 10) / 10;
+      if (send >= 8) {
+        crossMatches.push({
+          fromDept: dn.dept,
+          fromTotalSpare: dn.totalSpare,
+          toDept: rc.dept,
+          sendHrs: send,
+          peopleEst: Math.max(1, Math.round(send / 32))
+        });
+        left = Math.round((left - send) * 10) / 10;
+        rc.needHrs = Math.round((rc.needHrs - send) * 10) / 10;
+        crossPoolTotal = Math.round((crossPoolTotal + send) * 10) / 10;
+      }
+    });
+  });
+
+  if (useCross && crossPoolTotal > 0) {
+    let cPool = crossPoolTotal;
+    const remOvers = workRows.filter(x => x.remEx > 0.01).sort((a, b) => a.remEx - b.remEx);
+    remOvers.forEach(x => {
+      if (cPool <= 0) return;
+      const take = Math.min(x.remEx, cPool);
+      x.remEx = Math.round((x.remEx - take) * 10) / 10;
+      cPool = Math.round((cPool - take) * 10) / 10;
+      if (x.remEx <= 0.01) x.remEx = 0;
+    });
+  }
+  const s2Cnt = workRows.filter(x => x.remEx > 0.01).length;
+  const s2Ex = Math.round(workRows.reduce((s, x) => s + x.remEx, 0) * 10) / 10;
+
+  // Step 3: Elastic Work System (1~3 months: monthly avg <= 52h and peak week <= 64h)
+  let elasticAbsorbedCnt = 0;
+  const elasticAllEligibleCnt = workRows.filter(x => x.wkTot > 52 && x.moWkAvg <= 52 && x.wkTot <= 64).length;
+  if (useElastic) {
+    workRows.forEach(x => {
+      if (x.remEx > 0.01 && x.moWkAvg <= 52 && x.wkTot <= 64) {
+        x.remEx = 0;
+        elasticAbsorbedCnt++;
+      }
+    });
+  }
+  const s3Cnt = workRows.filter(x => x.remEx > 0.01).length;
+  const s3Ex = Math.round(workRows.reduce((s, x) => s + x.remEx, 0) * 10) / 10;
+
+  // Step 4: Extra 촉탁 / 피크 단시간 staff (each covers 44h/wk)
+  if (extraStaff > 0) {
+    let stPool = extraStaff * staffHrs;
+    const remOvers = workRows.filter(x => x.remEx > 0.01).sort((a, b) => a.remEx - b.remEx);
+    remOvers.forEach(x => {
+      if (stPool <= 0) return;
+      const take = Math.min(x.remEx, stPool);
+      x.remEx = Math.round((x.remEx - take) * 10) / 10;
+      stPool = Math.round((stPool - take) * 10) / 10;
+      if (x.remEx <= 0.01) x.remEx = 0;
+    });
+  }
+  const s4Cnt = workRows.filter(x => x.remEx > 0.01).length;
+  const s4Ex = Math.round(workRows.reduce((s, x) => s + x.remEx, 0) * 10) / 10;
+
+  // Employment Type Skew Stats
+  const typeMap = {};
+  workRows.filter(x => x.wkTot > 0).forEach(x => {
+    if (!typeMap[x.empType]) typeMap[x.empType] = { empType: x.empType, cnt: 0, over52: 0, over60: 0, sumH: 0, exH: 0 };
+    const t = typeMap[x.empType];
+    t.cnt++;
+    t.sumH += x.wkTot;
+    t.exH += x.excess;
+    if (x.wkTot > 52) t.over52++;
+    if (x.wkTot >= 60) t.over60++;
+  });
+  const empTypeStats = Object.values(typeMap).map(t => ({
+    empType: t.empType,
+    cnt: t.cnt,
+    over52: t.over52,
+    over60: t.over60,
+    avgH: t.cnt ? Math.round((t.sumH / t.cnt) * 10) / 10 : 0,
+    exH: Math.round(t.exH * 10) / 10
+  })).sort((a, b) => (b.over52 - a.over52) || (b.avgH - a.avgH));
+
+  // Page 2: Wednesday Mid-Week Cutoff (>=36h Mon~Wed) vs Same-Dept Cover Candidates (<=30h Mon~Wed)
+  const cutoffMatches = [];
+  Object.keys(deptGroups).sort((a, b) => a.localeCompare(b, 'ko')).forEach(dept => {
+    const list = deptGroups[dept];
+    const cutoffList = list.filter(x => x.monWedTot >= 36).sort((a, b) => b.monWedTot - a.monWedTot);
+    const coverList = list.filter(x => x.monWedTot > 0 && x.monWedTot <= 30).sort((a, b) => a.monWedTot - b.monWedTot);
+    if (cutoffList.length > 0) {
+      cutoffMatches.push({ dept, cutoffList, coverList });
+    }
+  });
+  cutoffMatches.sort((a, b) => b.cutoffList.length - a.cutoffList.length);
+
+  const totalNetShortfallAfterTeam = Math.round(deptMatrix.reduce((s, d) => s + d.netShortfallHrs, 0) * 10) / 10;
+  const totalFteNeeded = s3Ex > 0 ? Math.round((s3Ex / 48) * 10) / 10 : 0;
+
+  return {
+    targetCap, useCross, useElastic, extraStaff, staffHrs,
+    baseCnt, base60Cnt, baseExHrs, baseRepeatCnt,
+    s1Cnt, s1Ex, s2Cnt, s2Ex, s3Cnt, s3Ex, s4Cnt, s4Ex,
+    reducedByTeam: Math.max(0, baseCnt - s1Cnt),
+    reducedTotal: Math.max(0, baseCnt - s4Cnt),
+    reducePct: baseCnt > 0 ? Math.round(((baseCnt - s4Cnt) / baseCnt) * 100) : 0,
+    elasticAllEligibleCnt, elasticAbsorbedCnt,
+    totalNetShortfallAfterTeam, totalFteNeeded,
+    deptMatrix, crossMatches, empTypeStats, cutoffMatches
+  };
+}
+
 function copyDashOtSummary_() {
   const an = computeFactoryAnalytics();
   if (!an.hasData) { showToast('업로드된 근태 데이터가 없습니다.'); return; }
@@ -26512,7 +26940,23 @@ function buildBriefingSummaryText_(an, selectedOtRows, opts) {
   const dateTag = `${an.yr}.${String(an.mo).padStart(2,'0')}.${String(an.latestDay).padStart(2,'0')}(${lDow})`;
 
   lines.push(`[태림에프웰 인사총무팀 브리핑] ${an.mo}월 ${an.latestWeek}주차 (${dateTag} 기준)`);
-  if (an.isMidWeek) lines.push(`※ ${an.weekPeriodLabel} 중 ${an.mo}/${an.weekDataMaxDay} 중간 집계 (연장 12h 초과 포함)`);
+  if (an.isMidWeek) lines.push(`※ ${an.weekPeriodLabel} 중 ${an.mo}/${an.weekDataMaxDay} 중간 집계`);
+
+  if (scope === 'SOLUTION' || scope === 'BOTH') {
+    const sol = computeOtSolutionAnalytics_(an, {
+      targetCap: _dbState.simTargetCap,
+      useCross: _dbState.simUseCross,
+      useElastic: _dbState.simUseElastic,
+      extraStaff: _dbState.simExtraStaff
+    });
+    lines.push('');
+    lines.push(`■ 주 52시간 초과 현황 & 해법 시뮬레이션`);
+    lines.push(`- 현재 초과: ${sol.baseCnt}명 (60h+ 고위험 ${sol.base60Cnt}명 · 초과합 ${sol.baseExHrs.toFixed(1)}h)`);
+    lines.push(`- 감축 결과: ${sol.baseCnt}명 → ①팀내분산(${sol.targetCap}h) ${sol.s1Cnt}명 → ②교차지원 ${sol.s2Cnt}명 → ③탄력근로 ${sol.s3Cnt}명${sol.extraStaff ? ` → ④촉탁${sol.extraStaff}명 투입 ${sol.s4Cnt}명` : ''} (총 ${sol.reducePct}% 감축)`);
+    sol.deptMatrix.filter(d => d.cnt52 > 0).forEach(d => {
+      lines.push(`· ${d.dept} [${d.diagLabel}]: >52h ${d.cnt52}명(60h+ ${d.cnt60}) / 46h미만 ${d.cntUnder46}명 → ${d.diagRx}`);
+    });
+  }
 
   if (scope === 'BOTH' || scope === 'ATT') {
     lines.push('');
@@ -26559,13 +27003,13 @@ function openDashBriefingModal(initialScope) {
     showToast('먼저 [근태 엑셀 업로드]에서 근태일지를 올려 주세요.');
     return;
   }
-  _dbState.scope = initialScope || 'BOTH';
+  _dbState.scope = initialScope || 'SOLUTION';
   _dbState.week = Number(app.otSelectedWeek || 0);
   _dbState.sortMode = app.otSortMode || 'WK_TOT';
   _dbState.topN = app.otTopN || '10';
   _dbState.levelFilter = app.otRiskFilter || 'ALL';
   _dbState.deptFilter = app.otDeptFilter || 'ALL';
-  _dbState.pickerFolded = false;
+  _dbState.pickerFolded = (_dbState.scope === 'SOLUTION');
 
   const wkSel = document.getElementById('db-week-sel');
   if (wkSel) {
@@ -26592,21 +27036,58 @@ function openDashBriefingModal(initialScope) {
     lvlSel.value = validLvls.includes(_dbState.levelFilter) ? _dbState.levelFilter : (_dbState.levelFilter === 'DANGER' ? 'DANGER_UP' : 'ALL');
   }
 
+  // Sync simulator controls
+  const capEl = document.getElementById('db-sim-cap');
+  if (capEl) capEl.value = String(_dbState.simTargetCap);
+  const crossEl = document.getElementById('db-sim-cross');
+  if (crossEl) crossEl.checked = _dbState.simUseCross;
+  const elEl = document.getElementById('db-sim-elastic');
+  if (elEl) elEl.checked = _dbState.simUseElastic;
+  const stEl = document.getElementById('db-sim-staff');
+  if (stEl) stEl.value = String(_dbState.simExtraStaff);
+  const p2El = document.getElementById('db-sim-page2');
+  if (p2El) p2El.checked = _dbState.simShowPage2;
+
   setDbScope_(_dbState.scope, true);
   onDbCtrlChange_(true);
   openModal('modal-dash-briefing');
+  if (window.lucide) lucide.createIcons();
 }
 
 function setDbScope_(sc, skipRender) {
-  _dbState.scope = sc || 'BOTH';
+  _dbState.scope = sc || 'SOLUTION';
   document.querySelectorAll('#db-scope-seg .db-scope-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.sc === _dbState.scope);
   });
   const showOt = _dbState.scope === 'BOTH' || _dbState.scope === 'OT';
+  const showSol = _dbState.scope === 'SOLUTION' || _dbState.scope === 'BOTH';
   document.querySelectorAll('#modal-dash-briefing .db-ot-only').forEach(el => {
     el.style.display = showOt ? '' : 'none';
   });
+  document.querySelectorAll('#modal-dash-briefing .db-sol-only').forEach(el => {
+    el.style.display = showSol ? '' : 'none';
+  });
   if (!skipRender) renderDashBriefingPreview_();
+}
+
+function onDbSimChange_() {
+  _dbState.simTargetCap = Number(document.getElementById('db-sim-cap')?.value || 0);
+  _dbState.simUseCross = Boolean(document.getElementById('db-sim-cross')?.checked);
+  _dbState.simUseElastic = Boolean(document.getElementById('db-sim-elastic')?.checked);
+  const rawSt = Number(document.getElementById('db-sim-staff')?.value || 0);
+  _dbState.simExtraStaff = Math.max(0, Math.min(20, isNaN(rawSt) ? 0 : Math.round(rawSt)));
+  const stEl = document.getElementById('db-sim-staff');
+  if (stEl) stEl.value = String(_dbState.simExtraStaff);
+  _dbState.simShowPage2 = Boolean(document.getElementById('db-sim-page2')?.checked);
+  renderDashBriefingPreview_();
+}
+
+function stepDbSimStaff_(delta) {
+  const stEl = document.getElementById('db-sim-staff');
+  if (!stEl) return;
+  const next = Math.max(0, Math.min(20, Number(stEl.value || 0) + delta));
+  stEl.value = String(next);
+  onDbSimChange_();
 }
 
 function onDbCtrlChange_(resetSelection) {
@@ -26703,9 +27184,190 @@ function renderDbPicker_() {
   }).join('');
 }
 
+function buildOtSolutionHtml_(an, sol, startSecNo, includePage2) {
+  let n = startSecNo || 1;
+  const wfCards = `
+    <div class="db-a4-wf-grid">
+      <div class="db-a4-wf-card is-base">
+        <div class="db-a4-wf-t">현재 52h 초과</div>
+        <div class="db-a4-wf-v" style="color:#B91C1C;">${sol.baseCnt}명</div>
+        <div class="db-a4-wf-s">60h+ ${sol.base60Cnt}명 · ${sol.baseExHrs.toFixed(1)}h</div>
+      </div>
+      <div class="db-a4-wf-card">
+        <div class="db-a4-wf-t">① 팀 내 분산 (${sol.targetCap ? sol.targetCap + 'h' : '미적용'})</div>
+        <div class="db-a4-wf-v">${sol.s1Cnt}명</div>
+        <div class="db-a4-wf-s">${sol.baseCnt - sol.s1Cnt > 0 ? '-' + (sol.baseCnt - sol.s1Cnt) + '명 감축' : '변동없음'} · ${sol.s1Ex.toFixed(1)}h</div>
+      </div>
+      <div class="db-a4-wf-card">
+        <div class="db-a4-wf-t">② 공정 교차지원</div>
+        <div class="db-a4-wf-v">${sol.s2Cnt}명</div>
+        <div class="db-a4-wf-s">${sol.s1Cnt - sol.s2Cnt > 0 ? '-' + (sol.s1Cnt - sol.s2Cnt) + '명 감축' : (sol.useCross ? '추가 0명' : '미적용')} · ${sol.s2Ex.toFixed(1)}h</div>
+      </div>
+      <div class="db-a4-wf-card">
+        <div class="db-a4-wf-t">③ 탄력근로제</div>
+        <div class="db-a4-wf-v">${sol.s3Cnt}명</div>
+        <div class="db-a4-wf-s">${sol.elasticAbsorbedCnt > 0 ? '-' + sol.elasticAbsorbedCnt + '명 흡수' : (sol.useElastic ? '월평균≤52h ' + sol.elasticAllEligibleCnt + '명' : '미적용')}</div>
+      </div>
+      <div class="db-a4-wf-card is-final">
+        <div class="db-a4-wf-t">④ 촉탁·단시간 +${sol.extraStaff}명</div>
+        <div class="db-a4-wf-v" style="color:#047857;">${sol.s4Cnt}명</div>
+        <div class="db-a4-wf-s">총 <b>${sol.reducePct}% 감축</b> · 잔여 ${sol.s4Ex.toFixed(1)}h</div>
+      </div>
+    </div>
+  `;
+
+  // Dept Matrix Rows
+  const mRows = sol.deptMatrix.map(d => {
+    const pillCls = d.diagType === 'TYPE_A' ? 't-a' : (d.diagType === 'TYPE_B' ? 't-b' : (d.diagType === 'TYPE_C' ? 't-c' : 't-ok'));
+    return `
+      <tr>
+        <td style="text-align:left; font-weight:800; padding-left:7px;">${esc(d.dept)} <span style="font-size:9.5px; color:#64748B;">(${d.workedCnt})</span></td>
+        <td style="color:${d.cnt60 > 0 ? '#B91C1C' : '#94A3B8'}; font-weight:${d.cnt60 > 0 ? '900' : '600'};">${d.cnt60 > 0 ? d.cnt60 + '명' : '-'}</td>
+        <td style="color:${d.cnt52 > 0 ? '#DC2626' : '#94A3B8'}; font-weight:${d.cnt52 > 0 ? '900' : '600'};">${d.cnt52 > 0 ? d.cnt52 + '명' : '-'}</td>
+        <td>${d.cnt46to52 > 0 ? d.cnt46to52 + '명' : '-'}</td>
+        <td style="color:${d.cntUnder46 > 0 ? '#0A8754' : '#94A3B8'}; font-weight:800;">${d.cntUnder46}명${d.cntUnder40 ? '<span style="font-size:9px;color:#475569;">(≤40:' + d.cntUnder40 + ')</span>' : ''}</td>
+        <td style="font-weight:800; color:${d.excessHrs > 0 ? '#DC2626' : '#94A3B8'};">${d.excessHrs > 0 ? d.excessHrs.toFixed(1) + 'h' : '-'}</td>
+        <td style="font-weight:800; color:${d.spareCapHrs > 0 ? '#0168B7' : '#94A3B8'};">${d.spareCapHrs > 0 ? d.spareCapHrs.toFixed(1) + 'h' : '0h'}</td>
+        <td style="font-weight:900; color:${d.netShortfallHrs > 0 ? '#B91C1C' : '#0A8754'};">${d.netShortfallHrs > 0 ? d.netShortfallHrs.toFixed(1) + 'h' : '0h'}</td>
+        <td><span class="db-diag-pill ${pillCls}">${esc(d.diagLabel)}</span></td>
+        <td style="text-align:left; font-size:9.8px; line-height:1.35; padding-left:6px;">${esc(d.diagRx)}</td>
+      </tr>
+    `;
+  }).join('');
+
+  // Employment Type Skew Table
+  const empTypeRows = sol.empTypeStats.map(t => `
+    <tr>
+      <td style="text-align:left; font-weight:800; padding-left:7px;">${esc(t.empType)}</td>
+      <td>${t.cnt}명</td>
+      <td style="color:${t.over52 > 0 ? '#DC2626' : '#94A3B8'}; font-weight:800;">${t.over52}명</td>
+      <td style="color:${t.over60 > 0 ? '#B91C1C' : '#94A3B8'}; font-weight:900;">${t.over60 > 0 ? t.over60 + '명' : '-'}</td>
+      <td style="font-weight:800;">${t.avgH.toFixed(1)}h</td>
+    </tr>
+  `).join('');
+
+  // Cross-Dept Support Table
+  const crossRows = sol.crossMatches.length
+    ? sol.crossMatches.map(m => `
+      <tr>
+        <td style="font-weight:800; color:#0168B7;">${esc(m.fromDept)}</td>
+        <td>${m.fromTotalSpare.toFixed(1)}h 여유</td>
+        <td style="font-weight:800; color:#B91C1C;">→ ${esc(m.toDept)}</td>
+        <td style="font-weight:800;">${m.sendHrs.toFixed(1)}h (약 ${m.peopleEst}명)</td>
+      </tr>
+    `).join('')
+    : `<tr><td colspan="4" style="padding:10px; color:#64748B;">현재 교차지원 필요/가능 매칭이 없습니다.</td></tr>`;
+
+  let page2Html = '';
+  if (includePage2) {
+    const cutRows = sol.cutoffMatches.length
+      ? sol.cutoffMatches.map(c => {
+          const cutNames = c.cutoffList.slice(0, 6).map(x => `${esc(x.name)}(${x.monWedTot.toFixed(0)}h)`).join(', ')
+            + (c.cutoffList.length > 6 ? ` 외 ${c.cutoffList.length - 6}명` : '');
+          const covNames = c.coverList.length
+            ? c.coverList.slice(0, 6).map(x => `${esc(x.name)}(${x.monWedTot.toFixed(0)}h)`).join(', ') + (c.coverList.length > 6 ? ` 외 ${c.coverList.length - 6}명` : '')
+            : '<span style="color:#B91C1C; font-weight:800;">팀 내 대체인원 없음 (타 공정 지원·피크조 필요)</span>';
+          return `
+            <tr>
+              <td style="font-weight:800;">${esc(c.dept)}</td>
+              <td style="color:#B91C1C; font-weight:900;">${c.cutoffList.length}명</td>
+              <td style="text-align:left; font-size:10px; line-height:1.35;">${cutNames}</td>
+              <td style="color:${c.coverList.length > 0 ? '#0A8754' : '#94A3B8'}; font-weight:800;">${c.coverList.length}명</td>
+              <td style="text-align:left; font-size:10px; line-height:1.35;">${covNames}</td>
+            </tr>
+          `;
+        }).join('')
+      : `<tr><td colspan="5" style="padding:12px; color:#0A8754; font-weight:700;">월~수 누적 36시간 이상 컷오프 대상자가 없습니다.</td></tr>`;
+
+    page2Html = `
+      <div class="db-a4-page2">
+        <div class="db-a4-sec-h">
+          <span>${n + 3}. [반장 전달용] 수요일 중간 경보 — 목·금 연장 컷오프 & 대체 투입 매칭표</span>
+          <span class="db-a4-sec-sub">월~수 누적 36h+ (목·금 8h 정시퇴근 필수) ↔ 같은 반 ≤30h 대체 후보</span>
+        </div>
+        <table class="db-a4-tbl">
+          <thead>
+            <tr>
+              <th style="width:13%;">부서 / 반</th>
+              <th style="width:9%;">컷오프</th>
+              <th style="width:36%;">목·금 연장 제외 대상 (월~수 36h+)</th>
+              <th style="width:9%;">대체가능</th>
+              <th style="width:33%;">같은 반 대체 투입 후보 (월~수 ≤30h)</th>
+            </tr>
+          </thead>
+          <tbody>${cutRows}</tbody>
+        </table>
+
+        <div class="db-a4-sec-h">
+          <span>${n + 4}. 법적 리스크 관리 및 활용 가능 제도 · 정부 지원 체크리스트</span>
+          <span class="db-a4-sec-sub">근로기준법 제53조·제110조 · 고용노동부 지원제도</span>
+        </div>
+        <div class="db-a4-law-box">
+          <div><b>① 형사처벌 리스크 경고:</b> 주 52시간 위반은 근로자 동의와 무관하게 <b>2년 이하 징역 또는 2,000만 원 이하 벌금</b> 대상입니다. 특히 <b>주 60시간 이상·2주 이상 반복 초과</b>(이번 달 ${sol.baseRepeatCnt}명)는 기획감독 최우선 적발 대상입니다.</div>
+          <div style="margin-top:4px;"><b>② 탄력적 근로시간제 (3~6개월 단위):</b> 근로자대표 서면합의로 성수기 특정 주 최대 <b>주 64시간(기본 52h+연장 12h)</b> 합법 운영 가능(단위기간 평균 40h 유지). <i>이번 주 초과자 중 월 주평균 ≤52h인 ${sol.elasticAllEligibleCnt}명은 제도 도입 시 즉시 합법화 가능.</i></div>
+          <div style="margin-top:4px;"><b>③ 특별연장근로 인가 (제4호 · 업무량 대폭 증가):</b> 원료1·2반·무균반 등 절대 부족 공정은 납기 집중 주간에 사전 인가(1회 4주 · 연 90일 · 주 64h) 확보 + <b>건강보호조치(11시간 연속휴식 또는 주 1일 휴식 + 건강검진 사전 서면통보)</b> 필수 이행.</div>
+          <div style="margin-top:4px;"><b>④ 인건비 부담 줄이는 정부지원 연계:</b> <b>고령자 계속고용장려금</b>(정년 후 촉탁 재고용 제도화 시 수도권 <b>1인 월 30만 원 × 최대 3년 = 1,080만 원</b>) + 고용노동부 <b>일터혁신 상생컨설팅(전액 무료)</b>으로 2조2교대→시차·3조2교대 개편 설계 지원.</div>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="db-a4-sec-h">
+      <span>${n}. 주 52시간 초과 감축 시뮬레이션 (단계별 처방 효과)</span>
+      <span class="db-a4-sec-sub">팀내분산 ${sol.targetCap ? sol.targetCap + 'h 상한' : '미적용'} · 교차지원 ${sol.useCross ? 'ON' : 'OFF'} · 탄력근로 ${sol.useElastic ? 'ON' : 'OFF'} · 촉탁 +${sol.extraStaff}명</span>
+    </div>
+    ${wfCards}
+
+    <div class="db-a4-sec-h">
+      <span>${n + 1}. 부서별 [초과 vs 여유] 매트릭스 및 자동 처방전</span>
+      <span class="db-a4-sec-sub">여유기준: ${sol.targetCap || 50}h 상한 · A:팀내해소 / B:부분부족 / C:절대부족</span>
+    </div>
+    <table class="db-a4-tbl">
+      <thead>
+        <tr>
+          <th style="width:13%;">부서(출근)</th>
+          <th style="width:6%;">60h+</th>
+          <th style="width:6%;">&gt;52h</th>
+          <th style="width:7%;">46~52h</th>
+          <th style="width:11%;">46h미만</th>
+          <th style="width:7%;">초과합</th>
+          <th style="width:7%;">여유합</th>
+          <th style="width:7%;">순부족</th>
+          <th style="width:9%;">진단유형</th>
+          <th style="width:27%;">부서별 즉시 처방전</th>
+        </tr>
+      </thead>
+      <tbody>${mRows}</tbody>
+    </table>
+
+    <div class="db-a4-two-col">
+      <div>
+        <div class="db-a4-sec-h" style="margin-top:6px;">
+          <span>${n + 2}-1. 고용형태별 초과근로 편중 현황</span>
+        </div>
+        <table class="db-a4-tbl">
+          <thead><tr><th>고용형태</th><th>출근</th><th>&gt;52h</th><th>60h+</th><th>평균h</th></tr></thead>
+          <tbody>${empTypeRows}</tbody>
+        </table>
+      </div>
+      <div>
+        <div class="db-a4-sec-h" style="margin-top:6px;">
+          <span>${n + 2}-2. 공정 간 교차지원 자동 매칭안</span>
+        </div>
+        <table class="db-a4-tbl">
+          <thead><tr><th>지원 부서</th><th>여유시간</th><th>투입 대상</th><th>권장 지원</th></tr></thead>
+          <tbody>${crossRows}</tbody>
+        </table>
+      </div>
+    </div>
+    ${page2Html}
+  `;
+}
+
 function buildDashBriefingSheetHtml_(an, selectedRows, opts) {
   const o = opts || {};
-  const scope = o.scope || 'BOTH';
+  const scope = o.scope || 'SOLUTION';
   const sortMode = o.sortMode || 'WK_TOT';
   const showGuide = Boolean(o.showGuide);
   const memo = String(o.memo || '').trim();
@@ -26713,35 +27375,71 @@ function buildDashBriefingSheetHtml_(an, selectedRows, opts) {
   const lDow = an.latestDay ? dowsKr[new Date(an.yr, an.mo - 1, an.latestDay).getDay()] : '';
   const dateStr = `${an.yr}.${String(an.mo).padStart(2,'0')}.${String(an.latestDay).padStart(2,'0')} (${lDow})`;
 
-  const titleTxt = scope === 'ATT'
-    ? '공정별(부서별) 출퇴근 · 연장근무 현황 보고'
-    : (scope === 'OT' ? '주 52시간 근무시간 순위 현황 보고' : '공정별 출퇴근 · 주 52시간 근무현황 브리핑');
+  const sol = (scope === 'SOLUTION' || scope === 'BOTH')
+    ? computeOtSolutionAnalytics_(an, {
+        targetCap: _dbState.simTargetCap,
+        useCross: _dbState.simUseCross,
+        useElastic: _dbState.simUseElastic,
+        extraStaff: _dbState.simExtraStaff
+      })
+    : null;
+
+  const titleTxt = scope === 'SOLUTION'
+    ? '주 52시간 초과 진단 · 해법 시뮬레이션 브리핑'
+    : (scope === 'ATT'
+        ? '공정별(부서별) 출퇴근 · 연장근무 현황 보고'
+        : (scope === 'OT' ? '주 52시간 근무시간 순위 현황 보고' : '공정별 출퇴근 · 주 52시간 해법 통합 브리핑'));
 
   const topMoEmp = an.topMonthOtEmp;
-  const kpiHtml = `
-    <div class="db-a4-kpis">
-      <div class="db-a4-kpi green">
-        <div class="db-a4-kpi-l">전사 현장 출근율</div>
-        <div class="db-a4-kpi-v" style="color:#0A8754;">${an.attRate}% <span style="font-size:12px; color:#334155;">(${an.totalPresent}/${an.totalActive}명)</span></div>
-        <div class="db-a4-kpi-s">연차 ${an.totalLeave}명 · 미출근 ${an.totalMissing}명${an.onLeaveCount ? ' · 휴직 ' + an.onLeaveCount : ''}</div>
+  const kpiHtml = (scope === 'SOLUTION' && sol)
+    ? `
+      <div class="db-a4-kpis">
+        <div class="db-a4-kpi red">
+          <div class="db-a4-kpi-l">형사 고위험 (주 60h+)</div>
+          <div class="db-a4-kpi-v" style="color:#B91C1C;">${sol.base60Cnt}명 <span style="font-size:11px; color:#64748B;">/ 초과 ${sol.baseCnt}명</span></div>
+          <div class="db-a4-kpi-s">초과 합계 ${sol.baseExHrs.toFixed(1)}h · 2주+ 상습 ${sol.baseRepeatCnt}명</div>
+        </div>
+        <div class="db-a4-kpi green">
+          <div class="db-a4-kpi-l">팀 내 분산 감축 가능</div>
+          <div class="db-a4-kpi-v" style="color:#0A8754;">-${sol.reducedByTeam}명 <span style="font-size:11px; color:#334155;">(채용 0원)</span></div>
+          <div class="db-a4-kpi-s">${sol.targetCap ? sol.targetCap + 'h 상한 분산 시' : '분산 미적용'} · 잔여 ${sol.s1Cnt}명</div>
+        </div>
+        <div class="db-a4-kpi">
+          <div class="db-a4-kpi-l">시뮬레이션 최종 감축</div>
+          <div class="db-a4-kpi-v" style="color:#0168B7;">${sol.baseCnt}→${sol.s4Cnt}명 <span style="font-size:11px;">(-${sol.reducePct}%)</span></div>
+          <div class="db-a4-kpi-s">교차지원·탄력근로·촉탁(${sol.extraStaff}명) 반영</div>
+        </div>
+        <div class="db-a4-kpi amber">
+          <div class="db-a4-kpi-l">최소 필요 충원 (FTE)</div>
+          <div class="db-a4-kpi-v" style="color:#B45309;">약 ${sol.totalFteNeeded.toFixed(1)}명분</div>
+          <div class="db-a4-kpi-s">주 48h 안전기준 · 절대전력 순부족 ${sol.s3Ex.toFixed(1)}h</div>
+        </div>
       </div>
-      <div class="db-a4-kpi">
-        <div class="db-a4-kpi-l">${an.mo}월 ${an.latestWeek}주차 연장 합계</div>
-        <div class="db-a4-kpi-v" style="color:#0168B7;">${an.totalWeekOt.toFixed(1)}h</div>
-        <div class="db-a4-kpi-s">최다 부서: ${an.topOtDept ? esc(an.topOtDept.dept) + ' (' + an.topOtDept.weekOt.toFixed(1) + 'h)' : '-'}</div>
+    `
+    : `
+      <div class="db-a4-kpis">
+        <div class="db-a4-kpi green">
+          <div class="db-a4-kpi-l">전사 현장 출근율</div>
+          <div class="db-a4-kpi-v" style="color:#0A8754;">${an.attRate}% <span style="font-size:12px; color:#334155;">(${an.totalPresent}/${an.totalActive}명)</span></div>
+          <div class="db-a4-kpi-s">연차 ${an.totalLeave}명 · 미출근 ${an.totalMissing}명${an.onLeaveCount ? ' · 휴직 ' + an.onLeaveCount : ''}</div>
+        </div>
+        <div class="db-a4-kpi">
+          <div class="db-a4-kpi-l">${an.mo}월 ${an.latestWeek}주차 연장 합계</div>
+          <div class="db-a4-kpi-v" style="color:#0168B7;">${an.totalWeekOt.toFixed(1)}h</div>
+          <div class="db-a4-kpi-s">최다 부서: ${an.topOtDept ? esc(an.topOtDept.dept) + ' (' + an.topOtDept.weekOt.toFixed(1) + 'h)' : '-'}</div>
+        </div>
+        <div class="db-a4-kpi red">
+          <div class="db-a4-kpi-l">주 52h 초과 · 위험</div>
+          <div class="db-a4-kpi-v" style="color:#DC2626;">초과 ${an.overCnt}명 <span style="font-size:12px; color:#C2410C;">· 위험 ${an.dangerCnt}명</span></div>
+          <div class="db-a4-kpi-s">${sol ? `팀내분산 시 -${sol.reducedByTeam}명 · 최종 ${sol.s4Cnt}명` : `주의(46h+) ${an.warnCnt}명 · 관리대상 ${an.overCnt + an.dangerCnt + an.warnCnt}명`}</div>
+        </div>
+        <div class="db-a4-kpi amber">
+          <div class="db-a4-kpi-l">${an.mo}월 누적 연장 1위</div>
+          <div class="db-a4-kpi-v" style="color:#B45309;">${topMoEmp && topMoEmp.monthOt > 0 ? esc(topMoEmp.name) + ' +' + topMoEmp.monthOt.toFixed(1) + 'h' : '-'}</div>
+          <div class="db-a4-kpi-s">${topMoEmp && topMoEmp.monthOt > 0 ? esc(topMoEmp.dept) + ' · 월 전사 ' + Number(an.totalMonthOt || 0).toFixed(1) + 'h' : '월 연장 기록 없음'}</div>
+        </div>
       </div>
-      <div class="db-a4-kpi red">
-        <div class="db-a4-kpi-l">주 52h 초과 · 위험</div>
-        <div class="db-a4-kpi-v" style="color:#DC2626;">초과 ${an.overCnt}명 <span style="font-size:12px; color:#C2410C;">· 위험 ${an.dangerCnt}명</span></div>
-        <div class="db-a4-kpi-s">주의(46h+) ${an.warnCnt}명 · 관리대상 ${an.overCnt + an.dangerCnt + an.warnCnt}명</div>
-      </div>
-      <div class="db-a4-kpi amber">
-        <div class="db-a4-kpi-l">${an.mo}월 누적 연장 1위</div>
-        <div class="db-a4-kpi-v" style="color:#B45309;">${topMoEmp && topMoEmp.monthOt > 0 ? esc(topMoEmp.name) + ' +' + topMoEmp.monthOt.toFixed(1) + 'h' : '-'}</div>
-        <div class="db-a4-kpi-s">${topMoEmp && topMoEmp.monthOt > 0 ? esc(topMoEmp.dept) + ' · 월 전사 ' + Number(an.totalMonthOt || 0).toFixed(1) + 'h' : '월 연장 기록 없음'}</div>
-      </div>
-    </div>
-  `;
+    `;
 
   let attSecHtml = '';
   if (scope === 'BOTH' || scope === 'ATT') {
@@ -26804,9 +27502,16 @@ function buildDashBriefingSheetHtml_(an, selectedRows, opts) {
     `;
   }
 
+  let solSecHtml = '';
+  if (scope === 'SOLUTION' && sol) {
+    solSecHtml = buildOtSolutionHtml_(an, sol, 1, _dbState.simShowPage2);
+  } else if (scope === 'BOTH' && sol) {
+    solSecHtml = buildOtSolutionHtml_(an, sol, 2, _dbState.simShowPage2);
+  }
+
   let otSecHtml = '';
   if (scope === 'BOTH' || scope === 'OT') {
-    const secNo = scope === 'BOTH' ? '2. ' : '1. ';
+    const secNo = scope === 'BOTH' ? (_dbState.simShowPage2 ? '7. ' : '5. ') : '1. ';
     const otRows = selectedRows.map((x, idx) => {
       const rank = idx + 1;
       const pct52 = Math.min(100, Math.round((x.wkTot / 52) * 100));
@@ -26837,7 +27542,7 @@ function buildDashBriefingSheetHtml_(an, selectedRows, opts) {
     }).join('');
     otSecHtml = `
       <div class="db-a4-sec-h">
-        <span>${secNo}주 52시간 근무시간 순위표 (${_otSortLabel_(sortMode)})</span>
+        <span>${secNo}주 52시간 근무시간 개인 순위표 (${_otSortLabel_(sortMode)})</span>
         <span class="db-a4-sec-sub">${an.mo}월 ${an.latestWeek}주차 · 선택 ${selectedRows.length}명 표시</span>
       </div>
       <table class="db-a4-tbl">
@@ -26865,7 +27570,7 @@ function buildDashBriefingSheetHtml_(an, selectedRows, opts) {
     <div class="db-a4-sheet">
       <div class="db-a4-head">
         <div>
-          <div class="db-a4-kicker">㈜태림에프웰 · 인사총무팀 근태 브리핑</div>
+          <div class="db-a4-kicker">㈜태림에프웰 · 인사총무팀 근태 · 52시간 해법 브리핑</div>
           <div class="db-a4-title">${esc(titleTxt)}</div>
         </div>
         <div class="db-a4-meta">
@@ -26876,10 +27581,11 @@ function buildDashBriefingSheetHtml_(an, selectedRows, opts) {
       ${an.midWeekNote ? `<div class="db-a4-notice">※ ${esc(an.midWeekNote)}</div>` : ''}
       ${kpiHtml}
       ${attSecHtml}
+      ${solSecHtml}
       ${otSecHtml}
       ${memo ? `<div class="db-a4-memo">📌 보고 메모: ${esc(memo)}</div>` : ''}
       <div class="db-a4-foot">
-        <span>태림인사총무HR 대시보드 자동 집계</span>
+        <span>태림인사총무HR 대시보드 자동 집계 · 해법 시뮬레이션</span>
         <span>법정 주간 근로한도 52시간 (소정 40h + 연장 12h) 기준</span>
       </div>
     </div>
@@ -26896,6 +27602,29 @@ function renderDashBriefingPreview_() {
   const selectedRows = getSelectedDbRows_();
   const showGuide = Boolean(document.getElementById('db-show-guide')?.checked);
   const memo = document.getElementById('db-memo')?.value || '';
+
+  // Update simulator waterfall bar live
+  const wfEl = document.getElementById('db-sim-wf-bar');
+  if (wfEl && (_dbState.scope === 'SOLUTION' || _dbState.scope === 'BOTH')) {
+    const sol = computeOtSolutionAnalytics_(an, {
+      targetCap: _dbState.simTargetCap,
+      useCross: _dbState.simUseCross,
+      useElastic: _dbState.simUseElastic,
+      extraStaff: _dbState.simExtraStaff
+    });
+    wfEl.innerHTML = `
+      <span class="db-wf-step base">현재 초과 <b>${sol.baseCnt}명</b> (${sol.baseExHrs.toFixed(1)}h)</span>
+      <span class="db-wf-arrow">→</span>
+      <span class="db-wf-step">① 팀내분산 <b>${sol.s1Cnt}명</b></span>
+      <span class="db-wf-arrow">→</span>
+      <span class="db-wf-step">② 교차지원 <b>${sol.s2Cnt}명</b></span>
+      <span class="db-wf-arrow">→</span>
+      <span class="db-wf-step">③ 탄력근로 <b>${sol.s3Cnt}명</b></span>
+      <span class="db-wf-arrow">→</span>
+      <span class="db-wf-step final">④ 최종 <b>${sol.s4Cnt}명</b> (-${sol.reducePct}% · 잔여 ${sol.s4Ex.toFixed(1)}h)</span>
+    `;
+  }
+
   const body = document.getElementById('db-preview-body');
   if (!body) return;
   body.innerHTML = buildDashBriefingSheetHtml_(an, selectedRows, {
@@ -26930,48 +27659,63 @@ function printDashBriefing_() {
     showGuide,
     memo
   });
-  const scopeTag = _dbState.scope === 'ATT' ? '공정별출퇴근' : (_dbState.scope === 'OT' ? '주52시간순위' : '근태통합브리핑');
+  const scopeTag = _dbState.scope === 'SOLUTION' ? '52시간해법브리핑' : (_dbState.scope === 'ATT' ? '공정별출퇴근' : (_dbState.scope === 'OT' ? '주52시간순위' : '근태통합브리핑'));
   const docTitle = `${an.yr}-${String(an.mo).padStart(2,'0')}_${an.latestWeek}주차_${scopeTag}`;
   const fullHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(docTitle)}</title>
   <style>
-    @page { size: A4 portrait; margin: 10mm 11mm; }
+    @page { size: A4 portrait; margin: 9mm 10mm; }
     * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     body { margin: 0; padding: 0; font-family: 'Pretendard Variable', 'Malgun Gothic', sans-serif; color: #0F172A; background: #fff; }
-    .db-a4-sheet { max-width: 100%; border: none; padding: 0; box-shadow: none; line-height: 1.4; }
-    .db-a4-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; border-bottom: 2.5px solid #0F172A; padding-bottom: 9px; margin-bottom: 10px; }
-    .db-a4-kicker { font-size: 10.5px; font-weight: 800; color: #0168B7; }
-    .db-a4-title { font-size: 18px; font-weight: 900; color: #0F172A; margin-top: 2px; }
-    .db-a4-meta { text-align: right; font-size: 10.5px; color: #475569; font-weight: 700; line-height: 1.45; }
-    .db-a4-notice { padding: 6px 10px; border-radius: 6px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E40AF; font-size: 10.5px; font-weight: 700; margin-bottom: 10px; }
-    .db-a4-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
-    .db-a4-kpi { border: 1px solid #CBD5E1; border-top: 3px solid #0168B7; border-radius: 6px; padding: 7px 9px; background: #F8FAFC; }
+    .db-a4-sheet { max-width: 100%; border: none; padding: 0; box-shadow: none; line-height: 1.38; }
+    .db-a4-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; border-bottom: 2.5px solid #0F172A; padding-bottom: 8px; margin-bottom: 9px; }
+    .db-a4-kicker { font-size: 10px; font-weight: 800; color: #0168B7; }
+    .db-a4-title { font-size: 17.5px; font-weight: 900; color: #0F172A; margin-top: 2px; }
+    .db-a4-meta { text-align: right; font-size: 10px; color: #475569; font-weight: 700; line-height: 1.45; }
+    .db-a4-notice { padding: 5px 9px; border-radius: 6px; background: #EFF6FF; border: 1px solid #93C5FD; color: #1E3A8A; font-size: 10px; font-weight: 700; margin-bottom: 9px; }
+    .db-a4-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .db-a4-kpi { border: 1px solid #94A3B8; border-top: 3px solid #0168B7; border-radius: 6px; padding: 6px 8px; background: #F8FAFC; }
     .db-a4-kpi.red { border-top-color: #DC2626; }
     .db-a4-kpi.amber { border-top-color: #D97706; }
     .db-a4-kpi.green { border-top-color: #0A8754; }
-    .db-a4-kpi-l { font-size: 10px; font-weight: 700; color: #475569; }
-    .db-a4-kpi-v { font-size: 15px; font-weight: 900; color: #0F172A; margin-top: 2px; }
-    .db-a4-kpi-s { font-size: 9.5px; font-weight: 600; color: #64748B; margin-top: 2px; }
-    .db-a4-sec-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 900; color: #0F172A; border-left: 4px solid #0168B7; padding-left: 7px; margin: 12px 0 6px; }
-    .db-a4-sec-sub { font-size: 10px; font-weight: 700; color: #64748B; }
-    .db-a4-tbl { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-bottom: 6px; }
+    .db-a4-kpi-l { font-size: 9.5px; font-weight: 700; color: #475569; }
+    .db-a4-kpi-v { font-size: 14.5px; font-weight: 900; color: #0F172A; margin-top: 2px; }
+    .db-a4-kpi-s { font-size: 9px; font-weight: 600; color: #475569; margin-top: 2px; }
+    .db-a4-sec-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 900; color: #0F172A; border-left: 4px solid #0F172A; padding-left: 7px; margin: 10px 0 5px; }
+    .db-a4-sec-sub { font-size: 9.5px; font-weight: 700; color: #475569; }
+    .db-a4-tbl { width: 100%; border-collapse: collapse; font-size: 9.8px; margin-bottom: 6px; }
     .db-a4-tbl thead { display: table-header-group; }
     .db-a4-tbl tr { page-break-inside: avoid; }
-    .db-a4-tbl th { background: #1E293B; color: #FFFFFF; font-weight: 800; padding: 5px 5px; border: 1px solid #334155; text-align: center; }
-    .db-a4-tbl td { padding: 4.5px 5px; border: 1px solid #CBD5E1; text-align: center; color: #0F172A; font-weight: 600; }
+    .db-a4-tbl th { background: #1E293B; color: #FFFFFF; font-weight: 800; padding: 4.5px 4px; border: 1px solid #334155; text-align: center; }
+    .db-a4-tbl td { padding: 4px 4px; border: 1px solid #94A3B8; text-align: center; color: #0F172A; font-weight: 600; }
     .db-a4-tbl tr:nth-child(even) td { background: #F8FAFC; }
-    .db-a4-tbl tr.db-tot-row td { background: #EFF6FF; font-weight: 900; border-top: 1.5px solid #1E293B; }
-    .db-a4-bar { display: inline-flex; align-items: center; gap: 5px; width: 100%; justify-content: center; }
-    .db-a4-bar-tr { width: 60px; height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .db-a4-tbl tr.db-tot-row td { background: #EFF6FF; font-weight: 900; border-top: 1.5px solid #0F172A; }
+    .db-a4-bar { display: inline-flex; align-items: center; gap: 4px; width: 100%; justify-content: center; }
+    .db-a4-bar-tr { width: 54px; height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; flex-shrink: 0; }
     .db-a4-bar-fl { height: 100%; display: block; border-radius: 999px; }
-    .db-a4-pill { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 9.5px; font-weight: 800; }
-    .db-a4-pill.over { background: #FEE2E2; color: #B91C1C; }
-    .db-a4-pill.danger { background: #FFEDD5; color: #C2410C; }
-    .db-a4-pill.warn { background: #FEF3C7; color: #B45309; }
-    .db-a4-pill.norm { background: #E0F2FE; color: #0369A1; }
-    .db-a4-memo { margin-top: 8px; padding: 8px 11px; border-radius: 6px; background: #FFFBEB; border: 1px solid #FDE68A; font-size: 11px; color: #78350F; font-weight: 700; line-height: 1.45; }
-    .db-a4-foot { margin-top: 10px; padding-top: 6px; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-between; font-size: 9.5px; color: #64748B; font-weight: 600; }
+    .db-a4-pill { display: inline-block; padding: 1px 5px; border-radius: 4px; font-size: 9px; font-weight: 800; border: 1px solid transparent; }
+    .db-a4-pill.over { background: #FEE2E2; color: #B91C1C; border-color: #FCA5A5; }
+    .db-a4-pill.danger { background: #FFEDD5; color: #C2410C; border-color: #FDBA74; }
+    .db-a4-pill.warn { background: #FEF3C7; color: #B45309; border-color: #FCD34D; }
+    .db-a4-pill.norm { background: #E0F2FE; color: #0369A1; border-color: #7DD3FC; }
+    .db-a4-wf-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 8px; }
+    .db-a4-wf-card { border: 1px solid #94A3B8; border-radius: 6px; padding: 6px 5px; text-align: center; background: #F8FAFC; }
+    .db-a4-wf-card.is-base { border: 1.5px solid #DC2626; background: #FEF2F2; }
+    .db-a4-wf-card.is-final { border: 1.5px solid #0A8754; background: #ECFDF5; }
+    .db-a4-wf-t { font-size: 9px; font-weight: 800; color: #334155; }
+    .db-a4-wf-v { font-size: 14px; font-weight: 900; color: #0F172A; margin: 2px 0; }
+    .db-a4-wf-s { font-size: 8.8px; font-weight: 700; color: #475569; }
+    .db-diag-pill { display: inline-block; padding: 1.5px 5px; border-radius: 4px; font-size: 9px; font-weight: 900; white-space: nowrap; }
+    .db-diag-pill.t-a { background: #DCFCE7; color: #166534; border: 1px solid #166534; }
+    .db-diag-pill.t-b { background: #FEF3C7; color: #92400E; border: 1px solid #92400E; }
+    .db-diag-pill.t-c { background: #FEE2E2; color: #991B1B; border: 1px solid #991B1B; }
+    .db-diag-pill.t-ok { background: #F1F5F9; color: #334155; border: 1px solid #94A3B8; }
+    .db-a4-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 8px; page-break-inside: avoid; }
+    .db-a4-law-box { border: 1.5px solid #1E293B; border-radius: 6px; padding: 8px 10px; background: #F8FAFC; font-size: 9.8px; line-height: 1.48; color: #0F172A; margin-top: 6px; page-break-inside: avoid; }
+    .db-a4-page2 { page-break-before: always; break-before: page; margin-top: 0; padding-top: 0; border-top: none; }
+    .db-a4-memo { margin-top: 7px; padding: 7px 10px; border-radius: 6px; background: #FFFBEB; border: 1px solid #D97706; font-size: 10.5px; color: #78350F; font-weight: 700; line-height: 1.45; }
+    .db-a4-foot { margin-top: 9px; padding-top: 5px; border-top: 1px solid #94A3B8; display: flex; justify-content: space-between; font-size: 9px; color: #475569; font-weight: 600; }
   </style></head><body>${sheetHtml}<script>window.onload=function(){setTimeout(function(){window.print();},260);};<\/script></body></html>`;
-  const w = window.open('', '_blank', 'width=900,height=1050');
+  const w = window.open('', '_blank', 'width=920,height=1050');
   if (!w) { showToast('팝업 차단을 해제해 주세요.'); return; }
   w.document.open();
   w.document.write(fullHtml);
@@ -33766,4 +34510,4 @@ function copyAttFixExcelPart_(part) {
   [900, 2800].forEach(ms => setTimeout(bootAccessHookAdm_, ms));
 })();
 </script>
-<!-- taerim-hr-export-v10.11.2-2026-direct-stats -->
+<!-- taerim-hr-export-v10.12.0-stage1-52h-solution-briefing -->
