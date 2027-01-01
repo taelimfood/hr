@@ -32488,7 +32488,7 @@ function copyAttFixExcelPart_(part) {
   // ---------- 1) Silent visit logging for Admin / Leader console ----------
   window.logAdminVisitV1011_ = function(eventLabel, forceSend) {
     try {
-      if (!window.app || !app.apiUrl || !app.role) return;
+      if (typeof app === 'undefined' || !app || !app.apiUrl || !app.role) return;
       const today = getKstToday_();
       let name = '인사총무팀(관리자)', dept = '인사총무팀', empType = '관리직', role = '관리자', page = '관리자콘솔';
       if (app.role === 'leader') {
@@ -33585,19 +33585,27 @@ function copyAttFixExcelPart_(part) {
     w.document.open(); w.document.write(html); w.document.close();
   };
 
-  // Auto-prefetch access logs gently after admin console boots
+  // Auto-prefetch access logs & log already-restored admin/leader sessions on boot
+  let _accPrefetched = false;
+  function bootAccessHookAdm_() {
+    if (typeof app === 'undefined' || !app || !app.apiUrl) return;
+    if (app.role) {
+      window.logAdminVisitV1011_(app.role === 'admin' ? '관리자접속' : '반장접속', false);
+    }
+    if (!_accPrefetched && app.role === 'admin') {
+      _accPrefetched = true;
+      setTimeout(() => loadAccessLogsV1011_(false), 1200);
+    }
+  }
   if (typeof window.syncFromServer === 'function') {
     const _origAdmSync = window.syncFromServer;
-    let _accPrefetched = false;
     window.syncFromServer = async function() {
       const r = await _origAdmSync.apply(this, arguments);
-      if (!_accPrefetched && app.apiUrl && app.role === 'admin') {
-        _accPrefetched = true;
-        setTimeout(() => loadAccessLogsV1011_(false), 1800);
-      }
+      bootAccessHookAdm_();
       return r;
     };
   }
+  [900, 2800].forEach(ms => setTimeout(bootAccessHookAdm_, ms));
 })();
 </script>
-<!-- taerim-hr-export-v10.11-access-stats -->
+<!-- taerim-hr-export-v10.11.1-access-stats-fix -->
