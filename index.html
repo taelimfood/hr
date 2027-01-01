@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 포털 v10.6 (2027 Step 1) -->
+<!-- 태림인사총무HR 포털 v10.7 (Bundle A: 2027 Safe Leave + 8-Lang Complete + Beta Control) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -6787,7 +6787,7 @@
     <button type="button" class="dr-item" data-dr="apply-meal30" onclick="toggleDrawer(false); goApply('meal30')"><i data-lucide="utensils"></i><span data-i18n="qMeal30">점심·저녁 30분 신청</span></button>
     <button type="button" class="dr-item" data-dr="view-status" onclick="drawerGo('view-status')"><i data-lucide="clipboard-list"></i><span data-i18n="statusTitle">진행현황</span><span class="dr-badge" id="dr-status-cnt" style="display:none;">0</span></button>
     <button type="button" class="dr-item" data-dr="view-my" onclick="toggleDrawer(false); goMyAttendance()"><i data-lucide="calendar-clock"></i><span data-i18n="drMyHr">내 근태 · 연차</span></button>
-    <button type="button" class="dr-item" data-dr="view-my-report" onclick="toggleDrawer(false); goMyWorkReport()"><i data-lucide="bar-chart-3"></i><span>내 월간 통합 대시보드</span></button>
+    <button type="button" class="dr-item" data-dr="view-my-report" onclick="toggleDrawer(false); goMyWorkReport()"><i data-lucide="bar-chart-3"></i><span id="dr-my-report-lbl">내 월간 통합 대시보드</span></button>
     <button type="button" class="dr-item" data-dr="cert-modal" onclick="toggleDrawer(false); openCertFromMenu()"><i data-lucide="file-check-2"></i><span data-i18n="certBtn">증명서 · PDF</span></button>
     <button type="button" class="dr-item" data-dr="reinstate-modal" onclick="toggleDrawer(false); openReinstateModal()"><i data-lucide="user-check"></i><span data-i18n="rstMenuBtn">복직원 신청 (TLF33)</span></button>
 
@@ -6795,7 +6795,7 @@
     <button type="button" class="dr-item" data-dr="view-notices" onclick="drawerSub('view-notices')"><i data-lucide="megaphone"></i><span data-i18n="noticeTitle">공지사항</span><span class="dr-badge" id="dr-noti-cnt">0</span></button>
     <button type="button" class="dr-item" data-dr="view-training" onclick="drawerSub('view-training')"><i data-lucide="graduation-cap"></i><span data-i18n="qTraining">안전 교육</span><span class="dr-badge" id="dr-tr-cnt" style="display:none;">0</span></button>
     <button type="button" class="dr-item" data-dr="meal-modal" onclick="toggleDrawer(false); openMealsModal();"><i data-lucide="utensils"></i><span data-i18n="qMeals">주간 식단표</span></button>
-    <a class="dr-item" data-dr="life-lounge" href="life.html#vote" onclick="toggleDrawer(false);" style="text-decoration:none;"><i data-lucide="heart-handshake"></i><span>복지 라운지 · 특식 투표</span><span class="dr-badge" style="background:#E11D48;">투표</span></a>
+    <a class="dr-item" id="dr-life-lounge-link" data-dr="life-lounge" href="life.html#vote" onclick="toggleDrawer(false);" style="text-decoration:none;"><i data-lucide="heart-handshake"></i><span id="dr-life-lounge-lbl">복지 라운지 · 특식 투표</span><span class="dr-badge" id="dr-life-lounge-badge" style="background:#E11D48;">투표</span></a>
     <button type="button" class="dr-item" data-dr="helper-modal" onclick="toggleDrawer(false); openHelperHub_();"><i data-lucide="sparkles"></i><span id="dr-nearby-lbl">생활 도우미 (날씨·환율·병원)</span></button>
     <button type="button" class="dr-item" data-dr="view-suggestion" onclick="drawerSub('view-suggestion')"><i data-lucide="message-circle"></i><span data-i18n="qSuggestion">익명 건의</span></button>
   </nav>
@@ -7232,20 +7232,20 @@
             <div class="urg-toggle-left">
               <div class="urg-ic">🚨</div>
               <div style="min-width:0;">
-                <div style="font-size:14px; font-weight:800; color:var(--red);">긴급 지급 요청 (즉시 필요)</div>
-                <div style="font-size:11.5px; color:var(--ink-2); font-weight:600; margin-top:1px;">장화 구멍·위생복 파손 등 당일 바로 지급이 필요할 때 켜세요</div>
+                <div id="urg-ui-title" style="font-size:14px; font-weight:800; color:var(--red);">긴급 지급 요청 (즉시 필요)</div>
+                <div id="urg-ui-sub" style="font-size:11.5px; color:var(--ink-2); font-weight:600; margin-top:1px;">장화 구멍·위생복 파손 등 당일 바로 지급이 필요할 때 켜세요</div>
               </div>
             </div>
             <span class="urg-switch" id="uni-urgent-switch"></span>
             <input type="checkbox" id="uni-urgent-chk" style="display:none;">
           </div>
           <div class="urg-detail-panel" id="uni-urgent-panel">
-            <div style="font-size:12px; font-weight:800; color:#991B1B;">⚡ 긴급 사유 선택 (접수 즉시 인사총무팀에 이메일 알림 전송)</div>
+            <div id="urg-ui-hint" style="font-size:12px; font-weight:800; color:#991B1B;">⚡ 긴급 사유 선택 (접수 즉시 인사총무팀에 이메일 알림 전송)</div>
             <div class="chip-row" id="uni-urgent-chips">
-              <button type="button" class="chip tap active" data-uval="장화 구멍·누수(즉시교체)" onclick="pickUniUrgentChip_(this)">장화 구멍·누수</button>
-              <button type="button" class="chip tap" data-uval="위생복 찢어짐·파손" onclick="pickUniUrgentChip_(this)">위생복 찢어짐</button>
-              <button type="button" class="chip tap" data-uval="신규 현장 즉시투입" onclick="pickUniUrgentChip_(this)">현장 즉시투입</button>
-              <button type="button" class="chip tap" data-uval="분실·당일 긴급필요" onclick="pickUniUrgentChip_(this)">분실·긴급필요</button>
+              <button type="button" class="chip tap active" id="urg-ch-1" data-uval="장화 구멍·누수(즉시교체)" onclick="pickUniUrgentChip_(this)">장화 구멍·누수</button>
+              <button type="button" class="chip tap" id="urg-ch-2" data-uval="위생복 찢어짐·파손" onclick="pickUniUrgentChip_(this)">위생복 찢어짐</button>
+              <button type="button" class="chip tap" id="urg-ch-3" data-uval="신규 현장 즉시투입" onclick="pickUniUrgentChip_(this)">현장 즉시투입</button>
+              <button type="button" class="chip tap" id="urg-ch-4" data-uval="분실·당일 긴급필요" onclick="pickUniUrgentChip_(this)">분실·긴급필요</button>
             </div>
             <input type="text" id="uni-urgent-note" placeholder="추가 메모 (예: 왼쪽 장화 바닥 찢어짐 · 작업 중)" style="padding:10px 12px; font-size:13px; background:var(--surface);">
           </div>
@@ -8173,9 +8173,9 @@
       </button>
     </div>
 
-    <a href="life.html#vote" onclick="closeModal('modal-helper-hub');" class="tap" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 14px; border-radius:14px; background:linear-gradient(135deg,#FFF1F2 0%,#FEF3C7 100%); border:1.5px solid #FDA4AF; color:#9F1239; text-decoration:none; font-size:13px; font-weight:900; margin-bottom:12px;">
-      <span>✨ 태림 복지 라운지 · 특식 투표 · OX 퀴즈</span>
-      <span style="background:#E11D48; color:#fff; padding:3px 10px; border-radius:999px; font-size:11px;">열기 →</span>
+    <a href="life.html#vote" id="hlp-life-banner" onclick="closeModal('modal-helper-hub');" class="tap" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 14px; border-radius:14px; background:linear-gradient(135deg,#FFF1F2 0%,#FEF3C7 100%); border:1.5px solid #FDA4AF; color:#9F1239; text-decoration:none; font-size:13px; font-weight:900; margin-bottom:12px;">
+      <span id="hlp-life-banner-txt">✨ 태림 복지 라운지 · 특식 투표 · OX 퀴즈</span>
+      <span id="hlp-life-banner-cta" style="background:#E11D48; color:#fff; padding:3px 10px; border-radius:999px; font-size:11px;">열기 →</span>
     </a>
     <div style="font-size:11.5px; font-weight:800; color:var(--ink-3); margin-bottom:6px;" id="hlp-lang-title">🗣️ 8개국어 빠른 변경</div>
     <div class="hlp-lang-grid" id="hlp-lang-grid"></div>
@@ -10159,6 +10159,9 @@ function parseCfg(raw) {
   if (raw.kakaoJsKey !== undefined) c.kakaoJsKey = String(raw.kakaoJsKey || '').trim();
   if (raw.factoryLoc !== undefined) { try { c.factoryLoc = typeof raw.factoryLoc === 'string' ? JSON.parse(raw.factoryLoc) : raw.factoryLoc; } catch(e){} }
   if (raw.splashNoticeIds !== undefined) { try { const parsed = typeof raw.splashNoticeIds === 'string' ? JSON.parse(raw.splashNoticeIds) : raw.splashNoticeIds; c.splashNoticeIds = Array.isArray(parsed) ? parsed : []; } catch(e){ c.splashNoticeIds = []; } }
+  if (raw.ignoreLegacyFixedYear !== undefined && raw.ignoreLegacyFixedYear !== '') c.ignoreLegacyFixedYear = Number(raw.ignoreLegacyFixedYear) || 0;
+  if (raw.showLifeInPortal !== undefined && raw.showLifeInPortal !== '') c.showLifeInPortal = String(raw.showLifeInPortal) !== 'false' && raw.showLifeInPortal !== false;
+  if (raw.prevYearSnapshots !== undefined && raw.prevYearSnapshots !== '') { try { c.prevYearSnapshots = typeof raw.prevYearSnapshots === 'string' ? JSON.parse(raw.prevYearSnapshots) : raw.prevYearSnapshots; } catch(e){} }
   if (raw.trDateVis !== undefined && raw.trDateVis !== '') {
     try {
       const pv = typeof raw.trDateVis === 'string' ? JSON.parse(raw.trDateVis) : raw.trDateVis;
@@ -12032,15 +12035,17 @@ function getLeaveStats(nm) {
     };
   }
 
-  const fixedTot = Number(emp[11] || 0);
+  const ignoreLegacy = Number(c.ignoreLegacyFixedYear || 0) >= curYr && curYr >= 2027;
+  const fixedTot = ignoreLegacy ? 0 : Number(emp[11] || 0);
   const totalDays = fixedTot > 0 ? fixedTot : ent.totalDays;
+  const effCutoffDt = (cutoffDt && (!ignoreLegacy || cutoffDt.startsWith(String(curYr) + '-'))) ? cutoffDt : '';
   const seenPost = new Set();
   let portalUsed = 0;
   (app.data.requests || []).forEach(r => {
     if (r.kind !== 'LEAVE' || r.rejected || r.name !== nm) return;
     const dsList = expandLeaveDates(r.date).filter(d => d.startsWith(String(curYr)));
-    if (cutoffDt) {
-      const post = dsList.filter(d => d > cutoffDt);
+    if (effCutoffDt) {
+      const post = dsList.filter(d => d > effCutoffDt);
       if (!post.length) return;
       const dVal = String(r.date || '').includes('~') ? post.length : Number(r.days || 0);
       post.forEach(d => seenPost.add(d));
@@ -12052,12 +12057,12 @@ function getLeaveStats(nm) {
       portalUsed = Math.round((portalUsed + dInYr) * 100) / 100;
     }
   });
-  // A안: 2027년+(cutoffDt 공백)에도 엑셀 [연차] · [근태데이터]의 수기 연차까지 중복 없이 100% 합산
+  // A안: 2027년+(effCutoffDt 공백)에도 엑셀 [연차] · [근태데이터]의 수기 연차까지 중복 없이 100% 합산
   (app.data.leaveHistory || []).forEach(lh => {
     if (!Array.isArray(lh) || lh.length < 5) return;
     const sDt = String(lh[0] || '').trim().slice(0, 10);
     if (String(lh[2] || '').trim() !== nm || Number(lh[5] || 0)) return;
-    if (sDt.startsWith(String(curYr)) && (!cutoffDt || sDt > cutoffDt) && !seenPost.has(sDt)) {
+    if (sDt.startsWith(String(curYr)) && (!effCutoffDt || sDt > effCutoffDt) && !seenPost.has(sDt)) {
       seenPost.add(sDt);
       portalUsed = Math.round((portalUsed + Number(lh[4] || 0)) * 100) / 100;
     }
@@ -12071,7 +12076,7 @@ function getLeaveStats(nm) {
       if (lvH <= 0) return;
       const dn = Number(r[0] || 0);
       const iso = `${rY}-${String(rM).padStart(2,'0')}-${String(dn).padStart(2,'0')}`;
-      if ((!cutoffDt || iso > cutoffDt) && !seenPost.has(iso)) {
+      if ((!effCutoffDt || iso > effCutoffDt) && !seenPost.has(iso)) {
         seenPost.add(iso);
         portalUsed = Math.round((portalUsed + (lvH >= 8 ? 1.0 : (lvH >= 4 ? 0.5 : 0.25))) * 100) / 100;
       }
@@ -12215,12 +12220,12 @@ function updateLeaveRangeUI() {
       const over = sel.days > remain;
       const afterRem = Math.round((remain - sel.days) * 100) / 100;
       const txt = L('rangeDeduct', { d: sel.days, over: over ? L('overBal') : '' });
-      const afterHtml = nm ? `<div class="lv-after-pill ${over ? 'over' : ''}"><span>${over ? '⚠️ 잔여 연차 초과' : '✨ 신청 후 예상 잔여'}</span><span>${remain}${u} → <b>${afterRem}${u}</b></span></div>` : '';
+      const afterHtml = nm ? `<div class="lv-after-pill ${over ? 'over' : ''}"><span>${esc(over ? L107_('lvAfterOver') : L107_('lvAfterRemain'))}</span><span>${remain}${u} → <b>${afterRem}${u}</b></span></div>` : '';
       sumBox.innerHTML = `<div class="range-pill ${over?'warn':''}"><div><div>${txt}</div>${exLine}</div><b style="flex-shrink:0;">${sel.days}${u}</b></div>${afterHtml}`;
     } else if (sel.days > 0 && nm) {
       const over = sel.days > remain;
       const afterRem = Math.round((remain - sel.days) * 100) / 100;
-      sumBox.innerHTML = `<div class="lv-after-pill ${over ? 'over' : ''}"><span>${over ? '⚠️ 잔여 연차 초과' : `✨ 신청 후 예상 잔여 (${sel.days}${u} 차감)`}</span><span>${remain}${u} → <b>${afterRem}${u}</b></span></div>`;
+      sumBox.innerHTML = `<div class="lv-after-pill ${over ? 'over' : ''}"><span>${esc(over ? L107_('lvAfterOver') : L107_('lvAfterRemainD', { d: sel.days + u }))}</span><span>${remain}${u} → <b>${afterRem}${u}</b></span></div>`;
     } else {
       sumBox.innerHTML = '';
     }
@@ -14223,7 +14228,7 @@ function renderIdxLoginHelp_(msg, showCall) {
   const box = document.getElementById('my-login-help-box');
   if (!box) return;
   if (!msg) { box.classList.remove('show'); box.innerHTML = ''; return; }
-  box.innerHTML = `<div>${esc(msg)}</div>${showCall ? `<a class="login-help-call tap" href="tel:031-930-6442">📞 인사총무팀 전화 문의 (031-930-6442)</a>` : ''}`;
+  box.innerHTML = `<div>${esc(msg)}</div>${showCall ? `<a class="login-help-call tap" href="tel:031-930-6442">${esc(L107_('loginCallHr'))} (031-930-6442)</a>` : ''}`;
   box.classList.add('show');
 }
 function verifyMyLogin() {
@@ -14231,8 +14236,8 @@ function verifyMyLogin() {
   const emp = app.data.employees.find(e=>e[1]===nm); if (!emp) return;
   if (isEmpRetired_(emp)) {
     localStorage.removeItem(KEY_REMEMBER);
-    renderIdxLoginHelp_('퇴사 처리된 계정입니다. 과거 증명서 발급이나 근태 확인이 필요하시면 인사총무팀으로 문의해 주세요.', true);
-    showToast('퇴사 처리된 계정으로 로그인할 수 없습니다.');
+    renderIdxLoginHelp_(L107_('loginRetiredMsg'), true);
+    showToast(L107_('loginRetiredToast'));
     return;
   }
   if (!checkEmpPassword(emp, pw)) {
@@ -14240,7 +14245,7 @@ function verifyMyLogin() {
     const hasCustom = Boolean(String(emp[9]||'').trim());
     showToast(hasCustom ? L('pwErrCustom') : L('pwErrDef'));
     if (_idxPwFailCnt >= 3) {
-      renderIdxLoginHelp_(`비밀번호가 ${_idxPwFailCnt}회 연속 일치하지 않습니다. 초기 비밀번호는 생년월일 6자리이며, 분실 시 인사총무팀에서 즉시 초기화해 드립니다.`, true);
+      renderIdxLoginHelp_(L107_('loginFailHelp', { n: _idxPwFailCnt }), true);
     }
     return;
   }
@@ -14614,7 +14619,8 @@ function openMyLeaveUsagePopup_(targetYrOverride) {
   const hireYr = Number(String(st.hireDate || '').slice(0, 4)) || curYr;
   const entPrev = hireYr > targetYr ? { totalDays: 0 } : calcEntitlement(st.hireDate, targetYr);
   const grantVal = isPrev ? entPrev.totalDays : st.totalDays;
-  const expectedUsed = isPrev ? (st.used25 > 0 ? st.used25 : tl.currentSum) : st.used;
+  const _snapValP = getIdxPrevYearSnap_(nm, targetYr, st.used25);
+  const expectedUsed = isPrev ? (_snapValP !== null ? _snapValP : tl.currentSum) : st.used;
   const remainVal = isPrev ? Math.round((grantVal - expectedUsed) * 100) / 100 : st.remain;
 
   document.getElementById('mlq-title').textContent = st.isChoktak
@@ -14777,7 +14783,8 @@ function renderMyDash() {
     if (detBtn) detBtn.style.display = '';
     const hireYr = Number(String(st.hireDate || '').slice(0, 4)) || curYr;
     const prevEnt = hireYr > prevYr ? { totalDays: 0, completedYears: 0 } : calcEntitlement(st.hireDate, prevYr);
-    const prevUsed = st.used25 > 0 ? st.used25 : (Math.round((reqDaysTargetYr + recLeaveDaysSum) * 100) / 100);
+    const _snapValM = getIdxPrevYearSnap_(nm, prevYr, st.used25);
+    const prevUsed = _snapValM !== null ? _snapValM : (Math.round((reqDaysTargetYr + recLeaveDaysSum) * 100) / 100);
     const prevRemain = Math.max(0, Math.round((prevEnt.totalDays - prevUsed) * 100) / 100);
     const prevRate = prevEnt.totalDays > 0 ? Number(((prevUsed / prevEnt.totalDays) * 100).toFixed(1)) : 0;
     document.getElementById('my-lv-kpis').innerHTML = `
@@ -15836,8 +15843,9 @@ function renderHomeMealCard_() {
   const badges = detectMealDietBadges_(menuStr);
   const badgeHtml = badges.slice(0, 3).map(b => `<span class="meal-diet-pill ${b.cls}">${esc(b.txt)}</span>`).join('');
 
+  const showLife = isLifePortalVisible_();
   wrap.innerHTML = `
-    <button type="button" class="meal-home-card has-life-strip tap" onclick="openMealsModal()">
+    <button type="button" class="meal-home-card ${showLife ? 'has-life-strip' : ''} tap" onclick="openMealsModal()">
       <img class="meal-home-mascot" src="${HR_INNER_CHARS.meal}" alt="구내식당 식단 안내">
       <div class="meal-home-body">
         <div class="meal-home-top">
@@ -15848,10 +15856,10 @@ function renderHomeMealCard_() {
       </div>
       <span class="meal-home-cta"><span>${esc(mt.weeklyBtn)}</span><i data-lucide="chevron-right"></i></span>
     </button>
-    <a href="life.html#vote" class="meal-life-strip tap">
+    ${showLife ? `<a href="life.html#vote" class="meal-life-strip tap">
       <span>${esc(getLifeStripText_().msg)}</span>
       <span class="meal-life-pill">${esc(getLifeStripText_().cta)}</span>
-    </a>
+    </a>` : ''}
   `;
   if (window.lucide) lucide.createIcons();
 }
@@ -15949,7 +15957,7 @@ function renderMealsModalBody_() {
         <div style="min-width:0; flex:1;">
           <div class="mm-mascot-title">${esc(L('mealPopTitle'))}</div>
           <div class="mm-mascot-sub">${esc(topHint)}</div>
-          <a href="life.html#vote" class="btn btn-sm tap tap-light" style="margin-top:7px; padding:6px 11px; font-size:12px; border-radius:999px; background:linear-gradient(135deg,#E11D48,#FB7185); color:#fff; text-decoration:none; display:inline-flex;">${esc(getLifeStripText_().modalBtn)}</a>
+          ${isLifePortalVisible_() ? `<a href="life.html#vote" class="btn btn-sm tap tap-light" style="margin-top:7px; padding:6px 11px; font-size:12px; border-radius:999px; background:linear-gradient(135deg,#E11D48,#FB7185); color:#fff; text-decoration:none; display:inline-flex;">${esc(getLifeStripText_().modalBtn)}</a>` : ''}
         </div>
       </div>
     `;
@@ -21190,4 +21198,285 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 })();
 </script>
-<!-- taerim-hr-export-v10.6-step1-2027-foundation -->
+<script id="taerim-v107-bundle-a-script">
+(function() {
+  window.getIdxPrevYearSnap_ = function(nm, targetYr, fallback25) {
+    const c = (app && app.data && app.data.config) || {};
+    const snapYr = (c.prevYearSnapshots && c.prevYearSnapshots[String(targetYr)]) || null;
+    if (snapYr && snapYr[nm] !== undefined && snapYr[nm] !== null && snapYr[nm] !== '') {
+      return Number(snapYr[nm]) || 0;
+    }
+    if (Number(targetYr) <= 2025 && Number(fallback25 || 0) > 0) {
+      return Number(fallback25);
+    }
+    return null;
+  };
+
+  window.isLifePortalVisible_ = function() {
+    const c = (app && app.data && app.data.config) || {};
+    return c.showLifeInPortal !== false;
+  };
+  window.syncLifePortalVisibility_ = function() {
+    const show = isLifePortalVisible_();
+    const drLink = document.getElementById('dr-life-lounge-link');
+    if (drLink) drLink.style.display = show ? '' : 'none';
+    const hlpBanner = document.getElementById('hlp-life-banner');
+    if (hlpBanner) hlpBanner.style.display = show ? 'flex' : 'none';
+  };
+
+  const I18N_V107 = {
+    ko: {
+      skipSplashToday: '오늘 하루 스플래시 건너뛰기',
+      skipSplashToast: '오늘 하루 첫 안내 화면을 건너뜁니다.',
+      lvAfterRemain: '✨ 신청 후 예상 잔여',
+      lvAfterRemainD: '✨ 신청 후 예상 잔여 ({d} 차감)',
+      lvAfterOver: '⚠️ 잔여 연차 초과',
+      loginRetiredMsg: '퇴사 처리된 계정입니다. 과거 증명서 발급이나 근태 확인이 필요하시면 인사총무팀으로 문의해 주세요.',
+      loginRetiredToast: '퇴사 처리된 계정으로 로그인할 수 없습니다.',
+      loginFailHelp: '비밀번호가 {n}회 연속 일치하지 않습니다. 초기 비밀번호는 생년월일 6자리이며, 분실 시 인사총무팀에서 즉시 초기화해 드립니다.',
+      loginCallHr: '📞 인사총무팀 전화 문의',
+      urgTitle: '긴급 지급 요청 (즉시 필요)',
+      urgSub: '장화 구멍·위생복 파손 등 당일 바로 지급이 필요할 때 켜세요',
+      urgHint: '⚡ 긴급 사유 선택 (접수 즉시 인사총무팀에 이메일 알림 전송)',
+      urgCh1: '장화 구멍·누수', urgCh2: '위생복 찢어짐', urgCh3: '현장 즉시투입', urgCh4: '분실·긴급필요',
+      urgNotePh: '추가 메모 (예: 왼쪽 장화 바닥 찢어짐 · 작업 중)',
+      drMyReport: '내 월간 통합 대시보드',
+      drLifeLounge: '복지 라운지 · 특식 투표',
+      drLifeBadge: '투표',
+      hlpLifeTxt: '✨ 태림 복지 라운지 · 특식 투표 · OX 퀴즈',
+      hlpLifeCta: '열기 →',
+      segMyReport: '통합 대시보드',
+      rejAlertTitle: '반려된 신청 확인 필요',
+      rejEditTitle: '반려 건 수정 후 재신청'
+    },
+    en: {
+      skipSplashToday: 'Skip intro screen for today',
+      skipSplashToast: 'Intro screen will be skipped for today.',
+      lvAfterRemain: '✨ Balance after request',
+      lvAfterRemainD: '✨ Balance after ({d} used)',
+      lvAfterOver: '⚠️ Exceeds remaining leave',
+      loginRetiredMsg: 'This account is marked as resigned. Please contact HR for past certificates or records.',
+      loginRetiredToast: 'Resigned accounts cannot log in.',
+      loginFailHelp: 'Incorrect password {n} times. Default is 6-digit birth date (YYMMDD). Contact HR to reset.',
+      loginCallHr: '📞 Call HR Team',
+      urgTitle: 'Urgent Request (Needed Today)',
+      urgSub: 'Turn on for torn uniform, leaking boots, or immediate shift need',
+      urgHint: '⚡ Select urgent reason (Instant email alert to HR)',
+      urgCh1: 'Boots Hole/Leak', urgCh2: 'Torn Uniform', urgCh3: 'Immediate Shift', urgCh4: 'Lost / Urgent',
+      urgNotePh: 'Extra note (e.g. left boot sole torn during shift)',
+      drMyReport: 'My Monthly Work Report',
+      drLifeLounge: 'Life Lounge · Meal Vote',
+      drLifeBadge: 'Vote',
+      hlpLifeTxt: '✨ Taelim Life Lounge · Meal Vote · OX Quiz',
+      hlpLifeCta: 'Open →',
+      segMyReport: 'Work Report',
+      rejAlertTitle: 'Rejected Requests Need Review',
+      rejEditTitle: 'Edit & Resubmit Request'
+    },
+    vi: {
+      skipSplashToday: 'Bỏ qua màn hình chào hôm nay',
+      skipSplashToast: 'Sẽ bỏ qua màn hình chào trong hôm nay.',
+      lvAfterRemain: '✨ Phép còn lại dự kiến',
+      lvAfterRemainD: '✨ Còn lại sau khi trừ {d}',
+      lvAfterOver: '⚠️ Vượt quá số ngày phép còn lại',
+      loginRetiredMsg: 'Tài khoản đã nghỉ việc. Vui lòng liên hệ Phòng Nhân sự nếu cần giấy tờ cũ.',
+      loginRetiredToast: 'Tài khoản đã nghỉ việc không thể đăng nhập.',
+      loginFailHelp: 'Sai mật khẩu {n} lần liên tiếp. Mật khẩu mặc định là 6 số ngày sinh. Liên hệ Nhân sự để đặt lại.',
+      loginCallHr: '📞 Gọi Phòng Nhân sự',
+      urgTitle: 'Yêu cầu cấp khẩn cấp (Cần ngay hôm nay)',
+      urgSub: 'Bật khi ủng thủng, áo bảo hộ rách cần đổi ngay trong ngày',
+      urgHint: '⚡ Chọn lý do khẩn cấp (Gửi thông báo ngay cho Nhân sự)',
+      urgCh1: 'Ủng thủng·rò nước', urgCh2: 'Áo bảo hộ rách', urgCh3: 'Vào ca ngay', urgCh4: 'Mất·Cần gấp',
+      urgNotePh: 'Ghi chú thêm (VD: Ủng trái bị rách đế)',
+      drMyReport: 'Báo cáo công tháng của tôi',
+      drLifeLounge: 'Lounge Phúc lợi · Bình chọn món',
+      drLifeBadge: 'Bình chọn',
+      hlpLifeTxt: '✨ Lounge Phúc lợi · Bình chọn món · OX Quiz',
+      hlpLifeCta: 'Mở →',
+      segMyReport: 'Báo cáo tháng',
+      rejAlertTitle: 'Cần kiểm tra đơn bị từ chối',
+      rejEditTitle: 'Chỉnh sửa & Gửi lại đơn'
+    },
+    th: {
+      skipSplashToday: 'ข้ามหน้าต้อนรับสำหรับวันนี้',
+      skipSplashToast: 'จะข้ามหน้าต้อนรับสำหรับวันนี้',
+      lvAfterRemain: '✨ วันลาคงเหลือหลังยื่น',
+      lvAfterRemainD: '✨ คงเหลือหลังหัก {d}',
+      lvAfterOver: '⚠️ เกินจำนวนวันลาคงเหลือ',
+      loginRetiredMsg: 'บัญชีนี้พ้นสภาพพนักงานแล้ว หากต้องการเอกสารย้อนหลังโปรดติดต่อฝ่ายบุคคล',
+      loginRetiredToast: 'บัญชีที่ลาออกแล้วไม่สามารถเข้าสู่ระบบได้',
+      loginFailHelp: 'รหัสผ่านผิด {n} ครั้ง รหัสเริ่มต้นคือวันเกิด 6 หลัก หากลืมโปรดติดต่อฝ่ายบุคคล',
+      loginCallHr: '📞 โทรติดต่อฝ่ายบุคคล',
+      urgTitle: 'ขอเบิกด่วน (ต้องการใช้วันนี้)',
+      urgSub: 'เปิดเมื่อรองเท้าบูทรั่วหรือชุดขาด ต้องเปลี่ยนทันทีในวันนี้',
+      urgHint: '⚡ เลือกเหตุผลด่วน (แจ้งเตือนฝ่ายบุคคลทันที)',
+      urgCh1: 'บูทรั่ว·ขาด', urgCh2: 'ชุดทำงานขาด', urgCh3: 'เข้ากะทันที', urgCh4: 'หาย·จำเป็นด่วน',
+      urgNotePh: 'หมายเหตุเพิ่มเติม (เช่น พื้นรองเท้าบูทซ้ายขาด)',
+      drMyReport: 'รายงานการทำงานรายเดือน',
+      drLifeLounge: 'เลานจ์สวัสดิการ · โหวตเมนูพิเศษ',
+      drLifeBadge: 'โหวต',
+      hlpLifeTxt: '✨ เลานจ์สวัสดิการ · โหวตเมนูพิเศษ · ควิซ OX',
+      hlpLifeCta: 'เปิด →',
+      segMyReport: 'รายงานเดือน',
+      rejAlertTitle: 'มีคำขอที่ถูกปฏิเสธต้องตรวจสอบ',
+      rejEditTitle: 'แก้ไขและส่งคำขอใหม่'
+    },
+    ru: {
+      skipSplashToday: 'Пропустить заставку сегодня',
+      skipSplashToast: 'Заставка будет пропущена до конца дня.',
+      lvAfterRemain: '✨ Остаток после заявки',
+      lvAfterRemainD: '✨ Остаток после списания {d}',
+      lvAfterOver: '⚠️ Превышает остаток отпуска',
+      loginRetiredMsg: 'Аккаунт уволенного сотрудника. Для справок обратитесь в отдел кадров.',
+      loginRetiredToast: 'Вход для уволенных сотрудников закрыт.',
+      loginFailHelp: 'Неверный пароль {n} раз подряд. Начальный пароль — 6 цифр даты рождения. Обратитесь в HR для сброса.',
+      loginCallHr: '📞 Позвонить в отдел кадров',
+      urgTitle: 'Срочная выдача (нужно сегодня)',
+      urgSub: 'Включите при порванной форме или протекающих сапогах',
+      urgHint: '⚡ Выберите срочную причину (Мгновенное уведомление в HR)',
+      urgCh1: 'Сапоги порваны', urgCh2: 'Форма порвана', urgCh3: 'Срочный выход', urgCh4: 'Утеря·Срочно',
+      urgNotePh: 'Доп. заметка (напр.: порвана подошва сапога)',
+      drMyReport: 'Мой месячный отчёт работы',
+      drLifeLounge: 'Лаунж общения · Голосование',
+      drLifeBadge: 'Голос',
+      hlpLifeTxt: '✨ Лаунж Taelim · Спецменю · OX Викторина',
+      hlpLifeCta: 'Открыть →',
+      segMyReport: 'Отчёт',
+      rejAlertTitle: 'Есть отклонённые заявки',
+      rejEditTitle: 'Исправить и отправить снова'
+    },
+    kk: {
+      skipSplashToday: 'Бүгін кіріспе экранды өткізу',
+      skipSplashToast: 'Бүгін кіріспе экран көрсетілмейді.',
+      lvAfterRemain: '✨ Өтініштен кейінгі қалдық',
+      lvAfterRemainD: '✨ Қалдық ({d} шегерілген соң)',
+      lvAfterOver: '⚠️ Қалған демалыстан асып кетті',
+      loginRetiredMsg: 'Жұмыстан шыққан қызметкер тіркелгісі. Анықтама үшін кадр бөліміне хабарласыңыз.',
+      loginRetiredToast: 'Жұмыстан шыққан тіркелгімен кіруге болмайды.',
+      loginFailHelp: 'Құпиясөз {n} рет қате енгізілді. Бастапқы құпиясөз — туған күннің 6 саны. HR бөліміне хабарласыңыз.',
+      loginCallHr: '📞 Кадр бөліміне қоңырау шалу',
+      urgTitle: 'Шұғыл сұраныс (бүгін қажет)',
+      urgSub: 'Етік тесілсе немесе киім жыртылса бүгін алу үшін қосыңыз',
+      urgHint: '⚡ Шұғыл себепті таңдаңыз (HR бөліміне дереу хабарланады)',
+      urgCh1: 'Етік тесілді', urgCh2: 'Киім жыртылды', urgCh3: 'Шұғыл ауысым', urgCh4: 'Жоғалды·Шұғыл',
+      urgNotePh: 'Қосымша ескерту (мыс.: сол етік жыртылды)',
+      drMyReport: 'Айлық жұмыс есебім',
+      drLifeLounge: 'Демалыс лаунжы · Мәзір дауысы',
+      drLifeBadge: 'Дауыс',
+      hlpLifeTxt: '✨ Taelim Лаунж · Арнайы мәзір · OX Викторина',
+      hlpLifeCta: 'Ашу →',
+      segMyReport: 'Айлық есеп',
+      rejAlertTitle: 'Қабылданбаған өтініштерді тексеріңіз',
+      rejEditTitle: 'Түзетіп қайта жіберу'
+    },
+    ne: {
+      skipSplashToday: 'आजको लागि सुरु स्क्रिन छोड्नुहोस्',
+      skipSplashToast: 'आजको लागि सुरु स्क्रिन देखाइने छैन।',
+      lvAfterRemain: '✨ निवेदनपछि बाँकी बिदा',
+      lvAfterRemainD: '✨ बाँकी ({d} कट्टा पछि)',
+      lvAfterOver: '⚠️ बाँकी बिदाभन्दा बढी भयो',
+      loginRetiredMsg: 'यो खाता राजीनामा भइसकेको छ। पुराना कागजातका लागि HR मा सम्पर्क गर्नुहोस्।',
+      loginRetiredToast: 'राजीनामा भइसकेको खातामा लगइन गर्न मिल्दैन।',
+      loginFailHelp: 'पासवर्ड {n} पटक गलत भयो। सुरुको पासवर्ड जन्ममितिको ६ अंक हो। रिसेट गर्न HR मा फोन गर्नुहोस्।',
+      loginCallHr: '📞 HR टिममा फोन गर्नुहोस्',
+      urgTitle: 'अत्यावश्यक माग (आजै चाहिने)',
+      urgSub: 'बुट प्वाल परेमा वा लुगा च्यातिएर आजै फेर्नुपरेमा अन गर्नुहोस्',
+      urgHint: '⚡ अत्यावश्यक कारण छान्नुहोस् (HR लाई तुरुन्त इमेल जान्छ)',
+      urgCh1: 'बुट प्वाल·चुहिने', urgCh2: 'लुगा च्यातिएको', urgCh3: 'तुरुन्त ड्युटी', urgCh4: 'हरायो·अत्यावश्यक',
+      urgNotePh: 'थप विवरण (उदा: देब्रे बुट च्यातिएको)',
+      drMyReport: 'मेरो मासिक काम रिपोर्ट',
+      drLifeLounge: 'वेलफेयर लाउन्ज · खाना भोट',
+      drLifeBadge: 'भोट',
+      hlpLifeTxt: '✨ तालिम लाउन्ज · विशेष खाना भोट · OX क्विज',
+      hlpLifeCta: 'खोल्नुहोस् →',
+      segMyReport: 'मासिक रिपोर्ट',
+      rejAlertTitle: 'अस्वीकृत निवेदन जाँच गर्नुहोस्',
+      rejEditTitle: 'सच्याएर पुन: निवेदन दिनुहोस्'
+    },
+    my: {
+      skipSplashToday: 'ယနေ့အတွက် အစစာမျက်နှာ ကျော်မည်',
+      skipSplashToast: 'ယနေ့အတွက် အစစာမျက်နှာကို ကျော်ထားပါမည်။',
+      lvAfterRemain: '✨ လျှောက်ပြီး ကျန်ရှိခွင့်',
+      lvAfterRemainD: '✨ ကျန်ရှိခွင့် ({d} နုတ်ပြီး)',
+      lvAfterOver: '⚠️ ကျန်ရှိခွင့်ထက် ကျော်လွန်နေသည်',
+      loginRetiredMsg: 'အလုပ်ထွက်ပြီး အကောင့်ဖြစ်ပါသည်။ စာရွက်စာတမ်းလိုအပ်ပါက HR သို့ ဆက်သွယ်ပါ။',
+      loginRetiredToast: 'အလုပ်ထွက်ပြီး အကောင့်ဖြင့် ဝင်၍မရပါ။',
+      loginFailHelp: 'စကားဝှက် {n} ကြိမ် မှားယွင်းနေပါသည်။ မူလစကားဝှက်မှာ မွေးနေ့ ၆ လုံးဖြစ်ပြီး မေ့သွားပါက HR တွင် ပြန်လည်သတ်မှတ်နိုင်ပါသည်။',
+      loginCallHr: '📞 HR ဌာနသို့ ဖုန်းဆက်ရန်',
+      urgTitle: 'အရေးပေါ်တောင်းခံရန် (ယနေ့လိုအပ်)',
+      urgSub: 'ဘွတ်ဖိနပ်ပေါက်ခြင်း၊ ဝတ်စုံပြဲခြင်းကြောင့် ယနေ့ချက်ချင်းလဲလိုလျှင် ဖွင့်ပါ',
+      urgHint: '⚡ အရေးပေါ်အကြောင်းရင်း ရွေးပါ (HR သို့ ချက်ချင်းအီးမေးလ်ပို့မည်)',
+      urgCh1: 'ဖိနပ်ပေါက်·ရေဝင်', urgCh2: 'ဝတ်စုံပြဲသွား', urgCh3: 'ချက်ချင်းအလုပ်ဝင်', urgCh4: 'ပျောက်ဆုံး·အရေးပေါ်',
+      urgNotePh: 'ထပ်ဆောင်းမှတ်ချက် (ဥပမာ - ဘယ်ဘက်ဖိနပ်အောက်ခြေပြဲ)',
+      drMyReport: 'ကျွန်ုပ်၏ လစဉ်အလုပ်အစီရင်ခံစာ',
+      drLifeLounge: 'ဝန်ထမ်းနားနေခန်း · ဟင်းမဲပေး',
+      drLifeBadge: 'မဲပေး',
+      hlpLifeTxt: '✨ Taelim နားနေခန်း · အထူးဟင်းမဲပေး · OX ဉာဏ်စမ်း',
+      hlpLifeCta: 'ဖွင့်မည် →',
+      segMyReport: 'လစဉ်အစီရင်ခံစာ',
+      rejAlertTitle: 'ပယ်ချခံရသော လျှောက်လွှာ စစ်ဆေးရန်',
+      rejEditTitle: 'ပြင်ဆင်ပြီး ပြန်လည်လျှောက်ထားရန်'
+    }
+  };
+
+  window.L107_ = function(key, vars) {
+    const lg = (typeof app !== 'undefined' && app.lang && I18N_V107[app.lang]) ? app.lang : 'ko';
+    let s = (I18N_V107[lg] && I18N_V107[lg][key]) || I18N_V107.ko[key] || key;
+    if (vars) Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(String(vars[k])); });
+    return s;
+  };
+
+  window.applyV107Lang_ = function() {
+    const setT = (id, key) => { const el = document.getElementById(id); if (el) el.textContent = L107_(key); };
+    setT('splash-skip-today-btn', 'skipSplashToday');
+    setT('urg-ui-title', 'urgTitle');
+    setT('urg-ui-sub', 'urgSub');
+    setT('urg-ui-hint', 'urgHint');
+    setT('urg-ch-1', 'urgCh1'); setT('urg-ch-2', 'urgCh2'); setT('urg-ch-3', 'urgCh3'); setT('urg-ch-4', 'urgCh4');
+    const un = document.getElementById('uni-urgent-note'); if (un) un.placeholder = L107_('urgNotePh');
+    setT('dr-my-report-lbl', 'drMyReport');
+    setT('dr-life-lounge-lbl', 'drLifeLounge');
+    setT('dr-life-lounge-badge', 'drLifeBadge');
+    setT('hlp-life-banner-txt', 'hlpLifeTxt');
+    setT('hlp-life-banner-cta', 'hlpLifeCta');
+    setT('seg-my-report-txt', 'segMyReport');
+    setT('idx-ra-title', 'rejAlertTitle');
+    setT('idx-re-title', 'rejEditTitle');
+    syncLifePortalVisibility_();
+  };
+
+  const _origSkip = window.skipSplashToday_;
+  if (typeof _origSkip === 'function') {
+    window.skipSplashToday_ = function() {
+      try {
+        const d = new Date();
+        localStorage.setItem('taerim_hr_v106_splash_skip_day', `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);
+      } catch (e) {}
+      if (typeof showToast === 'function') showToast(L107_('skipSplashToast'));
+      if (typeof finishSplashNow === 'function') finishSplashNow();
+    };
+  }
+
+  const _origSetLang = window.setLang;
+  if (typeof _origSetLang === 'function') {
+    window.setLang = function() {
+      const r = _origSetLang.apply(this, arguments);
+      applyV107Lang_();
+      if (typeof updateLeaveRangeUI === 'function') updateLeaveRangeUI();
+      return r;
+    };
+  }
+  const _origRenderHome = window.renderHome;
+  if (typeof _origRenderHome === 'function') {
+    window.renderHome = function() {
+      const r = _origRenderHome.apply(this, arguments);
+      syncLifePortalVisibility_();
+      return r;
+    };
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => applyV107Lang_(), 80);
+  });
+})();
+</script>
+<!-- taerim-hr-export-v10.7-bundle-a-2027-safe-rollover -->

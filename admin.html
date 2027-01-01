@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 관리자 콘솔 v10.6 (2027 Step 1) -->
+<!-- 태림인사총무HR 관리자 콘솔 v10.7 (Bundle A: 2027 Safe Rollover + Checklist + Beta Control) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -8103,9 +8103,31 @@
                 <button type="button" class="btn btn-navy btn-xs tap tap-light" onclick="openYearRolloverModal_()">
                   <i data-lucide="sparkles"></i><span>② 2027년 회계연도 전환 마법사</span>
                 </button>
+                <button type="button" class="btn btn-soft btn-xs tap" onclick="scrollToLaunchChecklist2027_()">
+                  <i data-lucide="list-checks"></i><span>일정 체크리스트</span>
+                </button>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- v10.7 Bundle A: 2027 Launch Interactive Checklist Card -->
+        <div class="card" id="set-launch-2027-card" style="border:1.5px solid #A5B4FC; background:linear-gradient(155deg, rgba(238,242,255,0.72) 0%, rgba(255,255,255,0.98) 100%);">
+          <div class="card-head" style="margin-bottom:10px;">
+            <div class="card-title"><i data-lucide="list-checks" style="color:#4338CA;"></i><span>2027년 정식 오픈 · 날짜별 실행 체크리스트</span><span class="badge b-purple" id="lc27-prog-badge">0 / 13 완료</span></div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-soft btn-xs tap" onclick="openJan4RolloverNoticeDraft_()">
+                <i data-lucide="megaphone"></i><span>1/4 연차정산 안내 공지 바로 작성</span>
+              </button>
+              <button type="button" class="btn btn-navy btn-xs tap tap-light" onclick="openYearRolloverModal_()">
+                <i data-lucide="sparkles"></i><span>2027 전환 마법사</span>
+              </button>
+            </div>
+          </div>
+          <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:12px; line-height:1.55;">
+            1/4(월) 2026년 진마감 → 1/7~8 2026 연차 마감 후 <b>2027년 전환 마법사</b>를 실행하는 안전 순서입니다. 체크 상태는 구글 시트 설정에 자동 저장됩니다.
+          </p>
+          <div id="lc27-checklist-body"></div>
         </div>
 
         
@@ -8400,12 +8422,26 @@
             <button type="button" class="btn btn-outline btn-xs tap" onclick="syncFromServer(true)"><i data-lucide="refresh-cw"></i>시트 새로고침</button>
           </div>
 
-          <div class="labs-banner">
-            <div style="font-size:13px; color:var(--ink-2); line-height:1.55;">
-              기존 HR 포털과 완전히 다른 컨셉으로 제작된 <b>4대 독립 확장 서비스</b>를 새 탭으로 열거나 아래 편집기에서 <b>문구·항목·투표·사진·티켓을 바로 수정</b>할 수 있습니다.<br>
-              저장 시 구글 스프레드시트(<code>구글 Apps Script</code>)에 즉시 반영되어 전 직원 휴대폰과 현장 TV에 자동 동기화됩니다.
+          <div class="labs-banner" style="flex-direction:column; align-items:stretch; gap:12px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <div style="font-size:13px; color:var(--ink-2); line-height:1.55;">
+                기존 HR 포털과 별도로 제작된 <b>5개 확장 서비스</b>를 단계별로 관리합니다. 1주차 오픈 시에는 핵심 4개(근태·연차·위생복·식사30분)에 집중하고, 3주차부터 복지 라운지·웰컴북을 순차 개방하는 것을 권장합니다.
+              </div>
+              <span class="badge b-blue" style="font-size:12px; padding:5px 11px;">✨ 실시간 시트 연동</span>
             </div>
-            <span class="badge b-blue" style="font-size:12px; padding:5px 11px;">✨ 실시간 시트 연동</span>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:11px 14px; border-radius:13px; background:var(--surface); border:1.5px solid var(--line-strong);">
+              <div style="min-width:0;">
+                <div style="font-size:13.5px; font-weight:900; color:var(--ink); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span>🎛️ 직원 포털(index.html)에 [복지 라운지 · 특식투표] 노출</span>
+                  <span class="badge b-green" id="labs-life-vis-badge">직원 포털 노출 중</span>
+                </div>
+                <div style="font-size:12px; color:var(--ink-3); margin-top:2px;">1주차 파일럿 기간에는 OFF로 잠시 숨겼다가, 3주차 정식 개방 시 ON으로 켜면 직원 앱 홈·식단·메뉴에 즉시 나타납니다.</div>
+              </div>
+              <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:800; color:var(--primary-dark); white-space:nowrap;">
+                <input type="checkbox" id="labs-show-life-chk" checked onchange="toggleShowLifeInPortal_(this.checked)" style="width:19px;height:19px;accent-color:var(--primary);cursor:pointer;">
+                <span>직원 포털 노출</span>
+              </label>
+            </div>
           </div>
 
           <div class="labs-grid">
@@ -8419,7 +8455,7 @@
                     <div class="lab-file">onboard.html · 8개국어 · 근로기준법</div>
                   </div>
                 </div>
-                <span class="badge b-green">민트 가이드북</span>
+                <span class="badge b-green">3주차 오픈 권장</span>
               </div>
               <div class="lab-desc">
                 입사 첫날 QR로 여는 8개국어 웰컴북입니다. 첫 주 체크리스트, 그림으로 보는 HACCP 4단계 복장, 출퇴근·식당 가이드, 2026~2027 기본 근로기준법과 FAQ를 제공합니다.
@@ -8448,7 +8484,7 @@
                     <div class="lab-file">board.html · 5분 자동 새로고침</div>
                   </div>
                 </div>
-                <span class="badge b-blue">다크 사이니지</span>
+                <span class="badge b-blue">현장 TV 설치 시</span>
               </div>
               <div class="lab-desc">
                 구내식당·탈의실 대형 TV용 시네마틱 다크 현황판입니다. 오늘·내일 식단, 주요 공지, 생일자 축하, 무재해 일수·안전표어, 듀얼 QR과 하단 흐르는 자막을 자동 순환합니다.
@@ -8477,7 +8513,7 @@
                     <div class="lab-file">ops.html · 설비 · 교대 · 협업</div>
                   </div>
                 </div>
-                <span class="badge b-amber">인더스트리얼 칸반</span>
+                <span class="badge b-gray">2단계 이후 검토</span>
               </div>
               <div class="lab-desc">
                 설비·시설 고장 수리 요청, 교대 인수인계, 부서 간 업무 요청을 사진 첨부와 함께 3단계 칸반(접수→조치중→완료)으로 실시간 추적하는 현장 워크스페이스입니다.
@@ -8506,7 +8542,7 @@
                     <div class="lab-file">life.html · 칭찬 · 특식투표 · 앨범</div>
                   </div>
                 </div>
-                <span class="badge b-purple">웜 매거진</span>
+                <span class="badge b-purple">3주차 오픈 · 노출 제어</span>
               </div>
               <div class="lab-desc">
                 이달의 친절왕 TOP 3 포디움, 동료 칭찬 카드, 실시간 게이지 특식 투표, 경조사 축하 보드, 폴라로이드형 사내 포토 앨범을 따뜻한 매거진 감성으로 제공합니다.
@@ -8535,7 +8571,7 @@
                     <div class="lab-file">products.html · 6개 라인 · 57종</div>
                   </div>
                 </div>
-                <span class="badge b-amber">모바일 카탈로그</span>
+                <span class="badge b-gray">영업 · 홍보 전용</span>
               </div>
               <div class="lab-desc">
                 공식 홈페이지(taelimfwell.com) 제품소개 6대 라인·57종 원본 사진을 그대로 불러와 모바일 앱처럼 탐색·검색·관심제품 담기·제휴문의까지 한 번에 연결하는 모바일 랜딩페이지입니다.
@@ -10634,29 +10670,42 @@
   </div>
 </div>
 
-<!-- ==================== v10.6 STEP 1: 2027 YEAR ROLLOVER WIZARD MODAL ==================== -->
+<!-- ==================== v10.7 BUNDLE A: 2027 SAFE YEAR ROLLOVER WIZARD MODAL ==================== -->
 <div class="modal-mask" id="modal-year-rollover" style="z-index:549;" onclick="if(event.target===this) closeModal('modal-year-rollover')">
-  <div class="modal-box" style="max-width:520px;">
+  <div class="modal-box" style="max-width:560px;">
     <div class="modal-head">
       <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
-        <span>🗓️</span><span>2027년 회계연도 전환 마법사</span>
+        <span>🗓️</span><span>2027년 회계연도 안전 전환 마법사</span>
       </div>
       <button type="button" class="modal-x tap" onclick="closeModal('modal-year-rollover')"><i data-lucide="x"></i></button>
     </div>
-    <div id="m-ro-summary" style="padding:12px 14px; border-radius:13px; background:var(--surface-sub); border:1px solid var(--line); font-size:13px; line-height:1.6; margin-bottom:14px;"></div>
-    <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
-      <label style="display:flex; align-items:flex-start; gap:8px; padding:11px 12px; border-radius:12px; border:1.5px solid var(--line-strong); background:var(--surface); cursor:pointer; font-size:13px; font-weight:700;">
+    <div id="m-ro-timing-warn" style="display:none; padding:11px 13px; border-radius:12px; background:var(--amber-soft); border:1.5px solid #F59E0B; color:var(--amber); font-size:12.5px; font-weight:800; line-height:1.55; margin-bottom:12px;">
+      ⚠️ <b>잠깐! 2026년 12월 진마감(1/4) 및 2026년 연차 최종 마감(1월 첫째 주)이 끝난 뒤에 실행하세요.</b><br>
+      <span style="font-weight:600; color:var(--ink-2);">마감 전에는 기준연도를 2026으로 유지해도 직원들의 2027-01-XX 신청은 안전하게 분리 저장됩니다.</span>
+    </div>
+    <div id="m-ro-summary" style="padding:12px 14px; border-radius:13px; background:var(--surface-sub); border:1px solid var(--line); font-size:13px; line-height:1.62; margin-bottom:12px;"></div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+      <label style="display:flex; align-items:flex-start; gap:8px; padding:10px 12px; border-radius:12px; border:1.5px solid var(--line-strong); background:var(--surface); cursor:pointer; font-size:12.8px; font-weight:700;">
         <input type="checkbox" id="m-ro-chk-backup" checked style="width:17px;height:17px;margin-top:2px;accent-color:var(--primary);">
-        <span>전환 직전 <b>2026년 연차 명부 CSV 파일</b>을 자동으로 내 PC에 다운로드 백업</span>
+        <span>① 전환 직전 <b>2026년 연차 명부 CSV 파일</b>을 내 PC에 자동 다운로드 백업</span>
       </label>
-      <label style="display:flex; align-items:flex-start; gap:8px; padding:11px 12px; border-radius:12px; border:1.5px solid #FDE68A; background:var(--amber-soft); cursor:pointer; font-size:13px; font-weight:700; color:var(--amber);">
+      <label style="display:flex; align-items:flex-start; gap:8px; padding:10px 12px; border-radius:12px; border:1.5px solid #A7F3D0; background:var(--green-soft); cursor:pointer; font-size:12.8px; font-weight:700; color:var(--green);">
+        <input type="checkbox" id="m-ro-chk-snap" checked style="width:17px;height:17px;margin-top:2px;accent-color:var(--green);">
+        <span>② 일반직 <b>2026년 확정 사용일수 스냅샷 저장</b> — 전환 후에도 [작년(2026)] 탭에 2026년 확정 수치가 정확히 유지됩니다.</span>
+      </label>
+      <label style="display:flex; align-items:flex-start; gap:8px; padding:10px 12px; border-radius:12px; border:1.5px solid #BFDBFE; background:var(--primary-soft); cursor:pointer; font-size:12.8px; font-weight:700; color:var(--primary-dark);">
+        <input type="checkbox" id="m-ro-chk-legacy" checked style="width:17px;height:17px;margin-top:2px;accent-color:var(--primary);">
+        <span>③ <b>2026년 고정연차·마감기준일 자동 해제</b> — 2027년 근속가산(만 3·5·7년 +1일)이 자동 반영됩니다. (촉탁직 계약 9일은 보호)</span>
+      </label>
+      <label style="display:flex; align-items:flex-start; gap:8px; padding:10px 12px; border-radius:12px; border:1.5px solid #FDE68A; background:var(--amber-soft); cursor:pointer; font-size:12.8px; font-weight:700; color:var(--amber);">
         <input type="checkbox" id="m-ro-chk-reset-base" style="width:17px;height:17px;margin-top:2px;accent-color:#D97706;">
-        <span>재직 직원의 <b>기존사용(baseUsed)</b> 값을 2027년 신규 시작 기준 <b>0일</b>로 일괄 초기화 (2027년 1월 기존 엑셀 기사용분이 없을 때만 체크)</span>
+        <span>④ 일반 재직 직원의 <b>기존사용(baseUsed)을 0일</b>로 일괄 초기화 (<b>촉탁직·관리직·퇴사자는 자동 제외 보호</b> · 1/7~8 마감 완료 후 체크)</span>
       </label>
     </div>
-    <div style="display:flex; gap:8px;">
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <button type="button" class="btn btn-ghost tap" style="flex:1;" onclick="closeModal('modal-year-rollover')">취소</button>
-      <button type="button" class="btn btn-primary tap tap-light" style="flex:1.6;" onclick="executeYearRollover2027_()">2027년 회계연도 전환 확정</button>
+      <button type="button" class="btn btn-outline tap" style="flex:1;" onclick="closeModal('modal-year-rollover'); scrollToLaunchChecklist2027_();">체크리스트 보기</button>
+      <button type="button" class="btn btn-primary tap tap-light" style="flex:1.6;" onclick="executeYearRollover2027_()">2027년 안전 전환 실행</button>
     </div>
   </div>
 </div>
@@ -11254,6 +11303,10 @@ function parseCfg(raw) {
   if (raw.adminPin) c.adminPin = String(raw.adminPin).trim();
   if (raw.archiveSheetUrl !== undefined) c.archiveSheetUrl = String(raw.archiveSheetUrl || '').trim();
   if (raw.portalUrl !== undefined) c.portalUrl = String(raw.portalUrl || '').trim();
+  if (raw.ignoreLegacyFixedYear !== undefined && raw.ignoreLegacyFixedYear !== '') c.ignoreLegacyFixedYear = Number(raw.ignoreLegacyFixedYear) || 0;
+  if (raw.showLifeInPortal !== undefined && raw.showLifeInPortal !== '') c.showLifeInPortal = String(raw.showLifeInPortal) !== 'false' && raw.showLifeInPortal !== false;
+  if (raw.prevYearSnapshots !== undefined && raw.prevYearSnapshots !== '') { try { c.prevYearSnapshots = typeof raw.prevYearSnapshots === 'string' ? JSON.parse(raw.prevYearSnapshots) : raw.prevYearSnapshots; } catch(e){} }
+  if (raw.launchChecklist2027 !== undefined && raw.launchChecklist2027 !== '') { try { c.launchChecklist2027 = typeof raw.launchChecklist2027 === 'string' ? JSON.parse(raw.launchChecklist2027) : raw.launchChecklist2027; } catch(e){} }
   if (raw.kakaoJsKey !== undefined) c.kakaoJsKey = String(raw.kakaoJsKey || '').trim();
   if (raw.factoryLoc !== undefined) { try { c.factoryLoc = typeof raw.factoryLoc === 'string' ? JSON.parse(raw.factoryLoc) : raw.factoryLoc; } catch(e){} }
   if (raw.urgentAlertEmails !== undefined) c.urgentAlertEmails = String(raw.urgentAlertEmails || '').trim();
@@ -12868,11 +12921,12 @@ function getEmpLeaveSummary(emp, targetYearOverride = null) {
 
   if (!isPrev) {
     const ent = calcEntitlement(emp[5], targetYr);
-    const fixedTot = Number(emp[11] || 0);
+    const ignoreLegacy = Number(c.ignoreLegacyFixedYear || 0) >= targetYr && targetYr >= 2027;
+    const fixedTot = ignoreLegacy ? 0 : Number(emp[11] || 0);
     const totalDays = fixedTot > 0 ? fixedTot : ent.totalDays;
     const baseUsed = Number(emp[7] || 0);
     const _rawCut = String(emp[13] || '').trim().slice(0, 10);
-    const cutoffDt = /^\d{4}-\d{2}-\d{2}$/.test(_rawCut) ? _rawCut : '';
+    const cutoffDt = (/^\d{4}-\d{2}-\d{2}$/.test(_rawCut) && (!ignoreLegacy || _rawCut.startsWith(String(targetYr) + '-'))) ? _rawCut : '';
 
     const seenPostDates = new Set();
     let portalUsed = 0;
@@ -12932,8 +12986,10 @@ function getEmpLeaveSummary(emp, targetYearOverride = null) {
   }
 
   const ent = calcEntitlement(emp[5], targetYr);
-  const storedPrev = Number(emp[12] || 0);
-  if (storedPrev > 0) {
+  const snapYr = (c.prevYearSnapshots && c.prevYearSnapshots[String(targetYr)]) || null;
+  const hasSnap = Boolean(snapYr && snapYr[emp[1]] !== undefined && snapYr[emp[1]] !== null && snapYr[emp[1]] !== '');
+  const storedPrev = hasSnap ? Number(snapYr[emp[1]] || 0) : (targetYr <= 2025 ? Number(emp[12] || 0) : 0);
+  if (hasSnap || storedPrev > 0) {
     const remain = round2(ent.totalDays - storedPrev);
     const rate = ent.totalDays > 0 ? Number(((storedPrev / ent.totalDays) * 100).toFixed(1)) : 0;
     return { ...ent, baseUsed: storedPrev, portalUsed: 0, totalUsed: storedPrev, remain, rate, notHiredYet: false, isMgrOnly: false, isChoktak: false, contract: null, cutoffDt: '' };
@@ -12949,6 +13005,15 @@ function getEmpLeaveSummary(emp, targetYearOverride = null) {
       if (ds.startsWith(String(targetYr))) seenDates.add(ds);
     });
     portalUsed = round2(portalUsed + dInYr);
+  });
+  (app.data.leaveHistory || []).forEach(lh => {
+    if (!Array.isArray(lh) || lh.length < 5) return;
+    const sDt = String(lh[0] || '').trim().slice(0, 10);
+    if (String(lh[2] || '').trim() !== emp[1] || Number(lh[5] || 0)) return;
+    if (sDt.startsWith(String(targetYr)) && !seenDates.has(sDt)) {
+      seenDates.add(sDt);
+      portalUsed = round2(portalUsed + Number(lh[4] || 0));
+    }
   });
 
   let recUsed = 0;
@@ -17606,7 +17671,7 @@ function saveEmployee() {
   if (!app.data.allEmployees) app.data.allEmployees = [...app.data.employees];
   const prevEmp = origName ? app.data.allEmployees.find(e => e[1] === origName) : null;
   const keepCustomPw = prevEmp ? String(prevEmp[9] || '').trim() : '';
-  const rowArr = [empObj.code, empObj.name, empObj.dept, empObj.pos, empObj.empType, empObj.hireDate, empObj.birth6, empObj.baseUsed, empObj.status, keepCustomPw, empObj.phone];
+  const rowArr = [empObj.code, empObj.name, empObj.dept, empObj.pos, empObj.empType, empObj.hireDate, empObj.birth6, empObj.baseUsed, empObj.status, keepCustomPw, empObj.phone, prevEmp ? (prevEmp[11] ?? '') : '', prevEmp ? (prevEmp[12] ?? '') : '', prevEmp ? (prevEmp[13] ?? '') : ''];
 
   if (origName) {
     const idx = app.data.allEmployees.findIndex(e => e[1] === origName);
@@ -29949,10 +30014,131 @@ function copyAttFixExcelPart_(part) {
     };
   }
 
-  // 3) 2027 Fiscal Year Rollover Wizard & 2026 Backup CSV
+  // 3) 2027 Safe Fiscal Year Rollover Wizard + Choktak Protection + 2026 Snapshot + Checklist (v10.7 Bundle A)
+  const KEY_LC27_LOCAL = 'taerim_hr_v107_launch_chk27';
+  const LAUNCH_CHECKLIST_2027 = [
+    { stage: '📅 1/1(금) ~ 1/3(일) · 오픈 전 기본 세팅 (기준연도 2026 유지)', items: [
+      { id: 'c1', txt: '관리자 초기 비밀번호(0000) → 인사총무팀 전용 비밀번호로 변경' },
+      { id: 'c2', txt: '부서/반별 반장님 성명 · PIN 및 현장관리자 등록 완료' },
+      { id: 'c3', txt: '긴급 위생복 알림 이메일 등록 후 [테스트 메일 발송] 수신 확인' },
+      { id: 'c4', txt: '[직원 포털 공식 URL] 저장 및 1월 1주차 구내식당 식단표 등록' }
+    ]},
+    { stage: '🚀 1/4(월) · 2026 진마감 & 2027 근태 시작', items: [
+      { id: 'c5', txt: '2026년 12월 진마감 엑셀 업로드 (사전 검증창 확인 후 반영 확정)' },
+      { id: 'c6', txt: '2027년 1월 근태 운영 개시 및 [2026 연차 정산 안내] 스플래시 공지 게시' },
+      { id: 'c7', txt: '가상 리허설 1회 점검 (연차·식사30분·일괄정상근무 수기시트 복사 테스트)' }
+    ]},
+    { stage: '🗓️ 1/7(목) ~ 1/8(금) · 2026 연차 최종 마감 & 2027 전환', items: [
+      { id: 'c8', txt: '[연차 3단계 자동 대조]로 2026년 모바일↔엑셀 100% 일치 확인' },
+      { id: 'c9', txt: '구글 스프레드시트 사본 1부 백업 (2026_연말최종마감)' },
+      { id: 'c10', txt: '[2027년 안전 전환 마법사] 1회 실행 (스냅샷 저장 + 일반직 기존사용 초기화 · 촉탁직 보호)' }
+    ]},
+    { stage: '📢 1/11(월) ~ · 현장 전면 배포 및 순차 오픈', items: [
+      { id: 'c11', txt: '8개국어 QR 포스터 A4 출력 후 구내식당·탈의실·단말기 옆 부착' },
+      { id: 'c12', txt: '반장님 10분 현장 미니 교육 + 전 직원 단문 SMS 앱 설치 링크 발송' },
+      { id: 'c13', txt: '안착 후 3주차에 [확장 기능(베타)]에서 복지 라운지(특식투표) 노출 ON 전환' }
+    ]}
+  ];
+
+  function getLaunchChkState_() {
+    let localObj = {};
+    try { localObj = JSON.parse(localStorage.getItem(KEY_LC27_LOCAL) || '{}') || {}; } catch (e) {}
+    const srvObj = (app.data && app.data.config && app.data.config.launchChecklist2027 && typeof app.data.config.launchChecklist2027 === 'object')
+      ? app.data.config.launchChecklist2027 : {};
+    return Object.assign({}, localObj, srvObj);
+  }
+  window.renderLaunchChecklist2027_ = function() {
+    const body = document.getElementById('lc27-checklist-body');
+    const badge = document.getElementById('lc27-prog-badge');
+    if (!body) return;
+    const st = getLaunchChkState_();
+    let total = 0, done = 0;
+    body.innerHTML = LAUNCH_CHECKLIST_2027.map(grp => {
+      const rows = grp.items.map(it => {
+        total++;
+        const on = Boolean(st[it.id]);
+        if (on) done++;
+        return `<label style="display:flex; align-items:flex-start; gap:8px; padding:7px 9px; border-radius:10px; background:${on ? 'var(--green-soft)' : 'var(--surface)'}; border:1px solid ${on ? '#A7F3D0' : 'var(--line)'}; cursor:pointer; font-size:12.5px; font-weight:${on ? '700' : '600'}; color:${on ? 'var(--green)' : 'var(--ink)'}; text-decoration:${on ? 'line-through' : 'none'};">
+          <input type="checkbox" ${on ? 'checked' : ''} onchange="toggleLaunchChk27_('${it.id}', this.checked)" style="width:16px;height:16px;margin-top:1px;accent-color:var(--green);flex-shrink:0;cursor:pointer;">
+          <span>${esc(it.txt)}</span>
+        </label>`;
+      }).join('');
+      return `<div style="margin-bottom:10px;">
+        <div style="font-size:12.5px; font-weight:900; color:#3730A3; margin-bottom:6px;">${esc(grp.stage)}</div>
+        <div style="display:flex; flex-direction:column; gap:5px;">${rows}</div>
+      </div>`;
+    }).join('');
+    if (badge) {
+      badge.textContent = `${done} / ${total} 완료`;
+      badge.className = done === total ? 'badge b-green' : 'badge b-purple';
+    }
+  };
+  window.toggleLaunchChk27_ = function(id, checked) {
+    const next = getLaunchChkState_();
+    next[id] = Boolean(checked);
+    try { localStorage.setItem(KEY_LC27_LOCAL, JSON.stringify(next)); } catch (e) {}
+    app.data.config.launchChecklist2027 = next;
+    postToServer({ action: 'SAVE_CONFIG', config: { launchChecklist2027: next } });
+    renderLaunchChecklist2027_();
+  };
+  window.scrollToLaunchChecklist2027_ = function() {
+    openPanel('panel-settings');
+    setTimeout(() => {
+      const el = document.getElementById('set-launch-2027-card');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 120);
+  };
+  window.openJan4RolloverNoticeDraft_ = function() {
+    openNoticeModal(null);
+    document.getElementById('mn-cat').value = '인사·급여';
+    document.getElementById('mn-pinned').checked = true;
+    const sp = document.getElementById('mn-splash');
+    if (sp) sp.checked = true;
+    document.getElementById('mn-title').value = '2027년 새해 연차 정산 및 모바일 포털 이용 안내';
+    document.getElementById('mn-content').value =
+      '안녕하세요, 인사총무팀입니다.\n\n' +
+      '1. 현재 2026년 최종 연차 마감 정산을 진행 중이며, 1월 첫째 주 마감 완료 후 2027년 신규 발생 연차가 일괄 반영될 예정입니다.\n' +
+      '2. 2027년 1월 연차·반차·위생복·식사 30분 신청은 지금 바로 모바일 포털에서 정상 접수하실 수 있으며, 2027년 기록으로 안전하게 집계됩니다.\n\n' +
+      '문의사항은 인사총무팀(031-930-6442)으로 연락해 주세요.';
+  };
+
+  window.syncLabsRolloutUi_ = function() {
+    const chk = document.getElementById('labs-show-life-chk');
+    const bdg = document.getElementById('labs-life-vis-badge');
+    const show = !(app.data && app.data.config && app.data.config.showLifeInPortal === false);
+    if (chk) chk.checked = show;
+    if (bdg) {
+      bdg.textContent = show ? '직원 포털 노출 중' : '1주차 파일럿 숨김';
+      bdg.className = show ? 'badge b-green' : 'badge b-amber';
+    }
+  };
+  window.toggleShowLifeInPortal_ = function(val) {
+    app.data.config.showLifeInPortal = Boolean(val);
+    postToServer({ action: 'SAVE_CONFIG', config: { showLifeInPortal: String(Boolean(val)) } });
+    syncLabsRolloutUi_();
+    showToast(val ? '직원 포털에 [복지 라운지 · 특식투표]를 노출하도록 저장했습니다.' : '1주차 파일럿 모드: 직원 포털에서 [복지 라운지] 배너·메뉴를 숨겼습니다.');
+  };
+
+  const _origRenderSettings = window.renderSettingsPanel;
+  if (typeof _origRenderSettings === 'function') {
+    window.renderSettingsPanel = function() {
+      const r = _origRenderSettings.apply(this, arguments);
+      renderLaunchChecklist2027_();
+      return r;
+    };
+  }
+  const _origRenderLabs = window.renderLabsPanel;
+  if (typeof _origRenderLabs === 'function') {
+    window.renderLabsPanel = function() {
+      const r = _origRenderLabs.apply(this, arguments);
+      syncLabsRolloutUi_();
+      return r;
+    };
+  }
+
   window.backupPrevYearLeaveCsv_ = function() {
     const prevMode = app.empLeaveYearMode;
-    app.empLeaveYearMode = (Number(app.data.config.year || 2027) >= 2027) ? 'PREV' : 'CUR';
+    app.empLeaveYearMode = (Number(app.data.config.year || 2026) >= 2027) ? 'PREV' : 'CUR';
     try {
       if (typeof exportLeaveRosterCSV === 'function') exportLeaveRosterCSV();
     } finally {
@@ -29961,15 +30147,26 @@ function copyAttFixExcelPart_(part) {
   };
   window.openYearRolloverModal_ = function() {
     const c = app.data.config || {};
-    const emps = (app.data.employees || []).filter(e => String(e[8] || '재직').trim() !== '퇴사');
-    const nonZeroBase = emps.filter(e => Number(e[7] || 0) > 0).length;
+    const activeAll = (app.data.employees || []).filter(e => String(e[8] || '재직').trim() !== '퇴사');
+    const chokList = activeAll.filter(e => typeof isChoktakEmp_ === 'function' && isChoktakEmp_(e));
+    const mgrList = activeAll.filter(e => typeof isMgrEmp_ === 'function' && isMgrEmp_(e));
+    const genList = activeAll.filter(e => !(typeof isChoktakEmp_ === 'function' && isChoktakEmp_(e)) && !(typeof isMgrEmp_ === 'function' && isMgrEmp_(e)));
+    const genNonZero = genList.filter(e => Number(e[7] || 0) !== 0).length;
+    const has26Snap = Boolean(c.prevYearSnapshots && c.prevYearSnapshots['2026'] && Object.keys(c.prevYearSnapshots['2026']).length);
+
+    const warnEl = document.getElementById('m-ro-timing-warn');
+    if (warnEl) {
+      const now = new Date();
+      const isEarlyJan = now.getFullYear() === 2027 && now.getMonth() === 0 && now.getDate() < 7;
+      warnEl.style.display = (isEarlyJan || Number(c.year || 2026) < 2027) ? 'block' : 'none';
+    }
     const sumEl = document.getElementById('m-ro-summary');
     if (sumEl) {
       sumEl.innerHTML = `
-        <div style="font-weight:800; color:var(--ink); margin-bottom:6px;">현재 회계연도: <span style="color:var(--primary);">${esc(c.year || 2026)}년</span> → 전환 목표: <span style="color:var(--green);">2027년</span></div>
-        <div>• 재직·휴직 직원 수: <b>${emps.length}명</b> (현재 기존사용 > 0인 직원: <b>${nonZeroBase}명</b>)</div>
-        <div>• 2027년 법정공휴일: <b>${Object.keys(c.holidays || {}).filter(k => k.startsWith('2027-')).length}일</b> 등록됨</div>
-        <div style="font-size:12px; color:var(--ink-3); margin-top:4px;">※ 포털에서 신청된 2026년 연차 내역은 삭제되지 않고 [작년] 탭에서 계속 조회할 수 있습니다.</div>
+        <div style="font-weight:900; color:var(--ink); margin-bottom:6px;">현재 기준연도: <span style="color:var(--primary);">${esc(c.year || 2026)}년</span> → 전환 목표: <span style="color:var(--green);">2027년</span></div>
+        <div>• 일반 재직·휴직 대상: <b>${genList.length}명</b> (기존사용 > 0인 초기화 대상: <b>${genNonZero}명</b>)</div>
+        <div>• 자동 보호 제외: <b style="color:var(--purple);">촉탁직 ${chokList.length}명</b> (10개월 계약 9일 유지) · <b>관리직 ${mgrList.length}명</b></div>
+        <div>• 2027년 법정공휴일: <b>${Object.keys(c.holidays || {}).filter(k => k.startsWith('2027-')).length}일</b> 등록됨 · 2026 스냅샷: <b>${has26Snap ? '저장됨' : '미저장'}</b></div>
       `;
     }
     const chkReset = document.getElementById('m-ro-chk-reset-base');
@@ -29978,43 +30175,93 @@ function copyAttFixExcelPart_(part) {
   };
   window.executeYearRollover2027_ = async function() {
     const doBackup = Boolean(document.getElementById('m-ro-chk-backup')?.checked);
+    const doSnap = Boolean(document.getElementById('m-ro-chk-snap')?.checked);
+    const doLegacy = Boolean(document.getElementById('m-ro-chk-legacy')?.checked);
     const doResetBase = Boolean(document.getElementById('m-ro-chk-reset-base')?.checked);
-    const msg = doResetBase
-      ? '기준연도를 2027년으로 전환하고, 재직 직원의 기존사용(baseUsed)을 0일로 초기화합니다. 진행할까요?'
-      : '기준연도를 2027년으로 전환하고 누락된 2027년 법정공휴일을 자동 보완합니다. 진행할까요?';
+
+    const activeAll = (app.data.allEmployees || app.data.employees || []).filter(e => String(e[8] || '재직').trim() !== '퇴사');
+    const genList = activeAll.filter(e => !(typeof isChoktakEmp_ === 'function' && isChoktakEmp_(e)) && !(typeof isMgrEmp_ === 'function' && isMgrEmp_(e)));
+    const resetTargets = genList.filter(e => Number(e[7] || 0) !== 0);
+
+    const msgLines = [
+      '2027년 회계연도 안전 전환을 실행할까요?',
+      `• 기준연도: ${app.data.config.year || 2026}년 → 2027년 + 공휴일 자동 보완`,
+      doSnap ? `• 일반직 ${genList.length}명의 2026년 확정 사용일수 스냅샷 저장` : null,
+      doLegacy ? '• 2026년 레거시 고정연차·마감기준일 해제 (2027 근속가산 정상화)' : null,
+      doResetBase ? `• 일반직 ${resetTargets.length}명 기존사용(baseUsed) → 0일 초기화 (촉탁직·관리직 자동 보호)` : '• 기존사용(baseUsed)은 유지 (추후 필요 시 초기화)'
+    ].filter(Boolean).join('\n');
+
     const ok = typeof appConfirm_ === 'function'
-      ? await appConfirm_(msg, { title: '2027년 회계연도 전환 확인' })
-      : confirm(msg);
+      ? await appConfirm_(msgLines, { title: '2027년 회계연도 안전 전환 최종 확인' })
+      : confirm(msgLines);
     if (!ok) return;
 
     if (doBackup) backupPrevYearLeaveCsv_();
 
-    // Ensure 2027 KR holidays are merged
+    const nextCfg = {};
+    if (doSnap) {
+      const snaps = Object.assign({}, (app.data.config && app.data.config.prevYearSnapshots) || {});
+      const map26 = {};
+      genList.forEach(e => {
+        const s26 = getEmpLeaveSummary(e, 2026);
+        map26[e[1]] = Number(s26.totalUsed || 0);
+      });
+      snaps['2026'] = map26;
+      app.data.config.prevYearSnapshots = snaps;
+      nextCfg.prevYearSnapshots = snaps;
+    }
+
     const hols = Object.assign({}, app.data.config.holidays || {});
     Object.keys(DEFAULT_KR_HOLIDAYS).forEach(k => {
       if (k.startsWith('2027-') && !hols[k]) hols[k] = DEFAULT_KR_HOLIDAYS[k];
     });
     app.data.config.year = 2027;
     app.data.config.holidays = hols;
-    postToServer({ action: 'SAVE_CONFIG', config: { year: 2027, holidays: hols } });
+    nextCfg.year = 2027;
+    nextCfg.holidays = hols;
 
-    if (doResetBase) {
-      const targets = (app.data.employees || []).filter(e => String(e[8] || '재직').trim() !== '퇴사' && Number(e[7] || 0) !== 0);
-      targets.forEach(e => {
+    if (doLegacy) {
+      app.data.config.ignoreLegacyFixedYear = 2027;
+      nextCfg.ignoreLegacyFixedYear = 2027;
+    }
+
+    const chkSt = getLaunchChkState_();
+    chkSt.c10 = true;
+    try { localStorage.setItem(KEY_LC27_LOCAL, JSON.stringify(chkSt)); } catch (e) {}
+    app.data.config.launchChecklist2027 = chkSt;
+    nextCfg.launchChecklist2027 = chkSt;
+
+    await postToServer({ action: 'SAVE_CONFIG', config: nextCfg });
+
+    if (doResetBase && resetTargets.length) {
+      showToast(`일반직 ${resetTargets.length}명 기존사용 0일 초기화 저장 중...`);
+      for (let i = 0; i < resetTargets.length; i++) {
+        const e = resetTargets[i];
         e[7] = 0;
-        postToServer({
-          action: 'UPSERT_EMPLOYEE',
+        await postToServer({
+          action: 'UPDATE_EMPLOYEE',
+          origName: e[1],
           employee: {
-            code: e[0], name: e[1], dept: e[2], position: e[3], empType: e[4],
-            hireDate: e[5], birth6: e[6], baseUsed: 0, status: e[8] || '재직',
-            customPw: e[9] || '', phone: e[10] || ''
+            code: e[0] || '', name: e[1], dept: e[2] || '', pos: e[3] || '태림',
+            empType: e[4] || '생산 남', hireDate: e[5] || '', birth6: e[6] || '000000',
+            phone: e[10] || '', baseUsed: 0, status: e[8] || '재직'
           }
         });
-      });
+      }
+      if (Array.isArray(app.data.allEmployees)) {
+        app.data.employees = app.data.allEmployees.filter(e => String(e[8] || '재직').trim() !== '퇴사');
+      }
     }
+
     closeModal('modal-year-rollover');
+    if (typeof invalidateAnalyticsCache_ === 'function') invalidateAnalyticsCache_();
     renderAdminConsole();
-    showSuccessBurst_('2027년 회계연도 전환 완료', doResetBase ? '기준연도 2027 적용 · 기존사용 초기화 완료' : '기준연도 2027 · 공휴일 반영 완료');
+    showSuccessBurst_(
+      '2027년 회계연도 안전 전환 완료',
+      doResetBase
+        ? `2026 스냅샷 보관 · 일반직 ${resetTargets.length}명 초기화 · 촉탁직 보호됨`
+        : '기준연도 2027 · 2026 스냅샷 · 공휴일 반영 완료'
+    );
   };
 
   // 4) Excel Upload Schema Validator & Diff Preview Modal
@@ -30110,4 +30357,4 @@ function copyAttFixExcelPart_(part) {
 })();
 </script>
 
-<!-- taerim-hr-export-v10.6-step1-2027-foundation -->
+<!-- taerim-hr-export-v10.7-bundle-a-2027-safe-rollover -->
