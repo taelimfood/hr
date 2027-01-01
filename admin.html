@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 관리자 콘솔 v10.7 (Bundle A: 2027 Safe Rollover + Checklist + Beta Control) -->
+<!-- 태림인사총무HR 관리자 콘솔 v10.8 (Bundle B: Alert Hub + Requests UX + Leader Todo3 + Mobile Cards + Batch Report + Ctrl+K) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -6821,6 +6821,386 @@
 
 </style>
 
+
+<style id="taerim-v108-bundle-b-css">
+  /* ==================== v10.8 BUNDLE B: ADMIN & LEADER UX OVERHAUL ==================== */
+
+  /* 1) Unified Collapsible Dashboard Alert Hub */
+  .ov-alerts-hub {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 11px 15px;
+    margin-bottom: 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%);
+    border: 1.5px solid #FCD34D;
+    box-shadow: 0 6px 18px -8px rgba(217, 119, 6, 0.2);
+  }
+  .ov-alerts-hub.has-urgent {
+    background: linear-gradient(135deg, #FEF2F2 0%, #FFF7ED 100%);
+    border: 2px solid #EF4444;
+    box-shadow: 0 8px 22px -8px rgba(220, 38, 38, 0.28);
+  }
+  .ov-alerts-hub-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    min-width: 0;
+    flex: 1;
+  }
+  .ov-alerts-pill {
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .ov-alerts-pill:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(15,23,42,0.1); }
+  .ov-alerts-pill.urg { background: #DC2626; color: #FFFFFF; border-color: #B91C1C; }
+  .ov-alerts-pill.warn { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+  .ov-alerts-pill.info { background: #EEF2FF; color: #3730A3; border-color: #C7D2FE; }
+  .ov-alerts-stack.collapsed { display: none !important; }
+  body.dark-mode .ov-alerts-hub { background: linear-gradient(135deg, #2A2010 0%, #111A2E 100%); border-color: #B45309; }
+  body.dark-mode .ov-alerts-hub.has-urgent { background: linear-gradient(135deg, #3A141A 0%, #111A2E 100%); border-color: #EF4444; }
+  body.dark-mode .ov-alerts-pill:not(.urg) { background: #17233B; color: #E2E8F0; border-color: #334666; }
+
+  /* 2) Requests Grouped Tools Dropdown & Selection Bulk Bar */
+  .req-more-wrap { position: relative; display: inline-flex; }
+  .req-more-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 224px;
+    background: var(--surface);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.2);
+    z-index: 160;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .req-more-menu.open { display: flex; animation: modalPopIn 0.2s var(--spring) both; }
+  .req-more-item {
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    width: 100%;
+    white-space: nowrap;
+  }
+  .req-more-item:hover { background: var(--primary-soft); color: var(--primary-dark); }
+  .req-more-item svg { width: 15px; height: 15px; color: var(--primary); flex-shrink: 0; }
+  .req-more-sep { height: 1px; background: var(--line); margin: 3px 6px; }
+  body.adm-layout-mobile .req-more-menu { right: auto; left: 0; min-width: 230px; }
+
+  .req-sel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 9px 13px;
+    margin-bottom: 11px;
+    border-radius: 13px;
+    background: var(--surface-sub);
+    border: 1.5px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .req-sel-bar.has-sel {
+    background: linear-gradient(135deg, #EFF6FF 0%, #ECFDF5 100%);
+    border-color: #60A5FA;
+  }
+  body.dark-mode .req-sel-bar.has-sel { background: #132544; border-color: #38BDF8; }
+  .req-row-chk-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    padding-top: 2px;
+    margin-right: 4px;
+    flex-shrink: 0;
+  }
+  .req-row-chk {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .req-row.is-selected {
+    border-color: var(--primary) !important;
+    background: rgba(1, 104, 183, 0.045) !important;
+    box-shadow: 0 0 0 2px var(--primary-ring);
+  }
+  .b-copied-ex {
+    background: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+    font-weight: 800;
+  }
+  body.dark-mode .b-copied-ex { background: rgba(16, 185, 129, 0.2); color: #6EE7B7; border-color: rgba(52, 211, 153, 0.45); }
+
+  /* 3) 50+ Leader "오늘 할 일 3단계" Card */
+  .ld-todo3-card {
+    background: linear-gradient(155deg, #FFFFFF 0%, #F8FAFF 100%);
+    border: 1.5px solid #BFDBFE;
+    border-radius: 20px;
+    padding: 15px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 22px -10px rgba(1, 104, 183, 0.16);
+  }
+  .ld-todo3-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 11px;
+    flex-wrap: wrap;
+  }
+  .ld-todo3-title { font-size: 15.5px; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+  .ld-todo3-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 720px) { .ld-todo3-grid { grid-template-columns: 1fr; gap: 8px; } }
+  body.adm-layout-mobile .ld-todo3-grid { grid-template-columns: 1fr !important; gap: 8px; }
+  body.adm-force-pc .ld-todo3-grid { grid-template-columns: repeat(3, 1fr) !important; }
+  .ld-todo3-step {
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    border-radius: 15px;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: transform 0.16s var(--spring), border-color 0.16s, box-shadow 0.16s;
+  }
+  .ld-todo3-step:hover { transform: translateY(-2px); border-color: #60A5FA; box-shadow: 0 8px 18px -6px rgba(1,104,183,0.18); }
+  .ld-todo3-step.is-action {
+    border-color: #F59E0B;
+    background: linear-gradient(155deg, #FFFBEB 0%, #FFFFFF 100%);
+  }
+  .ld-todo3-step.is-done {
+    border-color: #A7F3D0;
+    background: linear-gradient(155deg, #ECFDF5 0%, #FFFFFF 100%);
+  }
+  .ld-todo3-num {
+    width: 30px; height: 30px; border-radius: 10px;
+    background: var(--primary-soft); color: var(--primary);
+    font-size: 14px; font-weight: 900;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .ld-todo3-step.is-action .ld-todo3-num { background: #FEF3C7; color: #B45309; }
+  .ld-todo3-step.is-done .ld-todo3-num { background: #D1FAE5; color: #047857; }
+  .ld-todo3-st-t { font-size: 14.5px; font-weight: 900; color: var(--ink); line-height: 1.25; }
+  .ld-todo3-st-s { font-size: 12px; font-weight: 700; color: var(--ink-2); margin-top: 2px; }
+  body.dark-mode .ld-todo3-card { background: #111A2E; border-color: #29466B; }
+  body.dark-mode .ld-todo3-step { background: #17233B; border-color: #2A3B58; }
+  body.dark-mode .ld-todo3-step.is-action { background: #2A1F10; border-color: #F59E0B; }
+  body.dark-mode .ld-todo3-step.is-done { background: #0D2922; border-color: #10B981; }
+
+  /* 4) Mobile Leader Topbar Compact Slimming */
+  body.adm-layout-mobile .leader-topbar { padding: 6px 0 !important; }
+  body.adm-layout-mobile .leader-topbar-inner { gap: 5px !important; }
+  body.adm-layout-mobile .leader-topbar-inner .adm-nav-grp { display: none !important; }
+  body.adm-layout-mobile .leader-topbar-inner .sb-logo-wrap img { height: 18px !important; }
+  body.adm-layout-mobile .leader-topbar-inner > div:first-child div[style*="font-size:11px"] { display: none !important; }
+  body.adm-layout-mobile .leader-topbar-inner > div:last-child {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 4px !important;
+  }
+  body.adm-layout-mobile .leader-topbar-inner > div:last-child::-webkit-scrollbar { display: none; }
+  body.adm-layout-mobile .leader-topbar-inner > div:last-child > * { flex-shrink: 0 !important; }
+
+  /* 5) Mobile Employee Card View (Admin Employees + Leader Roster) */
+  .emp-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 10px;
+  }
+  .emp-mcard {
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: var(--shadow-sm);
+  }
+  .emp-mcard.retired { opacity: 0.62; }
+  .emp-mcard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .emp-mcard-name { font-size: 16px; font-weight: 900; color: var(--ink); }
+  .emp-mcard-meta { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+  .emp-mcard-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--surface-sub);
+    border-radius: 11px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .emp-mcard-kl { font-size: 10.5px; font-weight: 700; color: var(--ink-3); }
+  .emp-mcard-kv { font-size: 14.5px; font-weight: 900; color: var(--ink); margin-top: 1px; }
+  .emp-mcard-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--line);
+    flex-wrap: wrap;
+  }
+  body.dark-mode .emp-mcard { background: #17233B; border-color: #2A3B58; }
+
+  /* 6) Fast Jump Command Palette (Ctrl+K) */
+  .cmdk-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1.5px solid #BFDBFE;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cmdk-trigger:hover { background: #DCEBFB; border-color: var(--primary); }
+  .cmdk-kbd {
+    font-size: 10px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--ink-2);
+    border: 1px solid var(--line-strong);
+  }
+  body.dark-mode .cmdk-trigger { background: rgba(56, 189, 248, 0.16); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.4); }
+  body.dark-mode .cmdk-kbd { background: #0F172A; color: #94A3B8; border-color: #334666; }
+
+  .cmdk-mask {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 680;
+    background: rgba(15, 23, 42, 0.54);
+    backdrop-filter: blur(5px);
+    align-items: flex-start;
+    justify-content: center;
+    padding: 10vh 16px 20px;
+  }
+  .cmdk-mask.open { display: flex; animation: bdayFadeIn 0.16s ease; }
+  .cmdk-box {
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.34);
+    animation: modalPopIn 0.22s var(--spring) both;
+  }
+  .cmdk-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cmdk-input {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 4px 0 !important;
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    flex: 1;
+  }
+  .cmdk-list {
+    max-height: 56vh;
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cmdk-sec {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--ink-3);
+    padding: 6px 10px 2px;
+  }
+  .cmdk-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .cmdk-item:hover, .cmdk-item.active {
+    background: var(--primary-soft);
+    border-color: #93C5FD;
+  }
+  .cmdk-foot {
+    padding: 8px 14px;
+    border-top: 1px solid var(--line);
+    background: var(--surface-sub);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+</style>
+
 </head>
 <body class="adm-splash-active sync-booting">
 
@@ -7062,6 +7442,7 @@
     <div id="ld-urgent-uni-wrap" class="stagger-item" style="--st:0;"></div>
     <div id="ld-rej-alarm-wrap" class="stagger-item" style="--st:0;"></div>
     <div id="ld-noon-alarm-wrap" class="stagger-item" style="--st:1;"></div>
+    <div id="ld-todo3-wrap" class="stagger-item" style="--st:1;"></div>
     <div class="kpi-grid-4 stagger-item" id="ld-kpis" style="--st:1;"></div>
 
     <div class="grid-2 stagger-item" id="ld-ops-grid" style="--st:2;">
@@ -7260,6 +7641,9 @@
         <div class="page-heading" id="admin-page-title">대시보드</div>
       </div>
       <div class="topbar-right">
+        <button type="button" class="cmdk-trigger tap" onclick="openCmdKModal_()" data-tip="직원 · 메뉴 즉시 점프 (단축키 Ctrl+K)">
+          <i data-lucide="search" style="width:14px;height:14px;"></i><span>빠른 검색</span><span class="cmdk-kbd">Ctrl+K</span>
+        </button>
         <button type="button" class="adm-vmode-btn tap" id="adm-vmode-btn" onclick="toggleAdmViewMode()" data-tip="모바일버전으로 전환 · 스마트폰 화면 최적화" aria-label="View Mode">
           <i data-lucide="smartphone" id="adm-vmode-ic"></i><span id="adm-vmode-txt">모바일버전</span>
         </button>
@@ -7355,12 +7739,21 @@
           </button>
         </div>
 
-        <div id="ov-sec-warn"></div>
-        <div id="ov-urgent-uni-wrap" class="stagger-item" style="--st:1;"></div>
-        <div id="ov-noon-alarm-wrap" class="stagger-item" style="--st:1;"></div>
-        <div id="ov-roster-audit-wrap" class="stagger-item" style="--st:1;"></div>
-        <div id="ov-meal30-wrap" class="stagger-item" style="--st:1;"></div>
-        <div id="ov-choktak-wrap" class="stagger-item" style="--st:1;"></div>
+        <!-- v10.8 Bundle B: Unified 1-Line Collapsible Alert Hub -->
+        <div id="ov-alerts-hub" class="ov-alerts-hub stagger-item" style="--st:1;">
+          <div class="ov-alerts-hub-left" id="ov-alerts-hub-pills"></div>
+          <button type="button" class="btn btn-outline btn-xs tap" id="ov-alerts-hub-toggle" onclick="toggleOvAlertsStack_()">
+            <span id="ov-alerts-hub-toggle-txt">상세 펼치기 ▾</span>
+          </button>
+        </div>
+        <div id="ov-alerts-stack" class="ov-alerts-stack collapsed">
+          <div id="ov-sec-warn"></div>
+          <div id="ov-urgent-uni-wrap" class="stagger-item" style="--st:1;"></div>
+          <div id="ov-noon-alarm-wrap" class="stagger-item" style="--st:1;"></div>
+          <div id="ov-roster-audit-wrap" class="stagger-item" style="--st:1;"></div>
+          <div id="ov-meal30-wrap" class="stagger-item" style="--st:1;"></div>
+          <div id="ov-choktak-wrap" class="stagger-item" style="--st:1;"></div>
+        </div>
         <div class="kpi-grid-4 stagger-item" id="ov-kpis" style="--st:1;"></div>
 
         <!-- Executive Operations Row: Factory Attendance + 52h Overtime Risk Monitor -->
@@ -7520,24 +7913,21 @@
               <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openProxyLeaveModal()">
                 <i data-lucide="phone-call"></i><span>연차 대리 등록</span>
               </button>
-              <button type="button" class="btn btn-sm tap tap-light" style="background:#4F46E5; color:#fff;" onclick="openBatchNormalModal_()" title="회식·교육 조기퇴근 시 30명 일괄 정상근무(+30분/+1시간/17:00) 등록">
-                <i data-lucide="clock-check"></i><span>일괄 정상근무</span>
-              </button>
-              <button type="button" class="btn btn-outline btn-sm tap" onclick="openQuickAttFixModal()">
-                <i data-lucide="clock-alert"></i><span>미태그 정정</span>
-              </button>
-              <button type="button" class="btn btn-navy btn-sm tap tap-light" onclick="openExcelCopyModal()" title="엑셀 [연차] 시트 A~C열 붙여넣기 복사">
-                <i data-lucide="clipboard-copy"></i><span>연차 엑셀 복사</span>
-              </button>
-              <button type="button" class="btn btn-soft btn-sm tap" onclick="openAttFixExcelCopyModal_()" title="출퇴근 정정·일괄 정상근무 건을 엑셀 [수기] 시트에 붙여넣기 복사 (K열 수식 보호)">
-                <i data-lucide="file-spreadsheet"></i><span>수기시트 복사</span>
-              </button>
-              <button type="button" class="btn btn-soft btn-sm tap" onclick="openUniformOrderModal()">
-                <i data-lucide="package-check"></i><span>미지급 위생복 발주 집계</span>
-              </button>
-              <button type="button" class="btn btn-outline btn-sm tap" onclick="exportRequestsCSV()">
-                <i data-lucide="download"></i><span>CSV 저장</span>
-              </button>
+              <div class="req-more-wrap" id="adm-req-more-wrap">
+                <button type="button" class="btn btn-outline btn-sm tap" onclick="toggleReqMoreMenu_(event)">
+                  <i data-lucide="sliders-horizontal"></i><span>복사 · 도구 ▾</span>
+                </button>
+                <div class="req-more-menu" id="adm-req-more-menu">
+                  <button type="button" class="req-more-item" onclick="closeReqMoreMenu_(); openBatchNormalModal_();"><i data-lucide="clock-check"></i><span>일괄 정상근무 (회식·교육)</span></button>
+                  <button type="button" class="req-more-item" onclick="closeReqMoreMenu_(); openQuickAttFixModal();"><i data-lucide="clock-alert"></i><span>출퇴근 미태그 정정 등록</span></button>
+                  <div class="req-more-sep"></div>
+                  <button type="button" class="req-more-item" onclick="closeReqMoreMenu_(); openExcelCopyModal();"><i data-lucide="clipboard-copy"></i><span>연차 엑셀 복사 (A~C열)</span></button>
+                  <button type="button" class="req-more-item" onclick="closeReqMoreMenu_(); openAttFixExcelCopyModal_();"><i data-lucide="file-spreadsheet"></i><span>수기시트 복사 (A~J / L~M)</span></button>
+                  <div class="req-more-sep"></div>
+                  <button type="button" class="req-more-item" onclick="closeReqMoreMenu_(); openUniformOrderModal();"><i data-lucide="package-check"></i><span>미지급 위생복 발주 집계</span></button>
+                  <button type="button" class="req-more-item" onclick="closeReqMoreMenu_(); exportRequestsCSV();"><i data-lucide="download"></i><span>결재 내역 CSV 저장</span></button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="req-date-bar" id="adm-req-date-bar">
@@ -7565,6 +7955,7 @@
           <div id="uni-ready-copy-bar" style="display:none; margin-bottom:12px; padding:12px 15px; border-radius:13px; background:var(--green-soft); border:1px solid #A7F3D0; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;"></div>
           <div id="uni-note-summary-bar" style="display:none; margin-bottom:12px; padding:10px 14px; border-radius:12px; background:var(--surface-sub); border:1px solid var(--line); align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12.5px;"></div>
           <div id="attfix-excel-copy-bar" class="af-copy-bar"></div>
+          <div id="adm-req-sel-bar" class="req-sel-bar" style="display:none;"></div>
           <div id="adm-req-list"></div>
         </div>
       </section>
@@ -7637,6 +8028,10 @@
               <button type="button" class="btn btn-outline btn-sm tap" onclick="exportLeaveRosterCSV()">
                 <i data-lucide="download"></i><span>연차명부 CSV</span>
               </button>
+              <div class="seg-wrap" style="padding:2px;" title="직원 명단 표/카드 보기 전환">
+                <button type="button" class="seg-btn active" id="emp-vm-tbl" onclick="setEmpListViewMode_('TABLE')" style="padding:5px 9px; font-size:12px;">표</button>
+                <button type="button" class="seg-btn" id="emp-vm-card" onclick="setEmpListViewMode_('CARD')" style="padding:5px 9px; font-size:12px;">카드</button>
+              </div>
               <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openEmpModal(null)">
                 <i data-lucide="user-plus"></i><span>신규 입사자 등록</span>
               </button>
@@ -7657,7 +8052,8 @@
             </div>
           </div>
 
-          <div class="tbl-wrap">
+          <div id="emp-cards-box" class="emp-cards-grid" style="display:none;"></div>
+          <div class="tbl-wrap" id="emp-tbl-wrap">
             <table>
               <thead>
                 <tr>
@@ -7714,7 +8110,10 @@
               <button type="button" id="adm-rpt-ly-1p" onclick="setAdmRptLayout_('1page')" data-tip="전체 리포트를 A4 1장에 압축 인쇄">1장 압축</button>
             </div>
             <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="printAdmEmpReport_()" data-tip="현재 선택된 직원·언어·레이아웃 그대로 바로 인쇄 또는 PDF 저장">
-              <i data-lucide="printer"></i><span>바로 인쇄 / PDF</span>
+              <i data-lucide="printer"></i><span>개인 인쇄 / PDF</span>
+            </button>
+            <button type="button" class="btn btn-navy btn-sm tap tap-light" onclick="printBatchDeptReports_()" data-tip="현재 필터된 부서 전원 근무리포트를 1회 연속 인쇄 / 일괄 PDF 저장">
+              <i data-lucide="layers"></i><span>부서 전원 일괄 출력</span>
             </button>
           </div>
         </div>
@@ -13699,7 +14098,7 @@ function buildAttFixRowHTML(f, mode) {
     btns += `<button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteAttFix('${esc(f.id)}')" title="삭제"><i data-lucide="trash-2"></i></button>`;
   }
   return `
-    <div class="req-row" style="border-left:4px solid ${isRejAf ? 'var(--red)' : (_isBatchNorm ? '#4F46E5' : 'var(--green)')};">
+    <div class="req-row" data-row-kind="ATT_FIX" data-row-id="${esc(f.id)}" style="border-left:4px solid ${isRejAf ? 'var(--red)' : (_isBatchNorm ? '#4F46E5' : 'var(--green)')};">
       <div class="req-info">
         <div class="req-meta">
           <span class="badge ${_isBatchNorm ? 'b-purple' : 'b-green'}">${esc(f.fixType || '출퇴근정정')}</span>
@@ -13950,7 +14349,7 @@ function buildRequestRowHTML(r, mode) {
       ${mode === 'admin' ? `<button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteRequest('${esc(r.id)}')"><i data-lucide="trash-2"></i>삭제</button>` : ''}
     `;
     return `
-      <div class="req-row" style="border-left:4px solid ${r.rejected ? 'var(--red)' : 'var(--purple)'};">
+      <div class="req-row" data-row-kind="REQ" data-row-id="${esc(r.id)}" style="border-left:4px solid ${r.rejected ? 'var(--red)' : 'var(--purple)'};">
         <div class="req-info">
           <div class="req-meta">
             <span class="badge b-purple">복직원 (TLF33)</span>
@@ -13985,7 +14384,7 @@ function buildRequestRowHTML(r, mode) {
       <button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteRequest('${esc(r.id)}')" title="삭제"><i data-lucide="trash-2"></i></button>
     `;
     return `
-      <div class="req-row" style="border-left:4px solid var(--teal);">
+      <div class="req-row" data-row-kind="REQ" data-row-id="${esc(r.id)}" style="border-left:4px solid var(--teal);">
         <div class="req-info">
           <div class="req-meta">
             <span class="badge b-teal">${esc(r.leaveType || '재직증명서')}</span>
@@ -14083,7 +14482,7 @@ function buildRequestRowHTML(r, mode) {
   const docBadge = (r.hasDocPhoto || r.docPhoto) ? `<span class="badge b-teal">증빙첨부</span>` : '';
 
   return `
-    <div class="req-row ${isUrg && !r.adminOk && !isRej ? 'is-urgent-row' : ''}" ${isRej ? 'style="border-left:4px solid var(--red);"' : ''}>
+    <div class="req-row ${isUrg && !r.adminOk && !isRej ? 'is-urgent-row' : ''}" data-row-kind="REQ" data-row-id="${esc(r.id)}" ${isRej ? 'style="border-left:4px solid var(--red);"' : ''}>
       <div class="req-info">
         <div class="req-meta">
           ${isUrg ? '<span class="badge b-urgent">🚨 긴급 지급</span>' : ''}
@@ -30357,4 +30756,822 @@ function copyAttFixExcelPart_(part) {
 })();
 </script>
 
-<!-- taerim-hr-export-v10.7-bundle-a-2027-safe-rollover -->
+<!-- ==================== v10.8 BUNDLE B: CTRL+K COMMAND PALETTE MODAL ==================== -->
+<div class="cmdk-mask" id="modal-cmdk" onclick="if(event.target===this) closeCmdKModal_()">
+  <div class="cmdk-box" role="dialog" aria-modal="true" aria-label="빠른 직원·메뉴 검색">
+    <div class="cmdk-head">
+      <i data-lucide="search" style="width:18px;height:18px;color:var(--primary);flex-shrink:0;"></i>
+      <input type="text" id="cmdk-input" class="cmdk-input" placeholder="직원 이름·사번·부서 또는 메뉴(예: 결재, 식사30분, 2027) 검색..." oninput="renderCmdKResults_()" onkeydown="onCmdKKeydown_(event)">
+      <span class="cmdk-kbd">ESC</span>
+    </div>
+    <div class="cmdk-list" id="cmdk-list"></div>
+    <div class="cmdk-foot">
+      <span>↑↓ 이동 · Enter 실행 · ESC 닫기</span>
+      <span>직원 클릭 시 근태달력 / 리포트 바로 점프</span>
+    </div>
+  </div>
+</div>
+
+<script id="taerim-v108-bundle-b-script">
+(function() {
+  const KEY_AFX_COPIED = 'taerim_hr_v108_afx_copied';
+  let _ovAlertsExpanded = false;
+  let _reqSelectedKeys = new Set();
+  let _empViewPref = 'AUTO'; // AUTO | TABLE | CARD
+  let _cmdkIdx = 0;
+  let _cmdkActions = [];
+
+  // ==================== 1. UNIFIED COLLAPSIBLE DASHBOARD ALERT HUB ====================
+  window.toggleOvAlertsStack_ = function(forceOpen) {
+    _ovAlertsExpanded = (typeof forceOpen === 'boolean') ? forceOpen : !_ovAlertsExpanded;
+    const stack = document.getElementById('ov-alerts-stack');
+    const txt = document.getElementById('ov-alerts-hub-toggle-txt');
+    if (stack) stack.classList.toggle('collapsed', !_ovAlertsExpanded);
+    if (txt) txt.textContent = _ovAlertsExpanded ? '알림 접기 ▴' : '상세 펼치기 ▾';
+  };
+
+  window.refreshOvAlertsHub_ = function() {
+    const hub = document.getElementById('ov-alerts-hub');
+    const pillsEl = document.getElementById('ov-alerts-hub-pills');
+    const stack = document.getElementById('ov-alerts-stack');
+    if (!hub || !pillsEl || !stack) return;
+
+    const pills = [];
+    let hasUrgent = false;
+
+    const checkHasContent = id => {
+      const el = document.getElementById(id);
+      return Boolean(el && el.innerHTML.trim().length > 10 && el.style.display !== 'none');
+    };
+
+    if (checkHasContent('ov-urgent-uni-wrap')) {
+      const urgCnt = (app.data.requests || []).filter(r => typeof isUrgentReqAdm_ === 'function' && isUrgentReqAdm_(r) && !r.adminOk && !r.rejected).length;
+      hasUrgent = true;
+      pills.push(`<button type="button" class="ov-alerts-pill urg tap" onclick="openPanel('panel-requests'); setTimeout(()=>{ const b=document.getElementById('adm-chip-urgent'); if(b) b.click(); }, 60);">🚨 긴급 위생복 ${urgCnt || ''}건</button>`);
+    }
+    if (checkHasContent('ov-sec-warn')) {
+      pills.push(`<button type="button" class="ov-alerts-pill warn tap" onclick="toggleOvAlertsStack_(true)">🔒 초기 비번(0000) 변경 필요</button>`);
+    }
+    if (checkHasContent('ov-noon-alarm-wrap')) {
+      const el = document.getElementById('ov-noon-alarm-wrap');
+      const isOk = Boolean(el && el.querySelector('.noon-alarm-banner.ok'));
+      if (!isOk) {
+        const mTxt = (el.textContent || '').match(/\d+명|\d+건/);
+        pills.push(`<button type="button" class="ov-alerts-pill warn tap" onclick="toggleOvAlertsStack_(true)">⏰ 미태그·미확인 ${mTxt ? mTxt[0] : '확인'}</button>`);
+      }
+    }
+    if (checkHasContent('ov-roster-audit-wrap')) {
+      const el = document.getElementById('ov-roster-audit-wrap');
+      const isOk = Boolean(el && (el.querySelector('.ra-banner.ok') || el.querySelector('.ra-banner.empty')));
+      if (!isOk) {
+        pills.push(`<button type="button" class="ov-alerts-pill info tap" onclick="if(typeof openRosterAuditModal_==='function') openRosterAuditModal_(); else toggleOvAlertsStack_(true);">📋 엑셀 명단 불일치 점검</button>`);
+      }
+    }
+    if (checkHasContent('ov-meal30-wrap')) {
+      const unsynced = (app.data.meal30s || []).filter(x => !x.excelDone).length;
+      if (unsynced > 0) {
+        pills.push(`<button type="button" class="ov-alerts-pill warn tap" onclick="openPanel('panel-meal30')">⏱️ 식사30분 미반영 ${unsynced}건</button>`);
+      }
+    }
+    if (checkHasContent('ov-choktak-wrap')) {
+      pills.push(`<button type="button" class="ov-alerts-pill info tap" onclick="toggleOvAlertsStack_(true)">📄 촉탁직 계약 만료 임박</button>`);
+    }
+
+    const anyRaw = ['ov-sec-warn','ov-urgent-uni-wrap','ov-noon-alarm-wrap','ov-roster-audit-wrap','ov-meal30-wrap','ov-choktak-wrap'].some(checkHasContent);
+    if (!pills.length && !anyRaw) {
+      hub.style.display = 'none';
+      return;
+    }
+    hub.style.display = 'flex';
+    hub.classList.toggle('has-urgent', hasUrgent);
+    pillsEl.innerHTML = `<span style="font-size:12.5px; font-weight:900; color:${hasUrgent ? 'var(--red)' : 'var(--amber)'}; margin-right:2px;">${hasUrgent ? '🚨 긴급 알림' : '🔔 오늘의 알림'}</span>`
+      + (pills.length ? pills.join('') : '<span class="badge b-green">모든 점검 정상 ✓</span>');
+    stack.classList.toggle('collapsed', !_ovAlertsExpanded);
+    const txt = document.getElementById('ov-alerts-hub-toggle-txt');
+    if (txt) txt.textContent = _ovAlertsExpanded ? '알림 접기 ▴' : '상세 펼치기 ▾';
+  };
+
+  // ==================== 2. REQUESTS GROUPED DROPDOWN + CHECKBOX BULK ACTIONS + AUTO-TAG ====================
+  window.toggleReqMoreMenu_ = function(e) {
+    if (e) e.stopPropagation();
+    const m = document.getElementById('adm-req-more-menu');
+    if (m) m.classList.toggle('open');
+  };
+  window.closeReqMoreMenu_ = function() {
+    const m = document.getElementById('adm-req-more-menu');
+    if (m) m.classList.remove('open');
+  };
+  document.addEventListener('click', (e) => {
+    const wrap = document.getElementById('adm-req-more-wrap');
+    if (wrap && !wrap.contains(e.target)) closeReqMoreMenu_();
+  });
+
+  function getAfxCopiedMap_() {
+    try { return JSON.parse(localStorage.getItem(KEY_AFX_COPIED) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function markAfxCopiedIds_(ids) {
+    const m = getAfxCopiedMap_();
+    const at = typeof nowStr === 'function' ? nowStr() : new Date().toISOString().slice(0, 16);
+    (ids || []).forEach(id => { if (id) m[id] = at; });
+    try { localStorage.setItem(KEY_AFX_COPIED, JSON.stringify(m)); } catch (e) {}
+  }
+
+  window.toggleReqRowSel_ = function(key, checked) {
+    if (checked) _reqSelectedKeys.add(key);
+    else _reqSelectedKeys.delete(key);
+    syncReqSelUi_();
+  };
+  window.toggleSelectAllVisibleReqs_ = function(checked) {
+    document.querySelectorAll('#adm-req-list .req-row[data-row-id]').forEach(row => {
+      const k = `${row.dataset.rowKind}|${row.dataset.rowId}`;
+      if (checked) _reqSelectedKeys.add(k);
+      else _reqSelectedKeys.delete(k);
+    });
+    syncReqSelUi_();
+  };
+  window.clearReqSelection_ = function() {
+    _reqSelectedKeys.clear();
+    syncReqSelUi_();
+  };
+
+  function syncReqSelUi_() {
+    const listEl = document.getElementById('adm-req-list');
+    const bar = document.getElementById('adm-req-sel-bar');
+    if (!listEl || !bar) return;
+    const rows = Array.from(listEl.querySelectorAll('.req-row[data-row-id]'));
+    if (!rows.length) { bar.style.display = 'none'; return; }
+
+    const copiedMap = getAfxCopiedMap_();
+    let visSelCnt = 0;
+    rows.forEach(row => {
+      const kind = row.dataset.rowKind;
+      const id = row.dataset.rowId;
+      const key = `${kind}|${id}`;
+      const isSel = _reqSelectedKeys.has(key);
+      if (isSel) visSelCnt++;
+      row.classList.toggle('is-selected', isSel);
+
+      let chk = row.querySelector('.req-row-chk');
+      if (!chk) {
+        const wrap = document.createElement('label');
+        wrap.className = 'req-row-chk-wrap';
+        wrap.title = '일괄 처리 대상 선택';
+        wrap.innerHTML = `<input type="checkbox" class="req-row-chk" onchange="toggleReqRowSel_('${esc(key)}', this.checked)">`;
+        row.insertBefore(wrap, row.firstChild);
+        chk = wrap.querySelector('.req-row-chk');
+      }
+      if (chk) chk.checked = isSel;
+
+      if (kind === 'ATT_FIX' && copiedMap[id]) {
+        const meta = row.querySelector('.req-meta');
+        if (meta && !meta.querySelector('.b-copied-ex')) {
+          const sp = document.createElement('span');
+          sp.className = 'badge b-copied-ex';
+          sp.title = `수기시트 복사 완료 (${copiedMap[id]})`;
+          sp.textContent = '✓ 수기복사됨';
+          meta.appendChild(sp);
+        }
+      }
+    });
+
+    const totalSel = _reqSelectedKeys.size;
+    bar.style.display = 'flex';
+    bar.classList.toggle('has-sel', totalSel > 0);
+    const allChecked = rows.length > 0 && visSelCnt === rows.length;
+    bar.innerHTML = `
+      <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;">
+        <input type="checkbox" ${allChecked ? 'checked' : ''} onchange="toggleSelectAllVisibleReqs_(this.checked)" style="width:17px;height:17px;accent-color:var(--primary);cursor:pointer;">
+        <span>${totalSel > 0 ? `<b style="color:var(--primary);">${totalSel}건 선택됨</b> (표시 ${rows.length}건)` : `현재 표시 ${rows.length}건 전체 선택`}</span>
+      </label>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        ${totalSel > 0 ? `
+          <button type="button" class="btn btn-green btn-xs tap tap-light" onclick="bulkApproveSelectedReqs_()">✓ 선택 일괄 승인 (${totalSel})</button>
+          <button type="button" class="btn btn-navy btn-xs tap tap-light" onclick="bulkCopySelectedReqs_()">📋 선택 엑셀 복사</button>
+          <button type="button" class="btn btn-ghost btn-xs tap" onclick="clearReqSelection_()">선택 해제</button>
+        ` : `<span style="font-size:11.5px; color:var(--ink-3);">체크박스로 원하는 건만 골라 일괄 승인·복사할 수 있습니다.</span>`}
+      </div>
+    `;
+  }
+
+  window.bulkApproveSelectedReqs_ = async function() {
+    const keys = Array.from(_reqSelectedKeys);
+    if (!keys.length) return;
+    const reqTargets = [], fixTargets = [];
+    keys.forEach(k => {
+      const [kind, id] = k.split('|');
+      if (kind === 'REQ') {
+        const r = (app.data.requests || []).find(x => x.id === id && !x.adminOk && !x.rejected);
+        if (r) reqTargets.push(r);
+      } else if (kind === 'ATT_FIX') {
+        const f = (app.data.attFixes || []).find(x => x.id === id && !x.adminOk && !x.rejected);
+        if (f) fixTargets.push(f);
+      }
+    });
+    const tot = reqTargets.length + fixTargets.length;
+    if (!tot) { showToast('선택한 항목 중 승인 대기 중인 건이 없습니다.'); return; }
+    const ok = await appConfirm_(`선택한 승인 대기 ${tot}건(신청서 ${reqTargets.length}건 · 출퇴근정정 ${fixTargets.length}건)을 일괄 최종 승인할까요?`, { title: '선택 일괄 승인', okText: '일괄 승인' });
+    if (!ok) return;
+
+    const at = nowStr();
+    if (reqTargets.length) {
+      const ids = reqTargets.map(r => r.id);
+      const autoLeaderIds = reqTargets.filter(r => !r.leaderOk && r.kind !== 'CERT').map(r => r.id);
+      reqTargets.forEach(r => {
+        r.adminOk = true; r.adminAt = at;
+        if (!r.leaderOk && r.kind !== 'CERT') {
+          r.leaderOk = true; r.leaderAt = at;
+          r.leaderBy = hasDeptLeader(r.dept) ? '인사총무팀(직접승인)' : '인사총무팀(반장대행)';
+        }
+      });
+      await postToServer({ action: 'APPROVE_ADMIN', ids, autoLeaderIds, autoLeaderBy: '인사총무팀(선택일괄승인)', at });
+    }
+    for (let i = 0; i < fixTargets.length; i++) {
+      const f = fixTargets[i];
+      const needAutoLeader = !f.leaderOk;
+      f.adminOk = true; f.adminAt = at;
+      if (needAutoLeader) { f.leaderOk = true; f.leaderAt = at; f.leaderBy = '인사총무팀(선택일괄승인)'; }
+      if (typeof applyAttFixLocally_ === 'function') applyAttFixLocally_(f);
+      await postToServer({ action: 'APPROVE_ATT_FIX_ADMIN', id: f.id, autoLeader: needAutoLeader, autoLeaderBy: '인사총무팀(선택일괄승인)', at });
+    }
+    _reqSelectedKeys.clear();
+    renderAdminConsole();
+    showSuccessBurst_(`선택 ${tot}건 일괄 승인 완료!`, `신청서 ${reqTargets.length}건 · 출퇴근정정 ${fixTargets.length}건`);
+  };
+
+  window.bulkCopySelectedReqs_ = function() {
+    const keys = Array.from(_reqSelectedKeys);
+    const lvRows = [], fixRows = [];
+    keys.forEach(k => {
+      const [kind, id] = k.split('|');
+      if (kind === 'REQ') {
+        const r = (app.data.requests || []).find(x => x.id === id && x.kind === 'LEAVE' && !x.rejected);
+        if (r) lvRows.push(r);
+      } else if (kind === 'ATT_FIX') {
+        const f = (app.data.attFixes || []).find(x => x.id === id && !x.rejected);
+        if (f) fixRows.push(f);
+      }
+    });
+    if (fixRows.length >= lvRows.length && fixRows.length > 0) {
+      const tsv = fixRows.map(f => [String(f.date||'').slice(0,10), f.name, '', '', f.reqIn||'', f.reqOut||'', '', '', '', f.reason||f.fixType||''].join('\t')).join('\n');
+      markAfxCopiedIds_(fixRows.map(f => f.id));
+      navigator.clipboard?.writeText(tsv).then(() => {
+        syncReqSelUi_();
+        showToast(`선택한 출퇴근정정 ${fixRows.length}줄(A~J열) 복사 + 수기복사됨 태그 표시 완료!`);
+      }).catch(() => prompt('엑셀 [수기] 시트 A열 붙여넣기:', tsv));
+    } else if (lvRows.length > 0) {
+      const lines = [];
+      lvRows.forEach(r => {
+        const ds = typeof expandAdminLeaveDates === 'function' ? expandAdminLeaveDates(r.date) : [String(r.date||'').slice(0,10)];
+        const code = r.leaveType === '연차' ? '연차' : (String(r.leaveType||'').includes('반반차') ? '반반차' : '반차');
+        ds.forEach(d => lines.push([d, r.name, code].join('\t')));
+      });
+      const tsv = lines.join('\n');
+      navigator.clipboard?.writeText(tsv).then(() => {
+        showToast(`선택한 연차 ${lines.length}줄(A~C열) 복사 완료! 엑셀 [연차] 시트 A열에 Ctrl+V 하세요.`);
+      }).catch(() => prompt('엑셀 [연차] 시트 A열 붙여넣기:', tsv));
+    } else {
+      showToast('엑셀 복사할 연차 또는 출퇴근 정정 항목을 선택해 주세요.');
+    }
+  };
+
+  // Auto-tag hooks for Meal30 & AttFix Excel copy
+  const _origCopyMeal30 = window.copyMeal30ForExcel;
+  if (typeof _origCopyMeal30 === 'function') {
+    window.copyMeal30ForExcel = function(scope) {
+      const src = scope === 'UNSYNCED'
+        ? (app.data.meal30s || []).filter(x => !x.excelDone)
+        : (typeof getFilteredAdmMeal30_ === 'function' ? getFilteredAdmMeal30_() : []);
+      const unsynced = src.filter(x => !x.excelDone);
+      const r = _origCopyMeal30.apply(this, arguments);
+      if (unsynced.length > 0) {
+        setTimeout(async () => {
+          const ok = await appConfirm_(
+            `방금 복사한 미반영 식사30분 ${unsynced.length}건을\n바로 [엑셀 반영완료]로 표시할까요?`,
+            { title: '복사 완료 · 자동 반영완료 처리', okText: '반영완료 표시', cancelText: '나중에' }
+          );
+          if (!ok) return;
+          const at = nowStr();
+          const ids = unsynced.map(x => x.id);
+          unsynced.forEach(x => { x.excelDone = true; x.excelAt = at; });
+          if (typeof saveAdmMeal30Local_ === 'function') saveAdmMeal30Local_();
+          if (typeof updateAdminBadges === 'function') updateAdminBadges();
+          if (typeof renderMeal30Panel === 'function') renderMeal30Panel();
+          postToServer({ action: 'MARK_MEAL30_EXCEL', ids, done: true, at });
+          showToast(`식사30분 ${ids.length}건 [엑셀 반영완료] 자동 표시 완료!`);
+        }, 380);
+      }
+      return r;
+    };
+  }
+
+  const _origCopyAfxPart = window.copyAttFixExcelPart_;
+  if (typeof _origCopyAfxPart === 'function') {
+    window.copyAttFixExcelPart_ = function(part) {
+      const rows = typeof collectAttFixExcelRows_ === 'function' ? collectAttFixExcelRows_() : [];
+      const res = _origCopyAfxPart.apply(this, arguments);
+      if (rows.length) {
+        const ids = [];
+        rows.forEach(rw => {
+          (app.data.attFixes || []).forEach(f => {
+            if (String(f.date||'').slice(0,10) === rw.date && f.name === rw.name && !f.rejected) ids.push(f.id);
+          });
+        });
+        if (ids.length) {
+          markAfxCopiedIds_(ids);
+          syncReqSelUi_();
+        }
+      }
+      return res;
+    };
+  }
+
+  // ==================== 3. 50+ LEADER "오늘 할 일 3단계" + MOBILE ROSTER CARDS ====================
+  function renderLeaderTodo3_() {
+    const wrap = document.getElementById('ld-todo3-wrap');
+    if (!wrap || !app.leaderDept) return;
+    const dept = app.leaderDept;
+    const todayIso = isoOffsetDate_(0);
+    const reqs = (app.data.requests || []).filter(r => r.dept === dept && r.kind !== 'CERT');
+    const fixes = (app.data.attFixes || []).filter(f => f.dept === dept);
+    const waitCnt = reqs.filter(r => !r.leaderOk && !r.adminOk && !r.rejected).length
+      + fixes.filter(f => !f.leaderOk && !f.adminOk && !f.rejected).length;
+
+    let missCnt = 0;
+    try {
+      if (typeof computeUnexplainedAbsences === 'function') {
+        const uRes = computeUnexplainedAbsences(dept);
+        missCnt = Array.isArray(uRes) ? uRes.length : Number((uRes && uRes.items && uRes.items.length) || 0);
+      }
+    } catch (e) {}
+
+    const todayLeaves = reqs.filter(r => {
+      if (r.kind !== 'LEAVE' || r.rejected) return false;
+      const ds = typeof expandAdminLeaveDates === 'function' ? expandAdminLeaveDates(r.date) : [String(r.date||'').slice(0,10)];
+      return ds.includes(todayIso);
+    });
+    const todayM30 = (app.data.meal30s || []).filter(m => m.dept === dept && String(m.date||'').slice(0,10) === todayIso);
+
+    const allClear = waitCnt === 0 && missCnt === 0;
+    wrap.innerHTML = `
+      <div class="ld-todo3-card">
+        <div class="ld-todo3-head">
+          <div class="ld-todo3-title"><span>📋</span><span>[${esc(dept)}] 오늘 할 일 3단계</span></div>
+          <span class="badge ${allClear ? 'b-green' : 'b-amber'}">${allClear ? '오늘 주요 확인 완료 ✓' : '순서대로 눌러 확인하세요'}</span>
+        </div>
+        <div class="ld-todo3-grid">
+          <button type="button" class="ld-todo3-step tap ${waitCnt > 0 ? 'is-action' : 'is-done'}" onclick="openLeaderKpiModal_('WAIT')">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <span class="ld-todo3-num">1</span>
+              <div style="min-width:0;">
+                <div class="ld-todo3-st-t">미확인 결재 확인</div>
+                <div class="ld-todo3-st-s">${waitCnt > 0 ? `지금 확인할 신청 <b>${waitCnt}건</b>` : '대기 건 없음 · 모두 확인 ✓'}</div>
+              </div>
+            </div>
+            <span class="badge ${waitCnt > 0 ? 'b-amber' : 'b-green'}">${waitCnt > 0 ? waitCnt + '건 ›' : '완료 ✓'}</span>
+          </button>
+
+          <button type="button" class="ld-todo3-step tap ${missCnt > 0 ? 'is-action' : 'is-done'}" onclick="if(typeof openUnexplainedModal==='function') openUnexplainedModal('leader'); else { switchLeaderView('req'); const c=document.getElementById('ld-chip-attfix'); if(c) c.click(); }">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <span class="ld-todo3-num">2</span>
+              <div style="min-width:0;">
+                <div class="ld-todo3-st-t">미태그 · 누락 점검</div>
+                <div class="ld-todo3-st-s">${missCnt > 0 ? `확인 필요한 인원 <b>${missCnt}건</b>` : '최근 출퇴근 이상 없음 ✓'}</div>
+              </div>
+            </div>
+            <span class="badge ${missCnt > 0 ? 'b-red' : 'b-green'}">${missCnt > 0 ? missCnt + '건 ›' : '정상 ✓'}</span>
+          </button>
+
+          <button type="button" class="ld-todo3-step tap" onclick="switchLeaderView('cal')">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <span class="ld-todo3-num">3</span>
+              <div style="min-width:0;">
+                <div class="ld-todo3-st-t">오늘 휴가 · 식사30분</div>
+                <div class="ld-todo3-st-s">휴가 <b>${todayLeaves.length}명</b> · 식사30분 <b>${todayM30.length}명</b></div>
+              </div>
+            </div>
+            <span class="badge b-blue">달력 ›</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function enhanceLeaderEmpMobileCards_() {
+    const box = document.getElementById('ld-emp-box');
+    if (!box) return;
+    const isMob = document.body.classList.contains('adm-layout-mobile');
+    const tblWrap = box.querySelector('.tbl-wrap');
+    let cards = box.querySelector('.emp-cards-grid');
+    if (!isMob) {
+      if (tblWrap) tblWrap.style.display = '';
+      if (cards) cards.style.display = 'none';
+      return;
+    }
+    const dept = app.leaderDept;
+    const curYr = Number(app.data.config.year) || new Date().getFullYear();
+    const members = (app.data.employees || []).filter(e => e[2] === dept);
+    if (!members.length) return;
+    if (tblWrap) tblWrap.style.display = 'none';
+    if (!cards) {
+      cards = document.createElement('div');
+      cards.className = 'emp-cards-grid';
+      box.appendChild(cards);
+    }
+    cards.style.display = 'grid';
+    cards.innerHTML = members.map(e => {
+      const s = getEmpLeaveSummary(e, curYr);
+      const ph = e[10] ? formatPhoneDisplay_(e[10]) : '';
+      const isMgr = Boolean(s.isMgrOnly);
+      return `
+        <div class="emp-mcard">
+          <div class="emp-mcard-top">
+            <div>
+              <button type="button" class="emp-name-link emp-mcard-name" onclick="openEmpHrModal('${esc(e[1])}','work')">${esc(e[1])}</button>
+              <span class="badge b-gray" style="margin-left:5px;">${esc(e[0] || '-')}</span>
+              ${s.isChoktak ? '<span class="badge b-purple" style="margin-left:4px;">촉탁</span>' : ''}
+            </div>
+            ${ph ? `<a href="tel:${esc(ph)}" class="btn btn-soft btn-xs tap" style="text-decoration:none;">📞 전화</a>` : ''}
+          </div>
+          <div class="emp-mcard-kpis">
+            <div><div class="emp-mcard-kl">발생</div><div class="emp-mcard-kv">${fmtDays(s.totalDays)}일</div></div>
+            <div><div class="emp-mcard-kl">사용</div><div class="emp-mcard-kv">${isMgr ? '-' : fmtDays(s.totalUsed)+'일'}</div></div>
+            <div><div class="emp-mcard-kl">잔여</div><div class="emp-mcard-kv" style="color:${(!isMgr && s.remain < 0) ? 'var(--red)' : 'var(--green)'};">${isMgr ? '본사관리' : fmtDays(s.remain)+'일'}</div></div>
+          </div>
+          <div class="emp-mcard-foot">
+            <span class="emp-mcard-meta">입사 ${esc(e[5] || '-')}</span>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="btn btn-outline btn-xs tap" onclick="openEmpHrModal('${esc(e[1])}','work')">근태달력</button>
+              <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openProxyLeaveModal('${esc(e[1])}')">대리연차</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // ==================== 4. ADMIN EMPLOYEES CARD VIEW (AUTO ON MOBILE + TOGGLEABLE) ====================
+  window.setEmpListViewMode_ = function(mode) {
+    _empViewPref = mode;
+    syncEmpCardsView_();
+  };
+
+  function syncEmpCardsView_() {
+    const tblWrap = document.getElementById('emp-tbl-wrap');
+    const cardBox = document.getElementById('emp-cards-box');
+    const bTbl = document.getElementById('emp-vm-tbl');
+    const bCard = document.getElementById('emp-vm-card');
+    if (!tblWrap || !cardBox) return;
+    const isMob = document.body.classList.contains('adm-layout-mobile');
+    const useCard = _empViewPref === 'CARD' || (_empViewPref === 'AUTO' && isMob);
+    if (bTbl) bTbl.classList.toggle('active', !useCard);
+    if (bCard) bCard.classList.toggle('active', useCard);
+    tblWrap.style.display = useCard ? 'none' : '';
+    cardBox.style.display = useCard ? 'grid' : 'none';
+    if (!useCard) return;
+
+    const curYr = Number(app.data.config.year) || new Date().getFullYear();
+    const targetYr = app.empLeaveYearMode === 'PREV' ? curYr - 1 : curYr;
+    const all = app.data.allEmployees || app.data.employees || [];
+    const trList = Array.from(document.querySelectorAll('#emp-tbody tr'));
+    const names = trList.map(tr => {
+      const btn = tr.querySelector('.emp-name-link');
+      return btn ? btn.textContent.trim() : '';
+    }).filter(Boolean);
+
+    if (!names.length) {
+      cardBox.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--ink-3); font-size:13.5px;">조건에 맞는 직원이 없습니다.</div>';
+      return;
+    }
+    cardBox.innerHTML = names.map(nm => {
+      const e = all.find(x => x[1] === nm);
+      if (!e) return '';
+      const s = getEmpLeaveSummary(e, targetYr);
+      const st = e[8] || '재직';
+      const stCls = st === '재직' ? 'b-green' : (st === '휴직' ? 'b-purple' : (st === '퇴사예정' ? 'b-amber' : 'b-gray'));
+      const isMgr = Boolean(s.isMgrOnly);
+      const pct = isMgr ? 0 : Math.min(100, Math.max(0, Number(s.rate || 0)));
+      return `
+        <div class="emp-mcard ${st === '퇴사' ? 'retired' : ''}">
+          <div class="emp-mcard-top">
+            <div style="min-width:0;">
+              <button type="button" class="emp-name-link emp-mcard-name" onclick="openEmpHrModal('${esc(e[1])}','work')">${esc(e[1])}</button>
+              <div class="emp-mcard-meta">${esc(e[2] || '-')} · 사번 ${esc(e[0] || '-')} · 입사 ${esc(e[5] || '-')}</div>
+            </div>
+            <span class="badge ${stCls}">${esc(st)}</span>
+          </div>
+          <div class="emp-mcard-kpis">
+            <div><div class="emp-mcard-kl">발생</div><div class="emp-mcard-kv">${fmtDays(s.totalDays)}일</div></div>
+            <div><div class="emp-mcard-kl">사용</div><div class="emp-mcard-kv">${isMgr ? '-' : fmtDays(s.totalUsed)+'일'}</div></div>
+            <div><div class="emp-mcard-kl">잔여</div><div class="emp-mcard-kv" style="color:${(!isMgr && s.remain < 0) ? 'var(--red)' : 'var(--green)'};">${isMgr ? '본사관리' : fmtDays(s.remain)+'일'}</div></div>
+          </div>
+          ${!isMgr ? `
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="prog-track" style="flex:1;"><div class="prog-fill" style="width:${pct}%; background:${pct>=80?'var(--green)':(pct<50?'var(--amber)':'var(--primary)')};"></div></div>
+              <span style="font-size:11.5px; font-weight:800; color:var(--ink-2);">${s.rate}%</span>
+            </div>` : ''}
+          <div class="emp-mcard-foot">
+            <span class="emp-mcard-meta">${s.isChoktak ? '촉탁(10개월·9일)' : `만 ${s.completedYears}년 근속`}</span>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="btn btn-soft btn-xs tap" onclick="openEmpHrModal('${esc(e[1])}','work')">근태</button>
+              <button type="button" class="btn btn-outline btn-xs tap" onclick="jumpToEmpReport_('${esc(e[1])}')">리포트</button>
+              <button type="button" class="btn btn-outline btn-xs tap" onclick="openEmpModal('${esc(e[1])}')">수정</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.jumpToEmpReport_ = function(empName) {
+    if (typeof admRptState_ !== 'undefined') {
+      admRptState_.dept = 'ALL';
+      admRptState_.search = '';
+      admRptState_.empName = empName;
+    }
+    const sInp = document.getElementById('adm-rpt-search');
+    if (sInp) sInp.value = '';
+    openPanel('panel-emp-report');
+    setTimeout(() => {
+      if (typeof renderAdmEmpReportPanel_ === 'function') renderAdmEmpReportPanel_();
+    }, 50);
+  };
+
+  // ==================== 5. BATCH DEPARTMENT WORK REPORT PRINT ====================
+  window.printBatchDeptReports_ = async function() {
+    const all = (app.data.allEmployees || app.data.employees || []).filter(e => String(e[8] || '재직').trim() !== '퇴사');
+    const dept = (document.getElementById('adm-rpt-dept')?.value || 'ALL');
+    const q = (document.getElementById('adm-rpt-search')?.value || '').trim().toLowerCase();
+    const ym = (document.getElementById('adm-rpt-ym')?.value || (typeof getAdminActiveYm === 'function' ? getAdminActiveYm() : '2026-12'));
+    const lang = (document.getElementById('adm-rpt-lang')?.value || 'ko');
+    const bi = lang !== 'ko' && Boolean(document.getElementById('adm-rpt-bi')?.checked);
+    const layout = (typeof admRptState_ !== 'undefined' && admRptState_.layout === '1page') ? '1page' : '2page';
+
+    const targets = all.filter(e => {
+      if (dept !== 'ALL' && e[2] !== dept) return false;
+      if (q && !(String(e[1]||'').toLowerCase().includes(q) || String(e[0]||'').toLowerCase().includes(q))) return false;
+      return true;
+    }).sort((a, b) => String(a[2]||'').localeCompare(String(b[2]||'')) || String(a[1]||'').localeCompare(String(b[1]||'')));
+
+    if (!targets.length) { showToast('일괄 출력할 대상 직원이 없습니다.'); return; }
+    const deptLbl = dept === 'ALL' ? '전사 재직자' : dept;
+    const ok = await appConfirm_(
+      `[${deptLbl}] 총 ${targets.length}명의 ${ym} 개인 근무 리포트를\n한 번에 연속 출력(${layout === '1page' ? '1인 1장 압축' : '1인 A4 2장'})할까요?`,
+      { title: '부서 전원 일괄 리포트 출력', okText: `${targets.length}명 일괄 출력` }
+    );
+    if (!ok) return;
+
+    const monthRecsMap = (typeof getAdminRecordsForYm === 'function') ? (getAdminRecordsForYm(ym) || {}) : (app.data.records || {});
+    const hols = (app.data.config && app.data.config.holidays) || (typeof DEFAULT_KR_HOLIDAYS !== 'undefined' ? DEFAULT_KR_HOLIDAYS : {});
+    const styleTag = document.getElementById('taerim-work-report-v89');
+    const baseCss = styleTag ? styleTag.innerHTML : '';
+
+    const sheetsHtml = targets.map((emp, i) => {
+      const rpt = computePersonalWorkReport_(emp, ym, {
+        includeBenchmarks: true,
+        allEmployees: all,
+        monthRecsMap,
+        holidays: hols,
+        requests: app.data.requests || []
+      });
+      const body = buildPersonalWorkReportHtml_(rpt, { lang, bilingual: bi, includeBenchmarks: true, layout, allowReroll: false });
+      return `<div class="tr-batch-emp-wrap" data-idx="${i}">${body}</div>`;
+    }).join('');
+
+    const docTitle = `${ym}_${deptLbl}_전원_${targets.length}명_근무리포트`;
+    const html = `<!DOCTYPE html><html lang="${esc(lang)}"><head><meta charset="UTF-8"><title>${esc(docTitle)}</title>
+    <style>
+      @page { size: A4 portrait; margin: 7mm 8mm; }
+      * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { margin: 0; padding: 14px; background: #E2E8F0; font-family: 'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif; color: #0F172A; }
+      .pr-bar { max-width: 960px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #0F172A; color: #fff; padding: 11px 16px; border-radius: 12px; position: sticky; top: 8px; z-index: 20; box-shadow: 0 10px 26px rgba(15,23,42,0.28); }
+      .pr-btn { border: none; border-radius: 8px; padding: 8px 15px; font-weight: 800; font-size: 13px; cursor: pointer; font-family: inherit; }
+      .pr-btn-p { background: #0168B7; color: #fff; }
+      .pr-btn-s { background: #334155; color: #CBD5E1; }
+      .pr-btn-s.active { background: #38BDF8; color: #0F172A; }
+      .pr-wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+      ${baseCss}
+      .tr-rpt-sheet { border-radius: 8px; padding: 14px 16px; box-shadow: 0 8px 28px rgba(15,23,42,0.12); }
+      .tr-rpt-dtbl { min-width: 0 !important; }
+      .tr-rpt-kpi-row1, .tr-rpt-kpi-row2 { grid-template-columns: repeat(6, 1fr) !important; }
+      .tr-rpt-grid-2 { grid-template-columns: 1.15fr 1fr !important; }
+      .tr-rpt-grid-2eq { grid-template-columns: 1fr 1fr !important; }
+      .tr-rpt-grid-3 { grid-template-columns: 1fr 1fr 1.15fr !important; }
+      .tr-batch-emp-wrap + .tr-batch-emp-wrap { page-break-before: always; break-before: page; }
+      body.mode-2page .tr-rpt-page2 { page-break-before: always; break-before: page; padding-top: 4mm; }
+      body.mode-1page .tr-rpt-sheet { padding: 8px 10px; }
+      body.mode-1page .tr-rpt-top { padding-bottom: 5px; margin-bottom: 6px; }
+      body.mode-1page .tr-rpt-emp-name { font-size: 17px; }
+      body.mode-1page .tr-rpt-banner { padding: 6px 10px; margin-bottom: 6px; }
+      body.mode-1page .tr-rpt-kpi-val { font-size: 14px; }
+      body.mode-1page .tr-rpt-dtbl { font-size: 9.5px; }
+      body.mode-1page .tr-rpt-dtbl td, body.mode-1page .tr-rpt-dtbl th { padding: 2px 3px; }
+      @media print {
+        body { background: #fff !important; padding: 0 !important; }
+        .pr-bar { display: none !important; }
+        .pr-wrap { max-width: none !important; gap: 0 !important; }
+        .tr-rpt-sheet { box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; }
+      }
+    </style></head>
+    <body class="mode-${layout}">
+      <div class="pr-bar">
+        <div style="font-size:13.5px; font-weight:800;">📑 ${esc(deptLbl)} 전원 일괄 근무 리포트 (${targets.length}명 · ${esc(ym)})</div>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="pr-btn pr-btn-s ${layout==='2page'?'active':''}" onclick="document.body.className='mode-2page'; this.classList.add('active'); this.nextElementSibling.classList.remove('active');">1인 A4 2장</button>
+          <button type="button" class="pr-btn pr-btn-s ${layout==='1page'?'active':''}" onclick="document.body.className='mode-1page'; this.classList.add('active'); this.previousElementSibling.classList.remove('active');">1인 1장 압축</button>
+          <button type="button" class="pr-btn pr-btn-p" onclick="window.print()">🖨️ 전체 ${targets.length}명 인쇄 / PDF 저장</button>
+        </div>
+      </div>
+      <div class="pr-wrap">${sheetsHtml}</div>
+    </body></html>`;
+
+    const w = window.open('', '_blank', 'width=1020,height=840');
+    if (!w) { showToast('팝업 차단을 해제해 주세요.'); return; }
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
+  };
+
+  // ==================== 6. FAST JUMP COMMAND PALETTE (Ctrl+K) ====================
+  const CMDK_SHORTCUTS = [
+    { ic: '📊', title: '대시보드', sub: '전사 출퇴근 · 52시간 · 연차 대조 요약', run: () => openPanel('panel-overview') },
+    { ic: '✅', title: '결재 · 지급 관리', sub: '연차 · 위생복 · 출퇴근정정 · 복직원 승인', run: () => openPanel('panel-requests') },
+    { ic: '⚡', title: '빠른 일괄 연차 등록', sub: '여러 명 클릭 선택 일괄 연차·출근확인', run: () => openBulkLeaveModal() },
+    { ic: '⏰', title: '일괄 정상근무 (회식·교육 조기퇴근)', sub: '+30분 / +1시간 / 17:00 일괄 인정', run: () => openBatchNormalModal_() },
+    { ic: '⏱️', title: '식사 30분 관리 · 수기 복사', sub: '점심·저녁 30분 신청 내역 및 A~J 복사', run: () => openPanel('panel-meal30') },
+    { ic: '📅', title: '월간 휴가 달력', sub: '날짜별 전사 휴가자 한눈에 보기', run: () => openPanel('panel-leave-cal') },
+    { ic: '👥', title: '직원 · 연차 · 근태 관리', sub: '직원 명부 · 연차 소진율 · 촉탁직 관리', run: () => openPanel('panel-employees') },
+    { ic: '📑', title: '개인 근무 리포트 (출력 / 부서 일괄)', sub: '8개국어 개인·부서 전원 근무리포트 출력', run: () => openPanel('panel-emp-report') },
+    { ic: '📤', title: '근태 엑셀 업로드', sub: '월별 근태일보 (.xlsm / .xlsx) 반영', run: () => openPanel('panel-upload') },
+    { ic: '⚠️', title: '주 52시간 관리 대장', sub: '초과·위험·주의자 안내 및 시트 동기화', run: () => openPanel('panel-overtime') },
+    { ic: '🍽️', title: '식단표 관리', sub: '구내식당 주간 식단표 업로드 · TOP3', run: () => openPanel('panel-meals') },
+    { ic: '📢', title: '공지사항 관리', sub: '스플래시 공지 및 전사 공지 등록', run: () => openPanel('panel-notices') },
+    { ic: '🗓️', title: '2027년 회계연도 안전 전환 마법사', sub: '2026 스냅샷 · 촉탁직 보호 · 2027 전환', run: () => openYearRolloverModal_() },
+    { ic: '📝', title: '2027년 정식 오픈 체크리스트', sub: '1/1~1/11 날짜별 실행 체크리스트', run: () => scrollToLaunchChecklist2027_() },
+    { ic: '⚙️', title: '시스템 설정', sub: '반장·현장관리자·이메일알림·공휴일 설정', run: () => openPanel('panel-settings') },
+    { ic: '🧪', title: '확장 기능 (베타) 노출 제어', sub: '복지 라운지 노출 ON/OFF 및 확장 모듈', run: () => openPanel('panel-labs') }
+  ];
+
+  window.openCmdKModal_ = function() {
+    const mask = document.getElementById('modal-cmdk');
+    const inp = document.getElementById('cmdk-input');
+    if (!mask) return;
+    mask.classList.add('open');
+    if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 40); }
+    _cmdkIdx = 0;
+    renderCmdKResults_();
+    if (window.lucide) lucide.createIcons();
+  };
+  window.closeCmdKModal_ = function() {
+    const mask = document.getElementById('modal-cmdk');
+    if (mask) mask.classList.remove('open');
+  };
+  window.runCmdKAction_ = function(idx) {
+    const fn = _cmdkActions[idx];
+    closeCmdKModal_();
+    if (typeof fn === 'function') fn();
+  };
+  window.renderCmdKResults_ = function() {
+    const box = document.getElementById('cmdk-list');
+    const q = (document.getElementById('cmdk-input')?.value || '').trim().toLowerCase();
+    if (!box) return;
+    _cmdkActions = [];
+    let html = '';
+
+    const allEmps = (app.data.allEmployees || app.data.employees || []);
+    const matchedEmps = allEmps.filter(e => {
+      if (!q) return String(e[8] || '재직').trim() !== '퇴사';
+      return String(e[1]||'').toLowerCase().includes(q)
+        || String(e[0]||'').toLowerCase().includes(q)
+        || String(e[2]||'').toLowerCase().includes(q);
+    }).slice(0, q ? 8 : 5);
+
+    if (matchedEmps.length) {
+      html += `<div class="cmdk-sec">👤 직원 바로 점프 (${matchedEmps.length}명)</div>`;
+      matchedEmps.forEach(e => {
+        const idx = _cmdkActions.length;
+        _cmdkActions.push(() => openEmpHrModal(e[1], 'work'));
+        const st = e[8] || '재직';
+        html += `
+          <div class="cmdk-item ${idx === _cmdkIdx ? 'active' : ''}" data-cidx="${idx}" onclick="runCmdKAction_(${idx})">
+            <div style="min-width:0;">
+              <div style="font-size:14px; font-weight:800; color:var(--ink);">${esc(e[1])} <span class="badge b-gray" style="margin-left:4px;">${esc(e[2] || '-')}</span>${st !== '재직' ? ` <span class="badge b-amber">${esc(st)}</span>` : ''}</div>
+              <div style="font-size:11.5px; color:var(--ink-3);">사번 ${esc(e[0] || '-')} · 입사 ${esc(e[5] || '-')}</div>
+            </div>
+            <div style="display:flex; gap:5px; flex-shrink:0;" onclick="event.stopPropagation()">
+              <button type="button" class="btn btn-soft btn-xs tap" onclick="closeCmdKModal_(); openEmpHrModal('${esc(e[1])}','work');">근태</button>
+              <button type="button" class="btn btn-outline btn-xs tap" onclick="closeCmdKModal_(); jumpToEmpReport_('${esc(e[1])}');">리포트</button>
+              <button type="button" class="btn btn-outline btn-xs tap" onclick="closeCmdKModal_(); openEmpModal('${esc(e[1])}');">수정</button>
+            </div>
+          </div>`;
+      });
+    }
+
+    const matchedMenu = CMDK_SHORTCUTS.filter(s => !q || s.title.toLowerCase().includes(q) || s.sub.toLowerCase().includes(q)).slice(0, q ? 8 : 6);
+    if (matchedMenu.length) {
+      html += `<div class="cmdk-sec">🧭 메뉴 · 빠른 기능</div>`;
+      matchedMenu.forEach(s => {
+        const idx = _cmdkActions.length;
+        _cmdkActions.push(s.run);
+        html += `
+          <div class="cmdk-item ${idx === _cmdkIdx ? 'active' : ''}" data-cidx="${idx}" onclick="runCmdKAction_(${idx})">
+            <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+              <span style="font-size:17px;">${s.ic}</span>
+              <div style="min-width:0;">
+                <div style="font-size:13.5px; font-weight:800; color:var(--ink);">${esc(s.title)}</div>
+                <div style="font-size:11.5px; color:var(--ink-3);">${esc(s.sub)}</div>
+              </div>
+            </div>
+            <span style="font-size:12px; color:var(--ink-4); font-weight:800;">↵</span>
+          </div>`;
+      });
+    }
+
+    if (!html) {
+      html = '<div style="text-align:center; padding:28px; color:var(--ink-3); font-size:13px;">검색 결과가 없습니다.</div>';
+    }
+    if (_cmdkIdx >= _cmdkActions.length) _cmdkIdx = 0;
+    box.innerHTML = html;
+  };
+
+  window.onCmdKKeydown_ = function(e) {
+    if (e.key === 'Escape') { closeCmdKModal_(); return; }
+    if (!_cmdkActions.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      _cmdkIdx = (_cmdkIdx + 1) % _cmdkActions.length;
+      renderCmdKResults_();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      _cmdkIdx = (_cmdkIdx - 1 + _cmdkActions.length) % _cmdkActions.length;
+      renderCmdKResults_();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      runCmdKAction_(_cmdkIdx);
+    }
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      const admShell = document.getElementById('admin-shell');
+      if (admShell && admShell.style.display !== 'none') {
+        e.preventDefault();
+        openCmdKModal_();
+      }
+    } else if (e.key === 'Escape') {
+      closeCmdKModal_();
+      closeReqMoreMenu_();
+    }
+  });
+
+  // ==================== HOOK EXISTING RENDERERS CLEANLY ====================
+  const _origRenderOv = window.renderOverview;
+  if (typeof _origRenderOv === 'function') {
+    window.renderOverview = function() {
+      const r = _origRenderOv.apply(this, arguments);
+      setTimeout(() => refreshOvAlertsHub_(), 20);
+      return r;
+    };
+  }
+  const _origRenderReqs = window.renderRequestsPanel;
+  if (typeof _origRenderReqs === 'function') {
+    window.renderRequestsPanel = function() {
+      const r = _origRenderReqs.apply(this, arguments);
+      syncReqSelUi_();
+      return r;
+    };
+  }
+  const _origRenderLeader = window.renderLeaderConsole;
+  if (typeof _origRenderLeader === 'function') {
+    window.renderLeaderConsole = function() {
+      const r = _origRenderLeader.apply(this, arguments);
+      renderLeaderTodo3_();
+      return r;
+    };
+  }
+  const _origRenderLdEmp = window.renderLeaderEmpRoster_;
+  if (typeof _origRenderLdEmp === 'function') {
+    window.renderLeaderEmpRoster_ = function() {
+      const r = _origRenderLdEmp.apply(this, arguments);
+      enhanceLeaderEmpMobileCards_();
+      return r;
+    };
+  }
+  const _origRenderEmps = window.renderEmployeesPanel;
+  if (typeof _origRenderEmps === 'function') {
+    window.renderEmployeesPanel = function() {
+      const r = _origRenderEmps.apply(this, arguments);
+      syncEmpCardsView_();
+      return r;
+    };
+  }
+  const _origSetAdmVmode = window.setAdmViewMode;
+  if (typeof _origSetAdmVmode === 'function') {
+    window.setAdmViewMode = function() {
+      const r = _origSetAdmVmode.apply(this, arguments);
+      syncEmpCardsView_();
+      if (app.role === 'leader' && app.leaderView === 'emp') enhanceLeaderEmpMobileCards_();
+      return r;
+    };
+  }
+})();
+</script>
+<!-- taerim-hr-export-v10.8-bundle-b-admin-ux-overhaul -->
