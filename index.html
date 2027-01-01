@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 포털 v10.11.1 (일자별 접속 통계 자동수집 수정본 + GitHub chars/ Smart Rotation) -->
+<!-- 태림인사총무HR 포털 v10.13.0 (Stage 2: 익명건의 대개편·양방향사진·홈노출 + 식단3종피드백 + 위생복도착알림 + 급여명세서틀 + 8개국어TTS + 14:30퀵체크) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -7075,6 +7075,191 @@
   }
 </style>
 
+
+<style id="taerim-v1013-stage2-css">
+  /* ==================== v10.13.0 STAGE 2: SUGGESTION OVERHAUL + ACTIVATION 5 ==================== */
+  /* 1) Home Suggestion Banner (Option A) */
+  .sug-home-bar {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px 15px;
+    border-radius: 18px;
+    border: 1.5px solid #A7F3D0;
+    background: linear-gradient(135deg, #ECFDF5 0%, #F0F9FF 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    box-shadow: 0 6px 18px -8px rgba(10, 135, 84, 0.24);
+  }
+  .sug-home-ic {
+    width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+    background: linear-gradient(145deg, #10B981, #059669);
+    color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px;
+    box-shadow: 0 5px 12px rgba(5, 150, 105, 0.34);
+  }
+  .sug-solved-pill {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+    background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7;
+  }
+  body.dark-mode .sug-home-bar { background: linear-gradient(135deg, #0D2922 0%, #132544 100%); border-color: #10B981; }
+  body.dark-mode .sug-solved-pill { background: rgba(16,185,129,0.22); color: #6EE7B7; border-color: rgba(52,211,153,0.45); }
+
+  /* 2) Home Notice | Suggestion 2-Tab Switcher */
+  .hb-tab-seg {
+    display: inline-flex; background: var(--bg); padding: 3px; border-radius: 11px; gap: 2px;
+    border: 1px solid var(--line);
+  }
+  .hb-tab-btn {
+    border: none; background: transparent; color: var(--ink-3);
+    font-family: inherit; font-size: 12.5px; font-weight: 800;
+    padding: 5px 11px; border-radius: 8px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: all 0.16s ease;
+  }
+  .hb-tab-btn.active {
+    background: var(--surface); color: var(--primary);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  }
+  .hb-cnt-dot {
+    font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 999px;
+    background: var(--green-soft); color: var(--green);
+  }
+  body.dark-mode .hb-tab-btn.active { background: #1E293B; color: #38BDF8; }
+
+  /* 3) Suggestion Box Enhanced Controls (Quick Chips, Photo Upload, Privacy, Empathy, Before/After) */
+  .sug-privacy-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 11px; border-radius: 10px;
+    background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46;
+    font-size: 11.5px; font-weight: 800; margin-bottom: 10px; width: 100%;
+  }
+  body.dark-mode .sug-privacy-pill { background: rgba(16,185,129,0.14); border-color: rgba(52,211,153,0.38); color: #A7F3D0; }
+  .sug-quick-chips {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px;
+  }
+  .sug-qchip {
+    border: 1px solid var(--line-strong); background: var(--surface-sub); color: var(--ink-2);
+    border-radius: 999px; padding: 5px 10px; font-family: inherit; font-size: 11.5px; font-weight: 700;
+    cursor: pointer; transition: all 0.14s ease;
+  }
+  .sug-qchip:hover, .sug-qchip.picked { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .sug-photo-box {
+    border: 1.5px dashed var(--line-strong); border-radius: 13px; padding: 10px 12px;
+    background: var(--surface-sub); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .sug-photo-thumb {
+    width: 64px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line-strong);
+  }
+  .sug-priv-box {
+    padding: 10px 12px; border-radius: 12px; background: var(--surface-sub); border: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .sug-ba-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px;
+  }
+  @media (max-width: 440px) { .sug-ba-grid { grid-template-columns: 1fr; } }
+  .sug-ba-card {
+    border: 1px solid var(--line); border-radius: 11px; padding: 7px; background: var(--surface-sub); text-align: center;
+  }
+  .sug-ba-card.after { border-color: #6EE7B7; background: #ECFDF5; }
+  body.dark-mode .sug-ba-card.after { background: rgba(16,185,129,0.14); border-color: rgba(52,211,153,0.4); }
+  .sug-ba-card img { width: 100%; max-height: 185px; object-fit: cover; border-radius: 8px; margin-top: 5px; cursor: pointer; }
+  .sug-like-btn {
+    border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink-2);
+    border-radius: 999px; padding: 5px 11px; font-family: inherit; font-size: 12px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.14s ease;
+  }
+  .sug-like-btn.liked { background: #EFF6FF; border-color: #3B82F6; color: #1D4ED8; }
+  body.dark-mode .sug-like-btn.liked { background: rgba(56,189,248,0.2); border-color: #38BDF8; color: #7DD3FC; }
+  .b-best-sug { background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #92400E; border: 1px solid #F59E0B; font-weight: 900; }
+  .b-hot-sug { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; font-weight: 800; }
+  .b-priv-sug { background: #EDE9FE; color: #5B21B6; border: 1px solid #C4B5FD; font-weight: 800; }
+
+  /* 4) Meal 3-Way 1-Tap Feedback (#2) */
+  .meal-react-row {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .meal-react-home {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 7px 11px; border-radius: 13px; margin-top: 6px;
+    background: var(--surface); border: 1px solid var(--line);
+  }
+  .mreact-btn {
+    border: 1px solid var(--line-strong); background: var(--surface-sub); color: var(--ink-2);
+    border-radius: 999px; padding: 4px 9px; font-family: inherit; font-size: 11.5px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.14s ease;
+  }
+  .mreact-btn.active { background: #EFF6FF; border-color: #3B82F6; color: #1D4ED8; }
+  .mreact-btn.active.spicy { background: #FEF2F2; border-color: #EF4444; color: #B91C1C; }
+  .mreact-btn.active.ok { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+  body.dark-mode .meal-react-home { background: #111A2E; border-color: #2A3B58; }
+  body.dark-mode .mreact-btn { background: #17233B; border-color: #2A3B58; color: #CBD5E1; }
+
+  /* 5) Uniform Arrival Top Highlight Card (#7) */
+  .uni-arrive-card {
+    width: 100%; border-radius: 18px; padding: 14px 16px; margin-bottom: 10px;
+    border: 2px solid #10B981;
+    background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 55%, #EFF6FF 100%);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    cursor: pointer; text-align: left; font-family: inherit;
+    box-shadow: 0 10px 24px -8px rgba(10, 135, 84, 0.36);
+    animation: uniArriveGlow 2.4s ease-in-out infinite;
+  }
+  @keyframes uniArriveGlow {
+    0%, 100% { box-shadow: 0 8px 20px -8px rgba(10, 135, 84, 0.32); }
+    50% { box-shadow: 0 12px 28px -4px rgba(10, 135, 84, 0.52); }
+  }
+  .uni-arrive-ic {
+    width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
+    background: linear-gradient(145deg, #10B981, #047857); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 21px;
+  }
+  .uni-arrive-cta {
+    padding: 8px 12px; border-radius: 11px; background: #047857; color: #fff;
+    font-size: 12px; font-weight: 900; white-space: nowrap; flex-shrink: 0;
+  }
+  body.dark-mode .uni-arrive-card { background: linear-gradient(135deg, #0D2E24 0%, #132544 100%); border-color: #34D399; }
+
+  /* 6) 8-Language TTS Voice Guide Bar (#15) */
+  .tts-guide-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 12px; border-radius: 12px; margin-bottom: 4px;
+    background: linear-gradient(135deg, #EFF6FF 0%, #F0FDF4 100%);
+    border: 1px solid #BFDBFE;
+  }
+  .tts-guide-btn {
+    border: none; border-radius: 999px; padding: 6px 12px;
+    background: var(--primary); color: #fff; font-family: inherit;
+    font-size: 12px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; flex-shrink: 0;
+  }
+  .tts-guide-btn.playing { background: #DC2626; }
+  body.dark-mode .tts-guide-bar { background: #132544; border-color: #29466B; }
+
+  /* 7) Payslip Skeleton Modal (#8) */
+  .ps-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  .ps-tbl th, .ps-tbl td { border: 1px solid var(--line-strong); padding: 7px 9px; }
+  .ps-tbl th { background: var(--surface-sub); font-weight: 800; color: var(--ink-2); text-align: left; }
+  .ps-tbl td.num { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .ps-net-card {
+    padding: 14px 16px; border-radius: 14px;
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%); color: #fff;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0;
+  }
+  .ps-chk-row {
+    display: flex; align-items: center; gap: 9px; padding: 10px 12px;
+    border-radius: 11px; border: 1px solid var(--line); background: var(--surface-sub);
+    font-size: 13px; font-weight: 700; cursor: pointer; margin-bottom: 6px;
+  }
+  .ps-chk-row input { width: 17px; height: 17px; accent-color: var(--primary); }
+</style>
+
 </head>
 <body class="sync-booting">
 
@@ -7403,18 +7588,38 @@
       <i data-lucide="chevron-right" style="width:18px; height:18px; color:#EA580C; flex-shrink:0;"></i>
     </button>
 
+    <!-- v10.13.0: Dedicated Anonymous Suggestion & Photo Report Banner (Option A) -->
+    <button type="button" class="sug-home-bar tap stagger-item" id="home-sug-banner" style="--st:3;" onclick="openSubView('view-suggestion')">
+      <div style="display:flex; align-items:center; gap:11px; min-width:0;">
+        <div class="sug-home-ic">💬</div>
+        <div style="min-width:0;">
+          <div style="font-size:14.5px; font-weight:900; color:var(--ink); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span data-i18n="qSuggestion">익명 건의 · 현장 제보</span>
+            <span class="sug-solved-pill" id="home-sug-solved-pill">🔒 100% 익명 · 사진 첨부</span>
+          </div>
+          <div style="font-size:12px; color:var(--ink-2); font-weight:600; margin-top:2px;" id="home-sug-banner-sub">사진 1장으로 편하게 제보하세요 · 기기/위치정보 자동 삭제</div>
+        </div>
+      </div>
+      <i data-lucide="chevron-right" style="width:18px; height:18px; color:#059669; flex-shrink:0;"></i>
+    </button>
+
     </div><!-- /.home-pc-left -->
     <div class="home-pc-right">
     <!-- Multi-Notice Board with Category Filters + Compact Voice Box Button -->
     <div class="card-list stagger-item" style="--st:4;">
-      <div class="card-head">
-        <div class="card-title" style="display:flex; align-items:center; gap:5px;"><img class="noti-mini-mascot" data-inner-char="info" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt=""><span data-i18n="noticeTitle">공지사항</span></div>
+      <div class="card-head" style="gap:6px;">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <img class="noti-mini-mascot" data-inner-char="info" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
+          <div class="hb-tab-seg" id="home-board-seg" role="tablist">
+            <button type="button" class="hb-tab-btn active" id="hb-tab-notice" onclick="switchHomeBoardTab_('NOTICE')" data-i18n="noticeTitle">공지사항</button>
+            <button type="button" class="hb-tab-btn" id="hb-tab-sug" onclick="switchHomeBoardTab_('SUG')">
+              <span>익명건의</span>
+              <span class="hb-cnt-dot" id="hb-sug-cnt">0</span>
+            </button>
+          </div>
+        </div>
         <div style="display:flex; align-items:center; gap:4px;">
           <button type="button" class="bday-mini-pill tap" id="idx-bday-pill" style="display:none;" onclick="openBirthdayPopup(true)"></button>
-          <button type="button" class="voice-mini-btn tap" onclick="openSubView('view-suggestion')">
-            <i data-lucide="message-circle"></i>
-            <span data-i18n="qSuggestion">익명 건의</span>
-          </button>
           <button type="button" class="icon-btn tap" onclick="syncFromServer(true)" aria-label="Refresh">
             <i data-lucide="refresh-cw"></i>
           </button>
@@ -7430,6 +7635,7 @@
       </div>
       <div id="home-notice-list"></div>
       <div id="home-notice-more"></div>
+      <div id="home-sug-preview" style="display:none;"></div>
     </div>
     </div><!-- /.home-pc-right -->
     </div><!-- /.home-pc-grid -->
@@ -7451,6 +7657,10 @@
     <!-- Leave Form -->
     <div id="form-leave" class="card">
       <div class="form-stack">
+        <div class="tts-guide-bar" id="lv-tts-bar">
+          <div style="font-size:12px; font-weight:800; color:var(--primary-dark);" id="lv-tts-lbl">🔊 연차 신청 방법 음성 안내 (8개국어)</div>
+          <button type="button" class="tts-guide-btn tap tap-light" id="btn-tts-leave" onclick="toggleApplyVoiceGuide_('leave')">🔊 듣기</button>
+        </div>
         <div id="lv-id-guard"></div>
 
         <div id="lv-picker-group" class="form-stack" style="gap:12px;">
@@ -7550,6 +7760,10 @@
     <!-- Uniform Form -->
     <div id="form-uniform" class="card" style="display:none;">
       <div class="form-stack">
+        <div class="tts-guide-bar" id="uni-tts-bar">
+          <div style="font-size:12px; font-weight:800; color:var(--primary-dark);" id="uni-tts-lbl">🔊 위생복 신청 방법 음성 안내 (8개국어)</div>
+          <button type="button" class="tts-guide-btn tap tap-light" id="btn-tts-uniform" onclick="toggleApplyVoiceGuide_('uniform')">🔊 듣기</button>
+        </div>
         <div id="uni-id-guard"></div>
 
         <div id="uni-picker-group" class="form-stack" style="gap:12px;">
@@ -7783,6 +7997,10 @@
           <div style="font-size:12px; color:var(--ink-3); margin-top:2px;" id="my-meta">-</div>
         </div>
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-green btn-sm tap tap-light" onclick="openPayslipModal_()">
+            <i data-lucide="wallet" style="width:14px;height:14px;"></i>
+            <span id="my-payslip-btn-lbl">급여명세서</span>
+          </button>
           <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openCertModal()">
             <i data-lucide="file-text" style="width:14px;height:14px;"></i>
             <span data-i18n="certBtn">증명서 · PDF</span>
@@ -7974,6 +8192,7 @@
       </div>
     </div>
     <div class="card">
+      <div class="sug-privacy-pill">🔒 로그인 정보 미수집 · 사진 속 기기/위치정보(EXIF) 자동 삭제</div>
       <div class="form-stack">
         <div class="chip-row" id="sug-cats">
           <button type="button" class="chip tap active" data-val="현장개선" onclick="pickChip(this,'sug-cats')" data-i18n="scSite">현장개선</button>
@@ -7981,10 +8200,61 @@
           <button type="button" class="chip tap" data-val="복리후생" onclick="pickChip(this,'sug-cats')" data-i18n="scWel">복리후생</button>
           <button type="button" class="chip tap" data-val="기타" onclick="pickChip(this,'sug-cats')" data-i18n="scEtc">기타</button>
         </div>
-        <input type="text" id="sug-title" placeholder="제목">
+        <div>
+          <div style="font-size:11.5px; font-weight:800; color:var(--ink-3); margin-bottom:5px;">⚡ 1초 빠른 주제 선택 (누르면 제목 자동 입력)</div>
+          <div class="sug-quick-chips" id="sug-quick-chips">
+            <button type="button" class="sug-qchip tap" onclick="pickSugQuickTopic_('안전·위생','바닥 미끄럼·물고임 개선 요청',this)">💧 바닥 미끄럼</button>
+            <button type="button" class="sug-qchip tap" onclick="pickSugQuickTopic_('현장개선','작업장 온도·환기 개선 요청',this)">❄️ 냉난방·환기</button>
+            <button type="button" class="sug-qchip tap" onclick="pickSugQuickTopic_('복리후생','구내식당 식단·배식 건의',this)">🍽️ 식단·식당</button>
+            <button type="button" class="sug-qchip tap" onclick="pickSugQuickTopic_('현장개선','현장 설비·기구 수리 요청',this)">🔧 설비 수리</button>
+            <button type="button" class="sug-qchip tap" onclick="pickSugQuickTopic_('복리후생','탈의실·휴게실 편의시설 건의',this)">🧥 탈의실·편의</button>
+          </div>
+        </div>
+        <input type="text" id="sug-title" placeholder="제목 (모국어로 작성해도 관리자가 자동 번역 확인합니다)">
         <textarea id="sug-content" placeholder="익명으로 자유롭게 남겨주세요 (작성자 정보 미수집)"></textarea>
+
+        <!-- Photo Attachment (Auto-compressed + EXIF Stripped) -->
+        <div class="sug-photo-box">
+          <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
+            <img id="sug-photo-preview" class="sug-photo-thumb" style="display:none;" alt="첨부 사진">
+            <div style="min-width:0;">
+              <div style="font-size:12.5px; font-weight:800; color:var(--ink);" id="sug-photo-lbl">📷 현장 사진 첨부 (선택 · 1장)</div>
+              <div style="font-size:11px; color:var(--ink-3);" id="sug-photo-sub">자동 경량화(약 30KB) · 위치/기기정보 완전 제거</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <label class="btn btn-soft btn-sm tap" style="cursor:pointer;">
+              <span>사진 선택</span>
+              <input type="file" id="sug-photo-input" accept="image/*" style="display:none;" onchange="onSugPhotoPick_(event)">
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm tap" id="sug-photo-clear" style="display:none;" onclick="clearSugPhoto_()">삭제</button>
+          </div>
+        </div>
+
+        <!-- Private Grievance Switch + 4-digit PIN -->
+        <div class="sug-priv-box">
+          <label style="display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer;">
+            <div>
+              <div style="font-size:13px; font-weight:800; color:var(--ink);">🔒 관리자만 보기 (비공개 고충)</div>
+              <div style="font-size:11px; color:var(--ink-3);">인간관계·급여·개인 고충 등 공개하기 어려운 내용은 비공개로 남기세요</div>
+            </div>
+            <input type="checkbox" id="sug-private-chk" onchange="toggleSugPrivateUi_()" style="width:19px; height:19px; accent-color:var(--primary); flex-shrink:0;">
+          </label>
+          <div id="sug-pin-wrap" style="display:none; align-items:center; gap:8px;">
+            <input type="password" id="sug-private-pin" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="답변 확인용 숫자 4자리 (예: 1234)" style="flex:1; padding:8px 11px; font-size:13px;">
+            <span style="font-size:11px; color:var(--purple); font-weight:800; white-space:nowrap;">본인 열람용</span>
+          </div>
+        </div>
+
         <button type="button" class="btn btn-primary btn-full tap tap-light" id="btn-submit-sug" onclick="submitSuggestion()" data-i18n="btnSug">익명 등록</button>
       </div>
+    </div>
+    <div class="chip-row" id="sug-list-filter" style="margin-bottom:10px;">
+      <button type="button" class="chip tap active" data-sf="ALL" onclick="setSugListFilter_('ALL',this)">전체</button>
+      <button type="button" class="chip tap" data-sf="SOLVED" onclick="setSugListFilter_('SOLVED',this)">✅ 개선완료</button>
+      <button type="button" class="chip tap" data-sf="HOT" onclick="setSugListFilter_('HOT',this)">🔥 다수공감</button>
+      <button type="button" class="chip tap" data-sf="BEST" onclick="setSugListFilter_('BEST',this)">🏆 우수제안</button>
+      <button type="button" class="chip tap" data-sf="PRIVATE" onclick="setSugListFilter_('PRIVATE',this)">🔒 비공개</button>
     </div>
     <div id="suggestion-list"></div>
   </section>
@@ -15720,7 +15990,980 @@ function openPrintablePdfWindow_(title, bodyHtml, targetWin) {
       <div><button class="btn-p" onclick="window.print()">🖨️ PDF 저장 / 인쇄</button><button class="btn-c" onclick="window.close()">닫기</button></div>
     </div>
     <div class="sheet">${bodyHtml}</div>
-  </body></html>`;
+  
+<!-- ==================== v10.13.0 MODAL: PAYSLIP & YEAR-END TAX HUB (#8) ==================== -->
+<div class="modal-mask" id="modal-payslip" style="z-index:540;" onclick="if(event.target===this) closeModal('modal-payslip')">
+  <div class="modal-sheet" style="max-width:560px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
+        <span>💰</span>
+        <span>급여명세서 · 연말정산 허브</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-payslip')"><i data-lucide="x"></i></button>
+    </div>
+
+    <!-- Step 1: Security Re-Verification Gate -->
+    <div id="ps-lock-box">
+      <div style="padding:14px 15px; border-radius:14px; background:var(--primary-soft); border:1px solid #BFDBFE; font-size:13px; color:var(--primary-dark); font-weight:700; line-height:1.55; margin-bottom:12px;">
+        🔒 급여명세서는 민감한 개인정보입니다.<br>열람 전 <b>본인 비밀번호(초기: 생년월일 6자리)</b>를 한 번 더 확인합니다.
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label>본인 비밀번호 재확인</label>
+        <input type="password" id="ps-reverify-pw" maxlength="6" inputmode="numeric" placeholder="4~6자리 숫자 입력" onkeydown="if(event.key==='Enter') unlockPayslipHub_()">
+      </div>
+      <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="unlockPayslipHub_()">🔒 본인 확인 후 열람</button>
+    </div>
+
+    <!-- Step 2: Unlocked Hub -->
+    <div id="ps-hub-body" style="display:none;">
+      <div class="hb-tab-seg" style="width:100%; display:grid; grid-template-columns:1fr 1fr; margin-bottom:12px;">
+        <button type="button" class="hb-tab-btn active" id="ps-tab-slip" onclick="switchPayslipTab_('SLIP')">📄 월별 급여명세서</button>
+        <button type="button" class="hb-tab-btn" id="ps-tab-tax" onclick="switchPayslipTab_('TAX')">🧾 연말정산 체크리스트</button>
+      </div>
+
+      <!-- Tab 1: Monthly Payslip -->
+      <div id="ps-pane-slip">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <select id="ps-ym-sel" onchange="renderPayslipDetail_()" style="width:auto; min-width:130px; padding:7px 10px; font-size:13px; font-weight:800;">
+            <option value="2026-12">2026년 12월 급여</option>
+            <option value="2027-01">2027년 01월 급여</option>
+          </select>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-soft btn-xs tap" id="ps-sample-btn" onclick="togglePayslipSample_()">양식 미리보기</button>
+            <button type="button" class="btn btn-navy btn-xs tap tap-light" onclick="printPayslipA4_()">🖨️ PDF 저장</button>
+          </div>
+        </div>
+        <div id="ps-slip-content"></div>
+      </div>
+
+      <!-- Tab 2: Year-End Tax Settlement Checklist -->
+      <div id="ps-pane-tax" style="display:none;">
+        <div style="padding:11px 13px; border-radius:12px; background:var(--amber-soft); border:1px solid #FDE68A; color:var(--amber); font-size:12px; font-weight:700; margin-bottom:10px; line-height:1.5;">
+          📌 매년 1월 중순 국세청 홈택스(손택스) 간소화 자료 오픈 후 인사총무팀에 제출할 서류를 미리 체크해 두세요. (체크 내역은 내 폰에만 안전하게 저장됩니다)
+        </div>
+        <div id="ps-tax-checklist"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v10.13.0 MODAL: POST 14:30 QUICK CHECK POPUP (#20) ==================== -->
+<div class="modal-mask" id="modal-afternoon-nudge" style="z-index:545;" onclick="if(event.target===this) closeAfternoonNudge_(false)">
+  <div class="modal-sheet" style="max-width:440px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
+        <span>⏰</span>
+        <span id="anudge-title">오후 2시 30분 현장 체크</span>
+      </div>
+      <button type="button" class="modal-x tap" onclick="closeAfternoonNudge_(false)"><i data-lucide="x"></i></button>
+    </div>
+    <div style="font-size:13.5px; color:var(--ink-2); line-height:1.55; margin-bottom:14px;" id="anudge-desc">
+      오늘 <b>점심·저녁 30분 식사 단축</b> 신청이나 <b>출근 카드 미태그 정정</b>이 필요하신가요? 퇴근 전 10초 만에 미리 처리해 두세요!
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="btn btn-full tap tap-light" style="background:linear-gradient(135deg,#F97316,#EA580C); color:#fff;" onclick="closeAfternoonNudge_(true); goApply('meal30');">
+        <span>⏱️ 오늘 식사 30분 신청하기</span>
+      </button>
+      <button type="button" class="btn btn-soft btn-full tap" onclick="closeAfternoonNudge_(true); openAttFixFromNudge_();">
+        <span>🕘 출퇴근 미태그 정정 신청하기</span>
+      </button>
+      <button type="button" class="btn btn-ghost btn-full tap" onclick="closeAfternoonNudge_(true)">
+        <span>오늘은 필요 없어요 (오늘 그만 보기)</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v10.13.0 MODAL: SUGGESTION PHOTO LIGHTBOX ==================== -->
+<div class="modal-mask" id="modal-sug-lightbox" style="z-index:650;" onclick="if(event.target===this) closeModal('modal-sug-lightbox')">
+  <div class="modal-sheet" style="max-width:560px; text-align:center;">
+    <div class="sheet-handle"></div>
+    <div class="modal-head" style="margin-bottom:10px;">
+      <div class="modal-title" id="sug-lb-title">첨부 사진</div>
+      <button type="button" class="modal-x tap" onclick="closeModal('modal-sug-lightbox')"><i data-lucide="x"></i></button>
+    </div>
+    <img id="sug-lb-img" src="" alt="첨부 사진" style="max-width:100%; max-height:70vh; border-radius:12px; border:1px solid var(--line);">
+  </div>
+</div>
+
+
+<script id="taerim-v1013-stage2-js">
+(function() {
+  const _sugPhotoCache = {};
+  const _sugPrivateUnlocked = {}; // { [id]: { title, content, reply, replyAt, status, hasAskPhoto, hasReplyPhoto } }
+  let _sugPendingAskPhoto = '';
+  let _sugListFilter = 'ALL';
+  let _homeBoardTab = 'NOTICE';
+  let _ttsActiveKey = '';
+  let _psUnlocked = false;
+  let _psTab = 'SLIP';
+  let _psShowSample = false;
+
+  const SUG_LIKED_LS = 'taerim_sug_liked_v1013';
+  const SUG_LOCAL_PRIV_LS = 'taerim_sug_mypriv_v1013';
+  const MEAL_REACT_LS = 'taerim_meal_reacts_v1013';
+  const TAX_CHK_LS = 'taerim_tax_chk_v1013';
+
+  function _getSugLikedSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(SUG_LIKED_LS) || '[]')); } catch (e) { return new Set(); }
+  }
+  function _saveSugLikedSet(set) {
+    try { localStorage.setItem(SUG_LIKED_LS, JSON.stringify(Array.from(set))); } catch (e) {}
+  }
+  function _getMyPrivMap() {
+    try { return JSON.parse(localStorage.getItem(SUG_LOCAL_PRIV_LS) || '{}'); } catch (e) { return {}; }
+  }
+  function _saveMyPrivEntry(id, obj) {
+    try {
+      const m = _getMyPrivMap();
+      m[id] = obj;
+      localStorage.setItem(SUG_LOCAL_PRIV_LS, JSON.stringify(m));
+    } catch (e) {}
+  }
+
+  // ==================== IMAGE COMPRESSION + 100% EXIF STRIP ====================
+  function compressPhotoStripExif_(file, maxW, quality) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('파일 읽기 실패'));
+      reader.onload = ev => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('이미지 로드 실패'));
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          // Re-encoding through canvas completely strips all EXIF / GPS / device tags!
+          let q = quality || 0.72;
+          let out = cv.toDataURL('image/jpeg', q);
+          while (out.length > 46000 && q > 0.32) {
+            q -= 0.1;
+            out = cv.toDataURL('image/jpeg', q);
+          }
+          resolve({ dataUrl: out, kb: Math.round((out.length * 0.75) / 1024) });
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  window.onSugPhotoPick_ = async function(ev) {
+    const file = ev.target && ev.target.files && ev.target.files[0];
+    if (!file) return;
+    try {
+      const res = await compressPhotoStripExif_(file, 750, 0.72);
+      _sugPendingAskPhoto = res.dataUrl;
+      const pv = document.getElementById('sug-photo-preview');
+      if (pv) { pv.src = res.dataUrl; pv.style.display = 'block'; }
+      const lbl = document.getElementById('sug-photo-lbl');
+      if (lbl) lbl.textContent = `📷 사진 준비 완료 (${res.kb}KB · EXIF 삭제됨)`;
+      const clr = document.getElementById('sug-photo-clear');
+      if (clr) clr.style.display = '';
+    } catch (e) {
+      showToast('사진을 처리할 수 없습니다. 다른 이미지를 선택해 주세요.');
+    }
+  };
+
+  window.clearSugPhoto_ = function() {
+    _sugPendingAskPhoto = '';
+    const inp = document.getElementById('sug-photo-input');
+    if (inp) inp.value = '';
+    const pv = document.getElementById('sug-photo-preview');
+    if (pv) { pv.src = ''; pv.style.display = 'none'; }
+    const lbl = document.getElementById('sug-photo-lbl');
+    if (lbl) lbl.textContent = '📷 현장 사진 첨부 (선택 · 1장)';
+    const clr = document.getElementById('sug-photo-clear');
+    if (clr) clr.style.display = 'none';
+  };
+
+  window.pickSugQuickTopic_ = function(cat, titleText, btn) {
+    document.querySelectorAll('#sug-quick-chips .sug-qchip').forEach(b => b.classList.remove('picked'));
+    if (btn) btn.classList.add('picked');
+    const catBtn = Array.from(document.querySelectorAll('#sug-cats .chip')).find(c => c.dataset.val === cat);
+    if (catBtn && typeof pickChip === 'function') pickChip(catBtn, 'sug-cats');
+    const tEl = document.getElementById('sug-title');
+    if (tEl) { tEl.value = titleText; tEl.focus(); }
+  };
+
+  window.toggleSugPrivateUi_ = function() {
+    const on = Boolean(document.getElementById('sug-private-chk')?.checked);
+    const wrap = document.getElementById('sug-pin-wrap');
+    if (wrap) wrap.style.display = on ? 'flex' : 'none';
+    if (on) document.getElementById('sug-private-pin')?.focus();
+  };
+
+  window.setSugListFilter_ = function(f, btn) {
+    _sugListFilter = f || 'ALL';
+    document.querySelectorAll('#sug-list-filter .chip').forEach(c => c.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    window.renderSuggestions();
+  };
+
+  // ==================== OVERRIDE SUBMIT & RENDER SUGGESTIONS ====================
+  window.submitSuggestion = function() {
+    const cat = document.querySelector('#sug-cats .chip.active')?.dataset.val || '현장개선';
+    const title = (document.getElementById('sug-title')?.value || '').trim();
+    const content = (document.getElementById('sug-content')?.value || '').trim();
+    const isPrivate = Boolean(document.getElementById('sug-private-chk')?.checked);
+    const pin = (document.getElementById('sug-private-pin')?.value || '').trim();
+    if (!title || !content) { showToast(L('enterTitleMsg')); return; }
+    if (isPrivate && !/^\d{4}$/.test(pin)) {
+      showToast('비공개 건의는 답변 확인용 숫자 4자리 비밀번호를 입력해 주세요.');
+      document.getElementById('sug-private-pin')?.focus();
+      return;
+    }
+    if (!lockSubmit('suggestion', 'btn-submit-sug')) return;
+    const id = nextDocNo('SUG', app.data.suggestions);
+    const askPhoto = _sugPendingAskPhoto || '';
+    const s = {
+      id,
+      createdAt: nowStr(),
+      category: cat,
+      title,
+      content,
+      status: '접수',
+      reply: '',
+      replyAt: '',
+      hasAskPhoto: Boolean(askPhoto),
+      hasReplyPhoto: false,
+      likes: 0,
+      isPrivate,
+      pin: isPrivate ? pin : '',
+      isBest: false
+    };
+    if (askPhoto) _sugPhotoCache[id + '|ASK'] = askPhoto;
+    if (isPrivate) {
+      _sugPrivateUnlocked[id] = { title, content, reply: '', replyAt: '', status: '접수', hasAskPhoto: Boolean(askPhoto), hasReplyPhoto: false };
+      _saveMyPrivEntry(id, { pin, title, content });
+    }
+    app.data.suggestions.unshift(s);
+    postToServer({ action: 'SUBMIT_SUGGESTION', suggestion: s, askPhoto });
+
+    document.getElementById('sug-title').value = '';
+    document.getElementById('sug-content').value = '';
+    if (document.getElementById('sug-private-chk')) document.getElementById('sug-private-chk').checked = false;
+    if (document.getElementById('sug-private-pin')) document.getElementById('sug-private-pin').value = '';
+    toggleSugPrivateUi_();
+    clearSugPhoto_();
+    document.querySelectorAll('#sug-quick-chips .sug-qchip').forEach(b => b.classList.remove('picked'));
+
+    window.renderSuggestions();
+    updateHomeSugUi_();
+    showSuccessBurst_(L('sugSent'), isPrivate ? '🔒 비공개 등록' : cat);
+  };
+
+  function getSugStatusBadge_(s) {
+    const st = String(s.status || (s.reply ? '개선완료' : '접수')).trim();
+    if (st === '개선완료' || st === '답변완료') return `<span class="badge b-green">✅ ${esc(st)}</span>`;
+    if (st === '조치중') return `<span class="badge b-blue">🔧 조치중</span>`;
+    if (st === '검토중') return `<span class="badge b-purple">👀 검토중</span>`;
+    return `<span class="badge b-amber">📥 접수</span>`;
+  }
+
+  window.likeSuggestion_ = function(id) {
+    const likedSet = _getSugLikedSet();
+    if (likedSet.has(id)) { showToast('이미 공감하신 건의입니다 👍'); return; }
+    const s = (app.data.suggestions || []).find(x => x.id === id);
+    if (!s) return;
+    likedSet.add(id);
+    _saveSugLikedSet(likedSet);
+    s.likes = Number(s.likes || 0) + 1;
+    if (typeof hapticTap_ === 'function') hapticTap_(12);
+    postToServer({ action: 'LIKE_SUGGESTION', id });
+    window.renderSuggestions();
+    if (_homeBoardTab === 'SUG') renderHomeSugPreview_();
+    showToast('공감이 반영되었습니다 👍');
+  };
+
+  window.loadSugPhotoInline_ = async function(id, kind, boxId, btnEl) {
+    const key = id + '|' + kind;
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    if (_sugPhotoCache[key]) {
+      renderSugPhotoImg_(box, _sugPhotoCache[key], kind);
+      if (btnEl) btnEl.style.display = 'none';
+      return;
+    }
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = '불러오는 중...'; }
+    try {
+      if (!app.apiUrl) throw new Error('offline');
+      const sep = app.apiUrl.includes('?') ? '&' : '?';
+      const res = await fetch(`${app.apiUrl}${sep}action=GET_SUG_PHOTO&id=${encodeURIComponent(id)}&kind=${encodeURIComponent(kind)}`, { cache: 'no-store' });
+      const j = await res.json();
+      if (j && j.ok && j.photo) {
+        _sugPhotoCache[key] = j.photo;
+        renderSugPhotoImg_(box, j.photo, kind);
+        if (btnEl) btnEl.style.display = 'none';
+      } else {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = '📷 사진 없음'; }
+        showToast('저장된 사진을 찾을 수 없습니다.');
+      }
+    } catch (e) {
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = '📷 다시 보기'; }
+      showToast('사진을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }
+  };
+
+  function renderSugPhotoImg_(box, dataUrl, kind) {
+    const label = kind === 'REPLY' ? '✨ 개선 완료 사진 (After)' : '📷 현장 접수 사진 (Before)';
+    const cls = kind === 'REPLY' ? 'after' : '';
+    box.innerHTML = `
+      <div class="sug-ba-card ${cls}" style="margin-top:6px;">
+        <div style="font-size:11px; font-weight:800; color:${kind === 'REPLY' ? '#047857' : 'var(--ink-2)'};">${label}</div>
+        <img src="${dataUrl}" alt="${label}" onclick="openSugLightbox_('${label}', this.src)">
+      </div>`;
+  }
+
+  window.loadSugBeforeAfter_ = async function(id, boxId, btnEl) {
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Before/After 불러오는 중...'; }
+    const fetchOne = async kind => {
+      const key = id + '|' + kind;
+      if (_sugPhotoCache[key]) return _sugPhotoCache[key];
+      if (!app.apiUrl) return '';
+      const sep = app.apiUrl.includes('?') ? '&' : '?';
+      const r = await fetch(`${app.apiUrl}${sep}action=GET_SUG_PHOTO&id=${encodeURIComponent(id)}&kind=${kind}`, { cache: 'no-store' });
+      const j = await r.json();
+      if (j && j.ok && j.photo) { _sugPhotoCache[key] = j.photo; return j.photo; }
+      return '';
+    };
+    try {
+      const [askImg, repImg] = await Promise.all([fetchOne('ASK'), fetchOne('REPLY')]);
+      box.innerHTML = `
+        <div class="sug-ba-grid">
+          <div class="sug-ba-card">
+            <div style="font-size:11px; font-weight:800; color:var(--ink-2);">📷 개선 전 (Before)</div>
+            ${askImg ? `<img src="${askImg}" alt="Before" onclick="openSugLightbox_('개선 전 (Before)', this.src)">` : '<div style="padding:18px;font-size:11px;color:var(--ink-3);">사진 없음</div>'}
+          </div>
+          <div class="sug-ba-card after">
+            <div style="font-size:11px; font-weight:900; color:#047857;">✨ 개선 후 (After)</div>
+            ${repImg ? `<img src="${repImg}" alt="After" onclick="openSugLightbox_('개선 후 (After)', this.src)">` : '<div style="padding:18px;font-size:11px;color:var(--ink-3);">사진 없음</div>'}
+          </div>
+        </div>`;
+      if (btnEl) btnEl.style.display = 'none';
+    } catch (e) {
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = '📷 Before & After 보기'; }
+      showToast('사진을 불러오지 못했습니다.');
+    }
+  };
+
+  window.openSugLightbox_ = function(title, src) {
+    const t = document.getElementById('sug-lb-title');
+    const img = document.getElementById('sug-lb-img');
+    if (t) t.textContent = title || '첨부 사진';
+    if (img) img.src = src;
+    openModal('modal-sug-lightbox');
+  };
+
+  window.unlockPrivateSug_ = async function(id) {
+    const inp = document.getElementById('sug-unlock-pin-' + id);
+    const pin = (inp?.value || '').trim();
+    if (!/^\d{4}$/.test(pin)) { showToast('숫자 4자리 비밀번호를 입력해 주세요.'); return; }
+    // Check local device memory first (offline/immediate)
+    const myMap = _getMyPrivMap();
+    const s = (app.data.suggestions || []).find(x => x.id === id);
+    if (s && s.pin && String(s.pin) === pin) {
+      _sugPrivateUnlocked[id] = { title: s.title, content: s.content, reply: s.reply, replyAt: s.replyAt, status: s.status, hasAskPhoto: s.hasAskPhoto, hasReplyPhoto: s.hasReplyPhoto };
+      window.renderSuggestions();
+      return;
+    }
+    if (myMap[id] && String(myMap[id].pin) === pin && !app.apiUrl) {
+      _sugPrivateUnlocked[id] = Object.assign({}, myMap[id], { reply: s?.reply || '', replyAt: s?.replyAt || '', status: s?.status || '접수' });
+      window.renderSuggestions();
+      return;
+    }
+    if (!app.apiUrl) { showToast('비밀번호가 일치하지 않습니다.'); return; }
+    try {
+      const sep = app.apiUrl.includes('?') ? '&' : '?';
+      const res = await fetch(`${app.apiUrl}${sep}action=GET_PRIVATE_SUG&id=${encodeURIComponent(id)}&pin=${encodeURIComponent(pin)}`, { cache: 'no-store' });
+      const j = await res.json();
+      if (j && j.ok && j.suggestion) {
+        _sugPrivateUnlocked[id] = j.suggestion;
+        window.renderSuggestions();
+        showToast('비공개 건의가 열람되었습니다 🔓');
+      } else {
+        showToast((j && j.error) || '비밀번호가 일치하지 않습니다.');
+      }
+    } catch (e) {
+      showToast('서버 확인에 실패했습니다.');
+    }
+  };
+
+  window.renderSuggestions = function() {
+    const el = document.getElementById('suggestion-list');
+    if (!el) return;
+    const likedSet = _getSugLikedSet();
+    const raw = (app.data.suggestions || []).slice();
+    const list = raw.filter(s => {
+      const st = String(s.status || (s.reply ? '개선완료' : '접수'));
+      const isSolved = st === '개선완료' || st === '답변완료';
+      if (_sugListFilter === 'SOLVED') return isSolved;
+      if (_sugListFilter === 'HOT') return Number(s.likes || 0) >= 5;
+      if (_sugListFilter === 'BEST') return Boolean(s.isBest);
+      if (_sugListFilter === 'PRIVATE') return Boolean(s.isPrivate);
+      return true;
+    });
+    if (!list.length) {
+      el.innerHTML = '<div class="card" style="text-align:center; padding:26px; color:var(--ink-3); font-size:13px;">해당 조건의 익명 건의가 없습니다.</div>';
+      return;
+    }
+    el.innerHTML = list.map(s => {
+      const unlocked = _sugPrivateUnlocked[s.id];
+      const isPrivLocked = Boolean(s.isPrivate) && !unlocked;
+      const eff = unlocked ? Object.assign({}, s, unlocked) : s;
+      const likes = Number(s.likes || 0);
+      const isLiked = likedSet.has(s.id);
+      const hasAskP = Boolean(eff.hasAskPhoto || _sugPhotoCache[s.id + '|ASK']);
+      const hasRepP = Boolean(eff.hasReplyPhoto || _sugPhotoCache[s.id + '|REPLY']);
+      const safeId = esc(s.id);
+
+      if (isPrivLocked) {
+        return `
+          <div class="card" style="padding:15px 17px; border:1px dashed #C4B5FD;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <span class="badge b-priv-sug">🔒 비공개</span>
+              <span class="badge b-gray">${esc(s.category || '기타')}</span>
+              ${getSugStatusBadge_(s)}
+              <span style="margin-left:auto; font-size:11px; color:var(--ink-3);">${esc((s.createdAt || '').slice(5, 10))}</span>
+            </div>
+            <div style="font-size:13.5px; font-weight:800; color:var(--ink-2); margin-bottom:9px;">관리자와 작성자 본인만 열람 가능한 비공개 건의입니다.</div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="password" id="sug-unlock-pin-${safeId}" maxlength="4" inputmode="numeric" placeholder="작성 시 입력한 4자리 PIN" style="flex:1; padding:7px 10px; font-size:12.5px;" onkeydown="if(event.key==='Enter') unlockPrivateSug_('${safeId}')">
+              <button type="button" class="btn btn-soft btn-sm tap" onclick="unlockPrivateSug_('${safeId}')">🔓 열람</button>
+            </div>
+          </div>`;
+      }
+
+      let photoAreaHtml = '';
+      if (hasAskP && hasRepP) {
+        photoAreaHtml = `
+          <div style="margin-top:8px;">
+            <button type="button" class="btn btn-soft btn-sm tap" onclick="loadSugBeforeAfter_('${safeId}','sug-ba-${safeId}',this)">📷 개선 전/후 (Before & After) 사진 보기</button>
+            <div id="sug-ba-${safeId}"></div>
+          </div>`;
+      } else {
+        if (hasAskP) {
+          photoAreaHtml += `
+            <div style="margin-top:8px;">
+              <button type="button" class="btn btn-outline btn-xs tap" onclick="loadSugPhotoInline_('${safeId}','ASK','sug-ap-${safeId}',this)">📷 접수 사진 보기</button>
+              <div id="sug-ap-${safeId}"></div>
+            </div>`;
+        }
+      }
+
+      return `
+        <div class="card" style="padding:16px 18px; ${s.isBest ? 'border:1.5px solid #F59E0B;' : ''}">
+          <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:7px;">
+            ${s.isBest ? '<span class="badge b-best-sug">🏆 우수 제안</span>' : ''}
+            ${likes >= 5 ? '<span class="badge b-hot-sug">🔥 현장 다수 공감</span>' : ''}
+            ${s.isPrivate ? '<span class="badge b-priv-sug">🔓 내 비공개</span>' : ''}
+            <span class="badge b-gray">${esc(eff.category)}</span>
+            ${getSugStatusBadge_(eff)}
+            <span style="margin-left:auto; font-size:11px; color:var(--ink-3);">${esc((eff.createdAt || '').slice(5, 10))}</span>
+          </div>
+          <div style="font-size:15px; font-weight:800; margin-bottom:4px; color:var(--ink);">${esc(eff.title)}</div>
+          <div style="font-size:13.5px; color:var(--ink-2); white-space:pre-wrap; line-height:1.55;">${esc(eff.content)}</div>
+          ${photoAreaHtml}
+          ${eff.reply ? `
+            <div style="margin-top:10px; padding:12px; border-radius:12px; background:var(--primary-soft); font-size:13px;">
+              <b style="color:var(--primary);">${L('hrReply')}${eff.replyAt ? ' (' + esc(String(eff.replyAt).slice(5, 10)) + ')' : ''}</b>
+              <div style="margin-top:4px; white-space:pre-wrap; line-height:1.55;">${esc(eff.reply)}</div>
+              ${(hasRepP && !hasAskP) ? `<div style="margin-top:7px;"><button type="button" class="btn btn-soft btn-xs tap" onclick="loadSugPhotoInline_('${safeId}','REPLY','sug-rp-${safeId}',this)">📷 개선 완료 사진 보기</button><div id="sug-rp-${safeId}"></div></div>` : ''}
+              ${typeof buildTranslateBarHTML_ === 'function' ? buildTranslateBarHTML_('sug-tr-' + safeId, eff.reply, true) : ''}
+            </div>` : ''}
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:11px; padding-top:9px; border-top:1px dashed var(--line);">
+            <button type="button" class="sug-like-btn ${isLiked ? 'liked' : ''} tap" onclick="likeSuggestion_('${safeId}')">
+              <span>👍 나도 공감해요</span>
+              <span>${likes}</span>
+            </button>
+            <span style="font-size:11px; color:var(--ink-3);">${safeId}</span>
+          </div>
+        </div>`;
+    }).join('');
+  };
+
+  // ==================== HOME EXPOSURE: BANNER COUNTER + 2-TAB BOARD ====================
+  window.switchHomeBoardTab_ = function(tab) {
+    _homeBoardTab = tab === 'SUG' ? 'SUG' : 'NOTICE';
+    document.getElementById('hb-tab-notice')?.classList.toggle('active', _homeBoardTab === 'NOTICE');
+    document.getElementById('hb-tab-sug')?.classList.toggle('active', _homeBoardTab === 'SUG');
+    const nf = document.getElementById('home-noti-filters');
+    const nl = document.getElementById('home-notice-list');
+    const nm = document.getElementById('home-notice-more');
+    const sp = document.getElementById('home-sug-preview');
+    if (nf) nf.style.display = _homeBoardTab === 'NOTICE' ? '' : 'none';
+    if (nl) nl.style.display = _homeBoardTab === 'NOTICE' ? '' : 'none';
+    if (nm) nm.style.display = _homeBoardTab === 'NOTICE' ? '' : 'none';
+    if (sp) sp.style.display = _homeBoardTab === 'SUG' ? '' : 'none';
+    if (_homeBoardTab === 'SUG') renderHomeSugPreview_();
+  };
+
+  function renderHomeSugPreview_() {
+    const sp = document.getElementById('home-sug-preview');
+    if (!sp) return;
+    const all = (app.data.suggestions || []).filter(s => !s.isPrivate);
+    if (!all.length) {
+      sp.innerHTML = `<div style="text-align:center; padding:22px; color:var(--ink-3); font-size:13px;">등록된 익명 건의가 없습니다.<br><button type="button" class="btn btn-primary btn-sm tap" style="margin-top:10px;" onclick="openSubView('view-suggestion')">첫 익명 건의 남기기</button></div>`;
+      return;
+    }
+    const sorted = all.slice().sort((a, b) => (b.isBest ? 1 : 0) - (a.isBest ? 1 : 0) || Number(b.likes || 0) - Number(a.likes || 0));
+    sp.innerHTML = sorted.slice(0, 4).map(s => `
+      <button type="button" class="list-row tap" onclick="openSubView('view-suggestion')">
+        <div style="min-width:0; flex:1; text-align:left;">
+          <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:3px;">
+            ${s.isBest ? '<span class="badge b-best-sug" style="font-size:10px;padding:1px 6px;">🏆 우수</span>' : ''}
+            ${getSugStatusBadge_(s)}
+            <span style="font-size:11px; color:var(--ink-3); font-weight:700;">${esc(s.category)}</span>
+            ${(s.hasAskPhoto || s.hasReplyPhoto) ? '<span style="font-size:11px;">📷</span>' : ''}
+          </div>
+          <div style="font-size:13.5px; font-weight:800; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(s.title)}</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <span style="font-size:11.5px; font-weight:800; color:var(--primary);">👍 ${Number(s.likes || 0)}</span>
+          <i data-lucide="chevron-right" style="width:15px;height:15px;color:var(--ink-4);"></i>
+        </div>
+      </button>
+    `).join('') + `
+      <div style="padding-top:10px; display:flex; gap:6px;">
+        <button type="button" class="btn btn-primary btn-sm tap tap-light" style="flex:1;" onclick="openSubView('view-suggestion')">💬 익명 건의 작성 · 전체 보기 (${(app.data.suggestions || []).length}건)</button>
+      </div>`;
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function updateHomeSugUi_() {
+    const all = app.data.suggestions || [];
+    const thisYm = (typeof getIsoDateOffset_ === 'function' ? getIsoDateOffset_(new Date(), 0) : new Date().toISOString().slice(0, 10)).slice(0, 7);
+    const solvedTotal = all.filter(s => s.reply || s.status === '개선완료' || s.status === '답변완료').length;
+    const solvedMonth = all.filter(s => (s.reply || s.status === '개선완료' || s.status === '답변완료') && String(s.replyAt || s.createdAt || '').startsWith(thisYm)).length;
+    const pill = document.getElementById('home-sug-solved-pill');
+    if (pill) {
+      pill.textContent = solvedMonth > 0
+        ? `✅ 이번 달 개선 ${solvedMonth}건 완료!`
+        : (solvedTotal > 0 ? `✅ 누적 해결 ${solvedTotal}건 · 100% 익명` : '🔒 100% 익명 · 사진 첨부');
+    }
+    const cntEl = document.getElementById('hb-sug-cnt');
+    if (cntEl) cntEl.textContent = String(all.length);
+    if (_homeBoardTab === 'SUG') renderHomeSugPreview_();
+  }
+
+  // Auto-hide Helper FAB inside view-suggestion so list cards are never covered
+  const _origActivateView = window.activateViewWithPop;
+  if (typeof _origActivateView === 'function') {
+    window.activateViewWithPop = function(id) {
+      _origActivateView(id);
+      const fab = document.getElementById('idx-hlp-fab-wrap');
+      if (fab) fab.style.display = (id === 'view-suggestion') ? 'none' : '';
+    };
+  }
+
+  // ==================== #2 MEAL 3-WAY 1-TAP FEEDBACK (👍 맛있어요 / 😐 보통 / 🌶️ 매워요) ====================
+  function getMealReactsStore_() {
+    let local = {};
+    try { local = JSON.parse(localStorage.getItem(MEAL_REACT_LS) || '{}'); } catch (e) {}
+    const srv = (app.data.mealMeta && app.data.mealMeta.reacts) ? app.data.mealMeta.reacts : {};
+    const merged = Object.assign({}, srv, local);
+    return merged;
+  }
+
+  function getMealReactCounts_(dateIso) {
+    const likes = Array.isArray(app.data.mealLikes && app.data.mealLikes[dateIso]) ? app.data.mealLikes[dateIso] : [];
+    const rMap = getMealReactsStore_();
+    const rec = rMap[dateIso] || {};
+    const okArr = Array.isArray(rec.ok) ? rec.ok : [];
+    const spArr = Array.isArray(rec.spicy) ? rec.spicy : [];
+    const actor = typeof getMealActorId_ === 'function' ? getMealActorId_() : (app.user || 'guest');
+    return {
+      good: likes.length, ok: okArr.length, spicy: spArr.length,
+      myGood: likes.includes(actor), myOk: okArr.includes(actor), mySpicy: spArr.includes(actor)
+    };
+  }
+
+  window.toggleMealReact_ = function(dateIso, kind, ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    if (kind === 'good') {
+      if (typeof toggleMealLike_ === 'function') toggleMealLike_(dateIso);
+      if (typeof renderHomeMealCard_ === 'function') renderHomeMealCard_();
+      return;
+    }
+    const actor = typeof getMealActorId_ === 'function' ? getMealActorId_() : (app.user || 'guest');
+    let local = {};
+    try { local = JSON.parse(localStorage.getItem(MEAL_REACT_LS) || '{}'); } catch (e) {}
+    if (!local[dateIso]) local[dateIso] = { ok: [], spicy: [] };
+    if (!Array.isArray(local[dateIso][kind])) local[dateIso][kind] = [];
+    const arr = local[dateIso][kind];
+    const i = arr.indexOf(actor);
+    const active = i < 0;
+    if (active) arr.push(actor); else arr.splice(i, 1);
+    try { localStorage.setItem(MEAL_REACT_LS, JSON.stringify(local)); } catch (e) {}
+    if (!app.data.mealMeta) app.data.mealMeta = {};
+    if (!app.data.mealMeta.reacts) app.data.mealMeta.reacts = {};
+    app.data.mealMeta.reacts[dateIso] = local[dateIso];
+    if (typeof hapticTap_ === 'function') hapticTap_(12);
+    postToServer({ action: 'SET_MEAL_REACT', date: dateIso, user: actor, kind, active });
+    if (typeof renderHomeMealCard_ === 'function') renderHomeMealCard_();
+    if (typeof renderMealsModalBody_ === 'function' && document.getElementById('modal-meals')?.classList.contains('open')) {
+      renderMealsModalBody_();
+    }
+    showToast(active ? (kind === 'spicy' ? '🌶️ 매워요 의견이 영양사에게 전달됩니다!' : '😐 보통 의견이 기록되었습니다!') : '피드백을 취소했습니다.');
+  };
+
+  function buildMealReactHtml_(dateIso, isHome) {
+    if (!dateIso) return '';
+    const c = getMealReactCounts_(dateIso);
+    const d = esc(dateIso);
+    const btns = `
+      <button type="button" class="mreact-btn ${c.myGood ? 'active' : ''} tap" onclick="toggleMealReact_('${d}','good',event)">👍 맛있어요 <b>${c.good}</b></button>
+      <button type="button" class="mreact-btn ${c.myOk ? 'active ok' : ''} tap" onclick="toggleMealReact_('${d}','ok',event)">😐 보통 <b>${c.ok}</b></button>
+      <button type="button" class="mreact-btn ${c.mySpicy ? 'active spicy' : ''} tap" onclick="toggleMealReact_('${d}','spicy',event)">🌶️ 매워요 <b>${c.spicy}</b></button>
+    `;
+    if (isHome) {
+      return `<div class="meal-react-home"><span style="font-size:11px;font-weight:800;color:var(--ink-3);white-space:nowrap;">오늘 반찬</span><div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">${btns}</div></div>`;
+    }
+    return `<div class="meal-react-row">${btns}</div>`;
+  }
+
+  const _origRenderHomeMeal = window.renderHomeMealCard_;
+  if (typeof _origRenderHomeMeal === 'function') {
+    window.renderHomeMealCard_ = function() {
+      _origRenderHomeMeal();
+      const wrap = document.getElementById('home-meal-wrap');
+      if (!wrap) return;
+      const todayIso = typeof getIsoDateOffset_ === 'function' ? getIsoDateOffset_(new Date(), 0) : '';
+      const todayRec = (app.data.meals || []).find(m => m.date === todayIso && (m.lunch || m.dinner));
+      if (todayRec && !wrap.querySelector('.meal-react-home')) {
+        const div = document.createElement('div');
+        div.innerHTML = buildMealReactHtml_(todayIso, true);
+        wrap.appendChild(div.firstElementChild);
+      }
+    };
+  }
+
+  const _origRenderMealsModal = window.renderMealsModalBody_;
+  if (typeof _origRenderMealsModal === 'function') {
+    window.renderMealsModalBody_ = function() {
+      _origRenderMealsModal();
+      const body = document.getElementById('mm-body');
+      if (!body) return;
+      body.querySelectorAll('.meal-day-card').forEach(card => {
+        const likeBtn = card.querySelector('button[onclick*="toggleMealLike_"]');
+        if (!likeBtn) return;
+        const m = String(likeBtn.getAttribute('onclick') || '').match(/toggleMealLike_\('([^']+)'\)/);
+        if (!m) return;
+        const dt = m[1];
+        if (!card.querySelector('.meal-react-row')) {
+          const holder = document.createElement('div');
+          holder.innerHTML = buildMealReactHtml_(dt, false);
+          likeBtn.parentElement?.insertAdjacentElement('afterend', holder.firstElementChild);
+        }
+      });
+    };
+  }
+
+  // ==================== #7 UNIFORM ARRIVAL TOP HIGHLIGHT CARD & HOME HOOK ====================
+  const _origRenderHome = window.renderHome;
+  if (typeof _origRenderHome === 'function') {
+    window.renderHome = function() {
+      _origRenderHome();
+      updateHomeSugUi_();
+      // Upgrade uniform receipt alert into prominent arrival highlight card (#7)
+      const alertWrap = document.getElementById('home-alert-wrap');
+      if (alertWrap) {
+        const waitRec = (app.data.requests || []).filter(r =>
+          r.type === 'UNIFORM' && r.status === '지급준비완료' && !r.receiptDone && (!app.user || r.name === app.user)
+        );
+        if (waitRec.length) {
+          const first = waitRec[0];
+          const itemTxt = (first.items || []).slice(0, 2).map(it => `${it.item}${it.size ? '[' + it.size + ']' : ''}×${it.qty || 1}`).join(', ') + ((first.items || []).length > 2 ? ' 외' : '');
+          const whoTxt = app.user ? `${app.user}님` : `${first.name}님`;
+          const clickAttr = (app.user && waitRec.length === 1) ? `openReceiptModal('${esc(first.id)}')` : `switchNav('view-status')`;
+          // Replace the generic alert-row for uniform receipt with the enhanced arrival card
+          const oldBtn = alertWrap.querySelector('button[onclick*="openReceiptModal"], button[onclick*="view-status"]');
+          const cardHtml = `
+            <button type="button" class="uni-arrive-card tap" onclick="${clickAttr}">
+              <div style="display:flex; align-items:center; gap:11px; min-width:0;">
+                <div class="uni-arrive-ic">🧥</div>
+                <div style="min-width:0;">
+                  <div style="font-size:14.5px; font-weight:900; color:#065F46;">${esc(whoTxt)} 위생복 도착! (${waitRec.length}건)</div>
+                  <div style="font-size:12px; font-weight:700; color:#047857; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(itemTxt || '신청하신 위생복이 준비되었습니다')}</div>
+                </div>
+              </div>
+              <span class="uni-arrive-cta">수령 서명 →</span>
+            </button>`;
+          if (oldBtn) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = cardHtml;
+            oldBtn.replaceWith(tmp.firstElementChild);
+          } else {
+            alertWrap.style.display = 'block';
+            alertWrap.insertAdjacentHTML('afterbegin', cardHtml);
+          }
+        }
+      }
+      // Schedule Post-14:30 Quick Check (#20)
+      maybeTriggerAfternoonNudge_();
+    };
+  }
+
+  // ==================== #15 8-LANGUAGE TTS VOICE GUIDE ON LEAVE & UNIFORM ====================
+  const VOICE_SCRIPTS = {
+    leave: {
+      ko: '연차 신청 방법입니다. 첫째, 연차·반차·반반차 중 종류를 선택하세요. 둘째, 날짜를 고르고 사유를 입력하세요. 셋째, 화면 아래 서명란에 손가락으로 이름을 쓴 뒤 신청 완료 버튼을 누르시면 됩니다.',
+      en: 'How to apply for leave. First, choose Full Day, Half Day, or 2-hour leave. Second, pick your dates and enter a short reason. Third, sign with your finger at the bottom and tap Submit.',
+      vi: 'Hướng dẫn đăng ký nghỉ phép. Bước 1, chọn loại nghỉ cả ngày, nửa ngày hoặc 2 giờ. Bước 2, chọn ngày nghỉ và nhập lý do. Bước 3, ký tên bằng ngón tay ở phía dưới rồi bấm gửi.',
+      th: 'วิธีขอลาพักร้อน ขั้นที่ 1 เลือกประเภทลาเต็มวัน ครึ่งวัน หรือ 2 ชั่วโมง ขั้นที่ 2 เลือกวันที่และระบุเหตุผล ขั้นที่ 3 เซ็นชื่อด้วยนิ้วด้านล่างแล้วกดส่งคำขอครับ',
+      ru: 'Как подать заявку на отпуск. Во-первых, выберите полный день, полдня или 2 часа. Во-вторых, укажите даты и причину. В-третьих, распишитесь пальцем внизу и нажмите отправить.',
+      kk: 'Демалысқа өтініш беру тәртібі. Бірінші, толық күн, жарты күн немесе 2 сағатты таңдаңыз. Екінші, күнді және себебін жазыңыз. Үшінші, төменде саусақпен қол қойып, жіберу түймесін басыңыз.',
+      ne: 'बिदा आवेदन गर्ने तरिका। पहिले पूर्ण दिन, आधा दिन वा २ घण्टा छान्नुहोस्। दोस्रो, मिति र कारण लेख्नुहोस्। तेस्रो, तल औँलाले हस्ताक्षर गरेर पठाउनुहोस् थिच्नुहोस्।',
+      my: 'ခွင့်တိုင်ကြားနည်း။ ပထမ တစ်နေ့လုံး၊ တစ်ဝက် သို့မဟုတ် ၂ နာရီ ခွင့်အမျိုးအစားကို ရွေးပါ။ ဒုတိယ ရက်စွဲနှင့် အကြောင်းရင်းကို ထည့်ပါ။ တတိယ အောက်ဘက်တွင် လက်ဖြင့် လက်မှတ်ထိုးပြီး ပေးပို့ပါ။'
+    },
+    uniform: {
+      ko: '개인 위생복 신청 방법입니다. 첫째, 필요한 품목과 본인 사이즈, 수량을 선택하세요. 둘째, 급하게 필요하시면 긴급 지급 요청 스위치를 켜세요. 셋째, 아래 서명란에 손가락으로 서명 후 신청 버튼을 누르시면 됩니다.',
+      en: 'How to request a hygiene uniform. First, pick the item, your size, and quantity. Second, turn on Urgent Request if needed today. Third, sign with your finger at the bottom and tap Submit.',
+      vi: 'Hướng dẫn đăng ký đồng phục vệ sinh. Bước 1, chọn loại đồ, kích cỡ và số lượng. Bước 2, bật yêu cầu khẩn cấp nếu cần gấp. Bước 3, ký tên bằng ngón tay bên dưới và bấm gửi.',
+      th: 'วิธีขอชุดทำงาน ขั้นที่ 1 เลือกรายการ ขนาด และจำนวน ขั้นที่ 2 หากต้องการด่วนให้เปิดปุ่มขอรับด่วน ขั้นที่ 3 เซ็นชื่อด้วยนิ้วด้านล่างแล้วกดส่งครับ',
+      ru: 'Как заказать спецодежду. Во-первых, выберите предмет, размер и количество. Во-вторых, включите срочный запрос при необходимости. В-третьих, распишитесь внизу и нажмите отправить.',
+      kk: 'Арнайы киімге тапсырыс беру тәртібі. Бірінші, киім түрін, өлшемін және санын таңдаңыз. Екінші, шұғыл қажет болса жедел белгіні қосыңыз. Үшінші, төменде қол қойып жіберіңіз.',
+      ne: 'युनिफर्म माग गर्ने तरिका। पहिले सामान, साइज र संख्या छान्नुहोस्। दोस्रो, तुरुन्त चाहिएमा आपत्कालीन विकल्प अन गर्नुहोस्। तेस्रो, तल हस्ताक्षर गरेर पठाउनुहोस्।',
+      my: 'ယူနီဖောင်းတောင်းခံနည်း။ ပထမ လိုအပ်သောပစ္စည်း၊ ဆိုဒ်နှင့် အရေအတွက်ကို ရွေးပါ။ ဒုတိယ အရေးပေါ်လိုအပ်ပါက အရေးပေါ်ခလုတ်ကို ဖွင့်ပါ။ တတိယ အောက်တွင် လက်မှတ်ထိုးပြီး ပေးပို့ပါ။'
+    }
+  };
+
+  window.toggleApplyVoiceGuide_ = function(kind) {
+    const btn = document.getElementById(kind === 'uniform' ? 'btn-tts-uniform' : 'btn-tts-leave');
+    if (_ttsActiveKey === kind) {
+      if (typeof stopSmartTtsV103_ === 'function') stopSmartTtsV103_();
+      _ttsActiveKey = '';
+      if (btn) { btn.classList.remove('playing'); btn.textContent = '🔊 듣기'; }
+      return;
+    }
+    if (typeof stopSmartTtsV103_ === 'function') stopSmartTtsV103_();
+    document.querySelectorAll('.tts-guide-btn').forEach(b => { b.classList.remove('playing'); b.textContent = '🔊 듣기'; });
+    const lang = app.lang || 'ko';
+    const text = (VOICE_SCRIPTS[kind] && (VOICE_SCRIPTS[kind][lang] || VOICE_SCRIPTS[kind].ko)) || '';
+    if (!text) return;
+    _ttsActiveKey = kind;
+    if (btn) { btn.classList.add('playing'); btn.textContent = '⏹ 정지'; }
+    if (typeof playSmartTtsV103_ === 'function') {
+      playSmartTtsV103_(text, lang, lang);
+    } else if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      window.speechSynthesis.speak(u);
+    }
+    setTimeout(() => {
+      if (_ttsActiveKey === kind) {
+        _ttsActiveKey = '';
+        if (btn) { btn.classList.remove('playing'); btn.textContent = '🔊 듣기'; }
+      }
+    }, 15000);
+  };
+
+  // ==================== #8 PAYSLIP & YEAR-END TAX HUB (SKELETON READY FOR MONDAY) ====================
+  window.openPayslipModal_ = function() {
+    if (!app.user) { showToast('먼저 본인 확인 로그인을 해 주세요.'); return; }
+    _psUnlocked = false;
+    document.getElementById('ps-lock-box').style.display = '';
+    document.getElementById('ps-hub-body').style.display = 'none';
+    const pwEl = document.getElementById('ps-reverify-pw');
+    if (pwEl) pwEl.value = '';
+    openModal('modal-payslip');
+    setTimeout(() => pwEl && pwEl.focus(), 120);
+  };
+
+  window.unlockPayslipHub_ = function() {
+    const pw = (document.getElementById('ps-reverify-pw')?.value || '').trim();
+    const emp = (app.data.employees || []).find(e => e[1] === app.user);
+    if (!emp) { showToast('직원 정보를 찾을 수 없습니다.'); return; }
+    const dob = String(emp[6] || '').replace(/\D/g, '');
+    const customPw = String(emp[12] || '').trim();
+    const valid = (customPw && pw === customPw) || (!customPw && dob && pw === dob) || (dob && pw === dob);
+    if (!valid) {
+      showToast('비밀번호가 일치하지 않습니다. 다시 확인해 주세요.');
+      return;
+    }
+    _psUnlocked = true;
+    document.getElementById('ps-lock-box').style.display = 'none';
+    document.getElementById('ps-hub-body').style.display = '';
+    switchPayslipTab_('SLIP');
+    if (window.lucide) lucide.createIcons();
+  };
+
+  window.switchPayslipTab_ = function(tab) {
+    _psTab = tab === 'TAX' ? 'TAX' : 'SLIP';
+    document.getElementById('ps-tab-slip')?.classList.toggle('active', _psTab === 'SLIP');
+    document.getElementById('ps-tab-tax')?.classList.toggle('active', _psTab === 'TAX');
+    document.getElementById('ps-pane-slip').style.display = _psTab === 'SLIP' ? '' : 'none';
+    document.getElementById('ps-pane-tax').style.display = _psTab === 'TAX' ? '' : 'none';
+    if (_psTab === 'SLIP') renderPayslipDetail_();
+    else renderTaxChecklist_();
+  };
+
+  window.togglePayslipSample_ = function() {
+    _psShowSample = !_psShowSample;
+    const b = document.getElementById('ps-sample-btn');
+    if (b) b.textContent = _psShowSample ? '안내 화면으로' : '양식 미리보기';
+    renderPayslipDetail_();
+  };
+
+  window.renderPayslipDetail_ = function() {
+    const el = document.getElementById('ps-slip-content');
+    if (!el) return;
+    const ym = document.getElementById('ps-ym-sel')?.value || '2026-12';
+    const emp = (app.data.employees || []).find(e => e[1] === app.user) || [];
+    const slips = (app.data.payslips && app.data.payslips[app.user]) || {};
+    const rec = slips[ym];
+
+    if (!rec && !_psShowSample) {
+      el.innerHTML = `
+        <div style="padding:18px 16px; border-radius:14px; background:var(--surface-sub); border:1.5px dashed var(--line-strong); text-align:center;">
+          <div style="font-size:28px; margin-bottom:6px;">📄</div>
+          <div style="font-size:14.5px; font-weight:800; color:var(--ink); margin-bottom:4px;">${esc(ym)} 급여명세서 연동 준비 중</div>
+          <div style="font-size:12.5px; color:var(--ink-2); line-height:1.55;">
+            본사 급여대장(PDF/엑셀) 업로드 후 본인 명세서가 자동 표시됩니다.<br>
+            <span style="color:var(--primary); font-weight:700;">상단 [양식 미리보기]를 누르면 실제 급여명세서 화면 구성을 미리 확인하실 수 있습니다.</span>
+          </div>
+        </div>`;
+      return;
+    }
+    const d = rec || {
+      payDate: ym + '-25',
+      base: 2150000, ot: 485000, night: 120000, hol: 0, meal: 200000,
+      pension: 124200, health: 97800, ltc: 12660, empIns: 24800, tax: 42300, localTax: 4230,
+      isSample: true
+    };
+    const totPay = (d.base || 0) + (d.ot || 0) + (d.night || 0) + (d.hol || 0) + (d.meal || 0);
+    const totDed = (d.pension || 0) + (d.health || 0) + (d.ltc || 0) + (d.empIns || 0) + (d.tax || 0) + (d.localTax || 0);
+    const netPay = totPay - totDed;
+    const fmt = v => Number(v || 0).toLocaleString('ko-KR') + '원';
+    el.innerHTML = `
+      ${d.isSample ? '<div style="padding:7px 10px; border-radius:9px; background:var(--amber-soft); color:var(--amber); font-size:11.5px; font-weight:800; margin-bottom:8px;">⚠️ 예시 양식 미리보기 (실제 금액이 아닙니다 · 본사 파일 연동 시 실제 급여 표시)</div>' : ''}
+      <div style="font-size:12px; color:var(--ink-2); font-weight:700; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+        <span>성명: <b>${esc(app.user)}</b> (${esc(emp[2] || '-')})</span>
+        <span>지급일: <b>${esc(d.payDate)}</b></span>
+      </div>
+      <div class="ps-net-card">
+        <div>
+          <div style="font-size:11px; opacity:0.8; font-weight:700;">실수령액 (차인지급액)</div>
+          <div style="font-size:22px; font-weight:900; margin-top:2px;">${fmt(netPay)}</div>
+        </div>
+        <div style="text-align:right; font-size:11.5px; line-height:1.5;">
+          <div>지급계 <b>${fmt(totPay)}</b></div>
+          <div style="color:#FCA5A5;">공제계 -${fmt(totDed)}</div>
+        </div>
+      </div>
+      <table class="ps-tbl">
+        <tr><th colspan="2" style="background:var(--primary-soft); color:var(--primary-dark);">지급 내역</th><th colspan="2" style="background:var(--red-soft); color:var(--red);">공제 내역</th></tr>
+        <tr><th>기본급</th><td class="num">${fmt(d.base)}</td><th>국민연금</th><td class="num">${fmt(d.pension)}</td></tr>
+        <tr><th>연장수당</th><td class="num">${fmt(d.ot)}</td><th>건강보험</th><td class="num">${fmt(d.health)}</td></tr>
+        <tr><th>야간수당</th><td class="num">${fmt(d.night)}</td><th>장기요양</th><td class="num">${fmt(d.ltc)}</td></tr>
+        <tr><th>휴일수당</th><td class="num">${fmt(d.hol)}</td><th>고용보험</th><td class="num">${fmt(d.empIns)}</td></tr>
+        <tr><th>식대·기타</th><td class="num">${fmt(d.meal)}</td><th>소득·지방세</th><td class="num">${fmt((d.tax || 0) + (d.localTax || 0))}</td></tr>
+      </table>`;
+  };
+
+  window.printPayslipA4_ = function() {
+    const html = document.getElementById('ps-slip-content')?.innerHTML || '';
+    if (!html) return;
+    const ym = document.getElementById('ps-ym-sel')?.value || '';
+    const w = window.open('', '_blank', 'width=760,height=900');
+    if (!w) { showToast('팝업 차단을 해제해 주세요.'); return; }
+    w.document.open();
+    w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>급여명세서_${esc(app.user)}_${esc(ym)}</title>
+      <style>body{font-family:'Malgun Gothic',sans-serif;padding:24px;color:#111;} .ps-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px;} .ps-tbl th,.ps-tbl td{border:1px solid #334155;padding:7px 9px;} .ps-tbl td.num{text-align:right;font-weight:700;} .ps-net-card{padding:14px;border:2px solid #0F172A;border-radius:8px;display:flex;justify-content:space-between;margin:12px 0;}</style>
+      </head><body><h2 style="text-align:center;margin-bottom:14px;">㈜태림에프웰 급여명세서 (${esc(ym)})</h2>${html}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
+    w.document.close();
+  };
+
+  function renderTaxChecklist_() {
+    const items = [
+      { id: 't1', label: '홈택스(손택스) 연말정산 간소화 PDF 다운로드' },
+      { id: 't2', label: '주민등록등본 (부양가족 변경·신규 입사자)' },
+      { id: 't3', label: '월세 세액공제 (임대차계약서 사본 + 이체내역서)' },
+      { id: 't4', label: '안경·보청기 구입 영수증 / 미취학 학원비' },
+      { id: 't5', label: '종교·지정기부금 영수증 (간소화 미조회분)' },
+      { id: 't6', label: '중도입사자 전 직장 근로소득원천징수영수증' }
+    ];
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(TAX_CHK_LS) || '{}'); } catch (e) {}
+    const box = document.getElementById('ps-tax-checklist');
+    if (!box) return;
+    box.innerHTML = items.map(it => `
+      <label class="ps-chk-row">
+        <input type="checkbox" ${saved[it.id] ? 'checked' : ''} onchange="toggleTaxChk_('${it.id}', this.checked)">
+        <span>${esc(it.label)}</span>
+      </label>
+    `).join('');
+  }
+
+  window.toggleTaxChk_ = function(id, checked) {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(TAX_CHK_LS) || '{}'); } catch (e) {}
+    saved[id] = Boolean(checked);
+    try { localStorage.setItem(TAX_CHK_LS, JSON.stringify(saved)); } catch (e) {}
+  };
+
+  // ==================== #20 POST-14:30 QUICK CHECK POPUP ====================
+  let _nudgeCheckedSession = false;
+  function maybeTriggerAfternoonNudge_() {
+    if (_nudgeCheckedSession) return;
+    const now = new Date();
+    const dow = now.getDay(); // 0=Sun
+    const mins = now.getHours() * 60 + now.getMinutes();
+    if (dow === 0 || mins < (14 * 60 + 30) || mins > (21 * 60)) return; // Mon~Sat 14:30~21:00
+    const todayIso = typeof getIsoDateOffset_ === 'function' ? getIsoDateOffset_(now, 0) : now.toISOString().slice(0, 10);
+    const lsKey = 'taerim_m30_nudge_' + todayIso;
+    if (localStorage.getItem(lsKey) === '1') return;
+    // Skip if splash is still visible or another modal is open
+    const splash = document.getElementById('app-splash');
+    if (splash && !splash.classList.contains('hide')) {
+      setTimeout(maybeTriggerAfternoonNudge_, 1600);
+      return;
+    }
+    if (document.querySelector('.modal-mask.open')) return;
+    // Skip if user already submitted Meal 30-min today
+    if (app.user) {
+      const already = (app.data.meal30s || []).some(m => m.date === todayIso && m.name === app.user);
+      if (already) { _nudgeCheckedSession = true; return; }
+    }
+    _nudgeCheckedSession = true;
+    setTimeout(() => {
+      if (document.querySelector('.modal-mask.open')) return;
+      if (_idxCurrentView !== 'view-home') return;
+      openModal('modal-afternoon-nudge');
+    }, 900);
+  }
+
+  window.closeAfternoonNudge_ = function(muteToday) {
+    if (muteToday) {
+      const todayIso = typeof getIsoDateOffset_ === 'function' ? getIsoDateOffset_(new Date(), 0) : new Date().toISOString().slice(0, 10);
+      try { localStorage.setItem('taerim_m30_nudge_' + todayIso, '1'); } catch (e) {}
+    }
+    closeModal('modal-afternoon-nudge');
+  };
+
+  window.openAttFixFromNudge_ = function() {
+    if (typeof openAttFixModal === 'function') openAttFixModal();
+    else if (typeof goMyAttendance === 'function') goMyAttendance();
+    else switchNav('view-my');
+  };
+
+  // Initial refresh once booted
+  setTimeout(() => {
+    try { updateHomeSugUi_(); } catch (e) {}
+  }, 600);
+})();
+</script>
+
+</body></html>`;
   const w = targetWin || window.open('', '_blank', 'width=840,height=960');
   if (!w) { showToast('팝업이 차단되어 있습니다. 팝업 허용 후 다시 눌러주세요.'); return; }
   w.document.open(); w.document.write(html); w.document.close();
@@ -23073,3 +24316,5 @@ window.addEventListener('DOMContentLoaded', () => {
 })();
 </script>
 <!-- taerim-hr-export-v10.11.1-access-stats-fix -->
+
+<!-- taerim-hr-export-v10.13.0-stage2-index -->

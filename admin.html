@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 관리자 콘솔 v10.12.0 (Stage 1: 대시보드 브리핑 52시간 해법·시뮬레이션 대개편 + 26년 접속통계) -->
+<!-- 태림인사총무HR 관리자 콘솔 v10.13.0 (Stage 2: 익명건의 양방향사진·4단계·번역·우수제안·공지자랑 + 식단3종반응 + Stage 1 52h해법) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -7510,6 +7510,25 @@
   }
 </style>
 
+
+<style id="taerim-v1013-adm-stage2-css">
+  .b-best-sug { background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #92400E; border: 1px solid #F59E0B; font-weight: 900; }
+  .b-hot-sug { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; font-weight: 800; }
+  .b-priv-sug { background: #EDE9FE; color: #5B21B6; border: 1px solid #C4B5FD; font-weight: 800; }
+  .adm-sug-photo-box {
+    border: 1.5px dashed var(--line-strong); border-radius: 12px; padding: 10px 12px;
+    background: var(--surface-sub); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .adm-sug-thumb { width: 72px; height: 54px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line-strong); cursor: pointer; }
+  .adm-sug-tr-out {
+    margin-top: 8px; padding: 9px 11px; border-radius: 10px;
+    background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; font-size: 13px; font-weight: 600; white-space: pre-wrap;
+  }
+  body.dark-mode .adm-sug-tr-out { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.38); color: #BAE6FD; }
+  .adm-mreact-pills { display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+  .adm-mreact-pill { font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--surface-sub); border: 1px solid var(--line); }
+</style>
+
 </head>
 <body class="adm-splash-active sync-booting">
 
@@ -8543,7 +8562,16 @@
         </div>
         <div class="card">
           <div class="card-head">
-            <div class="card-title"><i data-lucide="message-square"></i><span>익명 건의함 답변 관리</span></div>
+            <div class="card-title"><i data-lucide="message-square"></i><span>익명 건의함 답변 · 현장 개선 관리</span><span class="badge b-blue" id="adm-sug-summary-badge">전체 0건</span></div>
+            <div class="chip-row" id="adm-sug-filters">
+              <button type="button" class="chip tap active" data-sf="ALL" onclick="setAdmSugFilter_('ALL',this)">전체</button>
+              <button type="button" class="chip tap" data-sf="WAIT" onclick="setAdmSugFilter_('WAIT',this)">미답변</button>
+              <button type="button" class="chip tap" data-sf="HOT" onclick="setAdmSugFilter_('HOT',this)">🔥 다수공감(5+)</button>
+              <button type="button" class="chip tap" data-sf="PRIVATE" onclick="setAdmSugFilter_('PRIVATE',this)">🔒 비공개</button>
+              <button type="button" class="chip tap" data-sf="BEST" onclick="setAdmSugFilter_('BEST',this)">🏆 우수제안</button>
+              <button type="button" class="chip tap" data-sf="PHOTO" onclick="setAdmSugFilter_('PHOTO',this)">📷 사진첨부</button>
+              <button type="button" class="chip tap" data-sf="SOLVED" onclick="setAdmSugFilter_('SOLVED',this)">✅ 개선완료</button>
+            </div>
           </div>
           <div id="adm-sug-list"></div>
         </div>
@@ -9679,24 +9707,71 @@
 
 <!-- 5. Suggestion Reply Modal -->
 <div class="modal-mask" id="modal-sug-reply" onclick="if(event.target===this) closeModal('modal-sug-reply')">
-  <div class="modal-box">
+  <div class="modal-box" style="max-width:600px;">
     <div class="modal-head">
-      <div class="modal-title">익명 건의함 답변 작성</div>
+      <div class="modal-title" style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+        <span>익명 건의함 답변 · 개선 조치</span>
+        <span class="badge b-priv-sug" id="msug-priv-tag" style="display:none;">🔒 비공개 고충</span>
+      </div>
       <button type="button" class="modal-x tap" onclick="closeModal('modal-sug-reply')"><i data-lucide="x"></i></button>
     </div>
     <input type="hidden" id="msug-id">
-    <div id="msug-orig" style="background:var(--bg); padding:14px; border-radius:12px; font-size:13.5px; color:var(--ink-2); margin-bottom:14px; white-space:pre-wrap;"></div>
-    <div style="display:flex; flex-direction:column; gap:12px;">
-      <div class="field">
-        <label>처리 상태</label>
-        <select id="msug-status">
-          <option value="답변완료">답변완료</option>
-          <option value="검토중">검토중</option>
-          <option value="접수">접수</option>
-        </select>
+    <div style="background:var(--bg); padding:13px 14px; border-radius:12px; margin-bottom:12px;">
+      <div id="msug-orig" style="font-size:13.5px; color:var(--ink-2); white-space:pre-wrap; line-height:1.55;"></div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;">
+        <button type="button" class="btn btn-outline btn-xs tap" id="msug-tr-btn" onclick="translateSugOrigToKo_()">🇰🇷 한국어 번역 보기</button>
+        <button type="button" class="btn btn-soft btn-xs tap" id="msug-ask-photo-btn" style="display:none;" onclick="loadAdmSugPhoto_('ASK')">📷 직원 첨부 사진 보기</button>
       </div>
-      <div class="field"><label>인사총무팀 답변 내용 *</label><textarea id="msug-reply" style="min-height:110px;" placeholder="직원 화면에 공개되는 답변을 작성해 주세요"></textarea></div>
-      <button type="button" class="btn btn-primary btn-full tap tap-light" id="btn-save-sug" onclick="saveSuggestionReply()">답변 저장</button>
+      <div id="msug-tr-out" class="adm-sug-tr-out" style="display:none;"></div>
+      <div id="msug-ask-photo-wrap" style="margin-top:8px; display:none; text-align:center;"></div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:11px;">
+      <div class="form-grid-2">
+        <div class="field">
+          <label>처리 상태 (4단계)</label>
+          <select id="msug-status">
+            <option value="개선완료">✅ 개선완료</option>
+            <option value="조치중">🔧 조치중</option>
+            <option value="검토중">👀 검토중</option>
+            <option value="접수">📥 접수</option>
+          </select>
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <label style="display:flex; align-items:center; gap:7px; padding:10px 12px; border-radius:10px; border:1px solid var(--line-strong); background:var(--surface-sub); cursor:pointer; margin:0;">
+            <input type="checkbox" id="msug-best-chk" style="width:17px; height:17px; accent-color:#D97706;">
+            <span style="font-size:13px; font-weight:800; color:#92400E;">🏆 이달의 우수 제안 선정</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>인사총무팀 답변 · 조치 내용 *</label>
+        <textarea id="msug-reply" style="min-height:104px;" placeholder="직원 화면에 공개되는 답변을 작성해 주세요 (비공개 건의는 작성자 본인만 PIN으로 확인)"></textarea>
+      </div>
+
+      <!-- Admin After Photo Upload -->
+      <div class="adm-sug-photo-box">
+        <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
+          <img id="msug-rep-photo-pv" class="adm-sug-thumb" style="display:none;" alt="개선 완료 사진" onclick="window.open(this.src,'_blank')">
+          <div style="min-width:0;">
+            <div style="font-size:12.5px; font-weight:800; color:var(--ink);" id="msug-rep-photo-lbl">📷 개선 완료 사진 첨부 (선택 · Before/After 비교)</div>
+            <div style="font-size:11px; color:var(--ink-3);">자동 경량화(약 30KB) · 건의사진 탭에 별도 저장 (앱 로딩 영향 0%)</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <label class="btn btn-soft btn-xs tap" style="cursor:pointer;">
+            <span>사진 첨부</span>
+            <input type="file" id="msug-rep-photo-inp" accept="image/*" style="display:none;" onchange="onAdmSugReplyPhotoPick_(event)">
+          </label>
+          <button type="button" class="btn btn-ghost btn-xs tap" id="msug-rep-photo-clr" style="display:none;" onclick="clearAdmSugReplyPhoto_()">삭제</button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary tap tap-light" style="flex:1.5;" id="btn-save-sug" onclick="saveSuggestionReply()">답변 · 사진 저장</button>
+        <button type="button" class="btn btn-amber-soft tap" style="flex:1;" onclick="promoteSugToNoticeFromModal_()">📢 공지사항으로 자랑하기</button>
+      </div>
     </div>
   </div>
 </div>
@@ -18020,7 +18095,344 @@ function printAdminCertDoc(id) {
       <div style="display:inline-flex;align-items:center;gap:14px;margin-top:14px;"><span style="font-size:20px;font-weight:800;letter-spacing:3px;">주식회사 태림에프웰</span><span style="width:58px;height:58px;border:2.5px solid #DC2626;border-radius:8px;color:#DC2626;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;line-height:1.15;">태림에프웰<br>대표이사<br>직인</span></div>
     </div>
   `;
-  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(r.leaveType||'재직증명서')}_${esc(emp[1])}</title><style>@page{size:A4 portrait;margin:16mm 15mm;}*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Malgun Gothic',sans-serif;background:#F1F5F9;padding:24px;}.no-print{max-width:780px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;background:#0F172A;color:#fff;padding:12px 18px;border-radius:12px;}.no-print button{border:none;padding:8px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;margin-left:8px;}.sheet{max-width:780px;min-height:1020px;margin:0 auto;background:#fff;padding:42px 44px;box-shadow:0 10px 30px rgba(0,0,0,0.08);display:flex;flex-direction:column;}@media print{body{background:#fff;padding:0;}.no-print{display:none!important;}.sheet{box-shadow:none;padding:0;min-height:260mm;}}</style></head><body><div class="no-print"><span style="font-size:13.5px;font-weight:700;">📄 ${esc(r.leaveType||'재직증명서')} 미리보기 (${r.adminOk?'발급승인 완료':'승인 대기'})</span><div><button style="background:#0168B7;color:#fff;" onclick="window.print()">🖨️ PDF 저장 / 인쇄</button><button style="background:#334155;color:#fff;" onclick="window.close()">닫기</button></div></div><div class="sheet">${body}</div></body></html>`;
+  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(r.leaveType||'재직증명서')}_${esc(emp[1])}</title><style>@page{size:A4 portrait;margin:16mm 15mm;}*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Malgun Gothic',sans-serif;background:#F1F5F9;padding:24px;}.no-print{max-width:780px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;background:#0F172A;color:#fff;padding:12px 18px;border-radius:12px;}.no-print button{border:none;padding:8px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;margin-left:8px;}.sheet{max-width:780px;min-height:1020px;margin:0 auto;background:#fff;padding:42px 44px;box-shadow:0 10px 30px rgba(0,0,0,0.08);display:flex;flex-direction:column;}@media print{body{background:#fff;padding:0;}.no-print{display:none!important;}.sheet{box-shadow:none;padding:0;min-height:260mm;}}</style></head><body><div class="no-print"><span style="font-size:13.5px;font-weight:700;">📄 ${esc(r.leaveType||'재직증명서')} 미리보기 (${r.adminOk?'발급승인 완료':'승인 대기'})</span><div><button style="background:#0168B7;color:#fff;" onclick="window.print()">🖨️ PDF 저장 / 인쇄</button><button style="background:#334155;color:#fff;" onclick="window.close()">닫기</button></div></div><div class="sheet">${body}</div>
+<script id="taerim-v1013-adm-stage2-js">
+(function() {
+  const _admSugPhotoCache = {};
+  let _admSugFilter = 'ALL';
+  let _admSugReplyPhoto = '';
+
+  function compressAdmPhoto_(file, maxW, quality) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('read fail'));
+      reader.onload = ev => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('img fail'));
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          let q = quality || 0.72;
+          let out = cv.toDataURL('image/jpeg', q);
+          while (out.length > 46000 && q > 0.32) {
+            q -= 0.1;
+            out = cv.toDataURL('image/jpeg', q);
+          }
+          resolve({ dataUrl: out, kb: Math.round((out.length * 0.75) / 1024) });
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  window.setAdmSugFilter_ = function(f, btn) {
+    _admSugFilter = f || 'ALL';
+    document.querySelectorAll('#adm-sug-filters .chip').forEach(c => c.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    window.renderSuggestionsPanel();
+  };
+
+  function getAdmSugStatusBadge_(s) {
+    const st = String(s.status || (s.reply ? '개선완료' : '접수')).trim();
+    if (st === '개선완료' || st === '답변완료') return `<span class="badge b-green">✅ ${esc(st)}</span>`;
+    if (st === '조치중') return `<span class="badge b-blue">🔧 조치중</span>`;
+    if (st === '검토중') return `<span class="badge b-purple">👀 검토중</span>`;
+    return `<span class="badge b-amber">📥 접수</span>`;
+  }
+
+  window.renderSuggestionsPanel = function() {
+    const raw = (app.data.suggestions || []).slice();
+    const waitCnt = raw.filter(s => !s.reply && s.status !== '개선완료' && s.status !== '답변완료').length;
+    const sumBadge = document.getElementById('adm-sug-summary-badge');
+    if (sumBadge) sumBadge.textContent = `전체 ${raw.length}건 · 미답변 ${waitCnt}건`;
+
+    const filtered = raw.filter(s => {
+      const st = String(s.status || (s.reply ? '개선완료' : '접수'));
+      const isSolved = st === '개선완료' || st === '답변완료';
+      if (_admSugFilter === 'WAIT') return !isSolved;
+      if (_admSugFilter === 'HOT') return Number(s.likes || 0) >= 5;
+      if (_admSugFilter === 'PRIVATE') return Boolean(s.isPrivate);
+      if (_admSugFilter === 'BEST') return Boolean(s.isBest);
+      if (_admSugFilter === 'PHOTO') return Boolean(s.hasAskPhoto || s.hasReplyPhoto);
+      if (_admSugFilter === 'SOLVED') return isSolved;
+      return true;
+    });
+
+    // Priority sort: Unresolved high-empathy first, then newest
+    filtered.sort((a, b) => {
+      const aDone = (a.reply || a.status === '개선완료' || a.status === '답변완료') ? 1 : 0;
+      const bDone = (b.reply || b.status === '개선완료' || b.status === '답변완료') ? 1 : 0;
+      if (aDone !== bDone) return aDone - bDone;
+      const lDiff = Number(b.likes || 0) - Number(a.likes || 0);
+      if (lDiff !== 0) return lDiff;
+      return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+    });
+
+    const el = document.getElementById('adm-sug-list');
+    if (!el) return;
+    el.innerHTML = filtered.length ? filtered.map(s => {
+      const safeId = esc(s.id);
+      const likes = Number(s.likes || 0);
+      const hasAskP = Boolean(s.hasAskPhoto || _admSugPhotoCache[s.id + '|ASK']);
+      const hasRepP = Boolean(s.hasReplyPhoto || _admSugPhotoCache[s.id + '|REPLY']);
+      return `
+        <div class="req-row" style="align-items:flex-start; ${s.isBest ? 'border-color:#F59E0B;' : (s.isPrivate ? 'border-left:4px solid #7C3AED;' : '')}">
+          <div class="req-info">
+            <div class="req-meta">
+              ${s.isBest ? '<span class="badge b-best-sug">🏆 우수 제안</span>' : ''}
+              ${likes >= 5 ? '<span class="badge b-hot-sug">🔥 현장 다수 공감</span>' : ''}
+              ${s.isPrivate ? '<span class="badge b-priv-sug">🔒 비공개</span>' : ''}
+              <span class="badge b-gray">${esc(s.category)}</span>
+              ${getAdmSugStatusBadge_(s)}
+              <span class="req-who">${esc(s.title)}</span>
+              <span style="font-size:11.5px; color:var(--primary); font-weight:800;">👍 ${likes}</span>
+              ${hasAskP ? '<span class="badge b-blue">📷 문의사진</span>' : ''}
+              ${hasRepP ? '<span class="badge b-green">✨ 조치사진</span>' : ''}
+              <span style="font-size:11.5px; color:var(--ink-3);">${esc(s.createdAt)}</span>
+            </div>
+            <div class="req-desc" style="white-space:pre-wrap;">${esc(s.content)}</div>
+            <div id="adm-sug-tr-${safeId}" class="adm-sug-tr-out" style="display:none;"></div>
+            ${s.reply ? `<div style="margin-top:8px; padding:10px 12px; border-radius:10px; background:var(--primary-soft); font-size:13px;"><b style="color:var(--primary);">인사총무팀 답변 (${esc(s.replyAt || '')}):</b> ${esc(s.reply)}</div>` : ''}
+          </div>
+          <div class="req-btns">
+            <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="openSugReplyModal('${safeId}')">${s.reply ? '답변·사진 수정' : '답변 작성'}</button>
+            <button type="button" class="btn btn-outline btn-xs tap" onclick="translateSugRowToKo_('${safeId}')">🇰🇷 번역</button>
+            <button type="button" class="btn ${s.isBest ? 'btn-amber-soft' : 'btn-outline'} btn-xs tap" onclick="toggleAdmSugBest_('${safeId}')">${s.isBest ? '🏆 우수 해제' : '🏆 우수 지정'}</button>
+            ${(!s.isPrivate && s.reply) ? `<button type="button" class="btn btn-soft btn-xs tap" onclick="promoteSugToNotice_('${safeId}')">📢 공지 자랑</button>` : ''}
+          </div>
+        </div>`;
+    }).join('') : '<div style="text-align:center; padding:28px; color:var(--ink-3);">해당 조건의 익명 건의가 없습니다.</div>';
+  };
+
+  window.openSugReplyModal = function(id) {
+    const s = (app.data.suggestions || []).find(x => x.id === id);
+    if (!s) return;
+    _admSugReplyPhoto = '';
+    document.getElementById('msug-id').value = s.id;
+    document.getElementById('msug-orig').textContent = `[${s.category}] ${s.title}\n\n${s.content}`;
+    const privTag = document.getElementById('msug-priv-tag');
+    if (privTag) privTag.style.display = s.isPrivate ? '' : 'none';
+    const curSt = String(s.status || (s.reply ? '개선완료' : '개선완료')).replace('답변완료', '개선완료');
+    document.getElementById('msug-status').value = ['개선완료', '조치중', '검토중', '접수'].includes(curSt) ? curSt : '개선완료';
+    document.getElementById('msug-reply').value = s.reply || '';
+    const bestChk = document.getElementById('msug-best-chk');
+    if (bestChk) bestChk.checked = Boolean(s.isBest);
+
+    // Reset translate & photo areas
+    const trOut = document.getElementById('msug-tr-out');
+    if (trOut) { trOut.style.display = 'none'; trOut.textContent = ''; }
+    const askWrap = document.getElementById('msug-ask-photo-wrap');
+    if (askWrap) { askWrap.style.display = 'none'; askWrap.innerHTML = ''; }
+    const askBtn = document.getElementById('msug-ask-photo-btn');
+    if (askBtn) askBtn.style.display = (s.hasAskPhoto || _admSugPhotoCache[s.id + '|ASK']) ? '' : 'none';
+
+    clearAdmSugReplyPhoto_();
+    if (s.hasReplyPhoto || _admSugPhotoCache[s.id + '|REPLY']) {
+      loadAdmSugPhoto_('REPLY');
+    }
+    openModal('modal-sug-reply');
+    if (s.hasAskPhoto || _admSugPhotoCache[s.id + '|ASK']) {
+      loadAdmSugPhoto_('ASK');
+    }
+  };
+
+  window.loadAdmSugPhoto_ = async function(kind) {
+    const id = document.getElementById('msug-id')?.value;
+    if (!id) return;
+    const key = id + '|' + kind;
+    let photo = _admSugPhotoCache[key] || '';
+    if (!photo && app.apiUrl) {
+      try {
+        const sep = app.apiUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${app.apiUrl}${sep}action=GET_SUG_PHOTO&id=${encodeURIComponent(id)}&kind=${kind}`, { cache: 'no-store' });
+        const j = await res.json();
+        if (j && j.ok && j.photo) { photo = j.photo; _admSugPhotoCache[key] = photo; }
+      } catch (e) {}
+    }
+    if (!photo) return;
+    if (kind === 'ASK') {
+      const wrap = document.getElementById('msug-ask-photo-wrap');
+      if (wrap) {
+        wrap.style.display = '';
+        wrap.innerHTML = `<div style="font-size:11px;font-weight:800;color:var(--primary);margin-bottom:4px;">📷 직원이 첨부한 현장 사진 (Before)</div><img src="${photo}" style="max-width:100%;max-height:240px;border-radius:10px;border:1px solid var(--line);cursor:pointer;" onclick="window.open(this.src,'_blank')">`;
+      }
+      const btn = document.getElementById('msug-ask-photo-btn');
+      if (btn) btn.style.display = 'none';
+    } else if (kind === 'REPLY') {
+      const pv = document.getElementById('msug-rep-photo-pv');
+      if (pv) { pv.src = photo; pv.style.display = 'block'; }
+      const lbl = document.getElementById('msug-rep-photo-lbl');
+      if (lbl) lbl.textContent = '✨ 등록된 개선 완료 사진 (새 사진 선택 시 교체)';
+    }
+  };
+
+  window.onAdmSugReplyPhotoPick_ = async function(ev) {
+    const file = ev.target && ev.target.files && ev.target.files[0];
+    if (!file) return;
+    try {
+      const res = await compressAdmPhoto_(file, 750, 0.72);
+      _admSugReplyPhoto = res.dataUrl;
+      const pv = document.getElementById('msug-rep-photo-pv');
+      if (pv) { pv.src = res.dataUrl; pv.style.display = 'block'; }
+      const lbl = document.getElementById('msug-rep-photo-lbl');
+      if (lbl) lbl.textContent = `✨ 개선 완료 사진 준비됨 (${res.kb}KB)`;
+      const clr = document.getElementById('msug-rep-photo-clr');
+      if (clr) clr.style.display = '';
+    } catch (e) {
+      showToast('사진을 처리하지 못했습니다.');
+    }
+  };
+
+  window.clearAdmSugReplyPhoto_ = function() {
+    _admSugReplyPhoto = '';
+    const inp = document.getElementById('msug-rep-photo-inp');
+    if (inp) inp.value = '';
+    const pv = document.getElementById('msug-rep-photo-pv');
+    if (pv) { pv.src = ''; pv.style.display = 'none'; }
+    const lbl = document.getElementById('msug-rep-photo-lbl');
+    if (lbl) lbl.textContent = '📷 개선 완료 사진 첨부 (선택 · Before/After 비교)';
+    const clr = document.getElementById('msug-rep-photo-clr');
+    if (clr) clr.style.display = 'none';
+  };
+
+  window.saveSuggestionReply = function() {
+    const id = document.getElementById('msug-id').value;
+    const reply = document.getElementById('msug-reply').value.trim();
+    const status = document.getElementById('msug-status').value;
+    const isBest = Boolean(document.getElementById('msug-best-chk')?.checked);
+    if (!reply) { showToast('답변 내용을 입력해 주세요.'); return; }
+    if (!lockAdmSubmit('saveSug', 'btn-save-sug')) return;
+    const s = (app.data.suggestions || []).find(x => x.id === id);
+    if (!s) return;
+    const at = nowStr();
+    s.reply = reply;
+    s.status = status;
+    s.replyAt = at;
+    s.isBest = isBest;
+    if (_admSugReplyPhoto) {
+      s.hasReplyPhoto = true;
+      _admSugPhotoCache[id + '|REPLY'] = _admSugReplyPhoto;
+    }
+    postToServer({
+      action: 'REPLY_SUGGESTION',
+      id,
+      reply,
+      status,
+      replyAt: at,
+      isBest,
+      replyPhoto: _admSugReplyPhoto || ''
+    });
+    closeModal('modal-sug-reply');
+    renderAdminConsole();
+    showToast(_admSugReplyPhoto ? '답변과 개선 완료 사진이 저장되었습니다.' : '답변이 저장되었습니다.');
+  };
+
+  window.toggleAdmSugBest_ = function(id) {
+    const s = (app.data.suggestions || []).find(x => x.id === id);
+    if (!s) return;
+    s.isBest = !Boolean(s.isBest);
+    postToServer({ action: 'TOGGLE_SUG_BEST', id, isBest: s.isBest });
+    window.renderSuggestionsPanel();
+    showToast(s.isBest ? '🏆 이달의 우수 제안으로 선정되었습니다.' : '우수 제안 지정을 해제했습니다.');
+  };
+
+  async function googleTranslateToKo_(rawText) {
+    const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ko&dt=t&q=' + encodeURIComponent(rawText);
+    const res = await fetch(url);
+    const data = await res.json();
+    if (Array.isArray(data) && Array.isArray(data[0])) {
+      return data[0].map(x => x[0] || '').join('');
+    }
+    return '';
+  }
+
+  window.translateSugOrigToKo_ = async function() {
+    const txt = (document.getElementById('msug-orig')?.textContent || '').trim();
+    const out = document.getElementById('msug-tr-out');
+    if (!txt || !out) return;
+    out.style.display = '';
+    out.textContent = '🌐 한국어로 번역 중...';
+    try {
+      const tr = await googleTranslateToKo_(txt);
+      out.textContent = tr ? `🇰🇷 한국어 번역:\n${tr}` : '번역 결과를 가져오지 못했습니다.';
+    } catch (e) {
+      out.textContent = '번역 서버 연결에 실패했습니다.';
+    }
+  };
+
+  window.translateSugRowToKo_ = async function(id) {
+    const s = (app.data.suggestions || []).find(x => x.id === id);
+    const box = document.getElementById('adm-sug-tr-' + id);
+    if (!s || !box) return;
+    box.style.display = '';
+    box.textContent = '🌐 한국어 번역 중...';
+    try {
+      const tr = await googleTranslateToKo_(`${s.title}\n${s.content}`);
+      box.textContent = tr ? `🇰🇷 한국어 번역:\n${tr}` : '번역 결과를 가져오지 못했습니다.';
+    } catch (e) {
+      box.textContent = '번역 서버 연결에 실패했습니다.';
+    }
+  };
+
+  window.promoteSugToNotice_ = function(id) {
+    const s = (app.data.suggestions || []).find(x => x.id === id);
+    if (!s) return;
+    if (s.isPrivate) { showToast('비공개 고충은 공지사항으로 공개할 수 없습니다.'); return; }
+    openNoticeModal(null);
+    document.getElementById('mn-cat').value = '안내';
+    document.getElementById('mn-title').value = `[현장 개선 완료] ${s.title}`;
+    document.getElementById('mn-content').value =
+      `익명 건의함을 통해 접수된 현장 의견을 반영해 개선을 완료했습니다.\n\n` +
+      `■ 접수 내용: ${s.content}\n` +
+      `■ 개선 조치: ${s.reply || '(조치 내용 입력)'}\n\n` +
+      `앞으로도 현장의 작은 불편도 익명 건의함으로 편하게 알려주세요!`;
+    showToast('공지사항 초안을 채워두었습니다. 확인 후 저장해 주세요.');
+  };
+
+  window.promoteSugToNoticeFromModal_ = function() {
+    const id = document.getElementById('msug-id')?.value;
+    if (!id) return;
+    const s = (app.data.suggestions || []).find(x => x.id === id);
+    if (!s) return;
+    if (s.isPrivate) { showToast('비공개 건의는 공지사항으로 옮길 수 없습니다.'); return; }
+    const draftReply = document.getElementById('msug-reply')?.value.trim();
+    if (draftReply && !s.reply) s.reply = draftReply;
+    closeModal('modal-sug-reply');
+    window.promoteSugToNotice_(id);
+  };
+
+  // ==================== ADMIN MEAL 3-WAY REACTION TALLY (#2) ====================
+  const _origRenderMealsPanel = window.renderMealsPanel;
+  if (typeof _origRenderMealsPanel === 'function') {
+    window.renderMealsPanel = function() {
+      _origRenderMealsPanel();
+      const tbody = document.getElementById('meal-adm-tbody');
+      if (!tbody) return;
+      const reacts = (app.data.mealMeta && app.data.mealMeta.reacts) ? app.data.mealMeta.reacts : {};
+      tbody.querySelectorAll('tr').forEach(tr => {
+        const dtCell = tr.querySelector('td:first-child b');
+        const likeCell = tr.querySelector('td:nth-child(5)');
+        if (!dtCell || !likeCell) return;
+        const dt = dtCell.textContent.trim();
+        const goodCnt = Array.isArray(app.data.mealLikes && app.data.mealLikes[dt]) ? app.data.mealLikes[dt].length : 0;
+        const rec = reacts[dt] || {};
+        const okCnt = Array.isArray(rec.ok) ? rec.ok.length : 0;
+        const spCnt = Array.isArray(rec.spicy) ? rec.spicy.length : 0;
+        likeCell.innerHTML = `<div class="adm-mreact-pills"><span class="adm-mreact-pill">👍 ${goodCnt}</span><span class="adm-mreact-pill">😐 ${okCnt}</span><span class="adm-mreact-pill" style="${spCnt > 0 ? 'background:#FEF2F2;color:#B91C1C;border-color:#FECACA;' : ''}">🌶️ ${spCnt}</span></div>`;
+      });
+    };
+  }
+})();
+</script>
+
+</body></html>`;
   const w = window.open('', '_blank', 'width=840,height=960');
   if (!w) { showToast('팝업이 차단되어 있습니다.'); return; }
   w.document.open(); w.document.write(html); w.document.close();
@@ -34510,4 +34922,4 @@ function copyAttFixExcelPart_(part) {
   [900, 2800].forEach(ms => setTimeout(bootAccessHookAdm_, ms));
 })();
 </script>
-<!-- taerim-hr-export-v10.12.0-stage1-52h-solution-briefing -->
+<!-- taerim-hr-export-v10.13.0-stage2-admin -->
