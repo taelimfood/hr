@@ -4921,6 +4921,46 @@
   .sb-item[data-panel="panel-meals"], .sb-item[data-panel="panel-meal30"] { --g-c1: rgba(249,115,22,0.58); --g-c2: rgba(245,158,11,0.46); --g-glow: rgba(234,88,12,0.44); }
   .sb-item[data-panel="panel-trainings"] { --g-c1: rgba(16,185,129,0.56); --g-c2: rgba(52,211,153,0.44); --g-glow: rgba(10,135,84,0.44); }
   .sb-item[data-panel="panel-labs"] { --g-c1: rgba(139,92,246,0.56); --g-c2: rgba(56,189,248,0.44); --g-glow: rgba(124,58,237,0.44); }
+  .sb-item[data-panel="panel-access"] { --g-c1: rgba(14,165,233,0.58); --g-c2: rgba(16,185,129,0.48); --g-glow: rgba(2,132,199,0.46); }
+
+  /* ==================== v10.11 ACCESS ANALYTICS PANEL ==================== */
+  .acc-kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin-bottom:14px; }
+  .acc-kpi { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:15px 16px; box-shadow:var(--shadow-sm); position:relative; overflow:hidden; }
+  .acc-kpi::before { content:''; position:absolute; top:0; left:0; right:0; height:3.5px; background:var(--acc-c, var(--primary)); }
+  .acc-kpi-lbl { font-size:12px; font-weight:800; color:var(--ink-2); display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px; }
+  .acc-kpi-val { font-size:26px; font-weight:900; color:var(--ink); letter-spacing:-0.02em; line-height:1.15; }
+  .acc-kpi-sub { font-size:12px; color:var(--ink-3); margin-top:6px; line-height:1.45; }
+  .acc-chart-wrap { overflow-x:auto; padding-bottom:6px; }
+  .acc-bars { display:flex; align-items:flex-end; gap:6px; min-height:190px; padding:18px 8px 6px; border-bottom:1px solid var(--line); }
+  .acc-bar-col { flex:1 0 28px; max-width:44px; display:flex; flex-direction:column; align-items:center; cursor:pointer; padding:4px 2px; border-radius:10px; transition:background 0.15s; }
+  .acc-bar-col:hover { background:var(--primary-soft); }
+  .acc-bar-col.selected { background:var(--primary-soft); outline:2px solid var(--primary); }
+  .acc-bar-num { font-size:11px; font-weight:900; color:var(--primary); margin-bottom:4px; min-height:14px; }
+  .acc-bar-track { width:100%; max-width:22px; height:128px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:2px; }
+  .acc-bar-fill { width:100%; border-radius:6px 6px 2px 2px; background:linear-gradient(180deg, #0284C7 0%, #0168B7 100%); transition:height 0.25s ease; min-height:2px; }
+  .acc-bar-col.is-today .acc-bar-fill { background:linear-gradient(180deg, #10B981 0%, #059669 100%); }
+  .acc-bar-col.is-wknd .acc-bar-fill { background:linear-gradient(180deg, #94A3B8 0%, #64748B 100%); }
+  .acc-bar-guest { width:72%; border-radius:4px 4px 1px 1px; background:rgba(148,163,184,0.45); }
+  .acc-bar-dt { font-size:10.5px; font-weight:700; color:var(--ink-2); margin-top:6px; white-space:nowrap; }
+  .acc-bar-col.is-wknd .acc-bar-dt { color:#DC2626; }
+  .acc-bar-col.is-sat .acc-bar-dt { color:#2563EB; }
+  .acc-seg-bar { display:flex; height:16px; border-radius:999px; overflow:hidden; background:var(--surface-sub); border:1px solid var(--line); }
+  .acc-seg-bar > div { height:100%; transition:width 0.3s ease; }
+  .acc-subtabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .acc-subtab { padding:8px 14px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); font-size:13px; font-weight:800; cursor:pointer; transition:all 0.15s; }
+  .acc-subtab.active { background:var(--primary); color:#fff; border-color:var(--primary); box-shadow:0 4px 12px rgba(1,104,183,0.22); }
+  .acc-pbar { height:8px; border-radius:999px; background:var(--surface-sub); overflow:hidden; border:1px solid var(--line); min-width:80px; }
+  .acc-pbar > span { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg, #0168B7, #0EA5E9); }
+  .acc-leader-chip { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:10px; border:1px solid var(--line); background:var(--surface-sub); font-size:12px; font-weight:700; }
+  .acc-leader-chip.ok { background:var(--green-soft); border-color:#A7F3D0; color:var(--green); }
+  .acc-leader-chip.miss { background:var(--red-soft); border-color:#FECACA; color:var(--red); }
+  body.dark-mode .acc-kpi { background:#111C30; border-color:#23324D; }
+  body.dark-mode .acc-bar-col:hover, body.dark-mode .acc-bar-col.selected { background:rgba(56,189,248,0.14); }
+  body.dark-mode .acc-subtab { background:#111C30; border-color:#23324D; color:#CBD5E1; }
+  body.dark-mode .acc-subtab.active { background:#0284C7; color:#fff; border-color:#0284C7; }
+  @media (max-width: 1024px) { .acc-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .acc-kpi-grid { grid-template-columns:1fr; } }
+
 
   .sb-item::before {
     content: '';
@@ -7765,6 +7805,10 @@
       </button>
 
       <div class="sb-group-lbl">시스템</div>
+      <button type="button" class="sb-item" data-panel="panel-access" onclick="openPanel('panel-access', this)">
+        <i data-lucide="bar-chart-3"></i><span>이용 통계 · 접속현황</span>
+        <span class="sb-badge" id="sb-access-badge" style="display:none; background:#0284C7;">0</span>
+      </button>
       <button type="button" class="sb-item" data-panel="panel-settings" onclick="openPanel('panel-settings', this)">
         <i data-lucide="settings"></i><span>시스템 설정</span>
       </button>
@@ -9180,6 +9224,105 @@
             </div>
           </div>
           <div id="labs-cms-body"></div>
+        </div>
+      </section>
+
+      <!-- ==================== v10.11: ACCESS ANALYTICS PANEL ==================== -->
+      <section id="panel-access" class="panel">
+        <div class="card" style="margin-bottom:14px; border:1.5px solid #BAE6FD; background:linear-gradient(135deg, rgba(240,249,255,0.92) 0%, var(--surface) 100%);">
+          <div class="card-head" style="margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+            <div class="card-title">
+              <i data-lucide="bar-chart-3" style="color:#0284C7;"></i>
+              <span>전 직원 포털 이용 통계 · 일자별 접속 현황</span>
+              <span class="badge b-blue" id="acc-sync-badge">실시간 시트 연동</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-soft btn-sm tap" onclick="loadAccessLogsV1011_(true)">
+                <i data-lucide="refresh-cw"></i><span>로그 새로고침</span>
+              </button>
+              <button type="button" class="btn btn-green btn-sm tap tap-light" onclick="exportAccessStatsExcelV1011_()">
+                <i data-lucide="file-spreadsheet"></i><span>편집용 엑셀(.xlsx) 받기</span>
+              </button>
+              <button type="button" class="btn btn-navy btn-sm tap tap-light" onclick="printAccessReportV1011_()">
+                <i data-lucide="printer"></i><span>임원 보고서(A4) 출력</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 기간 / 필터 컨트롤 바 -->
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <div style="display:flex; gap:4px; flex-wrap:wrap;" id="acc-preset-btns">
+              <button type="button" class="btn btn-xs tap acc-preset" data-preset="TODAY" onclick="setAccessPresetV1011_('TODAY')">오늘</button>
+              <button type="button" class="btn btn-xs tap acc-preset" data-preset="7D" onclick="setAccessPresetV1011_('7D')">최근 7일</button>
+              <button type="button" class="btn btn-xs tap acc-preset" data-preset="30D" onclick="setAccessPresetV1011_('30D')">최근 30일</button>
+              <button type="button" class="btn btn-xs tap acc-preset active" data-preset="MONTH" onclick="setAccessPresetV1011_('MONTH')">월별 보기</button>
+              <button type="button" class="btn btn-xs tap acc-preset" data-preset="ALL" onclick="setAccessPresetV1011_('ALL')">전체 누적</button>
+            </div>
+            <select id="acc-ym-sel" onchange="onAccessYmChangeV1011_()" style="width:128px; padding:7px 10px; font-size:13px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-weight:700;"></select>
+            <div style="display:flex; align-items:center; gap:5px; font-size:12.5px; color:var(--ink-2);">
+              <input type="date" id="acc-start-dt" onchange="onAccessRangeChangeV1011_()" style="padding:6px 8px; font-size:12.5px; border-radius:9px; border:1px solid var(--line); background:var(--surface); color:var(--ink);">
+              <span>~</span>
+              <input type="date" id="acc-end-dt" onchange="onAccessRangeChangeV1011_()" style="padding:6px 8px; font-size:12.5px; border-radius:9px; border:1px solid var(--line); background:var(--surface); color:var(--ink);">
+            </div>
+            <select id="acc-dept-sel" onchange="renderAccessStatsPanel_()" style="width:130px; padding:7px 10px; font-size:13px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink);">
+              <option value="ALL">전체 부서</option>
+            </select>
+            <select id="acc-type-sel" onchange="renderAccessStatsPanel_()" style="width:116px; padding:7px 10px; font-size:13px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink);">
+              <option value="ALL">전체 직군</option>
+              <option value="현장직">현장직(일반)</option>
+              <option value="촉탁직">촉탁직</option>
+              <option value="관리직">관리직</option>
+            </select>
+            <select id="acc-role-sel" onchange="renderAccessStatsPanel_()" style="width:116px; padding:7px 10px; font-size:13px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink);">
+              <option value="ALL">전체 권한</option>
+              <option value="사원">일반 사원</option>
+              <option value="반장">부서 반장</option>
+              <option value="현장관리자">현장관리자</option>
+              <option value="관리자">관리자(총무)</option>
+            </select>
+          </div>
+          <div id="acc-status-banner" style="margin-top:10px; font-size:12px; color:var(--ink-2);"></div>
+        </div>
+
+        <!-- 핵심 KPI 카드 4종 -->
+        <div class="acc-kpi-grid" id="acc-kpis"></div>
+
+        <!-- 접속 빈도(충성도) 분포 카드 -->
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-head" style="margin-bottom:10px;">
+            <div class="card-title"><i data-lucide="activity" style="color:#6344C6;"></i><span>이용 빈도별 정착 분포 (선택 기간 기준)</span></div>
+            <span style="font-size:12px; color:var(--ink-3);" id="acc-freq-caption"></span>
+          </div>
+          <div id="acc-freq-body"></div>
+        </div>
+
+        <!-- 일자별 접속 추이 막대그래프 + 날짜 클릭 상세 명단 -->
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-head" style="margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+            <div class="card-title">
+              <i data-lucide="calendar-check-2" style="color:#0168B7;"></i>
+              <span>일자별 접속 추이 (막대를 클릭하면 그날 접속자 명단이 바로 열립니다)</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; font-size:11.5px; color:var(--ink-3);">
+              <span><b style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#0168B7;vertical-align:middle;margin-right:4px;"></b>로그인 직원</span>
+              <span><b style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#10B981;vertical-align:middle;margin-right:4px;"></b>오늘</span>
+              <span><b style="display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(148,163,184,0.55);vertical-align:middle;margin-right:4px;"></b>비로그인 기기</span>
+            </div>
+          </div>
+          <div class="acc-chart-wrap" id="acc-daily-chart"></div>
+          <div id="acc-day-detail" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- 상세 분석 5개 서브탭 -->
+        <div class="card">
+          <div class="acc-subtabs" id="acc-subtabs">
+            <button type="button" class="acc-subtab active" data-tab="DEPT" onclick="setAccessTabV1011_('DEPT')">🏭 부서별 현황</button>
+            <button type="button" class="acc-subtab" data-tab="GROUP" onclick="setAccessTabV1011_('GROUP')">👥 직군 · 권한 · 반장별</button>
+            <button type="button" class="acc-subtab" data-tab="DAILY" onclick="setAccessTabV1011_('DAILY')">📅 일자별 전체 표</button>
+            <button type="button" class="acc-subtab" data-tab="EMP" onclick="setAccessTabV1011_('EMP')">📋 직원별 상세</button>
+            <button type="button" class="acc-subtab" data-tab="INACTIVE" onclick="setAccessTabV1011_('INACTIVE')">🚨 미접속자 관리</button>
+          </div>
+          <div id="acc-tab-body"></div>
         </div>
       </section>
 
@@ -14001,6 +14144,7 @@ const PANEL_TITLES = {
   'panel-trainings': '안전 · 위생 교육',
   'panel-meals': '식단표 관리',
   'panel-meal30': '식사 30분 관리',
+  'panel-access': '이용 통계 · 접속현황',
   'panel-settings': '시스템 설정',
   'panel-labs': '확장 기능 (베타)'
 };
@@ -14171,6 +14315,7 @@ function renderAdminConsole() {
   else if (p === 'panel-meals') renderMealsPanel();
   else if (p === 'panel-meal30') renderMeal30Panel();
   else if (p === 'panel-labs') renderLabsPanel();
+  else if (p === 'panel-access') renderAccessStatsPanel_();
   else if (p === 'panel-settings') renderSettingsPanel();
   if (window.lucide) lucide.createIcons();
 }
@@ -31588,6 +31733,7 @@ function copyAttFixExcelPart_(part) {
     { ic: '📢', title: '공지사항 관리', sub: '스플래시 공지 및 전사 공지 등록', run: () => openPanel('panel-notices') },
     { ic: '🗓️', title: '2027년 회계연도 안전 전환 마법사', sub: '2026 스냅샷 · 촉탁직 보호 · 2027 전환', run: () => openYearRolloverModal_() },
     { ic: '📝', title: '2027년 정식 오픈 체크리스트', sub: '1/1~1/11 날짜별 실행 체크리스트', run: () => scrollToLaunchChecklist2027_() },
+    { ic: '📊', title: '이용 통계 · 접속현황', sub: '일자별 접속·직군/반장별 현황·엑셀(.xlsx)·A4 보고서', run: () => openPanel('panel-access') },
     { ic: '⚙️', title: '시스템 설정', sub: '반장·현장관리자·이메일알림·공휴일 설정', run: () => openPanel('panel-settings') },
     { ic: '🧪', title: '확장 기능 (베타) 노출 제어', sub: '복지 라운지 노출 ON/OFF 및 확장 모듈', run: () => openPanel('panel-labs') }
   ];
@@ -32238,3 +32384,1220 @@ function copyAttFixExcelPart_(part) {
 </script>
 
 <!-- taerim-hr-export-v10.10-chars-smart-rotation -->
+
+<script>
+/* ==================== v10.11: 일자별 접속 통계 대시보드 + 관리자/반장 자동 로그 + 5시트 엑셀(.xlsx) ==================== */
+(function() {
+  const KEY_ADM_VLOG = 'taerim_hr_adm_vlog_v11';
+  const KEY_ACC_CACHE = 'taerim_hr_access_logs_cache_v11';
+
+  const LANG_LABELS = {
+    ko: '한국어', vi: '베트남어', th: '태국어', my: '미얀마어',
+    ne: '네팔어', km: '캄보디아어', zh: '중국어', en: '영어', id: '인도네시아어', uz: '우즈벡어'
+  };
+
+  const _accState = {
+    logs: [],        // [date, firstTime, lastTime, name, dept, empType, role, lang, device, page, visits, event]
+    loaded: false,
+    loading: false,
+    error: '',
+    lastFetchedAt: '',
+    preset: 'MONTH', // TODAY | 7D | 30D | MONTH | ALL | CUSTOM
+    ym: '',
+    startDate: '',
+    endDate: '',
+    selectedDate: '',
+    tab: 'DEPT',     // DEPT | GROUP | DAILY | EMP | INACTIVE
+    empSearch: '',
+    empSort: 'DAYS_DESC',
+    inactiveMode: 'NEVER' // NEVER (누적 0회) | PERIOD (선택기간 미접속)
+  };
+
+  function getKstToday_() {
+    try {
+      const now = new Date();
+      const kst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+      return `${kst.getFullYear()}-${String(kst.getMonth() + 1).padStart(2, '0')}-${String(kst.getDate()).padStart(2, '0')}`;
+    } catch (e) {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  function shiftIsoDate_(iso, deltaDays) {
+    const p = String(iso || getKstToday_()).split('-').map(Number);
+    const d = new Date(p[0], (p[1] || 1) - 1, (p[2] || 1) + deltaDays);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function getMonthBounds_(ym) {
+    const p = String(ym || getKstToday_().slice(0, 7)).split('-').map(Number);
+    const y = p[0] || 2027, m = p[1] || 1;
+    const lastDay = new Date(y, m, 0).getDate();
+    return {
+      start: `${y}-${String(m).padStart(2, '0')}-01`,
+      end: `${y}-${String(m).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`
+    };
+  }
+
+  function getDowKo_(iso) {
+    const p = String(iso || '').split('-').map(Number);
+    if (p.length !== 3) return '';
+    return ['일','월','화','수','목','금','토'][new Date(p[0], p[1] - 1, p[2]).getDay()] || '';
+  }
+
+  function getAdmDevice_() {
+    try {
+      const isPwa = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      if (isPwa) return '앱(PWA)';
+      if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')) return '모바일';
+      return 'PC';
+    } catch (e) { return 'PC'; }
+  }
+
+  function classifyEmpType_(emp) {
+    if (!emp) return '현장직';
+    const raw = String(emp[4] || '').trim();
+    const pos = String(emp[3] || '').trim();
+    if (raw === '관리직') return '관리직';
+    if (raw.includes('촉탁') || pos.includes('촉탁')) return '촉탁직';
+    return '현장직';
+  }
+
+  function classifyEmpRole_(empName) {
+    const nm = String(empName || '').trim();
+    if (!nm) return '사원';
+    if (nm.includes('인사총무팀') || nm.includes('총괄관리자') || nm.includes('관리자')) return '관리자';
+    try {
+      if (typeof isSiteManagerName_ === 'function' && isSiteManagerName_(nm)) return '현장관리자';
+      const dlMap = (app.data && app.data.config && app.data.config.deptLeaders) || {};
+      const isLeader = Object.keys(dlMap).some(d => {
+        const v = dlMap[d];
+        const arr = Array.isArray(v) ? v : String(v || '').split(',').map(s => s.trim());
+        return arr.includes(nm);
+      });
+      if (isLeader) return '반장';
+    } catch (e) {}
+    return '사원';
+  }
+
+  function getActiveEmployees_() {
+    const all = (app.data && (app.data.allEmployees || app.data.employees)) || [];
+    return all.filter(e => e && e[1] && String(e[8] || '재직').trim() !== '퇴사');
+  }
+
+  // ---------- 1) Silent visit logging for Admin / Leader console ----------
+  window.logAdminVisitV1011_ = function(eventLabel, forceSend) {
+    try {
+      if (!window.app || !app.apiUrl || !app.role) return;
+      const today = getKstToday_();
+      let name = '인사총무팀(관리자)', dept = '인사총무팀', empType = '관리직', role = '관리자', page = '관리자콘솔';
+      if (app.role === 'leader') {
+        const lnm = String(app.leaderName || '').trim();
+        const ldp = String(app.leaderDept || '').trim();
+        const isHr = !lnm || lnm.includes('인사총무팀') || lnm.includes('총괄관리자');
+        name = isHr ? '인사총무팀(관리자)' : lnm;
+        dept = ldp || '인사총무팀';
+        const emp = (app.data.allEmployees || app.data.employees || []).find(e => e[1] === name);
+        empType = isHr ? '관리직' : classifyEmpType_(emp);
+        role = isHr ? '관리자' : classifyEmpRole_(name);
+        if (role === '사원') role = '반장';
+        page = '반장모드';
+      }
+      const ev = String(eventLabel || (app.role === 'admin' ? '관리자접속' : '반장접속')).trim();
+      const dedupKey = `${name}|${page}|${ev}`;
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(KEY_ADM_VLOG) || 'null'); } catch (e) {}
+      const keys = (saved && saved.date === today && Array.isArray(saved.keys)) ? saved.keys : [];
+      if (!forceSend && keys.includes(dedupKey)) return;
+      if (!keys.includes(dedupKey)) {
+        keys.push(dedupKey);
+        try { localStorage.setItem(KEY_ADM_VLOG, JSON.stringify({ date: today, keys: keys.slice(-30) })); } catch (e) {}
+      }
+      fetch(app.apiUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'LOG_VISIT',
+          visit: { name, dept, empType, role, lang: 'ko', device: getAdmDevice_(), page, event: ev }
+        })
+      }).catch(() => {});
+    } catch (e) {}
+  };
+
+  if (typeof window.loginAsAdmin === 'function') {
+    const _origAdmLogin = window.loginAsAdmin;
+    window.loginAsAdmin = function() {
+      const r = _origAdmLogin.apply(this, arguments);
+      if (app.role === 'admin') setTimeout(() => window.logAdminVisitV1011_('관리자접속', true), 250);
+      return r;
+    };
+  }
+  if (typeof window.loginAsLeader === 'function') {
+    const _origLdLogin = window.loginAsLeader;
+    window.loginAsLeader = function() {
+      const r = _origLdLogin.apply(this, arguments);
+      if (app.role === 'leader') setTimeout(() => window.logAdminVisitV1011_('반장접속', true), 250);
+      return r;
+    };
+  }
+  if (typeof window.restoreAdminSession_ === 'function') {
+    const _origRest = window.restoreAdminSession_;
+    window.restoreAdminSession_ = function() {
+      const r = _origRest.apply(this, arguments);
+      if (app.role) setTimeout(() => window.logAdminVisitV1011_(app.role === 'admin' ? '관리자접속' : '반장접속', false), 500);
+      return r;
+    };
+  }
+  if (typeof window.postToServer === 'function') {
+    const _origAdmPost = window.postToServer;
+    window.postToServer = function(payload) {
+      const r = _origAdmPost.apply(this, arguments);
+      try {
+        const act = payload && payload.action;
+        if (act === 'APPROVE_LEADER' || act === 'APPROVE_ATT_FIX_LEADER') {
+          setTimeout(() => window.logAdminVisitV1011_('반장확인결재', false), 600);
+        } else if (act === 'APPROVE_ADMIN' || act === 'APPROVE_ATT_FIX_ADMIN') {
+          setTimeout(() => window.logAdminVisitV1011_('총무최종승인', false), 600);
+        }
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  // ---------- 2) Fetch Access Logs from Google Apps Script ----------
+  function hydrateAccCache_() {
+    if (_accState.logs.length) return;
+    try {
+      const c = JSON.parse(localStorage.getItem(KEY_ACC_CACHE) || 'null');
+      if (c && Array.isArray(c.logs)) {
+        _accState.logs = c.logs;
+        _accState.lastFetchedAt = c.at || '';
+      }
+    } catch (e) {}
+  }
+
+  window.loadAccessLogsV1011_ = async function(notify) {
+    hydrateAccCache_();
+    if (!app.apiUrl) {
+      _accState.loaded = true;
+      _accState.error = '구글 시트 URL이 연결되어 있지 않습니다. [시스템 설정]에서 연결해 주세요.';
+      renderAccessStatsPanel_();
+      return;
+    }
+    if (_accState.loading) return;
+    _accState.loading = true;
+    _accState.error = '';
+    const bdg = document.getElementById('acc-sync-badge');
+    if (bdg) bdg.textContent = '불러오는 중...';
+
+    try {
+      const sep = app.apiUrl.includes('?') ? '&' : '?';
+      const url = `${app.apiUrl}${sep}action=GET_ACCESS_LOGS&t=${Date.now()}`;
+      const res = await fetch(url, { cache: 'no-store' });
+      const j = await res.json();
+      if (j && j.ok && Array.isArray(j.logs)) {
+        _accState.logs = j.logs;
+        _accState.loaded = true;
+        _accState.lastFetchedAt = new Date().toTimeString().slice(0, 8);
+        try {
+          localStorage.setItem(KEY_ACC_CACHE, JSON.stringify({ logs: j.logs, at: _accState.lastFetchedAt }));
+        } catch (e) {}
+        if (notify) showToast(`접속로그 ${j.logs.length.toLocaleString()}건을 최신 상태로 불러왔습니다.`);
+      } else {
+        _accState.loaded = true;
+        _accState.error = (j && j.error) ? String(j.error) : 'Apps Script에 GET_ACCESS_LOGS가 아직 반영되지 않았습니다. Code.gs 새 버전 배포 후 다시 시도해 주세요.';
+        if (notify) showToast('접속로그를 불러오지 못했습니다. Apps Script 새 버전 배포 여부를 확인해 주세요.');
+      }
+    } catch (err) {
+      _accState.loaded = true;
+      _accState.error = '네트워크 또는 Apps Script 응답 오류: ' + String(err);
+      if (notify) showToast('접속로그 조회 중 오류가 발생했습니다.');
+    } finally {
+      _accState.loading = false;
+      updateAccessSidebarBadge_();
+      if (app.activePanel === 'panel-access') renderAccessStatsPanel_();
+    }
+  };
+
+  function updateAccessSidebarBadge_() {
+    const bdg = document.getElementById('sb-access-badge');
+    if (!bdg) return;
+    const today = getKstToday_();
+    const todayUsers = new Set();
+    (_accState.logs || []).forEach(r => {
+      const nm = String(r[3] || '').trim();
+      if (r[0] === today && nm && !nm.startsWith('미로그인')) todayUsers.add(nm);
+    });
+    if (todayUsers.size > 0) {
+      bdg.textContent = todayUsers.size;
+      bdg.style.display = '';
+    } else {
+      bdg.style.display = 'none';
+    }
+  }
+
+  // ---------- 3) Date / Filter Controls ----------
+  function ensureDefaultDates_() {
+    const today = getKstToday_();
+    if (!_accState.ym) _accState.ym = today.slice(0, 7);
+    if (!_accState.startDate || !_accState.endDate) {
+      const b = getMonthBounds_(_accState.ym);
+      _accState.startDate = b.start;
+      _accState.endDate = b.end;
+    }
+    if (!_accState.selectedDate) _accState.selectedDate = today;
+  }
+
+  window.setAccessPresetV1011_ = function(preset) {
+    const today = getKstToday_();
+    _accState.preset = preset;
+    if (preset === 'TODAY') {
+      _accState.startDate = today;
+      _accState.endDate = today;
+      _accState.selectedDate = today;
+    } else if (preset === '7D') {
+      _accState.startDate = shiftIsoDate_(today, -6);
+      _accState.endDate = today;
+      _accState.selectedDate = today;
+    } else if (preset === '30D') {
+      _accState.startDate = shiftIsoDate_(today, -29);
+      _accState.endDate = today;
+      _accState.selectedDate = today;
+    } else if (preset === 'MONTH') {
+      const ym = _accState.ym || today.slice(0, 7);
+      const b = getMonthBounds_(ym);
+      _accState.startDate = b.start;
+      _accState.endDate = b.end;
+      _accState.selectedDate = (today >= b.start && today <= b.end) ? today : b.end;
+    } else if (preset === 'ALL') {
+      const dates = _accState.logs.map(r => r[0]).filter(Boolean).sort();
+      _accState.startDate = dates.length ? dates[0] : shiftIsoDate_(today, -29);
+      _accState.endDate = today;
+      _accState.selectedDate = dates.length ? dates[dates.length - 1] : today;
+    }
+    renderAccessStatsPanel_();
+  };
+
+  window.onAccessYmChangeV1011_ = function() {
+    const sel = document.getElementById('acc-ym-sel');
+    if (!sel) return;
+    _accState.ym = sel.value;
+    _accState.preset = 'MONTH';
+    const b = getMonthBounds_(_accState.ym);
+    _accState.startDate = b.start;
+    _accState.endDate = b.end;
+    const today = getKstToday_();
+    _accState.selectedDate = (today >= b.start && today <= b.end) ? today : b.end;
+    renderAccessStatsPanel_();
+  };
+
+  window.onAccessRangeChangeV1011_ = function() {
+    const s = document.getElementById('acc-start-dt')?.value || '';
+    const e = document.getElementById('acc-end-dt')?.value || '';
+    if (s && e && s <= e) {
+      _accState.preset = 'CUSTOM';
+      _accState.startDate = s;
+      _accState.endDate = e;
+      if (_accState.selectedDate < s || _accState.selectedDate > e) _accState.selectedDate = e;
+      renderAccessStatsPanel_();
+    }
+  };
+
+  window.selectAccessDateV1011_ = function(iso) {
+    _accState.selectedDate = iso;
+    renderAccessStatsPanel_();
+    const box = document.getElementById('acc-day-detail');
+    if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+
+  window.setAccessTabV1011_ = function(tab) {
+    _accState.tab = tab;
+    renderAccessStatsPanel_();
+  };
+
+  window.setAccessInactiveModeV1011_ = function(mode) {
+    _accState.inactiveMode = mode;
+    renderAccessStatsPanel_();
+  };
+
+  window.onAccessEmpSearchV1011_ = function(val) {
+    _accState.empSearch = String(val || '');
+    renderAccessSubtabBody_(computeAccessAnalytics_());
+  };
+
+  window.onAccessEmpSortV1011_ = function(val) {
+    _accState.empSort = val || 'DAYS_DESC';
+    renderAccessSubtabBody_(computeAccessAnalytics_());
+  };
+
+  // ---------- 4) Core Analytics Engine ----------
+  function computeAccessAnalytics_() {
+    ensureDefaultDates_();
+    const today = getKstToday_();
+    const d7Start = shiftIsoDate_(today, -6);
+    const startDt = _accState.startDate;
+    const endDt = _accState.endDate;
+
+    const deptF = document.getElementById('acc-dept-sel')?.value || 'ALL';
+    const typeF = document.getElementById('acc-type-sel')?.value || 'ALL';
+    const roleF = document.getElementById('acc-role-sel')?.value || 'ALL';
+
+    const activeAll = getActiveEmployees_();
+    const empMap = {};
+    const filteredEmps = [];
+    activeAll.forEach(e => {
+      const nm = String(e[1] || '').trim();
+      const dept = String(e[2] || '').trim() || '-';
+      const empType = classifyEmpType_(e);
+      const role = classifyEmpRole_(nm);
+      const rec = { code: e[0] || '', name: nm, dept, pos: e[3] || '', empType, role, phone: e[10] || '' };
+      empMap[nm] = rec;
+      if (deptF !== 'ALL' && dept !== deptF) return;
+      if (typeF !== 'ALL' && empType !== typeF) return;
+      if (roleF !== 'ALL' && role !== roleF) return;
+      filteredEmps.push(rec);
+    });
+    const filteredSet = new Set(filteredEmps.map(x => x.name));
+
+    // Aggregate all-time stats per user (for "최초 가입률 / 최초접속일 / 최근접속일")
+    const allTimeByUser = {};
+    const periodByUser = {};
+    const dailyMap = {}; // date -> { users: Set, guests: Set, visits: num, rows: [], newUsers: Set }
+    const dauSet = new Set();
+    const wauSet = new Set();
+    const periodGuests = new Set();
+    const langCounts = {};
+    const deviceCounts = { '앱(PWA)': 0, '모바일': 0, 'PC': 0 };
+    const periodUserLang = {};
+    const periodUserDev = {};
+
+    const logs = (_accState.logs || []).slice().sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+
+    // First pass: all-time first/last date per user
+    logs.forEach(r => {
+      const dt = String(r[0] || '').slice(0, 10);
+      const nm = String(r[3] || '').trim();
+      if (!dt || !nm || nm.startsWith('미로그인')) return;
+      if (!allTimeByUser[nm]) {
+        allTimeByUser[nm] = { firstDate: dt, lastDate: dt, totalDays: 0, totalVisits: 0, daySet: new Set() };
+      }
+      const u = allTimeByUser[nm];
+      if (dt < u.firstDate) u.firstDate = dt;
+      if (dt > u.lastDate) u.lastDate = dt;
+      u.daySet.add(dt);
+      u.totalDays = u.daySet.size;
+      u.totalVisits += Number(r[10] || 1);
+    });
+
+    // Build all dates in range (cap chart display nicely; keep full map for table/excel)
+    const rangeDates = [];
+    {
+      let cur = startDt;
+      let guard = 0;
+      while (cur <= endDt && guard < 370) {
+        rangeDates.push(cur);
+        dailyMap[cur] = { date: cur, users: new Set(), guests: new Set(), visits: 0, rows: [], newUsers: new Set() };
+        cur = shiftIsoDate_(cur, 1);
+        guard++;
+      }
+    }
+
+    const filteredPeriodLogs = [];
+
+    logs.forEach(r => {
+      const dt = String(r[0] || '').slice(0, 10);
+      if (!dt) return;
+      const nm = String(r[3] || '').trim();
+      const isGuest = nm.startsWith('미로그인');
+      const empInfo = empMap[nm];
+
+      // Determine normalized dept/type/role for filtering
+      const rDept = empInfo ? empInfo.dept : String(r[4] || '-').trim();
+      const rType = empInfo ? empInfo.empType : String(r[5] || (isGuest ? '미로그인' : '현장직')).trim();
+      const rRole = empInfo ? empInfo.role : String(r[6] || (isGuest ? '미로그인' : '사원')).trim();
+
+      const matchesFilter = isGuest
+        ? (deptF === 'ALL' && typeF === 'ALL' && roleF === 'ALL')
+        : (filteredSet.has(nm) || (
+            !empInfo &&
+            (deptF === 'ALL' || rDept === deptF) &&
+            (typeF === 'ALL' || rType === typeF) &&
+            (roleF === 'ALL' || rRole === roleF)
+          ));
+
+      if (!matchesFilter) return;
+
+      if (!isGuest) {
+        if (dt === today) dauSet.add(nm);
+        if (dt >= d7Start && dt <= today) wauSet.add(nm);
+      }
+
+      if (dt < startDt || dt > endDt) return;
+
+      filteredPeriodLogs.push([
+        dt, r[1] || '', r[2] || '', nm, rDept, rType, rRole,
+        r[7] || 'ko', r[8] || '모바일', r[9] || '직원포털', Number(r[10] || 1), r[11] || '방문'
+      ]);
+
+      if (!dailyMap[dt]) {
+        dailyMap[dt] = { date: dt, users: new Set(), guests: new Set(), visits: 0, rows: [], newUsers: new Set() };
+        rangeDates.push(dt);
+      }
+      const dm = dailyMap[dt];
+      dm.visits += Number(r[10] || 1);
+      dm.rows.push([dt, r[1] || '', r[2] || '', nm, rDept, rType, rRole, r[7] || 'ko', r[8] || '모바일', r[9] || '직원포털', Number(r[10] || 1), r[11] || '방문']);
+
+      if (isGuest) {
+        dm.guests.add(nm);
+        periodGuests.add(nm);
+      } else {
+        dm.users.add(nm);
+        if (allTimeByUser[nm] && allTimeByUser[nm].firstDate === dt) dm.newUsers.add(nm);
+
+        if (!periodByUser[nm]) {
+          periodByUser[nm] = { days: new Set(), visits: 0, lastDate: dt, lastTime: r[2] || '', lang: r[7] || 'ko', device: r[8] || '모바일', page: r[9] || '직원포털', event: r[11] || '방문' };
+        }
+        const pu = periodByUser[nm];
+        pu.days.add(dt);
+        pu.visits += Number(r[10] || 1);
+        if (dt >= pu.lastDate) {
+          pu.lastDate = dt;
+          pu.lastTime = r[2] || '';
+          pu.lang = r[7] || pu.lang;
+          pu.device = (r[8] === '앱(PWA)' || pu.device === '앱(PWA)') ? '앱(PWA)' : (r[8] || pu.device);
+          pu.page = r[9] || pu.page;
+          pu.event = r[11] || pu.event;
+        }
+        periodUserLang[nm] = pu.lang;
+        periodUserDev[nm] = pu.device;
+      }
+    });
+
+    // Period days span to calculate weekly-equivalent frequency thresholds
+    const spanDays = Math.max(1, rangeDates.length);
+    const weeksInSpan = Math.max(1, spanDays / 7);
+    const thrCore = Math.max(3, Math.round(weeksInSpan * 2.5)); // ~주 3회+
+    const thrRegular = Math.max(1, Math.round(weeksInSpan * 1.0)); // ~주 1회+
+
+    // Build per-employee enriched rows
+    const empRows = filteredEmps.map(e => {
+      const at = allTimeByUser[e.name];
+      const pu = periodByUser[e.name];
+      const pDays = pu ? pu.days.size : 0;
+      const pVisits = pu ? pu.visits : 0;
+      let tier = '미접속';
+      if (pDays >= thrCore) tier = '핵심(주3회+)';
+      else if (pDays >= thrRegular) tier = '정기(주1~2회)';
+      else if (pDays >= 1) tier = '간헐(월1~3회)';
+      return {
+        code: e.code,
+        name: e.name,
+        dept: e.dept,
+        empType: e.empType,
+        role: e.role,
+        phone: e.phone,
+        everJoined: Boolean(at),
+        firstDate: at ? at.firstDate : '',
+        lastDate: at ? at.lastDate : '',
+        allDays: at ? at.totalDays : 0,
+        periodDays: pDays,
+        periodVisits: pVisits,
+        tier: tier,
+        lang: pu ? pu.lang : '',
+        device: pu ? pu.device : '',
+        page: pu ? pu.page : '',
+        event: pu ? pu.event : ''
+      };
+    });
+
+    // Language & Device counts among active period users
+    let foreignUsers = 0, pwaUsers = 0;
+    Object.keys(periodUserLang).forEach(nm => {
+      const lg = periodUserLang[nm] || 'ko';
+      langCounts[lg] = (langCounts[lg] || 0) + 1;
+      if (lg !== 'ko') foreignUsers++;
+    });
+    Object.keys(periodUserDev).forEach(nm => {
+      const dv = periodUserDev[nm] || '모바일';
+      if (deviceCounts[dv] === undefined) deviceCounts[dv] = 0;
+      deviceCounts[dv]++;
+      if (dv === '앱(PWA)') pwaUsers++;
+    });
+
+    // Overall summary metrics
+    const totalEmp = empRows.length;
+    const everJoinedCnt = empRows.filter(x => x.everJoined).length;
+    const periodActiveCnt = empRows.filter(x => x.periodDays > 0).length;
+    const coreCnt = empRows.filter(x => x.tier === '핵심(주3회+)').length;
+    const regularCnt = empRows.filter(x => x.tier === '정기(주1~2회)').length;
+    const casualCnt = empRows.filter(x => x.tier === '간헐(월1~3회)').length;
+    const inactiveCnt = empRows.filter(x => x.tier === '미접속').length;
+    const weeklyPlusCnt = coreCnt + regularCnt;
+
+    // Dept summary
+    const deptGroups = {};
+    empRows.forEach(x => {
+      if (!deptGroups[x.dept]) deptGroups[x.dept] = { dept: x.dept, total: 0, joined: 0, active: 0, weekly: 0, inactive: 0, visits: 0 };
+      const g = deptGroups[x.dept];
+      g.total++;
+      if (x.everJoined) g.joined++;
+      if (x.periodDays > 0) g.active++;
+      else g.inactive++;
+      if (x.tier === '핵심(주3회+)' || x.tier === '정기(주1~2회)') g.weekly++;
+      g.visits += x.periodVisits;
+    });
+    const deptStats = Object.values(deptGroups).sort((a, b) => (b.active / Math.max(1, b.total)) - (a.active / Math.max(1, a.total)) || b.total - a.total);
+
+    // Job Type & Role summaries
+    const buildGroupStats = (keyFn, order) => {
+      const m = {};
+      order.forEach(k => { m[k] = { key: k, total: 0, joined: 0, active: 0, weekly: 0, inactive: 0, visits: 0 }; });
+      empRows.forEach(x => {
+        const k = keyFn(x);
+        if (!m[k]) m[k] = { key: k, total: 0, joined: 0, active: 0, weekly: 0, inactive: 0, visits: 0 };
+        const g = m[k];
+        g.total++;
+        if (x.everJoined) g.joined++;
+        if (x.periodDays > 0) g.active++;
+        else g.inactive++;
+        if (x.tier === '핵심(주3회+)' || x.tier === '정기(주1~2회)') g.weekly++;
+        g.visits += x.periodVisits;
+      });
+      return Object.values(m).filter(g => g.total > 0);
+    };
+
+    const typeStats = buildGroupStats(x => x.empType, ['현장직', '촉탁직', '관리직']);
+    const roleStats = buildGroupStats(x => x.role, ['사원', '반장', '현장관리자', '관리자']);
+
+    // Also include non-roster Admin log summary (e.g. '인사총무팀(관리자)')
+    const adminPortalEntry = periodByUser['인사총무팀(관리자)'] || null;
+    const adminAllEntry = allTimeByUser['인사총무팀(관리자)'] || null;
+
+    // Leader & SiteManager individual status list
+    const leaderWatchlist = empRows
+      .filter(x => x.role === '반장' || x.role === '현장관리자')
+      .sort((a, b) => (a.role === '현장관리자' ? -1 : 1) - (b.role === '현장관리자' ? -1 : 1) || b.periodDays - a.periodDays || a.dept.localeCompare(b.dept));
+
+    return {
+      today, startDt, endDt, spanDays, thrCore, thrRegular,
+      totalEmp, everJoinedCnt, periodActiveCnt,
+      dauCnt: dauSet.size, wauCnt: wauSet.size,
+      coreCnt, regularCnt, casualCnt, inactiveCnt, weeklyPlusCnt,
+      foreignUsers, pwaUsers, guestDevices: periodGuests.size,
+      langCounts, deviceCounts,
+      rangeDates, dailyMap, empRows, deptStats, typeStats, roleStats,
+      leaderWatchlist, adminPortalEntry, adminAllEntry,
+      filteredPeriodLogs
+    };
+  }
+
+  // ---------- 5) Render Panel ----------
+  function populateAccessFilters_() {
+    ensureDefaultDates_();
+    const ymSel = document.getElementById('acc-ym-sel');
+    if (ymSel) {
+      const todayYm = getKstToday_().slice(0, 7);
+      const yms = new Set([todayYm, _accState.ym]);
+      (_accState.logs || []).forEach(r => { if (r[0]) yms.add(String(r[0]).slice(0, 7)); });
+      // Add last 6 months for convenience
+      const p = todayYm.split('-').map(Number);
+      for (let i = 0; i < 6; i++) {
+        const d = new Date(p[0], p[1] - 1 - i, 1);
+        yms.add(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
+      }
+      const sorted = Array.from(yms).filter(Boolean).sort().reverse();
+      ymSel.innerHTML = sorted.map(y => `<option value="${y}" ${y === _accState.ym ? 'selected' : ''}>${y.replace('-', '년 ')}월</option>`).join('');
+    }
+    const sEl = document.getElementById('acc-start-dt');
+    const eEl = document.getElementById('acc-end-dt');
+    if (sEl) sEl.value = _accState.startDate;
+    if (eEl) eEl.value = _accState.endDate;
+
+    document.querySelectorAll('#acc-preset-btns .acc-preset').forEach(btn => {
+      const on = btn.dataset.preset === _accState.preset;
+      btn.classList.toggle('btn-primary', on);
+      btn.classList.toggle('btn-soft', !on);
+    });
+
+    const dSel = document.getElementById('acc-dept-sel');
+    if (dSel) {
+      const cur = dSel.value || 'ALL';
+      const depts = getAllDepts().slice().sort();
+      dSel.innerHTML = `<option value="ALL">전체 부서 (${depts.length})</option>` + depts.map(d => `<option value="${esc(d)}" ${d === cur ? 'selected' : ''}>${esc(d)}</option>`).join('');
+    }
+  }
+
+  window.renderAccessStatsPanel_ = function() {
+    hydrateAccCache_();
+    if (!_accState.loaded && !_accState.loading && app.apiUrl) {
+      loadAccessLogsV1011_(false);
+    }
+    populateAccessFilters_();
+    const st = computeAccessAnalytics_();
+    const pct = (a, b) => b > 0 ? (Math.round((a / b) * 1000) / 10).toFixed(1) : '0.0';
+
+    // Status banner
+    const bdg = document.getElementById('acc-sync-badge');
+    if (bdg) {
+      bdg.textContent = _accState.loading ? '조회 중...' : (_accState.lastFetchedAt ? `동기화 ${_accState.lastFetchedAt}` : '실시간 시트 연동');
+    }
+    const banner = document.getElementById('acc-status-banner');
+    if (banner) {
+      if (_accState.error) {
+        banner.innerHTML = `<div style="padding:8px 12px;border-radius:10px;background:var(--amber-soft);color:var(--amber);font-weight:700;">⚠️ ${esc(_accState.error)}</div>`;
+      } else {
+        banner.innerHTML = `조회 기간: <b>${st.startDt} ~ ${st.endDt}</b> (${st.spanDays}일간) · 대상 재직 인원 <b>${st.totalEmp}명</b> · 누적 기록 <b>${_accState.logs.length.toLocaleString()}건</b> (구글 시트 [접속로그] 탭 자동 연동)`;
+      }
+    }
+
+    // 1) KPI Cards
+    const kpiEl = document.getElementById('acc-kpis');
+    if (kpiEl) {
+      kpiEl.innerHTML = `
+        <div class="acc-kpi" style="--acc-c:#0168B7;">
+          <div class="acc-kpi-lbl"><span>누적 가입률 (최초 1회+)</span><span class="badge b-blue">${pct(st.everJoinedCnt, st.totalEmp)}%</span></div>
+          <div class="acc-kpi-val">${st.everJoinedCnt}<span style="font-size:15px;font-weight:700;color:var(--ink-3);"> / ${st.totalEmp}명</span></div>
+          <div class="acc-kpi-sub">미접속(가입 0회) <b style="color:var(--red);">${st.totalEmp - st.everJoinedCnt}명</b> · 현장 도입률</div>
+        </div>
+        <div class="acc-kpi" style="--acc-c:#0A8754;">
+          <div class="acc-kpi-lbl"><span>기간 활성 (선택 기간)</span><span class="badge b-green">${pct(st.periodActiveCnt, st.totalEmp)}%</span></div>
+          <div class="acc-kpi-val">${st.periodActiveCnt}<span style="font-size:15px;font-weight:700;color:var(--ink-3);">명</span></div>
+          <div class="acc-kpi-sub">오늘(DAU) <b style="color:var(--green);">${st.dauCnt}명</b> · 최근 7일(WAU) <b style="color:var(--primary);">${st.wauCnt}명</b></div>
+        </div>
+        <div class="acc-kpi" style="--acc-c:#6344C6;">
+          <div class="acc-kpi-lbl"><span>정기 이용 (주 1회+ 기준)</span><span class="badge b-purple">${pct(st.weeklyPlusCnt, st.totalEmp)}%</span></div>
+          <div class="acc-kpi-val">${st.weeklyPlusCnt}<span style="font-size:15px;font-weight:700;color:var(--ink-3);">명</span></div>
+          <div class="acc-kpi-sub">핵심(주3회+) <b>${st.coreCnt}명</b> · 정기 <b>${st.regularCnt}명</b> · 간헐 <b>${st.casualCnt}명</b></div>
+        </div>
+        <div class="acc-kpi" style="--acc-c:#0B7A8C;">
+          <div class="acc-kpi-lbl"><span>외국인 · 앱(PWA) · 비로그인</span><span class="badge b-teal">현장 정착</span></div>
+          <div class="acc-kpi-val">${st.pwaUsers}<span style="font-size:14px;font-weight:700;color:var(--ink-3);">명 앱설치</span></div>
+          <div class="acc-kpi-sub">다국어(외국인) <b>${st.foreignUsers}명</b> · 비로그인 기기 <b>${st.guestDevices}대</b></div>
+        </div>
+      `;
+    }
+
+    // 2) Frequency distribution bar
+    const freqCap = document.getElementById('acc-freq-caption');
+    if (freqCap) freqCap.textContent = `핵심 ${st.thrCore}일+ / 정기 ${st.thrRegular}일+ / 간헐 1일+ (기간 ${st.spanDays}일 기준)`;
+    const freqEl = document.getElementById('acc-freq-body');
+    if (freqEl) {
+      const denom = Math.max(1, st.totalEmp);
+      const wCore = (st.coreCnt / denom) * 100;
+      const wReg = (st.regularCnt / denom) * 100;
+      const wCas = (st.casualCnt / denom) * 100;
+      const wInact = (st.inactiveCnt / denom) * 100;
+      freqEl.innerHTML = `
+        <div class="acc-seg-bar">
+          <div style="width:${wCore.toFixed(1)}%; background:#0168B7;" title="핵심(주3회+) ${st.coreCnt}명"></div>
+          <div style="width:${wReg.toFixed(1)}%; background:#10B981;" title="정기(주1~2회) ${st.regularCnt}명"></div>
+          <div style="width:${wCas.toFixed(1)}%; background:#F59E0B;" title="간헐(월1~3회) ${st.casualCnt}명"></div>
+          <div style="width:${wInact.toFixed(1)}%; background:#E2E8F0;" title="미접속 ${st.inactiveCnt}명"></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:10px; font-size:12.5px;">
+          <span><b style="color:#0168B7;">● 핵심 (주3회+)</b> ${st.coreCnt}명 (${pct(st.coreCnt, st.totalEmp)}%)</span>
+          <span><b style="color:#0A8754;">● 정기 (주1~2회)</b> ${st.regularCnt}명 (${pct(st.regularCnt, st.totalEmp)}%)</span>
+          <span><b style="color:#D97706;">● 간헐 (월1~3회)</b> ${st.casualCnt}명 (${pct(st.casualCnt, st.totalEmp)}%)</span>
+          <span><b style="color:#64748B;">● 기간 미접속</b> ${st.inactiveCnt}명 (${pct(st.inactiveCnt, st.totalEmp)}%)</span>
+        </div>
+      `;
+    }
+
+    // 3) Daily Interactive Bar Chart (show last 35 days if range > 35d so bars stay clickable)
+    const chartEl = document.getElementById('acc-daily-chart');
+    if (chartEl) {
+      const displayDates = st.rangeDates.length > 35 ? st.rangeDates.slice(-35) : st.rangeDates;
+      let maxVal = 1;
+      displayDates.forEach(d => {
+        const dm = st.dailyMap[d];
+        const v = dm ? (dm.users.size + dm.guests.size) : 0;
+        if (v > maxVal) maxVal = v;
+      });
+      const barsHtml = displayDates.map(d => {
+        const dm = st.dailyMap[d] || { users: new Set(), guests: new Set(), visits: 0 };
+        const uCnt = dm.users.size;
+        const gCnt = dm.guests.size;
+        const hU = uCnt > 0 ? Math.max(8, Math.round((uCnt / maxVal) * 116)) : 2;
+        const hG = gCnt > 0 ? Math.max(4, Math.round((gCnt / maxVal) * 116)) : 0;
+        const dow = getDowKo_(d);
+        const cls = [
+          'acc-bar-col',
+          d === _accState.selectedDate ? 'selected' : '',
+          d === st.today ? 'is-today' : '',
+          dow === '일' ? 'is-wknd' : (dow === '토' ? 'is-sat' : '')
+        ].filter(Boolean).join(' ');
+        const shortDt = d.slice(8, 10) + (dow ? `(${dow})` : '');
+        return `<div class="${cls}" onclick="selectAccessDateV1011_('${d}')" title="${d} (${dow}) — 로그인 ${uCnt}명 / 비로그인 ${gCnt}대 / 총방문 ${dm.visits}회">
+          <div class="acc-bar-num">${uCnt > 0 ? uCnt : ''}</div>
+          <div class="acc-bar-track">
+            ${hG ? `<div class="acc-bar-guest" style="height:${hG}px;"></div>` : ''}
+            <div class="acc-bar-fill" style="height:${hU}px; opacity:${uCnt > 0 ? 1 : 0.2};"></div>
+          </div>
+          <div class="acc-bar-dt">${shortDt}</div>
+        </div>`;
+      }).join('');
+      const note = st.rangeDates.length > 35 ? `<div style="font-size:11.5px;color:var(--ink-3);margin-bottom:4px;">※ 그래프는 최근 35일을 표시합니다. 전체 기간은 아래 [일자별 전체 표] 또는 엑셀에서 모두 확인할 수 있습니다.</div>` : '';
+      chartEl.innerHTML = note + `<div class="acc-bars">${barsHtml}</div>`;
+    }
+
+    // 4) Selected Date Detail Table
+    renderSelectedDateDetail_(st);
+
+    // 5) Subtabs
+    document.querySelectorAll('#acc-subtabs .acc-subtab').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === _accState.tab);
+    });
+    renderAccessSubtabBody_(st);
+
+    if (window.lucide) lucide.createIcons();
+  };
+
+  function renderSelectedDateDetail_(st) {
+    const box = document.getElementById('acc-day-detail');
+    if (!box) return;
+    const selDt = _accState.selectedDate || st.today;
+    const dm = st.dailyMap[selDt];
+    const rows = dm ? dm.rows.slice().sort((a, b) => String(b[2] || '').localeCompare(String(a[2] || ''))) : [];
+    const dow = getDowKo_(selDt);
+    const prevDt = shiftIsoDate_(selDt, -1);
+    const nextDt = shiftIsoDate_(selDt, 1);
+
+    const header = `
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:10px 14px; border-radius:12px; background:var(--surface-sub); border:1px solid var(--line); margin-bottom:10px;">
+        <div style="font-size:13.5px; font-weight:900; color:var(--ink);">
+          📅 ${selDt} (${dow}) 상세 접속 명단
+          <span class="badge b-blue" style="margin-left:6px;">로그인 ${dm ? dm.users.size : 0}명</span>
+          <span class="badge b-gray">비로그인 ${dm ? dm.guests.size : 0}대</span>
+          <span class="badge b-green">총 방문 ${dm ? dm.visits : 0}회</span>
+        </div>
+        <div style="display:flex; gap:5px;">
+          <button type="button" class="btn btn-soft btn-xs tap" onclick="selectAccessDateV1011_('${prevDt}')">◀ 전날</button>
+          <button type="button" class="btn btn-soft btn-xs tap" onclick="selectAccessDateV1011_('${st.today}')">오늘</button>
+          <button type="button" class="btn btn-soft btn-xs tap" onclick="selectAccessDateV1011_('${nextDt}')">다음날 ▶</button>
+        </div>
+      </div>
+    `;
+
+    if (!rows.length) {
+      box.innerHTML = header + `<div style="padding:20px; text-align:center; color:var(--ink-3); font-size:13px; border:1px dashed var(--line); border-radius:12px;">${selDt}에는 기록된 접속 내역이 없습니다.</div>`;
+      return;
+    }
+
+    const trs = rows.map((r, i) => {
+      const isGuest = String(r[3]).startsWith('미로그인');
+      const roleBdg = r[6] === '관리자' ? 'b-purple' : (r[6] === '현장관리자' ? 'b-teal' : (r[6] === '반장' ? 'b-blue' : (isGuest ? 'b-gray' : 'b-green')));
+      const lgLabel = LANG_LABELS[r[7]] || r[7] || '한국어';
+      return `<tr>
+        <td style="text-align:center;color:var(--ink-3);">${i + 1}</td>
+        <td><b>${esc(r[3])}</b></td>
+        <td>${esc(r[4])}</td>
+        <td>${esc(r[5])}</td>
+        <td><span class="badge ${roleBdg}">${esc(r[6])}</span></td>
+        <td style="font-variant-numeric:tabular-nums;">${esc(String(r[1]).slice(0,5))} ~ ${esc(String(r[2]).slice(0,5))}</td>
+        <td style="text-align:center;"><b>${r[10]}회</b></td>
+        <td>${esc(lgLabel)} · ${esc(r[8])}</td>
+        <td style="font-size:12px;color:var(--ink-2);">${esc(r[11])}</td>
+      </tr>`;
+    }).join('');
+
+    box.innerHTML = header + `
+      <div class="tbl-wrap" style="max-height:300px; overflow:auto;">
+        <table>
+          <thead><tr><th style="width:42px;text-align:center;">No</th><th>성명</th><th>부서</th><th>직군</th><th>권한</th><th>최초~최종시각</th><th style="text-align:center;">방문</th><th>언어 · 기기</th><th>주요 활동</th></tr></thead>
+          <tbody>${trs}</tbody>
+        </table>
+      </div>`;
+  }
+
+  function renderAccessSubtabBody_(st) {
+    const body = document.getElementById('acc-tab-body');
+    if (!body) return;
+    const pct = (a, b) => b > 0 ? (Math.round((a / b) * 1000) / 10).toFixed(1) : '0.0';
+
+    if (_accState.tab === 'DEPT') {
+      const trs = st.deptStats.map(g => {
+        const joinP = pct(g.joined, g.total);
+        const actP = pct(g.active, g.total);
+        return `<tr>
+          <td><b>${esc(g.dept)}</b></td>
+          <td style="text-align:center;">${g.total}명</td>
+          <td style="text-align:center;"><b>${g.joined}명</b> <span style="color:var(--ink-3);font-size:12px;">(${joinP}%)</span></td>
+          <td style="text-align:center;"><b style="color:var(--primary);">${g.active}명</b> <span style="color:var(--ink-3);font-size:12px;">(${actP}%)</span></td>
+          <td style="width:140px;"><div class="acc-pbar"><span style="width:${actP}%;"></span></div></td>
+          <td style="text-align:center;color:var(--green);font-weight:700;">${g.weekly}명</td>
+          <td style="text-align:center;color:${g.inactive > 0 ? 'var(--red)' : 'var(--ink-3)'};font-weight:700;">${g.inactive}명</td>
+          <td style="text-align:center;">${g.visits.toLocaleString()}회</td>
+        </tr>`;
+      }).join('');
+      body.innerHTML = `
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>부서 / 반</th><th style="text-align:center;">재직</th><th style="text-align:center;">누적 가입</th><th style="text-align:center;">기간 활성</th><th>활성률</th><th style="text-align:center;">주1회+ 정기</th><th style="text-align:center;">기간 미접속</th><th style="text-align:center;">총 방문수</th></tr></thead>
+            <tbody>${trs || '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--ink-3);">부서 데이터가 없습니다.</td></tr>'}</tbody>
+          </table>
+        </div>`;
+      return;
+    }
+
+    if (_accState.tab === 'GROUP') {
+      const mkRows = (arr) => arr.map(g => `<tr>
+        <td><b>${esc(g.key)}</b></td>
+        <td style="text-align:center;">${g.total}명</td>
+        <td style="text-align:center;"><b>${g.joined}명</b> (${pct(g.joined, g.total)}%)</td>
+        <td style="text-align:center;"><b style="color:var(--primary);">${g.active}명</b> (${pct(g.active, g.total)}%)</td>
+        <td style="text-align:center;color:var(--green);font-weight:700;">${g.weekly}명</td>
+        <td style="text-align:center;color:${g.inactive > 0 ? 'var(--red)' : 'var(--ink-3)'};font-weight:700;">${g.inactive}명</td>
+      </tr>`).join('');
+
+      const leaderChips = st.leaderWatchlist.map(x => {
+        const isOk = x.periodDays > 0;
+        return `<div class="acc-leader-chip ${isOk ? 'ok' : 'miss'}">
+          <span>${x.role === '현장관리자' ? '🛡️' : '👷'} ${esc(x.name)}</span>
+          <span style="opacity:0.8;">(${esc(x.dept)})</span>
+          <span>${isOk ? `${x.periodDays}일 · 최근 ${x.lastDate.slice(5)}` : '기간 미접속'}</span>
+        </div>`;
+      }).join('');
+
+      const adminChip = st.adminPortalEntry
+        ? `<div class="acc-leader-chip ok"><span>🏢 인사총무팀(관리자 콘솔)</span><span>기간 ${st.adminPortalEntry.days.size}일 · ${st.adminPortalEntry.visits}회 · 최근 ${st.adminPortalEntry.lastDate.slice(5)}</span></div>`
+        : `<div class="acc-leader-chip"><span>🏢 인사총무팀(관리자 콘솔)</span><span>${st.adminAllEntry ? '최근 ' + st.adminAllEntry.lastDate : '기록 대기'}</span></div>`;
+
+      const langChips = Object.keys(st.langCounts).sort((a,b) => st.langCounts[b] - st.langCounts[a]).map(k =>
+        `<span class="badge ${k === 'ko' ? 'b-blue' : 'b-teal'}" style="padding:5px 10px;font-size:12px;">${esc(LANG_LABELS[k] || k)}: ${st.langCounts[k]}명</span>`
+      ).join('') || '<span style="font-size:12.5px;color:var(--ink-3);">집계된 접속 기록이 없습니다.</span>';
+
+      const devChips = Object.keys(st.deviceCounts).filter(k => st.deviceCounts[k] > 0).map(k =>
+        `<span class="badge ${k === '앱(PWA)' ? 'b-green' : 'b-gray'}" style="padding:5px 10px;font-size:12px;">${esc(k)}: ${st.deviceCounts[k]}명</span>`
+      ).join('') || '<span style="font-size:12.5px;color:var(--ink-3);">-</span>';
+
+      body.innerHTML = `
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:14px; margin-bottom:14px;">
+          <div>
+            <div style="font-size:13px;font-weight:900;color:var(--ink);margin-bottom:8px;">💼 직군별 (현장직 · 촉탁직 · 관리직)</div>
+            <div class="tbl-wrap"><table>
+              <thead><tr><th>직군</th><th style="text-align:center;">재직</th><th style="text-align:center;">누적가입</th><th style="text-align:center;">기간활성</th><th style="text-align:center;">정기</th><th style="text-align:center;">미접속</th></tr></thead>
+              <tbody>${mkRows(st.typeStats)}</tbody>
+            </table></div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:900;color:var(--ink);margin-bottom:8px;">🛡️ 권한별 (사원 · 반장 · 현장관리자 · 관리자)</div>
+            <div class="tbl-wrap"><table>
+              <thead><tr><th>권한</th><th style="text-align:center;">대상</th><th style="text-align:center;">누적가입</th><th style="text-align:center;">기간활성</th><th style="text-align:center;">정기</th><th style="text-align:center;">미접속</th></tr></thead>
+              <tbody>${mkRows(st.roleStats)}</tbody>
+            </table></div>
+          </div>
+        </div>
+        <div style="padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--surface-sub); margin-bottom:12px;">
+          <div style="font-size:13px; font-weight:900; color:var(--ink); margin-bottom:8px;">👷 반장님 · 현장관리자 · 관리자 개별 접속 현황</div>
+          <div style="display:flex; flex-wrap:wrap; gap:7px;">${adminChip}${leaderChips || '<span style="font-size:12.5px;color:var(--ink-3);">등록된 반장/현장관리자가 없습니다. [시스템 설정]에서 등록해 주세요.</span>'}</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; padding:12px 14px; border-radius:12px; border:1px solid var(--line);">
+          <div><div style="font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:6px;">🌐 사용 언어 분포 (외국인 정착)</div><div style="display:flex;gap:6px;flex-wrap:wrap;">${langChips}</div></div>
+          <div><div style="font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:6px;">📱 접속 기기 · 앱(PWA) 설치 분포</div><div style="display:flex;gap:6px;flex-wrap:wrap;">${devChips}</div></div>
+        </div>`;
+      return;
+    }
+
+    if (_accState.tab === 'DAILY') {
+      const datesDesc = st.rangeDates.slice().reverse();
+      const trs = datesDesc.map(d => {
+        const dm = st.dailyMap[d] || { users: new Set(), guests: new Set(), visits: 0, newUsers: new Set() };
+        const dow = getDowKo_(d);
+        const uCnt = dm.users.size;
+        const rate = pct(uCnt, st.totalEmp);
+        const sampleNames = Array.from(dm.users).slice(0, 6).join(', ') + (uCnt > 6 ? ` 외 ${uCnt - 6}명` : '');
+        return `<tr>
+          <td><b>${d}</b> <span style="color:${dow==='일'?'#DC2626':(dow==='토'?'#2563EB':'var(--ink-3)')};">(${dow})</span></td>
+          <td style="text-align:center;"><b style="color:var(--primary);">${uCnt}명</b></td>
+          <td style="text-align:center;">${rate}%</td>
+          <td style="text-align:center;">${dm.visits}회</td>
+          <td style="text-align:center;">${dm.guests.size}대</td>
+          <td style="text-align:center;color:var(--green);font-weight:700;">${dm.newUsers.size ? '+' + dm.newUsers.size + '명' : '-'}</td>
+          <td style="font-size:12px;color:var(--ink-2);">${esc(sampleNames || '-')}</td>
+          <td style="text-align:center;"><button type="button" class="btn btn-soft btn-xs tap" onclick="selectAccessDateV1011_('${d}')">명단</button></td>
+        </tr>`;
+      }).join('');
+      body.innerHTML = `
+        <div class="tbl-wrap" style="max-height:420px; overflow:auto;">
+          <table>
+            <thead><tr><th>날짜</th><th style="text-align:center;">로그인 인원</th><th style="text-align:center;">접속률</th><th style="text-align:center;">총 방문수</th><th style="text-align:center;">비로그인 기기</th><th style="text-align:center;">최초 가입</th><th>접속자 미리보기</th><th style="text-align:center;">상세</th></tr></thead>
+            <tbody>${trs}</tbody>
+          </table>
+        </div>`;
+      return;
+    }
+
+    if (_accState.tab === 'EMP') {
+      const q = _accState.empSearch.trim().toLowerCase();
+      let list = st.empRows.filter(x => !q || x.name.toLowerCase().includes(q) || x.dept.toLowerCase().includes(q) || x.code.toLowerCase().includes(q));
+      if (_accState.empSort === 'DAYS_DESC') list.sort((a,b) => b.periodDays - a.periodDays || b.periodVisits - a.periodVisits || a.name.localeCompare(b.name));
+      else if (_accState.empSort === 'LAST_DESC') list.sort((a,b) => String(b.lastDate).localeCompare(String(a.lastDate)) || a.name.localeCompare(b.name));
+      else if (_accState.empSort === 'DEPT') list.sort((a,b) => a.dept.localeCompare(b.dept) || b.periodDays - a.periodDays);
+      else list.sort((a,b) => a.name.localeCompare(b.name));
+
+      const trs = list.map(x => {
+        const tierBdg = x.tier === '핵심(주3회+)' ? 'b-blue' : (x.tier === '정기(주1~2회)' ? 'b-green' : (x.tier === '간헐(월1~3회)' ? 'b-amber' : 'b-gray'));
+        return `<tr>
+          <td><b>${esc(x.name)}</b> <span style="font-size:11.5px;color:var(--ink-3);">${esc(x.code)}</span></td>
+          <td>${esc(x.dept)}</td>
+          <td>${esc(x.empType)} · <span style="font-weight:700;">${esc(x.role)}</span></td>
+          <td style="text-align:center;"><span class="badge ${tierBdg}">${esc(x.tier)}</span></td>
+          <td style="text-align:center;"><b>${x.periodDays}일</b> / ${x.periodVisits}회</td>
+          <td style="text-align:center;font-size:12px;">${esc(x.firstDate || '-')}</td>
+          <td style="text-align:center;font-size:12px;">${esc(x.lastDate || '-')}</td>
+          <td style="font-size:12px;color:var(--ink-2);">${x.lang ? esc((LANG_LABELS[x.lang] || x.lang) + ' · ' + x.device) : '-'}</td>
+          <td style="font-size:12px;color:var(--ink-2);">${esc(x.event || '-')}</td>
+        </tr>`;
+      }).join('');
+
+      body.innerHTML = `
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <input type="text" value="${esc(_accState.empSearch)}" oninput="onAccessEmpSearchV1011_(this.value)" placeholder="이름 · 부서 · 사번 검색" style="width:220px; padding:7px 10px; font-size:13px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink);">
+          <select onchange="onAccessEmpSortV1011_(this.value)" style="width:160px; padding:7px 10px; font-size:13px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink);">
+            <option value="DAYS_DESC" ${_accState.empSort==='DAYS_DESC'?'selected':''}>접속일수 많은순</option>
+            <option value="LAST_DESC" ${_accState.empSort==='LAST_DESC'?'selected':''}>최근 접속순</option>
+            <option value="DEPT" ${_accState.empSort==='DEPT'?'selected':''}>부서순</option>
+            <option value="NAME" ${_accState.empSort==='NAME'?'selected':''}>이름순</option>
+          </select>
+          <span style="font-size:12.5px;color:var(--ink-3);align-self:center;">총 ${list.length}명</span>
+        </div>
+        <div class="tbl-wrap" style="max-height:440px; overflow:auto;">
+          <table>
+            <thead><tr><th>성명(사번)</th><th>부서</th><th>직군 · 권한</th><th style="text-align:center;">이용등급</th><th style="text-align:center;">기간 접속/방문</th><th style="text-align:center;">최초접속일</th><th style="text-align:center;">최근접속일</th><th>언어 · 기기</th><th>최근 활동</th></tr></thead>
+            <tbody>${trs}</tbody>
+          </table>
+        </div>`;
+      return;
+    }
+
+    if (_accState.tab === 'INACTIVE') {
+      const isNever = _accState.inactiveMode === 'NEVER';
+      const list = st.empRows.filter(x => isNever ? !x.everJoined : x.periodDays === 0)
+        .sort((a,b) => a.dept.localeCompare(b.dept) || a.name.localeCompare(b.name));
+
+      const trs = list.map((x, i) => `<tr>
+        <td style="text-align:center;color:var(--ink-3);">${i + 1}</td>
+        <td><b>${esc(x.dept)}</b></td>
+        <td><b>${esc(x.name)}</b> <span style="font-size:11.5px;color:var(--ink-3);">${esc(x.code)}</span></td>
+        <td>${esc(x.empType)} · ${esc(x.role)}</td>
+        <td style="text-align:center;font-size:12px;">${x.lastDate ? esc(x.lastDate) : '<span class="badge b-red">가입 0회</span>'}</td>
+        <td style="text-align:center;">
+          <button type="button" class="btn btn-soft btn-xs tap" onclick="sendAccessGuideSmsV1011_('${esc(x.name)}')">💬 설치 안내 문자</button>
+        </td>
+      </tr>`).join('');
+
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-xs tap ${isNever ? 'btn-primary' : 'btn-soft'}" onclick="setAccessInactiveModeV1011_('NEVER')">누적 미가입자 (${st.totalEmp - st.everJoinedCnt}명)</button>
+            <button type="button" class="btn btn-xs tap ${!isNever ? 'btn-primary' : 'btn-soft'}" onclick="setAccessInactiveModeV1011_('PERIOD')">선택기간 미접속자 (${st.inactiveCnt}명)</button>
+          </div>
+          <button type="button" class="btn btn-soft btn-xs tap" onclick="copyInactiveListV1011_()">📋 부서별 미접속 명단 복사 (반장님 전달용)</button>
+        </div>
+        <div class="tbl-wrap" style="max-height:420px; overflow:auto;">
+          <table>
+            <thead><tr><th style="width:42px;text-align:center;">No</th><th>부서</th><th>성명</th><th>직군 · 권한</th><th style="text-align:center;">최근 접속</th><th style="text-align:center;">개별 안내</th></tr></thead>
+            <tbody>${trs || '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--green);font-weight:800;">🎉 해당 조건의 미접속자가 0명입니다! 전원 접속 완료!</td></tr>'}</tbody>
+          </table>
+        </div>`;
+    }
+  }
+
+  window.sendAccessGuideSmsV1011_ = function(empName) {
+    const url = (typeof getShortPortalUrl_ === 'function') ? getShortPortalUrl_() : 'https://taelimfood.github.io/hr/';
+    const msg = `[태림인사총무HR] ${empName}님, 모바일로 식단표·연차·위생복 신청이 가능합니다. 아래 링크를 눌러 1회 로그인해 주세요!\n${url}\n(초기 비밀번호: 생년월일 6자리)`;
+    if (typeof openSmsComposer_ === 'function') {
+      openSmsComposer_(empName, msg);
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(msg).then(() => showToast(`${empName}님 설치 안내 문구가 복사되었습니다.`));
+    }
+  };
+
+  window.copyInactiveListV1011_ = function() {
+    const st = computeAccessAnalytics_();
+    const isNever = _accState.inactiveMode === 'NEVER';
+    const list = st.empRows.filter(x => isNever ? !x.everJoined : x.periodDays === 0);
+    if (!list.length) { showToast('복사할 미접속자가 없습니다.'); return; }
+    const byDept = {};
+    list.forEach(x => { if (!byDept[x.dept]) byDept[x.dept] = []; byDept[x.dept].push(x.name); });
+    const title = isNever
+      ? `[태림HR 포털 미가입자 명단 (${list.length}명 / 기준일 ${st.today})]`
+      : `[태림HR 포털 기간 미접속자 명단 (${st.startDt}~${st.endDt}, ${list.length}명)]`;
+    const lines = [title];
+    Object.keys(byDept).sort().forEach(d => lines.push(`■ ${d} (${byDept[d].length}명): ${byDept[d].join(', ')}`));
+    const txt = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast(`부서별 미접속자 명단(${list.length}명)을 클립보드에 복사했습니다.`));
+    } else {
+      prompt('아래 명단을 복사해 주세요:', txt);
+    }
+  };
+
+  // ---------- 6) 5-Sheet Editable Excel (.xlsx) Export ----------
+  window.exportAccessStatsExcelV1011_ = function() {
+    if (typeof XLSX === 'undefined') {
+      showToast('엑셀 라이브러리가 로드되지 않았습니다. 잠시 후 다시 시도해 주세요.');
+      return;
+    }
+    const st = computeAccessAnalytics_();
+    const pctNum = (a, b) => b > 0 ? Math.round((a / b) * 1000) / 10 : 0;
+    const wb = XLSX.utils.book_new();
+
+    // Sheet 1: 요약리포트
+    const s1 = [
+      ['태림에프웰 HR 포털 이용 통계 요약 리포트'],
+      ['조회 기간', `${st.startDt} ~ ${st.endDt} (${st.spanDays}일)`, '출력 일시', nowStr()],
+      [],
+      ['[1. 핵심 도입 · 활성 지표]', '인원(명)', '비율(%)', '비고'],
+      ['대상 재직 인원', st.totalEmp, 100, '퇴사자 제외'],
+      ['누적 가입자 (최초 1회 이상 접속)', st.everJoinedCnt, pctNum(st.everJoinedCnt, st.totalEmp), `미가입 ${st.totalEmp - st.everJoinedCnt}명`],
+      ['선택 기간 활성자 (MAU/기간)', st.periodActiveCnt, pctNum(st.periodActiveCnt, st.totalEmp), `기간 미접속 ${st.inactiveCnt}명`],
+      ['오늘 접속자 (DAU)', st.dauCnt, pctNum(st.dauCnt, st.totalEmp), st.today],
+      ['최근 7일 활성자 (WAU)', st.wauCnt, pctNum(st.wauCnt, st.totalEmp), `${shiftIsoDate_(st.today, -6)} ~ ${st.today}`],
+      ['정기 이용자 (주 1회+ 기준)', st.weeklyPlusCnt, pctNum(st.weeklyPlusCnt, st.totalEmp), `핵심 ${st.coreCnt}명 + 정기 ${st.regularCnt}명`],
+      ['외국인 다국어 접속자', st.foreignUsers, pctNum(st.foreignUsers, Math.max(1, st.periodActiveCnt)), '한국어 외 언어 이용'],
+      ['앱 설치(PWA) 접속자', st.pwaUsers, pctNum(st.pwaUsers, Math.max(1, st.periodActiveCnt)), '바탕화면 아이콘 실행'],
+      ['비로그인 접속 기기 수', st.guestDevices, '-', '식단·공지 단순 조회 기기'],
+      [],
+      ['[2. 이용 빈도별 분포]', '인원(명)', '비율(%)', '기준'],
+      ['핵심 이용자 (주 3회+)', st.coreCnt, pctNum(st.coreCnt, st.totalEmp), `기간 내 ${st.thrCore}일 이상 접속`],
+      ['정기 이용자 (주 1~2회)', st.regularCnt, pctNum(st.regularCnt, st.totalEmp), `기간 내 ${st.thrRegular}일 이상 접속`],
+      ['간헐 이용자 (월 1~3회)', st.casualCnt, pctNum(st.casualCnt, st.totalEmp), '기간 내 1일 이상 접속'],
+      ['기간 미접속자', st.inactiveCnt, pctNum(st.inactiveCnt, st.totalEmp), '기간 내 접속 0회'],
+      [],
+      ['[3. 직군별 현황]', '재직(명)', '누적가입(명)', '가입률(%)', '기간활성(명)', '활성률(%)', '주1회+정기(명)', '미접속(명)']
+    ];
+    st.typeStats.forEach(g => s1.push([g.key, g.total, g.joined, pctNum(g.joined, g.total), g.active, pctNum(g.active, g.total), g.weekly, g.inactive]));
+    s1.push([]);
+    s1.push(['[4. 권한별 현황]', '대상(명)', '누적가입(명)', '가입률(%)', '기간활성(명)', '활성률(%)', '주1회+정기(명)', '미접속(명)']);
+    st.roleStats.forEach(g => s1.push([g.key, g.total, g.joined, pctNum(g.joined, g.total), g.active, pctNum(g.active, g.total), g.weekly, g.inactive]));
+    const ws1 = XLSX.utils.aoa_to_sheet(s1);
+    ws1['!cols'] = [{ wch: 30 }, { wch: 14 }, { wch: 14 }, { wch: 24 }, { wch: 14 }, { wch: 12 }, { wch: 14 }, { wch: 12 }];
+    XLSX.utils.book_append_sheet(wb, ws1, '요약리포트');
+
+    // Sheet 2: 일자별현황
+    const s2 = [['날짜', '요일', '로그인인원(명)', '재직대비접속률(%)', '총방문수', '비로그인기기(대)', '당일최초가입(명)', '접속자명단']];
+    st.rangeDates.forEach(d => {
+      const dm = st.dailyMap[d] || { users: new Set(), guests: new Set(), visits: 0, newUsers: new Set() };
+      s2.push([d, getDowKo_(d), dm.users.size, pctNum(dm.users.size, st.totalEmp), dm.visits, dm.guests.size, dm.newUsers.size, Array.from(dm.users).join(', ')]);
+    });
+    const ws2 = XLSX.utils.aoa_to_sheet(s2);
+    ws2['!cols'] = [{ wch: 13 }, { wch: 6 }, { wch: 14 }, { wch: 16 }, { wch: 11 }, { wch: 15 }, { wch: 15 }, { wch: 52 }];
+    XLSX.utils.book_append_sheet(wb, ws2, '일자별현황');
+
+    // Sheet 3: 부서별현황
+    const s3 = [['부서/반', '재직인원', '누적가입', '가입률(%)', '기간활성', '활성률(%)', '주1회+정기', '기간미접속', '총방문수']];
+    st.deptStats.forEach(g => s3.push([g.dept, g.total, g.joined, pctNum(g.joined, g.total), g.active, pctNum(g.active, g.total), g.weekly, g.inactive, g.visits]));
+    const ws3 = XLSX.utils.aoa_to_sheet(s3);
+    ws3['!cols'] = [{ wch: 18 }, { wch: 10 }, { wch: 10 }, { wch: 11 }, { wch: 10 }, { wch: 11 }, { wch: 12 }, { wch: 12 }, { wch: 12 }];
+    XLSX.utils.book_append_sheet(wb, ws3, '부서별현황');
+
+    // Sheet 4: 직원별상세
+    const s4 = [['사번', '성명', '부서/반', '직군', '권한', '누적가입여부', '최초접속일', '최근접속일', '누적접속일수', '기간접속일수', '기간방문수', '이용등급', '최근언어', '최근기기', '최근활동']];
+    st.empRows.slice().sort((a,b) => a.dept.localeCompare(b.dept) || b.periodDays - a.periodDays || a.name.localeCompare(b.name)).forEach(x => {
+      s4.push([x.code, x.name, x.dept, x.empType, x.role, x.everJoined ? '가입완료' : '미가입', x.firstDate || '-', x.lastDate || '-', x.allDays, x.periodDays, x.periodVisits, x.tier, x.lang ? (LANG_LABELS[x.lang] || x.lang) : '-', x.device || '-', x.event || '-']);
+    });
+    const ws4 = XLSX.utils.aoa_to_sheet(s4);
+    ws4['!cols'] = [{ wch: 11 }, { wch: 13 }, { wch: 14 }, { wch: 10 }, { wch: 12 }, { wch: 12 }, { wch: 13 }, { wch: 13 }, { wch: 12 }, { wch: 12 }, { wch: 11 }, { wch: 15 }, { wch: 11 }, { wch: 11 }, { wch: 24 }];
+    XLSX.utils.book_append_sheet(wb, ws4, '직원별상세');
+
+    // Sheet 5: 원본접속로그
+    const s5 = [['날짜', '최초시각', '최종시각', '성명', '부서', '직군', '권한', '언어', '기기', '접속경로', '방문횟수', '최종활동']];
+    st.filteredPeriodLogs.forEach(r => s5.push(r));
+    const ws5 = XLSX.utils.aoa_to_sheet(s5);
+    ws5['!cols'] = [{ wch: 13 }, { wch: 10 }, { wch: 10 }, { wch: 16 }, { wch: 14 }, { wch: 10 }, { wch: 12 }, { wch: 10 }, { wch: 11 }, { wch: 14 }, { wch: 10 }, { wch: 28 }];
+    XLSX.utils.book_append_sheet(wb, ws5, '원본접속로그');
+
+    const fname = `태림에프웰_HR포털_이용통계_${st.startDt}_${st.endDt}.xlsx`;
+    XLSX.writeFile(wb, fname);
+    showToast(`5개 시트 편집용 엑셀(${fname})을 다운로드했습니다.`);
+  };
+
+  // ---------- 7) Executive A4 Printable Report ----------
+  window.printAccessReportV1011_ = function() {
+    const st = computeAccessAnalytics_();
+    const pct = (a, b) => b > 0 ? (Math.round((a / b) * 1000) / 10).toFixed(1) : '0.0';
+    const deptRows = st.deptStats.map(g => `<tr>
+      <td><b>${esc(g.dept)}</b></td><td>${g.total}명</td><td>${g.joined}명 (${pct(g.joined,g.total)}%)</td>
+      <td><b>${g.active}명 (${pct(g.active,g.total)}%)</b></td><td>${g.weekly}명</td><td>${g.inactive}명</td>
+    </tr>`).join('');
+    const typeRows = st.typeStats.map(g => `<tr>
+      <td><b>${esc(g.key)}</b></td><td>${g.total}명</td><td>${g.joined}명 (${pct(g.joined,g.total)}%)</td>
+      <td><b>${g.active}명 (${pct(g.active,g.total)}%)</b></td><td>${g.weekly}명</td><td>${g.inactive}명</td>
+    </tr>`).join('');
+    const roleRows = st.roleStats.map(g => `<tr>
+      <td><b>${esc(g.key)}</b></td><td>${g.total}명</td><td>${g.joined}명 (${pct(g.joined,g.total)}%)</td>
+      <td><b>${g.active}명 (${pct(g.active,g.total)}%)</b></td><td>${g.weekly}명</td><td>${g.inactive}명</td>
+    </tr>`).join('');
+
+    const recentDaily = st.rangeDates.slice(-14).reverse().map(d => {
+      const dm = st.dailyMap[d] || { users: new Set(), guests: new Set(), visits: 0, newUsers: new Set() };
+      return `<tr><td>${d} (${getDowKo_(d)})</td><td><b>${dm.users.size}명</b></td><td>${pct(dm.users.size, st.totalEmp)}%</td><td>${dm.visits}회</td><td>${dm.guests.size}대</td><td>${dm.newUsers.size ? '+'+dm.newUsers.size : '-'}</td></tr>`;
+    }).join('');
+
+    const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>태림에프웰 HR 포털 이용 통계 보고서</title>
+    <style>
+      body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#eef2f7;margin:0;padding:18px;color:#111827;}
+      .no-print{max-width:210mm;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;background:#0F172A;color:#fff;padding:10px 16px;border-radius:10px;}
+      .no-print button{border:none;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;margin-left:6px;}
+      .sheet{max-width:210mm;min-height:270mm;margin:0 auto;background:#fff;padding:18mm 15mm;box-shadow:0 8px 24px rgba(0,0,0,0.12);box-sizing:border-box;}
+      h1{margin:0 0 4px;font-size:20px;color:#0F172A;}
+      .meta{font-size:12px;color:#475569;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #0168B7;display:flex;justify-content:space-between;}
+      .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
+      .kpi{border:1px solid #CBD5E1;border-top:3px solid #0168B7;border-radius:8px;padding:10px;}
+      .kpi .l{font-size:11px;color:#475569;font-weight:700;}
+      .kpi .v{font-size:19px;font-weight:900;margin:4px 0 2px;color:#0F172A;}
+      .kpi .s{font-size:10.5px;color:#64748B;}
+      h2{font-size:13.5px;margin:14px 0 6px;color:#0168B7;border-left:4px solid #0168B7;padding-left:8px;}
+      table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:10px;}
+      th,td{border:1px solid #CBD5E1;padding:5px 7px;text-align:center;}
+      th{background:#F1F5F9;font-weight:800;color:#1E293B;}
+      td:first-child{text-align:left;}
+      .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+      @media print{body{background:#fff;padding:0;}.no-print{display:none!important;}.sheet{box-shadow:none;padding:12mm 10mm;}}
+    </style></head><body>
+    <div class="no-print">
+      <span style="font-size:13px;font-weight:700;">📊 태림에프웰 HR 포털 이용 통계 보고서 (${st.startDt} ~ ${st.endDt})</span>
+      <div><button style="background:#0168B7;color:#fff;" onclick="window.print()">🖨️ PDF 저장 / 인쇄</button><button style="background:#334155;color:#fff;" onclick="window.close()">닫기</button></div>
+    </div>
+    <div class="sheet">
+      <h1>태림에프웰 모바일 HR 포털 이용 통계 보고서</h1>
+      <div class="meta"><span>조회 기간: <b>${st.startDt} ~ ${st.endDt}</b> (${st.spanDays}일간) · 대상 재직 ${st.totalEmp}명</span><span>작성일: ${nowStr()} · 인사총무팀</span></div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">누적 가입률 (1회+)</div><div class="v">${st.everJoinedCnt} / ${st.totalEmp}명</div><div class="s">${pct(st.everJoinedCnt,st.totalEmp)}% (미가입 ${st.totalEmp-st.everJoinedCnt}명)</div></div>
+        <div class="kpi" style="border-top-color:#0A8754;"><div class="l">기간 활성 (MAU)</div><div class="v">${st.periodActiveCnt}명 (${pct(st.periodActiveCnt,st.totalEmp)}%)</div><div class="s">오늘 ${st.dauCnt}명 · 최근7일 ${st.wauCnt}명</div></div>
+        <div class="kpi" style="border-top-color:#6344C6;"><div class="l">정기 이용 (주1회+)</div><div class="v">${st.weeklyPlusCnt}명 (${pct(st.weeklyPlusCnt,st.totalEmp)}%)</div><div class="s">핵심 ${st.coreCnt} · 정기 ${st.regularCnt} · 간헐 ${st.casualCnt}</div></div>
+        <div class="kpi" style="border-top-color:#0B7A8C;"><div class="l">현장 정착 보조</div><div class="v">앱 ${st.pwaUsers}명</div><div class="s">외국인 ${st.foreignUsers}명 · 비로그인 ${st.guestDevices}대</div></div>
+      </div>
+      <div class="g2">
+        <div><h2>직군별 이용 현황</h2><table><thead><tr><th>직군</th><th>재직</th><th>누적가입</th><th>기간활성</th><th>정기</th><th>미접속</th></tr></thead><tbody>${typeRows}</tbody></table></div>
+        <div><h2>권한별 이용 현황</h2><table><thead><tr><th>권한</th><th>대상</th><th>누적가입</th><th>기간활성</th><th>정기</th><th>미접속</th></tr></thead><tbody>${roleRows}</tbody></table></div>
+      </div>
+      <h2>부서별 정착 현황</h2>
+      <table><thead><tr><th>부서 / 반</th><th>재직</th><th>누적 가입 (도입률)</th><th>기간 활성 (활성률)</th><th>주1회+ 정기</th><th>기간 미접속</th></tr></thead><tbody>${deptRows}</tbody></table>
+      <h2>최근 일자별 접속 추이 (최근 14일)</h2>
+      <table><thead><tr><th>날짜</th><th>로그인 인원</th><th>접속률</th><th>총 방문수</th><th>비로그인 기기</th><th>당일 신규가입</th></tr></thead><tbody>${recentDaily}</tbody></table>
+    </div></body></html>`;
+
+    const w = window.open('', '_blank', 'width=860,height=980');
+    if (!w) { showToast('팝업이 차단되어 있습니다. 브라우저 팝업 허용 후 다시 눌러 주세요.'); return; }
+    w.document.open(); w.document.write(html); w.document.close();
+  };
+
+  // Auto-prefetch access logs gently after admin console boots
+  if (typeof window.syncFromServer === 'function') {
+    const _origAdmSync = window.syncFromServer;
+    let _accPrefetched = false;
+    window.syncFromServer = async function() {
+      const r = await _origAdmSync.apply(this, arguments);
+      if (!_accPrefetched && app.apiUrl && app.role === 'admin') {
+        _accPrefetched = true;
+        setTimeout(() => loadAccessLogsV1011_(false), 1800);
+      }
+      return r;
+    };
+  }
+})();
+</script>
+<!-- taerim-hr-export-v10.11-access-stats -->

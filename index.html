@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 포털 v10.10.1 (GitHub chars/ Smart Rotation + NewYear/Holiday/Weather/Birthday Auto Mascot) -->
+<!-- 태림인사총무HR 포털 v10.11 (일자별 접속 통계 자동수집 + GitHub chars/ Smart Rotation) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -22823,3 +22823,203 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <!-- taerim-hr-export-v10.10-chars-smart-rotation -->
+
+<script>
+/* ==================== v10.11: 일자별 접속 통계 자동 수집 (Index Portal) ==================== */
+(function() {
+  const KEY_VLOG_DAY = 'taerim_hr_vlog_v11';
+  const KEY_GUEST_ID = 'taerim_hr_guest_id_v11';
+
+  function getKstTodayV11_() {
+    try {
+      const now = new Date();
+      const kst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+      const y = kst.getFullYear();
+      const m = String(kst.getMonth() + 1).padStart(2, '0');
+      const d = String(kst.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    } catch (e) {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  function getAccessDeviceV11_() {
+    try {
+      const isPwa = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      if (isPwa) return '앱(PWA)';
+      if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')) return '모바일';
+      return 'PC';
+    } catch (e) { return '모바일'; }
+  }
+
+  function getGuestNameV11_() {
+    try {
+      let gid = localStorage.getItem(KEY_GUEST_ID);
+      if (!gid) {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = '';
+        for (let i = 0; i < 4; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+        gid = '미로그인(기기#' + code + ')';
+        localStorage.setItem(KEY_GUEST_ID, gid);
+      }
+      return gid;
+    } catch (e) {
+      return '미로그인(기기)';
+    }
+  }
+
+  function resolveEmpMetaV11_(empName) {
+    const nm = String(empName || '').trim();
+    if (!nm) return { dept: '-', empType: '미로그인', role: '미로그인' };
+    const emps = (window.app && app.data && Array.isArray(app.data.employees)) ? app.data.employees : [];
+    const emp = emps.find(e => String(e[1] || '').trim() === nm);
+    const dept = emp ? String(emp[2] || '-').trim() : '-';
+    const pos = emp ? String(emp[3] || '').trim() : '';
+    const rawType = emp ? String(emp[4] || '').trim() : '';
+    let empType = '현장직';
+    if (rawType === '관리직') empType = '관리직';
+    else if (rawType.includes('촉탁') || pos.includes('촉탁')) empType = '촉탁직';
+    else if (rawType) empType = '현장직';
+
+    let role = '사원';
+    try {
+      const cfg = (window.app && app.data && app.data.config) || {};
+      const smRaw = cfg.siteManagers || [];
+      const smList = Array.isArray(smRaw) ? smRaw : String(smRaw || '').split(',').map(s => s.trim()).filter(Boolean);
+      if (smList.includes(nm)) {
+        role = '현장관리자';
+      } else {
+        const dlMap = cfg.deptLeaders || {};
+        const isLeader = Object.keys(dlMap).some(d => {
+          const v = dlMap[d];
+          const arr = Array.isArray(v) ? v : String(v || '').split(',').map(s => s.trim());
+          return arr.includes(nm);
+        });
+        if (isLeader) role = '반장';
+      }
+    } catch (e) {}
+
+    return { dept, empType, role };
+  }
+
+  function readSentKeysV11_(today) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY_VLOG_DAY) || 'null');
+      if (raw && raw.date === today && Array.isArray(raw.keys)) return raw.keys;
+    } catch (e) {}
+    return [];
+  }
+
+  function saveSentKeysV11_(today, keys) {
+    try {
+      localStorage.setItem(KEY_VLOG_DAY, JSON.stringify({ date: today, keys: keys.slice(-40) }));
+    } catch (e) {}
+  }
+
+  window.logPortalVisitV1011_ = function(eventLabel, forceSend) {
+    try {
+      if (!window.app || !app.apiUrl) return;
+      const today = getKstTodayV11_();
+      const user = String(app.user || '').trim();
+      const name = user || getGuestNameV11_();
+      const meta = user ? resolveEmpMetaV11_(user) : { dept: '-', empType: '미로그인', role: '미로그인' };
+      const lang = String(app.lang || 'ko').trim() || 'ko';
+      const device = getAccessDeviceV11_();
+      const ev = String(eventLabel || (user ? '방문' : '비로그인조회')).trim();
+
+      const dedupKey = `${name}|${ev}|${lang}`;
+      const sent = readSentKeysV11_(today);
+      if (!forceSend && sent.includes(dedupKey)) return;
+      if (!sent.includes(dedupKey)) {
+        sent.push(dedupKey);
+        saveSentKeysV11_(today, sent);
+      }
+
+      const payload = {
+        action: 'LOG_VISIT',
+        visit: {
+          name: name,
+          dept: meta.dept,
+          empType: meta.empType,
+          role: meta.role,
+          lang: lang,
+          device: device,
+          page: '직원포털',
+          event: ev
+        }
+      };
+      fetch(app.apiUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    } catch (e) {}
+  };
+
+  // Wrap verifyMyLogin -> log login immediately
+  if (typeof window.verifyMyLogin === 'function') {
+    const _origLogin = window.verifyMyLogin;
+    window.verifyMyLogin = function() {
+      const prevUser = window.app ? app.user : '';
+      const r = _origLogin.apply(this, arguments);
+      if (window.app && app.user && app.user !== prevUser) {
+        setTimeout(() => window.logPortalVisitV1011_('로그인', true), 200);
+      }
+      return r;
+    };
+  }
+
+  // Wrap syncFromServer -> log initial daily visit once employees/config are hydrated
+  if (typeof window.syncFromServer === 'function') {
+    const _origSync = window.syncFromServer;
+    let _bootPingDone = false;
+    window.syncFromServer = async function() {
+      const r = await _origSync.apply(this, arguments);
+      if (!_bootPingDone && window.app && app.apiUrl) {
+        _bootPingDone = true;
+        setTimeout(() => window.logPortalVisitV1011_(app.user ? '방문' : '비로그인조회', false), 550);
+      }
+      return r;
+    };
+  }
+
+  // Wrap setLang -> update language when foreign staff selects their language
+  if (typeof window.setLang === 'function') {
+    const _origLang = window.setLang;
+    window.setLang = function(lang) {
+      const r = _origLang.apply(this, arguments);
+      if (lang && lang !== 'ko' && window.app && app.apiUrl) {
+        setTimeout(() => window.logPortalVisitV1011_('다국어이용', false), 400);
+      }
+      return r;
+    };
+  }
+
+  // Wrap postToServer -> silently record meaningful field actions
+  if (typeof window.postToServer === 'function') {
+    const _origPost = window.postToServer;
+    window.postToServer = function(payload) {
+      const res = _origPost.apply(this, arguments);
+      try {
+        const act = payload && payload.action;
+        let evName = '';
+        if (act === 'SUBMIT_REQUEST') {
+          const kd = payload.request && payload.request.kind;
+          evName = kd === 'UNIFORM' ? '위생복신청' : (kd === 'CERT' ? '증명서신청' : (kd === 'REINSTATE' ? '복직원신청' : '연차신청'));
+        } else if (act === 'SUBMIT_ATT_FIX') evName = '출퇴근정정';
+        else if (act === 'SUBMIT_MEAL30_BATCH') evName = '식사30분신청';
+        else if (act === 'SIGN_TRAINING') evName = '교육서명';
+        else if (act === 'SIGN_UNIFORM_RECEIPT') evName = '위생복수령서명';
+        else if (act === 'SIGN_LEAVE_POST') evName = '연차사후서명';
+        else if (act === 'SUBMIT_SUGGESTION') evName = '건의등록';
+        else if (act === 'TOGGLE_MEAL_DINNER') evName = '석식신청';
+        else if (act === 'TOGGLE_MEAL_LIKE') evName = '식단좋아요';
+        if (evName) setTimeout(() => window.logPortalVisitV1011_(evName, false), 700);
+      } catch (e) {}
+      return res;
+    };
+  }
+})();
+</script>
+<!-- taerim-hr-export-v10.11-access-stats -->
