@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 포털 v10.10 (GitHub chars/ Smart Rotation + NewYear/Holiday/Weather/Birthday Auto Mascot) -->
+<!-- 태림인사총무HR 포털 v10.10.1 (GitHub chars/ Smart Rotation + NewYear/Holiday/Weather/Birthday Auto Mascot) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -11499,6 +11499,10 @@ let _idxSplashShownAt = Date.now();
 function initIdxSplashCharacter_() {
   _idxSplashShownAt = Date.now();
   applyInnerMascots_();
+  if (typeof window.applySmartSplashCharV1010_ === 'function') {
+    window.applySmartSplashCharV1010_(false);
+    return;
+  }
   const img = document.getElementById('splash-char-img');
   if (!img) return;
   let rot = 0;
@@ -22766,7 +22770,7 @@ window.addEventListener('DOMContentLoaded', () => {
     return HR_SPLASH_CHAR_IMGS[1] || HR_SPLASH_CHAR_IMGS[0];
   }
 
-  window.applySmartSplashCharV1010_ = function() {
+  window.applySmartSplashCharV1010_ = function(force) {
     const img = document.getElementById('splash-char-img');
     if (!img) return;
     const persona = pickPersonaOnce_();
@@ -22775,18 +22779,21 @@ window.addEventListener('DOMContentLoaded', () => {
 
     if (theme === 'default') {
       img.onerror = null;
+      img.dataset.v1010Sig = persona + ':default';
       if (builtin) img.src = builtin;
       return;
     }
 
-    const chain = [];
-    chain.push(`chars/${persona}/${theme}.webp`);
-    if (persona !== 'manager') chain.push(`chars/manager/${theme}.webp`);
-    if (builtin) chain.push(builtin);
-
     const sigKey = persona + ':' + theme;
-    if (img.dataset.v1010Sig === sigKey) return;
+    const curSrc = img.getAttribute('src') || '';
+    const alreadyExternal = curSrc.indexOf('chars/') !== -1 && img.dataset.v1010Sig === sigKey;
+    if (!force && alreadyExternal) return;
     img.dataset.v1010Sig = sigKey;
+
+    const chain = [];
+    chain.push(`./chars/${persona}/${theme}.webp`);
+    if (persona !== 'manager') chain.push(`./chars/manager/${theme}.webp`);
+    if (builtin) chain.push(builtin);
 
     let step = 0;
     const tryNext = () => {
@@ -22798,27 +22805,19 @@ window.addEventListener('DOMContentLoaded', () => {
     tryNext();
   };
 
-  const _origInit = window.initIdxSplashCharacter_;
-  if (typeof _origInit === 'function') {
-    window.initIdxSplashCharacter_ = function() {
-      const r = _origInit.apply(this, arguments);
-      window.applySmartSplashCharV1010_();
-      return r;
-    };
-  }
   const _origWxHero = window.renderIdxSplashWeatherHero_;
   if (typeof _origWxHero === 'function') {
     window.renderIdxSplashWeatherHero_ = function() {
       const r = _origWxHero.apply(this, arguments);
-      window.applySmartSplashCharV1010_();
+      window.applySmartSplashCharV1010_(false);
       return r;
     };
   }
 
+  // Apply immediately on parse AND on DOMContentLoaded
+  window.applySmartSplashCharV1010_(true);
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => window.applySmartSplashCharV1010_());
-  } else {
-    window.applySmartSplashCharV1010_();
+    document.addEventListener('DOMContentLoaded', () => window.applySmartSplashCharV1010_(false));
   }
 })();
 </script>
