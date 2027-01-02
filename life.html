@@ -580,6 +580,7 @@
       <span class="lf-mag-tag" id="t-nav-tag">✨ 태림 라운지 LIFE</span>
     </a>
     <div class="lf-nav-right">
+      <span id="lf-live-pill" style="display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(148,163,184,0.16);color:var(--ink-3);border:1px solid var(--line);white-space:nowrap;">● 동기화 대기</span>
       <button type="button" class="lf-icon-btn" id="lf-dark-btn" onclick="toggleLifeDark()" title="다크 모드">🌙</button>
       <select class="lf-lang-sel" id="lf-lang-sel" onchange="setLifeLang(this.value)" aria-label="Language">
         <option value="ko">🇰🇷 한</option>
@@ -1510,7 +1511,7 @@ async function votePoll(optionId) {
   renderAll();
   if (wasFirst) launchMiniConfetti();
   showToast(t('votedMsg'));
-  try { await apiPost({ action: 'VOTE_LIFE_POLL', voter, optionId }); } catch (e) {}
+  try { const r = await apiPost({ action: 'VOTE_LIFE_POLL', voter, optionId }); if (r && r.ok && window.taerimRt_) window.taerimRt_.emit('life', 'poll_vote'); } catch (e) {}
 }
 
 async function voteLunchMood(mood) {
@@ -1526,7 +1527,7 @@ async function voteLunchMood(mood) {
   renderAll();
   if (mood === 'great') launchMiniConfetti();
   showToast(t('moodOk'));
-  try { await apiPost({ action: 'SAVE_LIFE_DATA', lifeData: lf.data }); } catch (e) {}
+  try { const r = await apiPost({ action: 'SAVE_LIFE_DATA', lifeData: lf.data }); if (r && r.ok && window.taerimRt_) window.taerimRt_.emit('life', 'life_update'); } catch (e) {}
 }
 
 async function voteBalance(side) {
@@ -1537,7 +1538,7 @@ async function voteBalance(side) {
   saveLifeCacheLocal();
   renderAll();
   showToast('밸런스 투표가 반영되었습니다! ⚡');
-  try { await apiPost({ action: 'SAVE_LIFE_DATA', lifeData: lf.data }); } catch (e) {}
+  try { const r = await apiPost({ action: 'SAVE_LIFE_DATA', lifeData: lf.data }); if (r && r.ok && window.taerimRt_) window.taerimRt_.emit('life', 'life_update'); } catch (e) {}
 }
 
 async function answerOxQuiz(pick) {
@@ -1556,7 +1557,7 @@ async function answerOxQuiz(pick) {
   renderAll();
   if (correct) { launchMiniConfetti(); showToast('🎉 정답! 안전 퀴즈 추첨에 자동 응모되었습니다!'); }
   else showToast('😅 오답입니다! 해설을 확인해 보세요.');
-  try { await apiPost({ action: 'SAVE_LIFE_DATA', lifeData: lf.data }); } catch (e) {}
+  try { const r = await apiPost({ action: 'SAVE_LIFE_DATA', lifeData: lf.data }); if (r && r.ok && window.taerimRt_) window.taerimRt_.emit('life', 'life_update'); } catch (e) {}
 }
 
 async function submitWishMenu() {
@@ -1586,7 +1587,7 @@ async function submitWishMenu() {
   saveLifeCacheLocal();
   renderAll();
   showToast(t('wishOk'));
-  try { await apiPost({ action: 'SAVE_LIFE_DATA', lifeData: lf.data }); } catch (e) {}
+  try { const r = await apiPost({ action: 'SAVE_LIFE_DATA', lifeData: lf.data }); if (r && r.ok && window.taerimRt_) window.taerimRt_.emit('life', 'life_update'); } catch (e) {}
 }
 
 async function toggleWishLike(id) {
@@ -1600,7 +1601,7 @@ async function toggleWishLike(id) {
   item.likes = item.likedBy.length;
   saveLifeCacheLocal();
   renderAll();
-  try { await apiPost({ action: 'SAVE_LIFE_DATA', lifeData: lf.data }); } catch (e) {}
+  try { const r = await apiPost({ action: 'SAVE_LIFE_DATA', lifeData: lf.data }); if (r && r.ok && window.taerimRt_) window.taerimRt_.emit('life', 'life_update'); } catch (e) {}
 }
 
 async function cheerBirthday(key) {
@@ -1613,7 +1614,7 @@ async function cheerBirthday(key) {
   saveLifeCacheLocal();
   renderAll();
   if (idx < 0) { launchMiniConfetti(); showToast('따뜻한 생일 축하가 전달되었습니다! 🎂'); }
-  try { await apiPost({ action: 'SAVE_LIFE_DATA', lifeData: lf.data }); } catch (e) {}
+  try { const r = await apiPost({ action: 'SAVE_LIFE_DATA', lifeData: lf.data }); if (r && r.ok && window.taerimRt_) window.taerimRt_.emit('life', 'life_update'); } catch (e) {}
 }
 
 async function submitPraise() {
@@ -1639,6 +1640,7 @@ async function submitPraise() {
       renderAll();
       closeModal('m-praise');
       launchMiniConfetti();
+      if (window.taerimRt_) window.taerimRt_.emit('life', 'new_praise');
       showToast(`${toName}님께 따뜻한 칭찬 카드가 전달되었습니다 💌`);
     } else showToast('저장에 실패했습니다. 잠시 후 다시 시도해 주세요.');
   } catch (e) { showToast('통신 오류가 발생했습니다.'); }
@@ -1658,12 +1660,13 @@ async function reactItem(kind, id) {
     saveLifeCacheLocal();
     renderAll();
   }
-  try { await apiPost({ action: 'REACT_LIFE_EVENT', kind, id, user }); } catch (e) {}
+  try { const r = await apiPost({ action: 'REACT_LIFE_EVENT', kind, id, user }); if (r && r.ok && window.taerimRt_) window.taerimRt_.emit('life', 'react_' + kind); } catch (e) {}
 }
 
 function applyServerLifePayload(j) {
   if (!j || !j.ok) return false;
   if (Array.isArray(j.employees) && j.employees.length) lf.employees = j.employees;
+  if (j.config && j.config.supabaseUrl && window.taerimRt_) window.taerimRt_.setCfg(j.config.supabaseUrl, j.config.supabaseKey);
   if (Array.isArray(j.meals) && j.meals.length) lf.meals = j.meals;
   if (j.mealLikes && typeof j.mealLikes === 'object') lf.mealLikes = j.mealLikes;
   let gotLife = false;
@@ -1713,10 +1716,231 @@ window.addEventListener('DOMContentLoaded', () => {
 <script id="taerim-life-v106-step1">
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  const opens = Array.from(document.querySelectorAll('.modal-mask.open'));
+  const opens = Array.from(document.querySelectorAll('.modal-bg.open, .modal-mask.open'));
   if (opens.length) opens[opens.length - 1].classList.remove('open');
 });
 </script>
+
+<script id="taerim-step3-realtime-life">
+(function() {
+  const DEFAULT_SB_URL = 'https://qxgbktozxilpzsqtaqjj.supabase.co';
+  const DEFAULT_SB_KEY = 'sb_publishable_65Z0tMGimsHuFSd9xEmGJg_bg4DzdM8';
+  const SB_BUCKET = 'taerim-media';
+  const SB_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  const WATCH = ["life", "meals"];
+  const CLIENT_ID = 'c_' + Math.random().toString(36).slice(2, 10);
+
+  let _sbUrl = DEFAULT_SB_URL;
+  let _sbKey = DEFAULT_SB_KEY;
+  let _client = null;
+  let _channel = null;
+  let _status = 'idle';
+  let _debounceTimer = null;
+  let _pendingCh = '';
+  let _pendingNote = '';
+  let _lastEmitAt = 0;
+
+  function sbHeaders(key, extra) {
+    const h = Object.assign({ 'apikey': key }, extra || {});
+    if (key && key.startsWith('eyJ')) h['Authorization'] = 'Bearer ' + key;
+    return h;
+  }
+
+  function setStatus(st) {
+    _status = st;
+    if (typeof window._onTaerimRtStatus_ === 'function') {
+      try { window._onTaerimRtStatus_(st); } catch (e) {}
+    }
+  }
+
+  function loadSdk() {
+    return new Promise((resolve) => {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        resolve(true); return;
+      }
+      const existing = document.querySelector('script[data-sb-sdk="1"]');
+      if (existing) {
+        existing.addEventListener('load', () => resolve(Boolean(window.supabase && window.supabase.createClient)), { once: true });
+        existing.addEventListener('error', () => resolve(false), { once: true });
+        setTimeout(() => resolve(Boolean(window.supabase && window.supabase.createClient)), 5000);
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = SB_CDN;
+      s.async = true;
+      s.dataset.sbSdk = '1';
+      s.onload = () => resolve(Boolean(window.supabase && window.supabase.createClient));
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+    });
+  }
+
+  function scheduleCallback(chKey, note, delayMs) {
+    if (WATCH.length && WATCH.indexOf(chKey) === -1) return;
+    _pendingCh = chKey;
+    _pendingNote = note || '';
+    clearTimeout(_debounceTimer);
+    _debounceTimer = setTimeout(() => {
+      const c = _pendingCh, n = _pendingNote;
+      syncLifeData(); showToast('⚡ 복지 라운지가 실시간 업데이트되었습니다!');
+    }, delayMs);
+  }
+
+  async function initRealtime() {
+    if (!_sbUrl || !_sbKey) return false;
+    setStatus('connecting');
+    const ok = await loadSdk();
+    if (!ok) { setStatus('offline'); return false; }
+    try {
+      if (_channel && _client) {
+        try { _client.removeChannel(_channel); } catch (e) {}
+      }
+      _client = window.supabase.createClient(_sbUrl, _sbKey, {
+        auth: { persistSession: false, autoRefreshToken: false },
+        realtime: { params: { eventsPerSecond: 10 } }
+      });
+      _channel = _client
+        .channel('taerim-live', { config: { broadcast: { self: false } } })
+        .on('broadcast', { event: 'signal' }, (msg) => {
+          const p = (msg && msg.payload) || {};
+          if (p.cid === CLIENT_ID) return;
+          const arr = Array.isArray(p.channels) ? p.channels : (p.channel ? [p.channel] : []);
+          const hit = arr.find(k => !WATCH.length || WATCH.indexOf(k) >= 0);
+          if (hit) scheduleCallback(hit, p.note || '', 550);
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'hr_live_signals' }, (payload) => {
+          const row = (payload && payload.new) || {};
+          const k = String(row.channel_key || '');
+          if (!k) return;
+          if (Date.now() - _lastEmitAt < 2500 && _pendingCh === '') {
+            // Allow remote peers; skip quick self-echo from DB WAL right after emit
+          }
+          scheduleCallback(k, row.note || '', 900);
+        })
+        .subscribe((st) => {
+          if (st === 'SUBSCRIBED') setStatus('live');
+          else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') setStatus('retry');
+          else if (st === 'CLOSED') setStatus('offline');
+        });
+      return true;
+    } catch (e) {
+      setStatus('offline');
+      return false;
+    }
+  }
+
+  async function emit(channels, note) {
+    const arr = Array.isArray(channels) ? channels : [channels];
+    const clean = arr.map(x => String(x || '').trim().toLowerCase()).filter(Boolean);
+    if (!clean.length) return;
+    _lastEmitAt = Date.now();
+    // 1) Instant Broadcast (~100ms)
+    try {
+      if (_channel && _status === 'live') {
+        _channel.send({
+          type: 'broadcast',
+          event: 'signal',
+          payload: { channels: clean, note: String(note || '').slice(0, 60), cid: CLIENT_ID, ts: Date.now() }
+        });
+      }
+    } catch (e) {}
+    // 2) Persistent DB WAL signal via RPC (catches reconnecting / background tabs)
+    for (let i = 0; i < clean.length; i++) {
+      try {
+        fetch(`${_sbUrl}/rest/v1/rpc/hr_emit_live_signal`, {
+          method: 'POST',
+          headers: sbHeaders(_sbKey, { 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ p_channel: clean[i], p_note: String(note || '').slice(0, 60) })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+  }
+
+  async function uploadImageBlob(folder, blob, ext, contentType) {
+    const rnd = Math.random().toString(36).slice(2, 8);
+    const path = `${folder}/${Date.now()}_${rnd}.${ext || 'jpg'}`;
+    const resp = await fetch(`${_sbUrl}/storage/v1/object/${SB_BUCKET}/${path}`, {
+      method: 'POST',
+      headers: sbHeaders(_sbKey, {
+        'Content-Type': contentType || 'image/jpeg',
+        'x-upsert': 'true'
+      }),
+      body: blob
+    });
+    if (!resp.ok) {
+      const errTxt = await resp.text().catch(() => '');
+      throw new Error(`UPLOAD_${resp.status}: ${errTxt.slice(0, 120)}`);
+    }
+    return `${_sbUrl}/storage/v1/object/public/${SB_BUCKET}/${path}`;
+  }
+
+  async function rpc(fnName, params) {
+    const resp = await fetch(`${_sbUrl}/rest/v1/rpc/${fnName}`, {
+      method: 'POST',
+      headers: sbHeaders(_sbKey, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify(params || {})
+    });
+    const txt = await resp.text();
+    let json = null;
+    try { json = txt ? JSON.parse(txt) : null; } catch (e) {}
+    if (!resp.ok) throw new Error((json && (json.message || json.hint || json.error)) || `HTTP ${resp.status}`);
+    return json;
+  }
+
+  function setCfg(url, key) {
+    const nu = String(url || '').trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+    const nk = String(key || '').trim();
+    if (!nu || !nk || nk.startsWith('sb_secret_') || nk.includes('service_role')) return;
+    if (nu !== _sbUrl || nk !== _sbKey) {
+      _sbUrl = nu; _sbKey = nk;
+      initRealtime();
+    }
+  }
+
+  window.taerimRt_ = { init: initRealtime, emit, uploadImageBlob, rpc, setCfg, status: () => _status };
+  
+  window._onTaerimRtStatus_ = function(st) {
+    const el = document.getElementById('lf-live-pill');
+    if (!el) return;
+    if (st === 'live') {
+      el.textContent = '⚡ 실시간';
+      el.style.background = 'rgba(16,185,129,0.16)';
+      el.style.color = '#059669';
+      el.style.borderColor = 'rgba(16,185,129,0.45)';
+    } else if (st === 'connecting' || st === 'retry') {
+      el.textContent = '● 연결중';
+      el.style.background = 'rgba(245,158,11,0.15)';
+      el.style.color = '#B45309';
+      el.style.borderColor = 'rgba(245,158,11,0.35)';
+    } else {
+      el.textContent = '● 일반모드';
+      el.style.background = 'rgba(148,163,184,0.14)';
+      el.style.color = 'var(--ink-3)';
+      el.style.borderColor = 'var(--line)';
+    }
+  };
+  // Instant meal seed from Step 2 daily_cache.json
+  (async function seedMealsFromCache() {
+    try {
+      if (location.protocol === 'file:') return;
+      const r = await fetch('data/daily_cache.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-cache' });
+      if (!r.ok) return;
+      const dc = await r.json();
+      if (dc && typeof lf !== 'undefined' && (!Array.isArray(lf.meals) || !lf.meals.length)) {
+        const arr = [dc.todayMeal, dc.tomorrowMeal].filter(m => m && m.date && (m.lunch || m.dinner));
+        if (arr.length) { lf.meals = arr; renderAll(); }
+      }
+    } catch (e) {}
+  })();
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initRealtime, 250));
+  } else {
+    setTimeout(initRealtime, 250);
+  }
+})();
+</script>
+<!-- taerim-life-v3.2-step3-realtime -->
 </body>
 </html>
-<!-- taerim-life-v3.1-step1-2027-foundation -->
+

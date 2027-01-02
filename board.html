@@ -221,7 +221,8 @@
         <div class="tv-brand-txt" id="tv-title">태림에프웰 스마트 현장 현황판</div>
         <div style="font-size:12.5px; color:var(--ink-3); font-weight:600;" id="tv-sync-time">구글 시트 실시간 자동 동기화 (5분 주기)</div>
       </div>
-      <span class="tv-sync-pill"><span class="live-dot"></span><span id="tv-live-txt">LIVE 연동</span></span>
+      <span id="tv-weather-pill" style="display:none;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;font-size:13.5px;font-weight:800;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.38);color:#BAE6FD;"></span>
+      <span class="tv-sync-pill" id="tv-live-pill"><span class="live-dot"></span><span id="tv-live-txt">LIVE 연동</span></span>
     </div>
     <div class="tv-clock-wrap">
       <span class="tv-shift-pill" id="tv-shift">-</span>
@@ -480,7 +481,7 @@ function renderSlide() {
           <div class="qr-tv-box" style="border-color:rgba(56,189,248,0.5);">
             <div class="qr-img-frame"><img src="${qr1}" alt="HR Portal QR"></div>
             <div>
-              <div style="font-size:14px; font-weight:800; color:var(--cyan); margin-bottom:6px;">전 직원 모바일 포털 (7개국어)</div>
+              <div style="font-size:14px; font-weight:800; color:var(--cyan); margin-bottom:6px;">전 직원 모바일 포털 (8개국어)</div>
               <div style="font-size:28px; font-weight:900; margin-bottom:10px;">태림 HR 포털</div>
               <div style="font-size:17px; color:var(--ink-2); line-height:1.6;">• 연차·반차·반반차 신청<br>• 위생복 신청 & 수령 서명<br>• 내 근무달력 · 주간 식단표 · 안전교육</div>
             </div>
@@ -524,20 +525,37 @@ async function syncBoardData(manual = false) {
     const sep = url.includes('?') ? '&' : '?';
     const res = await fetch(`${url}${sep}lite=1&nocache=1`, { cache: 'no-store' });
     const j = await res.json();
+    let gotCfg = false;
     if (j && j.ok) {
+      if (j.config && j.config.supabaseUrl && window.taerimRt_) {
+        window.taerimRt_.setCfg(j.config.supabaseUrl, j.config.supabaseKey);
+      }
       if (Array.isArray(j.meals)) tv.meals = j.meals;
       if (Array.isArray(j.notices)) tv.notices = j.notices;
       if (Array.isArray(j.employees)) tv.employees = j.employees;
       if (j.boardConfig && typeof j.boardConfig === 'object') {
         tv.cfg = Object.assign({}, DEFAULT_BOARD_CFG, j.boardConfig);
         tv.cfg.slides = Object.assign({}, DEFAULT_BOARD_CFG.slides, j.boardConfig.slides || {});
+        gotCfg = true;
       }
-      rebuildActiveSlides();
-      renderSlide();
-      const now = new Date(), p = n => String(n).padStart(2,'0');
-      document.getElementById('tv-sync-time').textContent = `최근 자동 동기화: ${p(now.getHours())}:${p(now.getMinutes())} (5분마다 자동 갱신)`;
-      document.getElementById('tv-live-txt').textContent = manual ? '갱신 완료' : 'LIVE 연동';
     }
+    // Split-stage backend fallback: boardConfig lives in stage=heavy
+    if (!gotCfg) {
+      try {
+        const res2 = await fetch(`${url}${sep}stage=heavy&lite=1&nocache=1`, { cache: 'no-store' });
+        const j2 = await res2.json();
+        if (j2 && j2.ok && j2.boardConfig && typeof j2.boardConfig === 'object') {
+          tv.cfg = Object.assign({}, DEFAULT_BOARD_CFG, j2.boardConfig);
+          tv.cfg.slides = Object.assign({}, DEFAULT_BOARD_CFG.slides, j2.boardConfig.slides || {});
+        }
+      } catch (e2) {}
+    }
+    rebuildActiveSlides();
+    renderSlide();
+    const now = new Date(), p = n => String(n).padStart(2,'0');
+    const rtTxt = (window.taerimRt_ && window.taerimRt_.status() === 'live') ? '⚡ 실시간 + 5분 주기 백업' : '5분마다 자동 갱신';
+    document.getElementById('tv-sync-time').textContent = `최근 자동 동기화: ${p(now.getHours())}:${p(now.getMinutes())} (${rtTxt})`;
+    document.getElementById('tv-live-txt').textContent = manual ? '갱신 완료' : ((window.taerimRt_ && window.taerimRt_.status() === 'live') ? '⚡ 실시간 연동' : 'LIVE 연동');
   } catch (e) {
     document.getElementById('tv-live-txt').textContent = '오프라인 유지';
   }
@@ -566,5 +584,245 @@ window.addEventListener('DOMContentLoaded', () => {
   }, 250);
 });
 </script>
+
+<script id="taerim-step3-realtime-board">
+(function() {
+  const DEFAULT_SB_URL = 'https://qxgbktozxilpzsqtaqjj.supabase.co';
+  const DEFAULT_SB_KEY = 'sb_publishable_65Z0tMGimsHuFSd9xEmGJg_bg4DzdM8';
+  const SB_BUCKET = 'taerim-media';
+  const SB_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  const WATCH = ["board", "meals", "notices", "employees"];
+  const CLIENT_ID = 'c_' + Math.random().toString(36).slice(2, 10);
+
+  let _sbUrl = DEFAULT_SB_URL;
+  let _sbKey = DEFAULT_SB_KEY;
+  let _client = null;
+  let _channel = null;
+  let _status = 'idle';
+  let _debounceTimer = null;
+  let _pendingCh = '';
+  let _pendingNote = '';
+  let _lastEmitAt = 0;
+
+  function sbHeaders(key, extra) {
+    const h = Object.assign({ 'apikey': key }, extra || {});
+    if (key && key.startsWith('eyJ')) h['Authorization'] = 'Bearer ' + key;
+    return h;
+  }
+
+  function setStatus(st) {
+    _status = st;
+    if (typeof window._onTaerimRtStatus_ === 'function') {
+      try { window._onTaerimRtStatus_(st); } catch (e) {}
+    }
+  }
+
+  function loadSdk() {
+    return new Promise((resolve) => {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        resolve(true); return;
+      }
+      const existing = document.querySelector('script[data-sb-sdk="1"]');
+      if (existing) {
+        existing.addEventListener('load', () => resolve(Boolean(window.supabase && window.supabase.createClient)), { once: true });
+        existing.addEventListener('error', () => resolve(false), { once: true });
+        setTimeout(() => resolve(Boolean(window.supabase && window.supabase.createClient)), 5000);
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = SB_CDN;
+      s.async = true;
+      s.dataset.sbSdk = '1';
+      s.onload = () => resolve(Boolean(window.supabase && window.supabase.createClient));
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+    });
+  }
+
+  function scheduleCallback(chKey, note, delayMs) {
+    if (WATCH.length && WATCH.indexOf(chKey) === -1) return;
+    _pendingCh = chKey;
+    _pendingNote = note || '';
+    clearTimeout(_debounceTimer);
+    _debounceTimer = setTimeout(() => {
+      const c = _pendingCh, n = _pendingNote;
+      syncBoardData(false);
+    }, delayMs);
+  }
+
+  async function initRealtime() {
+    if (!_sbUrl || !_sbKey) return false;
+    setStatus('connecting');
+    const ok = await loadSdk();
+    if (!ok) { setStatus('offline'); return false; }
+    try {
+      if (_channel && _client) {
+        try { _client.removeChannel(_channel); } catch (e) {}
+      }
+      _client = window.supabase.createClient(_sbUrl, _sbKey, {
+        auth: { persistSession: false, autoRefreshToken: false },
+        realtime: { params: { eventsPerSecond: 10 } }
+      });
+      _channel = _client
+        .channel('taerim-live', { config: { broadcast: { self: false } } })
+        .on('broadcast', { event: 'signal' }, (msg) => {
+          const p = (msg && msg.payload) || {};
+          if (p.cid === CLIENT_ID) return;
+          const arr = Array.isArray(p.channels) ? p.channels : (p.channel ? [p.channel] : []);
+          const hit = arr.find(k => !WATCH.length || WATCH.indexOf(k) >= 0);
+          if (hit) scheduleCallback(hit, p.note || '', 550);
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'hr_live_signals' }, (payload) => {
+          const row = (payload && payload.new) || {};
+          const k = String(row.channel_key || '');
+          if (!k) return;
+          if (Date.now() - _lastEmitAt < 2500 && _pendingCh === '') {
+            // Allow remote peers; skip quick self-echo from DB WAL right after emit
+          }
+          scheduleCallback(k, row.note || '', 900);
+        })
+        .subscribe((st) => {
+          if (st === 'SUBSCRIBED') setStatus('live');
+          else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') setStatus('retry');
+          else if (st === 'CLOSED') setStatus('offline');
+        });
+      return true;
+    } catch (e) {
+      setStatus('offline');
+      return false;
+    }
+  }
+
+  async function emit(channels, note) {
+    const arr = Array.isArray(channels) ? channels : [channels];
+    const clean = arr.map(x => String(x || '').trim().toLowerCase()).filter(Boolean);
+    if (!clean.length) return;
+    _lastEmitAt = Date.now();
+    // 1) Instant Broadcast (~100ms)
+    try {
+      if (_channel && _status === 'live') {
+        _channel.send({
+          type: 'broadcast',
+          event: 'signal',
+          payload: { channels: clean, note: String(note || '').slice(0, 60), cid: CLIENT_ID, ts: Date.now() }
+        });
+      }
+    } catch (e) {}
+    // 2) Persistent DB WAL signal via RPC (catches reconnecting / background tabs)
+    for (let i = 0; i < clean.length; i++) {
+      try {
+        fetch(`${_sbUrl}/rest/v1/rpc/hr_emit_live_signal`, {
+          method: 'POST',
+          headers: sbHeaders(_sbKey, { 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ p_channel: clean[i], p_note: String(note || '').slice(0, 60) })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+  }
+
+  async function uploadImageBlob(folder, blob, ext, contentType) {
+    const rnd = Math.random().toString(36).slice(2, 8);
+    const path = `${folder}/${Date.now()}_${rnd}.${ext || 'jpg'}`;
+    const resp = await fetch(`${_sbUrl}/storage/v1/object/${SB_BUCKET}/${path}`, {
+      method: 'POST',
+      headers: sbHeaders(_sbKey, {
+        'Content-Type': contentType || 'image/jpeg',
+        'x-upsert': 'true'
+      }),
+      body: blob
+    });
+    if (!resp.ok) {
+      const errTxt = await resp.text().catch(() => '');
+      throw new Error(`UPLOAD_${resp.status}: ${errTxt.slice(0, 120)}`);
+    }
+    return `${_sbUrl}/storage/v1/object/public/${SB_BUCKET}/${path}`;
+  }
+
+  async function rpc(fnName, params) {
+    const resp = await fetch(`${_sbUrl}/rest/v1/rpc/${fnName}`, {
+      method: 'POST',
+      headers: sbHeaders(_sbKey, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify(params || {})
+    });
+    const txt = await resp.text();
+    let json = null;
+    try { json = txt ? JSON.parse(txt) : null; } catch (e) {}
+    if (!resp.ok) throw new Error((json && (json.message || json.hint || json.error)) || `HTTP ${resp.status}`);
+    return json;
+  }
+
+  function setCfg(url, key) {
+    const nu = String(url || '').trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+    const nk = String(key || '').trim();
+    if (!nu || !nk || nk.startsWith('sb_secret_') || nk.includes('service_role')) return;
+    if (nu !== _sbUrl || nk !== _sbKey) {
+      _sbUrl = nu; _sbKey = nk;
+      initRealtime();
+    }
+  }
+
+  window.taerimRt_ = { init: initRealtime, emit, uploadImageBlob, rpc, setCfg, status: () => _status };
+  
+  window._onTaerimRtStatus_ = function(st) {
+    const el = document.getElementById('tv-live-txt');
+    if (!el) return;
+    if (st === 'live') el.textContent = '⚡ 실시간 연동';
+    else if (st === 'connecting' || st === 'retry') el.textContent = 'LIVE 연결중...';
+    else el.textContent = 'LIVE (5분주기)';
+  };
+
+  function renderTvWeather(w) {
+    const pill = document.getElementById('tv-weather-pill');
+    if (!pill || !w || typeof w.temp !== 'number') return;
+    const c = Number(w.code || 0);
+    let ic = '☀️', lbl = '맑음';
+    if ([71,73,75,77,85,86].indexOf(c) >= 0) { ic = '❄️'; lbl = '눈'; }
+    else if ([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].indexOf(c) >= 0) { ic = '🌧️'; lbl = '비'; }
+    else if ([2,3,45,48].indexOf(c) >= 0) { ic = '⛅'; lbl = '흐림'; }
+    pill.textContent = `${ic} 파평면 ${w.temp.toFixed(1)}°C (${lbl})`;
+    pill.style.display = 'inline-flex';
+  }
+
+  // Step 2 daily_cache.json instant boot (weather + meal + notices before Apps Script replies)
+  async function loadTvCache() {
+    try {
+      if (location.protocol === 'file:') return;
+      const r = await fetch('data/daily_cache.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-cache' });
+      if (!r.ok) return;
+      const dc = await r.json();
+      if (dc && dc.weather) renderTvWeather(dc.weather);
+      if (dc && typeof tv !== 'undefined') {
+        if ((!Array.isArray(tv.meals) || !tv.meals.length)) {
+          const ms = [dc.todayMeal, dc.tomorrowMeal].filter(m => m && m.date && (m.lunch || m.dinner));
+          if (ms.length) { tv.meals = ms; renderSlide(); }
+        }
+        if ((!Array.isArray(tv.notices) || !tv.notices.length) && Array.isArray(dc.notices) && dc.notices.length) {
+          tv.notices = dc.notices.map(n => ({ title: n.title, category: n.cat || '안내', createdAt: n.date || '', pinned: true, content: '' }));
+          renderSlide();
+        }
+      }
+      // Refresh live Open-Meteo if cache weather is older than 60 mins
+      const ageMs = dc && dc.weather && dc.weather.ts ? (Date.now() - Number(dc.weather.ts)) : 99999999;
+      if (ageMs > 60 * 60000) {
+        fetch('https://api.open-meteo.com/v1/forecast?latitude=37.9045&longitude=126.8355&current=temperature_2m,weather_code&timezone=Asia%2FSeoul')
+          .then(x => x.json()).then(wx => {
+            if (wx && wx.current && typeof wx.current.temperature_2m === 'number') {
+              renderTvWeather({ temp: wx.current.temperature_2m, code: wx.current.weather_code });
+            }
+          }).catch(() => {});
+      }
+    } catch (e) {}
+  }
+  loadTvCache();
+  setInterval(loadTvCache, 15 * 60 * 1000);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initRealtime, 250));
+  } else {
+    setTimeout(initRealtime, 250);
+  }
+})();
+</script>
+<!-- taerim-board-v2.0-step3-realtime-cache -->
 </body>
 </html>

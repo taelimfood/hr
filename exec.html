@@ -200,7 +200,7 @@ function buildSampleSummary() {
 }
 
 function computeFromLive(j) {
-  const emps = (j.employees || []).map(e => {
+  const emps = (j.employees || []).filter(e => String(e[8] || '재직').trim() !== '퇴사').map(e => {
     const o = e.slice();
     if (/[가-힣]/.test(String(o[0]||'')) && !/[가-힣]/.test(String(o[2]||''))) { const t = o[0]; o[0] = o[2]; o[2] = t; }
     return o;
@@ -332,14 +332,229 @@ function renderExec(s) {
 }
 
 async function loadExecData() {
+  const url = localStorage.getItem('taerim_hr_v4_api_url') || API_URL;
+  const sep = url.includes('?') ? '&' : '?';
   try {
-    const res = await fetch(API_URL + '?lite=1&role=admin', { cache: 'no-store' });
+    const res = await fetch(`${url}${sep}stage=fast&lite=1&role=admin&nocache=1`, { cache: 'no-store' });
     const j = await res.json();
-    if (j && j.ok) { renderExec(computeFromLive(j)); return; }
+    if (j && j.ok) {
+      if (j.config && j.config.supabaseUrl && window.taerimRt_) {
+        window.taerimRt_.setCfg(j.config.supabaseUrl, j.config.supabaseKey);
+      }
+      // Merge heavy attendance stage if fast stage didn't include recordsByMonth
+      if (!j.recordsByMonth && !j.records) {
+        try {
+          const r2 = await fetch(`${url}${sep}stage=heavy&lite=1&role=admin&nocache=1`, { cache: 'no-store' });
+          const j2 = await r2.json();
+          if (j2 && j2.ok) {
+            j.recordsByMonth = j2.recordsByMonth || {};
+            j.records = j2.records || {};
+            if (j2.workYear) j.config = Object.assign({}, j.config, { workYear: j2.workYear });
+            if (j2.workMonth) j.config = Object.assign({}, j.config, { workMonth: j2.workMonth });
+          }
+        } catch (e2) {}
+      }
+      renderExec(computeFromLive(j));
+      return;
+    }
   } catch(e) {}
   renderExec(buildSampleSummary());
 }
 window.addEventListener('DOMContentLoaded', loadExecData);
 </script>
+
+<script id="taerim-step3-realtime-exec">
+(function() {
+  const DEFAULT_SB_URL = 'https://qxgbktozxilpzsqtaqjj.supabase.co';
+  const DEFAULT_SB_KEY = 'sb_publishable_65Z0tMGimsHuFSd9xEmGJg_bg4DzdM8';
+  const SB_BUCKET = 'taerim-media';
+  const SB_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  const WATCH = ["attendance", "employees", "requests", "exec"];
+  const CLIENT_ID = 'c_' + Math.random().toString(36).slice(2, 10);
+
+  let _sbUrl = DEFAULT_SB_URL;
+  let _sbKey = DEFAULT_SB_KEY;
+  let _client = null;
+  let _channel = null;
+  let _status = 'idle';
+  let _debounceTimer = null;
+  let _pendingCh = '';
+  let _pendingNote = '';
+  let _lastEmitAt = 0;
+
+  function sbHeaders(key, extra) {
+    const h = Object.assign({ 'apikey': key }, extra || {});
+    if (key && key.startsWith('eyJ')) h['Authorization'] = 'Bearer ' + key;
+    return h;
+  }
+
+  function setStatus(st) {
+    _status = st;
+    if (typeof window._onTaerimRtStatus_ === 'function') {
+      try { window._onTaerimRtStatus_(st); } catch (e) {}
+    }
+  }
+
+  function loadSdk() {
+    return new Promise((resolve) => {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        resolve(true); return;
+      }
+      const existing = document.querySelector('script[data-sb-sdk="1"]');
+      if (existing) {
+        existing.addEventListener('load', () => resolve(Boolean(window.supabase && window.supabase.createClient)), { once: true });
+        existing.addEventListener('error', () => resolve(false), { once: true });
+        setTimeout(() => resolve(Boolean(window.supabase && window.supabase.createClient)), 5000);
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = SB_CDN;
+      s.async = true;
+      s.dataset.sbSdk = '1';
+      s.onload = () => resolve(Boolean(window.supabase && window.supabase.createClient));
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+    });
+  }
+
+  function scheduleCallback(chKey, note, delayMs) {
+    if (WATCH.length && WATCH.indexOf(chKey) === -1) return;
+    _pendingCh = chKey;
+    _pendingNote = note || '';
+    clearTimeout(_debounceTimer);
+    _debounceTimer = setTimeout(() => {
+      const c = _pendingCh, n = _pendingNote;
+      loadExecData();
+    }, delayMs);
+  }
+
+  async function initRealtime() {
+    if (!_sbUrl || !_sbKey) return false;
+    setStatus('connecting');
+    const ok = await loadSdk();
+    if (!ok) { setStatus('offline'); return false; }
+    try {
+      if (_channel && _client) {
+        try { _client.removeChannel(_channel); } catch (e) {}
+      }
+      _client = window.supabase.createClient(_sbUrl, _sbKey, {
+        auth: { persistSession: false, autoRefreshToken: false },
+        realtime: { params: { eventsPerSecond: 10 } }
+      });
+      _channel = _client
+        .channel('taerim-live', { config: { broadcast: { self: false } } })
+        .on('broadcast', { event: 'signal' }, (msg) => {
+          const p = (msg && msg.payload) || {};
+          if (p.cid === CLIENT_ID) return;
+          const arr = Array.isArray(p.channels) ? p.channels : (p.channel ? [p.channel] : []);
+          const hit = arr.find(k => !WATCH.length || WATCH.indexOf(k) >= 0);
+          if (hit) scheduleCallback(hit, p.note || '', 550);
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'hr_live_signals' }, (payload) => {
+          const row = (payload && payload.new) || {};
+          const k = String(row.channel_key || '');
+          if (!k) return;
+          if (Date.now() - _lastEmitAt < 2500 && _pendingCh === '') {
+            // Allow remote peers; skip quick self-echo from DB WAL right after emit
+          }
+          scheduleCallback(k, row.note || '', 900);
+        })
+        .subscribe((st) => {
+          if (st === 'SUBSCRIBED') setStatus('live');
+          else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') setStatus('retry');
+          else if (st === 'CLOSED') setStatus('offline');
+        });
+      return true;
+    } catch (e) {
+      setStatus('offline');
+      return false;
+    }
+  }
+
+  async function emit(channels, note) {
+    const arr = Array.isArray(channels) ? channels : [channels];
+    const clean = arr.map(x => String(x || '').trim().toLowerCase()).filter(Boolean);
+    if (!clean.length) return;
+    _lastEmitAt = Date.now();
+    // 1) Instant Broadcast (~100ms)
+    try {
+      if (_channel && _status === 'live') {
+        _channel.send({
+          type: 'broadcast',
+          event: 'signal',
+          payload: { channels: clean, note: String(note || '').slice(0, 60), cid: CLIENT_ID, ts: Date.now() }
+        });
+      }
+    } catch (e) {}
+    // 2) Persistent DB WAL signal via RPC (catches reconnecting / background tabs)
+    for (let i = 0; i < clean.length; i++) {
+      try {
+        fetch(`${_sbUrl}/rest/v1/rpc/hr_emit_live_signal`, {
+          method: 'POST',
+          headers: sbHeaders(_sbKey, { 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ p_channel: clean[i], p_note: String(note || '').slice(0, 60) })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+  }
+
+  async function uploadImageBlob(folder, blob, ext, contentType) {
+    const rnd = Math.random().toString(36).slice(2, 8);
+    const path = `${folder}/${Date.now()}_${rnd}.${ext || 'jpg'}`;
+    const resp = await fetch(`${_sbUrl}/storage/v1/object/${SB_BUCKET}/${path}`, {
+      method: 'POST',
+      headers: sbHeaders(_sbKey, {
+        'Content-Type': contentType || 'image/jpeg',
+        'x-upsert': 'true'
+      }),
+      body: blob
+    });
+    if (!resp.ok) {
+      const errTxt = await resp.text().catch(() => '');
+      throw new Error(`UPLOAD_${resp.status}: ${errTxt.slice(0, 120)}`);
+    }
+    return `${_sbUrl}/storage/v1/object/public/${SB_BUCKET}/${path}`;
+  }
+
+  async function rpc(fnName, params) {
+    const resp = await fetch(`${_sbUrl}/rest/v1/rpc/${fnName}`, {
+      method: 'POST',
+      headers: sbHeaders(_sbKey, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify(params || {})
+    });
+    const txt = await resp.text();
+    let json = null;
+    try { json = txt ? JSON.parse(txt) : null; } catch (e) {}
+    if (!resp.ok) throw new Error((json && (json.message || json.hint || json.error)) || `HTTP ${resp.status}`);
+    return json;
+  }
+
+  function setCfg(url, key) {
+    const nu = String(url || '').trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+    const nk = String(key || '').trim();
+    if (!nu || !nk || nk.startsWith('sb_secret_') || nk.includes('service_role')) return;
+    if (nu !== _sbUrl || nk !== _sbKey) {
+      _sbUrl = nu; _sbKey = nk;
+      initRealtime();
+    }
+  }
+
+  window.taerimRt_ = { init: initRealtime, emit, uploadImageBlob, rpc, setCfg, status: () => _status };
+  
+  window._onTaerimRtStatus_ = function(st) {
+    const b = document.getElementById('ex-sync-badge');
+    if (b && st === 'live' && b.textContent.indexOf('실시간') >= 0 && b.textContent.indexOf('⚡') < 0) {
+      b.textContent = '⚡ ' + b.textContent;
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initRealtime, 250));
+  } else {
+    setTimeout(initRealtime, 250);
+  }
+})();
+</script>
+<!-- taerim-exec-v2.0-step3-realtime -->
 </body>
 </html>

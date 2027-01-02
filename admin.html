@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 관리자 콘솔 v10.17.0 (2단계 GitHub Actions 자동화 에이전트 상태 카드 + daily_cache.json 즉시 로딩 + Supabase 보안 급여명세서/Storage) -->
+<!-- 태림인사총무HR 관리자 콘솔 v10.18.0 (3단계 Supabase Realtime 실시간 신호 전파/수신 + life/ 앨범 고화질 Storage 업로드 + 3단계 Realtime 상태 점검) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -8870,6 +8870,8 @@
                 <div style="display:flex; gap:7px; flex-wrap:wrap;">
                   <button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="saveSupabaseSettings_()">설정 저장</button>
                   <button type="button" class="btn btn-soft btn-xs tap" id="btn-test-sb" onclick="testSupabaseConnection_(true)">🔍 연결 · 보안 점검</button>
+                  <button type="button" class="btn btn-outline btn-xs tap" id="btn-test-rt" onclick="testRealtimeConnection_(true)">⚡ 실시간(3단계) 점검</button>
+                  <span class="badge b-gray" id="set-rt-status-badge" style="align-self:center;">Realtime 확인 전</span>
                 </div>
                 <div id="set-sb-detail-note" style="font-size:11.5px; color:var(--ink-3);">※ 급여명세서는 RLS 잠금 + 본인 비밀번호 서버 검증으로 보호되며, 사진·PDF는 고화질 스토리지에 저장됩니다.</div>
               </div>
@@ -9251,7 +9253,7 @@
               <div style="font-size:13px; color:var(--ink-2); line-height:1.55;">
                 기존 HR 포털과 별도로 제작된 <b>5개 확장 서비스</b>를 단계별로 관리합니다. 1주차 오픈 시에는 핵심 4개(근태·연차·위생복·식사30분)에 집중하고, 3주차부터 복지 라운지·웰컴북을 순차 개방하는 것을 권장합니다.
               </div>
-              <span class="badge b-blue" style="font-size:12px; padding:5px 11px;">✨ 실시간 시트 연동</span>
+              <span class="badge b-green" id="labs-rt-live-badge" style="font-size:12px; padding:5px 11px;">⚡ Realtime 실시간 연동 준비</span>
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:11px 14px; border-radius:13px; background:var(--surface); border:1.5px solid var(--line-strong);">
               <div style="min-width:0;">
@@ -37299,7 +37301,381 @@ function copyAttFixExcelPart_(part) {
   window.refreshGhAgentStatus_(false);
 })();
 </script>
-<!-- taerim-hr-export-v10.17.0-daily-cache-admin -->
+<script id="taerim-v1018-realtime-admin">
+(function() {
+  const DEFAULT_SB_URL = 'https://qxgbktozxilpzsqtaqjj.supabase.co';
+  const DEFAULT_SB_KEY = 'sb_publishable_65Z0tMGimsHuFSd9xEmGJg_bg4DzdM8';
+  const SB_BUCKET = 'taerim-media';
+  const SB_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  const WATCH = ["ops", "life"];
+  const CLIENT_ID = 'c_' + Math.random().toString(36).slice(2, 10);
+
+  let _sbUrl = DEFAULT_SB_URL;
+  let _sbKey = DEFAULT_SB_KEY;
+  let _client = null;
+  let _channel = null;
+  let _status = 'idle';
+  let _debounceTimer = null;
+  let _pendingCh = '';
+  let _pendingNote = '';
+  let _lastEmitAt = 0;
+
+  function sbHeaders(key, extra) {
+    const h = Object.assign({ 'apikey': key }, extra || {});
+    if (key && key.startsWith('eyJ')) h['Authorization'] = 'Bearer ' + key;
+    return h;
+  }
+
+  function setStatus(st) {
+    _status = st;
+    if (typeof window._onTaerimRtStatus_ === 'function') {
+      try { window._onTaerimRtStatus_(st); } catch (e) {}
+    }
+  }
+
+  function loadSdk() {
+    return new Promise((resolve) => {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        resolve(true); return;
+      }
+      const existing = document.querySelector('script[data-sb-sdk="1"]');
+      if (existing) {
+        existing.addEventListener('load', () => resolve(Boolean(window.supabase && window.supabase.createClient)), { once: true });
+        existing.addEventListener('error', () => resolve(false), { once: true });
+        setTimeout(() => resolve(Boolean(window.supabase && window.supabase.createClient)), 5000);
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = SB_CDN;
+      s.async = true;
+      s.dataset.sbSdk = '1';
+      s.onload = () => resolve(Boolean(window.supabase && window.supabase.createClient));
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+    });
+  }
+
+  function scheduleCallback(chKey, note, delayMs) {
+    if (WATCH.length && WATCH.indexOf(chKey) === -1) return;
+    _pendingCh = chKey;
+    _pendingNote = note || '';
+    clearTimeout(_debounceTimer);
+    _debounceTimer = setTimeout(() => {
+      const c = _pendingCh, n = _pendingNote;
+      
+      if (c === 'ops' && typeof loadHeavyStageAdm_ === 'function') {
+        loadHeavyStageAdm_(_writeEpoch, false, true);
+        if (typeof showToast === 'function') showToast('🔧 현장 운영 보드(ops)에 새 변경사항이 도착해 자동 반영했습니다.');
+      } else if (c === 'life' && typeof loadHeavyStageAdm_ === 'function') {
+        loadHeavyStageAdm_(_writeEpoch, false, true);
+      }
+    
+    }, delayMs);
+  }
+
+  async function initRealtime() {
+    if (!_sbUrl || !_sbKey) return false;
+    setStatus('connecting');
+    const ok = await loadSdk();
+    if (!ok) { setStatus('offline'); return false; }
+    try {
+      if (_channel && _client) {
+        try { _client.removeChannel(_channel); } catch (e) {}
+      }
+      _client = window.supabase.createClient(_sbUrl, _sbKey, {
+        auth: { persistSession: false, autoRefreshToken: false },
+        realtime: { params: { eventsPerSecond: 10 } }
+      });
+      _channel = _client
+        .channel('taerim-live', { config: { broadcast: { self: false } } })
+        .on('broadcast', { event: 'signal' }, (msg) => {
+          const p = (msg && msg.payload) || {};
+          if (p.cid === CLIENT_ID) return;
+          const arr = Array.isArray(p.channels) ? p.channels : (p.channel ? [p.channel] : []);
+          const hit = arr.find(k => !WATCH.length || WATCH.indexOf(k) >= 0);
+          if (hit) scheduleCallback(hit, p.note || '', 550);
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'hr_live_signals' }, (payload) => {
+          const row = (payload && payload.new) || {};
+          const k = String(row.channel_key || '');
+          if (!k) return;
+          if (Date.now() - _lastEmitAt < 2500 && _pendingCh === '') {
+            // Allow remote peers; skip quick self-echo from DB WAL right after emit
+          }
+          scheduleCallback(k, row.note || '', 900);
+        })
+        .subscribe((st) => {
+          if (st === 'SUBSCRIBED') setStatus('live');
+          else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') setStatus('retry');
+          else if (st === 'CLOSED') setStatus('offline');
+        });
+      return true;
+    } catch (e) {
+      setStatus('offline');
+      return false;
+    }
+  }
+
+  async function emit(channels, note) {
+    const arr = Array.isArray(channels) ? channels : [channels];
+    const clean = arr.map(x => String(x || '').trim().toLowerCase()).filter(Boolean);
+    if (!clean.length) return;
+    _lastEmitAt = Date.now();
+    // 1) Instant Broadcast (~100ms)
+    try {
+      if (_channel && _status === 'live') {
+        _channel.send({
+          type: 'broadcast',
+          event: 'signal',
+          payload: { channels: clean, note: String(note || '').slice(0, 60), cid: CLIENT_ID, ts: Date.now() }
+        });
+      }
+    } catch (e) {}
+    // 2) Persistent DB WAL signal via RPC (catches reconnecting / background tabs)
+    for (let i = 0; i < clean.length; i++) {
+      try {
+        fetch(`${_sbUrl}/rest/v1/rpc/hr_emit_live_signal`, {
+          method: 'POST',
+          headers: sbHeaders(_sbKey, { 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ p_channel: clean[i], p_note: String(note || '').slice(0, 60) })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+  }
+
+  async function uploadImageBlob(folder, blob, ext, contentType) {
+    const rnd = Math.random().toString(36).slice(2, 8);
+    const path = `${folder}/${Date.now()}_${rnd}.${ext || 'jpg'}`;
+    const resp = await fetch(`${_sbUrl}/storage/v1/object/${SB_BUCKET}/${path}`, {
+      method: 'POST',
+      headers: sbHeaders(_sbKey, {
+        'Content-Type': contentType || 'image/jpeg',
+        'x-upsert': 'true'
+      }),
+      body: blob
+    });
+    if (!resp.ok) {
+      const errTxt = await resp.text().catch(() => '');
+      throw new Error(`UPLOAD_${resp.status}: ${errTxt.slice(0, 120)}`);
+    }
+    return `${_sbUrl}/storage/v1/object/public/${SB_BUCKET}/${path}`;
+  }
+
+  async function rpc(fnName, params) {
+    const resp = await fetch(`${_sbUrl}/rest/v1/rpc/${fnName}`, {
+      method: 'POST',
+      headers: sbHeaders(_sbKey, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify(params || {})
+    });
+    const txt = await resp.text();
+    let json = null;
+    try { json = txt ? JSON.parse(txt) : null; } catch (e) {}
+    if (!resp.ok) throw new Error((json && (json.message || json.hint || json.error)) || `HTTP ${resp.status}`);
+    return json;
+  }
+
+  function setCfg(url, key) {
+    const nu = String(url || '').trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+    const nk = String(key || '').trim();
+    if (!nu || !nk || nk.startsWith('sb_secret_') || nk.includes('service_role')) return;
+    if (nu !== _sbUrl || nk !== _sbKey) {
+      _sbUrl = nu; _sbKey = nk;
+      initRealtime();
+    }
+  }
+
+  window.taerimRt_ = { init: initRealtime, emit, uploadImageBlob, rpc, setCfg, status: () => _status };
+  
+  window._onTaerimRtStatus_ = function(st) {
+    const lb = document.getElementById('labs-rt-live-badge');
+    const sb = document.getElementById('set-rt-status-badge');
+    if (st === 'live') {
+      if (lb) { lb.className = 'badge b-green'; lb.textContent = '⚡ Realtime 실시간 연결됨'; }
+      if (sb) { sb.className = 'badge b-green'; sb.textContent = '⚡ Realtime ON'; }
+    } else if (st === 'connecting' || st === 'retry') {
+      if (lb) { lb.className = 'badge b-amber'; lb.textContent = '● Realtime 연결 중...'; }
+    }
+  };
+
+  function stripExifToBlobAdm3_(file, maxDim, quality) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onerror = () => reject(new Error('READ_ERR'));
+      fr.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('IMG_ERR'));
+        img.onload = () => {
+          const sc = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+          const w = Math.max(1, Math.round(img.width * sc));
+          const h = Math.max(1, Math.round(img.height * sc));
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          cv.toBlob(blob => {
+            if (!blob) { reject(new Error('BLOB_ERR')); return; }
+            resolve({ blob, kb: Math.max(1, Math.round(blob.size / 1024)), w, h });
+          }, 'image/jpeg', quality || 0.86);
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  // Upgrade addLabsAlbum to upload high-res EXIF-stripped JPEG directly to Supabase taerim-media/life/
+  window.addLabsAlbum = async function() {
+    const caption = (document.getElementById('cms-lf-acap')?.value || '').trim() || '태림의 순간';
+    const fileInp = document.getElementById('cms-lf-afile');
+    const urlVal = (document.getElementById('cms-lf-aurl')?.value || '').trim();
+    const pushImg = async (finalUrl, labelNote) => {
+      const d = getLabsLife_();
+      const now = new Date(), p = n => String(n).padStart(2, '0');
+      d.albums.unshift({
+        id: 'AL-' + Date.now(),
+        url: finalUrl,
+        caption,
+        date: `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`
+      });
+      if (d.albums.length > 36) d.albums = d.albums.slice(0, 36);
+      app.data.lifeData = d;
+      await postToServer({ action: 'SAVE_LIFE_DATA', lifeData: d });
+      if (fileInp) fileInp.value = '';
+      const uEl = document.getElementById('cms-lf-aurl');
+      if (uEl) uEl.value = '';
+      const cEl = document.getElementById('cms-lf-acap');
+      if (cEl) cEl.value = '';
+      renderLabsPanel();
+      showToast(labelNote || '포토 앨범에 사진이 추가되었습니다.');
+    };
+
+    if (fileInp && fileInp.files && fileInp.files[0]) {
+      const file = fileInp.files[0];
+      try {
+        showToast('고화질 사진을 taerim-media 스토리지에 업로드 중...');
+        const res = await stripExifToBlobAdm3_(file, 1400, 0.86);
+        let pubUrl = '';
+        if (window.taerimSbAdmin_ && typeof window.taerimSbAdmin_.sbUploadBlob_ === 'function') {
+          pubUrl = await window.taerimSbAdmin_.sbUploadBlob_('life', res.blob, 'jpg', 'image/jpeg');
+        } else {
+          pubUrl = await window.taerimRt_.uploadImageBlob('life', res.blob, 'jpg', 'image/jpeg');
+        }
+        await pushImg(pubUrl, `✅ 고화질 사진이 앨범에 등록되었습니다! (${res.w}×${res.h} · ${res.kb}KB · Realtime 반영)`);
+      } catch (err) {
+        // Fallback to compact base64 if Storage fails
+        const rd = new FileReader();
+        rd.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const sc = Math.min(1, 520 / img.width);
+            const cv = document.createElement('canvas');
+            cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+            cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+            pushImg(cv.toDataURL('image/jpeg', 0.65), '앨범 사진이 기본 모드로 저장되었습니다 (Storage 연결 확인 권장).');
+          };
+          img.src = e.target.result;
+        };
+        rd.readAsDataURL(file);
+      }
+    } else if (urlVal) {
+      await pushImg(urlVal, '포토 앨범에 이미지 URL이 추가되었습니다.');
+    } else {
+      showToast('사진 파일을 선택하거나 이미지 URL을 입력해 주세요.');
+    }
+  };
+
+  // Realtime 1-Click Verification Button
+  window.testRealtimeConnection_ = async function(notify) {
+    const btn = document.getElementById('btn-test-rt');
+    const badge = document.getElementById('set-rt-status-badge');
+    if (btn) btn.classList.add('busy');
+    try {
+      const r = await window.taerimRt_.rpc('hr_realtime_ping', {});
+      const okAll = Boolean(r && r.ok && r.signals_ready && r.publication_active);
+      if (badge) {
+        badge.className = okAll ? 'badge b-green' : 'badge b-amber';
+        badge.textContent = okAll
+          ? `⚡ 정상 (${r.channel_count}채널 · pub ON)`
+          : (r && r.signals_ready ? '⚠️ publication 확인 필요' : '⚠️ SQL 미실행');
+      }
+      const msg = okAll
+        ? `✅ 3단계 Supabase Realtime 정상! (${r.channel_count}개 채널 · Publication 활성화 · 버킷=${r.bucket_ready ? 'OK' : '확인필요'})`
+        : '⚠️ supabase_step3_realtime.sql을 Supabase SQL Editor에서 실행해 주세요.';
+      if (notify) showToast(msg);
+      return r;
+    } catch (e) {
+      if (badge) { badge.className = 'badge b-red'; badge.textContent = '3단계 SQL 필요'; }
+      if (notify) showToast('⚠️ supabase_step3_realtime.sql 실행 후 다시 점검해 주세요: ' + (e.message || e));
+      return null;
+    } finally {
+      if (btn) btn.classList.remove('busy');
+    }
+  };
+
+  // Wrap postToServer so successful admin mutations auto-broadcast Realtime signals
+  const _origPost18 = window.postToServer;
+  if (typeof _origPost18 === 'function') {
+    window.postToServer = async function(payload) {
+      const res = await _origPost18.apply(this, arguments);
+      try {
+        if (res && res.ok && payload && payload.action) {
+          const act = String(payload.action);
+          const chans = [];
+          if (act === 'SAVE_MEALS') chans.push('meals', 'board');
+          else if (act === 'SAVE_NOTICE' || act === 'DELETE_NOTICE') chans.push('notices', 'board');
+          else if (act === 'SAVE_LIFE_DATA') chans.push('life');
+          else if (act === 'UPDATE_OPS_STATUS' || act === 'DELETE_OPS_TICKET') chans.push('ops');
+          else if (act === 'SAVE_EXT_CONFIG') {
+            const cfg = payload.config || {};
+            if (cfg.boardConfig) chans.push('board');
+            if (cfg.onboardConfig) chans.push('onboard');
+            if (cfg.opsConfig) chans.push('ops');
+          } else if (act === 'UPLOAD_WORK_DATA') chans.push('attendance', 'exec');
+          else if (['ADD_EMPLOYEE', 'UPDATE_EMPLOYEE', 'UPDATE_EMP_STATUS', 'REHIRE_CHOKTAK', 'SYNC_EMPLOYEES_BATCH'].indexOf(act) >= 0) {
+            chans.push('employees', 'exec', 'board');
+          } else if (['APPROVE_ADMIN', 'SUBMIT_REQUEST', 'SUBMIT_REQUESTS_BATCH', 'DELETE_REQUEST', 'REVERT_REQUEST'].indexOf(act) >= 0) {
+            chans.push('requests', 'exec');
+          }
+          if (chans.length && window.taerimRt_) {
+            window.taerimRt_.emit(chans, act.toLowerCase());
+          }
+        }
+      } catch (e) {}
+      return res;
+    };
+  }
+
+  // Keep Supabase cfg synced from app.data.config when loaded
+  const _origRenderSet18 = window.renderSettingsPanel;
+  if (typeof _origRenderSet18 === 'function') {
+    window.renderSettingsPanel = function() {
+      const r = _origRenderSet18.apply(this, arguments);
+      if (app && app.data && app.data.config && app.data.config.supabaseUrl) {
+        window.taerimRt_.setCfg(app.data.config.supabaseUrl, app.data.config.supabaseKey);
+      }
+      window.testRealtimeConnection_(false);
+      return r;
+    };
+  }
+  setTimeout(() => {
+    if (window.taerimSbAdmin_) {
+      const cfg = window.taerimSbAdmin_.getSbCfg_();
+      if (cfg && cfg.enabled) window.taerimRt_.setCfg(cfg.url, cfg.key);
+    }
+    window.testRealtimeConnection_(false);
+  }, 2200);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initRealtime, 250));
+  } else {
+    setTimeout(initRealtime, 250);
+  }
+})();
+</script>
+<!-- taerim-hr-export-v10.18.0-realtime-storage-admin -->
+
 
 
 

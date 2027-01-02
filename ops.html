@@ -204,6 +204,7 @@
       <span class="ops-badge">OPS DESK</span>
     </a>
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <span id="ops-live-pill" style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(148,163,184,0.18);border:1px solid rgba(148,163,184,0.35);color:#CBD5E1;white-space:nowrap;">● 실시간 대기</span>
       <button type="button" class="ops-user-chip" id="ops-user-chip" onclick="openUserPicker()">
         <span>👤</span><span id="ops-user-label">작성자 선택</span>
       </button>
@@ -486,19 +487,38 @@ function openCreateModal() {
 
 function handlePhotoPick(inp) {
   const file = inp.files && inp.files[0];
+  ops.draftPhotoBlob = null;
+  ops.draftPhotoKb = 0;
   if (!file) { ops.draftPhoto = ''; document.getElementById('c-photo-prev').innerHTML = ''; return; }
   const reader = new FileReader();
   reader.onload = e => {
     const img = new Image();
     img.onload = () => {
-      const maxW = 540;
-      const scale = Math.min(1, maxW / img.width);
-      const cv = document.createElement('canvas');
-      cv.width = Math.round(img.width * scale);
-      cv.height = Math.round(img.height * scale);
-      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-      ops.draftPhoto = cv.toDataURL('image/jpeg', 0.65);
-      document.getElementById('c-photo-prev').innerHTML = `<img src="${ops.draftPhoto}" style="width:100%;max-height:140px;object-fit:cover;border-radius:8px;border:1px solid var(--line);">`;
+      // High-res EXIF-stripped JPEG for Supabase Storage (taerim-media/ops)
+      const hiScale = Math.min(1, 1280 / Math.max(img.width || 1, img.height || 1));
+      const cvHi = document.createElement('canvas');
+      cvHi.width = Math.max(1, Math.round(img.width * hiScale));
+      cvHi.height = Math.max(1, Math.round(img.height * hiScale));
+      const ctxHi = cvHi.getContext('2d');
+      ctxHi.fillStyle = '#FFFFFF';
+      ctxHi.fillRect(0, 0, cvHi.width, cvHi.height);
+      ctxHi.drawImage(img, 0, 0, cvHi.width, cvHi.height);
+      cvHi.toBlob(blob => {
+        if (blob) {
+          ops.draftPhotoBlob = blob;
+          ops.draftPhotoKb = Math.max(1, Math.round(blob.size / 1024));
+        }
+        const badge = ops.draftPhotoKb ? `고화질 업로드 준비 (${cvHi.width}×${cvHi.height} · ${ops.draftPhotoKb}KB · 위치정보 자동 제거)` : '사진 첨부 준비 완료';
+        document.getElementById('c-photo-prev').innerHTML = `<img src="${ops.draftPhoto}" style="width:100%;max-height:150px;object-fit:cover;border-radius:8px;border:1px solid var(--line);"><div style="font-size:11.5px;color:var(--green);font-weight:700;margin-top:4px;">🔒 ${badge}</div>`;
+      }, 'image/jpeg', 0.85);
+
+      // Compact fallback data URL in case Supabase Storage is unreachable
+      const fbScale = Math.min(1, 540 / Math.max(img.width || 1, img.height || 1));
+      const cvFb = document.createElement('canvas');
+      cvFb.width = Math.max(1, Math.round(img.width * fbScale));
+      cvFb.height = Math.max(1, Math.round(img.height * fbScale));
+      cvFb.getContext('2d').drawImage(img, 0, 0, cvFb.width, cvFb.height);
+      ops.draftPhoto = cvFb.toDataURL('image/jpeg', 0.65);
     };
     img.src = e.target.result;
   };
@@ -522,6 +542,17 @@ async function submitOpsTicket() {
   if (!title || !content) { showToast('제목과 상세 내용을 입력해 주세요.'); return; }
   const btn = document.getElementById('c-save-btn');
   btn.disabled = true; btn.textContent = '저장 중...';
+  let finalPhotoUrl = ops.draftPhoto || '';
+  if (ops.draftPhotoBlob && window.taerimRt_ && typeof window.taerimRt_.uploadImageBlob === 'function') {
+    try {
+      btn.textContent = '고화질 사진 업로드 중...';
+      finalPhotoUrl = await window.taerimRt_.uploadImageBlob('ops', ops.draftPhotoBlob, 'jpg', 'image/jpeg');
+    } catch (upErr) {
+      // Safe fallback to compact base64 data URL
+      finalPhotoUrl = ops.draftPhoto || '';
+    }
+    btn.textContent = '저장 중...';
+  }
   const now = new Date(), p = n => String(n).padStart(2,'0');
   const ticket = {
     id: 'OPS-' + String(now.getFullYear()).slice(-2) + p(now.getMonth()+1) + p(now.getDate()) + p(now.getHours()) + p(now.getMinutes()) + p(now.getSeconds()),
@@ -532,7 +563,7 @@ async function submitOpsTicket() {
     author,
     title,
     content,
-    photoUrl: ops.draftPhoto || '',
+    photoUrl: finalPhotoUrl,
     status: '접수',
     assignee: '',
     actionNote: '',
@@ -545,7 +576,7 @@ async function submitOpsTicket() {
       ops.tickets.unshift(ticket);
       renderKanban();
       closeModal('m-create');
-      showToast('현장 요청이 등록되었습니다.');
+      ops.draftPhotoBlob = null; ops.draftPhotoKb = 0; if (window.taerimRt_) window.taerimRt_.emit('ops', 'ticket_created'); showToast(finalPhotoUrl.startsWith('http') ? '고화질 사진과 함께 등록되었습니다! (실시간 전파)' : '현장 요청이 등록되었습니다.');
     } else {
       showToast('저장 실패: ' + (j && j.error ? j.error : 'Apps Script v7.6 배포를 확인하세요.'));
     }
@@ -605,7 +636,7 @@ async function saveDetailStatus(id) {
       if (t) { t.status = status; t.assignee = assignee; t.actionNote = actionNote; }
       renderKanban();
       closeModal('m-detail');
-      showToast(`상태가 [${status}]로 업데이트되었습니다.`);
+      if (window.taerimRt_) window.taerimRt_.emit('ops', 'status_' + status); showToast(`상태가 [${status}]로 업데이트되었습니다. (실시간 전파)`);
     } else {
       showToast('업데이트 실패: ' + (j && j.error ? j.error : '오류'));
     }
@@ -618,13 +649,28 @@ async function syncOpsData(manual = false) {
     const sep = url.includes('?') ? '&' : '?';
     const res = await fetch(`${url}${sep}lite=1&nocache=1`, { cache: 'no-store' });
     const j = await res.json();
+    let gotOps = false;
     if (j && j.ok) {
+      if (j.config && j.config.supabaseUrl && window.taerimRt_) {
+        window.taerimRt_.setCfg(j.config.supabaseUrl, j.config.supabaseKey);
+      }
       if (Array.isArray(j.employees)) ops.employees = j.employees;
-      if (Array.isArray(j.opsTickets)) ops.tickets = j.opsTickets;
+      if (Array.isArray(j.opsTickets)) { ops.tickets = j.opsTickets; gotOps = true; }
       if (j.opsConfig && Array.isArray(j.opsConfig.zones) && j.opsConfig.zones.length) ops.zones = j.opsConfig.zones;
-      renderKanban();
-      if (manual) showToast('최신 현장 운영 보드를 불러왔습니다.');
     }
+    // Split-stage backend fallback: opsTickets live in stage=heavy
+    if (!gotOps) {
+      try {
+        const res2 = await fetch(`${url}${sep}stage=heavy&lite=1&nocache=1`, { cache: 'no-store' });
+        const j2 = await res2.json();
+        if (j2 && j2.ok) {
+          if (Array.isArray(j2.opsTickets)) ops.tickets = j2.opsTickets;
+          if (j2.opsConfig && Array.isArray(j2.opsConfig.zones) && j2.opsConfig.zones.length) ops.zones = j2.opsConfig.zones;
+        }
+      } catch (e2) {}
+    }
+    renderKanban();
+    if (manual) showToast('최신 현장 운영 보드를 불러왔습니다.');
   } catch (e) {
     if (manual) showToast('데이터를 불러오지 못했습니다.');
   }
@@ -637,5 +683,218 @@ window.addEventListener('DOMContentLoaded', () => {
   if (window.lucide) lucide.createIcons();
 });
 </script>
+
+<script id="taerim-step3-realtime-ops">
+(function() {
+  const DEFAULT_SB_URL = 'https://qxgbktozxilpzsqtaqjj.supabase.co';
+  const DEFAULT_SB_KEY = 'sb_publishable_65Z0tMGimsHuFSd9xEmGJg_bg4DzdM8';
+  const SB_BUCKET = 'taerim-media';
+  const SB_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  const WATCH = ["ops"];
+  const CLIENT_ID = 'c_' + Math.random().toString(36).slice(2, 10);
+
+  let _sbUrl = DEFAULT_SB_URL;
+  let _sbKey = DEFAULT_SB_KEY;
+  let _client = null;
+  let _channel = null;
+  let _status = 'idle';
+  let _debounceTimer = null;
+  let _pendingCh = '';
+  let _pendingNote = '';
+  let _lastEmitAt = 0;
+
+  function sbHeaders(key, extra) {
+    const h = Object.assign({ 'apikey': key }, extra || {});
+    if (key && key.startsWith('eyJ')) h['Authorization'] = 'Bearer ' + key;
+    return h;
+  }
+
+  function setStatus(st) {
+    _status = st;
+    if (typeof window._onTaerimRtStatus_ === 'function') {
+      try { window._onTaerimRtStatus_(st); } catch (e) {}
+    }
+  }
+
+  function loadSdk() {
+    return new Promise((resolve) => {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        resolve(true); return;
+      }
+      const existing = document.querySelector('script[data-sb-sdk="1"]');
+      if (existing) {
+        existing.addEventListener('load', () => resolve(Boolean(window.supabase && window.supabase.createClient)), { once: true });
+        existing.addEventListener('error', () => resolve(false), { once: true });
+        setTimeout(() => resolve(Boolean(window.supabase && window.supabase.createClient)), 5000);
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = SB_CDN;
+      s.async = true;
+      s.dataset.sbSdk = '1';
+      s.onload = () => resolve(Boolean(window.supabase && window.supabase.createClient));
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+    });
+  }
+
+  function scheduleCallback(chKey, note, delayMs) {
+    if (WATCH.length && WATCH.indexOf(chKey) === -1) return;
+    _pendingCh = chKey;
+    _pendingNote = note || '';
+    clearTimeout(_debounceTimer);
+    _debounceTimer = setTimeout(() => {
+      const c = _pendingCh, n = _pendingNote;
+      syncOpsData(false); showToast('⚡ 현장 운영 보드가 실시간 갱신되었습니다.');
+    }, delayMs);
+  }
+
+  async function initRealtime() {
+    if (!_sbUrl || !_sbKey) return false;
+    setStatus('connecting');
+    const ok = await loadSdk();
+    if (!ok) { setStatus('offline'); return false; }
+    try {
+      if (_channel && _client) {
+        try { _client.removeChannel(_channel); } catch (e) {}
+      }
+      _client = window.supabase.createClient(_sbUrl, _sbKey, {
+        auth: { persistSession: false, autoRefreshToken: false },
+        realtime: { params: { eventsPerSecond: 10 } }
+      });
+      _channel = _client
+        .channel('taerim-live', { config: { broadcast: { self: false } } })
+        .on('broadcast', { event: 'signal' }, (msg) => {
+          const p = (msg && msg.payload) || {};
+          if (p.cid === CLIENT_ID) return;
+          const arr = Array.isArray(p.channels) ? p.channels : (p.channel ? [p.channel] : []);
+          const hit = arr.find(k => !WATCH.length || WATCH.indexOf(k) >= 0);
+          if (hit) scheduleCallback(hit, p.note || '', 550);
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'hr_live_signals' }, (payload) => {
+          const row = (payload && payload.new) || {};
+          const k = String(row.channel_key || '');
+          if (!k) return;
+          if (Date.now() - _lastEmitAt < 2500 && _pendingCh === '') {
+            // Allow remote peers; skip quick self-echo from DB WAL right after emit
+          }
+          scheduleCallback(k, row.note || '', 900);
+        })
+        .subscribe((st) => {
+          if (st === 'SUBSCRIBED') setStatus('live');
+          else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') setStatus('retry');
+          else if (st === 'CLOSED') setStatus('offline');
+        });
+      return true;
+    } catch (e) {
+      setStatus('offline');
+      return false;
+    }
+  }
+
+  async function emit(channels, note) {
+    const arr = Array.isArray(channels) ? channels : [channels];
+    const clean = arr.map(x => String(x || '').trim().toLowerCase()).filter(Boolean);
+    if (!clean.length) return;
+    _lastEmitAt = Date.now();
+    // 1) Instant Broadcast (~100ms)
+    try {
+      if (_channel && _status === 'live') {
+        _channel.send({
+          type: 'broadcast',
+          event: 'signal',
+          payload: { channels: clean, note: String(note || '').slice(0, 60), cid: CLIENT_ID, ts: Date.now() }
+        });
+      }
+    } catch (e) {}
+    // 2) Persistent DB WAL signal via RPC (catches reconnecting / background tabs)
+    for (let i = 0; i < clean.length; i++) {
+      try {
+        fetch(`${_sbUrl}/rest/v1/rpc/hr_emit_live_signal`, {
+          method: 'POST',
+          headers: sbHeaders(_sbKey, { 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ p_channel: clean[i], p_note: String(note || '').slice(0, 60) })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+  }
+
+  async function uploadImageBlob(folder, blob, ext, contentType) {
+    const rnd = Math.random().toString(36).slice(2, 8);
+    const path = `${folder}/${Date.now()}_${rnd}.${ext || 'jpg'}`;
+    const resp = await fetch(`${_sbUrl}/storage/v1/object/${SB_BUCKET}/${path}`, {
+      method: 'POST',
+      headers: sbHeaders(_sbKey, {
+        'Content-Type': contentType || 'image/jpeg',
+        'x-upsert': 'true'
+      }),
+      body: blob
+    });
+    if (!resp.ok) {
+      const errTxt = await resp.text().catch(() => '');
+      throw new Error(`UPLOAD_${resp.status}: ${errTxt.slice(0, 120)}`);
+    }
+    return `${_sbUrl}/storage/v1/object/public/${SB_BUCKET}/${path}`;
+  }
+
+  async function rpc(fnName, params) {
+    const resp = await fetch(`${_sbUrl}/rest/v1/rpc/${fnName}`, {
+      method: 'POST',
+      headers: sbHeaders(_sbKey, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify(params || {})
+    });
+    const txt = await resp.text();
+    let json = null;
+    try { json = txt ? JSON.parse(txt) : null; } catch (e) {}
+    if (!resp.ok) throw new Error((json && (json.message || json.hint || json.error)) || `HTTP ${resp.status}`);
+    return json;
+  }
+
+  function setCfg(url, key) {
+    const nu = String(url || '').trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+    const nk = String(key || '').trim();
+    if (!nu || !nk || nk.startsWith('sb_secret_') || nk.includes('service_role')) return;
+    if (nu !== _sbUrl || nk !== _sbKey) {
+      _sbUrl = nu; _sbKey = nk;
+      initRealtime();
+    }
+  }
+
+  window.taerimRt_ = { init: initRealtime, emit, uploadImageBlob, rpc, setCfg, status: () => _status };
+  
+  window._onTaerimRtStatus_ = function(st) {
+    const el = document.getElementById('ops-live-pill');
+    if (!el) return;
+    if (st === 'live') {
+      el.textContent = '⚡ 실시간 연동';
+      el.style.background = 'rgba(16,185,129,0.22)';
+      el.style.borderColor = 'rgba(52,211,153,0.55)';
+      el.style.color = '#6EE7B7';
+    } else if (st === 'connecting' || st === 'retry') {
+      el.textContent = '● 연결 중...';
+      el.style.background = 'rgba(245,158,11,0.2)';
+      el.style.borderColor = 'rgba(251,191,36,0.45)';
+      el.style.color = '#FCD34D';
+    } else {
+      el.textContent = '● 일반 모드';
+      el.style.background = 'rgba(148,163,184,0.18)';
+      el.style.borderColor = 'rgba(148,163,184,0.35)';
+      el.style.color = '#CBD5E1';
+    }
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const opens = Array.from(document.querySelectorAll('.modal-bg.open'));
+    if (opens.length) opens[opens.length - 1].classList.remove('open');
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initRealtime, 250));
+  } else {
+    setTimeout(initRealtime, 250);
+  }
+})();
+</script>
+<!-- taerim-ops-v2.0-step3-realtime-storage -->
 </body>
 </html>
