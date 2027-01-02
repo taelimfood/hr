@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 포털 v10.15.0 (홈 50:50 급여명세서·익명건의 + 내정보 급여카드 + 월별/이전 급여열람 + 실시간 날씨전용) -->
+<!-- 태림인사총무HR 포털 v10.16.0 (1단계 Supabase 보안 급여명세서 본인전용 RPC + 사진/PDF 고화질 Storage 연동) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -10806,6 +10806,8 @@ function parseCfg(raw) {
   if (raw.deptLeaders) { try { c.deptLeaders = typeof raw.deptLeaders === 'string' ? JSON.parse(raw.deptLeaders) : raw.deptLeaders; } catch(e){} }
   if (raw.siteManagers !== undefined && raw.siteManagers !== '') { try { const sm = typeof raw.siteManagers === 'string' ? JSON.parse(raw.siteManagers) : raw.siteManagers; c.siteManagers = Array.isArray(sm) ? sm.map(s=>String(s||'').trim()).filter(Boolean) : String(sm).split(',').map(s=>s.trim()).filter(Boolean); } catch(e){ c.siteManagers = []; } }
   if (raw.kakaoJsKey !== undefined) c.kakaoJsKey = String(raw.kakaoJsKey || '').trim();
+  if (raw.supabaseUrl !== undefined) c.supabaseUrl = String(raw.supabaseUrl || '').trim();
+  if (raw.supabaseKey !== undefined) c.supabaseKey = String(raw.supabaseKey || '').trim();
   if (raw.factoryLoc !== undefined) { try { c.factoryLoc = typeof raw.factoryLoc === 'string' ? JSON.parse(raw.factoryLoc) : raw.factoryLoc; } catch(e){} }
   if (raw.splashNoticeIds !== undefined) { try { const parsed = typeof raw.splashNoticeIds === 'string' ? JSON.parse(raw.splashNoticeIds) : raw.splashNoticeIds; c.splashNoticeIds = Array.isArray(parsed) ? parsed : []; } catch(e){ c.splashNoticeIds = []; } }
   if (raw.ignoreLegacyFixedYear !== undefined && raw.ignoreLegacyFixedYear !== '') c.ignoreLegacyFixedYear = Number(raw.ignoreLegacyFixedYear) || 0;
@@ -17152,6 +17154,10 @@ function dataUrlToBlobUrl_(dataUrl) {
 
 function openPdfDataUrl_(dataUrl, fileName) {
   if (!dataUrl) return;
+  if (/^https?:\/\//i.test(String(dataUrl))) {
+    window.open(dataUrl, '_blank', 'noopener');
+    return;
+  }
   const blobUrl = dataUrlToBlobUrl_(dataUrl);
   if (!blobUrl) { showToast('PDF 열기 실패'); return; }
   const w = window.open(blobUrl, '_blank');
@@ -21834,7 +21840,7 @@ setTimeout(() => { fetchFactoryWeather_(false); }, 80);
         <label>본인 비밀번호 재확인</label>
         <input type="password" id="ps-reverify-pw" maxlength="6" inputmode="numeric" placeholder="4~6자리 숫자 입력" onkeydown="if(event.key==='Enter') unlockPayslipHub_()">
       </div>
-      <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="unlockPayslipHub_()">🔒 본인 확인 후 열람</button>
+      <button type="button" class="btn btn-primary btn-full tap tap-light" id="ps-unlock-btn" onclick="unlockPayslipHub_()">🔒 본인 확인 후 열람</button>
     </div>
 
     <!-- Step 2: Unlocked Monthly Payslip Viewer -->
@@ -26544,5 +26550,542 @@ window.addEventListener('DOMContentLoaded', () => {
   setTimeout(syncPayslipEntryCards_, 800);
 })();
 </script>
-<!-- taerim-hr-export-v10.15.0-payslip-wx-index -->
+<script id="taerim-v1016-supabase-step1-index">
+(function() {
+  const DEFAULT_SB_URL = 'https://qxgbktozxilpzsqtaqjj.supabase.co';
+  const DEFAULT_SB_KEY = 'sb_publishable_65Z0tMGimsHuFSd9xEmGJg_bg4DzdM8';
+  const SB_BUCKET = 'taerim-media';
+
+  function getSbCfg_() {
+    const c = (typeof app !== 'undefined' && app.data && app.data.config) ? app.data.config : {};
+    const rawUrl = String(c.supabaseUrl || DEFAULT_SB_URL).trim();
+    const url = rawUrl.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+    const key = String(c.supabaseKey || DEFAULT_SB_KEY).trim();
+    return { url, key, enabled: Boolean(url && key) };
+  }
+
+  function sbHeaders_(key, extra) {
+    const h = Object.assign({ 'apikey': key }, extra || {});
+    if (key && key.startsWith('eyJ')) h['Authorization'] = 'Bearer ' + key;
+    return h;
+  }
+
+  async function sbRpc_(fnName, params) {
+    const cfg = getSbCfg_();
+    if (!cfg.enabled) throw new Error('SUPABASE_NOT_CONFIGURED');
+    const resp = await fetch(`${cfg.url}/rest/v1/rpc/${fnName}`, {
+      method: 'POST',
+      headers: sbHeaders_(cfg.key, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify(params || {})
+    });
+    const text = await resp.text();
+    let json = null;
+    try { json = text ? JSON.parse(text) : null; } catch (e) {}
+    if (!resp.ok) {
+      const msg = (json && (json.message || json.hint || json.error)) || `HTTP ${resp.status}`;
+      throw new Error(msg);
+    }
+    return json;
+  }
+
+  async function sbUploadBlob_(folder, blob, ext, contentType) {
+    const cfg = getSbCfg_();
+    if (!cfg.enabled) throw new Error('SUPABASE_NOT_CONFIGURED');
+    const rnd = Math.random().toString(36).slice(2, 8);
+    const path = `${folder}/${Date.now()}_${rnd}.${ext}`;
+    const resp = await fetch(`${cfg.url}/storage/v1/object/${SB_BUCKET}/${path}`, {
+      method: 'POST',
+      headers: sbHeaders_(cfg.key, {
+        'Content-Type': contentType || 'application/octet-stream',
+        'x-upsert': 'true'
+      }),
+      body: blob
+    });
+    if (!resp.ok) {
+      const errTxt = await resp.text().catch(() => '');
+      throw new Error(`UPLOAD_FAILED_${resp.status}: ${errTxt.slice(0, 120)}`);
+    }
+    return `${cfg.url}/storage/v1/object/public/${SB_BUCKET}/${path}`;
+  }
+
+  function stripExifToBlob_(file, maxDim, quality) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onerror = () => reject(new Error('READ_ERR'));
+      fr.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('IMG_ERR'));
+        img.onload = () => {
+          const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          cv.toBlob(blob => {
+            if (!blob) { reject(new Error('BLOB_ERR')); return; }
+            resolve({ blob, kb: Math.max(1, Math.round(blob.size / 1024)), w, h });
+          }, 'image/jpeg', quality || 0.85);
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  window.taerimSbIndex_ = { getSbCfg_, sbRpc_, sbUploadBlob_ };
+
+  // ==================== 1. SECURE MONTHLY PAYSLIPS VIA SUPABASE RPC ====================
+  let _sbGlobalMonths = [];
+  let _sbUserSlipsMap = {}; // { [empName]: { [ym]: normalizedRecord } }
+  let _sbUsingCloud = false;
+  let _sbSampleMode = false;
+
+  function fmtYmKo_(ym) {
+    const m = String(ym || '').match(/^(\d{4})-(\d{2})$/);
+    return m ? `${m[1]}년 ${Number(m[2])}월` : ym;
+  }
+  function fmtWon_(v) { return Number(v || 0).toLocaleString('ko-KR') + '원'; }
+
+  async function refreshSbMonthsMeta_() {
+    const cfg = getSbCfg_();
+    if (!cfg.enabled) return;
+    try {
+      const res = await sbRpc_('hr_get_payslip_months', {});
+      if (res && res.ok && Array.isArray(res.months)) {
+        _sbGlobalMonths = res.months;
+        syncHomeAndMyPayslipCards_();
+      }
+    } catch (e) {}
+  }
+
+  function syncHomeAndMyPayslipCards_() {
+    const yms = _sbGlobalMonths.map(x => x.ym).filter(Boolean);
+    const userSlips = (app && app.user && _sbUserSlipsMap[app.user]) ? _sbUserSlipsMap[app.user] : {};
+    const userYms = Object.keys(userSlips).sort().reverse();
+    const latestYm = userYms[0] || yms[0] || '';
+
+    const hpPill = document.getElementById('home-payslip-pill');
+    const hpSub = document.getElementById('home-payslip-sub');
+    if (hpPill) {
+      hpPill.textContent = latestYm ? (latestYm.replace('-', '.') + ' 등록') : '🔒 보안 열람';
+    }
+    if (hpSub) {
+      if (userYms.length > 0) hpSub.textContent = `${userYms.length}개월 보관 · 이전 급여 조회`;
+      else if (yms.length > 0) hpSub.textContent = `${fmtYmKo_(latestYm)} 외 ${yms.length}개월 보관`;
+      else hpSub.textContent = '월별 · 이전 급여 보안 조회';
+    }
+
+    const myBadge = document.getElementById('my-payslip-badge');
+    const mySub = document.getElementById('my-payslip-sub');
+    if (myBadge) {
+      myBadge.textContent = userYms.length > 0
+        ? `🔒 총 ${userYms.length}개월 보관`
+        : (yms.length > 0 ? `🔒 최신 ${latestYm.replace('-', '.')}` : '🔒 암호화 열람');
+    }
+    if (mySub) {
+      if (userYms.length > 0) {
+        const latest = userSlips[userYms[0]];
+        mySub.textContent = `최신 ${fmtYmKo_(userYms[0])} (지급일 ${latest.payDate || userYms[0] + '-15'}) · 이전 급여 포함`;
+      } else if (yms.length > 0) {
+        mySub.textContent = `${fmtYmKo_(latestYm)} 포함 ${yms.length}개월 등록됨 · 본인 비밀번호 확인 후 열람`;
+      } else {
+        mySub.textContent = '인사총무팀 업로드 시 최신·이전 급여가 보안 서버로 안전하게 표시됩니다';
+      }
+    }
+  }
+
+  function populateSbMonthControls_(preferredYm) {
+    const sel = document.getElementById('ps-ym-sel');
+    const chipsBox = document.getElementById('ps-month-chips');
+    if (!sel) return [];
+    const userMap = _sbUserSlipsMap[app.user] || {};
+    let yms = Object.keys(userMap).sort().reverse();
+    if (!yms.length) yms = _sbGlobalMonths.map(x => x.ym).filter(Boolean);
+    if (!yms.length) {
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth() + 1;
+      const curYm = `${y}-${String(m).padStart(2, '0')}`;
+      const pm = m === 1 ? 12 : m - 1, py = m === 1 ? y - 1 : y;
+      yms = [curYm, `${py}-${String(pm).padStart(2, '0')}`];
+    }
+    sel.innerHTML = yms.map((ym, i) => `<option value="${ym}">${fmtYmKo_(ym)} 급여${i === 0 && userMap[ym] ? ' (최신)' : ''}</option>`).join('');
+    sel.value = (preferredYm && yms.includes(preferredYm)) ? preferredYm : yms[0];
+
+    if (chipsBox) {
+      if (yms.length > 1) {
+        chipsBox.style.display = 'flex';
+        chipsBox.innerHTML = yms.map(ym => `
+          <button type="button" class="ps-mchip tap ${ym === sel.value ? 'active' : ''}" data-ym="${ym}" onclick="selectPayslipMonth_('${ym}')">
+            ${ym.replace('-', '.')}${userMap[ym] ? '' : ' (미등록)'}
+          </button>`).join('');
+      } else {
+        chipsBox.style.display = 'none';
+        chipsBox.innerHTML = '';
+      }
+    }
+    return yms;
+  }
+
+  window.openPayslipModal_ = function() {
+    if (!app.user) {
+      if (typeof window.openPayslipFromHome_ === 'function') window.openPayslipFromHome_();
+      return;
+    }
+    _sbSampleMode = false;
+    document.getElementById('ps-lock-box').style.display = '';
+    document.getElementById('ps-hub-body').style.display = 'none';
+    const pwEl = document.getElementById('ps-reverify-pw');
+    if (pwEl) pwEl.value = '';
+    openModal('modal-payslip');
+    setTimeout(() => pwEl && pwEl.focus(), 120);
+  };
+
+  window.unlockPayslipHub_ = async function() {
+    const pw = (document.getElementById('ps-reverify-pw')?.value || '').trim();
+    const emp = (app.data.employees || []).find(e => e[1] === app.user);
+    if (!emp) { showToast('직원 정보를 찾을 수 없습니다.'); return; }
+    if (!pw) { showToast('비밀번호를 입력해 주세요.'); return; }
+
+    const btn = document.getElementById('ps-unlock-btn');
+    const origTxt = btn ? btn.textContent : '';
+    if (btn) { btn.classList.add('busy'); btn.textContent = '🔒 보안 서버 확인 중...'; }
+
+    const cfg = getSbCfg_();
+    let unlocked = false;
+    _sbUsingCloud = false;
+
+    try {
+      if (cfg.enabled) {
+        const res = await sbRpc_('hr_get_my_payslips', {
+          p_emp_name: app.user,
+          p_emp_code: String(emp[0] || ''),
+          p_pin: pw
+        });
+        if (res && res.ok) {
+          const map = {};
+          (res.slips || []).forEach(s => {
+            if (!s || !s.ym) return;
+            map[s.ym] = {
+              ym: s.ym,
+              d: s.dept || emp[2] || '',
+              c: s.emp_code || emp[0] || '',
+              payDate: s.pay_date || (s.ym + '-15'),
+              payPairs: Array.isArray(s.pay_items) ? s.pay_items : [],
+              dedPairs: Array.isArray(s.ded_items) ? s.ded_items : [],
+              totPay: Number(s.tot_pay || 0),
+              totDed: Number(s.tot_ded || 0),
+              netPay: Number(s.net_pay || 0),
+              uploadedAt: s.uploaded_at || ''
+            };
+          });
+          _sbUserSlipsMap[app.user] = map;
+          _sbUsingCloud = true;
+          unlocked = true;
+        } else if (res && res.error === 'INVALID_PIN') {
+          showToast('비밀번호가 일치하지 않습니다. 다시 확인해 주세요.');
+          return;
+        } else if (res && res.error === 'NOT_REGISTERED') {
+          // 급여가 아직 1건도 업로드되지 않아 hr_emp_pins에 등록 전인 경우 로컬 비밀번호 검증 후 안내 화면 표시
+          if (typeof checkEmpPassword === 'function' ? checkEmpPassword(emp, pw) : false) {
+            _sbUserSlipsMap[app.user] = {};
+            _sbUsingCloud = true;
+            unlocked = true;
+          } else {
+            showToast('비밀번호가 일치하지 않습니다. 다시 확인해 주세요.');
+            return;
+          }
+        }
+      }
+    } catch (e) {
+      // 오프라인/장애 시 로컬 검증 폴백
+      if (typeof checkEmpPassword === 'function' && checkEmpPassword(emp, pw)) {
+        unlocked = true;
+      } else {
+        showToast('보안 서버 연결 확인 중 오류가 발생했습니다: ' + (e.message || e));
+        return;
+      }
+    } finally {
+      if (btn) { btn.classList.remove('busy'); btn.textContent = origTxt || '🔒 본인 확인 후 열람'; }
+    }
+
+    if (!unlocked) {
+      if (typeof checkEmpPassword === 'function' && checkEmpPassword(emp, pw)) unlocked = true;
+      else { showToast('비밀번호가 일치하지 않습니다.'); return; }
+    }
+
+    document.getElementById('ps-lock-box').style.display = 'none';
+    document.getElementById('ps-hub-body').style.display = '';
+    populateSbMonthControls_();
+    syncHomeAndMyPayslipCards_();
+    window.renderPayslipDetail_();
+    if (window.lucide) lucide.createIcons();
+  };
+
+  window.togglePayslipSample_ = function() {
+    _sbSampleMode = !_sbSampleMode;
+    window.renderPayslipDetail_();
+  };
+
+  window.renderPayslipDetail_ = function() {
+    const el = document.getElementById('ps-slip-content');
+    const sel = document.getElementById('ps-ym-sel');
+    if (!el || !sel) return;
+    const ym = sel.value || '';
+    document.querySelectorAll('#ps-month-chips .ps-mchip').forEach(b => b.classList.toggle('active', b.dataset.ym === ym));
+    const prevBtn = document.getElementById('ps-prev-btn');
+    const nextBtn = document.getElementById('ps-next-btn');
+    if (prevBtn) prevBtn.disabled = sel.selectedIndex >= sel.options.length - 1;
+    if (nextBtn) nextBtn.disabled = sel.selectedIndex <= 0;
+
+    const emp = (app.data.employees || []).find(e => e[1] === app.user) || [];
+    const userMap = _sbUserSlipsMap[app.user] || {};
+    const rec = userMap[ym];
+
+    const sampleBtn = document.getElementById('ps-sample-btn');
+    if (sampleBtn) {
+      if (rec) sampleBtn.style.display = 'none';
+      else {
+        sampleBtn.style.display = '';
+        sampleBtn.textContent = _sbSampleMode ? '안내 화면으로' : '양식 미리보기';
+      }
+    }
+
+    if (!rec && !_sbSampleMode) {
+      const availYms = Object.keys(userMap).sort().reverse();
+      el.innerHTML = `
+        <div style="padding:20px 16px; border-radius:15px; background:var(--bg); border:1.5px dashed var(--line-strong); text-align:center;">
+          <div style="font-size:30px; margin-bottom:6px;">💰</div>
+          <div style="font-size:14.5px; font-weight:800; color:var(--ink); margin-bottom:5px;">${esc(fmtYmKo_(ym))} 급여명세서가 아직 등록되지 않았습니다</div>
+          <div style="font-size:12.5px; color:var(--ink-2); line-height:1.55;">
+            인사총무팀에서 월별 급여명세서를 업로드하면 본인 확인 후 최신 급여와 이전 달 급여를 안전하게 열람할 수 있습니다.
+            ${availYms.length ? `<div style="margin-top:10px;"><button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="selectPayslipMonth_('${availYms[0]}')">최신 등록 급여 (${esc(fmtYmKo_(availYms[0]))}) 보기 →</button></div>` : ''}
+          </div>
+        </div>`;
+      return;
+    }
+
+    const d = rec || {
+      payDate: ym + '-15',
+      payPairs: [['기본급', 2150000], ['연장수당', 485000], ['야간수당', 120000], ['휴일수당', 0], ['식대·기타', 200000]],
+      dedPairs: [['국민연금', 124200], ['건강보험', 97800], ['장기요양', 12660], ['고용보험', 24800], ['소득·지방세', 46530]],
+      totPay: 2955000, totDed: 305990, netPay: 2649010,
+      isSample: true
+    };
+
+    const payPairs = (d.payPairs || []).filter((x, i) => Number(x[1] || 0) !== 0 || i < 4);
+    const dedPairs = (d.dedPairs || []).filter((x, i) => Number(x[1] || 0) !== 0 || i < 4);
+    const totPay = Number(d.totPay || 0);
+    const totDed = Number(d.totDed || 0);
+    const netPay = Number(d.netPay || (totPay - totDed));
+
+    let diffHtml = '';
+    if (rec) {
+      const yms = Object.keys(userMap).sort().reverse();
+      const idx = yms.indexOf(ym);
+      if (idx >= 0 && idx + 1 < yms.length) {
+        const prevNet = Number(userMap[yms[idx + 1]].netPay || 0);
+        const diff = netPay - prevNet;
+        if (diff !== 0) {
+          const sign = diff > 0 ? '+' : '';
+          diffHtml = `<div class="ps-diff-pill ${diff > 0 ? 'up' : 'dn'}">전월(${yms[idx + 1].slice(5)}월) 대비 ${sign}${fmtWon_(diff)}</div>`;
+        }
+      }
+    }
+
+    const maxRows = Math.max(payPairs.length, dedPairs.length, 1);
+    let rowsHtml = '';
+    for (let i = 0; i < maxRows; i++) {
+      const p = payPairs[i], k = dedPairs[i];
+      rowsHtml += `<tr>
+        <th>${p ? esc(p[0]) : ''}</th>
+        <td class="num">${p ? fmtWon_(p[1]) : ''}</td>
+        <th>${k ? esc(k[0]) : ''}</th>
+        <td class="num">${k ? fmtWon_(k[1]) : ''}</td>
+      </tr>`;
+    }
+
+    el.innerHTML = `
+      ${d.isSample
+        ? '<div style="padding:7px 10px; border-radius:9px; background:var(--amber-soft); color:var(--amber); font-size:11.5px; font-weight:800; margin-bottom:8px;">⚠️ 예시 양식 미리보기 (실제 금액이 아닙니다)</div>'
+        : (_sbUsingCloud ? '<div style="padding:6px 10px; border-radius:9px; background:var(--green-soft); color:var(--green); font-size:11.5px; font-weight:800; margin-bottom:8px;">🔒 암호화 보안 서버에서 본인 급여명세서만 안전하게 불러왔습니다</div>' : '')}
+      <div style="font-size:12px; color:var(--ink-2); font-weight:700; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+        <span>성명: <b>${esc(app.user)}</b> (${esc(d.d || emp[2] || '-')}${d.c || emp[0] ? ' · ' + esc(d.c || emp[0]) : ''})</span>
+        <span>지급일: <b>${esc(d.payDate || (ym + '-15'))}</b></span>
+      </div>
+      <div class="ps-net-card">
+        <div>
+          <div style="font-size:11px; opacity:0.8; font-weight:700;">실수령액 (차인지급액)</div>
+          <div style="font-size:22px; font-weight:900; margin-top:2px;">${fmtWon_(netPay)}</div>
+          ${diffHtml}
+        </div>
+        <div style="text-align:right; font-size:11.5px; line-height:1.6;">
+          <div>지급계 <b>${fmtWon_(totPay)}</b></div>
+          <div style="color:#FCA5A5;">공제계 -${fmtWon_(totDed)}</div>
+        </div>
+      </div>
+      <table class="ps-tbl">
+        <tr><th colspan="2" style="background:var(--primary-soft); color:var(--primary-dark); text-align:center;">지급 내역</th><th colspan="2" style="background:var(--red-soft); color:var(--red); text-align:center;">공제 내역</th></tr>
+        ${rowsHtml}
+        <tr style="background:var(--bg); font-weight:900;">
+          <th>지급 합계</th><td class="num" style="color:var(--primary);">${fmtWon_(totPay)}</td>
+          <th>공제 합계</th><td class="num" style="color:var(--red);">${fmtWon_(totDed)}</td>
+        </tr>
+      </table>`;
+  };
+
+  // ==================== 2. SYNC EMPLOYEE PASSWORD CHANGE TO SUPABASE ====================
+  const _origSubmitChangePw = window.submitChangePw;
+  if (typeof _origSubmitChangePw === 'function') {
+    window.submitChangePw = function() {
+      const empName = app.user;
+      const currPw = (document.getElementById('pw-curr')?.value || '').trim();
+      const newPw = (document.getElementById('pw-new')?.value || '').trim();
+      const newPw2 = (document.getElementById('pw-new2')?.value || '').trim();
+      const res = _origSubmitChangePw.apply(this, arguments);
+      if (empName && currPw && /^\d{4,6}$/.test(newPw) && newPw === newPw2 && getSbCfg_().enabled) {
+        sbRpc_('hr_emp_change_pin', { p_emp_name: empName, p_old_pin: currPw, p_new_pin: newPw }).catch(() => {});
+      }
+      return res;
+    };
+  }
+
+  // ==================== 3. HIGH-QUALITY PHOTO & PDF UPLOAD TO SUPABASE STORAGE ====================
+  // 3A) Anonymous Suggestion Photo (EXIF Stripped + High-Res 1280px JPEG -> Supabase Storage URL)
+  const _origSugPhotoPick = window.onSugPhotoPick_;
+  window.onSugPhotoPick_ = async function(ev) {
+    const file = ev && ev.target && ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const cfg = getSbCfg_();
+    if (!cfg.enabled) {
+      if (typeof _origSugPhotoPick === 'function') return _origSugPhotoPick(ev);
+      return;
+    }
+    const lbl = document.getElementById('sug-photo-lbl');
+    if (lbl) lbl.textContent = '☁️ 고화질 사진 보안 업로드 중 (EXIF 삭제)...';
+    try {
+      const { blob, kb } = await stripExifToBlob_(file, 1280, 0.85);
+      const url = await sbUploadBlob_('suggestions', blob, 'jpg', 'image/jpeg');
+      // Pass URL to existing submission flow via global setter hook
+      window._v1016SugAskPhotoUrl = url;
+      const pv = document.getElementById('sug-photo-preview');
+      if (pv) { pv.src = url; pv.style.display = 'block'; }
+      if (lbl) lbl.textContent = `📷 고화질 사진 준비 완료 (${kb}KB · EXIF 삭제 · 클라우드 저장)`;
+      const clr = document.getElementById('sug-photo-clear');
+      if (clr) clr.style.display = '';
+    } catch (e) {
+      window._v1016SugAskPhotoUrl = '';
+      if (typeof _origSugPhotoPick === 'function') return _origSugPhotoPick(ev);
+    }
+  };
+
+  const _origClearSugPhoto = window.clearSugPhoto_;
+  if (typeof _origClearSugPhoto === 'function') {
+    window.clearSugPhoto_ = function() {
+      window._v1016SugAskPhotoUrl = '';
+      return _origClearSugPhoto.apply(this, arguments);
+    };
+  }
+
+  // Intercept postToServer for SUBMIT_SUGGESTION to attach _v1016SugAskPhotoUrl cleanly
+  const _origPostIdx = window.postToServer;
+  if (typeof _origPostIdx === 'function') {
+    window.postToServer = function(payload) {
+      if (payload && payload.action === 'SUBMIT_SUGGESTION' && window._v1016SugAskPhotoUrl) {
+        payload.askPhoto = window._v1016SugAskPhotoUrl;
+        if (payload.suggestion) payload.suggestion.hasAskPhoto = true;
+        window._v1016SugAskPhotoUrl = '';
+      }
+      return _origPostIdx.apply(this, arguments);
+    };
+  }
+
+  // 3B) Reinstate Certificate Photo / PDF (up to 5MB PDF or 1400px crisp JPEG -> Supabase Storage URL)
+  const _origRstPhoto = window.handleRstPhotoFile_;
+  window.handleRstPhotoFile_ = async function(e) {
+    const file = e && e.target && e.target.files && e.target.files[0];
+    if (!file) return;
+    const cfg = getSbCfg_();
+    if (!cfg.enabled) {
+      if (typeof _origRstPhoto === 'function') return _origRstPhoto(e);
+      return;
+    }
+    const isPdf = (file.type === 'application/pdf') || /\.pdf$/i.test(file.name || '');
+    const stEl = document.getElementById('rst-photo-status');
+    const pvEl = document.getElementById('rst-photo-preview');
+    const clrBtn = document.getElementById('rst-file-clear-btn');
+
+    if (isPdf) {
+      if (file.size > 5242880) {
+        showToast('PDF 파일은 최대 5MB까지 첨부할 수 있습니다.');
+        e.target.value = '';
+        return;
+      }
+      if (stEl) stEl.textContent = '☁️ PDF 증빙서류 업로드 중...';
+      try {
+        const url = await sbUploadBlob_('reinstate', file, 'pdf', 'application/pdf');
+        _rstPhotoData = url;
+        _rstFileName = file.name || 'document.pdf';
+        _rstFileMime = 'application/pdf';
+        const kb = Math.max(1, Math.round(file.size / 1024));
+        if (stEl) stEl.textContent = `📄 ${_rstFileName} (${kb}KB · 클라우드 저장 완료)`;
+        if (clrBtn) clrBtn.style.display = 'inline-flex';
+        if (pvEl) {
+          pvEl.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; padding:9px 12px; border-radius:10px; background:var(--surface); border:1px solid var(--line);';
+          pvEl.innerHTML = `<span style="font-size:12.5px; font-weight:700; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📄 ${esc(_rstFileName)} (${kb}KB)</span><a class="btn btn-soft btn-sm tap" style="padding:4px 9px; font-size:11.5px; text-decoration:none;" href="${esc(url)}" target="_blank" rel="noopener">열기 ↗</a>`;
+        }
+        e.target.value = '';
+        return;
+      } catch (err) {
+        if (typeof _origRstPhoto === 'function') return _origRstPhoto(e);
+      }
+    } else {
+      if (stEl) stEl.textContent = '☁️ 고화질 증빙사진 업로드 중...';
+      try {
+        const { blob, kb } = await stripExifToBlob_(file, 1400, 0.85);
+        const url = await sbUploadBlob_('reinstate', blob, 'jpg', 'image/jpeg');
+        _rstPhotoData = url;
+        _rstFileName = file.name || 'photo.jpg';
+        _rstFileMime = 'image/jpeg';
+        if (stEl) stEl.textContent = `📷 고화질 증빙사진 첨부 완료 (${kb}KB · 클라우드 저장)`;
+        if (clrBtn) clrBtn.style.display = 'inline-flex';
+        if (pvEl) {
+          pvEl.style.cssText = 'display:block; margin-top:8px;';
+          pvEl.innerHTML = `<img src="${esc(url)}" style="max-width:100%; max-height:150px; border-radius:10px; border:1px solid var(--line);">`;
+        }
+        e.target.value = '';
+        return;
+      } catch (err) {
+        if (typeof _origRstPhoto === 'function') return _origRstPhoto(e);
+      }
+    }
+  };
+
+  // Hook renderHome & renderMyDash to keep Supabase month count synced
+  const _origRH16 = window.renderHome;
+  if (typeof _origRH16 === 'function') {
+    window.renderHome = function() {
+      const r = _origRH16.apply(this, arguments);
+      syncHomeAndMyPayslipCards_();
+      return r;
+    };
+  }
+  const _origRMD16 = window.renderMyDash;
+  if (typeof _origRMD16 === 'function') {
+    window.renderMyDash = function() {
+      const r = _origRMD16.apply(this, arguments);
+      syncHomeAndMyPayslipCards_();
+      return r;
+    };
+  }
+
+  refreshSbMonthsMeta_();
+  setTimeout(refreshSbMonthsMeta_, 1800);
+})();
+</script>
+<!-- taerim-hr-export-v10.16.0-supabase-step1-index -->
+
 
