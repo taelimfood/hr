@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 관리자 콘솔 v10.13.1 (Stage 2: 익명건의 양방향사진·4단계·번역·우수제안·공지자랑 + 식단3종반응 + Stage 1 52h해법) -->
+<!-- 태림인사총무HR 관리자 콘솔 v10.13.2 (익명건의 삭제 기능 추가 + Stage 2: 익명건의 양방향사진·4단계·번역·우수제안·공지자랑 + 식단3종반응 + Stage 1 52h해법) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -9771,6 +9771,7 @@
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" class="btn btn-primary tap tap-light" style="flex:1.5;" id="btn-save-sug" onclick="saveSuggestionReply()">답변 · 사진 저장</button>
         <button type="button" class="btn btn-amber-soft tap" style="flex:1;" onclick="promoteSugToNoticeFromModal_()">📢 공지사항으로 자랑하기</button>
+        <button type="button" class="btn btn-danger-soft tap" onclick="deleteSuggestionFromModal_()">삭제</button>
       </div>
     </div>
   </div>
@@ -16722,7 +16723,10 @@ function renderOverview() {
             <div class="req-meta"><span class="badge b-gray">${esc(s.category)}</span><span class="req-who">${esc(s.title)}</span></div>
             <div class="req-desc">${esc(s.content)}</div>
           </div>
-          <button type="button" class="btn btn-soft btn-xs tap" onclick="openSugReplyModal('${esc(s.id)}')">답변 작성</button>
+          <div class="req-btns">
+            <button type="button" class="btn btn-soft btn-xs tap" onclick="openSugReplyModal('${esc(s.id)}')">답변 작성</button>
+            <button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteSuggestionAdm_('${esc(s.id)}')">삭제</button>
+          </div>
         </div>
       `).join('')
     : '<div style="text-align:center; padding:26px; color:var(--ink-3); font-size:13.5px;">모든 건의에 답변이 완료되었습니다.</div>';
@@ -34695,6 +34699,7 @@ function copyAttFixExcelPart_(part) {
             <button type="button" class="btn btn-outline btn-xs tap" onclick="translateSugRowToKo_('${safeId}')">🇰🇷 번역</button>
             <button type="button" class="btn ${s.isBest ? 'btn-amber-soft' : 'btn-outline'} btn-xs tap" onclick="toggleAdmSugBest_('${safeId}')">${s.isBest ? '🏆 우수 해제' : '🏆 우수 지정'}</button>
             ${(!s.isPrivate && s.reply) ? `<button type="button" class="btn btn-soft btn-xs tap" onclick="promoteSugToNotice_('${safeId}')">📢 공지 자랑</button>` : ''}
+            <button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteSuggestionAdm_('${safeId}')">삭제</button>
           </div>
         </div>`;
     }).join('') : '<div style="text-align:center; padding:28px; color:var(--ink-3);">해당 조건의 익명 건의가 없습니다.</div>';
@@ -34823,6 +34828,33 @@ function copyAttFixExcelPart_(part) {
     showToast(_admSugReplyPhoto ? '답변과 개선 완료 사진이 저장되었습니다.' : '답변이 저장되었습니다.');
   };
 
+  window.deleteSuggestionAdm_ = async function(id) {
+    const s = (app.data.suggestions || []).find(x => x.id === id);
+    if (!s) return;
+    const titlePreview = String(s.title || '').trim() || '(제목 없음)';
+    const ok = await appConfirm_(
+      `[${s.category || '건의'}] "${titlePreview}"\n\n이 익명 건의글(첨부 사진 포함)을 영구 삭제할까요?`,
+      { title: '익명 건의 삭제', danger: true, okText: '삭제' }
+    );
+    if (!ok) return;
+    app.data.suggestions = (app.data.suggestions || []).filter(x => x.id !== id);
+    delete _admSugPhotoCache[id + '|ASK'];
+    delete _admSugPhotoCache[id + '|REPLY'];
+    postToServer({ action: 'DELETE_SUGGESTION', id });
+    if (document.getElementById('modal-sug-reply')?.classList.contains('open') &&
+        document.getElementById('msug-id')?.value === id) {
+      closeModal('modal-sug-reply');
+    }
+    renderAdminConsole();
+    showToast('익명 건의가 삭제되었습니다.');
+  };
+
+  window.deleteSuggestionFromModal_ = function() {
+    const id = document.getElementById('msug-id')?.value;
+    if (!id) return;
+    window.deleteSuggestionAdm_(id);
+  };
+
   window.toggleAdmSugBest_ = function(id) {
     const s = (app.data.suggestions || []).find(x => x.id === id);
     if (!s) return;
@@ -34920,4 +34952,4 @@ function copyAttFixExcelPart_(part) {
   }
 })();
 </script>
-<!-- taerim-hr-export-v10.13.1-hotfix-admin -->
+<!-- taerim-hr-export-v10.13.2-sug-delete-admin -->
