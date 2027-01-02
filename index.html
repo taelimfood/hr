@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 포털 v10.14.0 (급여일 15일 자동전환 + 평일 시간대 캐릭터 + 식당 이모님 6종·4인 합동 6종 + 8개국어 실시간 말풍선 + Stage 2 전체) -->
+<!-- 태림인사총무HR 포털 v10.14.1 (홈 히어로·모바일 전화면 리얼타임 시네마틱 날씨효과 12종 + 급여일 15일 + 식당 이모님 12종) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -24927,3 +24927,1025 @@ window.addEventListener('DOMContentLoaded', () => {
 })();
 </script>
 <!-- taerim-hr-export-v10.14.0-imo-payday15-index -->
+<style id="taerim-v10141-home-wx-css">
+  /* ==================== v10.14.1: HOME HERO CINEMATIC WEATHER FX (12 THEMES · HIGH VISIBILITY) ==================== */
+  #home-aurora-hero.hero-wx-on {
+    transition: background-image 0.55s ease, box-shadow 0.55s ease, border-color 0.55s ease;
+  }
+  #home-aurora-hero.hero-wx-on .aurora-inner {
+    position: relative;
+    z-index: 4;
+  }
+  #home-aurora-hero .hero-wx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none !important;
+    z-index: 2;
+    border-radius: inherit;
+    display: block;
+  }
+  #home-aurora-hero .hero-wx-frost {
+    position: absolute;
+    inset: 0;
+    pointer-events: none !important;
+    z-index: 3;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  #home-aurora-hero.hero-wx-cold .hero-wx-frost,
+  #home-aurora-hero.hero-wx-snow .hero-wx-frost {
+    opacity: 1;
+    box-shadow:
+      inset 0 0 38px rgba(186, 230, 253, 0.58),
+      inset 0 0 12px rgba(255, 255, 255, 0.55),
+      inset 0 18px 22px -12px rgba(224, 242, 254, 0.65);
+  }
+  #home-aurora-hero.hero-wx-rain .hero-wx-frost,
+  #home-aurora-hero.hero-wx-storm .hero-wx-frost {
+    opacity: 1;
+    box-shadow:
+      inset 0 0 28px rgba(56, 189, 248, 0.3),
+      inset 0 14px 20px -10px rgba(14, 165, 233, 0.38);
+  }
+  #home-aurora-hero.hero-wx-hot .hero-wx-frost,
+  #home-aurora-hero.hero-wx-sunny .hero-wx-frost {
+    opacity: 1;
+    box-shadow: inset 0 0 34px rgba(254, 240, 138, 0.34);
+  }
+
+  /* 12 Vivid Sky Palettes for #home-aurora-hero */
+  #home-aurora-hero.hero-wx-night {
+    background-image: linear-gradient(150deg, #050B1F 0%, #0D1B3E 42%, #1A2F63 76%, #0F234A 100%) !important;
+    border-color: rgba(147, 197, 253, 0.36) !important;
+    box-shadow: 0 16px 36px -8px rgba(7, 15, 42, 0.55), inset 0 1px 0 rgba(186, 230, 253, 0.35) !important;
+  }
+  #home-aurora-hero.hero-wx-snow {
+    background-image: linear-gradient(145deg, #16335B 0%, #2B5C8F 44%, #5289BA 82%, #7BB0D8 100%) !important;
+    border-color: rgba(224, 242, 254, 0.72) !important;
+    box-shadow: 0 16px 34px -8px rgba(30, 64, 115, 0.44), inset 0 1.5px 0 rgba(255, 255, 255, 0.72) !important;
+  }
+  #home-aurora-hero.hero-wx-cold {
+    background-image: linear-gradient(145deg, #08203B 0%, #0F436E 45%, #196B99 82%, #38BDF8 100%) !important;
+    border-color: rgba(125, 211, 252, 0.68) !important;
+    box-shadow: 0 16px 34px -8px rgba(8, 52, 95, 0.48), inset 0 1.5px 0 rgba(224, 242, 254, 0.68) !important;
+  }
+  #home-aurora-hero.hero-wx-rain {
+    background-image: linear-gradient(155deg, #162235 0%, #243E5C 46%, #1D4B6E 84%, #0E3A54 100%) !important;
+    border-color: rgba(125, 211, 252, 0.42) !important;
+    box-shadow: 0 16px 34px -8px rgba(15, 36, 62, 0.5) !important;
+  }
+  #home-aurora-hero.hero-wx-storm {
+    background-image: linear-gradient(155deg, #0B1024 0%, #1C1945 48%, #1E293B 86%, #0F172A 100%) !important;
+    border-color: rgba(196, 181, 253, 0.42) !important;
+    box-shadow: 0 16px 36px -8px rgba(15, 16, 48, 0.58) !important;
+  }
+  #home-aurora-hero.hero-wx-sunny {
+    background-image: linear-gradient(140deg, #0277BD 0%, #0EA5E9 46%, #38BDF8 80%, #7DD3FC 100%) !important;
+    border-color: rgba(254, 249, 195, 0.62) !important;
+    box-shadow: 0 16px 34px -8px rgba(2, 132, 199, 0.42) !important;
+  }
+  #home-aurora-hero.hero-wx-sunset {
+    background-image: linear-gradient(145deg, #351754 0%, #A91B60 36%, #E15B1C 72%, #F59E0B 100%) !important;
+    border-color: rgba(253, 186, 116, 0.56) !important;
+    box-shadow: 0 16px 34px -8px rgba(180, 40, 60, 0.44) !important;
+  }
+  #home-aurora-hero.hero-wx-hot {
+    background-image: linear-gradient(145deg, #9A2B0A 0%, #DC4D0B 44%, #EA580C 74%, #F59E0B 100%) !important;
+    border-color: rgba(254, 215, 170, 0.62) !important;
+    box-shadow: 0 16px 34px -8px rgba(194, 65, 12, 0.46) !important;
+  }
+  #home-aurora-hero.hero-wx-cloudy {
+    background-image: linear-gradient(155deg, #2B3B52 0%, #445B78 50%, #5B7491 88%, #3B4E68 100%) !important;
+    border-color: rgba(203, 213, 225, 0.44) !important;
+  }
+  #home-aurora-hero.hero-wx-fog {
+    background-image: linear-gradient(155deg, #3B4A5E 0%, #5A6B80 48%, #7B8EA3 88%, #526378 100%) !important;
+    border-color: rgba(226, 232, 240, 0.52) !important;
+  }
+  #home-aurora-hero.hero-wx-breeze {
+    background-image: linear-gradient(145deg, #0369A1 0%, #0EA5E9 46%, #14B8A6 84%, #34D399 100%) !important;
+    border-color: rgba(167, 243, 208, 0.52) !important;
+  }
+  #home-aurora-hero.hero-wx-rainbow {
+    background-image: linear-gradient(140deg, #0284C7 0%, #0EA5E9 45%, #38BDF8 78%, #67E8F9 100%) !important;
+    border-color: rgba(254, 240, 138, 0.62) !important;
+  }
+
+  /* Live Weather Pill inside Hero (under greeting) */
+  .home-wx-pill-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 7px;
+  }
+  .home-wx-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    background: rgba(15, 23, 42, 0.34);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    transition: transform 0.16s var(--spring), background 0.16s ease;
+    max-width: 100%;
+  }
+  .home-wx-pill:active { transform: scale(0.95); }
+  .home-wx-pill-ic {
+    width: 21px;
+    height: 21px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .home-wx-pill-ic svg { width: 21px; height: 21px; overflow: visible; }
+  .home-wx-pill-temp { font-size: 13px; font-weight: 900; color: #FEF08A; }
+  .home-wx-pill-cond { color: #F8FAFC; font-weight: 800; }
+  .home-wx-pill-fx {
+    font-size: 10px;
+    font-weight: 900;
+    padding: 1.5px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    color: #BAE6FD;
+    white-space: nowrap;
+  }
+  .home-wx-pill.is-demo {
+    border-color: rgba(253, 224, 71, 0.8);
+    background: rgba(15, 23, 42, 0.52);
+  }
+  .home-wx-pill.is-demo .home-wx-pill-fx {
+    background: #FACC15;
+    color: #1E293B;
+  }
+
+  /* Stronger, Clearly Noticeable Full-Screen Ambient Canvas + Block-Top Weather Caps */
+  body.amb-wx-storm .amb-wx-canvas,
+  body.amb-wx-night .amb-wx-canvas,
+  body.amb-wx-sunny .amb-wx-canvas,
+  body.amb-wx-sunset .amb-wx-canvas,
+  body.amb-wx-breeze .amb-wx-canvas,
+  body.amb-wx-rainbow .amb-wx-canvas,
+  body.amb-wx-fog .amb-wx-canvas,
+  body.amb-wx-cloudy .amb-wx-canvas {
+    display: block !important;
+  }
+  body.amb-wx-storm .wx-cap,
+  body.amb-wx-night .wx-cap,
+  body.amb-wx-sunny .wx-cap,
+  body.amb-wx-sunset .wx-cap,
+  body.amb-wx-breeze .wx-cap,
+  body.amb-wx-rainbow .wx-cap {
+    display: block !important;
+  }
+  /* Make Snow & Cold & Rain caps much more vivid & crisp on cards */
+  body.amb-wx-snow .wx-cap {
+    height: 19px !important;
+    filter: drop-shadow(0 3px 5px rgba(14, 116, 144, 0.34)) !important;
+  }
+  body.amb-wx-cold .wx-cap {
+    height: 19px !important;
+    filter: drop-shadow(0 2px 5px rgba(14, 165, 233, 0.42)) !important;
+  }
+  body.amb-wx-rain .wx-cap,
+  body.amb-wx-storm .wx-cap {
+    height: 19px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18' preserveAspectRatio='none'%3E%3Crect x='0' y='0' width='240' height='2.8' fill='%2338BDF8' fill-opacity='0.52'/%3E%3Cg fill='%2338BDF8' fill-opacity='0.72'%3E%3Cpath d='M22,2 C22,2 26.2,8.5 26.2,11 A4.2,4.2 0 0 1 17.8,11 C17.8,8.5 22,2 22,2Z'/%3E%3Cpath d='M68,2 C68,2 71.4,7.2 71.4,9.2 A3.4,3.4 0 0 1 64.6,9.2 C64.6,7.2 68,2 68,2Z'/%3E%3Cpath d='M122,2 C122,2 126.4,9.2 126.4,11.8 A4.4,4.4 0 0 1 117.6,11.8 C117.6,9.2 122,2 122,2Z'/%3E%3Cpath d='M174,2 C174,2 177.2,7 177.2,9 A3.2,3.2 0 0 1 170.8,9 C170.8,7 174,2 174,2Z'/%3E%3Cpath d='M216,2 C216,2 220,8.2 220,10.5 A4,4 0 0 1 212,10.5 C212,8.2 216,2 216,2Z'/%3E%3C/g%3E%3Cg fill='%23FFFFFF' fill-opacity='0.94'%3E%3Ccircle cx='20.8' cy='10.2' r='1.2'/%3E%3Ccircle cx='67' cy='8.5' r='0.95'/%3E%3Ccircle cx='120.7' cy='10.8' r='1.3'/%3E%3Ccircle cx='173.1' cy='8.3' r='0.9'/%3E%3Ccircle cx='214.8' cy='9.8' r='1.15'/%3E%3C/g%3E%3C/svg%3E") !important;
+    background-size: 240px 19px !important;
+    background-repeat: repeat-x !important;
+    animation: wxRainBeadPulse 3.2s ease-in-out infinite !important;
+  }
+  body.amb-wx-night .wx-cap {
+    height: 12px;
+    background: linear-gradient(180deg, rgba(147, 197, 253, 0.34) 0%, rgba(199, 210, 254, 0.08) 65%, transparent 100%);
+  }
+  body.amb-wx-sunny .wx-cap,
+  body.amb-wx-sunset .wx-cap {
+    height: 12px;
+    background: linear-gradient(180deg, rgba(253, 224, 71, 0.44) 0%, rgba(251, 146, 60, 0.14) 60%, transparent 100%);
+  }
+  body.amb-wx-rainbow .wx-cap {
+    height: 7px;
+    background: linear-gradient(90deg, rgba(248,113,113,0.65), rgba(251,191,36,0.65), rgba(52,211,153,0.65), rgba(56,189,248,0.65), rgba(167,139,250,0.65));
+    opacity: 0.78;
+  }
+  body.amb-wx-breeze .wx-cap {
+    height: 10px;
+    background: linear-gradient(180deg, rgba(52, 211, 153, 0.34) 0%, transparent 100%);
+  }
+  body.amb-wx-storm .amb-wx-vignette {
+    opacity: 1;
+    box-shadow: inset 0 0 64px rgba(15, 23, 42, 0.42);
+  }
+  body.amb-wx-night .amb-wx-vignette {
+    opacity: 1;
+    box-shadow: inset 0 0 54px rgba(30, 58, 138, 0.24);
+  }
+  body.amb-wx-sunset .amb-wx-vignette {
+    opacity: 1;
+    background: radial-gradient(ellipse at 50% 0%, rgba(251, 113, 133, 0.14) 0%, rgba(251, 146, 60, 0.08) 42%, transparent 72%);
+  }
+</style>
+
+<script id="taerim-v10141-home-wx-engine">
+(function() {
+  const VALID_WX = ['snow', 'rain', 'storm', 'cold', 'night', 'sunny', 'sunset', 'rainbow', 'breeze', 'hot', 'cloudy', 'fog'];
+  const DEMO_ORDER = ['snow', 'rain', 'storm', 'cold', 'night', 'sunny', 'sunset', 'rainbow', 'breeze', 'hot', 'cloudy', 'fog', 'real'];
+  const DEMO_LABEL = {
+    snow:    '❄️ 함박눈 효과',
+    rain:    '🌧️ 빗줄기·물방울 효과',
+    storm:   '⛈️ 폭우·번개 효과',
+    cold:    '🥶 한파·성에 결정 효과',
+    night:   '🌙 밤하늘·별똥별 효과',
+    sunny:   '☀️ 햇살·빛줄기 효과',
+    sunset:  '🌅 황금 노을 효과',
+    rainbow: '🌈 무지개·반짝임 효과',
+    breeze:  '🍃 바람결·꽃잎 효과',
+    hot:     '🔥 폭염·아지랑이 효과',
+    cloudy:  '☁️ 흐르는 구름 효과',
+    fog:     '🌫️ 자욱한 안개 효과'
+  };
+  const DEMO_META = {
+    snow:    { temp: -2.4, label: '눈 내림' },
+    rain:    { temp: 9.2,  label: '비 내림' },
+    storm:   { temp: 14.5, label: '천둥·폭우' },
+    cold:    { temp: -7.8, label: '한파·결빙' },
+    night:   { temp: 1.2,  label: '맑은 밤' },
+    sunny:   { temp: 21.4, label: '맑음' },
+    sunset:  { temp: 18.0, label: '저녁 노을' },
+    rainbow: { temp: 19.6, label: '비 갠 무지개' },
+    breeze:  { temp: 16.3, label: '산들바람' },
+    hot:     { temp: 33.1, label: '폭염 주의' },
+    cloudy:  { temp: 12.0, label: '구름 많음' },
+    fog:     { temp: 6.4,  label: '짙은 안개' }
+  };
+
+  let _homeWxDemo = null; // null = live Papyeong-myeon weather
+  let _heroRaf = null;
+  let _heroActiveKey = '';
+  let _ambRaf14 = null;
+  let _ambActiveKey14 = '';
+  let _heroResizeBound = false;
+
+  function getLang_() { return (typeof app !== 'undefined' && app.lang) ? app.lang : 'ko'; }
+
+  function resolveLiveHeroWx_() {
+    const w = (typeof _v10Weather !== 'undefined' && _v10Weather) ? _v10Weather : null;
+    const hr = new Date().getHours();
+    const lang = getLang_();
+    if (_homeWxDemo && VALID_WX.includes(_homeWxDemo)) {
+      const dm = DEMO_META[_homeWxDemo] || { temp: 0, label: _homeWxDemo };
+      return { key: _homeWxDemo, temp: dm.temp, label: dm.label, isDemo: true };
+    }
+    if (w && typeof w.temp === 'number') {
+      let st = (typeof classifyFactoryWeatherV10_ === 'function')
+        ? classifyFactoryWeatherV10_(w.code, w.temp, lang)
+        : { key: 'cloudy', label: '흐림' };
+      if (typeof getSmartWeatherOverrideV103_ === 'function') {
+        st = getSmartWeatherOverrideV103_(st, w, lang);
+      }
+      // 겨울철 밤이나 2°C 이하 추운 날에는 cold/night가 확실히 드러나게 보정
+      let key = st.key || 'cloudy';
+      if (key === 'cloudy' && w.isDay === 0 && Number(w.temp) <= 2) key = 'cold';
+      else if (key === 'sunny' && (w.isDay === 0 || hr >= 19 || hr < 6)) key = 'night';
+      else if ((key === 'sunny' || key === 'cloudy') && Number(w.temp) <= 1) key = 'cold';
+      return { key: VALID_WX.includes(key) ? key : 'cloudy', temp: Number(w.temp), label: st.label || key, isDemo: false };
+    }
+    // 캐시/네트워크 로드 전에도 즉각 표현
+    const mo = new Date().getMonth() + 1;
+    if (hr >= 19 || hr < 6) {
+      return { key: (mo === 12 || mo <= 2) ? 'cold' : 'night', temp: null, label: (mo === 12 || mo <= 2) ? '겨울 밤' : '맑은 밤', isDemo: false };
+    }
+    if (hr >= 17 && hr < 19) return { key: 'sunset', temp: null, label: '저녁 노을', isDemo: false };
+    return { key: 'sunny', temp: null, label: '맑음', isDemo: false };
+  }
+
+  function ensureHeroWxDom_() {
+    const hero = document.getElementById('home-aurora-hero');
+    if (!hero) return null;
+    let cv = document.getElementById('home-hero-wx-canvas');
+    if (!cv) {
+      cv = document.createElement('canvas');
+      cv.id = 'home-hero-wx-canvas';
+      cv.className = 'hero-wx-canvas';
+      cv.setAttribute('aria-hidden', 'true');
+      hero.insertBefore(cv, hero.querySelector('.aurora-inner') || null);
+    }
+    let fr = document.getElementById('home-hero-wx-frost');
+    if (!fr) {
+      fr = document.createElement('div');
+      fr.id = 'home-hero-wx-frost';
+      fr.className = 'hero-wx-frost';
+      fr.setAttribute('aria-hidden', 'true');
+      hero.insertBefore(fr, hero.querySelector('.aurora-inner') || null);
+    }
+    return { hero, cv, fr };
+  }
+
+  function renderHomeWxPill_(info, enabled) {
+    const left = document.querySelector('#home-aurora-hero .hero-greet-left');
+    if (!left) return;
+    let row = document.getElementById('home-wx-pill-row');
+    if (!row) {
+      row = document.createElement('div');
+      row.id = 'home-wx-pill-row';
+      row.className = 'home-wx-pill-row';
+      const bub = document.getElementById('home-mascot-bubble');
+      if (bub) left.insertBefore(row, bub);
+      else left.appendChild(row);
+    }
+    const svg = (typeof getWeatherSvgV103_ === 'function') ? getWeatherSvgV103_(info.key) : '🌤️';
+    const tempStr = (typeof info.temp === 'number')
+      ? ((typeof fmtWxTemp1_ === 'function' ? fmtWxTemp1_(info.temp) : info.temp.toFixed(1)) + '°C')
+      : '파평면';
+    const tagTxt = !enabled ? 'FX 꺼짐' : (info.isDemo ? '체험중 · 탭' : '✨ 효과체험');
+    row.innerHTML = `
+      <button type="button" class="home-wx-pill ${info.isDemo ? 'is-demo' : ''} tap tap-light" onclick="cycleHomeWeatherFxV141_(event)" title="누르면 눈·비·번개·별밤·노을·무지개 날씨 효과를 바로 체험할 수 있어요!">
+        <span class="home-wx-pill-ic">${svg}</span>
+        <span class="home-wx-pill-temp">${esc(tempStr)}</span>
+        <span class="home-wx-pill-cond">${esc(info.label)}</span>
+        <span class="home-wx-pill-fx">${esc(tagTxt)}</span>
+      </button>
+    `;
+  }
+
+  function stopHeroCanvas_() {
+    if (_heroRaf) { cancelAnimationFrame(_heroRaf); _heroRaf = null; }
+    const cv = document.getElementById('home-hero-wx-canvas');
+    if (cv) {
+      const ctx = cv.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
+    }
+  }
+
+  function startHeroCanvas_(key) {
+    stopHeroCanvas_();
+    const dom = ensureHeroWxDom_();
+    if (!dom || !key) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const { hero, cv } = dom;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+
+    let W = 360, H = 220, dpr = 1;
+    const resize = () => {
+      const r = hero.getBoundingClientRect();
+      const nw = Math.max(240, Math.round(r.width || 360));
+      const nh = Math.max(150, Math.round(r.height || 220));
+      if (nw === W && nh === H && cv.width > 0) return;
+      W = nw; H = nh;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    W = 0; H = 0;
+    resize();
+    window._resizeHomeHeroWxV141_ = resize;
+    if (!_heroResizeBound) {
+      _heroResizeBound = true;
+      window.addEventListener('resize', () => { if (_heroActiveKey && window._resizeHomeHeroWxV141_) window._resizeHomeHeroWxV141_(); }, { passive: true });
+    }
+
+    const rand = (a, b) => a + Math.random() * (b - a);
+    let items = [], extras = [], splashes = [], clouds = [];
+    let bolt = null, flashAlpha = 0, shoot = null;
+
+    const mo = new Date().getMonth() + 1;
+    const petalCols = (mo >= 3 && mo <= 5) ? ['#FBCFE8', '#F9A8D4', '#FFFFFF']
+      : (mo >= 9 && mo <= 11) ? ['#F97316', '#FBBF24', '#FCA5A5']
+      : ['#A7F3D0', '#6EE7B7', '#E0F2FE'];
+
+    if (key === 'snow') {
+      for (let i = 0; i < 66; i++) {
+        const big = i % 6 === 0;
+        const crystal = i % 9 === 0;
+        items.push({
+          x: rand(0, W), y: rand(-H, H),
+          r: big ? rand(4.0, 6.8) : rand(1.6, 3.6),
+          vy: big ? rand(0.95, 1.7) : rand(0.55, 1.25),
+          vx: rand(-0.35, 0.35),
+          ph: rand(0, 6.28),
+          op: big ? rand(0.7, 0.96) : rand(0.5, 0.88),
+          crystal
+        });
+      }
+    } else if (key === 'rain' || key === 'storm') {
+      const cnt = key === 'storm' ? 98 : 74;
+      for (let i = 0; i < cnt; i++) {
+        items.push({
+          x: rand(-40, W + 60), y: rand(-H, H),
+          len: rand(14, key === 'storm' ? 30 : 24),
+          vx: key === 'storm' ? rand(-4.8, -3.0) : rand(-2.8, -1.6),
+          vy: key === 'storm' ? rand(12, 18) : rand(9, 14),
+          op: rand(0.32, 0.78),
+          w: rand(1.0, 1.8)
+        });
+      }
+      for (let i = 0; i < 16; i++) {
+        extras.push({ x: rand(12, W - 12), y: rand(0, H), r: rand(2.2, 4.8), vy: rand(0.28, 0.9), ph: rand(0, 6.28), tr: rand(12, 34) });
+      }
+    } else if (key === 'cold') {
+      for (let i = 0; i < 46; i++) {
+        items.push({
+          x: rand(0, W), y: rand(0, H),
+          r: i % 4 === 0 ? rand(4.2, 7.2) : rand(1.6, 3.4),
+          vx: rand(-0.3, 0.3), vy: rand(0.25, 0.75),
+          rot: rand(0, 6.28), vrot: rand(-0.02, 0.02),
+          ph: rand(0, 6.28), op: rand(0.45, 0.92),
+          star: i % 4 === 0
+        });
+      }
+      for (let i = 0; i < 5; i++) {
+        clouds.push({ x: rand(-60, W), y: rand(H * 0.15, H * 0.85), w: rand(140, 240), h: rand(36, 60), vx: rand(0.25, 0.55), op: rand(0.08, 0.16) });
+      }
+    } else if (key === 'night') {
+      for (let i = 0; i < 56; i++) {
+        items.push({
+          x: rand(8, W - 8), y: rand(6, H * 0.85),
+          r: i % 7 === 0 ? rand(2.4, 3.8) : rand(0.9, 2.0),
+          ph: rand(0, 6.28), spd: rand(1.4, 3.4),
+          spark: i % 7 === 0
+        });
+      }
+    } else if (key === 'sunny' || key === 'rainbow') {
+      for (let i = 0; i < 28; i++) {
+        items.push({
+          x: rand(0, W), y: rand(0, H),
+          r: rand(4, 18), vx: rand(-0.22, 0.22), vy: rand(-0.28, -0.06),
+          ph: rand(0, 6.28), op: rand(0.14, 0.36)
+        });
+      }
+      for (let i = 0; i < 4; i++) {
+        clouds.push({ x: rand(-50, W), y: rand(18, H * 0.52), w: rand(95, 165), h: rand(28, 46), vx: rand(0.22, 0.45), op: rand(0.14, 0.26) });
+      }
+    } else if (key === 'sunset' || key === 'hot') {
+      for (let i = 0; i < 36; i++) {
+        items.push({
+          x: rand(0, W), y: rand(0, H),
+          r: key === 'hot' ? rand(6, 22) : rand(2, 9),
+          vx: rand(-0.25, 0.25), vy: rand(-0.65, -0.2),
+          ph: rand(0, 6.28), op: key === 'hot' ? rand(0.14, 0.32) : rand(0.25, 0.65)
+        });
+      }
+    } else if (key === 'cloudy' || key === 'fog') {
+      const cnt = key === 'fog' ? 9 : 7;
+      for (let i = 0; i < cnt; i++) {
+        clouds.push({
+          x: rand(-100, W + 40),
+          y: rand(10, H * 0.85),
+          w: rand(key === 'fog' ? 180 : 110, key === 'fog' ? 300 : 190),
+          h: rand(34, 64),
+          vx: rand(0.32, 0.75) * (key === 'fog' && i % 2 === 0 ? -1 : 1),
+          op: key === 'fog' ? rand(0.18, 0.34) : rand(0.18, 0.32)
+        });
+      }
+    } else if (key === 'breeze') {
+      for (let i = 0; i < 7; i++) {
+        clouds.push({ x: rand(-W * 0.4, W), y: rand(20, H - 20), len: rand(90, 170), amp: rand(8, 18), vx: rand(2.2, 4.0), ph: rand(0, 6.28), op: rand(0.22, 0.46) });
+      }
+      for (let i = 0; i < 24; i++) {
+        items.push({
+          x: rand(-20, W), y: rand(0, H),
+          r: rand(3.0, 5.8), vx: rand(1.6, 3.4), vy: rand(-0.5, 0.85),
+          rot: rand(0, 6.28), vrot: rand(-0.08, 0.08),
+          col: petalCols[i % petalCols.length], op: rand(0.58, 0.92)
+        });
+      }
+    }
+
+    function drawSnowStar_(x, y, r, rot, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.strokeStyle = `rgba(224,242,254,${alpha})`;
+      ctx.lineWidth = 1.25;
+      for (let a = 0; a < 3; a++) {
+        ctx.beginPath();
+        ctx.moveTo(-r, 0); ctx.lineTo(r, 0);
+        ctx.stroke();
+        ctx.rotate(Math.PI / 3);
+      }
+      ctx.restore();
+    }
+
+    let t = 0;
+    const draw = () => {
+      if (_heroActiveKey !== key) { _heroRaf = null; return; }
+      _heroRaf = requestAnimationFrame(draw);
+      if (document.hidden) return;
+      t += 0.022;
+      ctx.clearRect(0, 0, W, H);
+
+      if (key === 'snow') {
+        items.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(t * 1.1 + p.ph) * 0.65;
+          if (p.y > H + 10) { p.y = -10; p.x = rand(0, W); }
+          if (p.x < -12) p.x = W + 12;
+          if (p.x > W + 12) p.x = -12;
+          if (p.crystal) {
+            drawSnowStar_(p.x, p.y, p.r * 1.15, t * 0.6 + p.ph, p.op);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,255,255,${p.op})`;
+            ctx.shadowColor = 'rgba(186,230,253,0.9)';
+            ctx.shadowBlur = 6;
+            ctx.fill();
+          }
+        });
+        ctx.shadowBlur = 0;
+      } else if (key === 'rain' || key === 'storm') {
+        ctx.lineCap = 'round';
+        items.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y > H + 18) {
+            if (Math.random() < 0.32 && splashes.length < 16) {
+              splashes.push({ x: p.x, y: H - rand(6, 26), r: 1.5, maxR: rand(8, 16), op: 0.65 });
+            }
+            p.y = -18; p.x = rand(-20, W + 70);
+          }
+          ctx.lineWidth = p.w;
+          ctx.strokeStyle = `rgba(186,230,253,${p.op})`;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x + p.vx * 1.5, p.y + p.len);
+          ctx.stroke();
+        });
+        // Glass droplets sliding on hero card
+        extras.forEach(d => {
+          d.y += d.vy;
+          d.x += Math.sin(t + d.ph) * 0.14;
+          if (d.y > H + 16) { d.y = -16; d.x = rand(12, W - 12); }
+          ctx.strokeStyle = 'rgba(224,242,254,0.22)';
+          ctx.lineWidth = d.r * 0.55;
+          ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x, d.y - d.tr); ctx.stroke();
+          ctx.fillStyle = 'rgba(224,242,254,0.52)';
+          ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.88)';
+          ctx.beginPath(); ctx.arc(d.x - d.r * 0.32, d.y - d.r * 0.3, d.r * 0.32, 0, Math.PI * 2); ctx.fill();
+        });
+        // Bottom splash rings
+        for (let i = splashes.length - 1; i >= 0; i--) {
+          const s = splashes[i];
+          s.r += 0.55; s.op *= 0.9;
+          if (s.r >= s.maxR || s.op < 0.04) { splashes.splice(i, 1); continue; }
+          ctx.strokeStyle = `rgba(224,242,254,${s.op})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath(); ctx.ellipse(s.x, s.y, s.r, s.r * 0.34, 0, 0, Math.PI * 2); ctx.stroke();
+        }
+        // Lightning for storm
+        if (key === 'storm') {
+          if (!bolt && Math.random() < 0.012) {
+            const pts = [];
+            let bx = rand(W * 0.15, W * 0.85), by = 0;
+            pts.push([bx, by]);
+            while (by < H * 0.82) { bx += rand(-24, 24); by += rand(18, 34); pts.push([bx, by]); }
+            bolt = { pts, life: 12 };
+            flashAlpha = 0.52;
+          }
+          if (flashAlpha > 0.01) {
+            ctx.fillStyle = `rgba(224,242,254,${flashAlpha})`;
+            ctx.fillRect(0, 0, W, H);
+            flashAlpha *= 0.84;
+          }
+          if (bolt) {
+            ctx.strokeStyle = `rgba(254,249,195,${Math.min(1, bolt.life / 8)})`;
+            ctx.lineWidth = 2.6;
+            ctx.shadowColor = '#38BDF8';
+            ctx.shadowBlur = 14;
+            ctx.beginPath();
+            bolt.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+            bolt.life--;
+            if (bolt.life <= 0) bolt = null;
+          }
+        }
+      } else if (key === 'cold') {
+        clouds.forEach(c => {
+          c.x += c.vx;
+          if (c.x - c.w > W) c.x = -c.w;
+          const g = ctx.createRadialGradient(c.x, c.y, 4, c.x, c.y, c.w * 0.55);
+          g.addColorStop(0, `rgba(224,242,254,${c.op})`);
+          g.addColorStop(1, 'rgba(224,242,254,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(c.x - c.w, c.y - c.h, c.w * 2, c.h * 2);
+        });
+        items.forEach(p => {
+          p.y += p.vy; p.x += p.vx + Math.sin(t + p.ph) * 0.35; p.rot += p.vrot;
+          if (p.y > H + 10) { p.y = -10; p.x = rand(0, W); }
+          const tw = 0.5 + 0.5 * Math.sin(t * 2.5 + p.ph);
+          if (p.star) {
+            drawSnowStar_(p.x, p.y, p.r, p.rot, p.op * tw);
+          } else {
+            ctx.fillStyle = `rgba(224,242,254,${p.op * tw})`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+          }
+        });
+      } else if (key === 'night') {
+        // Glowing crescent moon in top-right sky
+        const mx = W - 64, my = 46;
+        const mg = ctx.createRadialGradient(mx, my, 4, mx, my, 46);
+        mg.addColorStop(0, 'rgba(254,240,138,0.42)');
+        mg.addColorStop(1, 'rgba(254,240,138,0)');
+        ctx.fillStyle = mg;
+        ctx.beginPath(); ctx.arc(mx, my, 46, 0, Math.PI * 2); ctx.fill();
+
+        // Twinkling stars
+        items.forEach(s => {
+          const tw = 0.28 + 0.72 * Math.abs(Math.sin(t * s.spd + s.ph));
+          ctx.fillStyle = `rgba(255,255,255,${tw})`;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+          if (s.spark) {
+            ctx.strokeStyle = `rgba(254,249,195,${tw * 0.9})`;
+            ctx.lineWidth = 1.1;
+            const arm = s.r * 2.4;
+            ctx.beginPath();
+            ctx.moveTo(s.x - arm, s.y); ctx.lineTo(s.x + arm, s.y);
+            ctx.moveTo(s.x, s.y - arm); ctx.lineTo(s.x, s.y + arm);
+            ctx.stroke();
+          }
+        });
+        // Shooting star (유성우)
+        if (!shoot && Math.random() < 0.015) {
+          shoot = { x: rand(W * 0.28, W * 0.92), y: rand(8, H * 0.35), vx: rand(-8.5, -5.5), vy: rand(3.2, 5.2), life: 22 };
+        }
+        if (shoot) {
+          const g = ctx.createLinearGradient(shoot.x, shoot.y, shoot.x - shoot.vx * 6, shoot.y - shoot.vy * 6);
+          g.addColorStop(0, 'rgba(255,255,255,0.96)');
+          g.addColorStop(0.4, 'rgba(186,230,253,0.6)');
+          g.addColorStop(1, 'rgba(186,230,253,0)');
+          ctx.strokeStyle = g;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(shoot.x, shoot.y);
+          ctx.lineTo(shoot.x - shoot.vx * 6, shoot.y - shoot.vy * 6);
+          ctx.stroke();
+          shoot.x += shoot.vx; shoot.y += shoot.vy; shoot.life--;
+          if (shoot.life <= 0) shoot = null;
+        }
+      } else if (key === 'sunny' || key === 'rainbow') {
+        // Rotating sunbeams from upper-right
+        const sx = W - 46, sy = 36;
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(t * 0.14);
+        for (let i = 0; i < 10; i++) {
+          ctx.rotate((Math.PI * 2) / 10);
+          const g = ctx.createLinearGradient(0, 0, 175, 0);
+          g.addColorStop(0, 'rgba(254,249,195,0.34)');
+          g.addColorStop(1, 'rgba(254,249,195,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.moveTo(0, 0); ctx.lineTo(175, -14); ctx.lineTo(175, 14); ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+        const sg = ctx.createRadialGradient(sx, sy, 4, sx, sy, 56);
+        sg.addColorStop(0, 'rgba(254,249,195,0.82)');
+        sg.addColorStop(0.5, 'rgba(253,224,71,0.34)');
+        sg.addColorStop(1, 'rgba(253,224,71,0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath(); ctx.arc(sx, sy, 56, 0, Math.PI * 2); ctx.fill();
+
+        if (key === 'rainbow') {
+          const cols = ['rgba(248,113,113,0.42)','rgba(251,146,60,0.4)','rgba(250,204,21,0.4)','rgba(52,211,153,0.38)','rgba(56,189,248,0.38)','rgba(167,139,250,0.38)'];
+          const cx = W * 0.52, cy = H * 1.08;
+          cols.forEach((col, i) => {
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.arc(cx, cy, Math.min(W * 0.62, 230) - i * 7, Math.PI * 1.08, Math.PI * 1.92);
+            ctx.stroke();
+          });
+        }
+        clouds.forEach(c => {
+          c.x += c.vx;
+          if (c.x - c.w > W) c.x = -c.w;
+          ctx.fillStyle = `rgba(255,255,255,${c.op})`;
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y, c.w * 0.45, c.h * 0.45, 0, 0, Math.PI * 2);
+          ctx.ellipse(c.x + c.w * 0.25, c.y - c.h * 0.14, c.w * 0.34, c.h * 0.42, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        items.forEach(p => {
+          p.y += p.vy; p.x += p.vx + Math.sin(t + p.ph) * 0.25;
+          if (p.y < -20) { p.y = H + 15; p.x = rand(0, W); }
+          ctx.fillStyle = `rgba(254,249,195,${p.op * (0.6 + 0.4 * Math.sin(t * 2 + p.ph))})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (key === 'sunset' || key === 'hot') {
+        const sx = W * 0.78, sy = key === 'hot' ? 38 : H * 0.76;
+        const sg = ctx.createRadialGradient(sx, sy, 6, sx, sy, 92);
+        sg.addColorStop(0, key === 'hot' ? 'rgba(254,240,138,0.72)' : 'rgba(253,186,116,0.68)');
+        sg.addColorStop(1, 'rgba(251,146,60,0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath(); ctx.arc(sx, sy, 92, 0, Math.PI * 2); ctx.fill();
+
+        items.forEach(p => {
+          p.y += p.vy; p.x += p.vx + Math.sin(t * 1.4 + p.ph) * 0.45;
+          if (p.y < -24) { p.y = H + 20; p.x = rand(0, W); }
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+          g.addColorStop(0, `rgba(254,240,138,${p.op})`);
+          g.addColorStop(1, 'rgba(251,146,60,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (key === 'cloudy' || key === 'fog') {
+        clouds.forEach(c => {
+          c.x += c.vx;
+          if (c.vx > 0 && c.x - c.w > W) c.x = -c.w;
+          if (c.vx < 0 && c.x + c.w < 0) c.x = W + c.w;
+          const g = ctx.createRadialGradient(c.x, c.y, 8, c.x, c.y, c.w * 0.62);
+          g.addColorStop(0, `rgba(241,245,249,${c.op})`);
+          g.addColorStop(0.65, `rgba(226,232,240,${c.op * 0.48})`);
+          g.addColorStop(1, 'rgba(226,232,240,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y, c.w * 0.62, c.h * 0.58, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (key === 'breeze') {
+        ctx.lineCap = 'round';
+        clouds.forEach(r => {
+          r.x += r.vx;
+          if (r.x - r.len > W) r.x = -r.len;
+          ctx.strokeStyle = `rgba(224,242,254,${r.op})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let s = 0; s <= 12; s++) {
+            const px = r.x + (s / 12) * r.len;
+            const py = r.y + Math.sin(t * 2.2 + r.ph + s * 0.5) * r.amp;
+            if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        });
+        items.forEach(p => {
+          p.x += p.vx; p.y += p.vy + Math.sin(t * 2 + p.rot) * 0.55; p.rot += p.vrot;
+          if (p.x > W + 16) { p.x = -16; p.y = rand(0, H); }
+          if (p.y > H + 12) p.y = -12;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.col;
+          ctx.globalAlpha = p.op;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+    };
+    _heroRaf = requestAnimationFrame(draw);
+  }
+
+  // Enhanced full-screen ambient canvas (works for all visible weather modes, bolder particles!)
+  function stopAmb14_() {
+    if (_ambRaf14) { cancelAnimationFrame(_ambRaf14); _ambRaf14 = null; }
+    const cv = document.getElementById('ambient-wx-canvas');
+    if (cv) {
+      const ctx = cv.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
+    }
+  }
+
+  function startAmb14_(mode) {
+    stopAmb14_();
+    if (!mode) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let cv = document.getElementById('ambient-wx-canvas');
+    if (!cv) {
+      cv = document.createElement('canvas');
+      cv.id = 'ambient-wx-canvas';
+      cv.className = 'amb-wx-canvas';
+      cv.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(cv);
+    }
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+
+    let W = 390, H = 800, dpr = 1;
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth || 390;
+      H = window.innerHeight || 800;
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const isMob = W <= 768;
+    const pts = [];
+    const cnt = mode === 'snow' ? (isMob ? 42 : 62)
+      : (mode === 'rain' || mode === 'storm') ? (isMob ? 50 : 72)
+      : mode === 'cold' ? (isMob ? 30 : 44)
+      : mode === 'night' ? (isMob ? 26 : 38)
+      : mode === 'breeze' ? (isMob ? 18 : 28)
+      : (isMob ? 18 : 26);
+
+    for (let i = 0; i < cnt; i++) {
+      pts.push({
+        x: rand(0, W), y: rand(-H, H),
+        r: mode === 'snow' ? rand(2.2, 5.4) : mode === 'hot' ? rand(8, 22) : rand(1.6, 3.8),
+        len: rand(14, 28),
+        vx: (mode === 'rain' || mode === 'storm') ? rand(-3.0, -1.6) : mode === 'breeze' ? rand(1.8, 3.5) : rand(-0.35, 0.35),
+        vy: (mode === 'rain' || mode === 'storm') ? rand(10, 15.5) : mode === 'snow' ? rand(0.75, 1.55) : (mode === 'hot' || mode === 'sunny' || mode === 'sunset') ? rand(-0.45, -0.15) : rand(0.2, 0.65),
+        ph: rand(0, 6.28),
+        op: mode === 'snow' ? rand(0.55, 0.92) : (mode === 'rain' || mode === 'storm') ? rand(0.24, 0.52) : rand(0.26, 0.68)
+      });
+    }
+
+    let t = 0;
+    const draw = () => {
+      if (_ambActiveKey14 !== mode) { _ambRaf14 = null; return; }
+      _ambRaf14 = requestAnimationFrame(draw);
+      if (document.hidden) return;
+      const sp = document.getElementById('app-splash');
+      if (sp && sp.style.display !== 'none' && !sp.classList.contains('hide')) {
+        ctx.clearRect(0, 0, W, H);
+        return;
+      }
+      t += 0.02;
+      ctx.clearRect(0, 0, W, H);
+      const isDark = document.body.classList.contains('dark-mode');
+
+      if (mode === 'snow') {
+        pts.forEach(p => {
+          p.y += p.vy; p.x += p.vx + Math.sin(t + p.ph) * 0.55;
+          if (p.y > H + 10) { p.y = -10; p.x = rand(0, W); }
+          if (p.x < -12) p.x = W + 12;
+          if (p.x > W + 12) p.x = -12;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${p.op})`;
+          ctx.shadowColor = isDark ? 'rgba(186,230,253,0.9)' : 'rgba(14,165,233,0.62)';
+          ctx.shadowBlur = 5;
+          ctx.fill();
+        });
+        ctx.shadowBlur = 0;
+      } else if (mode === 'rain' || mode === 'storm') {
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 1.35;
+        pts.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y > H + 20) { p.y = -20; p.x = rand(-20, W + 60); }
+          ctx.strokeStyle = isDark ? `rgba(125,211,252,${p.op})` : `rgba(2,132,199,${p.op})`;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.vx * 1.4, p.y + p.len); ctx.stroke();
+        });
+      } else if (mode === 'cold') {
+        pts.forEach(p => {
+          p.y += p.vy; p.x += p.vx + Math.sin(t + p.ph) * 0.3;
+          if (p.y > H + 10) { p.y = -10; p.x = rand(0, W); }
+          const tw = 0.45 + 0.55 * Math.sin(t * 2.4 + p.ph);
+          ctx.strokeStyle = isDark ? `rgba(186,230,253,${p.op * tw})` : `rgba(2,132,199,${p.op * tw * 0.8})`;
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(p.x - p.r, p.y); ctx.lineTo(p.x + p.r, p.y);
+          ctx.moveTo(p.x, p.y - p.r); ctx.lineTo(p.x, p.y + p.r);
+          ctx.stroke();
+        });
+      } else if (mode === 'night') {
+        pts.forEach(p => {
+          const tw = 0.22 + 0.78 * Math.abs(Math.sin(t * 1.8 + p.ph));
+          ctx.fillStyle = isDark ? `rgba(254,249,195,${p.op * tw})` : `rgba(56,189,248,${p.op * tw * 0.65})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.75, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (mode === 'breeze') {
+        pts.forEach(p => {
+          p.x += p.vx; p.y += p.vy + Math.sin(t * 2 + p.ph) * 0.45;
+          if (p.x > W + 14) { p.x = -14; p.y = rand(0, H); }
+          ctx.fillStyle = isDark ? `rgba(167,243,208,${p.op * 0.75})` : `rgba(16,185,129,${p.op * 0.55})`;
+          ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 1.4, p.r * 0.65, t + p.ph, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (mode === 'hot' || mode === 'sunny' || mode === 'sunset' || mode === 'rainbow') {
+        const rgb = mode === 'sunset' ? '251,113,133' : mode === 'rainbow' ? '56,189,248' : '251,146,60';
+        pts.forEach(p => {
+          p.y += p.vy; p.x += p.vx + Math.sin(t + p.ph) * 0.3;
+          if (p.y < -25) { p.y = H + 20; p.x = rand(0, W); }
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 1.4);
+          g.addColorStop(0, `rgba(${rgb},${p.op * 0.36})`);
+          g.addColorStop(1, `rgba(${rgb},0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 1.4, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+    };
+    _ambRaf14 = requestAnimationFrame(draw);
+  }
+
+  const EXT_CAP_SELECTORS = '#home-aurora-hero, #home-alert-wrap .alert-row, #home-alert-wrap .uni-arrive-card, .ios-tile, .meal-home-card, .m30-home-bar, .sug-home-bar, #view-home .card-list';
+
+  function syncBlockCaps14_(mode) {
+    if (!mode) return;
+    document.querySelectorAll(EXT_CAP_SELECTORS).forEach(el => {
+      if (!el || el.querySelector(':scope > .wx-cap')) return;
+      el.classList.add('wx-cap-host');
+      const sp = document.createElement('span');
+      sp.className = 'wx-cap';
+      sp.setAttribute('aria-hidden', 'true');
+      el.insertBefore(sp, el.firstChild);
+    });
+  }
+
+  window.syncHomeHeroWeatherV141_ = function() {
+    const enabled = (typeof window.isWeatherFxEnabled_ === 'function') ? window.isWeatherFxEnabled_() : true;
+    const info = resolveLiveHeroWx_();
+    const hero = document.getElementById('home-aurora-hero');
+    renderHomeWxPill_(info, enabled);
+
+    if (hero) {
+      VALID_WX.forEach(k => hero.classList.remove('hero-wx-' + k));
+      if (enabled && info.key) {
+        hero.classList.add('hero-wx-on', 'hero-wx-' + info.key);
+        if (_heroActiveKey !== info.key || !_heroRaf) {
+          _heroActiveKey = info.key;
+          startHeroCanvas_(info.key);
+        } else if (typeof window._resizeHomeHeroWxV141_ === 'function') {
+          window._resizeHomeHeroWxV141_();
+        }
+      } else {
+        hero.classList.remove('hero-wx-on');
+        _heroActiveKey = '';
+        stopHeroCanvas_();
+      }
+    }
+
+    // Full-screen ambient sync (replaces limited 4-mode v10.9 with vivid all-weather FX)
+    VALID_WX.forEach(k => document.body.classList.remove('amb-wx-' + k));
+    const ambMode = enabled ? info.key : '';
+    if (ambMode) document.body.classList.add('amb-wx-' + ambMode);
+    if (ambMode !== _ambActiveKey14 || (ambMode && !_ambRaf14)) {
+      _ambActiveKey14 = ambMode;
+      if (ambMode) startAmb14_(ambMode);
+      else stopAmb14_();
+    }
+    if (ambMode) syncBlockCaps14_(ambMode);
+  };
+
+  window.cycleHomeWeatherFxV141_ = function(ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    if (typeof window.isWeatherFxEnabled_ === 'function' && !window.isWeatherFxEnabled_()) {
+      window.toggleWeatherFx_();
+    }
+    const curIdx = _homeWxDemo ? DEMO_ORDER.indexOf(_homeWxDemo) : -1;
+    const next = DEMO_ORDER[(curIdx + 1) % DEMO_ORDER.length];
+    _homeWxDemo = next === 'real' ? null : next;
+    window.syncHomeHeroWeatherV141_();
+    if (typeof showToast === 'function') {
+      showToast(_homeWxDemo ? `${DEMO_LABEL[_homeWxDemo]} 미리보기 중! (다시 누르면 다음 날씨)` : '🌤️ 파평면 실시간 날씨로 돌아왔습니다!');
+    }
+  };
+
+  // Override v10.9 syncAmbientWeatherFx_ so it delegates cleanly without conflicting loops
+  window.syncAmbientWeatherFx_ = function() {
+    window.syncHomeHeroWeatherV141_();
+  };
+
+  // Hook renderHome, renderIdxSplashWeatherHero_, setLang
+  const _origRenderHome141 = window.renderHome;
+  if (typeof _origRenderHome141 === 'function') {
+    window.renderHome = function() {
+      const r = _origRenderHome141.apply(this, arguments);
+      window.syncHomeHeroWeatherV141_();
+      return r;
+    };
+  }
+  const _origSplashWx141 = window.renderIdxSplashWeatherHero_;
+  if (typeof _origSplashWx141 === 'function') {
+    window.renderIdxSplashWeatherHero_ = function() {
+      const r = _origSplashWx141.apply(this, arguments);
+      window.syncHomeHeroWeatherV141_();
+      return r;
+    };
+  }
+  const _origSetLang141 = window.setLang;
+  if (typeof _origSetLang141 === 'function') {
+    window.setLang = function() {
+      const r = _origSetLang141.apply(this, arguments);
+      window.syncHomeHeroWeatherV141_();
+      return r;
+    };
+  }
+
+  // Run immediately & after weather load
+  window.syncHomeHeroWeatherV141_();
+  setTimeout(window.syncHomeHeroWeatherV141_, 500);
+  setTimeout(window.syncHomeHeroWeatherV141_, 1800);
+})();
+</script>
+<!-- taerim-hr-export-v10.14.1-home-cinematic-wx-index -->
