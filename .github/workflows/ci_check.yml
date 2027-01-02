@@ -1,0 +1,32 @@
+name: 태림HR HTML/JS 문법 · 보안 자동 검증 CI
+
+on:
+  push:
+    paths:
+      - '**.html'
+      - 'scripts/**'
+      - 'data/*.json'
+      - 'manifest.json'
+      - '.github/workflows/ci_check.yml'
+  pull_request:
+    paths:
+      - '**.html'
+      - 'scripts/**'
+      - 'data/*.json'
+      - 'manifest.json'
+  workflow_dispatch:
+
+jobs:
+  validate-portal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Node.js 20 설정
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: HTML/JS 문법 · 태그 균형 · 민감 키 유출 자동 검사
+        run: node scripts/ci_check.js
