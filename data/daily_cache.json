@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "2.0",
+  "updatedAt": "2027-01-02T23:19:57+09:00",
+  "updatedLabel": "2027-01-02 23:19 KST",
+  "date": "2027-01-02",
+  "weather": null,
+  "fx": null,
+  "todayMeal": null,
+  "tomorrowMeal": null,
+  "notices": [],
+  "summary": {
+    "otWeekLabel": "",
+    "otOverCount": 0,
+    "otDangerCount": 0,
+    "choktakSoonCount": 0,
+    "urgentUniformCount": 0,
+    "pendingApprovalCount": 0,
+    "unansweredSugCount": 0,
+    "birthdayTodayCount": 0
+  }
+}
