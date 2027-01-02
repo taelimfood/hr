@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 관리자 콘솔 v10.13.2 (익명건의 삭제 기능 추가 + Stage 2: 익명건의 양방향사진·4단계·번역·우수제안·공지자랑 + 식단3종반응 + Stage 1 52h해법) -->
+<!-- 태림인사총무HR 관리자 콘솔 v10.14.0 (급여일 15일 자동전환 + 평일 시간대 캐릭터 + 식당 이모님 6종·4인 합동 6종 + 식단·30분식사 연동 + 익명건의 삭제) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -34953,3 +34953,218 @@ function copyAttFixExcelPart_(part) {
 })();
 </script>
 <!-- taerim-hr-export-v10.13.2-sug-delete-admin -->
+<script id="taerim-v1014-adm-imo-payday-engine">
+(function() {
+  const PAYDAY_DEFAULT = 15;
+  const IMO_DIR = './chars/imo/';
+  const TEAM_DIR = './chars/team/';
+
+  function pad2_(n) { return String(n).padStart(2, '0'); }
+  function toIso_(d) { return `${d.getFullYear()}-${pad2_(d.getMonth() + 1)}-${pad2_(d.getDate())}`; }
+
+  function getMergedHolidays_() {
+    const base = (typeof DEFAULT_KR_HOLIDAYS !== 'undefined') ? DEFAULT_KR_HOLIDAYS : {};
+    const custom = (typeof app !== 'undefined' && app.data && app.data.config && app.data.config.holidays) || {};
+    return Object.assign({}, base, custom);
+  }
+
+  window.getEffectivePaydayIsoAdm_ = function(now) {
+    const dt = now || new Date();
+    const dayCfg = Number((typeof app !== 'undefined' && app.data && app.data.config && app.data.config.paydayDay) || PAYDAY_DEFAULT) || PAYDAY_DEFAULT;
+    const hols = getMergedHolidays_();
+    const cand = new Date(dt.getFullYear(), dt.getMonth(), dayCfg);
+    let guard = 0;
+    while ((cand.getDay() === 0 || cand.getDay() === 6 || hols[toIso_(cand)]) && guard < 10) {
+      cand.setDate(cand.getDate() - 1);
+      guard++;
+    }
+    return toIso_(cand);
+  };
+
+  window.isTodayPaydayAdm_ = function(now) {
+    const dt = now || new Date();
+    return toIso_(dt) === window.getEffectivePaydayIsoAdm_(dt);
+  };
+
+  function isLunchWindow_(now) {
+    const dt = now || new Date();
+    const dow = dt.getDay();
+    const mins = dt.getHours() * 60 + dt.getMinutes();
+    return dow >= 1 && dow <= 6 && mins >= (11 * 60 + 20) && mins < (13 * 60 + 20);
+  }
+
+  function setImgChainAdm_(img, urls, fallbackSrc) {
+    if (!img) return;
+    const chain = [];
+    (urls || []).forEach(u => {
+      if (!u) return;
+      if (/\.(webp|png|jpg|jpeg)$/i.test(u)) chain.push(u);
+      else { chain.push(u + '.webp'); chain.push(u + '.png'); }
+    });
+    if (fallbackSrc) chain.push(fallbackSrc);
+    let idx = 0;
+    const next = () => {
+      if (idx >= chain.length) { img.onerror = null; return; }
+      const url = chain[idx++];
+      img.onerror = () => next();
+      img.src = url;
+    };
+    next();
+  }
+
+  // 1) 관리자 스플래시: 급여일 15일 + 점심 이모님/4인 합동 + 평일 시간대 전환
+  const _origSmartAdm = window.applySmartSplashCharV1010_;
+  window.applySmartSplashCharV1010_ = function(force) {
+    const img = document.getElementById('splash-char-img');
+    const pill = document.querySelector('.splash-team-pill');
+    if (!img) return;
+    const now = new Date();
+    const baseTheme = (typeof window.getSplashCharThemeV1010_ === 'function') ? window.getSplashCharThemeV1010_() : 'default';
+    const fallbackCheer = (typeof HR_INNER_CHARS !== 'undefined' && HR_INNER_CHARS.cheer) || '';
+    const fallbackMeal = (typeof HR_INNER_CHARS !== 'undefined' && HR_INNER_CHARS.meal) || fallbackCheer;
+
+    if (['birthday', 'newyear', 'seollal', 'chuseok', 'family', 'christmas'].includes(baseTheme)) {
+      if (_origSmartAdm) _origSmartAdm(force);
+      return;
+    }
+    if (window.isTodayPaydayAdm_(now)) {
+      if (pill) pill.textContent = '💰 15일 급여일!';
+      setImgChainAdm_(img, [TEAM_DIR + 'payday', TEAM_DIR + 'payday_1', './chars/manager/payday'], fallbackCheer);
+      return;
+    }
+    if (isLunchWindow_(now)) {
+      const pool = ['lunch_imo_rush', 'lunch_imo_scoop', 'lunch_imo_watch', 'lunch_imo_clean', 'lunch_imo_party'];
+      const pick = pool[Math.floor(Date.now() / 60000) % pool.length];
+      if (pill) pill.textContent = '식당 이모님 & 인사총무팀';
+      setImgChainAdm_(img, [TEAM_DIR + pick, IMO_DIR + 'welcome'], fallbackMeal);
+      return;
+    }
+    if (['snow', 'rain', 'cold', 'hot'].includes(baseTheme)) {
+      if (_origSmartAdm) _origSmartAdm(force);
+      return;
+    }
+    const dow = now.getDay();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    let urls = [TEAM_DIR + 'afternoon', TEAM_DIR + 'coffee'];
+    if (dow === 0 || dow === 6) urls = [TEAM_DIR + 'weekend'];
+    else if (mins < 9 * 60 + 30) urls = dow === 1 ? [TEAM_DIR + 'monday', TEAM_DIR + 'mon_morning', TEAM_DIR + 'morning'] : [TEAM_DIR + 'morning', TEAM_DIR + 'commute'];
+    else if (mins < 11 * 60 + 20) urls = [TEAM_DIR + 'work_am', TEAM_DIR + 'morning'];
+    else if (mins >= 17 * 60) urls = dow === 5 ? [TEAM_DIR + 'friday', TEAM_DIR + 'fri_evening', TEAM_DIR + 'evening'] : [TEAM_DIR + 'evening', TEAM_DIR + 'leave_work'];
+    const fallback = (typeof HR_SPLASH_CHAR_IMGS !== 'undefined' && HR_SPLASH_CHAR_IMGS[0]) || fallbackCheer;
+    setImgChainAdm_(img, urls, fallback);
+  };
+
+  // 스플래시 급여일 문구 추가
+  const _origAdmBub = window.updateAdmSplashBubble_;
+  if (typeof _origAdmBub === 'function') {
+    window.updateAdmSplashBubble_ = function() {
+      _origAdmBub.apply(this, arguments);
+      const body = document.getElementById('splash-bubble-body');
+      if (body && window.isTodayPaydayAdm_(new Date()) && !body.querySelector('.v14-payday-bub')) {
+        body.insertAdjacentHTML('afterbegin', '<div class="v14-payday-bub" style="margin-bottom:7px;padding:6px 10px;border-radius:10px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#92400E;font-size:12.5px;font-weight:900;">💰 오늘은 매월 15일 급여일입니다! 급여 이체·명세서 확인을 점검해 주세요 🎉</div>');
+      }
+    };
+  }
+
+  // 2) 식단표 관리 패널: 반응 통계(👍/😐/🌶️)에 따른 이모님 표정 자동 연동
+  const _origRenderMealsPanelV14 = window.renderMealsPanel;
+  if (typeof _origRenderMealsPanelV14 === 'function') {
+    window.renderMealsPanel = function() {
+      _origRenderMealsPanelV14.apply(this, arguments);
+      const strip = document.querySelector('#panel-meals .adm-mascot-strip.meal-theme');
+      if (!strip) return;
+      const img = strip.querySelector('img');
+      const titleEl = strip.querySelector('.adm-mascot-strip-t');
+      const subEl = strip.querySelector('.adm-mascot-strip-s');
+      const totalGood = Object.values(app.data.mealLikes || {}).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
+      const reacts = (app.data.mealMeta && app.data.mealMeta.reacts) || {};
+      let totalSpicy = 0, totalOk = 0;
+      Object.values(reacts).forEach(r => {
+        totalSpicy += Array.isArray(r && r.spicy) ? r.spicy.length : 0;
+        totalOk += Array.isArray(r && r.ok) ? r.ok.length : 0;
+      });
+      if (totalSpicy > 0 && totalSpicy >= totalGood) {
+        setImgChainAdm_(img, [IMO_DIR + 'spicy'], HR_INNER_CHARS.meal);
+        if (titleEl) titleEl.textContent = '🌶️ 최근 매콤하다는 직원 반응이 많아요!';
+        if (subEl) subEl.textContent = `누적 반응: 👍 맛있어요 ${totalGood} · 😐 보통 ${totalOk} · 🌶️ 매워요 ${totalSpicy}`;
+      } else if (totalGood > 0) {
+        setImgChainAdm_(img, [IMO_DIR + 'thumbsup', TEAM_DIR + 'lunch_imo_party'], HR_INNER_CHARS.meal);
+        if (titleEl) titleEl.textContent = '👍 직원들이 극찬한 구내식당 베스트 식단!';
+        if (subEl) subEl.textContent = `누적 반응: 👍 맛있어요 ${totalGood} · 😐 보통 ${totalOk} · 🌶️ 매워요 ${totalSpicy}`;
+      } else {
+        setImgChainAdm_(img, [IMO_DIR + 'welcome', TEAM_DIR + 'lunch_imo_rush'], HR_INNER_CHARS.meal);
+      }
+    };
+  }
+
+  // 3) 식사 30분 관리 패널: 30분 순삭 특공대 캐릭터 배너 자동 연동
+  const _origRenderMeal30AdmV14 = window.renderMeal30Panel;
+  if (typeof _origRenderMeal30AdmV14 === 'function') {
+    window.renderMeal30Panel = function() {
+      _origRenderMeal30AdmV14.apply(this, arguments);
+      const panel = document.getElementById('panel-meal30');
+      const kpis = document.getElementById('m30-adm-kpis');
+      if (!panel || !kpis) return;
+      let strip = document.getElementById('adm-m30-imo-strip');
+      if (!strip) {
+        strip = document.createElement('div');
+        strip.id = 'adm-m30-imo-strip';
+        strip.className = 'adm-mascot-strip meal-theme';
+        strip.innerHTML = `
+          <img id="adm-m30-imo-img" src="${HR_INNER_CHARS.meal}" alt="30분 식사 특공대" style="width:68px;height:68px;">
+          <div>
+            <div class="adm-mascot-strip-t" id="adm-m30-imo-t">⏱️ 30분 순삭 특공대 — 식사 30분 통합 관리</div>
+            <div class="adm-mascot-strip-s" id="adm-m30-imo-s">엑셀 미반영 건을 한 번에 복사해 수기 시트(G·H열)에 바로 붙여넣을 수 있습니다.</div>
+          </div>`;
+        panel.insertBefore(strip, kpis);
+      }
+      const all = app.data.meal30s || [];
+      const unsynced = all.filter(x => !x.excelDone).length;
+      const img = document.getElementById('adm-m30-imo-img');
+      const sub = document.getElementById('adm-m30-imo-s');
+      setImgChainAdm_(img, unsynced > 0 ? [TEAM_DIR + 'lunch_imo_30m', IMO_DIR + 'hurry'] : [IMO_DIR + 'thumbsup', TEAM_DIR + 'lunch_imo_clean'], HR_INNER_CHARS.meal);
+      if (sub) {
+        sub.textContent = unsynced > 0
+          ? `현재 엑셀 미반영 ${unsynced}건 대기 중입니다. [미반영 엑셀 수기복사 (A~J열)]로 한 번에 처리하세요!`
+          : '모든 식사 30분 신청이 엑셀에 깔끔하게 반영 완료되었습니다! 👍';
+      }
+    };
+  }
+
+  // 4) 대시보드 / 반장 / 게이트 오로라 배너 급여일 15일 표시 (재렌더링 시에도 유지)
+  function decoratePaydayHero_() {
+    if (!window.isTodayPaydayAdm_(new Date())) return;
+    ['ov-today-date', 'ld-today-date', 'gate-today-date'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && !el.textContent.includes('급여일')) {
+        el.textContent = el.textContent + ' · 💰 급여일(15일)';
+      }
+    });
+    document.querySelectorAll('.adm-hero-mascot-img').forEach(img => {
+      setImgChainAdm_(img, [TEAM_DIR + 'payday', TEAM_DIR + 'payday_1', './chars/manager/payday'], HR_INNER_CHARS.cheer);
+    });
+  }
+
+  const _origApplyMoodAdmV14 = window.applyAuroraMood;
+  if (typeof _origApplyMoodAdmV14 === 'function') {
+    window.applyAuroraMood = function() {
+      const r = _origApplyMoodAdmV14.apply(this, arguments);
+      decoratePaydayHero_();
+      return r;
+    };
+  }
+
+  const _origApplyInnerAdmV14 = window.applyAdmInnerMascots_;
+  if (typeof _origApplyInnerAdmV14 === 'function') {
+    window.applyAdmInnerMascots_ = function() {
+      const r = _origApplyInnerAdmV14.apply(this, arguments);
+      decoratePaydayHero_();
+      return r;
+    };
+  }
+
+  window.applySmartSplashCharV1010_(true);
+  setTimeout(decoratePaydayHero_, 400);
+})();
+</script>
+<!-- taerim-hr-export-v10.14.0-imo-payday15-admin -->

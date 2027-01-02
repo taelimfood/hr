@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 포털 v10.13.1 (Stage 2: 익명건의 대개편·양방향사진·홈노출 + 식단3종피드백 + 위생복도착알림 + 급여명세서틀 + 8개국어TTS + 14:30퀵체크) -->
+<!-- 태림인사총무HR 포털 v10.14.0 (급여일 15일 자동전환 + 평일 시간대 캐릭터 + 식당 이모님 6종·4인 합동 6종 + 8개국어 실시간 말풍선 + Stage 2 전체) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -24188,7 +24188,7 @@ window.addEventListener('DOMContentLoaded', () => {
       return;
     }
     const d = rec || {
-      payDate: ym + '-25',
+      payDate: ym + '-15',
       base: 2150000, ot: 485000, night: 120000, hol: 0, meal: 200000,
       pension: 124200, health: 97800, ltc: 12660, empIns: 24800, tax: 42300, localTax: 4230,
       isSample: true
@@ -24316,3 +24316,614 @@ window.addEventListener('DOMContentLoaded', () => {
 })();
 </script>
 <!-- taerim-hr-export-v10.13.1-hotfix-index -->
+<style id="taerim-v1014-imo-css">
+  .imo-payday-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 999px;
+    background: linear-gradient(135deg, #FEF08A, #F59E0B);
+    color: #78350F; font-size: 11px; font-weight: 900;
+    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+    animation: imoPopIn .32s cubic-bezier(.22,1,.36,1) both;
+  }
+  .imo-home-bub {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: 4px; padding: 3px 9px; border-radius: 10px;
+    background: #FFF7ED; border: 1px solid #FDBA74;
+    color: #9A3412; font-size: 11.5px; font-weight: 800; line-height: 1.35;
+    width: fit-content; max-width: 100%;
+    animation: imoPopIn .26s cubic-bezier(.22,1,.36,1) both;
+  }
+  .mm-imo-banner {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 14px; border-radius: 18px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #F0FDF4 100%);
+    border: 1.5px solid #FCD34D; margin-bottom: 11px;
+    box-shadow: 0 6px 18px -10px rgba(217, 119, 6, 0.25);
+  }
+  .mm-imo-img-btn {
+    border: none; background: transparent; padding: 0; cursor: pointer; flex-shrink: 0;
+  }
+  .mm-imo-img {
+    width: 82px; height: 82px; object-fit: contain; display: block;
+    filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.16));
+    transition: transform .22s cubic-bezier(.22,1,.36,1);
+  }
+  .mm-imo-img.pop { animation: imoBounce .42s cubic-bezier(.22,1,.36,1); }
+  .mm-imo-speech {
+    position: relative; background: #FFFFFF; border: 1.5px solid #FDE68A;
+    border-radius: 14px; padding: 8px 11px;
+    font-size: 13px; font-weight: 800; color: #78350F; line-height: 1.42;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.08);
+  }
+  .m30-imo-strip {
+    display: flex; align-items: center; gap: 11px;
+    padding: 10px 13px; border-radius: 16px;
+    background: linear-gradient(135deg, #FFF7ED 0%, #FEF3C7 100%);
+    border: 1.5px solid #FDBA74;
+  }
+  .m30-imo-strip img {
+    width: 72px; height: 72px; object-fit: contain; flex-shrink: 0;
+    filter: drop-shadow(0 5px 10px rgba(154, 52, 18, 0.2));
+  }
+  body.dark-mode .imo-home-bub { background: rgba(234,88,12,.22); border-color: #FB923C; color: #FED7AA; }
+  body.dark-mode .mm-imo-banner { background: linear-gradient(135deg, #271E12 0%, #0F2922 100%); border-color: #D97706; }
+  body.dark-mode .mm-imo-speech { background: #17233B; border-color: #334666; color: #FDE68A; }
+  body.dark-mode .m30-imo-strip { background: #2A1B10; border-color: #EA580C; }
+  @keyframes imoPopIn { from { opacity: 0; transform: translateY(4px) scale(.95); } to { opacity: 1; transform: none; } }
+  @keyframes imoBounce { 0% { transform: scale(.86); } 55% { transform: scale(1.1) rotate(-2deg); } 100% { transform: scale(1); } }
+</style>
+
+<script id="taerim-v1014-imo-payday-engine">
+(function() {
+  const PAYDAY_DEFAULT = 15;
+  const IMO_DIR = './chars/imo/';
+  const TEAM_DIR = './chars/team/';
+
+  const IMO_SPEECH = {
+    welcome: {
+      ko: '밥 먹어라~~ 오늘 반찬 맛있게 해놨어! 🍚',
+      en: 'Time to eat~~ Today’s lunch is ready! 🍚',
+      vi: 'Đến giờ ăn rồi~~ Hôm nay món ngon lắm nhé! 🍚',
+      th: 'มากินข้าวกันเร็ว~~ วันนี้กับข้าวอร่อยมากนะ! 🍚',
+      ru: 'Пора обедать~~ Сегодня всё очень вкусно! 🍚',
+      kk: 'Тамақ ішейік~~ Бүгінгі ас өте дәмді! 🍚',
+      ne: 'खाना खान आऊ~~ आजको तरकारी मिठो छ! 🍚',
+      my: 'ထမင်းစားကြမယ်~~ ဒီနေ့ဟင်းတွေ အရမ်းကောင်းတယ်! 🍚'
+    },
+    watch: {
+      ko: '지켜보고 있다~ 잔반 X! 남기지 말고 싹 비워! 👀',
+      en: 'I’m watching~ Zero leftovers! Finish your tray! 👀',
+      vi: 'Cô đang nhìn đấy~ Không để thừa cơm nhé! 👀',
+      th: 'ป้าดูอยู่นะ~ ห้ามกินเหลือ กินให้หมดถาดเลย! 👀',
+      ru: 'Я смотрю~ Без остатков! Съешьте всё до крошки! 👀',
+      kk: 'Қарап тұрмын~ Тамақ қалдырмай бәрін жеңіз! 👀',
+      ne: 'हेर्दै छु है~ खाना नछोडी सबै खानुहोस्! 👀',
+      my: 'ကြည့်နေတယ်နော်~ ထမင်းမကျန်စေနဲ့ အကုန်စား! 👀'
+    },
+    thumbsup: {
+      ko: '잘했어요♥ 빈 식판 최고! 내일도 맛있게 해줄게~ 👍',
+      en: 'Awesome♥ Clean tray! I’ll cook yummy food tomorrow too~ 👍',
+      vi: 'Giỏi lắm♥ Ăn sạch đĩa luôn! Mai cô nấu ngon tiếp nhé~ 👍',
+      th: 'เก่งมาก♥ กินหมดเกลี้ยงเลย! พรุ่งนี้ทำอร่อยๆ ให้อีกนะ~ 👍',
+      ru: 'Молодец♥ Чистый поднос! Завтра тоже будет вкусно~ 👍',
+      kk: 'Жарайсың♥ Таза табақ! Ертең де дәмді пісіремін~ 👍',
+      ne: 'स्याबास♥ थाल सफा! भोलि पनि मिठो बनाइदिन्छु~ 👍',
+      my: 'အရမ်းတော်တယ်♥ ပန်းကန်ပြောင်နေတာပဲ! မနက်ဖြန်လည်း ကောင်းကောင်းချက်ပေးမယ်~ 👍'
+    },
+    scoop: {
+      ko: '많이 먹어~ 고봉밥 가득 퍼줄게 힘내! 🍚✨',
+      en: 'Eat plenty~ Here’s a big mountain of rice! 🍚✨',
+      vi: 'Ăn nhiều vào nhé~ Cô múc cơm đầy ắp cho nè! 🍚✨',
+      th: 'กินเยอะๆ นะ~ ป้าตักข้าวพูนๆ ให้เลย สู้ๆ! 🍚✨',
+      ru: 'Кушай хорошо~ Вот большая горка риса для сил! 🍚✨',
+      kk: 'Көбірек жеңіз~ Күш жинау үшін күрішті молынан салайын! 🍚✨',
+      ne: 'धेरै खानुहोस्~ पेटभरि भात राखिदिन्छु! 🍚✨',
+      my: 'များများစားနော်~ ထမင်းအပြည့်ထည့်ပေးမယ် အားရှိအောင်! 🍚✨'
+    },
+    spicy: {
+      ko: '어머 매콤하지? 얼음물 시원하게 한 잔 마셔~ 🌶️🧊',
+      en: 'A bit spicy? Grab a cold glass of ice water~ 🌶️🧊',
+      vi: 'Hơi cay đúng không? Uống ly nước đá cho mát nhé~ 🌶️🧊',
+      th: 'เผ็ดใช่ไหม? ดื่มน้ำเย็นๆ สักแก้วนะ~ 🌶️🧊',
+      ru: 'Островато? Выпей холодной воды со льдом~ 🌶️🧊',
+      kk: 'Ащы ма? Мұздай салқын су ішіп алыңыз~ 🌶️🧊',
+      ne: 'पिरो भयो? चिसो बरफ पानी पिउनुहोस्~ 🌶️🧊',
+      my: 'စပ်နေလား? ရေခဲရေအေးအေးလေး သောက်လိုက်နော်~ 🌶️🧊'
+    },
+    hurry: {
+      ko: '30분 식사 특공대! 체하지 않게 꼭꼭 씹어 먹어~ ⏱️',
+      en: '30-min quick lunch! Chew well and stay healthy~ ⏱️',
+      vi: 'Ăn nhanh 30 phút! Nhai kỹ kẻo đau bụng nhé~ ⏱️',
+      th: 'พักกินข้าว 30 นาที! เคี้ยวให้ละเอียดนะ อย่ากินเร็วจนติดคอ~ ⏱️',
+      ru: 'Обед 30 минут! Жуй хорошо и не спеши~ ⏱️',
+      kk: '30 минуттық түскі ас! Асықпай жақсылап шайнаңыз~ ⏱️',
+      ne: '३० मिनेट खाना! राम्रोसँग चपाएर खानुहोस्~ ⏱️',
+      my: 'မိနစ် ၃၀ ထမင်းစားချိန်! အစာကြေအောင် သေချာဝါးစားနော်~ ⏱️'
+    },
+    party: {
+      ko: '오늘 메뉴 대박 축제! 줄 서기 전에 얼른 와~ 🎉',
+      en: 'Jackpot menu today! Come eat before the line gets long~ 🎉',
+      vi: 'Thực đơn hôm nay siêu đỉnh! Mau tới ăn kẻo hết nhé~ 🎉',
+      th: 'เมนูวันนี้เด็ดมาก! รีบมากินก่อนคิวยาวนะ~ 🎉',
+      ru: 'Сегодня супер-меню! Беги в столовую~ 🎉',
+      kk: 'Бүгінгі мәзір керемет! Тезірек асханаға келіңіз~ 🎉',
+      ne: 'आजको मेनु एकदमै राम्रो छ! छिटो खान आउनुहोस्~ 🎉',
+      my: 'ဒီနေ့ဟင်းက ရှယ်ပဲ! တန်းမရှည်ခင် မြန်မြန်လာစားနော်~ 🎉'
+    },
+    payday: {
+      ko: '💰 오늘은 기다리던 15일 급여일! 한 달 동안 정말 고생 많으셨어요 🎉',
+      en: '💰 Happy Payday (15th)! Thank you for your hard work this month 🎉',
+      vi: '💰 Hôm nay là ngày nhận lương (15)! Cảm ơn bạn đã vất vả cả tháng qua 🎉',
+      th: '💰 วันนี้วันเงินเดือนออก (วันที่ 15)! ขอบคุณที่ทุ่มเททำงานตลอดเดือนนะ 🎉',
+      ru: '💰 Сегодня день зарплаты (15-е)! Спасибо за ваш труд в этом месяце 🎉',
+      kk: '💰 Бүгін жалақы күні (15-і)! Осы айдағы еңбегіңізге рахмет 🎉',
+      ne: '💰 आज तलब आउने दिन (१५ गते)! यो महिनाको मिहिनेतका लागि धन्यवाद 🎉',
+      my: '💰 ဒီနေ့ ၁၅ ရက် လစာထုတ်ရက်! တစ်လလုံး ကြိုးစားပေးလို့ ကျေးဇူးတင်ပါတယ် 🎉'
+    }
+  };
+
+  const LUNCH_TEAM_POOL = [
+    { file: 'lunch_imo_rush',  key: 'welcome' },
+    { file: 'lunch_imo_scoop', key: 'scoop' },
+    { file: 'lunch_imo_watch', key: 'watch' },
+    { file: 'lunch_imo_clean', key: 'thumbsup' },
+    { file: 'lunch_imo_party', key: 'party' }
+  ];
+
+  function getLang_() { return (typeof app !== 'undefined' && app.lang) ? app.lang : 'ko'; }
+  function imoText_(key) {
+    const lang = getLang_();
+    const pack = IMO_SPEECH[key] || IMO_SPEECH.welcome;
+    return pack[lang] || pack.ko;
+  }
+
+  function pad2_(n) { return String(n).padStart(2, '0'); }
+  function toIso_(d) { return `${d.getFullYear()}-${pad2_(d.getMonth() + 1)}-${pad2_(d.getDate())}`; }
+
+  function getMergedHolidays_() {
+    const base = (typeof DEFAULT_KR_HOLIDAYS !== 'undefined') ? DEFAULT_KR_HOLIDAYS : {};
+    const custom = (typeof app !== 'undefined' && app.data && app.data.config && app.data.config.holidays) || {};
+    return Object.assign({}, base, custom);
+  }
+
+  function isOffDay_(d, hols) {
+    const dow = d.getDay();
+    if (dow === 0 || dow === 6) return true;
+    return Boolean(hols[toIso_(d)]);
+  }
+
+  // 매월 15일 급여일 계산 (주말·공휴일이면 직전 평일로 자동 앞당김)
+  window.getEffectivePaydayIso_ = function(now) {
+    const dt = now || new Date();
+    const dayCfg = Number((typeof app !== 'undefined' && app.data && app.data.config && app.data.config.paydayDay) || PAYDAY_DEFAULT) || PAYDAY_DEFAULT;
+    const hols = getMergedHolidays_();
+    const cand = new Date(dt.getFullYear(), dt.getMonth(), dayCfg);
+    let guard = 0;
+    while (isOffDay_(cand, hols) && guard < 10) {
+      cand.setDate(cand.getDate() - 1);
+      guard++;
+    }
+    return toIso_(cand);
+  };
+
+  window.isTodayPayday_ = function(now) {
+    const dt = now || new Date();
+    return toIso_(dt) === window.getEffectivePaydayIso_(dt);
+  };
+
+  function isLunchWindow_(now) {
+    const dt = now || new Date();
+    const dow = dt.getDay();
+    const mins = dt.getHours() * 60 + dt.getMinutes();
+    return dow >= 1 && dow <= 6 && mins >= (11 * 60 + 20) && mins < (13 * 60 + 20);
+  }
+
+  function getWeekdaySlotKey_(now) {
+    const dt = now || new Date();
+    const dow = dt.getDay();
+    const mins = dt.getHours() * 60 + dt.getMinutes();
+    if (dow === 0 || dow === 6) return 'weekend';
+    if (mins < 9 * 60 + 30) return dow === 1 ? 'monday' : 'morning';
+    if (mins < 11 * 60 + 20) return 'work_am';
+    if (mins < 13 * 60 + 20) return 'lunch';
+    if (mins < 17 * 60) return 'afternoon';
+    return dow === 5 ? 'friday' : 'evening';
+  }
+
+  function hasSpecialMenuToday_() {
+    const todayIso = toIso_(new Date());
+    const rec = ((typeof app !== 'undefined' && app.data && app.data.meals) || []).find(m => m && m.date === todayIso);
+    const txt = rec ? `${rec.lunch || ''} ${rec.dinner || ''} ${rec.note || ''}` : '';
+    return /돈까스|돈가스|삼겹|갈비|치킨|닭갈비|특식|불고기|보쌈|제육|짜장|탕수육/.test(txt);
+  }
+
+  // .webp -> .png -> 내장 폴백 자동 체인 로더
+  window.setImgChainV14_ = function(img, urls, fallbackSrc) {
+    if (!img) return;
+    const chain = [];
+    (urls || []).forEach(u => {
+      if (!u) return;
+      if (/\.(webp|png|jpg|jpeg)$/i.test(u)) {
+        chain.push(u);
+      } else {
+        chain.push(u + '.webp');
+        chain.push(u + '.png');
+      }
+    });
+    if (fallbackSrc) chain.push(fallbackSrc);
+    let idx = 0;
+    const next = () => {
+      if (idx >= chain.length) { img.onerror = null; return; }
+      const url = chain[idx++];
+      img.onerror = () => next();
+      img.src = url;
+    };
+    next();
+  };
+
+  function pickLunchAsset_() {
+    const key = 'taerim_v1014_lunch_rot';
+    let rot = 0;
+    try {
+      rot = Number(localStorage.getItem(key) || 0);
+      localStorage.setItem(key, String((rot + 1) % 10));
+    } catch (e) {}
+    if (hasSpecialMenuToday_() && rot % 2 === 0) {
+      return { urls: [TEAM_DIR + 'lunch_imo_party', IMO_DIR + 'welcome'], speechKey: 'party', pill: '식당 이모님 & 인사총무팀' };
+    }
+    if (rot % 2 === 0) {
+      const pick = LUNCH_TEAM_POOL[Math.floor(rot / 2) % LUNCH_TEAM_POOL.length];
+      return { urls: [TEAM_DIR + pick.file, IMO_DIR + pick.key], speechKey: pick.key, pill: '식당 이모님 & 인사총무팀' };
+    }
+    const soloKeys = ['welcome', 'scoop', 'watch', 'thumbsup'];
+    const sk = soloKeys[Math.floor(rot / 2) % soloKeys.length];
+    return { urls: [IMO_DIR + sk, TEAM_DIR + 'lunch_imo_rush'], speechKey: sk, pill: '구내식당 이모님' };
+  }
+
+  // 1) 스플래시 캐릭터 확장: 급여일(15일) + 점심 이모님/4인 합동 + 평일 시간대 전환
+  const _origSmartSplash = window.applySmartSplashCharV1010_;
+  window.applySmartSplashCharV1010_ = function(force) {
+    const img = document.getElementById('splash-char-img');
+    const pill = document.querySelector('.splash-team-pill');
+    if (!img) return;
+    const now = new Date();
+    const baseTheme = (typeof window.getSplashCharThemeV1010_ === 'function') ? window.getSplashCharThemeV1010_() : 'default';
+    const builtinCheer = (typeof HR_INNER_CHARS !== 'undefined' && HR_INNER_CHARS.cheer) || '';
+    const builtinMeal = (typeof HR_INNER_CHARS !== 'undefined' && HR_INNER_CHARS.meal) || builtinCheer;
+
+    if (['birthday', 'newyear', 'seollal', 'chuseok', 'family', 'christmas'].includes(baseTheme)) {
+      if (_origSmartSplash) _origSmartSplash(force);
+      return;
+    }
+
+    if (window.isTodayPayday_(now)) {
+      if (pill) pill.textContent = '💰 오늘은 급여일!';
+      window.setImgChainV14_(img, [TEAM_DIR + 'payday', TEAM_DIR + 'payday_1', './chars/manager/payday'], builtinCheer);
+      return;
+    }
+
+    if (isLunchWindow_(now)) {
+      const pick = pickLunchAsset_();
+      if (pill) pill.textContent = pick.pill;
+      img.dataset.v14LunchKey = pick.speechKey;
+      window.setImgChainV14_(img, pick.urls, builtinMeal);
+      return;
+    }
+
+    if (['snow', 'rain', 'cold', 'hot'].includes(baseTheme)) {
+      if (_origSmartSplash) _origSmartSplash(force);
+      return;
+    }
+
+    const slot = getWeekdaySlotKey_(now);
+    const slotMap = {
+      monday:    [TEAM_DIR + 'monday', TEAM_DIR + 'mon_morning', TEAM_DIR + 'morning', TEAM_DIR + 'commute'],
+      morning:   [TEAM_DIR + 'morning', TEAM_DIR + 'commute'],
+      work_am:   [TEAM_DIR + 'work_am', TEAM_DIR + 'morning'],
+      afternoon: [TEAM_DIR + 'afternoon', TEAM_DIR + 'coffee'],
+      friday:    [TEAM_DIR + 'friday', TEAM_DIR + 'fri_evening', TEAM_DIR + 'evening'],
+      evening:   [TEAM_DIR + 'evening', TEAM_DIR + 'leave_work'],
+      weekend:   [TEAM_DIR + 'weekend']
+    };
+    const fallback = (typeof HR_SPLASH_CHAR_IMGS !== 'undefined' && HR_SPLASH_CHAR_IMGS[0]) || builtinCheer;
+    window.setImgChainV14_(img, slotMap[slot] || [], fallback);
+  };
+
+  // 스플래시 말풍선: 급여일 축하 / 점심 이모님 멘트 반영
+  const _origUpdateSplashBub = window.updateIdxSplashBubble_;
+  if (typeof _origUpdateSplashBub === 'function') {
+    window.updateIdxSplashBubble_ = function() {
+      _origUpdateSplashBub.apply(this, arguments);
+      const body = document.getElementById('splash-bubble-body');
+      if (!body) return;
+      const now = new Date();
+      if (window.isTodayPayday_(now)) {
+        if (!body.querySelector('.v14-payday-bub')) {
+          body.insertAdjacentHTML('afterbegin', `<div class="v14-payday-bub" style="margin-bottom:7px;padding:6px 10px;border-radius:10px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#92400E;font-size:12.5px;font-weight:900;">${esc(imoText_('payday'))}</div>`);
+        }
+      } else if (isLunchWindow_(now)) {
+        const sub = body.querySelector('.sbub-meal-sub');
+        const img = document.getElementById('splash-char-img');
+        const k = (img && img.dataset.v14LunchKey) || 'welcome';
+        if (sub) sub.textContent = imoText_(k);
+      }
+    };
+  }
+
+  // 2) 홈 식단 카드: 식당 이모님 / 4인 합동 연동 + 탭 전환 + 반응 즉시 연동
+  let _homeImoCycle = 0;
+  let _homeImoReactOverride = null;
+  const HOME_IMO_ROT = [
+    { urls: [IMO_DIR + 'welcome'],          key: 'welcome' },
+    { urls: [TEAM_DIR + 'lunch_imo_rush'],  key: 'welcome' },
+    { urls: [IMO_DIR + 'scoop'],            key: 'scoop' },
+    { urls: [IMO_DIR + 'watch'],            key: 'watch' },
+    { urls: [TEAM_DIR + 'lunch_imo_party'], key: 'party' },
+    { urls: [IMO_DIR + 'thumbsup'],         key: 'thumbsup' }
+  ];
+
+  function getHomeImoState_() {
+    if (_homeImoReactOverride && (Date.now() - _homeImoReactOverride.ts) < 25000) {
+      return _homeImoReactOverride.pick;
+    }
+    const now = new Date();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    if (mins >= 11 * 60 + 20 && mins < 13 * 60 + 20) {
+      return hasSpecialMenuToday_()
+        ? { urls: [TEAM_DIR + 'lunch_imo_party', IMO_DIR + 'welcome'], key: 'party' }
+        : { urls: [TEAM_DIR + 'lunch_imo_rush', IMO_DIR + 'welcome'], key: 'welcome' };
+    }
+    if (mins >= 13 * 60 + 20 && mins < 14 * 60 + 30) {
+      return { urls: [TEAM_DIR + 'lunch_imo_clean', IMO_DIR + 'thumbsup'], key: 'thumbsup' };
+    }
+    if (mins >= 14 * 60 + 30) {
+      return { urls: [IMO_DIR + 'scoop', IMO_DIR + 'welcome'], key: 'scoop' };
+    }
+    return { urls: [IMO_DIR + 'welcome', TEAM_DIR + 'lunch_imo_rush'], key: 'welcome' };
+  }
+
+  window.reactHomeImoV14_ = function(kind) {
+    let pick = { urls: [IMO_DIR + 'thumbsup', TEAM_DIR + 'lunch_imo_clean'], key: 'thumbsup' };
+    if (kind === 'spicy') pick = { urls: [IMO_DIR + 'spicy'], key: 'spicy' };
+    else if (kind === 'ok') pick = { urls: [IMO_DIR + 'watch', IMO_DIR + 'scoop'], key: 'watch' };
+    _homeImoReactOverride = { pick, ts: Date.now() };
+    const img = document.querySelector('#home-meal-wrap .meal-home-mascot');
+    const bub = document.getElementById('home-imo-bub-v14');
+    if (img) window.setImgChainV14_(img, pick.urls, HR_INNER_CHARS.meal);
+    if (bub) bub.textContent = imoText_(pick.key);
+  };
+
+  const _origRenderHomeMealV14 = window.renderHomeMealCard_;
+  if (typeof _origRenderHomeMealV14 === 'function') {
+    window.renderHomeMealCard_ = function() {
+      _origRenderHomeMealV14.apply(this, arguments);
+      const wrap = document.getElementById('home-meal-wrap');
+      if (!wrap) return;
+      const img = wrap.querySelector('.meal-home-mascot');
+      const body = wrap.querySelector('.meal-home-body');
+      const st = getHomeImoState_();
+      if (img) {
+        window.setImgChainV14_(img, st.urls, HR_INNER_CHARS.meal);
+        img.onclick = function(ev) {
+          ev.stopPropagation();
+          const p = HOME_IMO_ROT[_homeImoCycle % HOME_IMO_ROT.length];
+          _homeImoCycle++;
+          _homeImoReactOverride = { pick: p, ts: Date.now() };
+          window.setImgChainV14_(img, p.urls, HR_INNER_CHARS.meal);
+          const b = document.getElementById('home-imo-bub-v14');
+          if (b) b.textContent = imoText_(p.key);
+        };
+      }
+      if (body && !document.getElementById('home-imo-bub-v14')) {
+        const bub = document.createElement('div');
+        bub.id = 'home-imo-bub-v14';
+        bub.className = 'imo-home-bub';
+        bub.textContent = imoText_(st.key);
+        body.appendChild(bub);
+      }
+    };
+  }
+
+  // 3) 주간 식단표 팝업: 식당 이모님 실시간 표정 연동 (👍/😐/🌶️)
+  let _mmImoCurrent = { urls: [IMO_DIR + 'welcome'], key: 'welcome' };
+  let _mmImoTapIdx = 0;
+
+  window.setMealsModalImoV14_ = function(urls, speechKey, bounce) {
+    _mmImoCurrent = { urls, key: speechKey };
+    const img = document.getElementById('mm-imo-img-v14');
+    const txt = document.getElementById('mm-imo-speech-v14');
+    if (img) {
+      window.setImgChainV14_(img, urls, HR_INNER_CHARS.meal);
+      if (bounce) {
+        img.classList.remove('pop');
+        void img.offsetWidth;
+        img.classList.add('pop');
+      }
+    }
+    if (txt) txt.textContent = imoText_(speechKey);
+  };
+
+  window.cycleMealsModalImoV14_ = function() {
+    const seq = [
+      { urls: [IMO_DIR + 'welcome'],          key: 'welcome' },
+      { urls: [IMO_DIR + 'scoop'],            key: 'scoop' },
+      { urls: [IMO_DIR + 'watch'],            key: 'watch' },
+      { urls: [IMO_DIR + 'thumbsup'],         key: 'thumbsup' },
+      { urls: [IMO_DIR + 'spicy'],            key: 'spicy' },
+      { urls: [IMO_DIR + 'hurry'],            key: 'hurry' },
+      { urls: [TEAM_DIR + 'lunch_imo_rush'],  key: 'welcome' },
+      { urls: [TEAM_DIR + 'lunch_imo_scoop'], key: 'scoop' },
+      { urls: [TEAM_DIR + 'lunch_imo_watch'], key: 'watch' },
+      { urls: [TEAM_DIR + 'lunch_imo_clean'], key: 'thumbsup' },
+      { urls: [TEAM_DIR + 'lunch_imo_30m'],   key: 'hurry' },
+      { urls: [TEAM_DIR + 'lunch_imo_party'], key: 'party' }
+    ];
+    _mmImoTapIdx = (_mmImoTapIdx + 1) % seq.length;
+    const p = seq[_mmImoTapIdx];
+    window.setMealsModalImoV14_(p.urls, p.key, true);
+  };
+
+  const _origOpenMealsModalV14 = window.openMealsModal;
+  if (typeof _origOpenMealsModalV14 === 'function') {
+    window.openMealsModal = function() {
+      _mmImoCurrent = hasSpecialMenuToday_()
+        ? { urls: [TEAM_DIR + 'lunch_imo_party', IMO_DIR + 'welcome'], key: 'party' }
+        : { urls: [IMO_DIR + 'welcome', TEAM_DIR + 'lunch_imo_rush'], key: 'welcome' };
+      return _origOpenMealsModalV14.apply(this, arguments);
+    };
+  }
+
+  const _origRenderMealsModalV14 = window.renderMealsModalBody_;
+  if (typeof _origRenderMealsModalV14 === 'function') {
+    window.renderMealsModalBody_ = function() {
+      _origRenderMealsModalV14.apply(this, arguments);
+      const mWrap = document.getElementById('mm-mascot-wrap');
+      if (!mWrap) return;
+      const lifeBtn = mWrap.querySelector('a[href*="life.html"]');
+      const lifeHtml = lifeBtn ? lifeBtn.outerHTML : '';
+      mWrap.innerHTML = `
+        <div class="mm-imo-banner">
+          <button type="button" class="mm-imo-img-btn tap" onclick="cycleMealsModalImoV14_()" title="터치하면 이모님 포즈가 바뀌어요!">
+            <img id="mm-imo-img-v14" class="mm-imo-img" src="${HR_INNER_CHARS.meal}" alt="구내식당 이모님">
+          </button>
+          <div style="min-width:0; flex:1;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap;">
+              <span class="badge b-amber">👩‍🍳 구내식당 이모님</span>
+              <span style="font-size:11px;color:var(--ink-3);font-weight:700;">👍·😐·🌶️ 누르면 표정이 바뀌어요</span>
+            </div>
+            <div class="mm-imo-speech" id="mm-imo-speech-v14">${esc(imoText_(_mmImoCurrent.key))}</div>
+            ${lifeHtml}
+          </div>
+        </div>
+      `;
+      const img = document.getElementById('mm-imo-img-v14');
+      window.setImgChainV14_(img, _mmImoCurrent.urls, HR_INNER_CHARS.meal);
+    };
+  }
+
+  const _origToggleMealReactV14 = window.toggleMealReact_;
+  if (typeof _origToggleMealReactV14 === 'function') {
+    window.toggleMealReact_ = function(dateIso, kind, ev) {
+      if (kind === 'good') {
+        _mmImoCurrent = { urls: [IMO_DIR + 'thumbsup', TEAM_DIR + 'lunch_imo_clean'], key: 'thumbsup' };
+      } else if (kind === 'spicy') {
+        _mmImoCurrent = { urls: [IMO_DIR + 'spicy'], key: 'spicy' };
+      } else {
+        _mmImoCurrent = { urls: [IMO_DIR + 'watch', IMO_DIR + 'scoop'], key: 'watch' };
+      }
+      const r = _origToggleMealReactV14.apply(this, arguments);
+      window.reactHomeImoV14_(kind);
+      window.setMealsModalImoV14_(_mmImoCurrent.urls, _mmImoCurrent.key, true);
+      return r;
+    };
+  }
+
+  // 4) 식사 30분 신청 화면: 이모님 hurry.webp + 4인 합동 lunch_imo_30m 연동
+  const _origRenderMeal30V14 = window.renderMeal30UI;
+  if (typeof _origRenderMeal30V14 === 'function') {
+    window.renderMeal30UI = function() {
+      const r = _origRenderMeal30V14.apply(this, arguments);
+      const form = document.getElementById('form-meal30');
+      const banner = document.getElementById('m30-role-banner');
+      if (form && banner) {
+        let strip = document.getElementById('m30-imo-strip-v14');
+        if (!strip) {
+          strip = document.createElement('div');
+          strip.id = 'm30-imo-strip-v14';
+          strip.className = 'm30-imo-strip';
+          strip.innerHTML = `
+            <img id="m30-imo-img-v14" src="${HR_INNER_CHARS.meal}" alt="30분 식사 이모님">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:13.5px;font-weight:900;color:#9A3412;">⏱️ 30분 순삭 특공대</div>
+              <div id="m30-imo-txt-v14" style="font-size:12.5px;font-weight:700;color:#7C2D12;margin-top:2px;line-height:1.45;"></div>
+            </div>`;
+          banner.parentNode.insertBefore(strip, banner);
+        }
+        const mImg = document.getElementById('m30-imo-img-v14');
+        const mTxt = document.getElementById('m30-imo-txt-v14');
+        const isTeam = (typeof getMeal30UserRole_ === 'function' && getMeal30UserRole_().role !== 'self');
+        window.setImgChainV14_(mImg, isTeam ? [TEAM_DIR + 'lunch_imo_30m', IMO_DIR + 'hurry'] : [IMO_DIR + 'hurry', TEAM_DIR + 'lunch_imo_30m'], HR_INNER_CHARS.meal);
+        if (mTxt) mTxt.textContent = imoText_('hurry');
+      }
+      return r;
+    };
+  }
+
+  // 5) 홈 히어로 급여일(15일) 배지 & 응원 캐릭터 연동 (applyInnerMascots_ 보호 포함)
+  function applyHomePaydayV14_() {
+    const now = new Date();
+    const dateWrap = document.getElementById('home-today-date')?.parentElement?.parentElement;
+    if (dateWrap) {
+      let pPill = document.getElementById('home-payday-pill-v14');
+      if (window.isTodayPayday_(now)) {
+        if (!pPill) {
+          pPill = document.createElement('span');
+          pPill.id = 'home-payday-pill-v14';
+          pPill.className = 'imo-payday-pill';
+          dateWrap.appendChild(pPill);
+        }
+        pPill.textContent = '💰 오늘은 15일 급여일!';
+        const hc = document.getElementById('home-cheer-mascot');
+        if (hc) window.setImgChainV14_(hc, [TEAM_DIR + 'payday', TEAM_DIR + 'payday_1', './chars/manager/payday'], HR_INNER_CHARS.cheer);
+      } else if (pPill) {
+        pPill.remove();
+      }
+    }
+  }
+
+  const _origApplyInnerV14 = window.applyInnerMascots_;
+  if (typeof _origApplyInnerV14 === 'function') {
+    window.applyInnerMascots_ = function() {
+      const r = _origApplyInnerV14.apply(this, arguments);
+      applyHomePaydayV14_();
+      return r;
+    };
+  }
+
+  const _origRenderHomeV14 = window.renderHome;
+  if (typeof _origRenderHomeV14 === 'function') {
+    window.renderHome = function() {
+      const r = _origRenderHomeV14.apply(this, arguments);
+      applyHomePaydayV14_();
+      return r;
+    };
+  }
+
+  const _origCycleHomeBubV14 = window.cycleHomeMascotBubble_;
+  if (typeof _origCycleHomeBubV14 === 'function') {
+    window.cycleHomeMascotBubble_ = function(ev) {
+      if (window.isTodayPayday_(new Date())) {
+        if (ev) ev.stopPropagation();
+        const bub = document.getElementById('home-mascot-bubble');
+        if (bub) {
+          bub.textContent = imoText_('payday');
+          bub.classList.remove('show');
+          void bub.offsetWidth;
+          bub.classList.add('show');
+          return;
+        }
+      }
+      return _origCycleHomeBubV14.apply(this, arguments);
+    };
+  }
+
+  // 언어 전환 시 말풍선 즉시 갱신
+  const _origSetLangV14 = window.setLang;
+  if (typeof _origSetLangV14 === 'function') {
+    window.setLang = function() {
+      const r = _origSetLangV14.apply(this, arguments);
+      try {
+        if (typeof renderHomeMealCard_ === 'function') renderHomeMealCard_();
+        if (document.getElementById('modal-meals')?.classList.contains('open')) renderMealsModalBody_();
+        const mTxt = document.getElementById('m30-imo-txt-v14');
+        if (mTxt) mTxt.textContent = imoText_('hurry');
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  window.applySmartSplashCharV1010_(true);
+  setTimeout(applyHomePaydayV14_, 350);
+})();
+</script>
+<!-- taerim-hr-export-v10.14.0-imo-payday15-index -->
