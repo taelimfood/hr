@@ -1,0 +1,59 @@
+name: 태림HR 아침 브리핑 · 캐시 자동화 에이전트
+
+on:
+  schedule:
+    # 매일 아침 07:30 KST (UTC 22:30) — 캐시 갱신 + HR 아침 브리핑 이메일 발송
+    - cron: '30 22 * * *'
+    # 평일 점심 12:30 KST (UTC 03:30) — 파평면 날씨·환율 캐시 신선도 갱신
+    - cron: '30 3 * * 1-5'
+    # 평일 퇴근전 17:30 KST (UTC 08:30) — 파평면 날씨·환율 캐시 신선도 갱신
+    - cron: '30 8 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      send_email:
+        description: '인사총무팀 브리핑 이메일 즉시 발송 여부'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: taelim-daily-brief
+  cancel-in-progress: false
+
+jobs:
+  run-daily-brief:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Python 3.11 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 아침 브리핑 에이전트 실행 (날씨·환율·식단 캐시 + 52h/촉탁직 알림)
+        env:
+          APPS_SCRIPT_URL: ${{ secrets.APPS_SCRIPT_URL }}
+          HR_ALERT_EMAIL: ${{ secrets.HR_ALERT_EMAIL }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+          PORTAL_URL: ${{ secrets.PORTAL_URL }}
+          FORCE_EMAIL: ${{ github.event_name == 'workflow_dispatch' && inputs.send_email || 'false' }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+        run: python scripts/daily_brief_agent.py
+
+      - name: 변경된 data/daily_cache.json 자동 커밋 및 배포
+        run: |
+          git config user.name "taelim-hr-agent[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/daily_cache.json
+          if git diff --staged --quiet; then
+            echo "변경 사항 없음 — 커밋 생략"
+          else
+            TS=$(TZ=Asia/Seoul date "+%Y-%m-%d %H:%M KST")
+            git commit -m "chore(agent): update daily_cache.json ($TS)"
+            git push
+          fi
