@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 포털 v10.16.0 (1단계 Supabase 보안 급여명세서 본인전용 RPC + 사진/PDF 고화질 Storage 연동) -->
+<!-- 태림인사총무HR 포털 v10.17.0 (2단계 GitHub Actions daily_cache.json 0.1초 즉시 로딩 · 날씨/환율/식단 오프라인 방어 + Supabase 보안 급여명세서/Storage) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -27086,6 +27086,146 @@ window.addEventListener('DOMContentLoaded', () => {
   setTimeout(refreshSbMonthsMeta_, 1800);
 })();
 </script>
-<!-- taerim-hr-export-v10.16.0-supabase-step1-index -->
+<script id="taerim-v1017-daily-cache-index">
+(function() {
+  const CACHE_URL = 'data/daily_cache.json';
+  const FRESH_WX_MS = 25 * 60 * 1000;
+  let _dailyCacheData = null;
+  let _dailyCacheLoaded = false;
+
+  function isTodayIso_(dt) {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return String(dt || '').slice(0, 10) === `${y}-${m}-${d}`;
+  }
+
+  function applyDailyCacheToIndex_(data) {
+    if (!data || typeof data !== 'object') return;
+    _dailyCacheData = data;
+    _dailyCacheLoaded = true;
+
+    // 1) Weather instant seed (prevents blank splash if Open-Meteo is slow or down)
+    try {
+      const cw = data.weather;
+      if (cw && typeof cw.temp === 'number') {
+        const curTs = (_v10Weather && Number(_v10Weather.ts || 0)) || 0;
+        const cwTs = Number(cw.ts || 0);
+        if (!_v10Weather || cwTs > curTs) {
+          _v10Weather = Object.assign({}, cw, { source: cw.source || 'github-agent' });
+          try { localStorage.setItem(KEY_WEATHER_CACHE_V10, JSON.stringify(_v10Weather)); } catch (e) {}
+          if (typeof renderIdxSplashWeatherHero_ === 'function') renderIdxSplashWeatherHero_();
+          if (typeof renderHelperWeatherSlot_ === 'function') renderHelperWeatherSlot_();
+          if (typeof syncAmbientWeatherFx_ === 'function') syncAmbientWeatherFx_();
+        }
+      }
+    } catch (e) {}
+
+    // 2) FX 7-currency instant seed
+    try {
+      const fx = data.fx;
+      if (fx && fx.rates && typeof fx.rates === 'object') {
+        let localTs = 0;
+        try {
+          const prev = JSON.parse(localStorage.getItem(KEY_FX_CACHE_V10) || 'null');
+          if (prev && prev.ts) localTs = Number(prev.ts || 0);
+        } catch (e) {}
+        const fxTs = Number(fx.ts || 0);
+        if (!_v10FxRates || fxTs > localTs) {
+          _v10FxRates = fx.rates;
+          _v10FxUpdated = fx.updated ? `${fx.updated} (자동캐시)` : '자동캐시 기준';
+          try {
+            localStorage.setItem(KEY_FX_CACHE_V10, JSON.stringify({
+              rates: _v10FxRates,
+              updated: _v10FxUpdated,
+              ts: fxTs || Date.now(),
+              source: 'github-agent'
+            }));
+          } catch (e) {}
+          if (document.getElementById('modal-fx-calc')?.classList.contains('open') && typeof renderFxRows_ === 'function') {
+            renderFxRows_();
+          }
+        }
+      }
+    } catch (e) {}
+
+    // 3) Today & Tomorrow Meal instant seed (only fills missing dates before Apps Script replies)
+    try {
+      if (typeof app !== 'undefined' && app.data) {
+        if (!Array.isArray(app.data.meals)) app.data.meals = [];
+        let changedMeal = false;
+        [data.todayMeal, data.tomorrowMeal].forEach(m => {
+          if (m && m.date && (m.lunch || m.dinner)) {
+            const exists = app.data.meals.some(x => String(x.date || '').slice(0, 10) === String(m.date).slice(0, 10));
+            if (!exists) {
+              app.data.meals.push({
+                date: String(m.date).slice(0, 10),
+                lunch: String(m.lunch || ''),
+                dinner: String(m.dinner || ''),
+                note: String(m.note || '')
+              });
+              changedMeal = true;
+            }
+          }
+        });
+        if (changedMeal) {
+          app.data.meals.sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+          if (typeof renderHomeMealCard_ === 'function') renderHomeMealCard_();
+          if (typeof window.updateIdxSplashBubble_ === 'function') window.updateIdxSplashBubble_();
+        }
+      }
+    } catch (e) {}
+
+    // 4) Notice fallback seed (strictly only when live notices are not yet loaded)
+    try {
+      if (typeof app !== 'undefined' && app.data && (!Array.isArray(app.data.notices) || app.data.notices.length === 0)) {
+        if (Array.isArray(data.notices) && data.notices.length > 0 && isTodayIso_(data.date)) {
+          if (typeof window.updateIdxSplashBubble_ === 'function') window.updateIdxSplashBubble_();
+        }
+      }
+    } catch (e) {}
+  }
+
+  async function loadDailyCacheIndex_() {
+    try {
+      if (typeof location !== 'undefined' && location.protocol === 'file:') return null;
+      const bucket = Math.floor(Date.now() / 300000);
+      const res = await fetch(`${CACHE_URL}?t=${bucket}`, { cache: 'no-cache' });
+      if (!res.ok) return null;
+      const json = await res.json();
+      if (json && json.schemaVersion) {
+        applyDailyCacheToIndex_(json);
+        return json;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  // Wrap fetchFactoryWeather_ so fresh daily_cache weather skips redundant live calls on auto-boot
+  const _origFetchWx17 = window.fetchFactoryWeather_;
+  if (typeof _origFetchWx17 === 'function') {
+    window.fetchFactoryWeather_ = async function(force) {
+      if (!force && _v10Weather && _v10Weather.source === 'github-agent' && (Date.now() - Number(_v10Weather.ts || 0) < FRESH_WX_MS)) {
+        if (typeof renderIdxSplashWeatherHero_ === 'function') renderIdxSplashWeatherHero_();
+        if (typeof renderHelperWeatherSlot_ === 'function') renderHelperWeatherSlot_();
+        if (typeof syncAmbientWeatherFx_ === 'function') syncAmbientWeatherFx_();
+        return;
+      }
+      return _origFetchWx17.apply(this, arguments);
+    };
+  }
+
+  window.taerimDailyCache_ = {
+    get: () => _dailyCacheData,
+    isLoaded: () => _dailyCacheLoaded,
+    reload: loadDailyCacheIndex_
+  };
+
+  loadDailyCacheIndex_();
+})();
+</script>
+<!-- taerim-hr-export-v10.17.0-daily-cache-index -->
+
 
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 관리자 콘솔 v10.16.0 (1단계 Supabase 보안 급여명세서 RPC + 사진/PDF Storage + 관리자 연결 점검) -->
+<!-- 태림인사총무HR 관리자 콘솔 v10.17.0 (2단계 GitHub Actions 자동화 에이전트 상태 카드 + daily_cache.json 즉시 로딩 + Supabase 보안 급여명세서/Storage) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -8872,6 +8872,20 @@
                   <button type="button" class="btn btn-soft btn-xs tap" id="btn-test-sb" onclick="testSupabaseConnection_(true)">🔍 연결 · 보안 점검</button>
                 </div>
                 <div id="set-sb-detail-note" style="font-size:11.5px; color:var(--ink-3);">※ 급여명세서는 RLS 잠금 + 본인 비밀번호 서버 검증으로 보호되며, 사진·PDF는 고화질 스토리지에 저장됩니다.</div>
+              </div>
+
+              <div class="field" style="border-top:1px solid var(--line); padding-top:11px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                  <label style="margin:0;">⑤ GitHub Actions 자동화 에이전트 (아침 브리핑 · 캐시 · CI)</label>
+                  <span class="badge b-gray" id="set-gh-status-badge">확인 전</span>
+                </div>
+                <div id="set-gh-summary-pills" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
+                <div id="set-gh-detail-note" style="font-size:11.5px; color:var(--ink-3); line-height:1.5;">※ 매일 07:30 KST 아침 브리핑+캐시 갱신 · 평일 12:30/17:30 날씨·환율 갱신 · HTML/JS 푸시 시 문법·보안 자동 CI 검사</div>
+                <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-soft btn-xs tap" id="btn-refresh-gh" onclick="refreshGhAgentStatus_(true)">🔄 캐시 상태 확인</button>
+                  <a href="https://github.com/taelimfood/hr/actions" target="_blank" rel="noopener" class="btn btn-outline btn-xs tap">GitHub Actions 열기 ↗</a>
+                  <a href="data/daily_cache.json" target="_blank" rel="noopener" class="btn btn-outline btn-xs tap">daily_cache.json ↗</a>
+                </div>
               </div>
 
               <div class="field" style="border-top:1px solid var(--line); padding-top:11px;">
@@ -37122,6 +37136,170 @@ function copyAttFixExcelPart_(part) {
   setTimeout(() => { fillSupabaseSettingsUi_(); refreshSbAdmMonths_(); }, 900);
 })();
 </script>
-<!-- taerim-hr-export-v10.16.0-supabase-step1-admin -->
+<script id="taerim-v1017-daily-cache-admin">
+(function() {
+  const CACHE_URL = 'data/daily_cache.json';
+  const FRESH_WX_MS = 25 * 60 * 1000;
+  let _admDailyCache = null;
+
+  function applyDailyCacheToAdmin_(data) {
+    if (!data || typeof data !== 'object') return;
+    _admDailyCache = data;
+
+    // 1) Instant weather seed
+    try {
+      const cw = data.weather;
+      if (cw && typeof cw.temp === 'number') {
+        const curTs = (_admWeather && Number(_admWeather.ts || 0)) || 0;
+        const cwTs = Number(cw.ts || 0);
+        if (!_admWeather || cwTs > curTs) {
+          _admWeather = Object.assign({}, cw, { source: cw.source || 'github-agent' });
+          try { localStorage.setItem(KEY_WEATHER_CACHE_ADM, JSON.stringify(_admWeather)); } catch (e) {}
+          if (typeof renderAdmSplashWeatherHero_ === 'function') renderAdmSplashWeatherHero_();
+          if (typeof renderAdmHelperWeatherSlot_ === 'function') renderAdmHelperWeatherSlot_();
+          if (typeof syncAmbientWeatherFx_ === 'function') syncAmbientWeatherFx_();
+        }
+      }
+    } catch (e) {}
+
+    // 2) Instant FX seed
+    try {
+      const fx = data.fx;
+      if (fx && fx.rates && typeof fx.rates === 'object') {
+        let localTs = 0;
+        try {
+          const prev = JSON.parse(localStorage.getItem(KEY_FX_CACHE_ADM) || 'null');
+          if (prev && prev.ts) localTs = Number(prev.ts || 0);
+        } catch (e) {}
+        const fxTs = Number(fx.ts || 0);
+        if (!_admFxRates || fxTs > localTs) {
+          _admFxRates = fx.rates;
+          _admFxUpdated = fx.updated ? `${fx.updated} (자동캐시)` : '자동캐시 기준';
+          try {
+            localStorage.setItem(KEY_FX_CACHE_ADM, JSON.stringify({
+              rates: _admFxRates,
+              updated: _admFxUpdated,
+              ts: fxTs || Date.now(),
+              source: 'github-agent'
+            }));
+          } catch (e) {}
+          if (typeof renderAdmFxRows_ === 'function') renderAdmFxRows_();
+        }
+      }
+    } catch (e) {}
+
+    renderGhAgentStatusCard_(data);
+  }
+
+  function renderGhAgentStatusCard_(data) {
+    const badge = document.getElementById('set-gh-status-badge');
+    const pills = document.getElementById('set-gh-summary-pills');
+    const note = document.getElementById('set-gh-detail-note');
+    if (!badge && !note) return;
+
+    if (!data) {
+      if (badge) { badge.className = 'badge b-gray'; badge.textContent = '캐시 미감지'; }
+      if (pills) pills.innerHTML = '';
+      if (note) note.textContent = '※ data/daily_cache.json을 불러오지 못했습니다. (로컬 file:// 환경이거나 GitHub Actions 최초 실행 전일 수 있습니다.)';
+      return;
+    }
+
+    const updatedIso = data.updatedAt || '';
+    const updatedMs = updatedIso ? Date.parse(updatedIso) : 0;
+    const ageH = updatedMs ? (Date.now() - updatedMs) / 3600000 : 999;
+    const label = data.updatedLabel || updatedIso || '-';
+
+    if (badge) {
+      if (ageH <= 18) {
+        badge.className = 'badge b-green';
+        badge.textContent = `✅ 정상 가동 · ${Math.max(0, Math.floor(ageH))}시간 전`;
+      } else if (ageH <= 48) {
+        badge.className = 'badge b-amber';
+        badge.textContent = `⚠️ 갱신 지연 · ${Math.floor(ageH)}시간 전`;
+      } else {
+        badge.className = 'badge b-red';
+        badge.textContent = `점검 필요 · ${updatedMs ? Math.floor(ageH) + '시간 전' : '날짜 미상'}`;
+      }
+    }
+
+    const s = data.summary || {};
+    if (pills) {
+      const items = [];
+      items.push(`<span class="badge b-blue">🌤️ 날씨 ${data.weather && typeof data.weather.temp === 'number' ? data.weather.temp.toFixed(1) + '°C' : '-'}</span>`);
+      items.push(`<span class="badge b-teal">💱 환율 ${data.fx && data.fx.rates ? Object.keys(data.fx.rates).length + '통화' : '-'}</span>`);
+      if (Number(s.urgentUniformCount || 0) > 0) items.push(`<span class="badge b-red">🚨 긴급위생복 ${s.urgentUniformCount}건</span>`);
+      if (Number(s.otOverCount || 0) > 0 || Number(s.otDangerCount || 0) > 0) {
+        items.push(`<span class="badge b-amber">⚠️ 52h 초과 ${s.otOverCount || 0} / 위험 ${s.otDangerCount || 0}</span>`);
+      }
+      if (Number(s.choktakSoonCount || 0) > 0) items.push(`<span class="badge b-purple">📅 촉탁만료 ${s.choktakSoonCount}명</span>`);
+      items.push(`<span class="badge b-gray">📋 결재대기 ${s.pendingApprovalCount || 0}건</span>`);
+      items.push(`<span class="badge b-gray">💬 미답변건의 ${s.unansweredSugCount || 0}건</span>`);
+      pills.innerHTML = items.join('');
+    }
+
+    if (note) {
+      const wkInfo = s.otWeekLabel ? ` · 근태기준: ${s.otWeekLabel}` : '';
+      note.textContent = `최근 자동 갱신: ${label}${wkInfo} · (매일 07:30 아침 브리핑+캐시 / 평일 12:30·17:30 날씨·환율 자동 갱신)`;
+    }
+  }
+
+  window.refreshGhAgentStatus_ = async function(notify) {
+    const btn = document.getElementById('btn-refresh-gh');
+    if (btn) btn.classList.add('busy');
+    try {
+      if (typeof location !== 'undefined' && location.protocol === 'file:') {
+        renderGhAgentStatusCard_(null);
+        if (notify) showToast('로컬 file:// 환경에서는 캐시 JSON 조회가 제한됩니다. GitHub Pages 주소에서 확인해 주세요.');
+        return null;
+      }
+      const res = await fetch(`${CACHE_URL}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      applyDailyCacheToAdmin_(json);
+      if (notify) showToast(`✅ 자동화 에이전트 캐시 확인 완료 (${json.updatedLabel || '최신'})`);
+      return json;
+    } catch (e) {
+      renderGhAgentStatusCard_(_admDailyCache);
+      if (notify) showToast('캐시 상태 확인 실패: ' + (e.message || e));
+      return null;
+    } finally {
+      if (btn) btn.classList.remove('busy');
+    }
+  };
+
+  // Wrap fetchAdmFactoryWeather_ so fresh daily_cache weather skips redundant API calls on boot
+  const _origFetchAdmWx17 = window.fetchAdmFactoryWeather_;
+  if (typeof _origFetchAdmWx17 === 'function') {
+    window.fetchAdmFactoryWeather_ = async function(force) {
+      if (!force && _admWeather && _admWeather.source === 'github-agent' && (Date.now() - Number(_admWeather.ts || 0) < FRESH_WX_MS)) {
+        if (typeof renderAdmSplashWeatherHero_ === 'function') renderAdmSplashWeatherHero_();
+        if (typeof renderAdmHelperWeatherSlot_ === 'function') renderAdmHelperWeatherSlot_();
+        if (typeof syncAmbientWeatherFx_ === 'function') syncAmbientWeatherFx_();
+        return;
+      }
+      return _origFetchAdmWx17.apply(this, arguments);
+    };
+  }
+
+  const _origRenderSet17 = window.renderSettingsPanel;
+  if (typeof _origRenderSet17 === 'function') {
+    window.renderSettingsPanel = function() {
+      const r = _origRenderSet17.apply(this, arguments);
+      renderGhAgentStatusCard_(_admDailyCache);
+      window.refreshGhAgentStatus_(false);
+      return r;
+    };
+  }
+
+  window.taerimAdmDailyCache_ = {
+    get: () => _admDailyCache,
+    reload: () => window.refreshGhAgentStatus_(false)
+  };
+
+  window.refreshGhAgentStatus_(false);
+})();
+</script>
+<!-- taerim-hr-export-v10.17.0-daily-cache-admin -->
+
 
 
