@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 포털 v10.14.1 (홈 히어로·모바일 전화면 리얼타임 시네마틱 날씨효과 12종 + 급여일 15일 + 식당 이모님 12종) -->
+<!-- 태림인사총무HR 포털 v10.15.0 (홈 50:50 급여명세서·익명건의 + 내정보 급여카드 + 월별/이전 급여열람 + 실시간 날씨전용) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -7329,6 +7329,7 @@
     <button type="button" class="dr-item" data-dr="apply-meal30" onclick="toggleDrawer(false); goApply('meal30')"><i data-lucide="utensils"></i><span data-i18n="qMeal30">점심·저녁 30분 신청</span></button>
     <button type="button" class="dr-item" data-dr="view-status" onclick="drawerGo('view-status')"><i data-lucide="clipboard-list"></i><span data-i18n="statusTitle">진행현황</span><span class="dr-badge" id="dr-status-cnt" style="display:none;">0</span></button>
     <button type="button" class="dr-item" data-dr="view-my" onclick="toggleDrawer(false); goMyAttendance()"><i data-lucide="calendar-clock"></i><span data-i18n="drMyHr">내 근태 · 연차</span></button>
+    <button type="button" class="dr-item" data-dr="payslip-modal" onclick="toggleDrawer(false); openPayslipFromHome_()"><i data-lucide="wallet"></i><span>급여명세서 조회</span></button>
     <button type="button" class="dr-item" data-dr="view-my-report" onclick="toggleDrawer(false); goMyWorkReport()"><i data-lucide="bar-chart-3"></i><span id="dr-my-report-lbl">내 월간 통합 대시보드</span></button>
     <button type="button" class="dr-item" data-dr="cert-modal" onclick="toggleDrawer(false); openCertFromMenu()"><i data-lucide="file-check-2"></i><span data-i18n="certBtn">증명서 · PDF</span></button>
     <button type="button" class="dr-item" data-dr="reinstate-modal" onclick="toggleDrawer(false); openReinstateModal()"><i data-lucide="user-check"></i><span data-i18n="rstMenuBtn">복직원 신청 (TLF33)</span></button>
@@ -7588,20 +7589,25 @@
       <i data-lucide="chevron-right" style="width:18px; height:18px; color:#EA580C; flex-shrink:0;"></i>
     </button>
 
-    <!-- v10.13.0: Dedicated Anonymous Suggestion & Photo Report Banner (Option A) -->
-    <button type="button" class="sug-home-bar tap stagger-item" id="home-sug-banner" style="--st:3;" onclick="openSubView('view-suggestion')">
-      <div style="display:flex; align-items:center; gap:11px; min-width:0;">
-        <div class="sug-home-ic">💬</div>
-        <div style="min-width:0;">
-          <div style="font-size:14.5px; font-weight:900; color:var(--ink); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span data-i18n="qSuggestion">익명 건의 · 현장 제보</span>
-            <span class="sug-solved-pill" id="home-sug-solved-pill">🔒 100% 익명 · 사진 첨부</span>
-          </div>
-          <div style="font-size:12px; color:var(--ink-2); font-weight:600; margin-top:2px;" id="home-sug-banner-sub">사진 1장으로 편하게 제보하세요 · 기기/위치정보 자동 삭제</div>
+    <!-- v10.15.0: 50:50 Dual Quick Banner (급여명세서 | 익명 건의) -->
+    <div class="home-dual-banners stagger-item" style="--st:3;">
+      <button type="button" class="dual-half-card is-pay tap" id="home-payslip-banner" onclick="openPayslipFromHome_()">
+        <div class="dual-half-top">
+          <div class="dual-half-ic pay">💰</div>
+          <span class="dual-half-pill pay" id="home-payslip-pill">매월 15일</span>
         </div>
-      </div>
-      <i data-lucide="chevron-right" style="width:18px; height:18px; color:#059669; flex-shrink:0;"></i>
-    </button>
+        <div class="dual-half-title">급여명세서</div>
+        <div class="dual-half-sub" id="home-payslip-sub">월별 · 이전 급여 조회</div>
+      </button>
+      <button type="button" class="dual-half-card is-sug tap" id="home-sug-banner" onclick="openSubView('view-suggestion')">
+        <div class="dual-half-top">
+          <div class="dual-half-ic sug">💬</div>
+          <span class="dual-half-pill sug" id="home-sug-solved-pill">🔒 100% 익명</span>
+        </div>
+        <div class="dual-half-title" data-i18n="qSuggestion">익명 건의</div>
+        <div class="dual-half-sub" id="home-sug-banner-sub">사진 첨부 · 현장 제보</div>
+      </button>
+    </div>
 
     </div><!-- /.home-pc-left -->
     <div class="home-pc-right">
@@ -7997,10 +8003,6 @@
           <div style="font-size:12px; color:var(--ink-3); margin-top:2px;" id="my-meta">-</div>
         </div>
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-green btn-sm tap tap-light" onclick="openPayslipModal_()">
-            <i data-lucide="wallet" style="width:14px;height:14px;"></i>
-            <span id="my-payslip-btn-lbl">급여명세서</span>
-          </button>
           <button type="button" class="btn btn-primary btn-sm tap tap-light" onclick="openCertModal()">
             <i data-lucide="file-text" style="width:14px;height:14px;"></i>
             <span data-i18n="certBtn">증명서 · PDF</span>
@@ -8012,6 +8014,21 @@
           <button type="button" class="btn btn-sm tap" style="background:var(--red-soft); color:var(--red);" onclick="confirmLogoutMy_()"><i data-lucide="log-out" style="width:14px;height:14px;"></i><span data-i18n="logoutBtn">로그아웃</span></button>
         </div>
       </div>
+
+      <!-- v10.15.0: Prominent My Payslip Card inside 내 정보 -->
+      <button type="button" class="my-payslip-card tap" id="my-payslip-card" onclick="openPayslipModal_()">
+        <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+          <div class="my-payslip-ic">💰</div>
+          <div style="min-width:0;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span style="font-size:15px; font-weight:900; color:var(--ink);">내 월별 급여명세서</span>
+              <span class="my-payslip-badge" id="my-payslip-badge">보안 열람</span>
+            </div>
+            <div style="font-size:12px; font-weight:600; color:var(--ink-2); margin-top:2px;" id="my-payslip-sub">최신 급여 및 이전 월별 내역 조회 · PDF 저장</div>
+          </div>
+        </div>
+        <span class="my-payslip-cta">열람하기 →</span>
+      </button>
 
       <!-- Team Summary Inside My HR too -->
       <div id="my-team-summary-wrap"></div>
@@ -10812,6 +10829,51 @@ function parseCfg(raw) {
   } else {
     c.holidays = Object.assign({}, DEFAULT_KR_HOLIDAYS);
   }
+  // v10.15.0: Decode monthly payslips stored in Google Sheets config (payslip_YYYY-MM + optional __p2.. chunks)
+  try {
+    const psChunks = {};
+    Object.keys(raw).forEach(k => {
+      if (!k.startsWith('payslip_')) return;
+      const val = raw[k];
+      if (val === undefined || val === null || val === '') return;
+      const m = k.match(/^payslip_(\d{4}-\d{2})(?:__p(\d+))?$/);
+      if (!m) return;
+      const ym = m[1], part = Number(m[2] || 1);
+      if (!psChunks[ym]) psChunks[ym] = {};
+      psChunks[ym][part] = typeof val === 'string' ? val : JSON.stringify(val);
+    });
+    const byYm = {};
+    Object.keys(psChunks).sort().reverse().forEach(ym => {
+      const parts = psChunks[ym];
+      const joined = Object.keys(parts).map(Number).sort((a, b) => a - b).map(p => parts[p]).join('');
+      if (!joined) return;
+      try {
+        const parsed = JSON.parse(joined);
+        if (parsed && parsed.rows) byYm[ym] = parsed;
+      } catch (e) {}
+    });
+    c.payslipsByYm = byYm;
+    if (typeof app !== 'undefined' && app.data) {
+      app.data.payslipsByYm = byYm;
+      const byEmp = {};
+      Object.keys(byYm).forEach(ym => {
+        const pkg = byYm[ym];
+        const rows = pkg.rows || {};
+        Object.keys(rows).forEach(nm => {
+          if (!byEmp[nm]) byEmp[nm] = {};
+          const r = rows[nm];
+          byEmp[nm][ym] = Object.assign({
+            ym,
+            payDate: pkg.pd || (ym + '-15'),
+            payCols: pkg.payCols || null,
+            dedCols: pkg.dedCols || null,
+            uploadedAt: pkg.up || ''
+          }, r);
+        });
+      });
+      app.data.payslips = byEmp;
+    }
+  } catch (e) {}
   return c;
 }
 
@@ -21751,14 +21813,14 @@ setTimeout(() => { fetchFactoryWeather_(false); }, 80);
 
 </script>
 
-<!-- ==================== v10.13.0 MODAL: PAYSLIP & YEAR-END TAX HUB (#8) ==================== -->
+<!-- ==================== v10.15.0 MODAL: MONTHLY PAYSLIP VIEWER (CURRENT + HISTORY) ==================== -->
 <div class="modal-mask" id="modal-payslip" style="z-index:540;" onclick="if(event.target===this) closeModal('modal-payslip')">
   <div class="modal-sheet" style="max-width:560px;">
     <div class="sheet-handle"></div>
     <div class="modal-head">
       <div class="modal-title" style="display:flex; align-items:center; gap:7px;">
         <span>💰</span>
-        <span>급여명세서 · 연말정산 허브</span>
+        <span>월별 급여명세서</span>
       </div>
       <button type="button" class="modal-x tap" onclick="closeModal('modal-payslip')"><i data-lucide="x"></i></button>
     </div>
@@ -21775,34 +21837,22 @@ setTimeout(() => { fetchFactoryWeather_(false); }, 80);
       <button type="button" class="btn btn-primary btn-full tap tap-light" onclick="unlockPayslipHub_()">🔒 본인 확인 후 열람</button>
     </div>
 
-    <!-- Step 2: Unlocked Hub -->
+    <!-- Step 2: Unlocked Monthly Payslip Viewer -->
     <div id="ps-hub-body" style="display:none;">
-      <div class="hb-tab-seg" style="width:100%; display:grid; grid-template-columns:1fr 1fr; margin-bottom:12px;">
-        <button type="button" class="hb-tab-btn active" id="ps-tab-slip" onclick="switchPayslipTab_('SLIP')">📄 월별 급여명세서</button>
-        <button type="button" class="hb-tab-btn" id="ps-tab-tax" onclick="switchPayslipTab_('TAX')">🧾 연말정산 체크리스트</button>
-      </div>
-
-      <!-- Tab 1: Monthly Payslip -->
       <div id="ps-pane-slip">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-          <select id="ps-ym-sel" onchange="renderPayslipDetail_()" style="width:auto; min-width:130px; padding:7px 10px; font-size:13px; font-weight:800;">
-            <option value="2026-12">2026년 12월 급여</option>
-            <option value="2027-01">2027년 01월 급여</option>
-          </select>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+          <div style="display:inline-flex; align-items:center; gap:4px;">
+            <button type="button" class="btn btn-ghost btn-xs tap" id="ps-prev-btn" onclick="stepPayslipMonth_(1)" title="이전 달 급여">◀</button>
+            <select id="ps-ym-sel" onchange="renderPayslipDetail_()" style="width:auto; min-width:138px; padding:7px 10px; font-size:13px; font-weight:800;"></select>
+            <button type="button" class="btn btn-ghost btn-xs tap" id="ps-next-btn" onclick="stepPayslipMonth_(-1)" title="다음 달 급여">▶</button>
+          </div>
           <div style="display:flex; gap:6px;">
             <button type="button" class="btn btn-soft btn-xs tap" id="ps-sample-btn" onclick="togglePayslipSample_()">양식 미리보기</button>
             <button type="button" class="btn btn-navy btn-xs tap tap-light" onclick="printPayslipA4_()">🖨️ PDF 저장</button>
           </div>
         </div>
+        <div id="ps-month-chips" class="ps-month-chips"></div>
         <div id="ps-slip-content"></div>
-      </div>
-
-      <!-- Tab 2: Year-End Tax Settlement Checklist -->
-      <div id="ps-pane-tax" style="display:none;">
-        <div style="padding:11px 13px; border-radius:12px; background:var(--amber-soft); border:1px solid #FDE68A; color:var(--amber); font-size:12px; font-weight:700; margin-bottom:10px; line-height:1.5;">
-          📌 매년 1월 중순 국세청 홈택스(손택스) 간소화 자료 오픈 후 인사총무팀에 제출할 서류를 미리 체크해 두세요. (체크 내역은 내 폰에만 안전하게 저장됩니다)
-        </div>
-        <div id="ps-tax-checklist"></div>
       </div>
     </div>
   </div>
@@ -23900,8 +23950,8 @@ window.addEventListener('DOMContentLoaded', () => {
     const pill = document.getElementById('home-sug-solved-pill');
     if (pill) {
       pill.textContent = solvedMonth > 0
-        ? `✅ 이번 달 개선 ${solvedMonth}건 완료!`
-        : (solvedTotal > 0 ? `✅ 누적 해결 ${solvedTotal}건 · 100% 익명` : '🔒 100% 익명 · 사진 첨부');
+        ? `✅ 개선 ${solvedMonth}건`
+        : (solvedTotal > 0 ? `✅ 해결 ${solvedTotal}건` : '🔒 100% 익명');
     }
     const cntEl = document.getElementById('hb-sug-cnt');
     if (cntEl) cntEl.textContent = String(all.length);
@@ -25270,14 +25320,13 @@ window.addEventListener('DOMContentLoaded', () => {
     const tempStr = (typeof info.temp === 'number')
       ? ((typeof fmtWxTemp1_ === 'function' ? fmtWxTemp1_(info.temp) : info.temp.toFixed(1)) + '°C')
       : '파평면';
-    const tagTxt = !enabled ? 'FX 꺼짐' : (info.isDemo ? '체험중 · 탭' : '✨ 효과체험');
+    const naverUrl = window.NAVER_WX_URL_V109 || 'https://m.search.naver.com/search.naver?query=%ED%8C%8C%EC%A3%BC%EC%8B%9C+%ED%8C%8C%ED%8F%89%EB%A9%B4+%EB%82%A0%EC%94%A8';
     row.innerHTML = `
-      <button type="button" class="home-wx-pill ${info.isDemo ? 'is-demo' : ''} tap tap-light" onclick="cycleHomeWeatherFxV141_(event)" title="누르면 눈·비·번개·별밤·노을·무지개 날씨 효과를 바로 체험할 수 있어요!">
+      <a class="home-wx-pill tap tap-light" href="${naverUrl}" target="_blank" rel="noopener" style="text-decoration:none;" title="파주시 파평면 실시간 날씨 (네이버 날씨 보기)">
         <span class="home-wx-pill-ic">${svg}</span>
         <span class="home-wx-pill-temp">${esc(tempStr)}</span>
         <span class="home-wx-pill-cond">${esc(info.label)}</span>
-        <span class="home-wx-pill-fx">${esc(tagTxt)}</span>
-      </button>
+      </a>
     `;
   }
 
@@ -25848,7 +25897,7 @@ window.addEventListener('DOMContentLoaded', () => {
     _ambRaf14 = requestAnimationFrame(draw);
   }
 
-  const EXT_CAP_SELECTORS = '#home-aurora-hero, #home-alert-wrap .alert-row, #home-alert-wrap .uni-arrive-card, .ios-tile, .meal-home-card, .m30-home-bar, .sug-home-bar, #view-home .card-list';
+  const EXT_CAP_SELECTORS = '#home-aurora-hero, #home-alert-wrap .alert-row, #home-alert-wrap .uni-arrive-card, .ios-tile, .meal-home-card, .m30-home-bar, .dual-half-card, #view-home .card-list';
 
   function syncBlockCaps14_(mode) {
     if (!mode) return;
@@ -25897,19 +25946,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (ambMode) syncBlockCaps14_(ambMode);
   };
 
-  window.cycleHomeWeatherFxV141_ = function(ev) {
-    if (ev && ev.stopPropagation) ev.stopPropagation();
-    if (typeof window.isWeatherFxEnabled_ === 'function' && !window.isWeatherFxEnabled_()) {
-      window.toggleWeatherFx_();
-    }
-    const curIdx = _homeWxDemo ? DEMO_ORDER.indexOf(_homeWxDemo) : -1;
-    const next = DEMO_ORDER[(curIdx + 1) % DEMO_ORDER.length];
-    _homeWxDemo = next === 'real' ? null : next;
-    window.syncHomeHeroWeatherV141_();
-    if (typeof showToast === 'function') {
-      showToast(_homeWxDemo ? `${DEMO_LABEL[_homeWxDemo]} 미리보기 중! (다시 누르면 다음 날씨)` : '🌤️ 파평면 실시간 날씨로 돌아왔습니다!');
-    }
-  };
+  // Live-only weather mode (demo button removed per v10.15.0)
 
   // Override v10.9 syncAmbientWeatherFx_ so it delegates cleanly without conflicting loops
   window.syncAmbientWeatherFx_ = function() {
@@ -25948,4 +25985,564 @@ window.addEventListener('DOMContentLoaded', () => {
   setTimeout(window.syncHomeHeroWeatherV141_, 1800);
 })();
 </script>
-<!-- taerim-hr-export-v10.14.1-home-cinematic-wx-index -->
+<style id="taerim-v1015-payslip-dual-css">
+  /* ==================== v10.15.0: HOME 50:50 DUAL BANNER (급여명세서 | 익명 건의) & MY PAYSLIP CARD ==================== */
+  .home-dual-banners {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 13px;
+  }
+  .dual-half-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 19px;
+    padding: 13px 13px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.18s var(--spring), box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .dual-half-card:active { transform: scale(0.96); }
+  .dual-half-card.is-pay {
+    border: 1.5px solid #93C5FD;
+    background: linear-gradient(145deg, #EFF6FF 0%, #EEF2FF 55%, #FFFFFF 100%);
+    box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.28);
+  }
+  .dual-half-card.is-sug {
+    border: 1.5px solid #A7F3D0;
+    background: linear-gradient(145deg, #ECFDF5 0%, #F0FDF4 55%, #FFFFFF 100%);
+    box-shadow: 0 8px 20px -10px rgba(5, 150, 105, 0.24);
+  }
+  .dual-half-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .dual-half-ic {
+    width: 36px; height: 36px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    color: #FFFFFF;
+  }
+  .dual-half-ic.pay {
+    background: linear-gradient(145deg, #3B82F6 0%, #1D4ED8 100%);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.36);
+  }
+  .dual-half-ic.sug {
+    background: linear-gradient(145deg, #10B981 0%, #059669 100%);
+    box-shadow: 0 5px 12px rgba(5, 150, 105, 0.34);
+  }
+  .dual-half-pill {
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2.5px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    max-width: 104px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dual-half-pill.pay { background: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE; }
+  .dual-half-pill.sug { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+  .dual-half-title {
+    font-size: 14.5px;
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: -0.35px;
+    line-height: 1.25;
+  }
+  .dual-half-sub {
+    font-size: 11.2px;
+    font-weight: 600;
+    color: var(--ink-2);
+    line-height: 1.32;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body.dark-mode .dual-half-card.is-pay {
+    background: linear-gradient(145deg, #132544 0%, #172042 100%);
+    border-color: rgba(96, 165, 250, 0.55);
+  }
+  body.dark-mode .dual-half-card.is-sug {
+    background: linear-gradient(145deg, #0D2922 0%, #112430 100%);
+    border-color: rgba(52, 211, 153, 0.5);
+  }
+  body.dark-mode .dual-half-pill.pay { background: rgba(59, 130, 246, 0.24); color: #93C5FD; border-color: rgba(96, 165, 250, 0.45); }
+  body.dark-mode .dual-half-pill.sug { background: rgba(16, 185, 129, 0.22); color: #6EE7B7; border-color: rgba(52, 211, 153, 0.45); }
+
+  /* Prominent Payslip Card inside 내 정보 (#my-dash-content) */
+  .my-payslip-card {
+    width: 100%;
+    margin-bottom: 13px;
+    padding: 14px 16px;
+    border-radius: 19px;
+    border: 1.5px solid #93C5FD;
+    background: linear-gradient(135deg, #EFF6FF 0%, #ECFDF5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.25);
+    transition: transform 0.16s var(--spring), border-color 0.16s;
+  }
+  .my-payslip-card:hover { border-color: #2563EB; transform: translateY(-1px); }
+  .my-payslip-ic {
+    width: 44px; height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #2563EB, #0EA5E9);
+    color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.42);
+  }
+  .my-payslip-badge {
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #DBEAFE;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+  }
+  .my-payslip-cta {
+    padding: 7px 12px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  body.dark-mode .my-payslip-card {
+    background: linear-gradient(135deg, #132544 0%, #0E2922 100%);
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  body.dark-mode .my-payslip-badge { background: rgba(56, 189, 248, 0.2); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.42); }
+
+  /* Monthly History Chips inside Payslip Modal */
+  .ps-month-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .ps-month-chips::-webkit-scrollbar { display: none; }
+  .ps-mchip {
+    border: 1.5px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink-2);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .ps-mchip.active {
+    background: linear-gradient(135deg, #2563EB, #0EA5E9);
+    border-color: #2563EB;
+    color: #FFFFFF;
+  }
+  .ps-diff-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-top: 5px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #E0F2FE;
+  }
+  .ps-diff-pill.up { background: rgba(16, 185, 129, 0.28); color: #A7F3D0; }
+  .ps-diff-pill.dn { background: rgba(239, 68, 68, 0.26); color: #FECACA; }
+</style>
+
+<script id="taerim-v1015-payslip-engine">
+(function() {
+  const LS_PS_CACHE = 'taerim_hr_payslips_cache_v1';
+  let _openPayslipAfterLogin = false;
+  let _psUnlocked15 = false;
+  let _psSample15 = false;
+
+  function loadLocalPayslipsFallback_() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_PS_CACHE) || 'null');
+      return (raw && typeof raw === 'object') ? raw : {};
+    } catch (e) { return {}; }
+  }
+
+  function getAllPayslipsByYm_() {
+    const srv = (app && app.data && app.data.payslipsByYm) ? app.data.payslipsByYm : {};
+    const cfg = (app && app.data && app.data.config && app.data.config.payslipsByYm) ? app.data.config.payslipsByYm : {};
+    const loc = loadLocalPayslipsFallback_();
+    return Object.assign({}, loc, cfg, srv);
+  }
+
+  function getEmpPayslipsMap_(empName) {
+    const map = {};
+    const byYm = getAllPayslipsByYm_();
+    const emp = (app && app.data && app.data.employees || []).find(e => e[1] === empName);
+    const empCode = emp ? String(emp[0] || '').trim() : '';
+
+    Object.keys(byYm).sort().reverse().forEach(ym => {
+      const pkg = byYm[ym];
+      if (!pkg || !pkg.rows) return;
+      let row = pkg.rows[empName];
+      if (!row && empCode) {
+        const hitKey = Object.keys(pkg.rows).find(k => String(pkg.rows[k]?.c || '').trim() === empCode);
+        if (hitKey) row = pkg.rows[hitKey];
+      }
+      if (row) {
+        map[ym] = Object.assign({
+          ym,
+          payDate: pkg.pd || (ym + '-15'),
+          payCols: pkg.payCols || null,
+          dedCols: pkg.dedCols || null,
+          uploadedAt: pkg.up || ''
+        }, row);
+      }
+    });
+    // Also merge any direct app.data.payslips[empName] entries
+    const direct = (app && app.data && app.data.payslips && app.data.payslips[empName]) || {};
+    Object.keys(direct).forEach(ym => { if (!map[ym]) map[ym] = direct[ym]; });
+    return map;
+  }
+
+  function fmtYmLabel_(ym) {
+    const m = String(ym || '').match(/^(\d{4})-(\d{2})$/);
+    return m ? `${m[1]}년 ${Number(m[2])}월` : ym;
+  }
+
+  function syncPayslipEntryCards_() {
+    const byYm = getAllPayslipsByYm_();
+    const globalYms = Object.keys(byYm).sort().reverse();
+    const userMap = (app && app.user) ? getEmpPayslipsMap_(app.user) : {};
+    const userYms = Object.keys(userMap).sort().reverse();
+    const latestYm = userYms[0] || globalYms[0] || '';
+
+    // 1) Home 50% Payslip Banner
+    const hpPill = document.getElementById('home-payslip-pill');
+    const hpSub = document.getElementById('home-payslip-sub');
+    if (hpPill) {
+      if (latestYm) {
+        hpPill.textContent = latestYm.replace('-', '.') + ' 등록';
+      } else {
+        hpPill.textContent = '매월 15일';
+      }
+    }
+    if (hpSub) {
+      if (userYms.length > 0) {
+        hpSub.textContent = `${userYms.length}개월 보관 · 이전 급여 조회`;
+      } else if (globalYms.length > 0) {
+        hpSub.textContent = `${fmtYmLabel_(latestYm)} 외 ${globalYms.length}개월`;
+      } else {
+        hpSub.textContent = '월별 · 이전 급여 조회';
+      }
+    }
+
+    // 2) 내 정보 (#my-payslip-card)
+    const myBadge = document.getElementById('my-payslip-badge');
+    const mySub = document.getElementById('my-payslip-sub');
+    if (myBadge) {
+      myBadge.textContent = userYms.length > 0
+        ? `총 ${userYms.length}개월 보관`
+        : (globalYms.length > 0 ? `최신 ${latestYm.replace('-', '.')}` : '보안 열람');
+    }
+    if (mySub) {
+      if (userYms.length > 0) {
+        const latest = userMap[userYms[0]];
+        mySub.textContent = `최신 ${fmtYmLabel_(userYms[0])} (지급일 ${latest.payDate || userYms[0] + '-15'}) · 이전 급여 포함`;
+      } else {
+        mySub.textContent = '월별 급여명세서 업로드 시 최신·이전 급여가 자동 표시됩니다';
+      }
+    }
+  }
+
+  window.openPayslipFromHome_ = function() {
+    if (!app.user) {
+      _openPayslipAfterLogin = true;
+      switchNav('view-my');
+      showToast('💰 본인 확인 로그인 후 급여명세서를 열람할 수 있습니다.');
+      return;
+    }
+    window.openPayslipModal_();
+  };
+
+  function populatePayslipMonthSelector_(preferredYm) {
+    const sel = document.getElementById('ps-ym-sel');
+    const chipsBox = document.getElementById('ps-month-chips');
+    if (!sel) return [];
+    const userMap = getEmpPayslipsMap_(app.user);
+    const byYm = getAllPayslipsByYm_();
+    let yms = Object.keys(userMap).sort().reverse();
+    if (!yms.length) yms = Object.keys(byYm).sort().reverse();
+    if (!yms.length) {
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth() + 1;
+      const curYm = `${y}-${String(m).padStart(2, '0')}`;
+      const pm = m === 1 ? 12 : m - 1, py = m === 1 ? y - 1 : y;
+      const prevYm = `${py}-${String(pm).padStart(2, '0')}`;
+      yms = [curYm, prevYm];
+    }
+    sel.innerHTML = yms.map((ym, i) => `<option value="${ym}">${fmtYmLabel_(ym)} 급여${i === 0 && userMap[ym] ? ' (최신)' : ''}</option>`).join('');
+    if (preferredYm && yms.includes(preferredYm)) sel.value = preferredYm;
+    else sel.value = yms[0];
+
+    if (chipsBox) {
+      if (yms.length > 1) {
+        chipsBox.style.display = 'flex';
+        chipsBox.innerHTML = yms.map(ym => `
+          <button type="button" class="ps-mchip tap ${ym === sel.value ? 'active' : ''}" data-ym="${ym}" onclick="selectPayslipMonth_('${ym}')">
+            ${ym.replace('-', '.')}${userMap[ym] ? '' : ' (예정)'}
+          </button>`).join('');
+      } else {
+        chipsBox.style.display = 'none';
+        chipsBox.innerHTML = '';
+      }
+    }
+    return yms;
+  }
+
+  window.selectPayslipMonth_ = function(ym) {
+    const sel = document.getElementById('ps-ym-sel');
+    if (sel) sel.value = ym;
+    document.querySelectorAll('#ps-month-chips .ps-mchip').forEach(b => b.classList.toggle('active', b.dataset.ym === ym));
+    window.renderPayslipDetail_();
+  };
+
+  window.stepPayslipMonth_ = function(delta) {
+    const sel = document.getElementById('ps-ym-sel');
+    if (!sel || !sel.options.length) return;
+    const nextIdx = sel.selectedIndex + delta;
+    if (nextIdx < 0 || nextIdx >= sel.options.length) {
+      showToast(delta > 0 ? '가장 오래된 보관 급여입니다.' : '가장 최신 급여입니다.');
+      return;
+    }
+    sel.selectedIndex = nextIdx;
+    window.selectPayslipMonth_(sel.value);
+  };
+
+  window.openPayslipModal_ = function() {
+    if (!app.user) { window.openPayslipFromHome_(); return; }
+    _psUnlocked15 = false;
+    _psSample15 = false;
+    document.getElementById('ps-lock-box').style.display = '';
+    document.getElementById('ps-hub-body').style.display = 'none';
+    const pwEl = document.getElementById('ps-reverify-pw');
+    if (pwEl) pwEl.value = '';
+    openModal('modal-payslip');
+    setTimeout(() => pwEl && pwEl.focus(), 120);
+  };
+
+  window.unlockPayslipHub_ = function() {
+    const pw = (document.getElementById('ps-reverify-pw')?.value || '').trim();
+    const emp = (app.data.employees || []).find(e => e[1] === app.user);
+    if (!emp) { showToast('직원 정보를 찾을 수 없습니다.'); return; }
+    const dob = String(emp[6] || '').replace(/\D/g, '');
+    const customPw = String(emp[12] || '').trim();
+    const valid = (customPw && pw === customPw) || (!customPw && dob && pw === dob) || (dob && pw === dob);
+    if (!valid) {
+      showToast('비밀번호가 일치하지 않습니다. 다시 확인해 주세요.');
+      return;
+    }
+    _psUnlocked15 = true;
+    document.getElementById('ps-lock-box').style.display = 'none';
+    document.getElementById('ps-hub-body').style.display = '';
+    populatePayslipMonthSelector_();
+    window.renderPayslipDetail_();
+    if (window.lucide) lucide.createIcons();
+  };
+
+  window.togglePayslipSample_ = function() {
+    _psSample15 = !_psSample15;
+    window.renderPayslipDetail_();
+  };
+
+  function normalizePayslipRecord_(rec) {
+    // Supports v2 dynamic array format ({p:[], k:[], payCols, dedCols, tp, td, np}) AND legacy fixed fields
+    const payPairs = [];
+    const dedPairs = [];
+    if (Array.isArray(rec.p) && Array.isArray(rec.payCols)) {
+      rec.payCols.forEach((lbl, i) => {
+        const v = Number(rec.p[i] || 0);
+        if (v !== 0 || i < 4) payPairs.push([lbl, v]);
+      });
+    } else {
+      [['기본급', rec.base], ['연장수당', rec.ot], ['야간수당', rec.night], ['휴일수당', rec.hol], ['식대·기타', rec.meal]]
+        .forEach(([lbl, val]) => { if (val !== undefined) payPairs.push([lbl, Number(val || 0)]); });
+    }
+    if (Array.isArray(rec.k) && Array.isArray(rec.dedCols)) {
+      rec.dedCols.forEach((lbl, i) => {
+        const v = Number(rec.k[i] || 0);
+        if (v !== 0 || i < 4) dedPairs.push([lbl, v]);
+      });
+    } else {
+      [['국민연금', rec.pension], ['건강보험', rec.health], ['장기요양', rec.ltc], ['고용보험', rec.empIns], ['소득·지방세', Number(rec.tax || 0) + Number(rec.localTax || 0)]]
+        .forEach(([lbl, val]) => { if (val !== undefined) dedPairs.push([lbl, Number(val || 0)]); });
+    }
+    const totPay = (typeof rec.tp === 'number' && rec.tp > 0) ? rec.tp : payPairs.reduce((s, x) => s + Number(x[1] || 0), 0);
+    const totDed = (typeof rec.td === 'number' && rec.td > 0) ? rec.td : dedPairs.reduce((s, x) => s + Number(x[1] || 0), 0);
+    const netPay = (typeof rec.np === 'number' && rec.np > 0) ? rec.np : (totPay - totDed);
+    return { payPairs, dedPairs, totPay, totDed, netPay };
+  }
+
+  window.renderPayslipDetail_ = function() {
+    const el = document.getElementById('ps-slip-content');
+    const sel = document.getElementById('ps-ym-sel');
+    if (!el || !sel) return;
+    const ym = sel.value || '';
+    document.querySelectorAll('#ps-month-chips .ps-mchip').forEach(b => b.classList.toggle('active', b.dataset.ym === ym));
+    const prevBtn = document.getElementById('ps-prev-btn');
+    const nextBtn = document.getElementById('ps-next-btn');
+    if (prevBtn) prevBtn.disabled = sel.selectedIndex >= sel.options.length - 1;
+    if (nextBtn) nextBtn.disabled = sel.selectedIndex <= 0;
+
+    const emp = (app.data.employees || []).find(e => e[1] === app.user) || [];
+    const userMap = getEmpPayslipsMap_(app.user);
+    const rec = userMap[ym];
+    const sampleBtn = document.getElementById('ps-sample-btn');
+    if (sampleBtn) {
+      if (rec) {
+        sampleBtn.style.display = 'none';
+      } else {
+        sampleBtn.style.display = '';
+        sampleBtn.textContent = _psSample15 ? '안내 화면으로' : '양식 미리보기';
+      }
+    }
+
+    if (!rec && !_psSample15) {
+      const availYms = Object.keys(userMap).sort().reverse();
+      el.innerHTML = `
+        <div style="padding:20px 16px; border-radius:15px; background:var(--bg); border:1.5px dashed var(--line-strong); text-align:center;">
+          <div style="font-size:30px; margin-bottom:6px;">💰</div>
+          <div style="font-size:14.5px; font-weight:800; color:var(--ink); margin-bottom:5px;">${esc(fmtYmLabel_(ym))} 급여명세서가 아직 등록되지 않았습니다</div>
+          <div style="font-size:12.5px; color:var(--ink-2); line-height:1.55;">
+            인사총무팀에서 월별 급여명세서를 업로드하면 이곳에서 바로 확인하고 이전 달 급여도 언제든 다시 볼 수 있습니다.
+            ${availYms.length ? `<div style="margin-top:10px;"><button type="button" class="btn btn-primary btn-xs tap tap-light" onclick="selectPayslipMonth_('${availYms[0]}')">최신 등록 급여 (${esc(fmtYmLabel_(availYms[0]))}) 보기 →</button></div>` : ''}
+          </div>
+        </div>`;
+      return;
+    }
+
+    const d = rec || {
+      payDate: ym + '-15',
+      base: 2150000, ot: 485000, night: 120000, hol: 0, meal: 200000,
+      pension: 124200, health: 97800, ltc: 12660, empIns: 24800, tax: 42300, localTax: 4230,
+      isSample: true
+    };
+    const norm = normalizePayslipRecord_(d);
+    const fmt = v => Number(v || 0).toLocaleString('ko-KR') + '원';
+
+    // Compare with previous uploaded month if available
+    let diffHtml = '';
+    if (rec) {
+      const yms = Object.keys(userMap).sort().reverse();
+      const idx = yms.indexOf(ym);
+      if (idx >= 0 && idx + 1 < yms.length) {
+        const prevRec = userMap[yms[idx + 1]];
+        const prevNorm = normalizePayslipRecord_(prevRec);
+        const diff = norm.netPay - prevNorm.netPay;
+        if (diff !== 0) {
+          const sign = diff > 0 ? '+' : '';
+          const cls = diff > 0 ? 'up' : 'dn';
+          diffHtml = `<div class="ps-diff-pill ${cls}">전월(${yms[idx + 1].slice(5)}월) 대비 ${sign}${fmt(diff)}</div>`;
+        }
+      }
+    }
+
+    const maxRows = Math.max(norm.payPairs.length, norm.dedPairs.length, 1);
+    let rowsHtml = '';
+    for (let i = 0; i < maxRows; i++) {
+      const p = norm.payPairs[i];
+      const k = norm.dedPairs[i];
+      rowsHtml += `<tr>
+        <th>${p ? esc(p[0]) : ''}</th>
+        <td class="num">${p ? fmt(p[1]) : ''}</td>
+        <th>${k ? esc(k[0]) : ''}</th>
+        <td class="num">${k ? fmt(k[1]) : ''}</td>
+      </tr>`;
+    }
+
+    el.innerHTML = `
+      ${d.isSample ? '<div style="padding:7px 10px; border-radius:9px; background:var(--amber-soft); color:var(--amber); font-size:11.5px; font-weight:800; margin-bottom:8px;">⚠️ 예시 양식 미리보기 (실제 금액이 아닙니다 · 급여 업로드 후 실제 내역 표시)</div>' : ''}
+      <div style="font-size:12px; color:var(--ink-2); font-weight:700; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+        <span>성명: <b>${esc(app.user)}</b> (${esc(d.d || emp[2] || '-')}${d.c || emp[0] ? ' · ' + esc(d.c || emp[0]) : ''})</span>
+        <span>지급일: <b>${esc(d.payDate || (ym + '-15'))}</b></span>
+      </div>
+      <div class="ps-net-card">
+        <div>
+          <div style="font-size:11px; opacity:0.8; font-weight:700;">실수령액 (차인지급액)</div>
+          <div style="font-size:22px; font-weight:900; margin-top:2px;">${fmt(norm.netPay)}</div>
+          ${diffHtml}
+        </div>
+        <div style="text-align:right; font-size:11.5px; line-height:1.6;">
+          <div>지급계 <b>${fmt(norm.totPay)}</b></div>
+          <div style="color:#FCA5A5;">공제계 -${fmt(norm.totDed)}</div>
+        </div>
+      </div>
+      <table class="ps-tbl">
+        <tr><th colspan="2" style="background:var(--primary-soft); color:var(--primary-dark); text-align:center;">지급 내역</th><th colspan="2" style="background:var(--red-soft); color:var(--red); text-align:center;">공제 내역</th></tr>
+        ${rowsHtml}
+        <tr style="background:var(--bg); font-weight:900;">
+          <th>지급 합계</th><td class="num" style="color:var(--primary);">${fmt(norm.totPay)}</td>
+          <th>공제 합계</th><td class="num" style="color:var(--red);">${fmt(norm.totDed)}</td>
+        </tr>
+      </table>`;
+  };
+
+  // Hook renderHome, renderMyDash, verifyMyLogin to keep cards fresh & support post-login open
+  const _origRH15 = window.renderHome;
+  if (typeof _origRH15 === 'function') {
+    window.renderHome = function() {
+      const r = _origRH15.apply(this, arguments);
+      syncPayslipEntryCards_();
+      return r;
+    };
+  }
+  const _origRMD15 = window.renderMyDash;
+  if (typeof _origRMD15 === 'function') {
+    window.renderMyDash = function() {
+      const r = _origRMD15.apply(this, arguments);
+      syncPayslipEntryCards_();
+      return r;
+    };
+  }
+  const _origVL15 = window.verifyMyLogin;
+  if (typeof _origVL15 === 'function') {
+    window.verifyMyLogin = function() {
+      const r = _origVL15.apply(this, arguments);
+      if (app.user && _openPayslipAfterLogin) {
+        _openPayslipAfterLogin = false;
+        setTimeout(() => window.openPayslipModal_(), 220);
+      }
+      return r;
+    };
+  }
+
+  syncPayslipEntryCards_();
+  setTimeout(syncPayslipEntryCards_, 800);
+})();
+</script>
+<!-- taerim-hr-export-v10.15.0-payslip-wx-index -->
+

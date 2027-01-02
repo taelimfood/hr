@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 태림인사총무HR 관리자 콘솔 v10.14.0 (급여일 15일 자동전환 + 평일 시간대 캐릭터 + 식당 이모님 6종·4인 합동 6종 + 식단·30분식사 연동 + 익명건의 삭제) -->
+<!-- 태림인사총무HR 관리자 콘솔 v10.15.0 (관리자 실시간 날씨효과 12종 + 근태·급여 엑셀 통합 업로드 + 월별 급여명세서 관리) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -6486,7 +6486,7 @@
   .hlp-bt-s { font-size: 11px; font-weight: 600; color: var(--ink-3); margin-top: 2px; line-height: 1.25; }
 
   .hlp-chip-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-  .hlp-sw-row-2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .hlp-sw-row-2 { display: grid; grid-template-columns: 1fr; gap: 7px; }
   .hlp-sw-btn {
     border: 1.5px solid var(--line); background: var(--surface-sub); color: var(--ink-2);
     border-radius: 11px; padding: 10px 8px; font-family: inherit; font-size: 12.5px; font-weight: 800;
@@ -7890,7 +7890,7 @@
         <i data-lucide="file-bar-chart-2"></i><span>개인 근무 리포트 (출력)</span>
       </button>
       <button type="button" class="sb-item" data-panel="panel-upload" onclick="openPanel('panel-upload', this)">
-        <i data-lucide="file-spreadsheet"></i><span>근태 엑셀 업로드</span>
+        <i data-lucide="file-spreadsheet"></i><span>근태 · 급여 업로드</span>
       </button>
       <button type="button" class="sb-item" data-panel="panel-overtime" onclick="openPanel('panel-overtime', this)">
         <i data-lucide="alert-triangle"></i><span>주 52시간 관리</span>
@@ -7931,27 +7931,6 @@
     </nav>
 
     <div class="sb-footer">
-      <div class="sb-vmode-box" id="sb-vmode-box">
-        <div class="sb-vmode-lbl">
-          <i data-lucide="monitor-smartphone" style="width:13px;height:13px;color:#38BDF8;"></i>
-          <span>화면 모드</span>
-          <span class="sb-vmode-cur" id="sb-vmode-cur">현재 PC</span>
-        </div>
-        <div class="sb-vmode-seg" role="group" aria-label="관리자 화면 모드">
-          <button type="button" class="sb-vmode-btn" data-vmode="mobile" onclick="setAdmViewMode('mobile')">모바일 보기</button>
-          <button type="button" class="sb-vmode-btn active" data-vmode="pc" onclick="setAdmViewMode('pc')">PC 보기</button>
-        </div>
-      </div>
-      <div class="sb-tip-hint-strip">💡 모바일에서 상단 버튼을 <b>길게 누르면</b> 기능 설명이 뜹니다.</div>
-      <button type="button" class="sb-foot-btn tap tap-light" onclick="openHrToolkitModal_()" style="background:rgba(245,158,11,0.16); border-color:rgba(245,158,11,0.45); color:#FDE68A;">
-        <i data-lucide="briefcase"></i><span>HR 업무 퀵 런처</span>
-      </button>
-      <button type="button" class="sb-foot-btn tap tap-light" onclick="openAdminHelp()" style="background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.42); color:#BAE6FD;">
-        <i data-lucide="book-open-text"></i><span>관리자 사용 도움말</span>
-      </button>
-      <a href="https://docs.google.com/spreadsheets/d/11vWK1SgZKIZJiYyE0dgTywUxyj6VRC2ZVaHy6jDXwxY/edit" target="_blank" rel="noopener" class="sb-foot-btn tap tap-light" style="background:rgba(16,185,129,0.16); border-color:rgba(16,185,129,0.42); color:#A7F3D0;">
-        <i data-lucide="table-2"></i><span>구글 시트 바로 열기</span>
-      </a>
       <a href="index.html" class="sb-foot-btn tap tap-light">
         <i data-lucide="smartphone"></i><span>직원 포털로 이동</span>
       </a>
@@ -8030,7 +8009,7 @@
                 <i data-lucide="phone-call"></i><span>연차 대리 등록</span>
               </button>
               <button type="button" class="glass-action-btn tap tap-light" onclick="openPanel('panel-upload')">
-                <i data-lucide="file-spreadsheet"></i><span>근태 업로드</span>
+                <i data-lucide="file-spreadsheet"></i><span>근태·급여 업로드</span>
               </button>
               <button type="button" class="glass-action-btn tap tap-light" onclick="openNoticeModal(null)">
                 <i data-lucide="megaphone"></i><span>새 공지</span>
@@ -8455,38 +8434,108 @@
         <div id="adm-rpt-container"></div>
       </section>
 
-      <!-- ==================== PANEL 4: ATTENDANCE EXCEL UPLOAD ==================== -->
+      <!-- ==================== PANEL 4: ATTENDANCE & PAYSLIP EXCEL UPLOAD (v10.15.0) ==================== -->
       <section id="panel-upload" class="panel">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title"><i data-lucide="file-spreadsheet"></i><span>월별 근태 엑셀 업로드</span></div>
-            <span class="badge b-blue" id="wk-current-ym">-</span>
+        <div class="up-mode-bar">
+          <div class="seg-wrap" style="width:100%; max-width:440px; display:grid; grid-template-columns:1fr 1fr;">
+            <button type="button" class="seg-btn active tap" id="up-tab-work" onclick="switchUploadSubTab_('WORK')">📅 근태 엑셀 업로드</button>
+            <button type="button" class="seg-btn tap" id="up-tab-payslip" onclick="switchUploadSubTab_('PAYSLIP')">💰 급여명세서 업로드 <span class="badge b-blue" id="up-ps-cnt-pill" style="margin-left:4px;">0</span></button>
           </div>
-          <p style="font-size:13px; color:var(--ink-2); margin-bottom:16px;">
-            <b>근태일보</b> 시트의 수기 수정값과 야간·연장시간을 최우선으로 반영하며, 작업용 <code>.xlsm</code> 파일인 경우 <b>계산_근태</b>의 출퇴근 시각·식수 데이터와 <b>수기</b> 시트 <b>L·M열(시간조정·사유)</b>을 자동으로 병합해 구글 시트 <code>근태데이터</code> 탭에 저장합니다. <span style="color:var(--primary); font-weight:700;">(※ 출퇴근 카드가 없는 관리직 시트는 제외하고 연차 갯수만 별도 관리합니다.)</span>
-          </p>
-
-          <label class="dropzone tap">
-            <div class="dropzone-ic"><i data-lucide="upload-cloud"></i></div>
-            <div style="font-size:15px; font-weight:800; color:var(--ink); margin-bottom:4px;">근태 엑셀 파일 선택 (.xlsm / .xlsx)</div>
-            <div style="font-size:12.5px; color:var(--ink-3);">작업용 태림근태일지(.xlsm) 또는 월말 마감본(.xlsx) 모두 지원</div>
-            <input type="file" id="excel-input" accept=".xlsm,.xlsx,.xls" style="display:none;" onchange="handleExcelUpload(event)">
-          </label>
-
-          <div id="excel-result-box" style="display:none; margin-top:16px; padding:14px 16px; border-radius:14px; background:var(--green-soft); color:var(--green); font-size:13px; font-weight:700;"></div>
         </div>
 
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title"><i data-lucide="database"></i><span>메인 시트 보관 근태 (<span id="wk-ret-badge">이번달 + 직전 3개월</span> 자동 유지)</span></div>
-            <a id="wk-archive-link" href="#" target="_blank" rel="noopener" class="btn btn-soft btn-xs tap" style="display:none;">
-              <i data-lucide="external-link"></i><span>누적보관 시트 열기</span>
-            </a>
+        <!-- Sub-Tab 1: Attendance Excel Upload -->
+        <div id="up-pane-work">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title"><i data-lucide="file-spreadsheet"></i><span>월별 근태 엑셀 업로드</span></div>
+              <span class="badge b-blue" id="wk-current-ym">-</span>
+            </div>
+            <p style="font-size:13px; color:var(--ink-2); margin-bottom:16px;">
+              <b>근태일보</b> 시트의 수기 수정값과 야간·연장시간을 최우선으로 반영하며, 작업용 <code>.xlsm</code> 파일인 경우 <b>계산_근태</b>의 출퇴근 시각·식수 데이터와 <b>수기</b> 시트 <b>L·M열(시간조정·사유)</b>을 자동으로 병합해 구글 시트 <code>근태데이터</code> 탭에 저장합니다. <span style="color:var(--primary); font-weight:700;">(※ 출퇴근 카드가 없는 관리직 시트는 제외하고 연차 갯수만 별도 관리합니다.)</span>
+            </p>
+
+            <label class="dropzone tap">
+              <div class="dropzone-ic"><i data-lucide="upload-cloud"></i></div>
+              <div style="font-size:15px; font-weight:800; color:var(--ink); margin-bottom:4px;">근태 엑셀 파일 선택 (.xlsm / .xlsx)</div>
+              <div style="font-size:12.5px; color:var(--ink-3);">작업용 태림근태일지(.xlsm) 또는 월말 마감본(.xlsx) 모두 지원</div>
+              <input type="file" id="excel-input" accept=".xlsm,.xlsx,.xls" style="display:none;" onchange="handleExcelUpload(event)">
+            </label>
+
+            <div id="excel-result-box" style="display:none; margin-top:16px; padding:14px 16px; border-radius:14px; background:var(--green-soft); color:var(--green); font-size:13px; font-weight:700;"></div>
           </div>
-          <div id="wk-summary-box" style="font-size:13.5px; color:var(--ink-2);"></div>
-          <div id="wk-archive-note" style="margin-top:12px; padding:11px 14px; border-radius:12px; background:var(--surface-sub); border:1px solid var(--line); font-size:12.5px; color:var(--ink-2);"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title"><i data-lucide="database"></i><span>메인 시트 보관 근태 (<span id="wk-ret-badge">이번달 + 직전 3개월</span> 자동 유지)</span></div>
+              <a id="wk-archive-link" href="#" target="_blank" rel="noopener" class="btn btn-soft btn-xs tap" style="display:none;">
+                <i data-lucide="external-link"></i><span>누적보관 시트 열기</span>
+              </a>
+            </div>
+            <div id="wk-summary-box" style="font-size:13.5px; color:var(--ink-2);"></div>
+            <div id="wk-archive-note" style="margin-top:12px; padding:11px 14px; border-radius:12px; background:var(--surface-sub); border:1px solid var(--line); font-size:12.5px; color:var(--ink-2);"></div>
+          </div>
+        </div>
+
+        <!-- Sub-Tab 2: Monthly Payslip Excel Upload & History Manager -->
+        <div id="up-pane-payslip" style="display:none;">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title"><i data-lucide="wallet"></i><span>월별 급여명세서 엑셀 업로드</span></div>
+              <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-soft btn-sm tap" onclick="downloadPayslipTemplateXlsx_()">
+                  <i data-lucide="download"></i><span>표준 급여 양식 (.xlsx)</span>
+                </button>
+              </div>
+            </div>
+            <p style="font-size:13px; color:var(--ink-2); margin-bottom:14px; line-height:1.58;">
+              월별 급여대장 엑셀을 올리면 <b>성명·지급항목·공제항목·실수령액</b>을 자동 인식해 구글 시트에 저장하고, 직원 포털 <b>[급여명세서]</b>에서 본인 비밀번호 확인 후 월별·이전 급여를 바로 열람할 수 있게 공개합니다.
+            </p>
+
+            <div class="ps-up-ctrl-grid">
+              <div class="field">
+                <label>귀속 연월 (어느 달 급여인가요?)</label>
+                <input type="month" id="ps-up-ym" onchange="onPsUpYmChange_()">
+              </div>
+              <div class="field">
+                <label>급여 지급일 (기본: 매월 15일)</label>
+                <input type="date" id="ps-up-paydate">
+              </div>
+            </div>
+
+            <label class="dropzone tap" style="margin-top:12px; border-color:#93C5FD; background:linear-gradient(155deg, rgba(239,246,255,0.72), rgba(248,250,252,0.9));">
+              <div class="dropzone-ic" style="background:#DBEAFE; color:#1D4ED8;"><i data-lucide="wallet"></i></div>
+              <div style="font-size:15px; font-weight:800; color:var(--ink); margin-bottom:4px;">급여명세서 / 급여대장 엑셀 선택 (.xlsx / .xls / .xlsm / .csv)</div>
+              <div style="font-size:12.5px; color:var(--ink-3);">표준 양식 또는 본사 급여대장 엑셀을 그대로 첨부하세요 (미리보기 확인 후 저장)</div>
+              <input type="file" id="ps-excel-input" accept=".xlsx,.xls,.xlsm,.csv" style="display:none;" onchange="handlePayslipExcelUpload_(event)">
+            </label>
+
+            <div id="ps-up-preview-wrap" style="display:none; margin-top:16px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title"><i data-lucide="history"></i><span>업로드된 월별 급여명세서 (직원 이전 급여 이력)</span></div>
+              <span class="badge b-green" id="ps-saved-cnt-badge">보관 0개월</span>
+            </div>
+            <div id="ps-adm-months-list"></div>
+          </div>
         </div>
       </section>
+
+      <!-- Admin Payslip Preview Modal -->
+      <div class="modal-mask" id="modal-adm-ps-view" style="z-index:560;" onclick="if(event.target===this) closeModal('modal-adm-ps-view')">
+        <div class="modal-box" style="max-width:600px;">
+          <div class="modal-head">
+            <div class="modal-title" id="adm-psv-title">💰 급여명세서 직원별 조회</div>
+            <button type="button" class="modal-x tap" onclick="closeModal('modal-adm-ps-view')"><i data-lucide="x"></i></button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <select id="adm-psv-emp" onchange="renderAdmPsSingleView_()" style="flex:1; min-width:180px;"></select>
+            <input type="text" id="adm-psv-search" placeholder="이름 빠른 검색" oninput="filterAdmPsEmpSel_(this.value)" style="width:140px;">
+          </div>
+          <div id="adm-psv-body"></div>
+        </div>
+      </div>
 
 
       <!-- ==================== PANEL 4-B: WEEKLY 52H OVERTIME MANAGEMENT ==================== -->
@@ -10795,7 +10844,7 @@
             <li><b>공지사항 등록:</b> <b>[공지사항 관리]</b>에서 바로 작성·수정·상단 고정·사진 첨부가 가능하며, <b>[근태·대리연차 리포트 공지 생성]</b>으로 월간 리포트 초안을 원클릭 생성할 수 있습니다.</li>
             <li><b>익명 건의함 답변:</b> 시트에 직접 들어가지 않아도 <b>[익명 건의함]</b> 메뉴에서 <b>[답변 작성]</b>을 눌러 저장하면 직원 포털과 시트 <code>건의함</code> 탭에 동시 반영됩니다.</li>
             <li><b>안전·위생 교육 3가지 유형 & 공식 교육일지:</b> <b>[안전 · 위생 교육]</b>에서 <code>단순 서명</code> · <code>필수 공지 확인</code> · <code>영상/카드뉴스(최소 시청시간)</code> 3가지 유형으로 등록하고, <b>[현장 서명]</b>으로 미이수자 연속 대면 서명 및 <b>[교육일지 PDF]</b>로 점검 제출용 A4 양식을 바로 출력할 수 있습니다.</li>
-            <li><b>구글 시트 원장 확인:</b> 왼쪽 메뉴 하단의 <b>[구글 시트 바로 열기]</b> 또는 상단 <b>[구글 시트]</b> 버튼을 누르면 통합 스프레드시트가 새 탭으로 열립니다.</li>
+            <li><b>구글 시트 원장 확인:</b> 우측 상단의 <b>[구글 시트]</b> 버튼을 누르면 통합 스프레드시트가 새 탭으로 열립니다.</li>
           </ul>
         </div>
       </details>
@@ -11135,7 +11184,7 @@
 <!-- ==================== v10.0: SPARKLING FLOATING HELPER FAB + ADMIN/LEADER HUB + QR + FX + NEARBY ==================== -->
 <div class="hlp-fab-wrap" id="adm-hlp-fab-wrap">
   <div class="hlp-callout tap tap-light" id="adm-hlp-callout" style="display:none;" onclick="openAdmHelperHub_()">✨ 번역 · 앱QR · 날씨 · 환율 도우미!</div>
-  <button type="button" class="hlp-fab tap tap-light" id="adm-tr-fab" onclick="openAdmHelperHub_()" data-tip="현장 도우미 · 8개국 번역·앱설치 QR·날씨·환율·주변병원" aria-label="Admin Helper">
+  <button type="button" class="hlp-fab tap tap-light" id="adm-tr-fab" onclick="openAdmHelperHub_()" data-tip="통합 도우미 · HR 업무 퀵 런처·관리자 도움말·8개국 번역·앱QR·날씨·환율" aria-label="Admin Helper">
     <span class="hlp-fab-ic">✨</span>
     <span class="hlp-fab-lbl">도우미</span>
   </button>
@@ -11177,9 +11226,9 @@
     </div>
 
     <div class="hlp-chip-grid" id="adm-hlp-chips">
+      <button type="button" class="btn btn-amber-soft btn-xs tap" id="adm-hlp-hr-btn" onclick="closeModal('modal-adm-helper'); openHrToolkitModal_();">🧰 HR 업무 퀵 런처 (4대보험·EPS)</button>
+      <button type="button" class="btn btn-soft btn-xs tap" onclick="closeModal('modal-adm-helper'); openAdminHelp();">📖 관리자 사용 도움말</button>
       <a class="btn btn-primary btn-xs tap tap-light" href="tel:031-930-6442" style="text-decoration:none;">📞 인사총무팀 031-930-6442</a>
-      <button type="button" class="btn btn-amber-soft btn-xs tap" id="adm-hlp-hr-btn" onclick="closeModal('modal-adm-helper'); openHrToolkitModal_();">🧰 HR 외부 포털 (4대보험·EPS)</button>
-      <button type="button" class="btn btn-soft btn-xs tap" onclick="closeModal('modal-adm-helper'); openAdminHelp();">📖 관리자 도움말</button>
       <a class="btn btn-outline btn-xs tap" href="onboard.html" target="_blank" rel="noopener" style="text-decoration:none;">🌱 신입 웰컴 가이드</a>
     </div>
 
@@ -12272,6 +12321,32 @@ function parseCfg(raw) {
       try { c[k] = typeof raw[k] === 'string' ? JSON.parse(raw[k]) : raw[k]; } catch (e) {}
     }
   });
+  // v10.15.0: Decode monthly payslips stored in Google Sheets config (payslip_YYYY-MM + optional __p2.. chunks)
+  try {
+    const psChunks = {};
+    Object.keys(raw).forEach(k => {
+      if (!k.startsWith('payslip_')) return;
+      const val = raw[k];
+      if (val === undefined || val === null || val === '') return;
+      const m = k.match(/^payslip_(\d{4}-\d{2})(?:__p(\d+))?$/);
+      if (!m) return;
+      const ym = m[1], part = Number(m[2] || 1);
+      if (!psChunks[ym]) psChunks[ym] = {};
+      psChunks[ym][part] = typeof val === 'string' ? val : JSON.stringify(val);
+    });
+    const byYm = {};
+    Object.keys(psChunks).sort().reverse().forEach(ym => {
+      const parts = psChunks[ym];
+      const joined = Object.keys(parts).map(Number).sort((a, b) => a - b).map(p => parts[p]).join('');
+      if (!joined) return;
+      try {
+        const parsed = JSON.parse(joined);
+        if (parsed && parsed.rows) byYm[ym] = parsed;
+      } catch (e) {}
+    });
+    c.payslipsByYm = byYm;
+    if (typeof app !== 'undefined' && app.data) app.data.payslipsByYm = byYm;
+  } catch (e) {}
   return c;
 }
 
@@ -14356,7 +14431,7 @@ const PANEL_TITLES = {
   'panel-leave-cal': '월간 휴가 달력',
   'panel-employees': '직원 · 연차 · 근태 관리',
   'panel-emp-report': '개인 근무 리포트 (출력)',
-  'panel-upload': '근태 엑셀 업로드',
+  'panel-upload': '근태 · 급여 엑셀 업로드',
   'panel-overtime': '주 52시간 관리',
   'panel-notices': '공지사항 관리',
   'panel-suggestions': '익명 건의함',
@@ -30550,13 +30625,9 @@ function renderAdmHelperDynamic_() {
   if (hrBtn) hrBtn.style.display = (app.role === 'admin') ? '' : 'none';
   const sw = document.getElementById('adm-hlp-sw-row');
   if (sw) {
-    const isDark = document.body.classList.contains('dark-mode');
-    const isMob = document.body.classList.contains('adm-layout-mobile');
     const wxFxOn = typeof isWeatherFxEnabled_ === 'function' ? isWeatherFxEnabled_() : true;
     sw.innerHTML = `
-      <button type="button" class="hlp-sw-btn tap ${isDark ? 'on' : ''}" onclick="toggleDarkMode(); renderAdmHelperDynamic_();"><span>${isDark ? '☀️' : '🌙'}</span><span>${isDark ? '라이트' : '다크'}</span></button>
-      <button type="button" class="hlp-sw-btn tap" onclick="toggleAdmViewMode(); renderAdmHelperDynamic_();"><span>${isMob ? '💻' : '📱'}</span><span>${isMob ? 'PC보기' : '모바일'}</span></button>
-      <button type="button" class="hlp-sw-btn tap ${wxFxOn ? 'on' : ''}" onclick="toggleWeatherFx_();"><span>${wxFxOn ? '🌦️' : '🚫'}</span><span>${wxFxOn ? '날씨효과 ON' : '날씨효과 OFF'}</span></button>
+      <button type="button" class="hlp-sw-btn tap ${wxFxOn ? 'on' : ''}" style="flex-direction:row; justify-content:center; gap:7px; padding:10px 12px;" onclick="toggleWeatherFx_();"><span>${wxFxOn ? '🌦️' : '🚫'}</span><span>${wxFxOn ? '날씨 배경·블록 효과 켜짐 (끄기)' : '날씨 배경·블록 효과 꺼짐 (켜기)'}</span></button>
     `;
   }
 }
@@ -35167,4 +35238,1197 @@ function copyAttFixExcelPart_(part) {
   setTimeout(decoratePaydayHero_, 400);
 })();
 </script>
-<!-- taerim-hr-export-v10.14.0-imo-payday15-admin -->
+<style id="taerim-v1015-adm-wx-payslip-css">
+  /* ==================== v10.15.0: ADMIN CINEMATIC WEATHER FX (12 LIVE THEMES · NO DEMO BTN) ==================== */
+  .adm-aurora-hero.hero-wx-on {
+    transition: background-image 0.55s ease, box-shadow 0.55s ease, border-color 0.55s ease;
+  }
+  .adm-aurora-hero.hero-wx-on .adm-aurora-inner {
+    position: relative;
+    z-index: 4;
+  }
+  .adm-aurora-hero .hero-wx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none !important;
+    z-index: 2;
+    border-radius: inherit;
+    display: block;
+  }
+  .adm-aurora-hero .hero-wx-frost {
+    position: absolute;
+    inset: 0;
+    pointer-events: none !important;
+    z-index: 3;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .adm-aurora-hero.hero-wx-cold .hero-wx-frost,
+  .adm-aurora-hero.hero-wx-snow .hero-wx-frost {
+    opacity: 1;
+    box-shadow:
+      inset 0 0 42px rgba(186, 230, 253, 0.56),
+      inset 0 0 12px rgba(255, 255, 255, 0.52),
+      inset 0 18px 22px -12px rgba(224, 242, 254, 0.62);
+  }
+  .adm-aurora-hero.hero-wx-rain .hero-wx-frost,
+  .adm-aurora-hero.hero-wx-storm .hero-wx-frost {
+    opacity: 1;
+    box-shadow:
+      inset 0 0 30px rgba(56, 189, 248, 0.3),
+      inset 0 14px 20px -10px rgba(14, 165, 233, 0.38);
+  }
+  .adm-aurora-hero.hero-wx-hot .hero-wx-frost,
+  .adm-aurora-hero.hero-wx-sunny .hero-wx-frost {
+    opacity: 1;
+    box-shadow: inset 0 0 34px rgba(254, 240, 138, 0.32);
+  }
+
+  /* 12 Vivid Sky Palettes for #ov-aurora and #gate-aurora (#ld-aurora keeps dept color identity + particles/frost!) */
+  #ov-aurora.hero-wx-night, #gate-aurora.hero-wx-night {
+    background-image: linear-gradient(145deg, #050B1F 0%, #0D1B3E 42%, #1A2F63 76%, #0F234A 100%) !important;
+    border-color: rgba(147, 197, 253, 0.38) !important;
+  }
+  #ov-aurora.hero-wx-snow, #gate-aurora.hero-wx-snow {
+    background-image: linear-gradient(145deg, #16335B 0%, #2B5C8F 44%, #5289BA 82%, #7BB0D8 100%) !important;
+    border-color: rgba(224, 242, 254, 0.72) !important;
+  }
+  #ov-aurora.hero-wx-cold, #gate-aurora.hero-wx-cold {
+    background-image: linear-gradient(145deg, #08203B 0%, #0F436E 45%, #196B99 82%, #38BDF8 100%) !important;
+    border-color: rgba(125, 211, 252, 0.68) !important;
+  }
+  #ov-aurora.hero-wx-rain, #gate-aurora.hero-wx-rain {
+    background-image: linear-gradient(155deg, #162235 0%, #243E5C 46%, #1D4B6E 84%, #0E3A54 100%) !important;
+    border-color: rgba(125, 211, 252, 0.44) !important;
+  }
+  #ov-aurora.hero-wx-storm, #gate-aurora.hero-wx-storm {
+    background-image: linear-gradient(155deg, #0B1024 0%, #1C1945 48%, #1E293B 86%, #0F172A 100%) !important;
+    border-color: rgba(196, 181, 253, 0.44) !important;
+  }
+  #ov-aurora.hero-wx-sunny, #gate-aurora.hero-wx-sunny {
+    background-image: linear-gradient(140deg, #0277BD 0%, #0EA5E9 46%, #38BDF8 80%, #7DD3FC 100%) !important;
+    border-color: rgba(254, 249, 195, 0.62) !important;
+  }
+  #ov-aurora.hero-wx-sunset, #gate-aurora.hero-wx-sunset {
+    background-image: linear-gradient(145deg, #351754 0%, #A91B60 36%, #E15B1C 72%, #F59E0B 100%) !important;
+    border-color: rgba(253, 186, 116, 0.56) !important;
+  }
+  #ov-aurora.hero-wx-hot, #gate-aurora.hero-wx-hot {
+    background-image: linear-gradient(145deg, #9A2B0A 0%, #DC4D0B 44%, #EA580C 74%, #F59E0B 100%) !important;
+    border-color: rgba(254, 215, 170, 0.62) !important;
+  }
+  #ov-aurora.hero-wx-cloudy, #gate-aurora.hero-wx-cloudy {
+    background-image: linear-gradient(155deg, #2B3B52 0%, #445B78 50%, #5B7491 88%, #3B4E68 100%) !important;
+    border-color: rgba(203, 213, 225, 0.46) !important;
+  }
+  #ov-aurora.hero-wx-fog, #gate-aurora.hero-wx-fog {
+    background-image: linear-gradient(155deg, #3B4A5E 0%, #5A6B80 48%, #7B8EA3 88%, #526378 100%) !important;
+    border-color: rgba(226, 232, 240, 0.52) !important;
+  }
+  #ov-aurora.hero-wx-breeze, #gate-aurora.hero-wx-breeze {
+    background-image: linear-gradient(145deg, #0369A1 0%, #0EA5E9 46%, #14B8A6 84%, #34D399 100%) !important;
+    border-color: rgba(167, 243, 208, 0.52) !important;
+  }
+  #ov-aurora.hero-wx-rainbow, #gate-aurora.hero-wx-rainbow {
+    background-image: linear-gradient(140deg, #0284C7 0%, #0EA5E9 45%, #38BDF8 78%, #67E8F9 100%) !important;
+    border-color: rgba(254, 240, 138, 0.62) !important;
+  }
+
+  /* Compact Live Weather Badge next to Hero Date */
+  .adm-hero-wx-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px 3px 6px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.34);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    color: #FFFFFF !important;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-decoration: none !important;
+    margin-left: 7px;
+    vertical-align: middle;
+    margin-bottom: 8px;
+  }
+  .adm-hero-wx-pill svg { width: 18px; height: 18px; overflow: visible; flex-shrink: 0; }
+  .adm-hero-wx-pill .t { color: #FEF08A; font-weight: 900; }
+
+  /* Full-Screen Vivid Ambient Canvas & Block Caps for All 12 Modes */
+  body.amb-wx-storm .amb-wx-canvas,
+  body.amb-wx-night .amb-wx-canvas,
+  body.amb-wx-sunny .amb-wx-canvas,
+  body.amb-wx-sunset .amb-wx-canvas,
+  body.amb-wx-breeze .amb-wx-canvas,
+  body.amb-wx-rainbow .amb-wx-canvas,
+  body.amb-wx-fog .amb-wx-canvas,
+  body.amb-wx-cloudy .amb-wx-canvas { display: block !important; }
+  body.amb-wx-storm .wx-cap,
+  body.amb-wx-night .wx-cap,
+  body.amb-wx-sunny .wx-cap,
+  body.amb-wx-sunset .wx-cap,
+  body.amb-wx-breeze .wx-cap,
+  body.amb-wx-rainbow .wx-cap { display: block !important; }
+  body.amb-wx-snow .wx-cap,
+  body.amb-wx-cold .wx-cap,
+  body.amb-wx-rain .wx-cap,
+  body.amb-wx-storm .wx-cap { height: 18px !important; }
+  body.amb-wx-night .wx-cap {
+    height: 10px;
+    background: linear-gradient(180deg, rgba(147, 197, 253, 0.32) 0%, transparent 100%);
+  }
+  body.amb-wx-sunny .wx-cap,
+  body.amb-wx-sunset .wx-cap {
+    height: 10px;
+    background: linear-gradient(180deg, rgba(253, 224, 71, 0.4) 0%, transparent 100%);
+  }
+  body.amb-wx-breeze .wx-cap {
+    height: 9px;
+    background: linear-gradient(180deg, rgba(52, 211, 153, 0.32) 0%, transparent 100%);
+  }
+  body.amb-wx-rainbow .wx-cap {
+    height: 6px;
+    background: linear-gradient(90deg, rgba(248,113,113,0.65), rgba(251,191,36,0.65), rgba(52,211,153,0.65), rgba(56,189,248,0.65), rgba(167,139,250,0.65));
+    opacity: 0.78;
+  }
+
+  /* ==================== v10.15.0: INTEGRATED UPLOAD PANEL & PAYSLIP MANAGER CSS ==================== */
+  .up-mode-bar {
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .ps-up-ctrl-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 560px) { .ps-up-ctrl-grid { grid-template-columns: 1fr; } }
+  .ps-up-ctrl-grid input[type="month"],
+  .ps-up-ctrl-grid input[type="date"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .ps-month-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 13px 15px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--surface-sub);
+    margin-bottom: 9px;
+  }
+  .ps-pv-net-card {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .ps-pv-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  .ps-pv-tbl th, .ps-pv-tbl td { border: 1px solid var(--line-strong); padding: 7px 9px; }
+  .ps-pv-tbl th { background: var(--surface-sub); font-weight: 800; color: var(--ink-2); text-align: left; }
+  .ps-pv-tbl td.num { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+</style>
+
+<script id="taerim-v1015-adm-wx-payslip-engine">
+(function() {
+  /* ==================== PART 1: ADMIN CINEMATIC WEATHER FX (LIVE ONLY · 12 THEMES) ==================== */
+  const VALID_WX = ['snow', 'rain', 'storm', 'cold', 'night', 'sunny', 'sunset', 'rainbow', 'breeze', 'hot', 'cloudy', 'fog'];
+  const HERO_IDS = ['ov-aurora', 'ld-aurora', 'gate-aurora'];
+  const _heroLoops = {};
+  let _ambRaf15 = null;
+  let _ambMode15 = '';
+  let _resizeBound15 = false;
+
+  function resolveAdmLiveWx_() {
+    const w = (typeof _admWeather !== 'undefined' && _admWeather) ? _admWeather : null;
+    const hr = new Date().getHours();
+    if (w && typeof w.temp === 'number') {
+      let st = (typeof classifyAdmWeather_ === 'function')
+        ? classifyAdmWeather_(w.code, w.temp)
+        : { key: 'cloudy', label: '흐림' };
+      if (typeof getSmartWeatherOverrideV103_ === 'function') {
+        st = getSmartWeatherOverrideV103_(st, w, 'ko');
+      }
+      let key = st.key || 'cloudy';
+      if (key === 'cloudy' && w.isDay === 0 && Number(w.temp) <= 2) key = 'cold';
+      else if (key === 'sunny' && (w.isDay === 0 || hr >= 19 || hr < 6)) key = 'night';
+      else if ((key === 'sunny' || key === 'cloudy') && Number(w.temp) <= 1) key = 'cold';
+      return { key: VALID_WX.includes(key) ? key : 'cloudy', temp: Number(w.temp), label: st.label || key };
+    }
+    const mo = new Date().getMonth() + 1;
+    if (hr >= 19 || hr < 6) return { key: (mo === 12 || mo <= 2) ? 'cold' : 'night', temp: null, label: (mo === 12 || mo <= 2) ? '겨울 밤' : '맑은 밤' };
+    if (hr >= 17 && hr < 19) return { key: 'sunset', temp: null, label: '저녁 노을' };
+    return { key: 'sunny', temp: null, label: '맑음' };
+  }
+
+  function ensureAdmHeroDom_(heroId) {
+    const hero = document.getElementById(heroId);
+    if (!hero) return null;
+    let cv = hero.querySelector(':scope > canvas.hero-wx-canvas');
+    if (!cv) {
+      cv = document.createElement('canvas');
+      cv.className = 'hero-wx-canvas';
+      cv.setAttribute('aria-hidden', 'true');
+      hero.insertBefore(cv, hero.querySelector('.adm-aurora-inner') || null);
+    }
+    let fr = hero.querySelector(':scope > div.hero-wx-frost');
+    if (!fr) {
+      fr = document.createElement('div');
+      fr.className = 'hero-wx-frost';
+      fr.setAttribute('aria-hidden', 'true');
+      hero.insertBefore(fr, hero.querySelector('.adm-aurora-inner') || null);
+    }
+    return { hero, cv, fr };
+  }
+
+  function renderAdmHeroWxPill_(heroId, info) {
+    const hero = document.getElementById(heroId);
+    if (!hero) return;
+    const dateEl = hero.querySelector('.adm-aurora-date');
+    if (!dateEl || !dateEl.parentNode) return;
+    let pill = hero.querySelector('.adm-hero-wx-pill');
+    const naverUrl = window.NAVER_WX_URL_V109 || 'https://m.search.naver.com/search.naver?query=%ED%8C%8C%EC%A3%BC%EC%8B%9C+%ED%8C%8C%ED%8F%89%EB%A9%B4+%EB%82%A0%EC%94%A8';
+    if (!pill) {
+      pill = document.createElement('a');
+      pill.className = 'adm-hero-wx-pill tap tap-light';
+      pill.target = '_blank';
+      pill.rel = 'noopener';
+      dateEl.parentNode.insertBefore(pill, dateEl.nextSibling);
+    }
+    pill.href = naverUrl;
+    pill.title = '파주시 파평면 실시간 날씨 (네이버 날씨 열기)';
+    const svg = (typeof getWeatherSvgV103_ === 'function') ? getWeatherSvgV103_(info.key) : '🌤️';
+    const tempStr = (typeof info.temp === 'number')
+      ? ((typeof fmtWxTemp1_ === 'function' ? fmtWxTemp1_(info.temp) : info.temp.toFixed(1)) + '°C')
+      : '파평면';
+    pill.innerHTML = `${svg}<span class="t">${esc(tempStr)}</span><span>${esc(info.label)}</span>`;
+  }
+
+  function stopAdmHeroLoop_(heroId) {
+    const st = _heroLoops[heroId];
+    if (st && st.raf) cancelAnimationFrame(st.raf);
+    delete _heroLoops[heroId];
+    const hero = document.getElementById(heroId);
+    const cv = hero && hero.querySelector(':scope > canvas.hero-wx-canvas');
+    if (cv) {
+      const ctx = cv.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
+    }
+  }
+
+  function startAdmHeroLoop_(heroId, key) {
+    stopAdmHeroLoop_(heroId);
+    const dom = ensureAdmHeroDom_(heroId);
+    if (!dom || !key) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const { hero, cv } = dom;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+
+    const state = { key, raf: null, W: 0, H: 0, resize: null };
+    _heroLoops[heroId] = state;
+
+    const resize = () => {
+      const r = hero.getBoundingClientRect();
+      if (r.width < 40 || r.height < 40) return;
+      const nw = Math.round(r.width), nh = Math.round(r.height);
+      if (nw === state.W && nh === state.H && cv.width > 0) return;
+      state.W = nw; state.H = nh;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(nw * dpr);
+      cv.height = Math.round(nh * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    state.resize = resize;
+    resize();
+
+    const W0 = state.W || 800, H0 = state.H || 150;
+    const rand = (a, b) => a + Math.random() * (b - a);
+    let items = [], extras = [], splashes = [], clouds = [];
+    let bolt = null, flashAlpha = 0, shoot = null;
+    const mo = new Date().getMonth() + 1;
+    const petalCols = (mo >= 3 && mo <= 5) ? ['#FBCFE8', '#F9A8D4', '#FFFFFF']
+      : (mo >= 9 && mo <= 11) ? ['#F97316', '#FBBF24', '#FCA5A5']
+      : ['#A7F3D0', '#6EE7B7', '#E0F2FE'];
+
+    if (key === 'snow') {
+      for (let i = 0; i < 64; i++) {
+        const big = i % 6 === 0;
+        items.push({ x: rand(0, W0), y: rand(-H0, H0), r: big ? rand(3.6, 6.2) : rand(1.5, 3.3), vy: big ? rand(0.9, 1.6) : rand(0.5, 1.15), vx: rand(-0.3, 0.3), ph: rand(0, 6.28), op: big ? rand(0.68, 0.94) : rand(0.48, 0.85), crystal: i % 9 === 0 });
+      }
+    } else if (key === 'rain' || key === 'storm') {
+      const cnt = key === 'storm' ? 96 : 70;
+      for (let i = 0; i < cnt; i++) {
+        items.push({ x: rand(-40, W0 + 60), y: rand(-H0, H0), len: rand(14, key === 'storm' ? 28 : 22), vx: key === 'storm' ? rand(-4.5, -2.8) : rand(-2.5, -1.5), vy: key === 'storm' ? rand(11, 17) : rand(8.5, 13.5), op: rand(0.3, 0.74), w: rand(1.0, 1.7) });
+      }
+      for (let i = 0; i < 14; i++) extras.push({ x: rand(14, W0 - 14), y: rand(0, H0), r: rand(2.2, 4.4), vy: rand(0.25, 0.8), ph: rand(0, 6.28), tr: rand(12, 30) });
+    } else if (key === 'cold') {
+      for (let i = 0; i < 48; i++) {
+        items.push({ x: rand(0, W0), y: rand(0, H0), r: i % 4 === 0 ? rand(4.0, 6.8) : rand(1.5, 3.2), vx: rand(-0.28, 0.28), vy: rand(0.22, 0.68), rot: rand(0, 6.28), vrot: rand(-0.02, 0.02), ph: rand(0, 6.28), op: rand(0.45, 0.9), star: i % 4 === 0 });
+      }
+      for (let i = 0; i < 5; i++) clouds.push({ x: rand(-60, W0), y: rand(H0 * 0.15, H0 * 0.85), w: rand(160, 260), h: rand(34, 58), vx: rand(0.25, 0.55), op: rand(0.08, 0.15) });
+    } else if (key === 'night') {
+      for (let i = 0; i < 64; i++) items.push({ x: rand(10, W0 - 10), y: rand(6, H0 * 0.88), r: i % 7 === 0 ? rand(2.3, 3.6) : rand(0.9, 1.9), ph: rand(0, 6.28), spd: rand(1.4, 3.2), spark: i % 7 === 0 });
+    } else if (key === 'sunny' || key === 'rainbow') {
+      for (let i = 0; i < 28; i++) items.push({ x: rand(0, W0), y: rand(0, H0), r: rand(4, 16), vx: rand(-0.2, 0.2), vy: rand(-0.26, -0.06), ph: rand(0, 6.28), op: rand(0.14, 0.34) });
+      for (let i = 0; i < 4; i++) clouds.push({ x: rand(-50, W0), y: rand(18, H0 * 0.55), w: rand(110, 180), h: rand(26, 44), vx: rand(0.22, 0.45), op: rand(0.14, 0.25) });
+    } else if (key === 'sunset' || key === 'hot') {
+      for (let i = 0; i < 36; i++) items.push({ x: rand(0, W0), y: rand(0, H0), r: key === 'hot' ? rand(6, 20) : rand(2, 8), vx: rand(-0.25, 0.25), vy: rand(-0.6, -0.18), ph: rand(0, 6.28), op: key === 'hot' ? rand(0.14, 0.3) : rand(0.24, 0.62) });
+    } else if (key === 'cloudy' || key === 'fog') {
+      for (let i = 0; i < 8; i++) clouds.push({ x: rand(-100, W0 + 40), y: rand(10, H0 * 0.85), w: rand(150, 290), h: rand(34, 62), vx: rand(0.32, 0.72) * (key === 'fog' && i % 2 === 0 ? -1 : 1), op: rand(0.17, 0.32) });
+    } else if (key === 'breeze') {
+      for (let i = 0; i < 7; i++) clouds.push({ x: rand(-W0 * 0.4, W0), y: rand(16, H0 - 16), len: rand(110, 210), amp: rand(8, 16), vx: rand(2.2, 4.0), ph: rand(0, 6.28), op: rand(0.22, 0.44) });
+      for (let i = 0; i < 24; i++) items.push({ x: rand(-20, W0), y: rand(0, H0), r: rand(3.0, 5.4), vx: rand(1.6, 3.4), vy: rand(-0.45, 0.8), rot: rand(0, 6.28), vrot: rand(-0.08, 0.08), col: petalCols[i % petalCols.length], op: rand(0.56, 0.9) });
+    }
+
+    function drawStar_(x, y, r, rot, alpha) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+      ctx.strokeStyle = `rgba(224,242,254,${alpha})`; ctx.lineWidth = 1.2;
+      for (let a = 0; a < 3; a++) { ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke(); ctx.rotate(Math.PI / 3); }
+      ctx.restore();
+    }
+
+    let t = 0;
+    const draw = () => {
+      if (_heroLoops[heroId] !== state) return;
+      state.raf = requestAnimationFrame(draw);
+      if (document.hidden) return;
+      resize();
+      const W = state.W, H = state.H;
+      if (W < 40 || H < 40) return;
+      t += 0.022;
+      ctx.clearRect(0, 0, W, H);
+
+      if (key === 'snow') {
+        items.forEach(p => {
+          p.y += p.vy; p.x += p.vx + Math.sin(t * 1.1 + p.ph) * 0.6;
+          if (p.y > H + 10) { p.y = -10; p.x = rand(0, W); }
+          if (p.x < -12) p.x = W + 12;
+          if (p.x > W + 12) p.x = -12;
+          if (p.crystal) drawStar_(p.x, p.y, p.r * 1.1, t * 0.6 + p.ph, p.op);
+          else {
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,255,255,${p.op})`;
+            ctx.shadowColor = 'rgba(186,230,253,0.9)'; ctx.shadowBlur = 5; ctx.fill();
+          }
+        });
+        ctx.shadowBlur = 0;
+      } else if (key === 'rain' || key === 'storm') {
+        ctx.lineCap = 'round';
+        items.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y > H + 16) {
+            if (Math.random() < 0.28 && splashes.length < 14) splashes.push({ x: p.x, y: H - rand(6, 22), r: 1.5, maxR: rand(8, 15), op: 0.6 });
+            p.y = -16; p.x = rand(-20, W + 70);
+          }
+          ctx.lineWidth = p.w; ctx.strokeStyle = `rgba(186,230,253,${p.op})`;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.vx * 1.5, p.y + p.len); ctx.stroke();
+        });
+        extras.forEach(d => {
+          d.y += d.vy; d.x += Math.sin(t + d.ph) * 0.14;
+          if (d.y > H + 14) { d.y = -14; d.x = rand(14, W - 14); }
+          ctx.strokeStyle = 'rgba(224,242,254,0.22)'; ctx.lineWidth = d.r * 0.55;
+          ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x, d.y - d.tr); ctx.stroke();
+          ctx.fillStyle = 'rgba(224,242,254,0.5)'; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+        });
+        for (let i = splashes.length - 1; i >= 0; i--) {
+          const s = splashes[i]; s.r += 0.55; s.op *= 0.9;
+          if (s.r >= s.maxR || s.op < 0.04) { splashes.splice(i, 1); continue; }
+          ctx.strokeStyle = `rgba(224,242,254,${s.op})`; ctx.lineWidth = 1.1;
+          ctx.beginPath(); ctx.ellipse(s.x, s.y, s.r, s.r * 0.34, 0, 0, Math.PI * 2); ctx.stroke();
+        }
+        if (key === 'storm') {
+          if (!bolt && Math.random() < 0.011) {
+            const pts = []; let bx = rand(W * 0.15, W * 0.85), by = 0; pts.push([bx, by]);
+            while (by < H * 0.85) { bx += rand(-22, 22); by += rand(16, 30); pts.push([bx, by]); }
+            bolt = { pts, life: 11 }; flashAlpha = 0.45;
+          }
+          if (flashAlpha > 0.01) { ctx.fillStyle = `rgba(224,242,254,${flashAlpha})`; ctx.fillRect(0, 0, W, H); flashAlpha *= 0.84; }
+          if (bolt) {
+            ctx.strokeStyle = `rgba(254,249,195,${Math.min(1, bolt.life / 8)})`; ctx.lineWidth = 2.4;
+            ctx.shadowColor = '#38BDF8'; ctx.shadowBlur = 12;
+            ctx.beginPath(); bolt.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1])); ctx.stroke();
+            ctx.shadowBlur = 0; bolt.life--; if (bolt.life <= 0) bolt = null;
+          }
+        }
+      } else if (key === 'cold') {
+        clouds.forEach(c => {
+          c.x += c.vx; if (c.x - c.w > W) c.x = -c.w;
+          const g = ctx.createRadialGradient(c.x, c.y, 4, c.x, c.y, c.w * 0.55);
+          g.addColorStop(0, `rgba(224,242,254,${c.op})`); g.addColorStop(1, 'rgba(224,242,254,0)');
+          ctx.fillStyle = g; ctx.fillRect(c.x - c.w, c.y - c.h, c.w * 2, c.h * 2);
+        });
+        items.forEach(p => {
+          p.y += p.vy; p.x += p.vx + Math.sin(t + p.ph) * 0.35; p.rot += p.vrot;
+          if (p.y > H + 10) { p.y = -10; p.x = rand(0, W); }
+          const tw = 0.5 + 0.5 * Math.sin(t * 2.4 + p.ph);
+          if (p.star) drawStar_(p.x, p.y, p.r, p.rot, p.op * tw);
+          else { ctx.fillStyle = `rgba(224,242,254,${p.op * tw})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+        });
+      } else if (key === 'night') {
+        const mx = W - 64, my = 38;
+        const mg = ctx.createRadialGradient(mx, my, 4, mx, my, 44);
+        mg.addColorStop(0, 'rgba(254,240,138,0.4)'); mg.addColorStop(1, 'rgba(254,240,138,0)');
+        ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 44, 0, Math.PI * 2); ctx.fill();
+        items.forEach(s => {
+          const sx = s.x % W, sy = s.y % Math.max(H, 80);
+          const tw = 0.28 + 0.72 * Math.abs(Math.sin(t * s.spd + s.ph));
+          ctx.fillStyle = `rgba(255,255,255,${tw})`; ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
+          if (s.spark) {
+            ctx.strokeStyle = `rgba(254,249,195,${tw * 0.88})`; ctx.lineWidth = 1.1; const arm = s.r * 2.3;
+            ctx.beginPath(); ctx.moveTo(sx - arm, sy); ctx.lineTo(sx + arm, sy); ctx.moveTo(sx, sy - arm); ctx.lineTo(sx, sy + arm); ctx.stroke();
+          }
+        });
+        if (!shoot && Math.random() < 0.015) shoot = { x: rand(W * 0.3, W * 0.92), y: rand(6, H * 0.4), vx: rand(-8.5, -5.5), vy: rand(3.0, 4.8), life: 22 };
+        if (shoot) {
+          const g = ctx.createLinearGradient(shoot.x, shoot.y, shoot.x - shoot.vx * 6, shoot.y - shoot.vy * 6);
+          g.addColorStop(0, 'rgba(255,255,255,0.96)'); g.addColorStop(0.4, 'rgba(186,230,253,0.6)'); g.addColorStop(1, 'rgba(186,230,253,0)');
+          ctx.strokeStyle = g; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(shoot.x, shoot.y); ctx.lineTo(shoot.x - shoot.vx * 6, shoot.y - shoot.vy * 6); ctx.stroke();
+          shoot.x += shoot.vx; shoot.y += shoot.vy; shoot.life--; if (shoot.life <= 0) shoot = null;
+        }
+      } else if (key === 'sunny' || key === 'rainbow') {
+        const sx = W - 52, sy = 34;
+        ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * 0.14);
+        for (let i = 0; i < 10; i++) {
+          ctx.rotate((Math.PI * 2) / 10);
+          const g = ctx.createLinearGradient(0, 0, 175, 0);
+          g.addColorStop(0, 'rgba(254,249,195,0.32)'); g.addColorStop(1, 'rgba(254,249,195,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(175, -13); ctx.lineTo(175, 13); ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+        if (key === 'rainbow') {
+          const cols = ['rgba(248,113,113,0.4)','rgba(251,146,60,0.38)','rgba(250,204,21,0.38)','rgba(52,211,153,0.36)','rgba(56,189,248,0.36)','rgba(167,139,250,0.36)'];
+          const cx = W * 0.52, cy = H * 1.15;
+          cols.forEach((col, i) => { ctx.strokeStyle = col; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(cx, cy, Math.min(W * 0.48, 220) - i * 7, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke(); });
+        }
+        clouds.forEach(c => { c.x += c.vx; if (c.x - c.w > W) c.x = -c.w; ctx.fillStyle = `rgba(255,255,255,${c.op})`; ctx.beginPath(); ctx.ellipse(c.x, c.y, c.w * 0.45, c.h * 0.45, 0, 0, Math.PI * 2); ctx.fill(); });
+        items.forEach(p => { p.y += p.vy; p.x += p.vx + Math.sin(t + p.ph) * 0.25; if (p.y < -18) { p.y = H + 14; p.x = rand(0, W); } ctx.fillStyle = `rgba(254,249,195,${p.op * (0.6 + 0.4 * Math.sin(t * 2 + p.ph))})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); });
+      } else if (key === 'sunset' || key === 'hot') {
+        const sx = W * 0.8, sy = key === 'hot' ? 36 : H * 0.78;
+        const sg = ctx.createRadialGradient(sx, sy, 6, sx, sy, 90);
+        sg.addColorStop(0, 'rgba(254,240,138,0.68)'); sg.addColorStop(1, 'rgba(251,146,60,0)');
+        ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, 90, 0, Math.PI * 2); ctx.fill();
+        items.forEach(p => { p.y += p.vy; p.x += p.vx + Math.sin(t * 1.4 + p.ph) * 0.4; if (p.y < -20) { p.y = H + 18; p.x = rand(0, W); } const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); g.addColorStop(0, `rgba(254,240,138,${p.op})`); g.addColorStop(1, 'rgba(251,146,60,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); });
+      } else if (key === 'cloudy' || key === 'fog') {
+        clouds.forEach(c => { c.x += c.vx; if (c.vx > 0 && c.x - c.w > W) c.x = -c.w; if (c.vx < 0 && c.x + c.w < 0) c.x = W + c.w; const g = ctx.createRadialGradient(c.x, c.y, 8, c.x, c.y, c.w * 0.6); g.addColorStop(0, `rgba(241,245,249,${c.op})`); g.addColorStop(1, 'rgba(226,232,240,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(c.x, c.y, c.w * 0.6, c.h * 0.56, 0, 0, Math.PI * 2); ctx.fill(); });
+      } else if (key === 'breeze') {
+        ctx.lineCap = 'round';
+        clouds.forEach(r => { r.x += r.vx; if (r.x - r.len > W) r.x = -r.len; ctx.strokeStyle = `rgba(224,242,254,${r.op})`; ctx.lineWidth = 2; ctx.beginPath(); for (let s = 0; s <= 12; s++) { const px = r.x + (s / 12) * r.len; const py = r.y + Math.sin(t * 2.2 + r.ph + s * 0.5) * r.amp; if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); } ctx.stroke(); });
+        items.forEach(p => { p.x += p.vx; p.y += p.vy + Math.sin(t * 2 + p.rot) * 0.5; p.rot += p.vrot; if (p.x > W + 14) { p.x = -14; p.y = rand(0, H); } ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.col; ctx.globalAlpha = p.op; ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); });
+      }
+    };
+    state.raf = requestAnimationFrame(draw);
+  }
+
+  function stopAdmAmb15_() {
+    if (_ambRaf15) { cancelAnimationFrame(_ambRaf15); _ambRaf15 = null; }
+    const cv = document.getElementById('ambient-wx-canvas');
+    if (cv) { const ctx = cv.getContext('2d'); if (ctx) ctx.clearRect(0, 0, cv.width, cv.height); }
+  }
+
+  function startAdmAmb15_(mode) {
+    stopAdmAmb15_();
+    if (!mode) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let cv = document.getElementById('ambient-wx-canvas');
+    if (!cv) {
+      cv = document.createElement('canvas');
+      cv.id = 'ambient-wx-canvas';
+      cv.className = 'amb-wx-canvas';
+      cv.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(cv);
+    }
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+
+    let W = window.innerWidth || 1280, H = window.innerHeight || 800;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth || 1280; H = window.innerHeight || 800;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    if (!_resizeBound15) {
+      _resizeBound15 = true;
+      window.addEventListener('resize', () => {
+        if (_ambMode15) resize();
+        Object.keys(_heroLoops).forEach(id => { if (_heroLoops[id] && _heroLoops[id].resize) _heroLoops[id].resize(); });
+      }, { passive: true });
+    }
+
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const isMob = W <= 768;
+    const pts = [];
+    const cnt = mode === 'snow' ? (isMob ? 36 : 56) : (mode === 'rain' || mode === 'storm') ? (isMob ? 44 : 66) : mode === 'cold' ? (isMob ? 26 : 40) : (isMob ? 18 : 28);
+    for (let i = 0; i < cnt; i++) {
+      pts.push({
+        x: rand(0, W), y: rand(-H, H),
+        r: mode === 'snow' ? rand(2.2, 5.0) : mode === 'hot' ? rand(8, 20) : rand(1.6, 3.6),
+        len: rand(14, 26),
+        vx: (mode === 'rain' || mode === 'storm') ? rand(-2.8, -1.5) : mode === 'breeze' ? rand(1.8, 3.4) : rand(-0.3, 0.3),
+        vy: (mode === 'rain' || mode === 'storm') ? rand(10, 15) : mode === 'snow' ? rand(0.7, 1.45) : (mode === 'hot' || mode === 'sunny' || mode === 'sunset') ? rand(-0.4, -0.14) : rand(0.2, 0.6),
+        ph: rand(0, 6.28),
+        op: mode === 'snow' ? rand(0.5, 0.88) : (mode === 'rain' || mode === 'storm') ? rand(0.22, 0.46) : rand(0.22, 0.62)
+      });
+    }
+
+    let t = 0;
+    const draw = () => {
+      if (_ambMode15 !== mode) { _ambRaf15 = null; return; }
+      _ambRaf15 = requestAnimationFrame(draw);
+      if (document.hidden) return;
+      const sp = document.getElementById('app-splash');
+      if (sp && sp.style.display !== 'none' && !sp.classList.contains('hide')) { ctx.clearRect(0, 0, W, H); return; }
+      t += 0.02;
+      ctx.clearRect(0, 0, W, H);
+      const isDark = document.body.classList.contains('dark-mode');
+      if (mode === 'snow') {
+        pts.forEach(p => {
+          p.y += p.vy; p.x += p.vx + Math.sin(t + p.ph) * 0.5;
+          if (p.y > H + 10) { p.y = -10; p.x = rand(0, W); }
+          if (p.x < -12) p.x = W + 12; if (p.x > W + 12) p.x = -12;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${p.op})`;
+          ctx.shadowColor = isDark ? 'rgba(186,230,253,0.85)' : 'rgba(14,165,233,0.55)'; ctx.shadowBlur = 4; ctx.fill();
+        });
+        ctx.shadowBlur = 0;
+      } else if (mode === 'rain' || mode === 'storm') {
+        ctx.lineCap = 'round'; ctx.lineWidth = 1.3;
+        pts.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y > H + 20) { p.y = -20; p.x = rand(-20, W + 60); }
+          ctx.strokeStyle = isDark ? `rgba(125,211,252,${p.op})` : `rgba(2,132,199,${p.op})`;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.vx * 1.4, p.y + p.len); ctx.stroke();
+        });
+      } else if (mode === 'cold') {
+        pts.forEach(p => {
+          p.y += p.vy; p.x += p.vx + Math.sin(t + p.ph) * 0.28;
+          if (p.y > H + 10) { p.y = -10; p.x = rand(0, W); }
+          const tw = 0.45 + 0.55 * Math.sin(t * 2.4 + p.ph);
+          ctx.strokeStyle = isDark ? `rgba(186,230,253,${p.op * tw})` : `rgba(2,132,199,${p.op * tw * 0.78})`; ctx.lineWidth = 1.25;
+          ctx.beginPath(); ctx.moveTo(p.x - p.r, p.y); ctx.lineTo(p.x + p.r, p.y); ctx.moveTo(p.x, p.y - p.r); ctx.lineTo(p.x, p.y + p.r); ctx.stroke();
+        });
+      } else if (mode === 'night') {
+        pts.forEach(p => {
+          const tw = 0.22 + 0.78 * Math.abs(Math.sin(t * 1.8 + p.ph));
+          ctx.fillStyle = isDark ? `rgba(254,249,195,${p.op * tw})` : `rgba(56,189,248,${p.op * tw * 0.55})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.72, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (mode === 'breeze') {
+        pts.forEach(p => {
+          p.x += p.vx; p.y += p.vy + Math.sin(t * 2 + p.ph) * 0.4;
+          if (p.x > W + 14) { p.x = -14; p.y = rand(0, H); }
+          ctx.fillStyle = isDark ? `rgba(167,243,208,${p.op * 0.7})` : `rgba(16,185,129,${p.op * 0.5})`;
+          ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 1.35, p.r * 0.6, t + p.ph, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (mode === 'hot' || mode === 'sunny' || mode === 'sunset' || mode === 'rainbow') {
+        const rgb = mode === 'sunset' ? '251,113,133' : mode === 'rainbow' ? '56,189,248' : '251,146,60';
+        pts.forEach(p => {
+          p.y += p.vy; p.x += p.vx + Math.sin(t + p.ph) * 0.28;
+          if (p.y < -25) { p.y = H + 20; p.x = rand(0, W); }
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 1.3);
+          g.addColorStop(0, `rgba(${rgb},${p.op * 0.3})`); g.addColorStop(1, `rgba(${rgb},0)`);
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 1.3, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+    };
+    _ambRaf15 = requestAnimationFrame(draw);
+  }
+
+  const ADM_CAP_SEL = '#ov-aurora, #ld-aurora, #gate-aurora, .ov-spot-card, .kpi-card, .gate-card, #ov-dept-att-card, #ov-ot-risk-card';
+  function syncAdmCaps15_(mode) {
+    if (!mode) return;
+    document.querySelectorAll(ADM_CAP_SEL).forEach(el => {
+      if (!el || el.querySelector(':scope > .wx-cap')) return;
+      el.classList.add('wx-cap-host');
+      const sp = document.createElement('span');
+      sp.className = 'wx-cap';
+      sp.setAttribute('aria-hidden', 'true');
+      el.insertBefore(sp, el.firstChild);
+    });
+  }
+
+  window.syncAdminHeroWeatherV150_ = function() {
+    const enabled = (typeof window.isWeatherFxEnabled_ === 'function') ? window.isWeatherFxEnabled_() : true;
+    const info = resolveAdmLiveWx_();
+    HERO_IDS.forEach(hid => {
+      const hero = document.getElementById(hid);
+      if (!hero) return;
+      renderAdmHeroWxPill_(hid, info);
+      VALID_WX.forEach(k => hero.classList.remove('hero-wx-' + k));
+      if (enabled && info.key) {
+        hero.classList.add('hero-wx-on', 'hero-wx-' + info.key);
+        if (!_heroLoops[hid] || _heroLoops[hid].key !== info.key) startAdmHeroLoop_(hid, info.key);
+        else if (_heroLoops[hid].resize) _heroLoops[hid].resize();
+      } else {
+        hero.classList.remove('hero-wx-on');
+        stopAdmHeroLoop_(hid);
+      }
+    });
+
+    VALID_WX.forEach(k => document.body.classList.remove('amb-wx-' + k));
+    const ambMode = enabled ? info.key : '';
+    if (ambMode) document.body.classList.add('amb-wx-' + ambMode);
+    if (ambMode !== _ambMode15 || (ambMode && !_ambRaf15)) {
+      _ambMode15 = ambMode;
+      if (ambMode) startAdmAmb15_(ambMode);
+      else stopAdmAmb15_();
+    }
+    if (ambMode) syncAdmCaps15_(ambMode);
+  };
+
+  // Delegate v10.9 ambient sync cleanly to v10.15.0 engine
+  window.syncAmbientWeatherFx_ = function() {
+    window.syncAdminHeroWeatherV150_();
+  };
+
+  const _origAdmSplashWx15 = window.renderAdmSplashWeatherHero_;
+  if (typeof _origAdmSplashWx15 === 'function') {
+    window.renderAdmSplashWeatherHero_ = function() {
+      const r = _origAdmSplashWx15.apply(this, arguments);
+      window.syncAdminHeroWeatherV150_();
+      return r;
+    };
+  }
+  const _origApplyMood15 = window.applyAuroraMood;
+  if (typeof _origApplyMood15 === 'function') {
+    window.applyAuroraMood = function() {
+      const r = _origApplyMood15.apply(this, arguments);
+      setTimeout(window.syncAdminHeroWeatherV150_, 40);
+      return r;
+    };
+  }
+
+  window.syncAdminHeroWeatherV150_();
+  setTimeout(window.syncAdminHeroWeatherV150_, 700);
+  setTimeout(window.syncAdminHeroWeatherV150_, 2000);
+
+  /* ==================== PART 2: ADMIN MONTHLY PAYSLIP EXCEL UPLOADER & HISTORY MANAGER ==================== */
+  const LS_PS_CACHE = 'taerim_hr_payslips_cache_v1';
+  let _upSubTab = 'WORK';
+  let _parsedPsDraft = null;
+  let _psViewYm = '';
+  let _psViewEmpList = [];
+
+  function getAdmPayslipsByYm_() {
+    const srv = (app && app.data && app.data.payslipsByYm) ? app.data.payslipsByYm : {};
+    const cfg = (app && app.data && app.data.config && app.data.config.payslipsByYm) ? app.data.config.payslipsByYm : {};
+    let loc = {};
+    try { loc = JSON.parse(localStorage.getItem(LS_PS_CACHE) || '{}') || {}; } catch (e) {}
+    return Object.assign({}, loc, cfg, srv);
+  }
+
+  function saveLocalPayslipsMirror_(byYm) {
+    try { localStorage.setItem(LS_PS_CACHE, JSON.stringify(byYm || {})); } catch (e) {}
+  }
+
+  function fmtYmKo_(ym) {
+    const m = String(ym || '').match(/^(\d{4})-(\d{2})$/);
+    return m ? `${m[1]}년 ${Number(m[2])}월` : ym;
+  }
+  function fmtWon_(v) { return Number(v || 0).toLocaleString('ko-KR') + '원'; }
+
+  function initPsUploadDefaults_() {
+    const ymEl = document.getElementById('ps-up-ym');
+    const pdEl = document.getElementById('ps-up-paydate');
+    if (ymEl && !ymEl.value) {
+      const now = new Date();
+      // Default to previous month if early in month (1~18), else current month
+      let y = now.getFullYear(), m = now.getMonth() + 1;
+      if (now.getDate() <= 18) { m -= 1; if (m === 0) { m = 12; y -= 1; } }
+      ymEl.value = `${y}-${String(m).padStart(2, '0')}`;
+    }
+    if (ymEl && pdEl && !pdEl.value) {
+      const [y, m] = ymEl.value.split('-').map(Number);
+      let py = y, pm = m + 1;
+      if (pm > 12) { pm = 1; py += 1; }
+      pdEl.value = `${py}-${String(pm).padStart(2, '0')}-15`;
+    }
+  }
+
+  window.onPsUpYmChange_ = function() {
+    const ymEl = document.getElementById('ps-up-ym');
+    const pdEl = document.getElementById('ps-up-paydate');
+    if (!ymEl || !pdEl || !ymEl.value) return;
+    const [y, m] = ymEl.value.split('-').map(Number);
+    let py = y, pm = m + 1;
+    if (pm > 12) { pm = 1; py += 1; }
+    pdEl.value = `${py}-${String(pm).padStart(2, '0')}-15`;
+  };
+
+  window.switchUploadSubTab_ = function(tab) {
+    _upSubTab = tab === 'PAYSLIP' ? 'PAYSLIP' : 'WORK';
+    document.getElementById('up-tab-work')?.classList.toggle('active', _upSubTab === 'WORK');
+    document.getElementById('up-tab-payslip')?.classList.toggle('active', _upSubTab === 'PAYSLIP');
+    const pw = document.getElementById('up-pane-work');
+    const pp = document.getElementById('up-pane-payslip');
+    if (pw) pw.style.display = _upSubTab === 'WORK' ? '' : 'none';
+    if (pp) pp.style.display = _upSubTab === 'PAYSLIP' ? '' : 'none';
+    if (_upSubTab === 'PAYSLIP') {
+      initPsUploadDefaults_();
+      renderAdmPayslipMonths_();
+    }
+    if (window.lucide) lucide.createIcons();
+  };
+
+  window.downloadPayslipTemplateXlsx_ = function() {
+    if (typeof XLSX === 'undefined') { showToast('엑셀 라이브러리를 불러오는 중입니다.'); return; }
+    const header = [
+      '부서', '사번', '성명',
+      '기본급', '연장수당', '야간수당', '휴일수당', '식대', '기타수당', '지급합계',
+      '국민연금', '건강보험', '장기요양', '고용보험', '소득세', '지방소득세', '기타공제', '공제합계',
+      '실수령액'
+    ];
+    const activeEmps = (app.data.employees || []).filter(e => String(e[8] || '재직').trim() !== '퇴사');
+    const rows = [header];
+    if (activeEmps.length) {
+      activeEmps.slice(0, 200).forEach(e => {
+        rows.push([e[2] || '', e[0] || '', e[1] || '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+      });
+    } else {
+      rows.push(['냉동반', '1001', '홍길동', 2150000, 485000, 120000, 0, 200000, 0, 2955000, 124200, 97800, 12660, 24800, 42300, 4230, 0, 305990, 2649010]);
+    }
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols'] = header.map((h, i) => ({ wch: i < 3 ? 12 : 11 }));
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, '급여대장');
+    const ym = document.getElementById('ps-up-ym')?.value || '2027-01';
+    XLSX.writeFile(wb, `태림에프웰_급여명세서_양식_${ym}.xlsx`);
+    showToast('📥 재직 직원 명단이 포함된 표준 급여 양식(.xlsx)을 내려받았습니다.');
+  };
+
+  function cleanNum_(v) {
+    if (typeof v === 'number' && !isNaN(v)) return Math.round(v);
+    const s = String(v || '').replace(/[,\s원₩]/g, '');
+    if (!s || s === '-' || s === '—') return 0;
+    const n = Number(s);
+    return isNaN(n) ? 0 : Math.round(n);
+  }
+
+  function classifyCol_(name) {
+    const t = String(name || '').replace(/\s+/g, '');
+    if (!t) return 'IGNORE';
+    if (/^(성명|이름|사원명|직원명|근로자명)$/.test(t) || t.includes('성명')) return 'NAME';
+    if (/^(부서|소속|부서명|반|팀|공정|부서\/반)$/.test(t) || t.includes('부서')) return 'DEPT';
+    if (/^(사번|사원번호|코드|직원번호)$/.test(t) || t.includes('사번')) return 'CODE';
+    if (/^(실수령|실지급|차인지급|실급여|지급액계|수령액)/.test(t) || t.includes('실수령') || t.includes('차인지급')) return 'NET';
+    if (/^(지급합계|지급계|총지급|급여합계|급여계|지급총액)/.test(t) || (t.includes('지급') && t.includes('계'))) return 'TOT_PAY';
+    if (/^(공제합계|공제계|총공제|공제총액)/.test(t) || (t.includes('공제') && t.includes('계'))) return 'TOT_DED';
+    if (/^(순번|번호|NO|No|no|입사|퇴사|직급|직위|직책|계좌|은행|주민|생년|비고|메모|근무일|근로시간|시급|연봉|재직|상태|구분)$/.test(t)) return 'IGNORE';
+    if (/(연금|건강|요양|고용|산재|소득세|갑근세|지방세|주민세|공제|기숙사|가불|상조|노조|학자금|정산|환수|식비공제|식대공제|세액|보험)/.test(t)) return 'DED';
+    if (/(기본급|본봉|연장|야간|휴일|특근|주휴|식대|식비|수당|상여|보너스|성과|교통|차량|연차|월차|급여|임금|지급|만근|근속|직책|자격|위험|가족|육아)/.test(t)) return 'PAY';
+    return 'UNKNOWN';
+  }
+
+  window.handlePayslipExcelUpload_ = function(ev) {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    ev.target.value = '';
+    if (typeof XLSX === 'undefined') { showToast('엑셀 파서가 로드되지 않았습니다.'); return; }
+
+    // Try auto-detecting YYYY-MM from filename (e.g. 2026-12, 2026.12, 2026년12월, 2612)
+    const fn = file.name || '';
+    const fnM = fn.match(/(20\d{2})[.\-년_\s]?(\d{1,2})/);
+    if (fnM) {
+      const autoYm = `${fnM[1]}-${String(Number(fnM[2])).padStart(2, '0')}`;
+      const ymEl = document.getElementById('ps-up-ym');
+      if (ymEl) { ymEl.value = autoYm; window.onPsUpYmChange_(); }
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+        // Pick best sheet
+        const sNames = wb.SheetNames || [];
+        let bestSheet = null, bestHdrIdx = -1, bestMatrix = null, bestScore = -1;
+        for (const sn of sNames) {
+          const ws = wb.Sheets[sn];
+          const mat = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+          for (let r = 0; r < Math.min(mat.length, 15); r++) {
+            const row = (mat[r] || []).map(v => String(v || '').trim());
+            const hasName = row.some(c => classifyCol_(c) === 'NAME');
+            const payCnt = row.filter(c => classifyCol_(c) === 'PAY').length;
+            const dedCnt = row.filter(c => classifyCol_(c) === 'DED').length;
+            let score = (hasName ? 10 : 0) + payCnt * 2 + dedCnt * 2 + (/급여|명세|임금/.test(sn) ? 5 : 0);
+            if (hasName && (payCnt + dedCnt) >= 2 && score > bestScore) {
+              bestScore = score; bestSheet = sn; bestHdrIdx = r; bestMatrix = mat;
+            }
+          }
+        }
+        if (!bestMatrix || bestHdrIdx < 0) {
+          showToast('엑셀에서 [성명] 및 지급·공제 항목 헤더를 찾지 못했습니다. 표준 양식을 참고해 주세요.');
+          return;
+        }
+
+        // Handle 2-row merged headers: if row above has group headers like '지급내역'/'공제내역'
+        const hdrRow = (bestMatrix[bestHdrIdx] || []).map(v => String(v || '').replace(/\r?\n/g, ' ').trim());
+        const grpRow = bestHdrIdx > 0 ? (bestMatrix[bestHdrIdx - 1] || []).map(v => String(v || '').trim()) : [];
+        let lastGrp = '';
+        const colMeta = hdrRow.map((h, ci) => {
+          if (grpRow[ci]) lastGrp = grpRow[ci];
+          let kind = classifyCol_(h);
+          if (kind === 'UNKNOWN' && h) {
+            if (/공제/.test(lastGrp)) kind = 'DED';
+            else if (/지급/.test(lastGrp)) kind = 'PAY';
+          }
+          return { ci, name: h, kind };
+        });
+
+        const nameCol = colMeta.find(c => c.kind === 'NAME');
+        const deptCol = colMeta.find(c => c.kind === 'DEPT');
+        const codeCol = colMeta.find(c => c.kind === 'CODE');
+        const totPayCol = colMeta.find(c => c.kind === 'TOT_PAY');
+        const totDedCol = colMeta.find(c => c.kind === 'TOT_DED');
+        const netCol = colMeta.find(c => c.kind === 'NET');
+        const payColsMeta = colMeta.filter(c => c.kind === 'PAY');
+        const dedColsMeta = colMeta.filter(c => c.kind === 'DED');
+
+        const empList = app.data.employees || [];
+        const empByName = {};
+        const empByCode = {};
+        empList.forEach(em => {
+          empByName[String(em[1] || '').trim()] = em;
+          if (em[0]) empByCode[String(em[0]).trim()] = em;
+        });
+
+        const rowsObj = {};
+        const unmatched = [];
+        let sumPay = 0, sumDed = 0, sumNet = 0;
+
+        for (let r = bestHdrIdx + 1; r < bestMatrix.length; r++) {
+          const arr = bestMatrix[r] || [];
+          let nm = String(arr[nameCol.ci] || '').trim();
+          if (!nm) continue;
+          if (/^(합계|총계|소계|계|평균|인원|합 계|총 계|소 계)$/.test(nm) || /^\d+명?$/.test(nm)) continue;
+          const code = codeCol ? String(arr[codeCol.ci] || '').trim() : '';
+          let dept = deptCol ? String(arr[deptCol.ci] || '').trim() : '';
+
+          // Match against roster (by exact name or code)
+          let matchedEmp = empByName[nm] || (code ? empByCode[code] : null);
+          if (matchedEmp) {
+            nm = String(matchedEmp[1]).trim();
+            if (!dept) dept = String(matchedEmp[2] || '').trim();
+          } else {
+            unmatched.push(nm);
+          }
+
+          const pArr = payColsMeta.map(c => cleanNum_(arr[c.ci]));
+          const kArr = dedColsMeta.map(c => cleanNum_(arr[c.ci]));
+          const calcTp = pArr.reduce((a, b) => a + b, 0);
+          const calcTd = kArr.reduce((a, b) => a + b, 0);
+          const tp = totPayCol ? (cleanNum_(arr[totPayCol.ci]) || calcTp) : calcTp;
+          const td = totDedCol ? (cleanNum_(arr[totDedCol.ci]) || calcTd) : calcTd;
+          const np = netCol ? (cleanNum_(arr[netCol.ci]) || (tp - td)) : (tp - td);
+          if (tp === 0 && td === 0 && np === 0) continue;
+
+          rowsObj[nm] = { d: dept, c: code || (matchedEmp ? String(matchedEmp[0] || '') : ''), p: pArr, k: kArr, tp, td, np };
+          sumPay += tp; sumDed += td; sumNet += np;
+        }
+
+        const empNames = Object.keys(rowsObj);
+        if (!empNames.length) {
+          showToast('급여 금액이 입력된 직원 행이 없습니다. 파일 내용을 확인해 주세요.');
+          return;
+        }
+
+        const ym = document.getElementById('ps-up-ym')?.value || '2027-01';
+        const pd = document.getElementById('ps-up-paydate')?.value || (ym + '-15');
+        _parsedPsDraft = {
+          ym, pd,
+          sheetName: bestSheet,
+          fileName: fn,
+          payCols: payColsMeta.map(c => c.name),
+          dedCols: dedColsMeta.map(c => c.name),
+          rows: rowsObj,
+          unmatched,
+          sumPay, sumDed, sumNet
+        };
+        renderPsDraftPreview_();
+      } catch (err) {
+        console.error(err);
+        showToast('엑셀 읽기 오류: ' + (err.message || err));
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  };
+
+  function renderPsDraftPreview_() {
+    const box = document.getElementById('ps-up-preview-wrap');
+    if (!box || !_parsedPsDraft) return;
+    const d = _parsedPsDraft;
+    const names = Object.keys(d.rows);
+    const matchCnt = names.length - d.unmatched.length;
+    box.style.display = 'block';
+    box.innerHTML = `
+      <div style="border:2px solid #60A5FA; border-radius:16px; padding:15px 16px; background:var(--surface);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <div>
+            <div style="font-size:15px; font-weight:900; color:var(--primary-dark);">✅ 엑셀 분석 완료 · ${esc(fmtYmKo_(d.ym))} 급여명세서 (${names.length}명)</div>
+            <div style="font-size:12px; color:var(--ink-2); margin-top:2px;">시트: <b>${esc(d.sheetName)}</b> · 지급일: <b>${esc(d.pd)}</b> · 직원명단 매칭: <b style="color:var(--green);">${matchCnt}/${names.length}명</b></div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm tap" onclick="cancelPsDraft_()">취소</button>
+            <button type="button" class="btn btn-primary btn-sm tap tap-light" id="btn-save-ps-draft" onclick="confirmSavePayslipDraft_()">
+              <i data-lucide="cloud-upload"></i><span>구글 시트에 저장 · 직원 공개</span>
+            </button>
+          </div>
+        </div>
+
+        ${d.unmatched.length ? `<div style="padding:8px 11px; border-radius:10px; background:var(--amber-soft); color:var(--amber); font-size:12px; font-weight:700; margin-bottom:10px;">⚠️ 직원명단과 이름이 다른 인원 (${d.unmatched.length}명): ${esc(d.unmatched.slice(0, 10).join(', '))}${d.unmatched.length > 10 ? ' 외' : ''} — 직원명단 이름과 같아야 본인이 열람할 수 있습니다.</div>` : ''}
+
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px;">
+          <div style="padding:10px; border-radius:11px; background:var(--surface-sub); border:1px solid var(--line); text-align:center;">
+            <div style="font-size:11px; color:var(--ink-3); font-weight:700;">총 지급액</div>
+            <div style="font-size:15px; font-weight:900; color:var(--primary); margin-top:2px;">${fmtWon_(d.sumPay)}</div>
+          </div>
+          <div style="padding:10px; border-radius:11px; background:var(--surface-sub); border:1px solid var(--line); text-align:center;">
+            <div style="font-size:11px; color:var(--ink-3); font-weight:700;">총 공제액</div>
+            <div style="font-size:15px; font-weight:900; color:var(--red); margin-top:2px;">${fmtWon_(d.sumDed)}</div>
+          </div>
+          <div style="padding:10px; border-radius:11px; background:var(--surface-sub); border:1px solid var(--line); text-align:center;">
+            <div style="font-size:11px; color:var(--ink-3); font-weight:700;">총 실수령액</div>
+            <div style="font-size:15px; font-weight:900; color:var(--green); margin-top:2px;">${fmtWon_(d.sumNet)}</div>
+          </div>
+        </div>
+
+        <div style="font-size:11.5px; color:var(--ink-2); margin-bottom:8px; line-height:1.5;">
+          <b>인식된 지급항목(${d.payCols.length}):</b> ${esc(d.payCols.join(', ') || '없음')}<br>
+          <b>인식된 공제항목(${d.dedCols.length}):</b> ${esc(d.dedCols.join(', ') || '없음')}
+        </div>
+
+        <div class="tbl-wrap" style="max-height:240px; overflow-y:auto;">
+          <table>
+            <thead><tr><th>부서</th><th>성명</th><th>지급합계</th><th>공제합계</th><th>실수령액</th></tr></thead>
+            <tbody>
+              ${names.slice(0, 50).map(nm => {
+                const r = d.rows[nm];
+                return `<tr><td>${esc(r.d || '-')}</td><td><b>${esc(nm)}</b></td><td style="text-align:right;">${fmtWon_(r.tp)}</td><td style="text-align:right; color:var(--red);">${fmtWon_(r.td)}</td><td style="text-align:right; font-weight:900; color:var(--primary);">${fmtWon_(r.np)}</td></tr>`;
+              }).join('')}
+              ${names.length > 50 ? `<tr><td colspan="5" style="color:var(--ink-3);">... 외 ${names.length - 50}명 포함 (전체 ${names.length}명 저장됨)</td></tr>` : ''}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    if (window.lucide) lucide.createIcons();
+  }
+
+  window.cancelPsDraft_ = function() {
+    _parsedPsDraft = null;
+    const box = document.getElementById('ps-up-preview-wrap');
+    if (box) { box.style.display = 'none'; box.innerHTML = ''; }
+  };
+
+  window.confirmSavePayslipDraft_ = async function() {
+    if (!_parsedPsDraft) return;
+    const ym = document.getElementById('ps-up-ym')?.value || _parsedPsDraft.ym;
+    const pd = document.getElementById('ps-up-paydate')?.value || _parsedPsDraft.pd;
+    const nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
+    const pkg = {
+      v: 2,
+      pd,
+      up: nowStr,
+      payCols: _parsedPsDraft.payCols,
+      dedCols: _parsedPsDraft.dedCols,
+      rows: _parsedPsDraft.rows
+    };
+
+    const jsonStr = JSON.stringify(pkg);
+    const CHUNK = 40000;
+    const cfgPatch = {};
+    if (jsonStr.length <= CHUNK) {
+      cfgPatch['payslip_' + ym] = jsonStr;
+      cfgPatch['payslip_' + ym + '__p2'] = '';
+      cfgPatch['payslip_' + ym + '__p3'] = '';
+    } else {
+      const nParts = Math.ceil(jsonStr.length / CHUNK);
+      for (let i = 0; i < nParts; i++) {
+        const k = i === 0 ? ('payslip_' + ym) : (`payslip_${ym}__p${i + 1}`);
+        cfgPatch[k] = jsonStr.slice(i * CHUNK, (i + 1) * CHUNK);
+      }
+    }
+
+    const byYm = getAdmPayslipsByYm_();
+    byYm[ym] = pkg;
+    if (!app.data.payslipsByYm) app.data.payslipsByYm = {};
+    app.data.payslipsByYm[ym] = pkg;
+    if (app.data.config) app.data.config.payslipsByYm = byYm;
+    saveLocalPayslipsMirror_(byYm);
+
+    const btn = document.getElementById('btn-save-ps-draft');
+    if (btn) btn.classList.add('busy');
+    try {
+      await postToServer({ action: 'SAVE_CONFIG', config: cfgPatch });
+      const cnt = Object.keys(pkg.rows).length;
+      window.cancelPsDraft_();
+      renderAdmPayslipMonths_();
+      if (typeof showSuccessBurst_ === 'function') {
+        showSuccessBurst_(`${fmtYmKo_(ym)} 급여명세서 공개 완료!`, `${cnt}명분 구글 시트 저장 · 직원 포털 즉시 반영`);
+      } else {
+        showToast(`✅ ${fmtYmKo_(ym)} 급여명세서 (${cnt}명) 저장 완료!`);
+      }
+    } catch (e) {
+      showToast('저장 오류: ' + (e.message || e));
+    } finally {
+      if (btn) btn.classList.remove('busy');
+    }
+  };
+
+  function renderAdmPayslipMonths_() {
+    const byYm = getAdmPayslipsByYm_();
+    const yms = Object.keys(byYm).sort().reverse();
+    const pill = document.getElementById('up-ps-cnt-pill');
+    if (pill) pill.textContent = String(yms.length);
+    const badge = document.getElementById('ps-saved-cnt-badge');
+    if (badge) badge.textContent = `보관 ${yms.length}개월`;
+    const box = document.getElementById('ps-adm-months-list');
+    if (!box) return;
+    if (!yms.length) {
+      box.innerHTML = `<div style="text-align:center; padding:26px 14px; color:var(--ink-3); font-size:13px; font-weight:700;">아직 업로드된 급여명세서가 없습니다.<br>위에서 월별 급여 엑셀을 첨부하면 직원 포털에 월별·이전 급여 이력이 자동 표시됩니다.</div>`;
+      return;
+    }
+    box.innerHTML = yms.map((ym, i) => {
+      const pkg = byYm[ym] || {};
+      const rows = pkg.rows || {};
+      const names = Object.keys(rows);
+      const totNet = names.reduce((s, nm) => s + Number(rows[nm]?.np || 0), 0);
+      return `
+        <div class="ps-month-row">
+          <div>
+            <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+              <span style="font-size:15px; font-weight:900; color:var(--ink);">💰 ${esc(fmtYmKo_(ym))} 급여명세서</span>
+              ${i === 0 ? '<span class="badge b-blue">최신</span>' : '<span class="badge b-gray">이전 급여</span>'}
+              <span class="badge b-green">${names.length}명</span>
+            </div>
+            <div style="font-size:12px; color:var(--ink-2); margin-top:3px;">
+              지급일: <b>${esc(pkg.pd || (ym + '-15'))}</b> · 총 실수령액: <b>${fmtWon_(totNet)}</b>${pkg.up ? ` · 업로드: ${esc(pkg.up)}` : ''}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft btn-xs tap" onclick="openAdmPsMonthView_('${ym}')">👤 직원별 조회</button>
+            <button type="button" class="btn btn-danger-soft btn-xs tap" onclick="deleteAdmPayslipMonth_('${ym}')">삭제</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  window.openAdmPsMonthView_ = function(ym) {
+    const byYm = getAdmPayslipsByYm_();
+    const pkg = byYm[ym];
+    if (!pkg || !pkg.rows) return;
+    _psViewYm = ym;
+    _psViewEmpList = Object.keys(pkg.rows).sort((a, b) => a.localeCompare(b, 'ko'));
+    const tEl = document.getElementById('adm-psv-title');
+    if (tEl) tEl.textContent = `💰 ${fmtYmKo_(ym)} 급여명세서 (${_psViewEmpList.length}명)`;
+    const sEl = document.getElementById('adm-psv-search');
+    if (sEl) sEl.value = '';
+    window.filterAdmPsEmpSel_('');
+    openModal('modal-adm-ps-view');
+  };
+
+  window.filterAdmPsEmpSel_ = function(q) {
+    const sel = document.getElementById('adm-psv-emp');
+    if (!sel) return;
+    const kw = String(q || '').trim().toLowerCase();
+    const pkg = getAdmPayslipsByYm_()[_psViewYm] || { rows: {} };
+    const filtered = _psViewEmpList.filter(nm => !kw || nm.toLowerCase().includes(kw) || String(pkg.rows[nm]?.d || '').toLowerCase().includes(kw));
+    sel.innerHTML = filtered.map(nm => `<option value="${esc(nm)}">${esc(nm)} (${esc(pkg.rows[nm]?.d || '-')})</option>`).join('');
+    window.renderAdmPsSingleView_();
+  };
+
+  window.renderAdmPsSingleView_ = function() {
+    const body = document.getElementById('adm-psv-body');
+    const nm = document.getElementById('adm-psv-emp')?.value || '';
+    const pkg = getAdmPayslipsByYm_()[_psViewYm];
+    if (!body || !pkg || !nm || !pkg.rows[nm]) {
+      if (body) body.innerHTML = '<div style="text-align:center; padding:24px; color:var(--ink-3);">조회할 직원을 선택해 주세요.</div>';
+      return;
+    }
+    const r = pkg.rows[nm];
+    const payCols = pkg.payCols || [];
+    const dedCols = pkg.dedCols || [];
+    const pPairs = payCols.map((lbl, i) => [lbl, Number((r.p || [])[i] || 0)]).filter((x, i) => x[1] !== 0 || i < 4);
+    const kPairs = dedCols.map((lbl, i) => [lbl, Number((r.k || [])[i] || 0)]).filter((x, i) => x[1] !== 0 || i < 4);
+    const maxR = Math.max(pPairs.length, kPairs.length, 1);
+    let trs = '';
+    for (let i = 0; i < maxR; i++) {
+      const p = pPairs[i], k = kPairs[i];
+      trs += `<tr><th>${p ? esc(p[0]) : ''}</th><td class="num">${p ? fmtWon_(p[1]) : ''}</td><th>${k ? esc(k[0]) : ''}</th><td class="num">${k ? fmtWon_(k[1]) : ''}</td></tr>`;
+    }
+    body.innerHTML = `
+      <div style="font-size:12.5px; color:var(--ink-2); font-weight:700; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+        <span>성명: <b>${esc(nm)}</b> (${esc(r.d || '-')}${r.c ? ' · ' + esc(r.c) : ''})</span>
+        <span>지급일: <b>${esc(pkg.pd || (_psViewYm + '-15'))}</b></span>
+      </div>
+      <div class="ps-pv-net-card">
+        <div>
+          <div style="font-size:11px; opacity:0.8; font-weight:700;">실수령액 (차인지급액)</div>
+          <div style="font-size:22px; font-weight:900; margin-top:2px;">${fmtWon_(r.np)}</div>
+        </div>
+        <div style="text-align:right; font-size:12px; line-height:1.55;">
+          <div>지급계 <b>${fmtWon_(r.tp)}</b></div>
+          <div style="color:#FCA5A5;">공제계 -${fmtWon_(r.td)}</div>
+        </div>
+      </div>
+      <table class="ps-pv-tbl">
+        <tr><th colspan="2" style="background:var(--primary-soft); color:var(--primary-dark); text-align:center;">지급 내역</th><th colspan="2" style="background:var(--red-soft); color:var(--red); text-align:center;">공제 내역</th></tr>
+        ${trs}
+        <tr style="background:var(--surface-sub); font-weight:900;">
+          <th>지급 합계</th><td class="num" style="color:var(--primary);">${fmtWon_(r.tp)}</td>
+          <th>공제 합계</th><td class="num" style="color:var(--red);">${fmtWon_(r.td)}</td>
+        </tr>
+      </table>`;
+  };
+
+  window.deleteAdmPayslipMonth_ = async function(ym) {
+    if (!confirm(`${fmtYmKo_(ym)} 급여명세서를 삭제하시겠습니까?\n직원 포털에서도 해당 월 명세서가 내려갑니다.`)) return;
+    const byYm = getAdmPayslipsByYm_();
+    delete byYm[ym];
+    if (app.data.payslipsByYm) delete app.data.payslipsByYm[ym];
+    if (app.data.config && app.data.config.payslipsByYm) delete app.data.config.payslipsByYm[ym];
+    saveLocalPayslipsMirror_(byYm);
+    renderAdmPayslipMonths_();
+    await postToServer({ action: 'SAVE_CONFIG', config: { ['payslip_' + ym]: '', ['payslip_' + ym + '__p2']: '', ['payslip_' + ym + '__p3']: '' } });
+    showToast(`🗑️ ${fmtYmKo_(ym)} 급여명세서가 삭제되었습니다.`);
+  };
+
+  // Hook renderUploadPanel to refresh payslip count & month list
+  const _origRenderUp15 = window.renderUploadPanel;
+  if (typeof _origRenderUp15 === 'function') {
+    window.renderUploadPanel = function() {
+      const r = _origRenderUp15.apply(this, arguments);
+      initPsUploadDefaults_();
+      renderAdmPayslipMonths_();
+      return r;
+    };
+  }
+  setTimeout(() => { initPsUploadDefaults_(); renderAdmPayslipMonths_(); }, 600);
+})();
+</script>
+<!-- taerim-hr-export-v10.15.0-adm-wx-payslip -->
+
